@@ -1,0 +1,87 @@
+\import{grip-macros}
+\meta{agent-authored}{true}
+\tag{math}
+\tag{grip}
+\taxon{Proposition}
+\title{Kron reduction is a Schur complement}
+\date{2026-12-01}
+
+\p{\strong{Setting:} Algebraic (commutative unital ring #{k}), with a real
+positive-conductance specialization over #{k = \mathbb{R}}.}
+
+\p{Let #{\Gamma = (V_{\Gamma}, E_{\Gamma}, s, t)} be an \vocabk{open circuit}{grip-000Z}
+over #{k} with node partition #{V_{\Gamma} = B \sqcup I}, weighted graph
+Laplacian #{L_{\Gamma}}, and block decomposition
+#{L_{\Gamma} = \begin{pmatrix} L_{BB} & L_{BI} \\ L_{IB} & L_{II} \end{pmatrix}}
+in the notation of \ref{grip-0005}.}
+
+\ol{
+  \li{Whenever #{L_{II}} is invertible over #{k}, the interior equilibrium
+  equation #{(L_{\Gamma} \phi)_I = 0} has the unique solution
+  #{\phi_I = -L_{II}^{-1} L_{IB} \phi_B} for every boundary potential
+  #{\phi_B \in k^B}, and the induced boundary current is
+  #{\iota_B = (L_{\Gamma} \phi)_B = L_{\mathrm{red}} \phi_B}, where the
+  \vocabk{Kron reduction}{grip-000Z}
+  #{L_{\mathrm{red}} = L_{BB} - L_{BI} L_{II}^{-1} L_{IB}} is symmetric and
+  satisfies #{L_{\mathrm{red}} \mathbf{1}_B = 0} (zero row sums).}
+  \li{If #{k = \mathbb{R}}, every edge conductance is positive (#{g_e > 0}),
+  and every connected component of #{\Gamma} meets #{B} (with #{I \neq \emptyset}),
+  then #{L_{II}} is symmetric positive definite, #{L_{II}^{-1}} has entrywise
+  nonnegative entries, and #{L_{\mathrm{red}}} is again a symmetric positive
+  semidefinite weighted graph Laplacian on #{B} with nonnegative edge
+  conductances (\citet{Lemma 2.1, Theorems 3.4 and 3.7}{dorfler2011kron};
+  inertia additivity follows from \citek{haynsworth1968inertia}).}
+}
+
+\proof{
+  \p{For (1), writing #{L_{\Gamma}\phi} in blocks gives
+  #{(L_{\Gamma}\phi)_I = L_{IB}\phi_B + L_{II}\phi_I}. When #{L_{II}} is
+  invertible, #{(L_{\Gamma}\phi)_I = 0} holds if and only if
+  #{\phi_I = -L_{II}^{-1} L_{IB}\phi_B}. Substituting into the boundary block
+  gives}
+
+  ##{
+    \iota_B
+    = L_{BB}\phi_B + L_{BI}\phi_I
+    = \bigl(L_{BB} - L_{BI} L_{II}^{-1} L_{IB}\bigr)\phi_B
+    = L_{\mathrm{red}}\phi_B.
+  }
+
+  \p{Symmetry #{L_{\Gamma}^T = L_{\Gamma}} implies #{L_{BB}^T = L_{BB}},
+  #{L_{II}^T = L_{II}}, and #{L_{BI}^T = L_{IB}}, hence
+  #{L_{\mathrm{red}}^T = L_{BB}^T - L_{IB}^T (L_{II}^{-1})^T L_{BI}^T = L_{\mathrm{red}}}.
+  Because every row of #{L_{\Gamma}} sums to zero,
+  #{L_{IB}\mathbf{1}_B + L_{II}\mathbf{1}_I = 0}, so
+  #{-L_{II}^{-1} L_{IB}\mathbf{1}_B = \mathbf{1}_I}, and therefore}
+
+  ##{
+    L_{\mathrm{red}}\mathbf{1}_B
+    = L_{BB}\mathbf{1}_B + L_{BI}\mathbf{1}_I
+    = (L_{\Gamma}\mathbf{1})_B
+    = 0.
+  }
+
+  \p{For (2), over #{\mathbb{R}} with #{g_e > 0}, any nonzero
+  #{\phi_I \in \mathbb{R}^I} extended by #{0} on #{B} satisfies
+  #{\langle \phi_I, L_{II}\phi_I \rangle = \sum_{e \in E_{\Gamma}} g_e (\phi_{s(e)} - \phi_{t(e)})^2 \ge 0};
+  if the sum vanished, #{\phi} would be constant on each connected component of
+  #{\Gamma}, and because every component meets #{B} where #{\phi_B = 0}, we
+  would have #{\phi_I = 0}. Hence #{L_{II} > 0}. Moreover, #{L_{II}} has
+  positive diagonal entries, nonpositive off-diagonal entries, and is symmetric
+  positive definite; writing #{L_{II} = D - N} with #{D = \operatorname{diag}(L_{II}) > 0}
+  and #{N \ge 0} entrywise, set #{M = D^{-1/2} N D^{-1/2}}. Then #{M} is
+  symmetric with #{M \ge 0} entrywise and #{\grip/id - M = D^{-1/2} L_{II} D^{-1/2} > 0}.
+  For any real eigenpair #{M v = \lambda v} with #{v \neq 0}, the entrywise
+  absolute value vector #{|v| \neq 0} satisfies
+  #{|\lambda|\,\|v\|_2^2 = |\langle v, M v \rangle| \le \langle |v|, M |v| \rangle < \langle |v|, |v| \rangle = \|v\|_2^2},
+  so the spectral radius of #{M} is strictly less than #{1}. The Neumann series
+  #{L_{II}^{-1} = D^{-1/2} \sum_{m=0}^{\infty} M^m D^{-1/2}}
+  therefore converges entrywise to a nonnegative matrix. Because #{L_{BI} \le 0}
+  and #{L_{IB} \le 0} entrywise, #{L_{BI} L_{II}^{-1} L_{IB} \ge 0} entrywise;
+  subtracting it from #{L_{BB}} keeps every off-diagonal entry of
+  #{L_{\mathrm{red}}} nonpositive. Together with symmetry and
+  #{L_{\mathrm{red}}\mathbf{1}_B = 0}, this exhibits #{L_{\mathrm{red}}} as
+  the weighted graph Laplacian on #{B} with nonnegative conductances
+  #{g_{ij}^{\mathrm{red}} = -(L_{\mathrm{red}})_{ij} \ge 0} for #{i \neq j},
+  which is positive semidefinite.}
+}

@@ -1,0 +1,53 @@
+\import{grip-macros}
+\meta{agent-authored}{true}
+\tag{math}
+\tag{grip}
+\taxon{Proposition}
+\title{Minimum power principle in finite dimensions}
+\date{2026-12-01}
+
+\p{\strong{Setting:} Algebraic over #{\mathbb{R}} (finite-dimensional real
+inner-product space with orthogonal splitting #{X \oplus Y}).}
+
+\p{Let #{Q : X \oplus Y \to X \oplus Y} be a symmetric linear operator with
+block decomposition
+#{Q = \begin{pmatrix} A & B \\ B^{\dagger} & C \end{pmatrix}} in the notation
+of \ref{grip-0005}, and assume the interior block #{C : Y \to Y} is strictly
+positive definite (#{C > 0}). For every boundary vector #{x \in X},}
+
+##{
+  \min_{y \in Y} \langle (x, y),\, Q(x, y) \rangle
+  = \langle x,\, S x \rangle,
+  \qquad
+  S = A - B C^{-1} B^{\dagger},
+}
+
+\p{and the minimum is attained uniquely at the harmonic extension
+#{y_* = -C^{-1} B^{\dagger} x}, which is the unique solution of the interior
+equilibrium equation #{B^{\dagger} x + C y = 0}. For an
+\vocabk{open circuit}{grip-000Z} with #{Q = L_{\Gamma}}, #{X = \mathbb{R}^B},
+#{Y = \mathbb{R}^I}, and positive conductances on a graph whose components meet
+#{B}, the minimum power functional equals the \vocabk{Dirichlet form}{grip-000Z}
+of the \vocabk{Kron reduction}{grip-000Z} #{L_{\mathrm{red}}}
+(\citet{Section 2.5, Section 3.2, Theorem 3.3}{baez2018compositional}).}
+
+\proof{
+  \p{Because #{C} is symmetric and invertible, expanding the quadratic form on
+  #{X \oplus Y} and completing the square in #{y} yields the exact identity}
+
+  ##{
+    \begin{aligned}
+      \langle (x, y),\, Q(x, y) \rangle
+      &= \langle x, A x \rangle + 2\langle y, B^{\dagger} x \rangle + \langle y, C y \rangle \\
+      &= \langle x, (A - B C^{-1} B^{\dagger}) x \rangle
+         + \langle y + C^{-1} B^{\dagger} x,\, C(y + C^{-1} B^{\dagger} x) \rangle.
+    \end{aligned}
+  }
+
+  \p{Since #{C > 0}, the second term is nonnegative for all #{y \in Y} and
+  vanishes if and only if #{y + C^{-1} B^{\dagger} x = 0}, i.e.,
+  #{y = y_* = -C^{-1} B^{\dagger} x}. At #{y = y_*}, the value equals
+  #{\langle x, S x \rangle}, and #{B^{\dagger} x + C y_* = 0}. Applying this
+  to #{Q = L_{\Gamma}} with #{L_{II} > 0} (established in \ref{grip-0015})
+  gives the circuit minimum power principle.}
+}

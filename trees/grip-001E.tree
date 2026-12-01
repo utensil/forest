@@ -1,0 +1,52 @@
+\import{grip-macros}
+\meta{agent-authored}{true}
+\tag{math}
+\tag{grip}
+\taxon{Proposition}
+\title{Finite disintegration}
+\date{2026-12-01}
+
+\p{\strong{Setting:} Algebraic over #{\mathbb{R}_{\ge 0}} (finite sets and
+column-stochastic matrices in #{\mathsf{FinStoch}}).}
+
+\p{Let #{X} and #{Y} be finite sets with #{Y \neq \emptyset}, and let
+#{p : 1 \to X \times Y} be a joint state in #{\mathsf{FinStoch}} with
+#{X}-marginal #{p_X(x) = \sum_{y \in Y} p(x, y)}. Then:}
+
+\ol{
+  \li{There exists a \vocabk{disintegration}{grip-001B} #{c : X \to Y} of #{p}
+  given #{X}, satisfying #{p(x, y) = p_X(x)\, c(y \mid x)} for all
+  #{(x, y) \in X \times Y}.}
+  \li{Any two disintegrations #{c, c' : X \to Y} of #{p} agree on the support
+  #{\operatorname{supp}(p_X) = \{x \in X : p_X(x) > 0\}}, i.e., #{c(\cdot \mid x) = c'(\cdot \mid x)}
+  whenever #{p_X(x) > 0} (\citet{Definition 3.5 and Proposition 5.2}{cho2019disintegration};
+  \citet{Examples 11.2 and 11.6}{fritz2020synthetic}).}
+}
+
+\proof{
+  \p{For (1), since #{Y \neq \emptyset}, fix any probability distribution
+  #{q_0 : 1 \to Y} (for instance, the uniform distribution
+  #{q_0(y) = |Y|^{-1}}). Define #{c : X \to Y} by}
+
+  ##{
+    c(y \mid x) =
+    \begin{cases}
+      \dfrac{p(x, y)}{p_X(x)} & \text{if } p_X(x) > 0, \\[1ex]
+      q_0(y) & \text{if } p_X(x) = 0.
+    \end{cases}
+  }
+
+  \p{Clearly #{c(y \mid x) \ge 0} for all #{(x, y)}. For #{p_X(x) > 0},
+  summing over #{y \in Y} gives #{\sum_y c(y \mid x) = p_X(x)^{-1} \sum_y p(x, y) = 1};
+  for #{p_X(x) = 0}, #{\sum_y c(y \mid x) = \sum_y q_0(y) = 1}. Hence #{c} is
+  a morphism in #{\mathsf{FinStoch}}. The composite
+  #{(\grip/id_X \otimes c) \circ \mathrm{copy}_X \circ p_X} evaluates to
+  #{p_X(x)\,c(y \mid x)}. When #{p_X(x) > 0} this equals #{p(x, y)}; when
+  #{p_X(x) = 0}, nonnegativity of #{p} forces #{p(x, y) = 0} for every
+  #{y \in Y}, so again #{p(x, y) = 0 = p_X(x)\,c(y \mid x)}.}
+
+  \p{For (2), if #{c} and #{c'} are both disintegrations of #{p}, then
+  #{p_X(x)\,c(y \mid x) = p(x, y) = p_X(x)\,c'(y \mid x)} for all
+  #{(x, y) \in X \times Y}. Dividing by #{p_X(x)} whenever #{p_X(x) > 0}
+  yields #{c(y \mid x) = c'(y \mid x)} on #{\operatorname{supp}(p_X)}.}
+}

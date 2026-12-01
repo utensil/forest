@@ -1,0 +1,67 @@
+\import{grip-macros}
+\meta{agent-authored}{true}
+\tag{math}
+\tag{grip}
+\taxon{Proposition}
+\title{Finite stochastic matrices form a Markov category}
+\date{2026-12-01}
+
+\p{\strong{Setting:} Algebraic over #{\mathbb{R}_{\ge 0}} (finite sets and
+column-stochastic matrices).}
+
+\p{Let #{\mathsf{FinStoch}} have finite sets #{X} as objects and nonnegative
+matrices #{f = (f(y \mid x))_{y \in Y,\, x \in X}} satisfying
+#{\sum_{y \in Y} f(y \mid x) = 1} for every #{x \in X} as morphisms
+#{f : X \to Y}, with composition
+#{(g \circ f)(z \mid x) = \sum_{y \in Y} g(z \mid y)\,f(y \mid x)}, monoidal
+product #{X \times Y} (unit #{1 = \{*\}}), pointwise product of kernels
+#{(f_1 \otimes f_2)(y_1, y_2 \mid x_1, x_2) = f_1(y_1 \mid x_1)\,f_2(y_2 \mid x_2)},
+copy #{\mathrm{copy}_X(x_1, x_2 \mid x) = \delta_{x_1, x}\,\delta_{x_2, x}},
+and delete #{\mathrm{del}_X(* \mid x) = 1}. Then:}
+
+\ol{
+  \li{#{\mathsf{FinStoch}} is a \vocabk{Markov category}{grip-001A}.}
+  \li{A morphism #{f : X \to Y} in #{\mathsf{FinStoch}} is a
+  \vocabk{deterministic morphism}{grip-001A} if and only if for every
+  #{x \in X} there exists a unique #{\phi(x) \in Y} with
+  #{f(y \mid x) = \delta_{y, \phi(x)}} (i.e., #{f} is the stochastic matrix of
+  a set function #{\phi : X \to Y};
+  \citet{Example 2.5 and Example 10.3}{fritz2020synthetic}).}
+}
+
+\proof{
+  \p{For (1), matrix multiplication of column-stochastic matrices is
+  associative and preserves column sums:
+  #{\sum_z (g \circ f)(z \mid x) = \sum_y f(y \mid x) \sum_z g(z \mid y) = \sum_y f(y \mid x) = 1}.
+  The identity matrix #{\grip/id_X(x' \mid x) = \delta_{x', x}} is the unit,
+  and Cartesian product with pointwise multiplication makes
+  #{\mathsf{FinStoch}} a symmetric monoidal category. For each #{X},
+  #{\mathrm{copy}_X} is coassociative and cocommutative because
+  #{\delta_{x_1,x}\delta_{x_2,x}\delta_{x_3,x}} is symmetric in
+  #{x_1, x_2, x_3}, and counital because
+  #{\sum_{x_2} \mathrm{copy}_X(x_1, x_2 \mid x)\,\mathrm{del}_X(* \mid x_2) = \delta_{x_1, x}}.
+  Compatibility with #{\times} holds because
+  #{\delta_{(x_1,y_1),(x,y)}\delta_{(x_2,y_2),(x,y)} = (\delta_{x_1,x}\delta_{x_2,x})(\delta_{y_1,y}\delta_{y_2,y})},
+  and naturality of deletion is precisely the normalization condition:
+  #{(\mathrm{del}_Y \circ f)(* \mid x) = \sum_{y \in Y} 1 \cdot f(y \mid x) = 1 = \mathrm{del}_X(* \mid x)}.}
+
+  \p{For (2), comparing entries #{(y_1, y_2 \mid x)} on both sides of the
+  determinism equation #{\mathrm{copy}_Y \circ f = (f \otimes f) \circ \mathrm{copy}_X}
+  gives}
+
+  ##{
+    \sum_{y \in Y} \delta_{y_1, y}\,\delta_{y_2, y}\,f(y \mid x)
+    = f(y_1 \mid x)\,\delta_{y_1, y_2}
+    \quad\text{versus}\quad
+    f(y_1 \mid x)\,f(y_2 \mid x).
+  }
+
+  \p{If #{f(y \mid x) = \delta_{y, \phi(x)}}, both sides equal
+  #{\delta_{y_1, \phi(x)}\delta_{y_2, \phi(x)}}. Conversely, if
+  #{f(y_1 \mid x)\,\delta_{y_1, y_2} = f(y_1 \mid x)\,f(y_2 \mid x)} for all
+  #{y_1, y_2 \in Y}, setting #{y_1 = y_2 = y} gives #{f(y \mid x) = f(y \mid x)^2},
+  so #{f(y \mid x) \in \{0, 1\}} for every #{y \in Y}. Since
+  #{\sum_{y \in Y} f(y \mid x) = 1}, for each #{x \in X} exactly one element
+  #{\phi(x) \in Y} has #{f(\phi(x) \mid x) = 1} and all other entries in column
+  #{x} vanish.}
+}
