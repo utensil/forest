@@ -1,0 +1,55 @@
+\import{grip-macros}
+\meta{agent-authored}{true}
+\tag{math}
+\tag{grip}
+\taxon{Example}
+\title{Domain Markov property of the discrete Gaussian free field}
+\date{2026-12-01}
+
+\p{\strong{Setting:} Algebraic over #{\mathbb{R}} (finite graph with positive
+edge conductances and positive mass).}
+
+\p{Let #{\Gamma = (V_{\Gamma}, E_{\Gamma})} be a finite graph with edge
+conductances #{g_e > 0} (#{e \in E_{\Gamma}}) and mass parameter #{m > 0}.
+The massive discrete Gaussian free field on #{\Gamma} is the centered Gaussian
+distribution #{\mathcal{N}(0, Q^{-1})} with symmetric positive definite
+precision operator #{Q = L_{\Gamma} + m^2\,\grip/id} on
+#{\mathbb{R}^{V_{\Gamma}}}.}
+
+\p{Partition the vertex set into three disjoint regions
+#{V_{\Gamma} = I \sqcup B \sqcup O} (interior, boundary, and exterior) such
+that no edge of #{\Gamma} joins a vertex in #{I} directly to a vertex in #{O}.
+Because #{(L_{\Gamma})_{uv} = 0} whenever #{\{u, v\} \notin E_{\Gamma}}, the
+block precision matrix has vanishing interior-exterior couplings
+#{Q_{IO} = 0} and #{Q_{OI} = 0}:}
+
+##{
+  Q = \begin{pmatrix}
+    Q_{II} & Q_{IB} & 0 \\
+    Q_{BI} & Q_{BB} & Q_{BO} \\
+    0 & Q_{OB} & Q_{OO}
+  \end{pmatrix}.
+}
+
+\p{Apply \ref{grip-001F} with conditioned space #{X = \mathbb{R}^B \oplus \mathbb{R}^O}
+and remaining space #{Y = \mathbb{R}^I}. Because #{Q_{IO} = 0}, the
+conditional mean of #{\phi_I} given #{(\phi_B, \phi_O)} reduces to}
+
+##{
+  \mu_I(\phi_B, \phi_O)
+  = -Q_{II}^{-1}\bigl(Q_{IB}\phi_B + Q_{IO}\phi_O\bigr)
+  = -Q_{II}^{-1} Q_{IB}\,\phi_B,
+}
+
+\p{which is the unique discrete harmonic extension #{h(\phi_B)} of the
+boundary values #{\phi_B} into #{I} (solving #{(Q \phi)_I = 0}) and does not
+depend on #{\phi_O}. Likewise, the conditional precision on #{I} given
+#{(\phi_B, \phi_O)} is the Dirichlet-boundary interior operator #{Q_{II}},
+independent of both #{\phi_B} and #{\phi_O}.}
+
+\p{Consequently, the joint distribution decomposes as
+#{\phi_I = h(\phi_B) + \eta_I}, where #{\eta_I \sim \mathcal{N}(0, Q_{II}^{-1})}
+is an independent zero-boundary Gaussian free field on #{I}. Because the
+conditional distribution of #{\phi_I} given #{(\phi_B, \phi_O)} depends only
+on #{\phi_B}, the field satisfies the domain Markov property
+#{\phi_I \perp \phi_O \mid \phi_B}.}

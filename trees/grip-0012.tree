@@ -1,0 +1,67 @@
+\import{grip-macros}
+\meta{agent-authored}{true}
+\tag{math}
+\tag{grip}
+\taxon{Proposition}
+\title{Series and parallel conductances}
+\date{2026-12-01}
+
+\p{\strong{Setting:} Algebraic (commutative unital ring #{k}).}
+
+\p{Consider two edges with conductances #{g_1, g_2 \in k} in an
+\vocabk{open circuit}{grip-000Z} with two boundary nodes #{B = \{1, 2\}}.}
+
+\ol{
+  \li{\strong{Parallel composition.} If both edges join nodes #{1} and #{2}
+  with no interior node, the \vocabk{Dirichlet form}{grip-000Z} equals that of
+  a single edge of conductance #{g_{\mathrm{par}} = g_1 + g_2}, with running
+  scalar #{1}.}
+  \li{\strong{Series composition.} If edge #{1} joins boundary node #{1} to an
+  interior node #{0} and edge #{2} joins node #{0} to boundary node #{2}, and
+  if #{g_1 + g_2 \in k^{\times}}, then eliminating node #{0} by
+  \vocabk{Kron reduction}{grip-000Z} yields a single boundary edge of effective
+  conductance}
+  ##{
+    g_{\mathrm{ser}} = \frac{g_1 g_2}{g_1 + g_2},
+  }
+  \p{with eliminated pivot #{g_1 + g_2} recorded in the running scalar.}
+}
+
+\proof{
+  \p{For (1), the Dirichlet form on #{(\phi_1, \phi_2) \in k^2} is}
+
+  ##{
+    Q(\phi_1, \phi_2)
+    = g_1(\phi_1 - \phi_2)^2 + g_2(\phi_1 - \phi_2)^2
+    = (g_1 + g_2)(\phi_1 - \phi_2)^2,
+  }
+
+  \p{and no interior variable is eliminated.}
+
+  \p{For (2), with node ordering #{(1, 2; 0)}, the weighted graph Laplacian has
+  block form}
+
+  ##{
+    L_{BB} = \begin{pmatrix} g_1 & 0 \\ 0 & g_2 \end{pmatrix},
+    \qquad
+    L_{BI} = \begin{pmatrix} -g_1 \\ -g_2 \end{pmatrix},
+    \qquad
+    L_{IB} = \begin{pmatrix} -g_1 & -g_2 \end{pmatrix},
+    \qquad
+    L_{II} = (g_1 + g_2).
+  }
+
+  \p{Because #{g_1 + g_2 \in k^{\times}}, #{L_{II}} is invertible with
+  determinant (pivot) #{g_1 + g_2}. The Kron reduction is}
+
+  ##{
+    L_{\mathrm{red}}
+    = L_{BB} - L_{BI} L_{II}^{-1} L_{IB}
+    = \begin{pmatrix} g_1 - \frac{g_1^2}{g_1 + g_2} & -\frac{g_1 g_2}{g_1 + g_2} \\
+      -\frac{g_1 g_2}{g_1 + g_2} & g_2 - \frac{g_2^2}{g_1 + g_2} \end{pmatrix}
+    = \frac{g_1 g_2}{g_1 + g_2}\begin{pmatrix} 1 & -1 \\ -1 & 1 \end{pmatrix},
+  }
+
+  \p{which is the Laplacian of a single edge of conductance
+  #{\frac{g_1 g_2}{g_1 + g_2}} between nodes #{1} and #{2}.}
+}

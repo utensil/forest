@@ -1,0 +1,73 @@
+\import{grip-macros}
+\meta{agent-authored}{true}
+\tag{math}
+\tag{grip}
+\taxon{Proposition}
+\title{Three-variable d-separation in finite stochastic kernels}
+\date{2026-12-01}
+
+\p{\strong{Setting:} Algebraic over #{\mathbb{R}_{\ge 0}} (arbitrary finite
+sets in #{\mathsf{FinStoch}}).}
+
+\p{Let #{X, Y, Z} be nonempty finite sets in #{\mathsf{FinStoch}}.}
+
+\ol{
+  \li{\strong{Chain (#{X \to Y \to Z}).} For any state #{p_X : 1 \to X} and
+  stochastic kernels #{f : X \to Y} and #{g : Y \to Z}, the joint state
+  #{p(x, y, z) = p_X(x)\, f(y \mid x)\, g(z \mid y)} displays
+  \vocabk{conditional independence}{grip-001B} #{X \perp Z \mid Y}.}
+  \li{\strong{Fork (#{X \leftarrow Y \to Z}).} For any state #{p_Y : 1 \to Y}
+  and stochastic kernels #{f : Y \to X} and #{g : Y \to Z}, the joint state
+  #{p(x, y, z) = p_Y(y)\, f(x \mid y)\, g(z \mid y)} displays
+  #{X \perp Z \mid Y}.}
+  \li{\strong{Collider (#{X \to Y \leftarrow Z}).} For any states
+  #{p_X : 1 \to X}, #{p_Z : 1 \to Z} and stochastic kernel
+  #{h : X \times Z \to Y}, the joint state
+  #{p(x, y, z) = p_X(x)\, p_Z(z)\, h(y \mid x, z)} satisfies marginal
+  independence #{p_{X,Z}(x, z) = p_X(x)\, p_Z(z)}, whereas #{X \perp Z \mid Y}
+  fails in general.}
+  \li{\strong{General DAG criterion.} Soundness and completeness of
+  categorical d-separation for general causal networks (coinciding with
+  classical d-separation on directed acyclic graphs) are cited, not proved
+  here, from \citet{Definitions 24 and 26, Proposition 28, Corollary 32, and Theorem 34}{fritz2023dseparation}.}
+}
+
+\proof{
+  \p{For (1), the #{(X, Y)}-marginal of #{p} is
+  #{p_{X,Y}(x, y) = \sum_{z \in Z} p_X(x)\,f(y \mid x)\,g(z \mid y) = p_X(x)\,f(y \mid x)}
+  because #{\sum_{z \in Z} g(z \mid y) = 1}. Applying \ref{grip-001E} to
+  #{p_{X,Y}} given #{Y} produces a stochastic kernel #{\tilde{f} : Y \to X}
+  with #{p_{X,Y}(x, y) = p_Y(y)\,\tilde{f}(x \mid y)}. Substituting this into
+  #{p} gives}
+
+  ##{
+    p(x, y, z) = p_Y(y)\,\tilde{f}(x \mid y)\,g(z \mid y),
+  }
+
+  \p{which is the exact factorization
+  #{(\tilde{f} \otimes \grip/id_Y \otimes g) \circ (\mathrm{copy}_Y \otimes \grip/id_Y) \circ \mathrm{copy}_Y \circ p_Y}
+  defining #{X \perp Z \mid Y}.}
+
+  \p{For (2), #{p(x, y, z) = p_Y(y)\,f(x \mid y)\,g(z \mid y)} is already in
+  the required factorization form with marginal #{p_Y}.}
+
+  \p{For (3), summing over #{y \in Y} and using #{\sum_{y \in Y} h(y \mid x, z) = 1}
+  gives}
+
+  ##{
+    p_{X,Z}(x, z)
+    = \sum_{y \in Y} p_X(x)\, p_Z(z)\, h(y \mid x, z)
+    = p_X(x)\, p_Z(z),
+  }
+
+  \p{proving unconditional independence #{X \perp Z}. To exhibit failure of
+  #{X \perp Z \mid Y}, take #{X = Y = Z = \{0, 1\}}, uniform #{p_X(x) = \frac{1}{2}}
+  and #{p_Z(z) = \frac{1}{2}}, and deterministic parity
+  #{h(y \mid x, z) = \delta_{y,\, x \oplus z}} (addition modulo #{2}). Then
+  #{p_Y(0) = \frac{1}{2}}, #{p(0, 0, 0) = p(1, 0, 1) = \frac{1}{4}}, and
+  #{p(0, 0, 1) = p(1, 0, 0) = 0}. If #{p(x, 0, z) = p_Y(0)\, f(x \mid 0)\, g(z \mid 0)}
+  held for any kernels #{f, g}, then #{f(0 \mid 0)\, g(0 \mid 0) = \frac{1}{2}}
+  and #{f(1 \mid 0)\, g(1 \mid 0) = \frac{1}{2}} would force all 4 factors
+  #{f(0 \mid 0), g(0 \mid 0), f(1 \mid 0), g(1 \mid 0)} to be strictly positive,
+  contradicting #{p(0, 0, 1) = 0}.}
+}

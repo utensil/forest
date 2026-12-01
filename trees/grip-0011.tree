@@ -1,0 +1,104 @@
+\import{grip-macros}
+\meta{agent-authored}{true}
+\tag{math}
+\tag{grip}
+\taxon{Proposition}
+\title{Soundness of copy, add, and scalar-reversal identities}
+\date{2026-12-01}
+
+\p{\strong{Setting:} Algebraic (commutative unital ring #{k} and #{k}-modules in
+#{\mathsf{LinRel}_k}).}
+
+\p{Let #{V} be a #{k}-module with the \vocabk{copy spider}{grip-000Y}
+#{(\Delta_V, \epsilon_V)}, the \vocabk{add spider}{grip-000Y}
+#{(\nabla_V, \eta_V)}, and \vocabk{scalar relations}{grip-000Y} #{R_s}
+(#{s \in k}) in #{\mathsf{LinRel}_k}. Then:}
+
+\ol{
+  \li{Both #{(\Delta_V^{\mathrm{op}}, \epsilon_V^{\mathrm{op}}, \Delta_V, \epsilon_V)}
+  and #{(\nabla_V, \eta_V, \nabla_V^{\mathrm{op}}, \eta_V^{\mathrm{op}})}
+  satisfy the special commutative Frobenius equations on #{V}:
+  ##{
+    \Delta_V^{\mathrm{op}} \circ \Delta_V = \grip/id_V,
+    \qquad
+    (\grip/id_V \oplus \Delta_V^{\mathrm{op}}) \circ (\Delta_V \oplus \grip/id_V)
+    = \Delta_V \circ \Delta_V^{\mathrm{op}},
+  }
+  ##{
+    \nabla_V \circ \nabla_V^{\mathrm{op}} = \grip/id_V,
+    \qquad
+    (\nabla_V \oplus \grip/id_V) \circ (\grip/id_V \oplus \nabla_V^{\mathrm{op}})
+    = \nabla_V^{\mathrm{op}} \circ \nabla_V.
+  }}
+  \li{The add monoid and copy comonoid satisfy the bimonoid equation
+  ##{
+    \Delta_V \circ \nabla_V
+    = (\nabla_V \oplus \nabla_V) \circ (\grip/id_V \oplus \grip/swap_{V,V} \oplus \grip/id_V) \circ (\Delta_V \oplus \Delta_V),
+  }
+  together with #{\epsilon_V \circ \nabla_V = \epsilon_V \oplus \epsilon_V},
+  #{\Delta_V \circ \eta_V = \eta_V \oplus \eta_V}, and
+  #{\epsilon_V \circ \eta_V = \grip/id_0}.}
+  \li{On the free rank-one module #{V = k}, for any scalar #{s \in k}:
+  #{R_s^{\mathrm{op}} \circ R_s = \grip/id_k} if and only if #{s} is a
+  non-zero-divisor (cancellable) in #{k}, whereas
+  #{R_s \circ R_s^{\mathrm{op}} = \grip/id_k} if and only if #{s \in k^{\times}}
+  is a unit.}
+  \li{When #{k} is a principal ideal domain with field of fractions #{F}, the
+  interacting Hopf algebra axioms over #{k} are complete for linear relations
+  over #{F} (\citet{Theorem 6.4}{bonchi2017interacting}, cited, not proved here).}
+}
+
+\proof{
+  \p{For (1), a pair #{(u, w) \in V \oplus V} lies in
+  #{\Delta_V^{\mathrm{op}} \circ \Delta_V} if and only if there exists
+  #{(v_1, v_2)} with #{(u, (v_1, v_2)) \in \Delta_V} and
+  #{((v_1, v_2), w) \in \Delta_V^{\mathrm{op}}}, meaning #{u = v_1 = v_2 = w},
+  so #{\Delta_V^{\mathrm{op}} \circ \Delta_V = \grip/id_V}. For the copy
+  Frobenius equation, #{((a, b), (c, d))} lies in
+  #{(\grip/id_V \oplus \Delta_V^{\mathrm{op}}) \circ (\Delta_V \oplus \grip/id_V)}
+  if and only if there exist #{x, y \in V} with #{(a, (x, y)) \in \Delta_V}
+  (so #{x = y = a}), #{x = c}, and #{((y, b), d) \in \Delta_V^{\mathrm{op}}}
+  (so #{y = b = d}), which holds if and only if #{a = b = c = d}; the same
+  condition defines #{\Delta_V \circ \Delta_V^{\mathrm{op}}}.}
+
+  \p{For the add spider, #{(u, w) \in \nabla_V \circ \nabla_V^{\mathrm{op}}}
+  if and only if there exist #{x, y \in V} with #{x + y = u} and #{x + y = w},
+  which holds if and only if #{u = w} (taking #{x = u, y = 0}), giving
+  #{\nabla_V \circ \nabla_V^{\mathrm{op}} = \grip/id_V}. For the add Frobenius
+  equation, #{((a, b), (c, d))} lies in
+  #{(\nabla_V \oplus \grip/id_V) \circ (\grip/id_V \oplus \nabla_V^{\mathrm{op}})}
+  if and only if there exists #{x \in V} with #{x + d = b} and #{a + x = c}.
+  Such an #{x} implies #{a + b = a + x + d = c + d}; conversely, if
+  #{a + b = c + d} then #{x = c - a} satisfies #{a + x = c} and
+  #{x + d = c + d - a = b}. Thus both sides equal
+  #{\{((a, b), (c, d)) : a + b = c + d\} = \nabla_V^{\mathrm{op}} \circ \nabla_V}.}
+
+  \p{For (2), both #{\Delta_V \circ \nabla_V} and
+  #{(\nabla_V \oplus \nabla_V) \circ (\grip/id_V \oplus \grip/swap_{V,V} \oplus \grip/id_V) \circ (\Delta_V \oplus \Delta_V)}
+  are graphs of the map #{(u, v) \mapsto (u + v, u + v)}, and the three unit
+  and counit identities follow immediately from #{0 + 0 = 0} and the unique
+  element #{0 \in 0}.}
+
+  \p{For (3), by definition of composition and converse,}
+
+  ##{
+    \begin{aligned}
+      R_s^{\mathrm{op}} \circ R_s
+      &= \{(x, y) \in k \oplus k : \exists z \in k,\ z = sx \text{ and } z = sy\} \\
+      &= \{(x, y) \in k \oplus k : s(x - y) = 0\},
+    \end{aligned}
+  }
+
+  \p{which equals #{\grip/id_k = \{(x, x) : x \in k\}} if and only if
+  #{s w = 0 \implies w = 0} for all #{w \in k}, i.e., #{s} is a
+  non-zero-divisor. In the opposite order,}
+
+  ##{
+    R_s \circ R_s^{\mathrm{op}}
+    = \{(x, y) \in k \oplus k : \exists z \in k,\ x = sz \text{ and } y = sz\}
+    = \{(sz, sz) : z \in k\}.
+  }
+
+  \p{This contains #{(1, 1)} (and therefore equals #{\grip/id_k}) if and only
+  if #{1 = sz} for some #{z \in k}, i.e., #{s \in k^{\times}}.}
+}

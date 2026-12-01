@@ -1,0 +1,124 @@
+\import{grip-macros}
+\meta{agent-authored}{true}
+\tag{math}
+\tag{grip}
+\taxon{Proposition}
+\title{Gaussian conditioning on a null event}
+\date{2026-12-01}
+
+\p{\strong{Setting:} Analytic (centered Radon Gaussian probability measure on
+an orthogonal splitting #{E = X \oplus Y} of separable real Hilbert spaces).}
+
+\p{Let #{E = X \oplus Y} be an orthogonal direct sum of separable real Hilbert
+spaces, and let #{\mu = \mathcal{N}(0, K)} be a centered Radon Gaussian Borel
+probability measure on #{E} with positive semidefinite trace-class covariance
+operator #{K = \begin{pmatrix} K_{XX} & K_{XY} \\ K_{YX} & K_{YY} \end{pmatrix}}.
+Write #{\mu_X = (\grip/pr_X)_* \mu = \mathcal{N}(0, K_{XX})} for the
+#{X}-marginal.}
+
+\ol{
+  \li{Whenever #{K_{XX} \neq 0}, every single-point fiber #{\{x\} \times Y}
+  (#{x \in X}) has #{\mu}-measure zero, so elementary ratio conditioning on
+  #{\grip/pr_X = x} is undefined.}
+  \li{There exists a unique contraction #{W : X \to Y} vanishing on
+  #{\ker K_{XX}} with range in #{\overline{\grip/im(K_{YY}^{1/2})}}
+  satisfying #{K_{YX} = K_{YY}^{1/2} W K_{XX}^{1/2}}, and the conditional
+  covariance operator
+  ##{
+    K_{Y \mid X} = K_{YY}^{1/2}\bigl(\grip/id_Y - W W^{\dagger}\bigr) K_{YY}^{1/2}
+  }
+  is positive semidefinite and trace class on #{Y} (reducing to the Schur
+  complement #{K_{YY} - K_{YX} K_{XX}^{-1} K_{XY}} whenever #{K_{XX}} is
+  invertible).}
+  \li{There exists a Borel measurable linear conditional mean
+  #{M : X \to Y} (defined #{\mu_X}-almost everywhere with
+  #{\int_X \|M(x)\|_Y^2\, d\mu_X(x) = \|K_{YY}^{1/2} W\|_{\mathrm{HS}}^2 < \infty})
+  such that #{\eta(x, y) = y - M(x)} is independent of #{\grip/pr_X} with
+  distribution #{\mathcal{N}(0, K_{Y \mid X})}. Hence the kernel
+  #{c(x, \cdot) = \mathcal{N}(M(x), K_{Y \mid X})} is a regular conditional
+  probability (\vocabk{disintegration}{grip-001B}) of #{\mu} given
+  #{\grip/pr_X} (\citet{Chapter 3, Section 3.10}{bogachev1998gaussian}).}
+}
+
+\proof{
+  \p{For (1), if #{K_{XX} \neq 0}, choose #{u \in X} with
+  #{\sigma^2 = \langle u, K_{XX} u \rangle > 0}. Under #{\mu_X}, the real
+  functional #{x' \mapsto \langle u, x' \rangle_X} has the nondegenerate
+  one-dimensional Gaussian distribution #{\mathcal{N}(0, \sigma^2)}, which
+  assigns measure zero to every point #{\langle u, x \rangle_X \in \mathbb{R}}.
+  Hence #{\mu(\{x\} \times Y) = \mu_X(\{x\}) = 0}.}
+
+  \p{For (2), since #{K \ge 0} on #{X \oplus Y}, the Cauchy-Schwarz inequality
+  for the positive semidefinite inner product #{\langle \cdot, K \cdot \rangle}
+  gives, for all #{u \in X} and #{v \in Y},}
+
+  ##{
+    |\langle v, K_{YX} u \rangle_Y|^2
+    \le \langle v, K_{YY} v \rangle_Y \, \langle u, K_{XX} u \rangle_X
+    = \|K_{YY}^{1/2} v\|_Y^2 \, \|K_{XX}^{1/2} u\|_X^2.
+  }
+
+  \p{Thus the bilinear form
+  #{(K_{XX}^{1/2} u, K_{YY}^{1/2} v) \mapsto \langle v, K_{YX} u \rangle_Y}
+  is well defined and bounded by norm #{1} on
+  #{\grip/im(K_{XX}^{1/2}) \times \grip/im(K_{YY}^{1/2})}, so extending by #{0}
+  on #{(\grip/im(K_{XX}^{1/2}))^{\perp} = \ker K_{XX}} yields a unique
+  contraction #{W : X \to Y} vanishing on #{\ker K_{XX}} with range in
+  #{\overline{\grip/im(K_{YY}^{1/2})}} satisfying
+  #{K_{YX} = K_{YY}^{1/2} W K_{XX}^{1/2}} and
+  #{K_{XY} = K_{XX}^{1/2} W^{\dagger} K_{YY}^{1/2}} (with
+  #{\grip/im(W^{\dagger}) \subseteq \overline{\grip/im(K_{XX}^{1/2})}}). Because #{\|W\| \le 1},
+  #{0 \le \grip/id_Y - W W^{\dagger} \le \grip/id_Y}, which implies
+  #{0 \le K_{Y \mid X} \le K_{YY}}; since #{K_{YY}} is trace class, so is
+  #{K_{Y \mid X}}. When #{K_{XX}} is invertible, #{K_{YY}^{1/2} W = K_{YX} K_{XX}^{-1/2}}
+  gives #{K_{Y \mid X} = K_{YY} - K_{YX} K_{XX}^{-1} K_{XY}}.}
+
+  \p{For (3), the map #{I_X(K_{XX}^{1/2} u)(x) = \langle u, x \rangle_X} is an
+  isometry from #{\grip/im(K_{XX}^{1/2})} into #{L^2(X, \mu_X)} because
+  #{\int_X |\langle u, x \rangle_X|^2\, d\mu_X(x) = \langle u, K_{XX} u \rangle_X = \|K_{XX}^{1/2} u\|_X^2},
+  and therefore extends uniquely to an isometry
+  #{I_X : \overline{\grip/im(K_{XX}^{1/2})} \hookrightarrow L^2(X, \mu_X)}
+  into centered Gaussian random variables. Fix a countable (finite or
+  countably infinite) orthonormal basis #{(e_r)} of #{Y}. Since #{K_{YY}} is
+  trace class and #{\|W\| \le 1}, #{K_{YY}^{1/2} W} is Hilbert-Schmidt with}
+
+  ##{
+    \sum_r \|W^{\dagger} K_{YY}^{1/2} e_r\|_X^2
+    = \|K_{YY}^{1/2} W\|_{\mathrm{HS}}^2
+    \le \grip/tr(K_{YY}) < \infty.
+  }
+
+  \p{By monotone convergence,
+  #{\int_X \sum_r |I_X(W^{\dagger} K_{YY}^{1/2} e_r)(x)|^2\, d\mu_X(x) = \|K_{YY}^{1/2} W\|_{\mathrm{HS}}^2 < \infty},
+  so #{\sum_r |I_X(W^{\dagger} K_{YY}^{1/2} e_r)(x)|^2 < \infty} for
+  #{\mu_X}-almost every #{x \in X}. Defining
+  #{M(x) = \sum_r I_X(W^{\dagger} K_{YY}^{1/2} e_r)(x)\, e_r} wherever the
+  series converges in #{Y} and #{0} on the remaining #{\mu_X}-null set gives a
+  Borel measurable map #{M : X \to Y} with
+  #{\int_X \|M(x)\|_Y^2\, d\mu_X(x) = \|K_{YY}^{1/2} W\|_{\mathrm{HS}}^2}.
+  For #{\eta(x, y) = y - M(x)} and any #{u \in X, v \in Y},}
+
+  ##{
+    \int_E \langle u, x \rangle_X \, \langle v, \eta(x, y) \rangle_Y \, d\mu(x, y)
+    = \langle u, K_{XY} v \rangle_X - \langle K_{XX}^{1/2} u,\, W^{\dagger} K_{YY}^{1/2} v \rangle_X
+    = 0.
+  }
+
+  \p{Because #{(x, \eta)} is jointly centered Gaussian on #{X \oplus Y},
+  vanishing cross-covariance implies that #{\eta} is independent of
+  #{\grip/pr_X}, and for all #{v_1, v_2 \in Y},}
+
+  ##{
+    \int_E \langle v_1, \eta \rangle_Y \langle v_2, \eta \rangle_Y \, d\mu
+    = \langle v_1, K_{YY} v_2 \rangle_Y
+      - \langle W^{\dagger} K_{YY}^{1/2} v_1,\, W^{\dagger} K_{YY}^{1/2} v_2 \rangle_X
+    = \langle v_1, K_{Y \mid X} v_2 \rangle_Y,
+  }
+
+  \p{so #{\eta \sim \mathcal{N}(0, K_{Y \mid X})}. By independence and Fubini's
+  theorem, for every bounded Borel function #{F : X \times Y \to \mathbb{R}},
+  #{\int_E F(x, y)\, d\mu(x, y) = \int_X \bigl(\int_Y F(x, z)\, c(x, dz)\bigr)\, d\mu_X(x)}
+  with #{c(x, \cdot) = \mathcal{N}(M(x), K_{Y \mid X})}, establishing the
+  disintegration (equivalently orthogonal projection in the Cameron-Martin
+  space of #{\mu}; \citet{Chapter 3, Section 3.10}{bogachev1998gaussian}).}
+}
