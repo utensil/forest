@@ -1,0 +1,94 @@
+\import{grip-macros}
+\meta{agent-authored}{true}
+\tag{math}
+\tag{grip}
+\taxon{Proposition}
+\title{Duals, snakes, and super-dimension}
+\date{2026-12-01}
+
+\p{\strong{Setting:} Algebraic (finitely generated projective
+#{\mathbb{Z}/2\mathbb{Z}}-graded modules over a commutative unital ring #{k},
+specializing to finite free super modules in #{\mathsf{sFreeMod}_k}).}
+
+\p{Let #{V = V_0 \oplus V_1} be a finitely generated projective
+\vocabk{super module}{grip-001Z} over #{k}, with graded dual
+#{V^* = V_0^* \oplus V_1^*} (where #{V_0^* = \operatorname{Hom}_k(V_0, k)} lies
+in parity #{\grip/evenmark} and #{V_1^* = \operatorname{Hom}_k(V_1, k)} lies in
+parity #{\grip/oddmark}). Then:}
+
+\ol{
+  \li{The evaluation #{\grip/ev_V : V^* \otimes_k V \to k},
+  #{\grip/ev_V(\alpha \otimes v) = \alpha(v)}, and the canonical coevaluation
+  #{\grip/coev_V : k \to V \otimes_k V^*} (the image of #{\grip/id_V} under
+  the canonical even isomorphism #{V \otimes_k V^* \xrightarrow{\sim}
+  \operatorname{End}_k(V)}) are even #{k}-linear maps making #{V^*} a
+  \vocabk{dual object}{grip-0009} of #{V} satisfying both snake equations}
+  ##{
+    (\grip/id_V \otimes_k \grip/ev_V) \circ (\grip/coev_V \otimes_k \grip/id_V)
+    = \grip/id_V,
+    \qquad
+    (\grip/ev_V \otimes_k \grip/id_{V^*}) \circ (\grip/id_{V^*} \otimes_k \grip/coev_V)
+    = \grip/id_{V^*}.
+  }
+  \li{The closed empty loop #{\grip/ev_V \circ \grip/swap_{V, V^*} \circ
+  \grip/coev_V(1_k)} equals #{\grip/tr(e_0) - \grip/tr(e_1) \in k} for any
+  even projection idempotent #{e = e_0 \oplus e_1} onto #{V} inside a finite
+  free super module #{k^{p|q}}. In particular, when #{V} is finite free, the
+  loop evaluates to the \vocabk{super-dimension}{grip-001Z}
+  #{\grip/sdim(V) \cdot 1_k = (\operatorname{rank}_k V_0 - \operatorname{rank}_k V_1) \cdot 1_k},
+  so a purely odd free wire of rank #{r} closes to #{-r \cdot 1_k}.}
+}
+
+\proof{
+  \p{Because #{V = V_0 \oplus V_1} is finitely generated projective as a
+  #{\mathbb{Z}/2\mathbb{Z}}-graded #{k}-module, each homogeneous summand
+  #{V_a} (#{a \in \{\grip/evenmark, \grip/oddmark\}}) is a finitely generated
+  projective #{k}-module; choose complementary modules #{W_a} with
+  #{V_a \oplus W_a \cong F_a = k^{r_a}}, even inclusions
+  #{\iota_a : V_a \to F_a}, even projections #{\pi_a : F_a \to V_a} with
+  #{\pi_a \circ \iota_a = \grip/id_{V_a}}, and idempotents
+  #{e_a = \iota_a \circ \pi_a \in \operatorname{End}_k(F_a)}. Set
+  #{F = F_0 \oplus F_1}, #{\iota = \iota_0 \oplus \iota_1}, and
+  #{\pi = \pi_0 \oplus \pi_1}.}
+
+  \p{For (1), #{\grip/ev_V} is even because #{\alpha(v) = 0} whenever
+  #{|\alpha| \neq |v|} (so #{\grip/ev_V} maps #{(V^* \otimes_k V)_1} to #{0}
+  and #{(V^* \otimes_k V)_0} into #{k = k_0}). Define
+  #{\grip/coev_V = (\pi \otimes_k \iota^*) \circ \grip/coev_F}, where
+  #{\grip/coev_F = \grip/coev_{F_0} + \grip/coev_{F_1}} is the direct sum of
+  the finite-free coevaluations from \ref{grip-000C} on #{F_0} and #{F_1};
+  since #{\pi} and #{\iota^*} are even, #{\grip/coev_V} is even. Because
+  #{\grip/ev_V(\iota^*(\beta) \otimes v) = \beta(\iota(v)) =
+  \grip/ev_F(\beta \otimes \iota(v))}, naturality of #{\otimes_k} on even maps
+  and the finite-free snake identities of \ref{grip-000C} on #{F_0} and #{F_1}
+  yield}
+
+  ##{
+    (\grip/id_V \otimes_k \grip/ev_V) \circ (\grip/coev_V \otimes_k \grip/id_V)
+    = \pi \circ (\grip/id_F \otimes_k \grip/ev_F) \circ (\grip/coev_F \otimes_k \grip/id_F) \circ \iota
+    = \pi \circ \grip/id_F \circ \iota
+    = \grip/id_V,
+  }
+
+  \p{and symmetrically
+  #{(\grip/ev_V \otimes_k \grip/id_{V^*}) \circ (\grip/id_{V^*} \otimes_k \grip/coev_V) = \iota^* \circ \pi^* = (\pi \circ \iota)^* = \grip/id_{V^*}}.
+  Under the canonical isomorphism #{V \otimes_k V^* \xrightarrow{\sim}
+  \operatorname{End}_k(V)}, #{\grip/coev_V(1_k)} maps to
+  #{\pi \circ \grip/id_F \circ \iota = \grip/id_V}, confirming independence of
+  the chosen splitting #{(F, \iota, \pi)}.}
+
+  \p{For (2), naturality of the Koszul symmetry #{\grip/swap} on even maps
+  gives}
+
+  ##{
+    \grip/ev_V \circ \grip/swap_{V, V^*} \circ \grip/coev_V(1_k)
+    = \grip/ev_F \circ \grip/swap_{F, F^*} \circ (e \otimes_k \grip/id_{F^*}) \circ \grip/coev_F(1_k).
+  }
+
+  \p{Splitting into the even summand #{F_0} (where #{\grip/swap_{F_0, F_0^*}}
+  has sign #{+1}) and the odd summand #{F_1} (where #{\grip/swap_{F_1, F_1^*}}
+  carries Koszul sign #{-1}, as in \ref{grip-0022} (3)) yields
+  #{\grip/tr(e_0) - \grip/tr(e_1)}. When #{V} is finite free, taking
+  #{F = V} and #{e_a = \grip/id_{V_a}} gives
+  #{(\operatorname{rank}_k V_0 - \operatorname{rank}_k V_1)\cdot 1_k = \grip/sdim(V)\cdot 1_k}.}
+}

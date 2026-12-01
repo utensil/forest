@@ -1,0 +1,56 @@
+\import{grip-macros}
+\import{grip-0002}
+\meta{agent-authored}{true}
+\tag{math}
+\tag{grip}
+\taxon{Notation}
+\title{Cups and caps}
+\date{2026-12-01}
+
+\p{By \ref{grip-003I}, every dualizable wire #{V} (in particular, every finite
+free or finitely generated projective super module over #{k}) carries
+turn-back generators drawn with the same parity as #{V}:}
+
+\ul{
+  \li{\strong{Coevaluation arch.} Reading top to bottom,
+  #{\grip/coev_V : k \to V \otimes V^*} is drawn as an upper arch opening
+  downward, creating a wire #{V} on the left and #{V^*} on the right from empty
+  space.}
+  \li{\strong{Evaluation turn-back.} Reading top to bottom,
+  #{\grip/ev_V : V^* \otimes V \to k} is drawn as a lower turn-back opening
+  upward, closing #{V^*} on the left and #{V} on the right into empty space.}
+}
+
+\p{Turn-backs are permitted only on wires whose object has a dual in the active
+semantic category (for instance, infinite-dimensional Hilbert spaces and Markov
+categories omit them, by \ref{grip-000F} and \ref{grip-002W}). On any
+dualizable wire #{V}, the snake rule straightens an arch followed by a
+turn-back with scalar #{1}, shown below for an odd wire #{V} (reading
+#{(\grip/id_V \otimes \grip/ev_V) \circ (\grip/coev_V \otimes \grip/id_V) = \grip/id_V}
+top to bottom):}
+
+\grip/fig{
+  \let\w/a{\grip/wire/span{\grip/odd{wa}{V}}{1.5}{}}
+  \let\w/b{\grip/wire/span{\grip/odd{wb}{}}{1.5}{1.5}}
+  \let\w/c{\grip/wire/span{\grip/odd{wc}{V}}{}{1.5}}
+  \let\c/cap{\grip/caparch{cap}{wa}{wb}{1}{odd}}
+  \let\c/cup{\grip/cup{cup}{wb}{wc}{2}{odd}}
+  \let\w/s{\grip/odd{ws}{V}}
+  \let\fr/lhs{\grip/frame/rows{2}{\w/a#draw\w/b#draw\w/c#draw\c/cap#draw\c/cup#draw}}
+  \let\st/snk{\grip/rewrite{\fr/lhs}{snake}{1}{cap,cup}{\w/s#draw}}
+  \st/snk#draw
+}
+
+\p{Closing an empty loop on a finite free super module #{V = V_0 \oplus V_1}
+removes the loop via the composite}
+
+##{
+  \grip/ev_V \circ \grip/swap_{V, V^*} \circ \grip/coev_V(1_k)
+  = \grip/sdim(V) \cdot 1_k
+  = (\operatorname{rank}_k V_0 - \operatorname{rank}_k V_1)\cdot 1_k
+}
+
+\p{and multiplies the running scalar by #{\grip/sdim(V)\cdot 1_k}
+(\ref{grip-003I} (2)). In particular, a closed loop on a purely even free wire
+of rank #{r} contributes #{+r \cdot 1_k}, while a closed loop on a purely odd
+free wire of rank #{r} contributes #{-r \cdot 1_k}.}
