@@ -1,0 +1,66 @@
+\import{grip-macros}
+\meta{agent-authored}{true}
+\tag{math}
+\tag{grip}
+\taxon{Proposition}
+\title{Koszul crossing sign in finite free super modules}
+\date{2026-12-01}
+
+\p{\strong{Setting:} Algebraic (finite free #{\mathbb{Z}/2\mathbb{Z}}-graded
+#{k}-modules over a commutative unital ring #{k}).}
+
+\p{On finite free \vocabk{super modules}{grip-001Z} #{U = U_0 \oplus U_1} and
+#{V = V_0 \oplus V_1} over #{k}, define the Koszul symmetry
+#{\grip/swap_{U, V} : U \otimes_k V \to V \otimes_k U} on homogeneous elements
+by}
+
+##{
+  \grip/swap_{U, V}(u \otimes v) = (-1)^{|u||v|}\, v \otimes u.
+}
+
+\ol{
+  \li{With #{\grip/swap_{U, V}} as symmetry, finite free super modules with
+  even (parity-preserving) #{k}-linear maps form a
+  \vocabk{symmetric monoidal category}{grip-0008} #{\mathsf{sFreeMod}_k}:
+  #{\grip/swap_{V, U} \circ \grip/swap_{U, V} = \grip/id_{U \otimes V}} (there
+  is no braiding), and swapping two odd wires multiplies by #{-1}.}
+  \li{For any permutation #{\sigma \in S_n} acting on a tensor product
+  #{V^{(1)} \otimes_k \cdots \otimes_k V^{(n)}} of purely odd super modules
+  (#{V^{(i)}_0 = 0}), every reduced decomposition of #{\sigma} into adjacent
+  Koszul crossings produces the same isomorphism, multiplying the underlying
+  reordering of basis elements by #{\operatorname{sgn}(\sigma)}.}
+  \li{With canonical dual #{V^* = V_0^* \oplus V_1^*} and even evaluation and
+  coevaluation maps, the closed empty loop on #{V} evaluates to the
+  \vocabk{super-dimension}{grip-001Z}
+  #{\operatorname{str}(\grip/id_V) = \grip/sdim(V) \cdot 1_k = (\operatorname{rank}_k V_0 - \operatorname{rank}_k V_1) \cdot 1_k}.}
+}
+
+\proof{
+  \p{For (1), #{\grip/swap_{U, V}} is clearly parity-preserving since
+  #{|v| + |u| = |u| + |v| \bmod 2}. Applying #{\grip/swap_{V, U}} after
+  #{\grip/swap_{U, V}} multiplies by #{(-1)^{|u||v| + |v||u|} = (-1)^{2|u||v|} = 1}.
+  Naturality holds for even maps #{f : U \to U'} and #{g : V \to V'} because
+  #{|f(u)| = |u|} and #{|g(v)| = |v|}, and the hexagon identity holds because
+  #{(-1)^{|u|(|v| + |w|)} = (-1)^{|u||v|} (-1)^{|u||w|}}. When #{|u| = |v| = 1},
+  #{\grip/swap_{U, V}(u \otimes v) = -v \otimes u}.}
+
+  \p{For (2), because #{\grip/swap} makes #{\mathsf{sFreeMod}_k} a symmetric
+  monoidal category, any two decompositions of #{\sigma \in S_n} into adjacent
+  transpositions yield the same morphism; each adjacent transposition swaps two
+  odd factors and contributes a factor of #{-1}, so the total sign is
+  #{(-1)^{\ell(\sigma)} = \operatorname{sgn}(\sigma)}.}
+
+  \p{For (3), fix homogeneous bases #{(e_a)_{a=1}^p} of #{V_0} and
+  #{(f_b)_{b=1}^q} of #{V_1} with dual bases #{(e^a)} of #{V_0^*} and
+  #{(f^b)} of #{V_1^*}. The categorical loop
+  #{\grip/ev_V \circ \grip/swap_{V, V^*} \circ \grip/coev_V(1)} sends}
+
+  ##{
+    1 \longmapsto \sum_{a=1}^p e_a \otimes e^a + \sum_{b=1}^q f_b \otimes f^b
+      \longmapsto \sum_{a=1}^p e^a \otimes e_a - \sum_{b=1}^q f^b \otimes f_b
+      \longmapsto (p - q)\cdot 1_k,
+  }
+
+  \p{because #{|e_a| = |e^a| = 0} gives sign #{+1} while #{|f_b| = |f^b| = 1}
+  gives Koszul sign #{-1}.}
+}

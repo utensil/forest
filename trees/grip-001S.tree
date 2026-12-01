@@ -1,0 +1,56 @@
+\import{grip-macros}
+\meta{agent-authored}{true}
+\tag{math}
+\tag{grip}
+\taxon{Proposition}
+\title{The logarithm keeps connected graphs}
+\date{2026-12-01}
+
+\p{\strong{Setting:} Algebraic (commutative unital #{\mathbb{Q}}-algebra #{k};
+formal power series in #{\lambda}).}
+
+\p{Under the hypotheses of \ref{grip-001Q}, the formal logarithm of the
+perturbative partition function #{Z(\lambda) = 1 + \sum_{n \ge 1} a_n \lambda^n}
+sums exclusively over isomorphism classes of \vocabk{connected}{grip-001N}
+\vocabk{Feynman graphs}{grip-001N}:}
+
+##{
+  \log Z(\lambda)
+  = \sum_{[\Gamma]\text{ connected}}
+    \frac{(-\lambda)^{|V_{\Gamma}|}}{|\operatorname{Aut}(\Gamma)|}\, W(\Gamma)
+}
+
+\p{(\citet{Section 2.10, Proposition 2.20}{polyak2005feynman}).}
+
+\proof{
+  \p{Let #{C(\lambda) = \sum_{[\gamma]\text{ connected}} \frac{(-\lambda)^{|V_{\gamma}|}}{|\operatorname{Aut}(\gamma)|}\, W(\gamma)}
+  be the formal power series of connected graphs (which has zero constant term
+  because every connected graph has #{|V_{\gamma}| \ge 1}). Expanding
+  #{\exp(C(\lambda))} by the multinomial theorem over finite collections of
+  connected components gives}
+
+  ##{
+    \exp\bigl(C(\lambda)\bigr)
+    = \sum_{\{m_{\gamma}\}} \prod_{[\gamma]}
+      \frac{1}{m_{\gamma}!}
+      \left(\frac{(-\lambda)^{|V_{\gamma}|}}{|\operatorname{Aut}(\gamma)|}\, W(\gamma)\right)^{m_{\gamma}},
+  }
+
+  \p{summed over all finitely supported multiplicity functions
+  #{m_{\gamma} \in \mathbb{N}} on isomorphism classes #{[\gamma]} of connected
+  graphs.}
+
+  \p{Every finite Feynman graph #{\Gamma} decomposes uniquely (up to
+  isomorphism) into a disjoint union #{\bigsqcup_{[\gamma]} \gamma^{\sqcup m_{\gamma}}}
+  of connected components. Because the tensor contraction is multiplicative over
+  disjoint unions (#{W(\Gamma) = \prod_{[\gamma]} W(\gamma)^{m_{\gamma}}}),
+  the vertex counts add (#{|V_{\Gamma}| = \sum_{[\gamma]} m_{\gamma}|V_{\gamma}|}),
+  and any automorphism of #{\Gamma} permutes the #{m_{\gamma}} isomorphic
+  copies of #{\gamma} and acts within each copy, so
+  #{\operatorname{Aut}(\Gamma) \cong \prod_{[\gamma]} (S_{m_{\gamma}} \ltimes \operatorname{Aut}(\gamma)^{m_{\gamma}})}
+  has order #{\prod_{[\gamma]} m_{\gamma}!\, |\operatorname{Aut}(\gamma)|^{m_{\gamma}}}.
+  Each term in #{\exp(C(\lambda))} therefore equals
+  #{\frac{(-\lambda)^{|V_{\Gamma}|}}{|\operatorname{Aut}(\Gamma)|}\, W(\Gamma)}.
+  Thus #{\exp(C(\lambda)) = Z(\lambda)} in #{k[{[\lambda]}]}, and applying the
+  formal inverse #{\log} yields #{\log Z(\lambda) = C(\lambda)}.}
+}

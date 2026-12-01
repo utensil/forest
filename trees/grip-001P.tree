@@ -1,0 +1,71 @@
+\import{grip-macros}
+\meta{agent-authored}{true}
+\tag{math}
+\tag{grip}
+\taxon{Proposition}
+\title{Wick's theorem over a commutative ring}
+\date{2026-12-01}
+
+\p{\strong{Setting:} Algebraic (commutative unital ring #{k}), with a real
+Gaussian-integral specialization over #{k = \mathbb{R}}.}
+
+\p{Let #{V} be a #{k}-module with symmetric \vocabk{covariance pairing}{grip-001M}
+#{K : V^* \times V^* \to k} and associated \vocabk{Gaussian expectation}{grip-001M}
+#{\langle \cdot \rangle_K : \operatorname{Sym}(V^*) \to k}. For any linear
+forms #{\ell_1, \dots, \ell_r \in V^*}:}
+
+\ol{
+  \li{If #{r} is odd, #{\langle \ell_1 \cdots \ell_r \rangle_K = 0}.}
+  \li{If #{r = 2m} is even,
+  ##{
+    \langle \ell_1 \cdots \ell_{2m} \rangle_K
+    = \sum_{\pi \in \mathcal{M}_{2m}} \prod_{\{a, b\} \in \pi} K(\ell_a, \ell_b),
+  }
+  where #{\mathcal{M}_{2m}} is the set of all #{(2m - 1)!!} partitions of
+  #{\{1, \dots, 2m\}} into #{m} unordered pairs (\citet{Theorem 2.8}{polyak2005feynman}).}
+  \li{When #{k = \mathbb{R}}, #{V = \mathbb{R}^d}, and #{K} is the inverse of
+  a symmetric positive definite precision operator #{Q > 0},
+  #{\langle P \rangle_K = \int_{\mathbb{R}^d} P(x)\, d\mathcal{N}(0, K)(x)}
+  for every polynomial #{P \in \operatorname{Sym}(V^*)}.}
+}
+
+\proof{
+  \p{First, verify that the formula #{W_K(\ell_1 \cdots \ell_r)} defined by
+  #{0} for odd #{r} and #{\sum_{\pi \in \mathcal{M}_{2m}} \prod_{\{a,b\} \in \pi} K(\ell_a, \ell_b)}
+  for #{r = 2m} (with #{W_K(1) = 1}) is well defined on
+  #{\operatorname{Sym}(V^*)} and satisfies the defining recursion of
+  #{\langle \cdot \rangle_K}. Multilinearity in #{\ell_1, \dots, \ell_r} holds
+  because #{K} is bilinear, and symmetry under permutations of
+  #{\{1, \dots, r\}} holds because relabeling indices bijects
+  #{\mathcal{M}_{2m}} onto itself and #{K} is symmetric. For any #{r \ge 1},
+  grouping each pairing #{\pi \in \mathcal{M}_r} by the unique partner
+  #{j \in \{2, \dots, r\}} paired with #{1} gives}
+
+  ##{
+    W_K(\ell_1 \cdot \ell_2 \cdots \ell_r)
+    = \sum_{j=2}^r K(\ell_1, \ell_j)\, W_K\Bigl(\prod_{i \notin \{1, j\}} \ell_i\Bigr)
+    = W_K\bigl(\partial_{K(\ell_1, \cdot)}(\ell_2 \cdots \ell_r)\bigr),
+  }
+
+  \p{using the Leibniz rule for the derivation #{\partial_{K(\ell_1, \cdot)}}
+  (and both sides vanish when #{r} is odd). Conversely, induction on degree
+  shows that any #{k}-linear functional satisfying #{\langle 1 \rangle_K = 1}
+  and #{\langle \ell \cdot P \rangle_K = \langle \partial_{K(\ell, \cdot)} P \rangle_K}
+  is uniquely determined and equals #{W_K}, proving (1) and (2).}
+
+  \p{For (3), over #{\mathbb{R}} with #{Q = K^{-1} > 0}, let #{e_{\ell} = K\ell \in \mathbb{R}^d}
+  so #{\langle e_{\ell}, Q x \rangle = \ell(x)}. Since the Gaussian density
+  #{p(x) = (2\pi)^{-d/2}(\det Q)^{1/2} \exp(-\frac{1}{2}\langle x, Q x \rangle)}
+  decays faster than any polynomial and satisfies
+  #{\partial_{e_{\ell}} p(x) = -\ell(x)\, p(x)}, integration by parts yields}
+
+  ##{
+    \int_{\mathbb{R}^d} \ell(x)\, P(x)\, p(x)\, dx
+    = -\int_{\mathbb{R}^d} P(x)\, (\partial_{e_{\ell}} p)(x)\, dx
+    = \int_{\mathbb{R}^d} (\partial_{e_{\ell}} P)(x)\, p(x)\, dx.
+  }
+
+  \p{Since #{\partial_{e_{\ell}} \ell' = \ell'(K\ell) = K(\ell, \ell')}, the
+  Gaussian integral satisfies the exact same recursion with #{\int p(x)\, dx = 1},
+  so by uniqueness it coincides with #{\langle P \rangle_K}.}
+}

@@ -1,0 +1,108 @@
+\import{grip-macros}
+\meta{agent-authored}{true}
+\tag{math}
+\tag{grip}
+\taxon{Proposition}
+\title{Continuum Feynman graphs with a momentum cutoff}
+\date{2026-12-01}
+
+\p{\strong{Setting:} Analytic (Euclidean space #{\mathbb{R}^d} with mass
+#{m > 0}, sharp spherical momentum cutoff #{\Lambda > 0}, and bounded
+measurable spatial interaction region #{\Omega \subset \mathbb{R}^d} with
+#{\operatorname{vol}(\Omega) < \infty}).}
+
+\p{Define the momentum-cutoff Euclidean propagator on #{\mathbb{R}^d} by}
+
+##{
+  K_{\Lambda}(x - y)
+  = \int_{|p| \le \Lambda} \frac{e^{i p \cdot (x - y)}}{|p|^2 + m^2}\, \frac{d^d p}{(2\pi)^d}.
+}
+
+\ol{
+  \li{#{K_{\Lambda}} is real-valued, smooth, symmetric, positive definite,
+  and globally bounded with
+  #{|K_{\Lambda}(x - y)| \le K_{\Lambda}(0) < \infty} for all
+  #{x, y \in \mathbb{R}^d}.}
+  \li{For every finite \vocabk{Feynman graph}{grip-001N} #{\Gamma} with
+  vertices integrated over #{\Omega}, the regularized graph amplitude}
+  ##{
+    I_{\Lambda}(\Gamma)
+    = \int_{\Omega^{|V_{\Gamma}|}}
+      \left(\prod_{e \in E_{\Gamma}} K_{\Lambda}\bigl(x_{s(e)} - x_{t(e)}\bigr)\right)
+      \prod_{v \in V_{\Gamma}} dx_v
+  }
+  \p{converges absolutely, with
+  #{|I_{\Lambda}(\Gamma)| \le \operatorname{vol}(\Omega)^{|V_{\Gamma}|}\, K_{\Lambda}(0)^{|E_{\Gamma}|}},
+  and the regularized finite-order Gaussian perturbation expansion holds term
+  by term (\citet{Chapters 8 and 9}{glimm1987quantum}).}
+  \li{The one-loop tadpole value #{K_{\Lambda}(0)} evaluates explicitly in
+  dimensions #{d = 2} and #{d = 4} to}
+  ##{
+    K_{\Lambda}(0) =
+    \begin{cases}
+      \dfrac{1}{4\pi} \log\Bigl(1 + \dfrac{\Lambda^2}{m^2}\Bigr) & (d = 2), \\[2ex]
+      \dfrac{1}{16\pi^2}\Bigl(\Lambda^2 - m^2 \log\Bigl(1 + \dfrac{\Lambda^2}{m^2}\Bigr)\Bigr) & (d = 4),
+    \end{cases}
+  }
+  \p{which diverges logarithmically in #{d = 2} and quadratically in #{d = 4}
+  as #{\Lambda \to \infty}.}
+}
+
+\proof{
+  \p{For (1), the integrand #{\frac{1}{|p|^2 + m^2}} is continuous and bounded
+  above by #{m^{-2}} on the compact ball #{B_{\Lambda} = \{p \in \mathbb{R}^d : |p| \le \Lambda\}},
+  which has finite Lebesgue measure. Evenness in #{p} makes #{K_{\Lambda}}
+  real-valued and symmetric (#{K_{\Lambda}(-z) = K_{\Lambda}(z)});
+  differentiation under the integral sign on the compact domain #{B_{\Lambda}}
+  shows #{K_{\Lambda} \in C^{\infty}(\mathbb{R}^d)}; and for any finite linear
+  combination #{\sum_a c_a K_{\Lambda}(x_a - x_b) \overline{c_b} = \int_{B_{\Lambda}} |\sum_a c_a e^{i p \cdot x_a}|^2 (|p|^2 + m^2)^{-1} (2\pi)^{-d} dp \ge 0},
+  giving positive definiteness. Since #{|e^{i p \cdot (x - y)}| = 1}, the
+  triangle inequality yields}
+
+  ##{
+    |K_{\Lambda}(x - y)|
+    \le \int_{|p| \le \Lambda} \frac{1}{|p|^2 + m^2}\, \frac{d^d p}{(2\pi)^d}
+    = K_{\Lambda}(0)
+    \le \frac{\operatorname{vol}(B_{\Lambda})}{(2\pi)^d m^2}
+    < \infty.
+  }
+
+  \p{For (2), applying the uniform bound #{|K_{\Lambda}(x_{s(e)} - x_{t(e)})| \le K_{\Lambda}(0)}
+  to each of the #{|E_{\Gamma}|} edges (where #{s(e), t(e) \in V_{\Gamma}} are
+  the endpoints of #{e}, possibly equal for a self-loop) yields
+  #{\int_{\Omega^{|V_{\Gamma}|}} \prod_e |K_{\Lambda}(x_{s(e)} - x_{t(e)})|\, \prod_v dx_v \le \operatorname{vol}(\Omega)^{|V_{\Gamma}|} K_{\Lambda}(0)^{|E_{\Gamma}|} < \infty},
+  proving absolute convergence. Because the cutoff Gaussian field
+  #{\phi_{\Lambda}} on #{\Omega} has continuous bounded covariance
+  #{K_{\Lambda}}, all polynomial moments of #{\int_{\Omega} \phi_{\Lambda}(x)^n dx}
+  are finite and expand by Fubini's theorem and \ref{grip-001P} into the finite
+  graph sum of \ref{grip-001Q} at each fixed perturbation order.}
+
+  \p{For (3), passing to spherical coordinates with surface area
+  #{\operatorname{vol}(S^{d-1})} gives}
+
+  ##{
+    K_{\Lambda}(0)
+    = \frac{\operatorname{vol}(S^{d-1})}{(2\pi)^d}
+      \int_0^{\Lambda} \frac{r^{d-1}}{r^2 + m^2}\, dr.
+  }
+
+  \p{Substituting #{u = r^2} (#{du = 2r\, dr}): in #{d = 2},
+  #{\operatorname{vol}(S^1) = 2\pi}, so}
+
+  ##{
+    K_{\Lambda}(0)
+    = \frac{2\pi}{4\pi^2} \cdot \frac{1}{2} \int_0^{\Lambda^2} \frac{du}{u + m^2}
+    = \frac{1}{4\pi} \log\Bigl(1 + \frac{\Lambda^2}{m^2}\Bigr).
+  }
+
+  \p{In #{d = 4}, #{\operatorname{vol}(S^3) = 2\pi^2}, so}
+
+  ##{
+    \begin{aligned}
+      K_{\Lambda}(0)
+      &= \frac{2\pi^2}{16\pi^4} \cdot \frac{1}{2} \int_0^{\Lambda^2} \frac{u}{u + m^2}\, du
+       = \frac{1}{16\pi^2} \int_0^{\Lambda^2} \Bigl(1 - \frac{m^2}{u + m^2}\Bigr)\, du \\
+      &= \frac{1}{16\pi^2}\Bigl(\Lambda^2 - m^2 \log\Bigl(1 + \frac{\Lambda^2}{m^2}\Bigr)\Bigr).
+    \end{aligned}
+  }
+}

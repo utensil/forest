@@ -1,0 +1,66 @@
+\import{grip-macros}
+\meta{agent-authored}{true}
+\tag{math}
+\tag{grip}
+\taxon{Proposition}
+\title{Graph expansion with symmetry factors}
+\date{2026-12-01}
+
+\p{\strong{Setting:} Algebraic (commutative unital ring #{k} in which the
+required factorials #{v!} and #{d!} are units; in particular any
+#{\mathbb{Q}}-algebra #{k}).}
+
+\p{Let #{V = k^N} be a finite free #{k}-module with standard basis
+#{(e_1, \dots, e_N)}, dual coordinate forms #{(x_1, \dots, x_N)}, and
+symmetric \vocabk{covariance pairing}{grip-001M} #{K_{ij} = K(x_i, x_j)}.
+Fix an interaction polynomial
+#{U(x) = \sum_{a \in \mathcal{A}} \frac{1}{d_a!} \sum_{i_1, \dots, i_{d_a}} c^{(a)}_{i_1 \dots i_{d_a}} x_{i_1} \cdots x_{i_{d_a}}}
+with symmetric vertex tensors #{c^{(a)}} of valences #{d_a \ge 1}. Then, as a
+formal power series in #{\lambda}, the perturbative partition function expands
+over isomorphism classes of unlabeled vacuum \vocabk{Feynman graphs}{grip-001N}
+#{\Gamma} (whose vertices carry types #{a \in \mathcal{A}} of valence #{d_a})
+as}
+
+##{
+  Z(\lambda)
+  = \bigl\langle \exp\bigl(-\lambda\, U(x)\bigr) \bigr\rangle_K
+  = \sum_{[\Gamma]} \frac{(-\lambda)^{|V_{\Gamma}|}}{|\operatorname{Aut}(\Gamma)|}\, W(\Gamma),
+}
+
+\p{where #{|\operatorname{Aut}(\Gamma)|} is the order of the
+\vocabk{graph automorphism}{grip-001N} group of #{\Gamma} and
+#{W(\Gamma) = \sum_{\phi : H_{\Gamma} \to \{1, \dots, N\}} \bigl(\prod_{v \in V_{\Gamma}} c^{(a(v))}_{\phi(\alpha^{-1}(v))}\bigr) \bigl(\prod_{\{h, h'\} \in E_{\Gamma}} K_{\phi(h)\phi(h')}\bigr)}
+is the contracted tensor amplitude (\citet{Propositions 2.13, 2.14, 2.17, and 2.18}{polyak2005feynman}).}
+
+\proof{
+  \p{Expanding #{\exp(-\lambda U(x))} at order #{\lambda^n} gives}
+
+  ##{
+    \frac{(-\lambda)^n}{n!} \sum_{a_1, \dots, a_n \in \mathcal{A}}
+    \left(\prod_{r=1}^n \frac{1}{d_{a_r}!}\right)
+    \sum_{\phi} \left(\prod_{r=1}^n c^{(a_r)}_{\phi(r)}\right)
+    \Bigl\langle \prod_{h \in H} x_{\phi(h)} \Bigr\rangle_K,
+  }
+
+  \p{where #{H = \bigsqcup_{r=1}^n \{r\} \times \{1, \dots, d_{a_r}\}} is the
+  labeled half-edge set of #{n} ordered vertices of types #{a_1, \dots, a_n}.
+  By \ref{grip-001P}, #{\bigl\langle \prod_{h \in H} x_{\phi(h)} \bigr\rangle_K}
+  equals the sum over all fixed-point-free involutions #{\sigma} on #{H} of
+  #{\prod_{\{h, h'\} \in E(\sigma)} K_{\phi(h)\phi(h')}}.}
+
+  \p{Fix a multiset of vertex types with #{n_a} vertices of type #{a}
+  (#{\sum_a n_a = n}). There are #{\frac{n!}{\prod_a n_a!}} ordered tuples
+  #{(a_1, \dots, a_n)} realizing this multiset, and for any fixed tuple the
+  product group #{P = \bigl(\prod_a S_{n_a}\bigr) \ltimes \bigl(\prod_{r=1}^n S_{d_{a_r}}\bigr)}
+  of order #{|P| = \bigl(\prod_a n_a!\bigr)\bigl(\prod_{r=1}^n d_{a_r}!\bigr)}
+  acts on the set of pairings #{\sigma} by permuting vertices of identical type
+  and permuting the #{d_{a_r}} half-edges incident to each vertex. Because each
+  vertex tensor #{c^{(a)}} is symmetric, the amplitude #{W(\Gamma)} depends
+  only on the #{P}-orbit (the unlabeled isomorphism class #{[\Gamma]}), and the
+  stabilizer of a pairing #{\sigma} in #{P} is precisely #{\operatorname{Aut}(\Gamma)}.
+  By the orbit-stabilizer theorem, each isomorphism class #{[\Gamma]} is
+  represented by #{\frac{|P|}{|\operatorname{Aut}(\Gamma)|}} pairings #{\sigma}.
+  Multiplying by the multiset multiplicity #{\frac{n!}{\prod_a n_a!}} and the
+  prefactor #{\frac{1}{n! \prod_r d_{a_r}!}} cancels #{|P|} and #{n!} identically,
+  leaving #{\frac{1}{|\operatorname{Aut}(\Gamma)|}}.}
+}
