@@ -1,0 +1,88 @@
+\import{grip-macros}
+\meta{agent-authored}{true}
+\tag{math}
+\tag{grip}
+\taxon{Proposition}
+\title{Fourier exchange of copy and addition spiders}
+\date{2026-12-01}
+
+\p{\strong{Setting:} Algebraic (commutative unital ring #{k} with period
+#{n \ge 1}, #{n \in k^{\times}}, and a principal #{n}-th root of unity
+#{\omega \in k} satisfying #{\omega^n = 1} and
+#{\sum_{j=0}^{n-1} \omega^{jr} = 0} for all #{1 \le r < n}).}
+
+\p{On #{k^n} with the \vocabk{discrete Fourier box}{grip-002C}
+#{(Fa)_j = \sum_{m=0}^{n-1} \omega^{jm} a_m}, the pointwise product
+#{\delta^2_1(u \otimes v) = u \odot v}, and the
+\vocabk{cyclic addition spider}{grip-002C} #{\mu(a \otimes b) = a * b}
+(the ring-level Fourier duality behind
+\citet{Sections 2.2.3 and 3.2.3}{coecke2011interacting} and
+\citet{Sections 4.4-4.5}{vandewetering2020zx}):}
+
+\ol{
+  \li{#{F} is invertible over #{k}, with inverse
+  #{(F^{-1} v)_m = n^{-1} \sum_{j=0}^{n-1} \omega^{-jm} v_j}.}
+  \li{#{F} converts cyclic convolution into pointwise multiplication with
+  scalar #{1}:
+  ##{
+    F(a * b) = (Fa) \odot (Fb),
+    \qquad\text{i.e.}\qquad
+    F \circ \mu = \delta^2_1 \circ (F \otimes F).
+  }}
+  \li{#{F} converts pointwise multiplication into cyclic convolution with
+  running scalar #{n}:
+  ##{
+    (Fu) * (Fv) = n\, F(u \odot v),
+    \qquad\text{i.e.}\qquad
+    \mu \circ (F \otimes F) = n\, F \circ \delta^2_1.
+  }}
+}
+
+\proof{
+  \p{First observe that for any integer #{t}, the principal-root hypothesis
+  gives the orthogonality identity
+  #{\sum_{j=0}^{n-1} \omega^{jt} = n\, \delta_{t \equiv 0 \bmod n}}: if
+  #{t \equiv 0 \bmod n} then #{\omega^{jt} = 1} for all #{j}, while if
+  #{t \equiv r \bmod n} with #{1 \le r < n} then the sum vanishes by definition.}
+
+  \p{For (1), define #{\widetilde{F} : k^n \to k^n} by
+  #{(\widetilde{F} v)_m = n^{-1} \sum_{j=0}^{n-1} \omega^{-jm} v_j}. Then for
+  every #{a \in k^n} and #{m \in \{0, \dots, n - 1\}},}
+
+  ##{
+    (\widetilde{F} F a)_m
+    = n^{-1} \sum_{r=0}^{n-1} \Bigl(\sum_{j=0}^{n-1} \omega^{j(r - m)}\Bigr) a_r
+    = n^{-1} \sum_{r=0}^{n-1} n\, \delta_{r, m}\, a_r
+    = a_m,
+  }
+
+  \p{and the same calculation gives #{(F \widetilde{F} v)_j = v_j}, so
+  #{\widetilde{F} = F^{-1}}.}
+
+  \p{For (2), for every #{j \in \{0, \dots, n - 1\}}, substituting
+  #{r \equiv s + t \bmod n} and using #{\omega^n = 1} yields}
+
+  ##{
+    \begin{aligned}
+      \bigl(F(a * b)\bigr)_j
+      &= \sum_{r=0}^{n-1} \omega^{jr} \sum_{s=0}^{n-1} a_s\, b_{r - s \bmod n} \\
+      &= \sum_{s=0}^{n-1} \sum_{t=0}^{n-1} \omega^{j(s + t)}\, a_s b_t
+       = (Fa)_j\, (Fb)_j
+       = \bigl((Fa) \odot (Fb)\bigr)_j.
+    \end{aligned}
+  }
+
+  \p{For (3), for every #{r \in \{0, \dots, n - 1\}}, expanding #{Fu} and
+  #{Fv} and applying orthogonality to the sum over #{s} gives}
+
+  ##{
+    \begin{aligned}
+      \bigl((Fu) * (Fv)\bigr)_r
+      &= \sum_{s=0}^{n-1} (Fu)_s\, (Fv)_{r - s \bmod n} \\
+      &= \sum_{p=0}^{n-1} \sum_{q=0}^{n-1} \omega^{rq} u_p v_q
+         \sum_{s=0}^{n-1} \omega^{s(p - q)} \\
+      &= \sum_{p=0}^{n-1} n\, \omega^{rp} u_p v_p
+       = n\, \bigl(F(u \odot v)\bigr)_r.
+    \end{aligned}
+  }
+}

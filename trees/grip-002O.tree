@@ -1,0 +1,81 @@
+\import{grip-macros}
+\meta{agent-authored}{true}
+\tag{math}
+\tag{grip}
+\taxon{Proposition}
+\title{Ising partition function as a tensor network and transfer trace}
+\date{2026-12-01}
+
+\p{\strong{Setting:} Algebraic (finite multigraph over a commutative unital
+ring #{k}, with spin set #{\{-1, +1\}}).}
+
+\p{Let #{\Gamma = (V_{\Gamma}, E_{\Gamma}, s, t)} be a finite multigraph.
+Assign to each edge #{e \in E_{\Gamma}} a #{2 \times 2} bond matrix
+#{B_e : \{-1, +1\}^2 \to k} and to each vertex #{v \in V_{\Gamma}} a site
+weight vector #{h_v : \{-1, +1\} \to k}, and define the Ising partition
+function}
+
+##{
+  Z_{\Gamma}
+  = \sum_{\sigma : V_{\Gamma} \to \{-1, +1\}}
+    \left(\prod_{v \in V_{\Gamma}} h_v\bigl(\sigma(v)\bigr)\right)
+    \left(\prod_{e \in E_{\Gamma}} B_e\bigl(\sigma(s(e)), \sigma(t(e))\bigr)\right)
+  \in k.
+}
+
+\p{Then (ring-level formulation of
+\citet{Section 1.3}{bridgeman2017handwaving} and
+\citet{Section 4.1}{orus2014practical}):}
+
+\ol{
+  \li{\strong{Vertex-copy tensor network.} Subdivide each edge #{e} into two
+  half-edges incident to a 2-valent bond tensor #{B_e} and place at each vertex
+  #{v} of degree #{d_v} the weighted copy tensor
+  #{\Delta^{(v)}_{s_1, \dots, s_{d_v}} = h_v(s_1)} if
+  #{s_1 = \dots = s_{d_v}} and #{0} otherwise (with #{\Delta^{(v)} = h_v(+1) + h_v(-1)}
+  when #{d_v = 0}). The \vocabk{contraction}{grip-002M} of this closed
+  \vocabk{tensor network}{grip-002M} equals #{Z_{\Gamma}} identically.}
+  \li{\strong{Row transfer matrix on a torus.} On the periodic #{N \times M}
+  square torus #{\mathbb{Z}/N\mathbb{Z} \times \mathbb{Z}/M\mathbb{Z}}
+  (#{N, M \ge 1}) with uniform horizontal bond matrix #{B_{\mathrm{h}}},
+  vertical bond matrix #{B_{\mathrm{v}}}, and uniform site weight #{h}, let
+  #{T} be the #{2^M \times 2^M} row \vocabk{transfer matrix}{grip-002M} with
+  entries indexed by row configurations #{\tau, \tau' \in \{-1, +1\}^M}:
+  ##{
+    T_{\tau, \tau'}
+    = \left(\prod_{j=1}^M h(\tau_j)\, B_{\mathrm{h}}(\tau_j, \tau_{j+1})\right)
+      \left(\prod_{j=1}^M B_{\mathrm{v}}(\tau_j, \tau'_j)\right)
+  }
+  (with #{\tau_{M+1} = \tau_1}). Then
+  ##{
+    Z_{N, M} = \grip/tr(T^N).
+  }}
+}
+
+\proof{
+  \p{For (1), each half-edge incident to vertex #{v} carries an index
+  #{s_h \in \{-1, +1\}}. In the network contraction, #{\Delta^{(v)}} vanishes
+  unless all half-edges incident to #{v} take a common spin value
+  #{\sigma(v) \in \{-1, +1\}}, in which case #{\Delta^{(v)}} contributes
+  #{h_v(\sigma(v))}. Every surviving assignment of half-edge indices therefore
+  corresponds bijectively to a spin configuration
+  #{\sigma : V_{\Gamma} \to \{-1, +1\}}, with each bond tensor #{B_e}
+  evaluating to #{B_e(\sigma(s(e)), \sigma(t(e)))}. Summing over all surviving
+  assignments reproduces #{Z_{\Gamma}} term by term.}
+
+  \p{For (2), write a spin configuration on
+  #{\mathbb{Z}/N\mathbb{Z} \times \mathbb{Z}/M\mathbb{Z}} as an #{N}-tuple of
+  row configurations #{(\tau^{(0)}, \dots, \tau^{(N-1)})} with
+  #{\tau^{(N)} = \tau^{(0)}}. Grouping the horizontal bonds and site weights of
+  row #{r} together with the vertical bonds between row #{r} and row #{r + 1}
+  gives the factor #{T_{\tau^{(r)}, \tau^{(r+1)}}}. Summing over
+  #{\tau^{(0)}, \dots, \tau^{(N-1)} \in \{-1, +1\}^M} yields}
+
+  ##{
+    Z_{N, M}
+    = \sum_{\tau^{(0)}, \dots, \tau^{(N-1)}}
+      \prod_{r=0}^{N-1} T_{\tau^{(r)}, \tau^{(r+1)}}
+    = \sum_{\tau^{(0)}} (T^N)_{\tau^{(0)}, \tau^{(0)}}
+    = \grip/tr(T^N).
+  }
+}

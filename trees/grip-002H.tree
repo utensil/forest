@@ -1,0 +1,57 @@
+\import{grip-macros}
+\meta{agent-authored}{true}
+\tag{math}
+\tag{grip}
+\taxon{Example}
+\title{CNOT, Bell-state preparation, and teleportation in ZX}
+\date{2026-12-01}
+
+\p{\strong{Setting:} Algebraic over #{\mathbb{C}} on qubit registers
+#{(\mathbb{C}^2)^{\otimes m}} with exact running scalars (see
+\citet{Sections 3.2.1 and 3.3.1}{coecke2011interacting}, and
+\citet{Sections 2.1 and 5}{vandewetering2020zx}).}
+
+\p{Join a 1-to-2 [Z spider](grip-002C) #{Z^1_2(0)} on the control qubit to a
+2-to-1 [X spider](grip-002C) #{X^2_1(0)} on the target qubit. On computational
+basis vectors #{|x, y\rangle} (#{x, y \in \{0, 1\}}), using
+#{\langle + | z \rangle = 1/\sqrt{2}} and
+#{\langle - | z \rangle = (-1)^z/\sqrt{2}},}
+
+##{
+  \begin{aligned}
+    \langle a, b \mid \bigl(\grip/id \otimes X^2_1(0)\bigr)
+      \bigl(Z^1_2(0) \otimes \grip/id\bigr) \mid x, y \rangle
+    &= \delta_{a, x}\, \frac{1 + (-1)^{b + x + y}}{2\sqrt{2}} \\
+    &= \frac{1}{\sqrt{2}}\, \delta_{a, x}\, \delta_{b, x \oplus y},
+  \end{aligned}
+}
+
+\p{where #{x \oplus y} is addition modulo #{2}. Hence the unitary controlled-NOT
+operator is realized with exact running scalar #{\sqrt{2}}:}
+
+##{
+  \operatorname{CNOT}
+  = \sqrt{2}\, \bigl(\grip/id \otimes X^2_1(0)\bigr)
+    \circ \bigl(Z^1_2(0) \otimes \grip/id\bigr).
+}
+
+\p{To prepare the normalized Bell state
+#{|\Phi^+\rangle = \frac{1}{\sqrt{2}}(|00\rangle + |11\rangle)}, note from
+\ref{grip-002D} that #{|+\rangle \otimes |0\rangle = \frac{1}{2}\, Z^0_1(0) \otimes X^0_1(0)}.
+Applying #{\operatorname{CNOT}} and fusing both same-color pairs by
+\ref{grip-002E} (#{Z^1_2(0) \circ Z^0_1(0) = Z^0_2(0)} and
+#{X^2_1(0) \circ (\grip/id \otimes X^0_1(0)) = X^1_1(0) = \grip/id}) gives}
+
+##{
+  \operatorname{CNOT}\bigl(|+\rangle \otimes |0\rangle\bigr)
+  = \frac{\sqrt{2}}{2}\, Z^0_2(0)
+  = \frac{1}{\sqrt{2}}\bigl(|00\rangle + |11\rangle\bigr)
+  = |\Phi^+\rangle.
+}
+
+\p{Because #{Z^0_2(0) = |00\rangle + |11\rangle} is the unnormalized cup of
+\ref{grip-000E} and #{Z^2_0(0) = \langle 00| + \langle 11|} is the matching
+cap, inserting a Pauli correction spider #{Z^1_1(\pi)} or #{X^1_1(\pi)} in
+quantum teleportation fuses across the bent wire by \ref{grip-002E} and
+straightens to the identity map with running scalar #{\frac{1}{2}}, matching
+the snake reduction of \ref{grip-000E} for #{d = 2}.}

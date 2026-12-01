@@ -1,0 +1,49 @@
+\import{grip-macros}
+\meta{agent-authored}{true}
+\tag{math}
+\tag{grip}
+\taxon{Example}
+\title{Exact decimation of a 4-site periodic Ising chain}
+\date{2026-12-01}
+
+\p{\strong{Setting:} Algebraic over any commutative unital ring #{k} (with
+parameters #{a, t \in k}), specializing to #{k = \mathbb{R}} with
+#{a = \cosh(\beta J)} and #{t = \tanh(\beta J)} (applying \ref{grip-002P} and
+\citek{kadanoff1966scaling}).}
+
+\p{Consider a periodic 4-site chain with uniform bond weight
+#{B_{a, t}(s, s') = a(1 + t\, s s')}. Two iterated applications of
+\ref{grip-002P} reduce the 4-site chain to 2 sites and then to a single
+self-loop:}
+
+\ol{
+  \li{\strong{Step 1 (#{4 \to 2} sites):} Decimating the two even sites
+  extracts the scalar #{(2a^2)^2 = 4a^4} and squares #{t} to #{t^2}, giving
+  #{Z_4(a, t) = 4a^4\, Z_2(1, t^2)}.}
+  \li{\strong{Step 2 (#{2 \to 1} site):} Decimating one of the two remaining
+  sites extracts a further scalar #{2} and squares #{t^2} to #{t^4}, leaving
+  the single-site trace
+  #{Z_1(1, t^4) = \sum_{s_1 \in \{-1, +1\}} (1 + t^4 s_1^2) = 2(1 + t^4)}.}
+}
+
+\p{Multiplying the accumulated running scalars gives the exact closed form}
+
+##{
+  Z_4(a, t)
+  = 4a^4 \cdot 2 \cdot 2(1 + t^4)
+  = 16 a^4 (1 + t^4).
+}
+
+\p{Over #{k = \mathbb{R}} with #{a = \cosh(\beta J)} and
+#{t = \tanh(\beta J)}, expanding
+#{16\bigl(\cosh^4(\beta J) + \sinh^4(\beta J)\bigr)} directly in exponentials
+gives}
+
+##{
+  Z_4(\beta J)
+  = 2\bigl(e^{4\beta J} + e^{-4\beta J}\bigr) + 12,
+}
+
+\p{matching the direct enumeration of all #{2^4 = 16} spin configurations:
+2 aligned states with energy #{-4J}, 2 alternating states with energy #{+4J},
+and 12 configurations with two satisfied and two unsatisfied bonds (energy #{0}).}

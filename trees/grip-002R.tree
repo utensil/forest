@@ -1,0 +1,66 @@
+\import{grip-macros}
+\meta{agent-authored}{true}
+\tag{math}
+\tag{grip}
+\taxon{Proposition}
+\title{Thermodynamic free energy from the transfer matrix}
+\date{2026-12-01}
+
+\p{\strong{Setting:} Analytic (real Ising model on the periodic #{N \times M}
+square torus with fixed strip width #{M \ge 1}, taking #{N \to \infty}).}
+
+\p{Let the horizontal bond weights #{B_{\mathrm{h}}(s, s') > 0}, vertical bond
+weights #{B_{\mathrm{v}}(s, s') > 0}, and site weights #{h(s) > 0} be strictly
+positive real numbers for all #{s, s' \in \{-1, +1\}}. Let #{T} be the
+#{2^M \times 2^M} row \vocabk{transfer matrix}{grip-002M} of \ref{grip-002O}
+(2). Then #{T} has a unique strictly positive simple leading eigenvalue
+#{\lambda_{\max}(T) > 0} exceeding the modulus of every other eigenvalue, and
+the thermodynamic free-energy density converges as #{N \to \infty} to}
+
+##{
+  \lim_{N \to \infty} \frac{1}{NM} \log Z_{N, M}
+  = \frac{1}{M} \log \lambda_{\max}(T)
+}
+
+\p{(applying Perron's theorem, \citet{Chapter 8, Section 8.2}{horn2013matrix}).}
+
+\proof{
+  \p{Because #{h(s) > 0}, #{B_{\mathrm{h}}(s, s') > 0}, and
+  #{B_{\mathrm{v}}(s, s') > 0} for every #{s, s' \in \{-1, +1\}}, every entry
+  of the #{2^M \times 2^M} matrix #{T} is strictly positive. By Perron's
+  theorem for strictly positive matrices
+  (\citet{Chapter 8, Section 8.2}{horn2013matrix}), #{T} possesses a unique
+  algebraically simple positive eigenvalue #{\lambda_{\max} = \lambda_{\max}(T) > 0}
+  strictly larger than #{|\lambda|} for every other eigenvalue #{\lambda} of
+  #{T}, together with strictly positive right and left eigenvectors
+  #{v, w \in \mathbb{R}^{2^M}} normalized by #{w^T v = 1}, such that}
+
+  ##{
+    \lim_{N \to \infty} \lambda_{\max}^{-N}\, T^N = v w^T
+  }
+
+  \p{entrywise.}
+
+  \p{By \ref{grip-002O} (2), #{Z_{N, M} = \grip/tr(T^N) > 0}. Since the trace
+  is continuous on #{2^M \times 2^M} real matrices,}
+
+  ##{
+    \lim_{N \to \infty} \frac{Z_{N, M}}{\lambda_{\max}^N}
+    = \lim_{N \to \infty} \grip/tr\bigl(\lambda_{\max}^{-N} T^N\bigr)
+    = \grip/tr(v w^T)
+    = w^T v
+    = 1.
+  }
+
+  \p{Taking logarithms and dividing by #{NM} gives}
+
+  ##{
+    \frac{1}{NM} \log Z_{N, M}
+    = \frac{1}{M} \log \lambda_{\max}
+      + \frac{1}{NM} \log\Bigl(\frac{Z_{N, M}}{\lambda_{\max}^N}\Bigr).
+  }
+
+  \p{Because #{\log(Z_{N, M}/\lambda_{\max}^N) \to \log 1 = 0} as
+  #{N \to \infty} while #{M} is fixed, the second term vanishes in the limit,
+  yielding #{\lim_{N \to \infty} \frac{1}{NM} \log Z_{N, M} = \frac{1}{M} \log \lambda_{\max}(T)}.}
+}
