@@ -1,0 +1,79 @@
+\import{grip-macros}
+\meta{agent-authored}{true}
+\tag{math}
+\tag{grip}
+\taxon{Proposition}
+\title{Gaussian elimination is composition in two languages}
+\date{2026-12-01}
+
+\p{\strong{Setting:} Algebraic (commutative unital ring #{k} with
+#{2 \in k^{\times}}, finite free #{k}-modules #{X, Y}), and real analytic
+(finite-dimensional Euclidean spaces #{X, Y} over #{\mathbb{R}} with positive
+definite quadratic form).}
+
+\p{Let #{Q : X \oplus Y \to (X \oplus Y)^*} be a symmetric bilinear form with
+block decomposition}
+
+##{
+  Q = \begin{pmatrix} A & B \\ B^* & C \end{pmatrix}
+}
+
+\p{(as in \ref{grip-0005}) such that the interior block #{C : Y \to Y^*} is
+invertible over #{k}. Define the harmonic extension map
+#{y_*(x) = -C^{-1} B^* x} and the Schur complement
+#{S = A - B C^{-1} B^* : X \to X^*} (connecting
+\citet{Sections 3.2 and 3.3}{baez2018compositional},
+\citet{Section 2, Lemma 2.1}{dorfler2011kron}, and
+\citet{Section 6, Example 11.8}{fritz2020synthetic}). Then:}
+
+\ol{
+  \li{\strong{Algebraic identity.} For all #{x \in X} and #{y \in Y}, the
+  quadratic form splits as
+  ##{
+    \frac{1}{2}\langle (x, y), Q(x, y) \rangle
+    = \frac{1}{2}\langle x, S x \rangle
+      + \frac{1}{2}\langle y - y_*(x), C(y - y_*(x)) \rangle.
+  }
+  Hence eliminating #{y} by the circuit equilibrium condition #{B^* x + C y = 0}
+  (as in \ref{grip-0015}) produces the exact same reduced quadratic form #{S} as
+  completing the square in the Gaussian exponent of \ref{grip-001F}.}
+  \li{\strong{Real positive definite specialization.} Over #{k = \mathbb{R}}
+  with #{Q > 0}, both the minimum-power circuit elimination of \ref{grip-0016}
+  (minimizing #{\frac{1}{2}\langle (x, y), Q(x, y) \rangle} over #{y \in Y})
+  and the Gaussian marginalization of \ref{grip-001F} (integrating out #{y}
+  from the density #{\mathcal{N}(0, Q^{-1})}) yield the identical symmetric
+  positive definite precision operator #{S = A - B C^{-1} B^{\dagger}} on #{X}.}
+}
+
+\proof{
+  \p{For (1), expanding the right-hand side with #{y_*(x) = -C^{-1} B^* x} and
+  using symmetry of #{A} and #{C} gives}
+
+  ##{
+    \begin{aligned}
+      &\langle x, (A - B C^{-1} B^*) x \rangle
+        + \langle y + C^{-1} B^* x, C(y + C^{-1} B^* x) \rangle \\
+      &\quad = \langle x, A x \rangle - \langle x, B C^{-1} B^* x \rangle
+        + \langle y, C y \rangle + 2\langle x, B y \rangle
+        + \langle x, B C^{-1} B^* x \rangle \\
+      &\quad = \langle (x, y), Q(x, y) \rangle.
+    \end{aligned}
+  }
+
+  \p{Dividing by #{2 \in k^{\times}} establishes the splitting. At the circuit
+  equilibrium #{B^* x + C y = 0} (#{y = y_*(x)}), the second term vanishes,
+  leaving #{\frac{1}{2}\langle x, S x \rangle}, which is the exact Schur
+  complement of \ref{grip-0015} and \ref{grip-001F}.}
+
+  \p{For (2), when #{k = \mathbb{R}} and #{Q > 0}, the Euclidean pairing
+  identifies #{B^*} with #{B^{\dagger}}. Restricting #{Q} to #{(0, y)} gives
+  #{C > 0}, and evaluating at #{(x, y_*(x))} gives
+  #{\langle x, S x \rangle = \langle (x, y_*(x)), Q(x, y_*(x)) \rangle > 0}
+  for #{x \neq 0}, so #{S > 0}. Hence
+  #{\frac{1}{2}\langle y - y_*(x), C(y - y_*(x)) \rangle \ge 0} with equality
+  if and only if #{y = y_*(x)}, proving that #{S} is the minimum power form of
+  \ref{grip-0016}; integrating
+  #{\exp(-\frac{1}{2}\langle y - y_*(x), C(y - y_*(x)) \rangle)} over
+  #{y \in Y} yields a constant independent of #{x}, so the marginal law on
+  #{X} has precision operator #{S} by \ref{grip-001F}.}
+}

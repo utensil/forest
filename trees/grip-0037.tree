@@ -1,0 +1,73 @@
+\import{grip-macros}
+\meta{agent-authored}{true}
+\tag{math}
+\tag{grip}
+\taxon{Proposition}
+\title{Normalized kernels cannot detect closed-wire determinants}
+\date{2026-12-01}
+
+\p{\strong{Setting:} Analytic (finite-dimensional Euclidean spaces
+#{X = \mathbb{R}^p} and #{Y = \mathbb{R}^q} with #{p, q \ge 1} over #{\mathbb{R}}).}
+
+\p{Let #{A : X \to X} be symmetric positive definite, and let
+#{C_1, C_2 : Y \to Y} be two symmetric positive definite operators with
+#{\det C_1 \neq \det C_2}. Form the two block-diagonal precision operators
+#{Q_1 = A \oplus C_1} and #{Q_2 = A \oplus C_2} (zero cross block #{B = 0}) on
+#{X \oplus Y} (contrasting normalized kernels in
+\citet{Section 6}{fritz2020synthetic} and unnormalized circuit elimination in
+\citet{Section 5.4}{baez2018compositional}). Then:}
+
+\ol{
+  \li{\strong{Identical normalized marginals.} Both normalized joint Gaussian
+  laws #{\mathcal{N}(0, Q_1^{-1})} and #{\mathcal{N}(0, Q_2^{-1})} induce the
+  exact same normalized marginal probability law #{\mathcal{N}(0, A^{-1})} on
+  #{X}, so deleting the interior wire #{Y} produces the same morphism in
+  #{\mathsf{Gauss}}.}
+  \li{\strong{Distinct unnormalized fiber integrals.} For every #{x \in X},
+  the unnormalized fiber integrals
+  #{Z_i(x) = \int_Y \exp\bigl(-\frac{1}{2}\langle (x, y), Q_i(x, y) \rangle\bigr)\, dy}
+  (#{i = 1, 2}) differ by the strict determinant ratio
+  ##{
+    \frac{Z_1(x)}{Z_2(x)} = \left(\frac{\det C_2}{\det C_1}\right)^{1/2} \neq 1,
+  }
+  and the total partition functions
+  #{\int_{X \oplus Y} \exp\bigl(-\frac{1}{2}\langle z, Q_i z \rangle\bigr)\, dz}
+  differ by the same ratio. Consequently, any calculus of normalized kernels
+  loses the determinant factor emitted when closing the interior wire #{Y}.}
+}
+
+\proof{
+  \p{Because #{Q_i = A \oplus C_i} has zero cross block, the Gaussian density
+  factors as}
+
+  ##{
+    \exp\Bigl(-\frac{1}{2}\langle (x, y), Q_i(x, y) \rangle\Bigr)
+    = \exp\Bigl(-\frac{1}{2}\langle x, A x \rangle\Bigr)\,
+      \exp\Bigl(-\frac{1}{2}\langle y, C_i y \rangle\Bigr).
+  }
+
+  \p{Integrating over #{y \in \mathbb{R}^q} via the standard real Gaussian
+  integral yields}
+
+  ##{
+    Z_i(x)
+    = (2\pi)^{q/2} (\det C_i)^{-1/2}\,
+      \exp\Bigl(-\frac{1}{2}\langle x, A x \rangle\Bigr).
+  }
+
+  \p{Dividing #{Z_i(x)} by its total integral over #{X} cancels the prefactor
+  #{(2\pi)^{q/2} (\det C_i)^{-1/2}} completely, leaving the identical
+  normalized marginal density}
+
+  ##{
+    p_X(x)
+    = (2\pi)^{-p/2} (\det A)^{1/2}\,
+      \exp\Bigl(-\frac{1}{2}\langle x, A x \rangle\Bigr)
+  }
+
+  \p{of #{\mathcal{N}(0, A^{-1})} for both #{i = 1} and #{i = 2}, proving (1).
+  On the other hand, taking the ratio #{Z_1(x)/Z_2(x)} cancels the
+  #{x}-dependent factor and leaves #{(\det C_2 / \det C_1)^{1/2} \neq 1} (for
+  instance, with #{q = 1}, #{C_1 = 1}, and #{C_2 = 4}, the ratio equals #{2}),
+  proving (2).}
+}
