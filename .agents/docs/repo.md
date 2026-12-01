@@ -144,7 +144,7 @@ Common tag categories:
 ## 6. 🌲 Forester content & tree files
 
 *   To modify tree content, **edit `.tree` files** in `trees/`.
-*   **Follow Forester syntax**: Use the suite facade import for FTIP, FGAP, and FCAP notes (`ftip-macros`, `fgap-macros`, or `fcap-macros`); use `\import{macros}` elsewhere. Use `\taxon{type}` and `\tag{topic}` for organization.
+*   **Follow Forester syntax**: Use the suite facade import for FTIP, FGAP, FCAP, and Grip notes (`ftip-macros`, `fgap-macros`, `fcap-macros`, or `grip-macros`); use `\import{macros}` elsewhere. Use `\taxon{type}` and `\tag{topic}` for organization.
 *   **Mathematical content**: Use `\refcardt{type}{name}{tag}{ref}{}` for theorems, definitions, etc. To learn more about such macros, check `trees/macros.tree`, and `trees/*-macros.tree` files.
 *   **Address format**: Use `xxx-NNNN` where `xxx` is prefix (uts, ag, tt, ca, spin, hopf) and `NNNN` is base-36 number.
 *   **Content structure**: Wrap paragraphs in `\p{}`, use proper mathematical notation.
@@ -270,7 +270,7 @@ Every tree file should follow this basic structure:
 *   **TikZ diagrams**: `\tikzfig{}` blocks for complex mathematical diagrams
 
 ### Mathematical content guidelines
-- Import the suite facade at the start of FTIP, FGAP, and FCAP files; import `macros.tree` directly in other mathematical files
+- Import the suite facade at the start of FTIP, FGAP, FCAP, and Grip files; import `macros.tree` directly in other mathematical files
 - Use `\refcardt{}` for formal mathematical statements
 - Include proofs in `\proof{}` blocks
 - Use proper mathematical typography and spacing
@@ -374,7 +374,7 @@ See `for-llm/learning_diary.md` for comprehensive documentation on learning diar
 
 ## 9. Common pitfalls
 
-*   Forgetting to import the appropriate suite facade (FTIP, FGAP, or FCAP) or `macros.tree` in other new tree files.
+*   Forgetting to import the appropriate suite facade (FTIP, FGAP, FCAP, or Grip) or `macros.tree` in other new tree files.
 *   Using incorrect Forester syntax (missing `\p{}` around paragraphs).
 *   Not following tree file naming conventions (xxx-NNNN format).
 *   Mixing different quotation styles in JavaScript (use single quotes).
@@ -433,6 +433,7 @@ This section provides pointers to important files and common patterns within the
 | `ca`   | Category theory        |
 | `spin` | Clifford algebras and spin groups |
 | `hopf` | Hopf algebras and quantum groups |
+| `grip` | Graphical reasoning in physics |
 
 **Subject-specific guidelines**:
 - **Always check existing patterns** in directories before adding new content.
@@ -485,8 +486,8 @@ This section provides pointers to important files and common patterns within the
 
 *   **No formal versioning**: Content-focused repository with continuous integration.
 *   **Deployment**: Automatic GitHub Pages deployment on main branch push.
-*   **Pull-request CI**: `gh-pages.yml` runs `just verify-render` and does not build the 14 fixture PDFs. It uploads the HTML artifact as `pages-${{ steps.source.outputs.tree }}`, kept for 7 days.
-*   **Main deploy**: a push to `main` reuses a successful pull-request artifact whose name matches `HEAD^{tree}`, then runs `just build-pdfs` and `just verify-pdfs` so the 14 fixture PDFs, including `fdip-0001.pdf`, are on the deployed site. If no artifact matches, the push builds the HTML itself and then builds and verifies the PDFs.
+*   **Pull-request CI**: `gh-pages.yml` runs `just verify-render` and does not build the 15 fixture PDFs. It uploads the HTML artifact as `pages-${{ steps.source.outputs.tree }}`, kept for 7 days.
+*   **Main deploy**: a push to `main` reuses a successful pull-request artifact whose name matches `HEAD^{tree}`, then runs `just build-pdfs` and `just verify-pdfs` so the 15 fixture PDFs, including `fdip-0001.pdf` and `grip-0001.pdf`, are on the deployed site. If no artifact matches, the push builds the HTML itself and then builds and verifies the PDFs.
 *   **Git workflow**: normal pull requests are non-stacked branches off `main`. CI supports stacked pull requests: branch each one off the previous head and squash-merge in order, so a later pull request can reuse the previous head's HTML artifact. Stack only when asked to speed up a batch.
 *   **Backup strategy**: Git history serves as version control and backup.
 

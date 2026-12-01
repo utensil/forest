@@ -1,0 +1,98 @@
+\import{grip-macros}
+\meta{agent-authored}{true}
+\tag{macro}
+\tag{grip}
+\title{Core graphical objects for Grip}
+\date{2026-12-01}
+
+% Macro-only drawing tree grip-0002.
+% Every draw method emits only named keyed pics or macros from tex/grip.tex.
+% \patch is used for variants and rewrite targets; hooks replace super.
+
+\def\grip/item/new{
+  \object[self]{
+    [kind]{item}
+    [id]{}
+    [label]{}
+    [more]{}
+    [draw]{\pic{grip \self#kind={id=\self#id, label={\self#label}\self#more}};}
+  }
+}
+
+\def\grip/wire/new{
+  \patch{\grip/item/new}[self]{
+    [kind]{wire}
+    [parity]{even}
+    [close]{}
+    [more]{, parity=\self#parity, close=\self#close}
+  }
+}
+
+\def\grip/box/new{
+  \patch{\grip/item/new}[self]{
+    [kind]{box}
+    [from]{}
+    [to]{}
+    [row]{1}
+    [more]{, from=\self#from, to=\self#to, row=\self#row}
+  }
+}
+
+\def\grip/frame/new{
+  \object[self]{
+    [rows]{2}
+    [items]{}
+    [halo]{}
+    [scalars]{}
+    [draw]{\begin{gripframe}{rows=\self#rows, halo={\self#halo}}\self#items\end{gripframe}}
+  }
+}
+
+\def\grip/step/new{
+  \object[self]{
+    [source]{\grip/frame/new}
+    [target]{\grip/frame/new}
+    [rule]{}
+    [scalar]{}
+    [halo]{}
+    [lhs]{\patch{\self#source}{[halo]{\self#halo}}}
+    [eq]{\gripeq{\self#rule}{\self#scalar}}
+    [draw]{\begin{gripstep}\self#lhs#draw \self#eq \self#target#draw\end{gripstep}}
+  }
+}
+
+\def\grip/chain/new{
+  \object[self]{
+    [first]{\grip/step/new}
+    [second]{\grip/step/new}
+    [draw]{\begin{gripstep}\self#first#lhs#draw \self#first#eq \self#second#lhs#draw \self#second#eq \self#second#target#draw\end{gripstep}}
+    [product]{\self#second#target#scalars}
+  }
+}
+
+\def\grip/swap/new{
+  \object[self]{
+    [top]{\grip/chain/new}
+    [bottom]{\grip/chain/new}
+    [draw]{\gripswap{\self#top#draw}{\self#bottom#draw}{\self#top#product}{\self#bottom#product}}
+  }
+}
+
+\def\grip/even[id][label]{\patch{\grip/wire/new}{[id]{\id}[label]{\label}}}
+\def\grip/odd[id][label]{\patch{\grip/wire/new}{[id]{\id}[label]{\label}[parity]{odd}}}
+\def\grip/closed[wire][row]{\patch{\wire}{[close]{\row}}}
+\def\grip/box[id][from][to][row][label]{
+  \patch{\grip/box/new}{[id]{\id}[from]{\from}[to]{\to}[row]{\row}[label]{\label}}
+}
+\def\grip/frame[items]{\patch{\grip/frame/new}{[items]{\items}}}
+\def\grip/rewrite[source][rule][scalar][halo][items]{
+  \patch{\grip/step/new}{
+    [source]{\source}
+    [rule]{\rule}
+    [scalar]{\scalar}
+    [halo]{\halo}
+    [target]{\patch{\source}{[items]{\items}[halo]{}[scalars]{\source#scalars \,\scalar}}}
+  }
+}
+\def\grip/chain[first][second]{\patch{\grip/chain/new}{[first]{\first}[second]{\second}}}
+\def\grip/swap[upper][lower]{\patch{\grip/swap/new}{[top]{\upper}[bottom]{\lower}}}
