@@ -24,8 +24,8 @@ sets in #{\mathsf{FinStoch}}).}
   #{p_X : 1 \to X}, #{p_Z : 1 \to Z} and stochastic kernel
   #{h : X \times Z \to Y}, the joint state
   #{p(x, y, z) = p_X(x)\, p_Z(z)\, h(y \mid x, z)} satisfies marginal
-  independence #{p_{X,Z}(x, z) = p_X(x)\, p_Z(z)}, whereas #{X \perp Z \mid Y}
-  fails in general.}
+  independence #{p_{X,Z}(x, z) = p_X(x)\, p_Z(z)}, whereas whenever
+  #{|X|, |Y|, |Z| \ge 2}, #{X \perp Z \mid Y} fails in general.}
   \li{\strong{General DAG criterion.} Soundness and completeness of
   categorical d-separation for general causal networks (coinciding with
   classical d-separation on directed acyclic graphs) are cited, not proved
@@ -61,13 +61,16 @@ sets in #{\mathsf{FinStoch}}).}
   }
 
   \p{proving unconditional independence #{X \perp Z}. To exhibit failure of
-  #{X \perp Z \mid Y}, take #{X = Y = Z = \{0, 1\}}, uniform #{p_X(x) = \frac{1}{2}}
-  and #{p_Z(z) = \frac{1}{2}}, and deterministic parity
-  #{h(y \mid x, z) = \delta_{y,\, x \oplus z}} (addition modulo #{2}). Then
-  #{p_Y(0) = \frac{1}{2}}, #{p(0, 0, 0) = p(1, 0, 1) = \frac{1}{4}}, and
-  #{p(0, 0, 1) = p(1, 0, 0) = 0}. If #{p(x, 0, z) = p_Y(0)\, f(x \mid 0)\, g(z \mid 0)}
-  held for any kernels #{f, g}, then #{f(0 \mid 0)\, g(0 \mid 0) = \frac{1}{2}}
-  and #{f(1 \mid 0)\, g(1 \mid 0) = \frac{1}{2}} would force all 4 factors
-  #{f(0 \mid 0), g(0 \mid 0), f(1 \mid 0), g(1 \mid 0)} to be strictly positive,
-  contradicting #{p(0, 0, 1) = 0}.}
+  #{X \perp Z \mid Y} whenever #{|X|, |Y|, |Z| \ge 2}, choose distinct elements
+  #{x_0, x_1 \in X}, #{y_0, y_1 \in Y}, #{z_0, z_1 \in Z}, put uniform mass
+  #{\frac{1}{2}} on #{\{x_0, x_1\}} and #{\{z_0, z_1\}} (zero elsewhere), and
+  define deterministic parity #{h(y_{a \oplus b} \mid x_a, z_b) = 1} for
+  #{a, b \in \{0, 1\}} (and #{h(y_0 \mid x, z) = 1} for other inputs). Then
+  #{p_Y(y_0) = \frac{1}{2}}, #{p(x_0, y_0, z_0) = p(x_1, y_0, z_1) = \frac{1}{4}},
+  and #{p(x_0, y_0, z_1) = p(x_1, y_0, z_0) = 0}. If
+  #{p(x, y_0, z) = p_Y(y_0)\, f(x \mid y_0)\, g(z \mid y_0)} held for any
+  kernels #{f, g}, then #{f(x_0 \mid y_0)\, g(z_0 \mid y_0) = \frac{1}{2}} and
+  #{f(x_1 \mid y_0)\, g(z_1 \mid y_0) = \frac{1}{2}} would force all 4 factors
+  #{f(x_0 \mid y_0)}, #{g(z_0 \mid y_0)}, #{f(x_1 \mid y_0)}, #{g(z_1 \mid y_0)}
+  to be strictly positive, contradicting #{p(x_0, y_0, z_1) = 0}.}
 }

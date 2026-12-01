@@ -10,17 +10,16 @@
 Gaussian densities on an orthogonal splitting #{X \oplus Y}) and ring-formal
 over a commutative unital ring #{k} with #{2 \in k^{\times}}.}
 
-\p{Let #{X} and #{Y} be finite-dimensional real inner-product spaces of
-dimensions #{m} and #{q}, and let
-#{Q = \begin{pmatrix} A & B \\ B^{\dagger} & C \end{pmatrix}} be a symmetric
-positive definite precision operator on #{X \oplus Y} in the notation of
-\ref{grip-0005}, with covariance #{K = Q^{-1} = \begin{pmatrix} K_{XX} & K_{XY} \\ K_{YX} & K_{YY} \end{pmatrix}}
-and Schur complement #{S = A - B C^{-1} B^{\dagger}}.}
-
 \ol{
-  \li{\strong{Real Gaussian disintegration.} Both #{C} and #{S} are strictly
-  positive definite with #{\det Q = (\det S)(\det C)}. The centered joint
-  Gaussian density}
+  \li{\strong{Real Gaussian disintegration.} Let #{X} and #{Y} be
+  finite-dimensional real inner-product spaces of dimensions #{m} and #{q},
+  and let #{Q = \begin{pmatrix} A & B \\ B^{\dagger} & C \end{pmatrix}} be a
+  symmetric positive definite precision operator on #{X \oplus Y} in the
+  notation of \ref{grip-0005}, with covariance
+  #{K = Q^{-1} = \begin{pmatrix} K_{XX} & K_{XY} \\ K_{YX} & K_{YY} \end{pmatrix}}
+  and Schur complement #{S = A - B C^{-1} B^{\dagger}}. Then both #{C} and
+  #{S} are strictly positive definite with #{\det Q = (\det S)(\det C)}. The
+  centered joint Gaussian density}
   ##{
     p(x, y)
     = (2\pi)^{-(m+q)/2}(\det Q)^{1/2}
@@ -33,58 +32,71 @@ and Schur complement #{S = A - B C^{-1} B^{\dagger}}.}
   (\citet{Section 6 and Example 11.8}{fritz2020synthetic}). Equivalently, in
   covariance blocks,}
   ##{
-    K_{XX} = S^{-1},
-    \qquad
-    K_{YX} K_{XX}^{-1} = -C^{-1} B^{\dagger},
-    \qquad
-    K_{YY} - K_{YX} K_{XX}^{-1} K_{XY} = C^{-1}.
+    \begin{aligned}
+      K_{XX} &= S^{-1},
+      \qquad
+      K_{YX} K_{XX}^{-1} = -C^{-1} B^{\dagger}, \\
+      K_{YY} - K_{YX} K_{XX}^{-1} K_{XY} &= C^{-1}.
+    \end{aligned}
   }
-  \li{\strong{Ring-formal block factorization.} Over any commutative unital
-  ring #{k} with #{2 \in k^{\times}} and finite free modules #{X, Y} of ranks
-  #{m, q}, whenever symmetric #{Q} and its interior block #{C} are invertible
-  over #{k}, the Schur complement #{S = A - B C^{-1} B^*} is invertible with
-  #{\det Q = (\det S)(\det C)}, and the same block inverse identities hold for
-  #{K = Q^{-1}}. While normalized #{\mathsf{Gauss}} drops the interior
-  determinant, the eliminated pair #{(q, \det C) \in \mathbb{N} \times k^{\times}}
-  is retained in the running scalar.}
+  \li{\strong{Ring-formal block and quadratic factorization.} Let #{k} be a
+  commutative unital ring with #{2 \in k^{\times}}, let #{X = k^m} and
+  #{Y = k^q} carry the standard coordinate pairing (identifying #{X, Y} with
+  their duals so determinants are well defined in #{k}), and let
+  #{Q = \begin{pmatrix} A & B \\ B^T & C \end{pmatrix}} be a symmetric
+  endomorphism of #{X \oplus Y} with both #{Q} and #{C} invertible over #{k}.
+  Then the Schur complement #{S = A - B C^{-1} B^T} is invertible with
+  #{\det Q = (\det S)(\det C)}, the same block inverse identities hold for
+  #{K = Q^{-1}} (with #{B^T} in place of #{B^{\dagger}}), and the formal
+  quadratic action splits identically as}
+  ##{
+    \frac{1}{2}\langle (x, y), Q(x, y) \rangle
+    = \frac{1}{2}\langle x, S x \rangle
+      + \frac{1}{2}\langle y + C^{-1} B^T x,\, C(y + C^{-1} B^T x) \rangle.
+  }
+  \p{While normalized #{\mathsf{Gauss}} drops the interior determinant, the
+  eliminated pair #{(q, \det C) \in \mathbb{N} \times k^{\times}} is retained
+  in the running scalar.}
 }
 
 \proof{
-  \p{For the algebraic factorization (which proves both (2) and the
-  determinant and block-inverse parts of (1)), assuming #{C} is invertible
-  over #{k}, direct block multiplication verifies the LDU identity}
+  \p{For (2), because #{X = k^m} and #{Y = k^q} are identified with their duals
+  by the coordinate pairing and #{C} is invertible over #{k}, direct block
+  multiplication verifies the LDU factorization}
 
   ##{
-    \begin{pmatrix} A & B \\ B^* & C \end{pmatrix}
+    \begin{pmatrix} A & B \\ B^T & C \end{pmatrix}
     = \begin{pmatrix} \grip/id_X & B C^{-1} \\ 0 & \grip/id_Y \end{pmatrix}
       \begin{pmatrix} S & 0 \\ 0 & C \end{pmatrix}
-      \begin{pmatrix} \grip/id_X & 0 \\ C^{-1} B^* & \grip/id_Y \end{pmatrix}.
+      \begin{pmatrix} \grip/id_X & 0 \\ C^{-1} B^T & \grip/id_Y \end{pmatrix}.
   }
 
-  \p{Taking determinants yields #{\det Q = (\det S)(\det C)}, so invertibility
+  \p{Taking determinants gives #{\det Q = (\det S)(\det C)}, so invertibility
   of #{Q} and #{C} implies invertibility of #{S}. Inverting the three factors
-  in reverse order gives}
+  in reverse order yields}
 
   ##{
     \begin{aligned}
       K = Q^{-1}
-      &= \begin{pmatrix} \grip/id_X & 0 \\ -C^{-1} B^* & \grip/id_Y \end{pmatrix}
+      &= \begin{pmatrix} \grip/id_X & 0 \\ -C^{-1} B^T & \grip/id_Y \end{pmatrix}
          \begin{pmatrix} S^{-1} & 0 \\ 0 & C^{-1} \end{pmatrix}
          \begin{pmatrix} \grip/id_X & -B C^{-1} \\ 0 & \grip/id_Y \end{pmatrix} \\
-      &= \begin{pmatrix} S^{-1} & -S^{-1} B C^{-1} \\ -C^{-1} B^* S^{-1} & C^{-1} + C^{-1} B^* S^{-1} B C^{-1} \end{pmatrix},
+      &= \begin{pmatrix} S^{-1} & -S^{-1} B C^{-1} \\ -C^{-1} B^T S^{-1} & C^{-1} + C^{-1} B^T S^{-1} B C^{-1} \end{pmatrix},
     \end{aligned}
   }
 
-  \p{from which #{K_{XX} = S^{-1}}, #{K_{YX} K_{XX}^{-1} = -C^{-1} B^*}, and
-  #{K_{YY} - K_{YX} K_{XX}^{-1} K_{XY} = C^{-1}} follow immediately.}
+  \p{whence #{K_{XX} = S^{-1}}, #{K_{YX} K_{XX}^{-1} = -C^{-1} B^T}, and
+  #{K_{YY} - K_{YX} K_{XX}^{-1} K_{XY} = C^{-1}}. Because #{2 \in k^{\times}},
+  multiplying the LDU factorization on the left by #{(x, y)^T}, on the right
+  by #{(x, y)}, and by #{\frac{1}{2}} gives the stated quadratic splitting.}
 
-  \p{For (1) over #{\mathbb{R}} (where #{B^* = B^{\dagger}}), positive
-  definiteness of #{Q} gives #{\langle y, C y \rangle = \langle (0, y), Q(0, y) \rangle > 0}
-  for #{y \neq 0}, so #{C > 0}, and by \ref{grip-0016},
+  \p{For (1), choosing orthonormal bases of #{X} and #{Y} applies (2) over
+  #{k = \mathbb{R}} (where #{B^T = B^{\dagger}}). Positive definiteness of #{Q}
+  gives #{\langle y, C y \rangle = \langle (0, y), Q(0, y) \rangle > 0} for
+  #{y \neq 0}, so #{C > 0}, and by \ref{grip-0016},
   #{\langle x, S x \rangle = \min_{y \in Y} \langle (x, y), Q(x, y) \rangle > 0}
   for #{x \neq 0}, so #{S > 0}. Combining #{\det Q = (\det S)(\det C)} with
-  the completed-square identity of \ref{grip-0016} factors the joint density
-  as}
+  the completed-square identity of (2) factors the joint density as}
 
   ##{
     \begin{aligned}

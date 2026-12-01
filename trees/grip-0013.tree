@@ -11,44 +11,45 @@
 \p{Let #{\Gamma} be an #{n}-ray star \vocabk{open circuit}{grip-000Z}
 (#{n \ge 2}) with boundary nodes #{B = \{1, \dots, n\}}, one interior center
 node #{I = \{0\}}, and edges #{e_i = \{0, i\}} of conductances #{g_i \in k}
-(#{1 \le i \le n}). Set #{G = \sum_{j=1}^n g_j}. Whenever #{G \in k^{\times}},
-eliminating the center node #{0} by \vocabk{Kron reduction}{grip-000Z} yields
-the complete graph on #{B} with pairwise edge conductances}
+(#{1 \le i \le n}). Set #{g_{\mathrm{tot}} = \sum_{j=1}^n g_j}. Whenever
+#{g_{\mathrm{tot}} \in k^{\times}}, eliminating the center node #{0} by
+\vocabk{Kron reduction}{grip-000Z} yields the complete graph on #{B} with
+pairwise edge conductances}
 
 ##{
-  g_{ij} = \frac{g_i g_j}{G} \qquad (1 \le i < j \le n),
+  g_{ij} = \frac{g_i g_j}{g_{\mathrm{tot}}} \qquad (1 \le i < j \le n),
 }
 
-\p{and records the eliminated pivot #{G} in the running scalar. For #{n = 3},
-this specializes to the Y-Delta transform with triangle conductances
-#{g_{12} = \frac{g_1 g_2}{g_1 + g_2 + g_3}},
+\p{and records the eliminated pivot #{g_{\mathrm{tot}}} in the running scalar.
+For #{n = 3}, this specializes to the Y-Delta transform with triangle
+conductances #{g_{12} = \frac{g_1 g_2}{g_1 + g_2 + g_3}},
 #{g_{23} = \frac{g_2 g_3}{g_1 + g_2 + g_3}}, and
 #{g_{13} = \frac{g_1 g_3}{g_1 + g_2 + g_3}}.}
 
 \proof{
-  \p{Partitioning the weighted Laplacian #{L_{\Gamma}} by #{B \sqcup \{0\}}
-  gives #{L_{BB} = \operatorname{diag}(g_1, \dots, g_n)},
-  #{(L_{BI})_{i0} = -g_i}, #{(L_{IB})_{0j} = -g_j}, and #{L_{II} = (G)}. Since
-  #{G \in k^{\times}}, #{L_{II}} is invertible with pivot #{G}; the
-  #{(i, j)} entry of #{L_{\mathrm{red}} = L_{BB} - L_{BI} L_{II}^{-1} L_{IB}}
-  is}
+  \p{Partitioning #{L_{\Gamma}} by #{B \sqcup \{0\}} yields the blocks
+  #{L_{BB} = \operatorname{diag}(g_1, \dots, g_n)}, #{(L_{BI})_{i0} = -g_i},
+  #{(L_{IB})_{0j} = -g_j}, and #{L_{II} = (g_{\mathrm{tot}})}. Since
+  #{g_{\mathrm{tot}} \in k^{\times}}, #{L_{II}} is invertible with pivot
+  #{g_{\mathrm{tot}}}; the #{(i, j)} entry of
+  #{L_{\mathrm{red}} = L_{BB} - L_{BI} L_{II}^{-1} L_{IB}} is}
 
   ##{
     (L_{\mathrm{red}})_{ij}
-    = g_i \delta_{ij} - \frac{g_i g_j}{G}.
+    = g_i \delta_{ij} - \frac{g_i g_j}{g_{\mathrm{tot}}}.
   }
 
-  \p{For #{i \neq j}, the off-diagonal entry is #{-\frac{g_i g_j}{G} = -g_{ij}}.
+  \p{For #{i \neq j}, the off-diagonal entry is #{-\frac{g_i g_j}{g_{\mathrm{tot}}} = -g_{ij}}.
   For #{i = j}, the diagonal entry satisfies}
 
   ##{
-    g_i - \frac{g_i^2}{G}
-    = \frac{g_i (G - g_i)}{G}
-    = \sum_{j \neq i} \frac{g_i g_j}{G}
+    g_i - \frac{g_i^2}{g_{\mathrm{tot}}}
+    = \frac{g_i (g_{\mathrm{tot}} - g_i)}{g_{\mathrm{tot}}}
+    = \sum_{j \neq i} \frac{g_i g_j}{g_{\mathrm{tot}}}
     = \sum_{j \neq i} g_{ij}.
   }
 
   \p{Hence #{L_{\mathrm{red}}} is the exact weighted Laplacian of the complete
-  graph on #{B} with edge conductances #{g_{ij} = \frac{g_i g_j}{G}}. Setting
-  #{n = 3} yields the stated Y-Delta formulas.}
+  graph on #{B} with edge conductances #{g_{ij} = \frac{g_i g_j}{g_{\mathrm{tot}}}}.
+  Setting #{n = 3} yields the stated Y-Delta formulas.}
 }
