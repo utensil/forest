@@ -1,0 +1,59 @@
+\import{grip-macros}
+\meta{agent-authored}{true}
+\tag{math}
+\tag{grip}
+\taxon{Proposition}
+\title{Snake equations in finite free modules}
+\date{2026-12-01}
+
+\p{\strong{Setting:} Algebraic (finite free modules over a commutative unital
+ring #{k}).}
+
+\p{Let #{V} be a finite free #{k}-module with dual module
+#{V^* = \operatorname{Hom}_k(V, k)}. Define
+#{\grip/ev_V : V^* \otimes_k V \to k} by #{\grip/ev_V(\alpha \otimes v) =
+\alpha(v)}, and define #{\grip/coev_V : k \to V \otimes_k V^*} as the image of
+#{\grip/id_V} under the canonical isomorphism
+#{\operatorname{End}_k(V) \cong V \otimes_k V^*}. Then #{\grip/ev_V} and
+#{\grip/coev_V} are independent of any basis choice and satisfy both snake
+equations of a \vocabk{dual object}{grip-0009}:}
+
+##{
+  (\grip/id_V \otimes \grip/ev_V) \circ (\grip/coev_V \otimes \grip/id_V) = \grip/id_V,
+  \qquad
+  (\grip/ev_V \otimes \grip/id_{V^*}) \circ (\grip/id_{V^*} \otimes \grip/coev_V) = \grip/id_{V^*}.
+}
+
+\proof{
+  \p{Choose a finite #{k}-basis #{(e_1, \dots, e_r)} of #{V} and let
+  #{(e^1, \dots, e^r)} be the dual basis of #{V^*} defined by
+  #{e^i(e_j) = \delta_{ij}}. Under the canonical map
+  #{\Phi : V \otimes_k V^* \to \operatorname{End}_k(V)},
+  #{\Phi(u \otimes \alpha)(v) = \alpha(v)\,u}, the element
+  #{\sum_{i=1}^r e_i \otimes e^i} maps to
+  #{v \mapsto \sum_{i=1}^r e^i(v)\,e_i = v}, which is #{\grip/id_V}. Since
+  #{\Phi} is an isomorphism for finite free modules,
+  #{\grip/coev_V(1) = \sum_{i=1}^r e_i \otimes e^i} is uniquely determined by
+  #{\grip/id_V} and is therefore independent of the chosen basis.}
+
+  \p{To verify the first snake equation on any #{v \in V}, compute}
+
+  ##{
+    (\grip/id_V \otimes \grip/ev_V) \circ (\grip/coev_V \otimes \grip/id_V)(v)
+    = (\grip/id_V \otimes \grip/ev_V)\left(\sum_{i=1}^r e_i \otimes e^i \otimes v\right)
+    = \sum_{i=1}^r e^i(v)\,e_i = v.
+  }
+
+  \p{To verify the second snake equation on any #{\alpha \in V^*}, compute}
+
+  ##{
+    (\grip/ev_V \otimes \grip/id_{V^*}) \circ (\grip/id_{V^*} \otimes \grip/coev_V)(\alpha)
+    = (\grip/ev_V \otimes \grip/id_{V^*})\left(\sum_{i=1}^r \alpha \otimes e_i \otimes e^i\right)
+    = \sum_{i=1}^r \alpha(e_i)\,e^i = \alpha,
+  }
+
+  \p{since both sides agree on every basis element #{e_j}. Because both
+  identities hold for arbitrary #{v \in V} and #{\alpha \in V^*} and
+  #{\grip/ev_V, \grip/coev_V} are basis-independent, the snake equations hold
+  canonically.}
+}

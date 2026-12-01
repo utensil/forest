@@ -1,0 +1,77 @@
+\import{grip-macros}
+\meta{agent-authored}{true}
+\tag{math}
+\tag{grip}
+\taxon{Example}
+\title{Quantum teleportation as a straightened snake}
+\date{2026-12-01}
+
+\p{\strong{Setting:} Algebraic over #{\mathbb{C}} (finite-dimensional complex
+Hilbert space #{V = \mathbb{C}^d} with standard Hermitian inner product,
+adapting the qubit protocol of
+\citet{Section 6.2, Definition 29 and Theorem 30}{abramsky2009categorical} to
+arbitrary dimension #{d}).}
+
+\p{Fix an orthonormal basis #{(e_0, \dots, e_{d-1})} of #{V} with dual basis
+#{e_i^*(v) = \langle e_i, v \rangle} of #{V^*}, and let
+#{J : V \xrightarrow{\sim} V^*} be the #{\mathbb{C}}-linear basis isomorphism
+defined by #{J(e_i) = e_i^*} (distinct from the conjugate-linear Riesz map
+#{v \mapsto \langle v, \cdot \rangle}, which identifies #{\overline{V} \cong V^*}
+rather than #{V \cong V^*}). Let #{\{U_a\}_{a=1}^{d^2}} be a unitary operator
+basis of #{\operatorname{End}_{\mathbb{C}}(V)} satisfying
+#{\grip/tr(U_a^{\dagger} U_b) = d\,\delta_{ab}} (for a qubit #{d = 2}, the 4
+Pauli matrices #{\{\grip/id, X, Y, Z\}}). On three copies
+#{V_1, V_2, V_3} of #{V}, the normalized Bell state on #{V_2 \otimes V_3} is
+the scaled cup}
+
+##{
+  |\Phi^+\rangle_{23}
+  = \frac{1}{\sqrt{d}} \sum_{j=0}^{d-1} e_j \otimes e_j
+  = \frac{1}{\sqrt{d}}\,(\grip/id_V \otimes J^{-1})\,\grip/coev_V(1),
+}
+
+\p{and the orthonormal Bell basis of #{V_1 \otimes V_2} is given by
+#{|\Phi_a\rangle_{12} = \frac{1}{\sqrt{d}} \sum_{i=0}^{d-1} (U_a e_i) \otimes e_i},
+whose dual bras #{\langle \Phi_a |_{12}} act as #{\mathbb{C}}-linear scaled caps
+on #{V_1 \otimes V_2}:}
+
+##{
+  \langle \Phi_a |_{12}
+  = \frac{1}{\sqrt{d}}\,\grip/ev_V \circ (J U_a^{\dagger} \otimes \grip/id_V).
+}
+
+\p{Given any input vector #{|\psi\rangle \in V_1}, preparing
+#{|\Phi^+\rangle_{23}}, projecting #{V_1 \otimes V_2} onto
+#{\langle \Phi_a |_{12}}, and applying the conditional unitary correction
+#{U_a} on #{V_3} forms the composite}
+
+##{
+  \begin{aligned}
+    U_a \, (\langle \Phi_a |_{12} \otimes \grip/id_{V_3}) \, (|\psi\rangle_1 \otimes |\Phi^+\rangle_{23})
+    &= \frac{1}{d}\, U_a J^{-1} (\grip/ev_V \otimes \grip/id_{V^*})(\grip/id_{V^*} \otimes \grip/coev_V)\, J U_a^{\dagger} |\psi\rangle \\
+    &= \frac{1}{d}\, U_a J^{-1} J U_a^{\dagger} |\psi\rangle \\
+    &= \frac{1}{d}\, |\psi\rangle,
+  \end{aligned}
+}
+
+\p{where the second equality is the second snake identity of \ref{grip-000C}.
+Equivalently, in coordinates,}
+
+##{
+  \begin{aligned}
+    \frac{1}{d} \sum_{i,j=0}^{d-1} \langle U_a e_i, \psi \rangle \, \langle e_i, e_j \rangle \, U_a e_j
+    &= \frac{1}{d} \sum_{i=0}^{d-1} \langle e_i, U_a^{\dagger} \psi \rangle \, U_a e_i \\
+    &= \frac{1}{d}\, |\psi\rangle.
+  \end{aligned}
+}
+
+\p{Sliding #{U_a^{\dagger}} past the bent wire cancels against the correction
+#{U_a}, reducing the composite channel on branch #{a} to #{\grip/id_V} with
+amplitude factor #{\frac{1}{d}} kept in the running scalar. For a unit input
+vector #{\||\psi\rangle\| = 1}, each of the #{d^2} outcomes occurs with
+probability #{\left(\frac{1}{d}\right)^2 = \frac{1}{d^2}}, summing to #{1}.
+While informal string-diagram expositions often omit scalars during wire
+straightening, \citet{Section 6.2, Definition 29 and Theorem 30}{abramsky2009categorical}
+explicitly tracks the qubit branch weight #{s^{\dagger} s = \frac{1}{2}} for
+#{d = 2}; retaining #{\frac{1}{d}} in the running scalar extends that exact
+accounting to arbitrary finite dimension #{d}.}
