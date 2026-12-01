@@ -1,0 +1,110 @@
+\import{grip-macros}
+\meta{agent-authored}{true}
+\tag{math}
+\tag{grip}
+\taxon{Proposition}
+\title{Alternating odd Wick functional and Pfaffian}
+\date{2026-12-01}
+
+\p{\strong{Setting:} Algebraic (commutative unital ring #{k}, Grassmann algebra
+#{\Lambda_k(\theta_1, \dots, \theta_{2r})}; writing the quadratic exponent as
+#{-\frac{1}{2}\theta^T A \theta} uses #{2 \in k^{\times}}).}
+
+\p{Let #{A = (A_{ij})} be an alternating #{2r \times 2r} matrix over #{k}
+(#{A_{ii} = 0} and #{A_{ij} = -A_{ji}}), and set
+#{\exp\bigl(-\sum_{1 \le i < j \le 2r} A_{ij}\, \theta_i \theta_j\bigr) = \prod_{1 \le i < j \le 2r} (1 - A_{ij}\, \theta_i \theta_j)}
+(which equals #{\exp(-\frac{1}{2}\theta^T A \theta)} when #{2 \in k^{\times}}).
+Then:}
+
+\ol{
+  \li{The \vocabk{Berezin integral}{grip-0020} evaluates to the
+  \vocabk{Pfaffian}{grip-0020}:
+  ##{
+    \int d\theta_{2r} \cdots d\theta_1 \,
+      \exp\Bigl(\sum_{1 \le i < j \le 2r} A_{ij}\, \theta_i \theta_j\Bigr)
+    = \grip/pf(A),
+  }
+  and with negative sign gives #{\grip/pf(-A) = (-1)^r \grip/pf(A)}. This
+  agrees with \citet{Section 2, Proposition 3}{abdesselam2004grassmann}, whose
+  forward measure #{d\theta_1 \cdots d\theta_{2r}} with negative exponent
+  differs by #{(-1)^{r(2r - 1)}(-1)^r = +1}.}
+  \li{Whenever #{A} is invertible over #{k} (so #{\grip/pf(A) \in k^{\times}}),
+  define the normalized odd Wick functional
+  ##{
+    \langle f(\theta) \rangle_A
+    = \frac{1}{\grip/pf(-A)}
+      \int d\theta_{2r} \cdots d\theta_1 \, f(\theta)\,
+      \exp\Bigl(-\sum_{1 \le i < j \le 2r} A_{ij}\, \theta_i \theta_j\Bigr).
+  }
+  Then #{\langle \theta_{i_1} \cdots \theta_{i_s} \rangle_A = 0} for odd #{s},
+  while for even #{s = 2m} and any indices #{i_1, \dots, i_{2m} \in \{1, \dots, 2r\}},
+  ##{
+    \langle \theta_{i_1} \cdots \theta_{i_{2m}} \rangle_A
+    = \grip/pf(M),
+    \qquad
+    M_{ab} = (A^{-1})_{i_a, i_b}
+    \quad (1 \le a, b \le 2m).
+  }}
+}
+
+\proof{
+  \p{For (1), expanding #{\prod_{1 \le i < j \le 2r} (1 + A_{ij} \theta_i \theta_j)},
+  a term contains all #{2r} generators #{\theta_1, \dots, \theta_{2r}} exactly
+  once precisely when the chosen pairs #{\{i_1, j_1\}, \dots, \{i_r, j_r\}}
+  (written with #{i_a < j_a} and #{i_1 < \dots < i_r}) form a perfect matching
+  #{\pi \in \mathcal{M}_{2r}}. Because the pairs #{\theta_{i_a}\theta_{j_a}}
+  are even and commute, reordering
+  #{\theta_{i_1}\theta_{j_1} \cdots \theta_{i_r}\theta_{j_r} = \operatorname{sgn}(\pi)\, \theta_1 \cdots \theta_{2r}}
+  yields}
+
+  ##{
+    \int d\theta_{2r} \cdots d\theta_1 \,
+      \exp\Bigl(\sum_{i < j} A_{ij}\theta_i\theta_j\Bigr)
+    = \sum_{\pi \in \mathcal{M}_{2r}} \operatorname{sgn}(\pi)
+      \prod_{a=1}^r A_{i_a, j_a}
+    = \grip/pf(A).
+  }
+
+  \p{Negating #{A} multiplies each #{r}-fold term by #{(-1)^r}, so
+  #{\grip/pf(-A) = (-1)^r \grip/pf(A)}.}
+
+  \p{For (2), note first that the standard Pfaffian identity
+  #{\det A = \grip/pf(A)^2} implies #{\grip/pf(A) \in k^{\times}} whenever #{A}
+  is invertible over #{k}, and #{A^{-1}} is again alternating. Because the
+  exponent #{\sum_{i<j} A_{ij}\theta_i\theta_j} is purely even, any odd
+  monomial #{\theta_{i_1}\cdots\theta_{i_s}} yields only odd-degree terms and
+  integrates to #{0}. For #{s = 2m}, define
+  #{P(\theta) = \theta_{i_1}\cdots\theta_{i_{2m-1}}} (of odd degree #{2m - 1})
+  and write #{E(\theta) = \exp(-\sum_{a<b} A_{ab}\theta_a\theta_b)}.
+  For every #{j \in \{1, \dots, 2r\}}, the left Berezin derivative of
+  #{P(\theta) E(\theta)} lacks #{\theta_j} and therefore integrates to #{0}.
+  Factoring out the terms containing #{\theta_j} writes the product as
+  #{(1 - \theta_j \sum_{b=1}^{2r} A_{jb}\theta_b)} times factors free of
+  #{\theta_j}; differentiating and using #{(\sum_b A_{jb}\theta_b)^2 = 0} (as
+  an odd square over any commutative ring #{k}) gives
+  #{\partial_{\theta_j} E = -\bigl(\sum_{b=1}^{2r} A_{jb}\theta_b\bigr) E}.
+  Since #{\partial_{\theta_j}(P \cdot E) = (\partial_{\theta_j} P)\, E - P\,(\partial_{\theta_j} E)}
+  (as #{P} is odd), integrating and dividing by #{\grip/pf(-A)} yields}
+
+  ##{
+    \sum_{b=1}^{2r} A_{jb}\, \langle P\, \theta_b \rangle_A
+    = -\langle \partial_{\theta_j} P \rangle_A
+    = -\sum_{a=1}^{2m-1} (-1)^{a-1} \delta_{j, i_a}\,
+      \bigl\langle \theta_{i_1} \cdots \widehat{\theta_{i_a}} \cdots \theta_{i_{2m-1}} \bigr\rangle_A.
+  }
+
+  \p{Multiplying by #{(A^{-1})_{i_{2m}, j}}, summing over #{j}, and using
+  #{-(A^{-1})_{i_{2m}, i_a} = (A^{-1})_{i_a, i_{2m}}} (alternating symmetry of
+  #{A^{-1}}) yields}
+
+  ##{
+    \langle \theta_{i_1} \cdots \theta_{i_{2m}} \rangle_A
+    = \sum_{a=1}^{2m-1} (-1)^{a-1}\, (A^{-1})_{i_a, i_{2m}}\,
+      \bigl\langle \theta_{i_1} \cdots \widehat{\theta_{i_a}} \cdots \theta_{i_{2m-1}} \bigr\rangle_A.
+  }
+
+  \p{By induction on #{m} (with base case #{\langle 1 \rangle_A = 1}), this is
+  the recursive expansion of #{\grip/pf(M)} along the last index #{2m}
+  (since #{(-1)^{2m - 1 - a} = (-1)^{a - 1}}), matching
+  #{\sum_{\pi \in \mathcal{M}_{2m}} \operatorname{sgn}(\pi) \prod_{c=1}^m (A^{-1})_{i_{a_c}, i_{b_c}}}.}
+}

@@ -1,0 +1,114 @@
+\import{grip-macros}
+\meta{agent-authored}{true}
+\tag{math}
+\tag{grip}
+\taxon{Proposition}
+\title{Matrix-tree and spanning-forest theorem via Grassmann integration}
+\date{2026-12-01}
+
+\p{\strong{Setting:} Algebraic (finite multigraph over a commutative unital
+ring #{k}).}
+
+\p{Let #{\Gamma = (V_{\Gamma}, E_{\Gamma}, s, t)} be a finite multigraph with
+edge weights #{w_e \in k} (#{e \in E_{\Gamma}}), vertex masses #{m_v \in k}
+(#{v \in V_{\Gamma}}), and weighted graph Laplacian #{L_{\Gamma}} (as in
+\vocabk{open circuits}{grip-000Z}). Then:}
+
+\ol{
+  \li{\strong{Rooted spanning-forest theorem.} The determinant of the massive
+  Laplacian #{L_{\Gamma} + \operatorname{diag}(m)} equals the generating sum
+  over all rooted spanning forests #{(\mathcal{F}, R)} of #{\Gamma} (acyclic
+  edge subsets #{\mathcal{F} \subseteq E_{\Gamma}} with a distinguished root
+  vertex #{r \in R} in each connected component of #{(V_{\Gamma}, \mathcal{F})}):
+  ##{
+    \det\bigl(L_{\Gamma} + \operatorname{diag}(m)\bigr)
+    = \sum_{(\mathcal{F}, R)}
+      \left(\prod_{e \in \mathcal{F}} w_e\right)
+      \left(\prod_{v \in R} m_v\right).
+  }}
+  \li{\strong{Kirchhoff matrix-tree theorem.} For any fixed root vertex
+  #{r \in V_{\Gamma}}, the principal cofactor #{\det\bigl(L_{\Gamma}^{(r)}\bigr)}
+  obtained by deleting row #{r} and column #{r} from #{L_{\Gamma}} equals the
+  sum over all spanning trees #{T \subseteq E_{\Gamma}} of #{\Gamma}:
+  ##{
+    \det\bigl(L_{\Gamma}^{(r)}\bigr)
+    = \sum_{T\text{ spanning tree}} \prod_{e \in T} w_e.
+  }}
+  \li{The all-minors generalization for directed graphs and arbitrary row and
+  column deletions is cited, not proved here, from
+  \citet{Section 3, Theorem 1}{abdesselam2004grassmann}.}
+}
+
+\proof{
+  \p{Introduce paired Grassmann generators #{\psi_v, \bar{\psi}_v} for each
+  #{v \in V_{\Gamma}}, and define for each edge #{e \in E_{\Gamma}} the
+  quadratic element
+  #{X_e = (\bar{\psi}_{s(e)} - \bar{\psi}_{t(e)})(\psi_{s(e)} - \psi_{t(e)})}.
+  By definition of #{L_{\Gamma}},}
+
+  ##{
+    \sum_{u, v \in V_{\Gamma}} \bigl(L_{\Gamma} + \operatorname{diag}(m)\bigr)_{uv}\, \bar{\psi}_u \psi_v
+    = \sum_{e \in E_{\Gamma}} w_e X_e + \sum_{v \in V_{\Gamma}} m_v \bar{\psi}_v \psi_v.
+  }
+
+  \p{Since #{X_e} and #{\bar{\psi}_v \psi_v} are even and square to #{0},
+  they commute. For each edge #{e} with endpoints #{s, t}, multiplying the 4
+  factors #{(1 - w_e \bar{\psi}_s\psi_s)(1 + w_e \bar{\psi}_s\psi_t)(1 + w_e \bar{\psi}_t\psi_s)(1 - w_e \bar{\psi}_t\psi_t)}
+  yields #{1 - w_e X_e} over any commutative ring #{k} (the degree-4 terms
+  cancel), and #{(1 - a\bar{\psi}_u\psi_v)(1 - b\bar{\psi}_u\psi_v) = 1 - (a + b)\bar{\psi}_u\psi_v}.
+  By \ref{grip-0023} applied to #{D = L_{\Gamma} + \operatorname{diag}(m)},}
+
+  ##{
+    \begin{aligned}
+      \det\bigl(L_{\Gamma} + \operatorname{diag}(m)\bigr)
+      &= \int \left(\prod_{v \in V_{\Gamma}} d\bar{\psi}_v \, d\psi_v\right)
+         \prod_{e \in E_{\Gamma}} (1 - w_e X_e)
+         \prod_{v \in V_{\Gamma}} (1 - m_v \bar{\psi}_v \psi_v) \\
+      &= \sum_{\mathcal{F} \subseteq E_{\Gamma},\, R \subseteq V_{\Gamma}}
+         \left(\prod_{e \in \mathcal{F}} w_e\right)
+         \left(\prod_{v \in R} m_v\right)
+         I(\mathcal{F}, R),
+    \end{aligned}
+  }
+
+  \p{where #{I(\mathcal{F}, R) = \int \bigl(\prod_v d\bar{\psi}_v d\psi_v\bigr) \bigl(\prod_{e \in \mathcal{F}} (-X_e)\bigr) \bigl(\prod_{v \in R} \psi_v \bar{\psi}_v\bigr)}.}
+
+  \p{First, every factor #{-X_e} and #{\psi_v \bar{\psi}_v} has total Grassmann
+  degree #{2}, so #{I(\mathcal{F}, R) = 0} unless #{|\mathcal{F}| + |R| = |V_{\Gamma}|}.
+  Second, if #{\mathcal{F}} contains a self-loop (#{s(e) = t(e)}) then
+  #{X_e = 0}; if #{\mathcal{F}} contains a simple cycle #{e_1, \dots, e_p}
+  passing through vertices #{v_1, \dots, v_p, v_{p+1} = v_1}, then the #{p}
+  odd differences #{\bar{\psi}_{v_j} - \bar{\psi}_{v_{j+1}}} sum to #{0}, so
+  their product vanishes by Grassmann anticommutativity. Hence
+  #{I(\mathcal{F}, R) = 0} unless #{\mathcal{F}} is acyclic (a spanning forest).}
+
+  \p{Third, for an acyclic #{\mathcal{F}}, the integral #{I(\mathcal{F}, R)}
+  factors as a product over the connected components #{T} of
+  #{(V_{\Gamma}, \mathcal{F})} by Fubini's theorem for even Berezin factors
+  (\citet{Section 2, Proposition 4}{abdesselam2004grassmann}). Each tree
+  component #{T} has #{|V_T| - 1} edges in #{\mathcal{F}} and requires #{|V_T|}
+  degree-2 factors to supply all #{2|V_T|} generators on #{V_T}, so
+  #{|R \cap V_T| \ge 1}. Since
+  #{\sum_T (|V_T| - 1) + |R| = |V_{\Gamma}| = \sum_T |V_T|}, each component
+  #{T} must contain exactly one root #{r_T \in R \cap V_T}.}
+
+  \p{Finally, we show by induction on #{|V_T|} that the factor of a single
+  rooted tree #{(T, r)} equals #{+1}. For #{|V_T| = 1},
+  #{\int d\bar{\psi}_r d\psi_r (\psi_r \bar{\psi}_r) = +1}. For #{|V_T| \ge 2},
+  pick a leaf #{u \in V_T \setminus \{r\}} attached to its unique neighbor #{p}
+  by an edge #{e \in T}. Because #{u \neq r}, the only factor containing
+  #{\psi_u} or #{\bar{\psi}_u} is
+  #{-X_e = (\psi_u - \psi_p)(\bar{\psi}_u - \bar{\psi}_p) = \psi_u \bar{\psi}_u - \psi_u \bar{\psi}_p - \psi_p \bar{\psi}_u + \psi_p \bar{\psi}_p}.
+  Integrating over #{d\bar{\psi}_u d\psi_u} annihilates the last three terms
+  and maps #{\psi_u \bar{\psi}_u \mapsto +1}, reducing to the rooted tree
+  #{(T \setminus \{u\}, r)}. Thus #{I(\mathcal{F}, R) = 1} for every rooted
+  spanning forest and #{0} otherwise, proving (1).}
+
+  \p{For (2), work in the polynomial ring #{k[m_r]} with an indeterminate
+  #{m_r}, set #{m_v = 0} for all #{v \neq r}, and take the coefficient of
+  #{m_r} on both sides of (1). On the left-hand side, expanding
+  #{\det(L_{\Gamma} + m_r E_{rr})} in powers of #{m_r} has linear coefficient
+  #{\det(L_{\Gamma}^{(r)})}; on the right-hand side, the surviving terms have
+  #{R = \{r\}}, i.e., a single connected component, which are precisely the
+  spanning trees of #{\Gamma}.}
+}
