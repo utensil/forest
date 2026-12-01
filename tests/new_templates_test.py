@@ -22,10 +22,12 @@ SERIES_FACADES = {
     "ftip": "ftip-macros",
     "fcap": "fcap-macros",
     "fgap": "fgap-macros",
+    "grip": "grip-macros",
 }
 PROVIDER_EXPORTS = {
     "ftip-macros": ["macros"],
     "fgap-macros": ["macros", "lean-macros"],
+    "grip-macros": ["macros", "lean-macros"],
     "fcap-macros": ["spin-macros"],
     "spin-macros": ["macros", "lean-macros"],
     "lean-macros": [],

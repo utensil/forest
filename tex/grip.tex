@@ -1,0 +1,151 @@
+% grip.tex: core geometry, style and arithmetic for Grip figures.
+% Engine-agnostic TikZ only (renders under both latex+dvisvgm and lualatex).
+% Public API, called only by draw methods in the {GM} object tree:
+%   \begin{gripframe}{rows=<n>, halo={<id>,...}} ... \end{gripframe}
+%   \pic{grip wire={id=<id>, parity=even|odd, label=<math>, close=<row>}};
+%   \pic{grip box={id=<id>, from=<wire id>, to=<wire id>, row=<n>, label=<math>}};
+%   \begin{gripstep} ... \end{gripstep}
+%   \gripeq{<rule>}{<scalar>}
+%   \gripswap{<row 1>}{<row 2>}{<product 1>}{<product 2>}
+\ifcsname grip@loaded\endcsname\expandafter\endinput\fi
+\expandafter\gdef\csname grip@loaded\endcsname{}
+
+\RequirePackage{amsmath,amssymb,graphicx}
+\usetikzlibrary{fit,backgrounds,intersections,calc}
+
+\makeatletter
+% ---- the only lengths in the system ----
+\pgfkeys{/grip/geom/.cd, dx/.initial=0.75, row/.initial=0.8, gap/.initial=2pt}
+\def\grip@g#1{\pgfkeysvalueof{/grip/geom/#1}}
+
+% ---- core visual vocabulary ----
+\tikzset{
+  grip even/.style={line width=0.8pt},
+  grip odd/.style={line width=0.8pt, dash pattern=on 3pt off 1.5pt},
+  grip box/.style={draw, fill=white, rounded corners=1pt, minimum height=6mm, inner sep=2pt},
+  grip cap/.style={circle, fill=black, inner sep=0pt, minimum size=1.6mm},
+  grip label/.style={inner sep=1.5pt, font=\small},
+  grip halo/.style={fill=blue!14, rounded corners=3pt, inner sep=3pt, minimum width=5mm},
+}
+
+% ---- keys: the contract. Unknown keys are errors, so no raw TikZ can enter ----
+\pgfkeys{
+  /grip/frame/.is family, /grip/frame/.cd,
+    rows/.initial=2, halo/.initial=,
+    .unknown/.code={\PackageError{grip}{unknown frame key \pgfkeyscurrentname}{}},
+  /grip/item/.is family, /grip/item/.cd,
+    id/.initial=, label/.initial=, parity/.initial=even, close/.initial=,
+    from/.initial=, to/.initial=, row/.initial=1,
+    .unknown/.code={\PackageError{grip}{unknown item key \pgfkeyscurrentname}{}},
+}
+\def\grip@k#1{\pgfkeysvalueof{/grip/item/#1}}
+
+\newcount\grip@ncols
+\newcount\grip@nlabels
+\gdef\grip@closed@list{}
+
+\def\grip@reset@closed{%
+  \ifx\grip@closed@list\@empty\else
+    \@for\grip@cid:=\grip@closed@list\do{%
+      \ifx\grip@cid\@empty\else
+        \expandafter\global\expandafter\let\csname grip@closed@\grip@cid\endcsname\relax
+      \fi}%
+    \gdef\grip@closed@list{}%
+  \fi}
+
+\def\grip@mark@closed#1{%
+  \expandafter\gdef\csname grip@closed@#1\endcsname{}%
+  \ifx\grip@closed@list\@empty
+    \xdef\grip@closed@list{#1}%
+  \else
+    \xdef\grip@closed@list{\grip@closed@list,#1}%
+  \fi}
+
+\def\grip@bottom{-(\pgfkeysvalueof{/grip/frame/rows}+1)*\grip@g{row}}
+
+% labels sit past a wire's open end, outside the frame, clear of it
+\def\grip@label#1#2#3#4{%
+  \global\advance\grip@nlabels by 1
+  \node[grip label, anchor=#2, shift={(#3)},
+        name path global=grip-label-\the\grip@nlabels] at (#1) {$#4$};}
+
+\tikzset{
+  pics/grip wire/.style={code={%
+    \pgfkeys{/grip/item/.cd, id=, label=, parity=even, close=, #1}%
+    \global\advance\grip@ncols by 1
+    \edef\grip@id{\grip@k{id}}%
+    \expandafter\xdef\csname grip@col@\grip@id\endcsname{\the\grip@ncols}%
+    \pgfmathsetmacro\grip@x{\the\grip@ncols*\grip@g{dx}}%
+    \edef\grip@close{\grip@k{close}}%
+    \ifx\grip@close\@empty
+      \pgfmathsetmacro\grip@yb{\grip@bottom}\else
+      \pgfmathsetmacro\grip@yb{-\grip@close*\grip@g{row}}\fi
+    \coordinate (\grip@id/top) at (\grip@x,0);
+    \coordinate (\grip@id/bot) at (\grip@x,\grip@yb);
+    \draw[grip \grip@k{parity}, name path global=grip-wire-\the\grip@ncols]
+      (\grip@id/top) -- (\grip@id/bot);
+    \grip@label{\grip@id/top}{south}{0,\grip@g{gap}}{\grip@k{label}}%
+    \ifx\grip@close\@empty
+      \grip@label{\grip@id/bot}{north}{0,-\grip@g{gap}}{\grip@k{label}}%
+    \else
+      \node[grip cap] (\grip@id/cap) at (\grip@id/bot) {};
+      \coordinate (\grip@id/seg) at (\grip@x,{-(\grip@close-0.55)*\grip@g{row}});
+      \expandafter\grip@mark@closed\expandafter{\grip@id}%
+    \fi
+  }},
+  pics/grip box/.style={code={%
+    \pgfkeys{/grip/item/.cd, id=, label=, from=, to=, row=1, #1}%
+    \path let \p1=(\grip@k{from}/top), \p2=(\grip@k{to}/top) in
+      node[grip box, minimum width={\x2-\x1+0.6cm}] (\grip@k{id})
+        at ({(\x1+\x2)/2},{-\grip@k{row}*\grip@g{row} cm}) {$\grip@k{label}$};
+  }},
+}
+
+% overlap guard: a label crossing a wire stops the build (empty-frame safe)
+\def\grip@test#1{\path[name intersections={of=#1, total=\t}]
+  \pgfextra{\ifnum\t>0 \PackageError{grip}{label crosses wire (#1)}{}\fi};}
+\def\grip@check{%
+  \ifnum\grip@nlabels>0
+    \ifnum\grip@ncols>0
+      \foreach \l in {1,...,\the\grip@nlabels}{%
+        \foreach \w in {1,...,\the\grip@ncols}{%
+          \edef\grip@pair{grip-label-\l\space and grip-wire-\w}%
+          \expandafter\grip@test\expandafter{\grip@pair}}}%
+    \fi
+  \fi}
+
+% halo: ids -> fit list, drawn behind everything
+\def\grip@halo{%
+  \edef\grip@h{\pgfkeysvalueof{/grip/frame/halo}}%
+  \ifx\grip@h\@empty\else
+    \gdef\grip@fit{}%
+    \foreach \i in \grip@h {%
+      \expandafter\ifx\csname grip@closed@\i\endcsname\relax
+        \xdef\grip@fit{\grip@fit(\i)}%
+      \else
+        \xdef\grip@fit{\grip@fit(\i/seg)(\i/cap)}%
+      \fi}%
+    \begin{scope}[on background layer]\node[grip halo, fit=\grip@fit] {};\end{scope}%
+  \fi}
+
+\newenvironment{gripframe}[1]{%
+  \pgfkeys{/grip/frame/.cd, rows=2, halo=, #1}%
+  \global\grip@ncols=0 \global\grip@nlabels=0
+  \grip@reset@closed
+  \begin{tikzpicture}[baseline=(current bounding box.center)]}%
+  {\grip@halo\grip@check\grip@reset@closed\end{tikzpicture}}
+
+% rule-labeled equality: rule above, scalar factor below
+\newcommand\gripeq[2]{\;\mathrel{\overset{\raisebox{3pt}{\scriptsize #1}}%
+  {\underset{\raisebox{-2pt}{$\scriptstyle #2$}}{\;=\;}}}\;}
+
+% two chains from the same source to the same target, products stacked at the right
+\newcommand\gripswap[4]{%
+  \begin{tabular}{@{}l@{\qquad}c@{}}
+    #1 & $#3$\\[1ex]
+       & \rotatebox{90}{$=$}\\[1ex]
+    #2 & $#4$
+  \end{tabular}}
+\makeatother
+
+\newenvironment{gripstep}{$\displaystyle}{$}
