@@ -24,8 +24,8 @@ function}
 }
 
 \p{Then (ring-level formulation of
-\citet{Section 1.3}{bridgeman2017handwaving} and
-\citet{Section 4.1}{orus2014practical}):}
+\citet{Section 6.5, Aside 4}{bridgeman2017handwaving} and
+\citet{Section 5.2.1}{orus2014practical}):}
 
 \ol{
   \li{\strong{Vertex-copy tensor network.} Subdivide each edge #{e} into two
@@ -36,11 +36,13 @@ function}
   when #{d_v = 0}). The \vocabk{contraction}{grip-002M} of this closed
   \vocabk{tensor network}{grip-002M} equals #{Z_{\Gamma}} identically.}
   \li{\strong{Row transfer matrix on a torus.} On the periodic #{N \times M}
-  square torus #{\mathbb{Z}/N\mathbb{Z} \times \mathbb{Z}/M\mathbb{Z}}
-  (#{N, M \ge 1}) with uniform horizontal bond matrix #{B_{\mathrm{h}}},
-  vertical bond matrix #{B_{\mathrm{v}}}, and uniform site weight #{h}, let
-  #{T} be the #{2^M \times 2^M} row \vocabk{transfer matrix}{grip-002M} with
-  entries indexed by row configurations #{\tau, \tau' \in \{-1, +1\}^M}:
+  square torus multigraph on #{\mathbb{Z}/N\mathbb{Z} \times \mathbb{Z}/M\mathbb{Z}}
+  (#{N, M \ge 1}) with #{NM} horizontal edges #{((r, j), (r, j + 1))} and
+  #{NM} vertical edges #{((r, j), (r + 1, j))}, uniform horizontal bond matrix
+  #{B_{\mathrm{h}}}, vertical bond matrix #{B_{\mathrm{v}}}, and uniform site
+  weight #{h}, let #{T} be the #{2^M \times 2^M} row
+  \vocabk{transfer matrix}{grip-002M} with entries indexed by row configurations
+  #{\tau, \tau' \in \{-1, +1\}^M}:
   ##{
     T_{\tau, \tau'}
     = \left(\prod_{j=1}^M h(\tau_j)\, B_{\mathrm{h}}(\tau_j, \tau_{j+1})\right)
@@ -54,14 +56,16 @@ function}
 
 \proof{
   \p{For (1), each half-edge incident to vertex #{v} carries an index
-  #{s_h \in \{-1, +1\}}. In the network contraction, #{\Delta^{(v)}} vanishes
-  unless all half-edges incident to #{v} take a common spin value
-  #{\sigma(v) \in \{-1, +1\}}, in which case #{\Delta^{(v)}} contributes
-  #{h_v(\sigma(v))}. Every surviving assignment of half-edge indices therefore
-  corresponds bijectively to a spin configuration
-  #{\sigma : V_{\Gamma} \to \{-1, +1\}}, with each bond tensor #{B_e}
-  evaluating to #{B_e(\sigma(s(e)), \sigma(t(e)))}. Summing over all surviving
-  assignments reproduces #{Z_{\Gamma}} term by term.}
+  #{s_h \in \{-1, +1\}}. In the network contraction, for every non-isolated
+  vertex #{v} (#{d_v \ge 1}), #{\Delta^{(v)}} vanishes unless all half-edges
+  incident to #{v} take a common spin value #{\sigma(v) \in \{-1, +1\}}, in
+  which case #{\Delta^{(v)}} contributes #{h_v(\sigma(v))}; each isolated
+  vertex (#{d_v = 0}) carries no half-edges and contributes its summed factor
+  #{\Delta^{(v)} = h_v(+1) + h_v(-1)}. Surviving half-edge assignments
+  therefore biject with spin configurations on #{\{v \in V_{\Gamma} : d_v \ge 1\}},
+  with each bond tensor #{B_e} evaluating to #{B_e(\sigma(s(e)), \sigma(t(e)))},
+  and multiplying by #{\prod_{d_v = 0}(h_v(+1) + h_v(-1))} reproduces
+  #{Z_{\Gamma}} identically.}
 
   \p{For (2), write a spin configuration on
   #{\mathbb{Z}/N\mathbb{Z} \times \mathbb{Z}/M\mathbb{Z}} as an #{N}-tuple of

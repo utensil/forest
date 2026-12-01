@@ -7,12 +7,15 @@
 \date{2026-12-01}
 
 \p{Let #{k} be a commutative unital ring. A \newvocab{tensor network} on a
-finite graph (or multigraph) #{\Gamma = (V_{\Gamma}, E_{\Gamma})} assigns to
+finite multigraph #{\Gamma = (V_{\Gamma}, E_{\Gamma}, H_{\Gamma})} assigns to
 each edge #{e \in E_{\Gamma}} a finite index set #{D_e} (bond dimension
 #{|D_e|}) and to each vertex #{v \in V_{\Gamma}} a local tensor
-#{A^{(v)} : \prod_{e \ni v} D_e \to k} (with open external legs indexing
-uncontracted indices). The \newvocab{contraction} of a closed tensor network is
-the scalar (\citet{Sections 1.1-1.3}{bridgeman2017handwaving};
+#{A^{(v)} : \prod_{h \in \operatorname{inc}(v)} D_{e(h)} \to k}, where
+#{\operatorname{inc}(v) \subseteq H_{\Gamma}} is the set of half-edges
+incident to #{v} and #{e(h) \in E_{\Gamma}} is the edge containing #{h} (with
+unpaired half-edges indexing open external legs). The \newvocab{contraction} of
+a closed tensor network is the scalar
+(\citet{Sections 1.1-1.3}{bridgeman2017handwaving};
 \citet{Section 4.1}{orus2014practical})}
 
 ##{
@@ -22,8 +25,9 @@ the scalar (\citet{Sections 1.1-1.3}{bridgeman2017handwaving};
   \in k,
 }
 
-\p{where #{\operatorname{inc}(v)} denotes the multiset of half-edges incident
-to #{v}.}
+\p{where #{\alpha|_{\operatorname{inc}(v)} = (\alpha(e(h)))_{h \in \operatorname{inc}(v)}}
+(so a self-loop at #{v} supplies two half-edge indices taking the same value
+#{\alpha(e)}).}
 
 \p{When a closed tensor network decomposes into #{N} identical layers arranged
 around a periodic cylinder or torus with interface state space #{D_{\mathrm{row}}},

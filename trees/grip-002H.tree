@@ -7,9 +7,9 @@
 \date{2026-12-01}
 
 \p{\strong{Setting:} Algebraic over #{\mathbb{C}} on qubit registers
-#{(\mathbb{C}^2)^{\otimes m}} with exact running scalars (see
-\citet{Sections 3.2.1 and 3.3.1}{coecke2011interacting}, and
-\citet{Sections 2.1 and 5}{vandewetering2020zx}).}
+#{(\mathbb{C}^2)^{\otimes m}} with exact running scalars. This adapts
+\citet{Sections 3.2.1 and 3.3.1}{coecke2011interacting} and
+\citet{Sections 2.1 and 5}{vandewetering2020zx}.}
 
 \p{Join a 1-to-2 [Z spider](grip-002C) #{Z^1_2(0)} on the control qubit to a
 2-to-1 [X spider](grip-002C) #{X^2_1(0)} on the target qubit. On computational
@@ -49,9 +49,30 @@ Applying #{\operatorname{CNOT}} and fusing both same-color pairs by
   = |\Phi^+\rangle.
 }
 
-\p{Because #{Z^0_2(0) = |00\rangle + |11\rangle} is the unnormalized cup of
-\ref{grip-000E} and #{Z^2_0(0) = \langle 00| + \langle 11|} is the matching
-cap, inserting a Pauli correction spider #{Z^1_1(\pi)} or #{X^1_1(\pi)} in
-quantum teleportation fuses across the bent wire by \ref{grip-002E} and
-straightens to the identity map with running scalar #{\frac{1}{2}}, matching
-the snake reduction of \ref{grip-000E} for #{d = 2}.}
+\p{Finally, the unnormalized Bell cup and cap of \ref{grip-000E} coincide in
+both spider colors by direct expansion in #{|+\rangle, |-\rangle}:}
+
+##{
+  \begin{aligned}
+    Z^0_2(0) &= |00\rangle + |11\rangle = |{+}\,{+}\rangle + |{-}\,{-}\rangle = X^0_2(0), \\
+    Z^2_0(0) &= \langle 00| + \langle 11| = \langle {+}\,{+}| + \langle {-}\,{-}| = X^2_0(0).
+  \end{aligned}
+}
+
+\p{In quantum teleportation, the Bell measurement branch
+#{\frac{1}{\sqrt{2}} Z^2_0(0)(U_a^{\dagger} \otimes \grip/id)} and Bob's
+matching Pauli correction #{U_a} place a matching pair of #{\pi}-spiders on
+the bent wire (each contributing #{\frac{1}{\sqrt{2}}} from the normalized
+Bell state and effect). By \ref{grip-002E}, the two Z-branch spiders fuse
+directly to}
+
+##{
+  \frac{1}{2}\, Z^1_1(\pi) \bigl(Z^2_0(0) \otimes \grip/id\bigr)
+    \bigl(Z^1_1(\pi) \otimes Z^0_2(0)\bigr)
+  = \frac{1}{2}\, Z^1_1(2\pi)
+  = \frac{1}{2}\, \grip/id,
+}
+
+\p{and replacing #{Z} by #{X} gives the identical cancellation for #{X^1_1(\pi)}
+(and their product handles #{Y = i X Z}), recovering the snake reduction of
+\ref{grip-000E} for #{d = 2} with exact running scalar #{\frac{1}{2}}.}
