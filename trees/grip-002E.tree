@@ -1,0 +1,61 @@
+\import{grip-macros}
+\meta{agent-authored}{true}
+\tag{math}
+\tag{grip}
+\taxon{Proposition}
+\title{Spider fusion}
+\date{2026-12-01}
+
+\p{\strong{Setting:} Algebraic (commutative unital ring #{k} for qudit phase
+spiders on #{k^n}; specializing to qubit Z and X spiders over #{\mathbb{C}}).}
+
+\p{Let #{\delta^m_r(c)} and #{\delta^{m'}_{r'}(c')} be two
+\vocabk{qudit phase spiders}{grip-002C} on #{k^n} with phase tuples
+#{c, c' \in k^n}, and suppose #{p \ge 1} output legs of #{\delta^m_r(c)} are
+contracted with #{p} input legs of #{\delta^{m'}_{r'}(c')} (so #{r \ge p} and
+#{m' \ge p}). Then the composite equals a single phase spider with
+componentwise product phase #{(c \odot c')_j = c_j c'_j}:}
+
+##{
+  \bigl(\delta^{m'}_{r'}(c') \otimes \grip/id_{(k^n)^{\otimes (r - p)}}\bigr)
+  \circ
+  \bigl(\grip/id_{(k^n)^{\otimes (m' - p)}} \otimes \delta^m_r(c)\bigr)
+  = \delta^{m + m' - p}_{r + r' - p}(c \odot c')
+}
+
+\p{(with the #{p} contracted wires placed adjacent by symmetry). Writing
+#{\circ_p} for this #{p}-wire contraction, over #{\mathbb{C}} for qubit
+\vocabk{Z spiders}{grip-002C} and \vocabk{X spiders}{grip-002C} joined by
+#{p \ge 1} wires, same-color spiders fuse by adding phases modulo #{2\pi}
+(extending \citet{Section 2.2.2}{coecke2011interacting} and
+\citet{Section 4.1}{vandewetering2020zx} to arbitrary rings):}
+
+##{
+  \begin{aligned}
+    Z^{m'}_{r'}(\beta) \circ_p Z^m_r(\alpha) &= Z^{m + m' - p}_{r + r' - p}(\alpha + \beta), \\
+    X^{m'}_{r'}(\beta) \circ_p X^m_r(\alpha) &= X^{m + m' - p}_{r + r' - p}(\alpha + \beta).
+  \end{aligned}
+}
+
+\proof{
+  \p{Expand both qudit spiders in the standard basis #{(e_j)} and dual basis
+  #{(e^j)} of #{k^n}, where #{e^i(e_j) = \delta_{ij}}. Contracting #{p \ge 1}
+  outputs of #{\delta^m_r(c)} into #{p} inputs of #{\delta^{m'}_{r'}(c')}
+  evaluates #{p} factors of #{e^{j'}(e_j) = \delta_{j', j}}, yielding}
+
+  ##{
+    \sum_{j, j' \in \mathbb{Z}/n\mathbb{Z}}
+      c_j c'_{j'}\, \delta_{j', j}^p\,
+      e_{j'}^{\otimes r'} \otimes e_j^{\otimes (r - p)}
+      \otimes (e^{j'})^{\otimes (m' - p)} \otimes (e^j)^{\otimes m}.
+  }
+
+  \p{Because #{p \ge 1}, #{\delta_{j', j}^p = \delta_{j', j}}, collapsing the
+  double sum to #{j' = j} and producing
+  #{\sum_{j} (c_j c'_j)\, e_j^{\otimes (r + r' - p)} \otimes (e^j)^{\otimes (m + m' - p)} = \delta^{m + m' - p}_{r + r' - p}(c \odot c')}.}
+
+  \p{Setting #{k = \mathbb{C}}, #{n = 2}, #{c = (1, e^{i\alpha})}, and
+  #{c' = (1, e^{i\beta})} gives #{c \odot c' = (1, e^{i(\alpha + \beta)})},
+  proving Z-spider fusion. The identical basis computation in the orthonormal
+  Hadamard basis #{(|+\rangle, |-\rangle)} proves X-spider fusion.}
+}

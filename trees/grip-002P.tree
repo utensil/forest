@@ -1,0 +1,73 @@
+\import{grip-macros}
+\meta{agent-authored}{true}
+\tag{math}
+\tag{grip}
+\taxon{Proposition}
+\title{Exact decimation of the Ising chain}
+\date{2026-12-01}
+
+\p{\strong{Setting:} Algebraic (commutative unital ring #{k}), with a real
+specialization over #{k = \mathbb{R}}.}
+
+\p{Consider a one-dimensional zero-field Ising bond matrix
+#{B_{a, t}(s, s') = a(1 + t\, s s')} on spins #{s, s' \in \{-1, +1\}} with
+parameters #{a, t \in k} (an exact one-dimensional ring-level realization of
+the real-space coarse-graining of \citek{kadanoff1966scaling}):}
+
+\ol{
+  \li{\strong{Single-spin decimation.} Summing out an intermediate spin
+  #{s_2 \in \{-1, +1\}} between #{s_1} and #{s_3} produces a renormalized bond
+  matrix with explicit scalar factor #{2a^2} and squared coupling #{t^2}:
+  ##{
+    \sum_{s_2 \in \{-1, +1\}}
+      a(1 + t\, s_1 s_2)\, a(1 + t\, s_2 s_3)
+    = 2a^2\bigl(1 + t^2\, s_1 s_3\bigr).
+  }}
+  \li{\strong{Periodic chain reduction.} On a periodic chain of #{2N} sites
+  (#{N \ge 1}) with uniform bond matrix #{B_{a, t}}, decimating all #{N}
+  even-indexed sites yields
+  ##{
+    Z_{2N}(a, t)
+    = \grip/tr(B_{a, t}^{2N})
+    = \grip/tr\bigl((B_{2a^2, t^2})^N\bigr)
+    = (2a^2)^N\, Z_N(1, t^2).
+  }}
+  \li{\strong{Real Boltzmann specialization.} Over #{k = \mathbb{R}} with
+  dimensionless coupling #{\beta J \in \mathbb{R}}, writing
+  #{e^{\beta J s s'} = \cosh(\beta J)\bigl(1 + \tanh(\beta J)\, s s'\bigr)}
+  sets #{a = \cosh(\beta J)} and #{t = \tanh(\beta J)}. Decimating one spin
+  yields the exact coupling map
+  ##{
+    \tanh(\beta J') = \tanh^2(\beta J),
+  }
+  with exact running scalar
+  #{2 \cosh^2(\beta J) / \cosh(\beta J')} per decimated spin (or equivalently
+  scalar #{2} in the normalized #{(1 + t\, s s')} parameterization).}
+}
+
+\proof{
+  \p{For (1), expand the product and use #{s_2^2 = 1} together with
+  #{\sum_{s_2 \in \{-1, +1\}} 1 = 2} and #{\sum_{s_2 \in \{-1, +1\}} s_2 = 0}:}
+
+  ##{
+    \begin{aligned}
+      \sum_{s_2 \in \{-1, +1\}} a^2(1 + t\, s_1 s_2)(1 + t\, s_2 s_3)
+      &= a^2 \sum_{s_2 \in \{-1, +1\}} \bigl(1 + t(s_1 + s_3)s_2 + t^2 s_1 s_3\bigr) \\
+      &= 2a^2(1 + t^2 s_1 s_3).
+    \end{aligned}
+  }
+
+  \p{For (2), (1) states the #{2 \times 2} matrix identity
+  #{B_{a, t}^2 = 2a^2 B_{1, t^2} = B_{2a^2, t^2}}. Applying \ref{grip-002O} (2)
+  for #{M = 1} with #{B_{\mathrm{h}} = 1} and #{h = 1} gives
+  #{Z_{2N}(a, t) = \grip/tr(B_{a, t}^{2N}) = \grip/tr\bigl((2a^2 B_{1, t^2})^N\bigr) = (2a^2)^N Z_N(1, t^2)}.}
+
+  \p{For (3), because #{s s' \in \{-1, +1\}}, the hyperbolic identity
+  #{e^{\beta J s s'} = \cosh(\beta J) + s s' \sinh(\beta J) = \cosh(\beta J)(1 + \tanh(\beta J)\, s s')}
+  holds identically. Applying (1) produces
+  #{2 \cosh^2(\beta J)(1 + \tanh^2(\beta J)\, s_1 s_3)}. Since
+  #{|\tanh(\beta J)| < 1}, there is a unique real coupling #{\beta J' \ge 0}
+  with #{\tanh(\beta J') = \tanh^2(\beta J)}, and factoring out
+  #{\cosh(\beta J')} yields
+  #{\frac{2 \cosh^2(\beta J)}{\cosh(\beta J')}\, e^{\beta J' s_1 s_3}}.}
+}
