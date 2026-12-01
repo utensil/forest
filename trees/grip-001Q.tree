@@ -6,34 +6,42 @@
 \title{Graph expansion with symmetry factors}
 \date{2026-12-01}
 
-\p{\strong{Setting:} Algebraic (commutative unital ring #{k} in which the
-required factorials #{v!} and #{d!} are units; in particular any
-#{\mathbb{Q}}-algebra #{k}).}
+\p{\strong{Setting:} Algebraic (commutative unital #{\mathbb{Q}}-algebra #{k}
+for the full formal power series in #{\lambda}; at a fixed finite order
+#{\lambda^n}, any commutative unital ring #{k} in which #{n!} and every vertex
+valence factorial #{d_a!} are units).}
 
-\p{Let #{V = k^N} be a finite free #{k}-module with standard basis
-#{(e_1, \dots, e_N)}, dual coordinate forms #{(x_1, \dots, x_N)}, and
-symmetric \vocabk{covariance pairing}{grip-001M} #{K_{ij} = K(x_i, x_j)}.
-Fix an interaction polynomial
-#{U(x) = \sum_{a \in \mathcal{A}} \frac{1}{d_a!} \sum_{i_1, \dots, i_{d_a}} c^{(a)}_{i_1 \dots i_{d_a}} x_{i_1} \cdots x_{i_{d_a}}}
-with symmetric vertex tensors #{c^{(a)}} of valences #{d_a \ge 1}. Then, as a
-formal power series in #{\lambda}, the perturbative partition function expands
-over isomorphism classes of unlabeled vacuum \vocabk{Feynman graphs}{grip-001N}
-#{\Gamma} (whose vertices carry types #{a \in \mathcal{A}} of valence #{d_a})
-as}
+\p{Let #{V} be a finite free #{k}-module with symmetric
+\vocabk{covariance pairing}{grip-001M} #{K : V^* \times V^* \to k}. Fix a
+finite set #{\mathcal{A}} of vertex types with valences #{d_a \ge 1}, symmetric
+vertex tensors #{c^{(a)} \in \operatorname{Sym}^{d_a}(V^*)} (viewed as
+symmetric multilinear forms on #{V}), and the interaction polynomial
+#{U = \sum_{a \in \mathcal{A}} \frac{1}{d_a!} c^{(a)} \in \operatorname{Sym}(V^*)}.
+Then, as a formal power series in #{\lambda}, the perturbative partition
+function expands over isomorphism classes of unlabeled typed vacuum
+\vocabk{Feynman graphs}{grip-001N} #{\Gamma} (with vertex types
+#{a : V_{\Gamma} \to \mathcal{A}} of valence #{d_{a(v)}}) as}
 
 ##{
   Z(\lambda)
-  = \bigl\langle \exp\bigl(-\lambda\, U(x)\bigr) \bigr\rangle_K
+  = \bigl\langle \exp(-\lambda\, U) \bigr\rangle_K
   = \sum_{[\Gamma]} \frac{(-\lambda)^{|V_{\Gamma}|}}{|\operatorname{Aut}(\Gamma)|}\, W(\Gamma),
 }
 
-\p{where #{|\operatorname{Aut}(\Gamma)|} is the order of the
-\vocabk{graph automorphism}{grip-001N} group of #{\Gamma} and
-#{W(\Gamma) = \sum_{\phi : H_{\Gamma} \to \{1, \dots, N\}} \bigl(\prod_{v \in V_{\Gamma}} c^{(a(v))}_{\phi(\alpha^{-1}(v))}\bigr) \bigl(\prod_{\{h, h'\} \in E_{\Gamma}} K_{\phi(h)\phi(h')}\bigr)}
-is the contracted tensor amplitude (\citet{Propositions 2.13, 2.14, 2.17, and 2.18}{polyak2005feynman}).}
+\p{where #{|\operatorname{Aut}(\Gamma)|} is the order of the type-preserving
+\vocabk{graph automorphism}{grip-001N} group of #{\Gamma} and #{W(\Gamma) \in k}
+is the full tensor contraction of #{\bigotimes_{v \in V_{\Gamma}} c^{(a(v))}}
+along #{K} over the edges #{E_{\Gamma}} (algebraic adaptation of
+\citet{Propositions 2.13, 2.14, 2.17, and 2.18}{polyak2005feynman}).}
 
 \proof{
-  \p{Expanding #{\exp(-\lambda U(x))} at order #{\lambda^n} gives}
+  \p{Fix a basis #{(e_1, \dots, e_N)} of #{V} with dual coordinate forms
+  #{(x_1, \dots, x_N)}, covariance matrix #{K_{ij} = K(x_i, x_j)}, and
+  symmetric tensor coefficients #{c^{(a)}_{i_1 \dots i_{d_a}}} so that
+  #{U = \sum_{a \in \mathcal{A}} \frac{1}{d_a!} \sum_{i_1, \dots, i_{d_a}} c^{(a)}_{i_1 \dots i_{d_a}} x_{i_1} \cdots x_{i_{d_a}}},
+  and for any typed graph #{\Gamma},
+  #{W(\Gamma) = \sum_{\phi : H_{\Gamma} \to \{1, \dots, N\}} \bigl(\prod_{v \in V_{\Gamma}} c^{(a(v))}_{\phi(\alpha^{-1}(v))}\bigr) \bigl(\prod_{\{h, h'\} \in E_{\Gamma}} K_{\phi(h)\phi(h')}\bigr)}.
+  Expanding #{\exp(-\lambda U)} at order #{\lambda^n} gives}
 
   ##{
     \frac{(-\lambda)^n}{n!} \sum_{a_1, \dots, a_n \in \mathcal{A}}

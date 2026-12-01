@@ -19,12 +19,18 @@ measurable spatial interaction region #{\Omega \subset \mathbb{R}^d} with
 }
 
 \ol{
-  \li{#{K_{\Lambda}} is real-valued, smooth, symmetric, positive definite,
-  and globally bounded with
-  #{|K_{\Lambda}(x - y)| \le K_{\Lambda}(0) < \infty} for all
-  #{x, y \in \mathbb{R}^d}.}
-  \li{For every finite \vocabk{Feynman graph}{grip-001N} #{\Gamma} with
-  vertices integrated over #{\Omega}, the regularized graph amplitude}
+  \li{#{K_{\Lambda}} is real-valued, smooth, symmetric, positive definite on
+  distinct points (positive semidefinite on arbitrary finite point sets), and
+  globally bounded with #{|K_{\Lambda}(x - y)| \le K_{\Lambda}(0) < \infty}
+  for all #{x, y \in \mathbb{R}^d}.}
+  \li{Let #{\phi_{\Lambda}} be a centered Gaussian random field on
+  #{\mathbb{R}^d} with covariance #{K_{\Lambda}} and continuous sample paths,
+  and let
+  #{U_{\Omega}(\phi_{\Lambda}) = \int_{\Omega} \sum_{a \in \mathcal{A}} \frac{c_a}{d_a!}\, \phi_{\Lambda}(x)^{d_a}\, dx}
+  be a finite polynomial interaction on #{\Omega} (#{c_a \in \mathbb{R}},
+  #{d_a \ge 1}). For every finite typed \vocabk{Feynman graph}{grip-001N}
+  #{\Gamma} with vertices integrated over #{\Omega}, the regularized graph
+  amplitude}
   ##{
     I_{\Lambda}(\Gamma)
     = \int_{\Omega^{|V_{\Gamma}|}}
@@ -32,9 +38,12 @@ measurable spatial interaction region #{\Omega \subset \mathbb{R}^d} with
       \prod_{v \in V_{\Gamma}} dx_v
   }
   \p{converges absolutely, with
-  #{|I_{\Lambda}(\Gamma)| \le \operatorname{vol}(\Omega)^{|V_{\Gamma}|}\, K_{\Lambda}(0)^{|E_{\Gamma}|}},
-  and the regularized finite-order Gaussian perturbation expansion holds term
-  by term (\citet{Chapters 8 and 9}{glimm1987quantum}).}
+  #{|I_{\Lambda}(\Gamma)| \le \operatorname{vol}(\Omega)^{|V_{\Gamma}|}\, K_{\Lambda}(0)^{|E_{\Gamma}|}}.
+  For every integer #{n \ge 0}, the #{n}-th perturbative moment
+  #{\mathbb{E}[(-U_{\Omega}(\phi_{\Lambda}))^n]/n!} is finite and equals the
+  finite sum of #{\frac{(-1)^n}{|\operatorname{Aut}(\Gamma)|} \bigl(\prod_{v \in V_{\Gamma}} c_{a(v)}\bigr) I_{\Lambda}(\Gamma)}
+  over unlabeled typed vacuum graphs with #{|V_{\Gamma}| = n}
+  (\citet{Chapters 8 and 9}{glimm1987quantum}).}
   \li{The one-loop tadpole value #{K_{\Lambda}(0)} evaluates explicitly in
   dimensions #{d = 2} and #{d = 4} to}
   ##{
@@ -54,10 +63,14 @@ measurable spatial interaction region #{\Omega \subset \mathbb{R}^d} with
   which has finite Lebesgue measure. Evenness in #{p} makes #{K_{\Lambda}}
   real-valued and symmetric (#{K_{\Lambda}(-z) = K_{\Lambda}(z)});
   differentiation under the integral sign on the compact domain #{B_{\Lambda}}
-  shows #{K_{\Lambda} \in C^{\infty}(\mathbb{R}^d)}; and for any finite linear
-  combination #{\sum_a c_a K_{\Lambda}(x_a - x_b) \overline{c_b} = \int_{B_{\Lambda}} |\sum_a c_a e^{i p \cdot x_a}|^2 (|p|^2 + m^2)^{-1} (2\pi)^{-d} dp \ge 0},
-  giving positive definiteness. Since #{|e^{i p \cdot (x - y)}| = 1}, the
-  triangle inequality yields}
+  shows #{K_{\Lambda} \in C^{\infty}(\mathbb{R}^d)}; and for any finite points
+  #{x_a \in \mathbb{R}^d} and complex scalars #{c_a},
+  #{\sum_{a, b} c_a K_{\Lambda}(x_a - x_b) \overline{c_b} = \int_{B_{\Lambda}} |\sum_a c_a e^{i p \cdot x_a}|^2 (|p|^2 + m^2)^{-1} (2\pi)^{-d} dp \ge 0}.
+  When the #{x_a} are pairwise distinct, the real-analytic trigonometric
+  polynomial #{\sum_a c_a e^{i p \cdot x_a}} cannot vanish identically on the
+  open interior of #{B_{\Lambda}} unless every #{c_a = 0}, so the covariance
+  matrix is strictly positive definite on distinct points. Since
+  #{|e^{i p \cdot (x - y)}| = 1}, the triangle inequality yields}
 
   ##{
     |K_{\Lambda}(x - y)|
@@ -71,11 +84,19 @@ measurable spatial interaction region #{\Omega \subset \mathbb{R}^d} with
   to each of the #{|E_{\Gamma}|} edges (where #{s(e), t(e) \in V_{\Gamma}} are
   the endpoints of #{e}, possibly equal for a self-loop) yields
   #{\int_{\Omega^{|V_{\Gamma}|}} \prod_e |K_{\Lambda}(x_{s(e)} - x_{t(e)})|\, \prod_v dx_v \le \operatorname{vol}(\Omega)^{|V_{\Gamma}|} K_{\Lambda}(0)^{|E_{\Gamma}|} < \infty},
-  proving absolute convergence. Because the cutoff Gaussian field
-  #{\phi_{\Lambda}} on #{\Omega} has continuous bounded covariance
-  #{K_{\Lambda}}, all polynomial moments of #{\int_{\Omega} \phi_{\Lambda}(x)^n dx}
-  are finite and expand by Fubini's theorem and \ref{grip-001P} into the finite
-  graph sum of \ref{grip-001Q} at each fixed perturbation order.}
+  proving absolute convergence. Because #{K_{\Lambda} \in C^{\infty}(\mathbb{R}^d)},
+  #{\phi_{\Lambda}} has a continuous (hence jointly measurable) modification,
+  and each #{\phi_{\Lambda}(x)} is centered Gaussian with variance
+  #{K_{\Lambda}(0)}. By the generalized Hölder inequality, for any integers
+  #{d_1, \dots, d_n \ge 1},
+  #{\int_{\Omega^n} \mathbb{E}\bigl[\prod_{r=1}^n |\phi_{\Lambda}(x_r)|^{d_r}\bigr]\, dx_1 \cdots dx_n \le \operatorname{vol}(\Omega)^n \prod_{r=1}^n \mathbb{E}\bigl[|\phi_{\Lambda}(0)|^{n d_r}\bigr]^{1/n} < \infty}.
+  Fubini's theorem therefore commutes #{\mathbb{E}} with integration over
+  #{\Omega^n}. Outside the Lebesgue-null union of diagonals #{x_r = x_s}
+  (#{r \neq s}), the finite-dimensional covariance matrix
+  #{(K_{\Lambda}(x_r - x_s))_{r,s=1}^n} is strictly positive definite by (1),
+  so \ref{grip-001P} (3) expands #{\mathbb{E}[\prod_{r=1}^n \phi_{\Lambda}(x_r)^{d_r}]}
+  into Wick pairings and the orbit-stabilizer counting of \ref{grip-001Q}
+  collects the integrated pairings into the stated finite graph sum.}
 
   \p{For (3), passing to spherical coordinates with surface area
   #{\operatorname{vol}(S^{d-1})} gives}
