@@ -1,0 +1,75 @@
+\import{grip-macros}
+\meta{agent-authored}{true}
+\tag{math}
+\tag{grip}
+\taxon{Proposition}
+\title{The binor identity}
+\date{2026-12-01}
+
+\p{\strong{Setting:} Algebraic (rank-2 free module over a commutative unital
+ring #{k}).}
+
+\p{Let #{V} be a free #{k}-module of rank #{2} equipped with a nondegenerate
+alternating bilinear form #{\varepsilon : V \otimes_k V \to k}. In the
+\vocabk{binor calculus}{grip-000J} convention
+#{\grip/ev_{\varepsilon}(u \otimes v) = \varepsilon(u, v)} and
+#{\grip/coev_{\varepsilon}(1) = -\varepsilon^{-1}} (explicitly, in any
+symplectic basis #{(e_1, e_2)} with #{\varepsilon(e_1, e_2) = 1},
+#{\grip/coev_{\varepsilon}(1) = -e_1 \otimes e_2 + e_2 \otimes e_1}), the
+following identities hold canonically independent of basis choice:}
+
+\ol{
+  \li{Both snake composites equal #{+\grip/id_V}:
+  ##{
+    (\grip/ev_{\varepsilon} \otimes \grip/id_V) \circ (\grip/id_V \otimes \grip/coev_{\varepsilon}) = \grip/id_V,
+    \qquad
+    (\grip/id_V \otimes \grip/ev_{\varepsilon}) \circ (\grip/coev_{\varepsilon} \otimes \grip/id_V) = \grip/id_V.
+  }}
+  \li{The closed loop evaluates to #{\delta = \grip/ev_{\varepsilon}(\grip/coev_{\varepsilon}(1)) = -2 \cdot 1_k}.}
+  \li{The cap-cup endomorphism #{e = \grip/coev_{\varepsilon} \circ \grip/ev_{\varepsilon} \in \operatorname{End}_k(V \otimes_k V)}
+  satisfies the binor identity
+  ##{
+    e = \grip/swap_{V,V} - \grip/id_{V \otimes V}.
+  }}
+}
+
+\proof{
+  \p{Choose a symplectic basis #{(e_1, e_2)} of #{V} so that
+  #{\varepsilon(e_1, e_2) = 1}, #{\varepsilon(e_2, e_1) = -1}, and
+  #{\varepsilon(e_1, e_1) = \varepsilon(e_2, e_2) = 0}. Any other symplectic
+  basis #{(e'_1, e'_2)} is given by #{e'_1 = a e_1 + c e_2},
+  #{e'_2 = b e_1 + d e_2} with #{ad - bc = 1}, and direct expansion gives
+  #{-e'_1 \otimes e'_2 + e'_2 \otimes e'_1 = (ad - bc)(-e_1 \otimes e_2 + e_2 \otimes e_1) = -e_1 \otimes e_2 + e_2 \otimes e_1}.
+  Hence #{\grip/coev_{\varepsilon}} is independent of the chosen symplectic
+  basis.}
+
+  \p{For (1), evaluating #{(\grip/ev_{\varepsilon} \otimes \grip/id_V) \circ (\grip/id_V \otimes \grip/coev_{\varepsilon})}
+  on #{e_1} and #{e_2} gives}
+
+  ##{
+    e_1 \longmapsto -e_1 \otimes e_1 \otimes e_2 + e_1 \otimes e_2 \otimes e_1
+    \longmapsto 0 + \varepsilon(e_1, e_2)\,e_1 = e_1,
+  }
+
+  ##{
+    e_2 \longmapsto -e_2 \otimes e_1 \otimes e_2 + e_2 \otimes e_2 \otimes e_1
+    \longmapsto -\varepsilon(e_2, e_1)\,e_2 + 0 = e_2.
+  }
+
+  \p{Similarly, #{(\grip/id_V \otimes \grip/ev_{\varepsilon}) \circ (\grip/coev_{\varepsilon} \otimes \grip/id_V)}
+  sends #{e_1 \mapsto -\varepsilon(e_2, e_1)\,e_1 = e_1} and
+  #{e_2 \mapsto \varepsilon(e_1, e_2)\,e_2 = e_2}. Thus both snakes equal
+  #{+\grip/id_V}.}
+
+  \p{For (2), #{\grip/ev_{\varepsilon}(\grip/coev_{\varepsilon}(1)) = -\varepsilon(e_1, e_2) + \varepsilon(e_2, e_1) = -1 - 1 = -2 \cdot 1_k}.}
+
+  \p{For (3), check #{e = \grip/coev_{\varepsilon} \circ \grip/ev_{\varepsilon}}
+  on the 4 basis tensors of #{V \otimes_k V}:
+  #{e(e_1 \otimes e_1) = 0 = (\grip/swap_{V,V} - \grip/id_{V \otimes V})(e_1 \otimes e_1)},
+  #{e(e_2 \otimes e_2) = 0 = (\grip/swap_{V,V} - \grip/id_{V \otimes V})(e_2 \otimes e_2)},
+  #{e(e_1 \otimes e_2) = 1 \cdot (-e_1 \otimes e_2 + e_2 \otimes e_1) = (\grip/swap_{V,V} - \grip/id_{V \otimes V})(e_1 \otimes e_2)},
+  and #{e(e_2 \otimes e_1) = (-1)(-e_1 \otimes e_2 + e_2 \otimes e_1) = (\grip/swap_{V,V} - \grip/id_{V \otimes V})(e_2 \otimes e_1)}.
+  In coordinates with #{\grip/ev_{\varepsilon,ab} = \varepsilon_{ab}} and
+  #{\grip/coev_{\varepsilon}^{cd} = -\varepsilon^{cd}}, this is
+  #{-\varepsilon_{ab}\varepsilon^{cd} = \delta_a^d \delta_b^c - \delta_a^c \delta_b^d}.}
+}

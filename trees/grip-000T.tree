@@ -1,0 +1,92 @@
+\import{grip-macros}
+\meta{agent-authored}{true}
+\tag{math}
+\tag{grip}
+\taxon{Proposition}
+\title{Haar-averaged spin networks for compact groups}
+\date{2026-12-01}
+
+\p{\strong{Setting:} Analytic (compact Lie group #{G} with normalized
+bi-invariant Haar measure #{\mu_G}, #{\int_G d\mu_G(g) = 1}, and
+finite-dimensional continuous unitary representations over #{\mathbb{C}}).}
+
+\p{Let #{(\rho, V_{\rho})} and #{(\tau, V_{\tau})} be finite-dimensional
+continuous irreducible unitary representations of #{G} over #{\mathbb{C}},
+taken from a fixed system of pairwise non-isomorphic representatives.}
+
+\ol{
+  \li{For any linear map #{M : V_{\tau} \to V_{\rho}}, averaging by conjugation
+  over #{G} yields}
+  ##{
+    \int_G \rho(g)\, M\, \tau(g^{-1})\, d\mu_G(g)
+    = \frac{\delta_{\rho\tau}\,\grip/tr(M)}{\dim V_{\rho}}\,\grip/id_{V_{\rho}}.
+  }
+  \li{Equivalently, as an endomorphism of #{V_{\rho} \otimes V_{\tau}^*},
+  averaging an edge carrying two opposite strands labeled #{\rho} and
+  #{\tau^*} pairs their endpoints through canonical evaluation and
+  coevaluation with scalar factor #{\frac{1}{\dim V_{\rho}}}:}
+  ##{
+    \int_G \rho(g) \otimes \tau^*(g)\, d\mu_G(g)
+    = \frac{\delta_{\rho\tau}}{\dim V_{\rho}}\,\grip/coev_{V_{\rho}} \circ \grip/ev_{V_{\rho}} \circ \grip/swap_{V_{\rho}, V_{\rho}^*}.
+  }
+  \li{For #{G = \mathrm{SU}(2)}, every closed \vocabk{spin network}{grip-000J}
+  built from spin-half strands and Haar-averaged edges reduces by (2) (with
+  scalar #{\frac{1}{2}} per averaged edge) to closed binor networks evaluated
+  by \ref{grip-000M}, \ref{grip-000N}, \ref{grip-000O}, and \ref{grip-000Q}.
+  By the Peter-Weyl theorem \citet{Chapter III, Section 3, Theorem 3.1}{brocker1985representations}
+  (cited, not proved here), the matrix coefficients of all irreducible unitary
+  representations span a dense subspace of #{L^2(G, \mu_G)}.}
+}
+
+\proof{
+  \p{For (1), set #{P(M) = \int_G \rho(g)\,M\,\tau(g^{-1})\,d\mu_G(g)}. Since
+  #{g \mapsto \rho(g) M \tau(g^{-1})} is continuous on the compact group #{G},
+  the integral converges in the finite-dimensional space
+  #{\operatorname{Hom}_{\mathbb{C}}(V_{\tau}, V_{\rho})}. For any #{h \in G},
+  left invariance of #{\mu_G} gives}
+
+  ##{
+    \rho(h)\, P(M)\, \tau(h^{-1})
+    = \int_G \rho(hg)\, M\, \tau((hg)^{-1})\, d\mu_G(g)
+    = P(M),
+  }
+
+  \p{so #{P(M) : V_{\tau} \to V_{\rho}} is a #{G}-intertwiner. By Schur's lemma
+  over the algebraically closed field #{\mathbb{C}}, #{P(M) = 0} whenever
+  #{\rho \neq \tau}, while for #{\rho = \tau} there exists #{\lambda \in \mathbb{C}}
+  with #{P(M) = \lambda\,\grip/id_{V_{\rho}}}. Taking traces and using
+  linearity of integration, cyclicity of trace (\ref{grip-000D}), and
+  #{\int_G d\mu_G(g) = 1} gives}
+
+  ##{
+    \lambda \dim V_{\rho}
+    = \grip/tr(P(M))
+    = \int_G \grip/tr\bigl(\rho(g)\,M\,\rho(g)^{-1}\bigr)\,d\mu_G(g)
+    = \int_G \grip/tr(M)\,d\mu_G(g)
+    = \grip/tr(M),
+  }
+
+  \p{whence #{\lambda = \frac{\grip/tr(M)}{\dim V_{\rho}}}.}
+
+  \p{For (2), under the canonical isomorphism
+  #{\operatorname{Hom}_{\mathbb{C}}(V_{\tau}, V_{\rho}) \cong V_{\rho} \otimes V_{\tau}^*},
+  an elementary tensor #{u \otimes \alpha} corresponds to the rank-one map
+  #{M_{u,\alpha}(w) = \alpha(w)\,u}, whose trace when #{\rho = \tau} is
+  #{\alpha(u) = (\grip/ev_{V_{\rho}} \circ \grip/swap_{V_{\rho}, V_{\rho}^*})(u \otimes \alpha)}
+  and whose conjugation #{\rho(g) M_{u,\alpha} \tau(g^{-1})} corresponds to
+  #{\rho(g) u \otimes \tau^*(g)\alpha} (where #{(\tau^*(g)\alpha)(w) = \alpha(\tau(g^{-1}) w)}).
+  Substituting #{M_{u,\alpha}} into (1) gives
+  #{\frac{\delta_{\rho\tau}}{\dim V_{\rho}}\,\alpha(u)\,\grip/coev_{V_{\rho}}(1)},
+  which is #{\frac{\delta_{\rho\tau}}{\dim V_{\rho}}\,\grip/coev_{V_{\rho}} \circ \grip/ev_{V_{\rho}} \circ \grip/swap_{V_{\rho}, V_{\rho}^*}}
+  applied to #{u \otimes \alpha} (in an orthonormal basis, this is Schur
+  orthogonality
+  #{\int_G \rho_{ib}(g)\,\tau_{aj}(g^{-1})\,d\mu_G(g) = \frac{\delta_{\rho\tau}}{\dim V_{\rho}}\,\delta_{ij}\delta_{ab}}).}
+
+  \p{For (3), for #{G = \mathrm{SU}(2)} the defining spin-half representation
+  #{V = \mathbb{C}^2} has #{\dim V = 2} and is self-dual through the
+  #{\mathrm{SU}(2)}-invariant alternating form #{\varepsilon} of \ref{grip-000M}.
+  Applying (2) to each Haar-averaged edge replaces paired opposite spin-half
+  strands by #{\frac{1}{2}} times the cap-cup pairing, reducing any closed
+  spin-half network to closed binor diagrams evaluated by \ref{grip-000M}
+  through \ref{grip-000Q}.}
+}

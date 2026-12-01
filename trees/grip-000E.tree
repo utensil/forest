@@ -1,0 +1,56 @@
+\import{grip-macros}
+\meta{agent-authored}{true}
+\tag{math}
+\tag{grip}
+\taxon{Example}
+\title{Quantum teleportation as a straightened snake}
+\date{2026-12-01}
+
+\p{\strong{Setting:} Algebraic over #{\mathbb{C}} (finite-dimensional complex
+Hilbert space #{V = \mathbb{C}^d} with standard Hermitian inner product,
+following \citet{Section 6.2, Definition 29 and Theorem 30}{abramsky2009categorical}).}
+
+\p{Fix an orthonormal basis #{(e_0, \dots, e_{d-1})} of #{V}, identifying
+#{V^*} with #{V} through the conjugate-linear Riesz map #{e_i^* = \langle e_i, \cdot \rangle}.
+Let #{\{U_a\}_{a=1}^{d^2}} be a unitary operator basis of
+#{\operatorname{End}_{\mathbb{C}}(V)} satisfying
+#{\grip/tr(U_a^{\dagger} U_b) = d\,\delta_{ab}} (for a qubit #{d = 2}, the 4
+Pauli matrices #{\{\grip/id, X, Y, Z\}}). On three copies
+#{V_1, V_2, V_3} of #{V}, the normalized Bell state on #{V_2 \otimes V_3} is
+the scaled cup}
+
+##{
+  |\Phi^+\rangle_{23}
+  = \frac{1}{\sqrt{d}} \sum_{j=0}^{d-1} e_j \otimes e_j
+  = \frac{1}{\sqrt{d}}\,\grip/coev_V(1),
+}
+
+\p{and the orthonormal Bell basis of #{V_1 \otimes V_2} is given by
+#{|\Phi_a\rangle_{12} = \frac{1}{\sqrt{d}} \sum_{i=0}^{d-1} (U_a e_i) \otimes e_i},
+whose dual bras #{\langle \Phi_a |_{12}} act as scaled caps with
+#{U_a^{\dagger}} inserted on the first wire:
+#{\langle \Phi_a |_{12} = \frac{1}{\sqrt{d}}\,\grip/ev_V \circ (U_a^{\dagger} \otimes \grip/id_V)}
+(under the Riesz identification #{e_i \mapsto e_i^*}).}
+
+\p{Given any input vector #{|\psi\rangle \in V_1}, preparing
+#{|\Phi^+\rangle_{23}}, projecting #{V_1 \otimes V_2} onto
+#{\langle \Phi_a |_{12}}, and applying the conditional unitary correction
+#{U_a} on #{V_3} evaluates by the snake identity of \ref{grip-000C} to}
+
+##{
+  \begin{aligned}
+    U_a \, (\langle \Phi_a |_{12} \otimes \grip/id_{V_3}) \, (|\psi\rangle_1 \otimes |\Phi^+\rangle_{23})
+    &= \frac{1}{d} \sum_{i,j=0}^{d-1} \langle U_a e_i, \psi \rangle \, \langle e_i, e_j \rangle \, U_a e_j \\
+    &= \frac{1}{d} \sum_{i=0}^{d-1} \langle e_i, U_a^{\dagger} \psi \rangle \, U_a e_i
+    = \frac{1}{d}\, U_a U_a^{\dagger} |\psi\rangle
+    = \frac{1}{d}\, |\psi\rangle.
+  \end{aligned}
+}
+
+\p{Sliding #{U_a^{\dagger}} past the bent wire cancels against the correction
+#{U_a}, reducing the composite channel on branch #{a} to #{\grip/id_V} with
+amplitude factor #{\frac{1}{d}} kept in the running scalar. Each of the #{d^2}
+outcomes occurs with probability #{\left(\frac{1}{d}\right)^2 = \frac{1}{d^2}},
+summing to #{1}. Whereas \citet{Section 6.2}{abramsky2009categorical} omits
+scalars during the diagrammatic proof, retaining #{\frac{1}{d}} in the running
+scalar preserves the branch probability directly.}
