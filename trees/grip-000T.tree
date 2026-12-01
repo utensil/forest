@@ -19,23 +19,42 @@ taken from a fixed system of pairwise non-isomorphic representatives.}
   over #{G} yields}
   ##{
     \int_G \rho(g)\, M\, \tau(g^{-1})\, d\mu_G(g)
-    = \frac{\delta_{\rho\tau}\,\grip/tr(M)}{\dim V_{\rho}}\,\grip/id_{V_{\rho}}.
+    = \begin{cases}
+        0 & \text{if } \rho \neq \tau, \\
+        \dfrac{\grip/tr(M)}{\dim V_{\rho}}\,\grip/id_{V_{\rho}} & \text{if } \rho = \tau.
+      \end{cases}
   }
   \li{Equivalently, as an endomorphism of #{V_{\rho} \otimes V_{\tau}^*},
   averaging an edge carrying two opposite strands labeled #{\rho} and
-  #{\tau^*} pairs their endpoints through canonical evaluation and
-  coevaluation with scalar factor #{\frac{1}{\dim V_{\rho}}}:}
+  #{\tau^*} vanishes if #{\rho \neq \tau}, and when #{\rho = \tau} pairs their
+  endpoints through canonical evaluation and coevaluation with scalar factor
+  #{\frac{1}{\dim V_{\rho}}}:}
   ##{
     \int_G \rho(g) \otimes \tau^*(g)\, d\mu_G(g)
-    = \frac{\delta_{\rho\tau}}{\dim V_{\rho}}\,\grip/coev_{V_{\rho}} \circ \grip/ev_{V_{\rho}} \circ \grip/swap_{V_{\rho}, V_{\rho}^*}.
+    = \begin{cases}
+        0 & \text{if } \rho \neq \tau, \\
+        \dfrac{1}{\dim V_{\rho}}\,\grip/coev_{V_{\rho}} \circ \grip/ev_{V_{\rho}} \circ \grip/swap_{V_{\rho}, V_{\rho}^*} & \text{if } \rho = \tau.
+      \end{cases}
   }
-  \li{For #{G = \mathrm{SU}(2)}, every closed \vocabk{spin network}{grip-000J}
-  built from spin-half strands and Haar-averaged edges reduces by (2) (with
-  scalar #{\frac{1}{2}} per averaged edge) to closed binor networks evaluated
-  by \ref{grip-000M}, \ref{grip-000N}, \ref{grip-000O}, and \ref{grip-000Q}.
-  By the Peter-Weyl theorem \citet{Chapter III, Section 3, Theorem 3.1}{brocker1985representations}
-  (cited, not proved here), the matrix coefficients of all irreducible unitary
-  representations span a dense subspace of #{L^2(G, \mu_G)}.}
+  \li{For #{G = \mathrm{SU}(2)} acting on the defining spin-half space
+  #{V = \mathbb{C}^2}, the canonical #{V \otimes V^*} average of (2) carries
+  factor #{+\frac{1}{2}}, while transporting #{V^* \cong V} through the
+  #{\mathrm{SU}(2)}-invariant alternating form #{\varepsilon} of \ref{grip-000M}
+  introduces a minus sign and yields the idempotent binor projector}
+  ##{
+    \int_{\mathrm{SU}(2)} g \otimes g\, d\mu_{\mathrm{SU}(2)}(g)
+    = -\frac{1}{2}\, \grip/coev_{\varepsilon} \circ \grip/ev_{\varepsilon}
+    = \frac{1}{\delta}\, e
+    = \frac{1}{2}\bigl(\grip/id_{V \otimes V} - \grip/swap_{V,V}\bigr).
+  }
+  \p{Hence every closed \vocabk{spin network}{grip-000J} built from spin-half
+  strands and Haar-averaged edges reduces (with factor #{\frac{1}{\delta} = -\frac{1}{2}}
+  per averaged binor edge) to closed binor networks evaluated by \ref{grip-000M},
+  \ref{grip-000N}, \ref{grip-000O}, and \ref{grip-000Q}. Furthermore, the
+  Peter-Weyl theorem
+  (\citet{Chapter III, Section 3, Theorem 3.1}{brocker1985representations},
+  cited, not proved here) guarantees that the matrix coefficients of all
+  irreducible unitary representations span a dense subspace of #{L^2(G, \mu_G)}.}
 }
 
 \proof{
@@ -84,9 +103,18 @@ taken from a fixed system of pairwise non-isomorphic representatives.}
 
   \p{For (3), for #{G = \mathrm{SU}(2)} the defining spin-half representation
   #{V = \mathbb{C}^2} has #{\dim V = 2} and is self-dual through the
-  #{\mathrm{SU}(2)}-invariant alternating form #{\varepsilon} of \ref{grip-000M}.
-  Applying (2) to each Haar-averaged edge replaces paired opposite spin-half
-  strands by #{\frac{1}{2}} times the cap-cup pairing, reducing any closed
-  spin-half network to closed binor diagrams evaluated by \ref{grip-000M}
-  through \ref{grip-000Q}.}
+  #{\mathrm{SU}(2)}-intertwiner #{\varepsilon^{\flat} : V \xrightarrow{\sim} V^*},
+  #{\varepsilon^{\flat}(u)(v) = \varepsilon(u, v)}, which satisfies
+  #{\varepsilon^{\flat}(e_1) = e_2^*} and #{\varepsilon^{\flat}(e_2) = -e_1^*}
+  in a symplectic basis #{(e_1, e_2)} of \ref{grip-000M}. Thus
+  #{(\grip/id_V \otimes (\varepsilon^{\flat})^{-1})\,\grip/coev_V(1) = e_1 \otimes (-e_2) + e_2 \otimes e_1 = \grip/coev_{\varepsilon}(1)},
+  while
+  #{(\grip/ev_V \circ \grip/swap_{V,V^*} \circ (\grip/id_V \otimes \varepsilon^{\flat}))(u \otimes v) = \varepsilon^{\flat}(v)(u) = \varepsilon(v, u) = -\varepsilon(u, v) = -\grip/ev_{\varepsilon}(u \otimes v)}.
+  Transporting (2) along #{\grip/id_V \otimes \varepsilon^{\flat}} therefore
+  gives
+  #{\int_{\mathrm{SU}(2)} g \otimes g\, d\mu_{\mathrm{SU}(2)}(g) = -\frac{1}{2}\,\grip/coev_{\varepsilon} \circ \grip/ev_{\varepsilon} = \frac{1}{\delta}\, e = \frac{1}{2}(\grip/id_{V \otimes V} - \grip/swap_{V,V})},
+  which is idempotent by \ref{grip-000N} (#{(-\frac{1}{2} e)^2 = \frac{1}{4}(-2e) = -\frac{1}{2} e})
+  and fixes the singlet #{e_1 \otimes e_2 - e_2 \otimes e_1}. Applying this
+  identity to each Haar-averaged edge reduces any closed spin-half network to
+  closed binor diagrams evaluated by \ref{grip-000M} through \ref{grip-000Q}.}
 }
