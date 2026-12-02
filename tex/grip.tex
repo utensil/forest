@@ -45,7 +45,8 @@
     .unknown/.code={\PackageError{grip}{unknown frame key \pgfkeyscurrentname}{}},
   /grip/item/.is family, /grip/item/.cd,
     id/.initial=, label/.initial=, botlabel/.initial=,
-    parity/.initial=even, rparity/.initial=even,
+    parity/.initial=even, botparity/.initial=, splitrow/.initial=,
+    rparity/.initial=even,
     close/.initial=, start/.initial=, end/.initial=, skip/.initial=,
     from/.initial=, to/.initial=, row/.initial=1,
     style/.initial=copy, dir/.initial=dot,
@@ -96,18 +97,21 @@
   \fi}
 
 \tikzset{
+  % grip wire: skip={r1,r2,...} expects row numbers in ascending order.
+  % Optional splitrow=<r> with botparity=even|odd switches parity at row <r> (for odd boxes).
   pics/grip wire/.style={code={%
     \pgfkeys{/grip/item/.cd, id=, label=, botlabel=, parity=even,
-             close=, start=, end=, skip=, #1}%
+             botparity=, splitrow=, close=, start=, end=, skip=, #1}%
     \global\advance\grip@ncols by 1
     \edef\grip@id{\grip@k{id}}%
-    \expandafter\xdef\csname grip@col@\grip@id\endcsname{\the\grip@ncols}%
     \pgfmathsetmacro\grip@x{\the\grip@ncols*\grip@g{dx}}%
     \edef\grip@start{\grip@k{start}}%
     \edef\grip@end{\grip@k{end}}%
     \edef\grip@close{\grip@k{close}}%
     \edef\grip@skip{\grip@k{skip}}%
     \edef\grip@par{\grip@k{parity}}%
+    \edef\grip@bpar{\grip@k{botparity}}%
+    \edef\grip@srow{\grip@k{splitrow}}%
     \ifx\grip@start\@empty
       \pgfmathsetmacro\grip@yt{0}%
     \else
@@ -125,7 +129,14 @@
     \coordinate (\grip@id/top) at (\grip@x,0);
     \coordinate (\grip@id/bot) at (\grip@x,\grip@yb);
     \ifx\grip@skip\@empty
-      \grip@drawseg{\grip@x}{\grip@yt}{\grip@yb}{\grip@par}%
+      \ifx\grip@srow\@empty
+        \grip@drawseg{\grip@x}{\grip@yt}{\grip@yb}{\grip@par}%
+      \else
+        \pgfmathsetmacro\grip@ysp{-\grip@srow*\grip@g{row}}%
+        \ifx\grip@bpar\@empty\edef\grip@bpar{\grip@par}\fi
+        \grip@drawseg{\grip@x}{\grip@yt}{\grip@ysp}{\grip@par}%
+        \grip@drawseg{\grip@x}{\grip@ysp}{\grip@yb}{\grip@bpar}%
+      \fi
     \else
       \edef\grip@ycur{\grip@yt}%
       \@for\grip@sr:=\grip@skip\do{%

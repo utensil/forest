@@ -23,12 +23,14 @@
   \patch{\grip/item/new}[self]{
     [kind]{wire}
     [parity]{even}
+    [botparity]{}
+    [splitrow]{}
     [botlabel]{}
     [close]{}
     [start]{}
     [end]{}
     [skip]{}
-    [more]{, parity=\self#parity, botlabel={\self#botlabel}, close=\self#close, start=\self#start, end=\self#end, skip={\self#skip}}
+    [more]{, parity=\self#parity, botparity=\self#botparity, splitrow=\self#splitrow, botlabel={\self#botlabel}, close=\self#close, start=\self#start, end=\self#end, skip={\self#skip}}
   }
 }
 
@@ -131,6 +133,9 @@
 
 \def\grip/even[id][label]{\patch{\grip/wire/new}{[id]{\id}[label]{\label}}}
 \def\grip/odd[id][label]{\patch{\grip/wire/new}{[id]{\id}[label]{\label}[parity]{odd}}}
+\def\grip/wire/switch[wire][row][botparity][botlabel]{
+  \patch{\wire}{[splitrow]{\row}[botparity]{\botparity}[botlabel]{\botlabel}}
+}
 \def\grip/wire/bot[wire][botlabel]{\patch{\wire}{[botlabel]{\botlabel}}}
 \def\grip/wire/span[wire][start][end]{\patch{\wire}{[start]{\start}[end]{\end}}}
 \def\grip/wire/skip[wire][skip]{\patch{\wire}{[skip]{\skip}}}
