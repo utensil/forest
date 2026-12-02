@@ -1,34 +1,55 @@
 \import{grip-macros}
+\import{grip-0002}
 \meta{agent-authored}{true}
 \tag{math}
 \tag{grip}
 \taxon{Notation}
 \title{Tree figures: levels, nodes, and nesting}
-\date{2026-12-01}
+\date{2026-12-02}
 
 \p{A \newvocab{tree figure} is a standalone structural illustration with no
 rewrite rules of its own. The following 4 drawing conventions govern every
 tree figure:}
 
-\ul{
-  \li{\strong{Levels at the left.} Horizontal \newvocab{level}s are indexed
-  from top to bottom by italicized labels at the left margin (from root to
-  leaves: coarsest block to fine sites in a block-inclusion tree, full site
-  space to coarsest retained subspace in a direct-sum blocking tower, or root
-  clique to leaf cliques in a junction tree).}
-  \li{\strong{Nodes and children below.} Each solid box is a
-  \newvocab{tree node} denoting a retained block, coarse subspace, or clique;
-  edges join each parent node downward to its children. Dashed shaded boxes
+\ol{
+  \li{\strong{Levels at the left and solid tree nodes.} Horizontal
+  \newvocab{level}s are indexed from top to bottom by italicized labels at the
+  left margin. Each solid box is a \newvocab{tree node} denoting a retained
+  block, coarse subspace, or clique, with edges joining each parent downward to
+  its children:
+  \grip/fig{
+    \let\l/one{\grip/treelvl{l1}{0}{Level 1}}
+    \let\l/zero{\grip/treelvl{l0}{1}{Level 0}}
+    \let\n/b{\grip/treenode{b1}{0}{2.0}{B_1}{}}
+    \let\n/x1{\grip/treenode{x1}{1}{1.3}{x_1}{b1}}
+    \let\n/x2{\grip/treenode{x2}{1}{2.7}{x_2}{b1}}
+    \let\fr/t{\grip/frame/rows{1}{\l/one#draw\l/zero#draw\n/b#draw\n/x1#draw\n/x2#draw}}
+    \fr/t#draw
+  }}
+
+  \li{\strong{Dashed fluctuation and separator nodes.} Dashed shaded boxes
   denote either eliminated fluctuation shells in a direct-sum tower or
   \newvocab{separator node}s shared between adjacent cliques in a junction
-  tree.}
+  tree:
+  \grip/fig{
+    \let\l/zero{\grip/treelvl{l0}{0}{Layer 0}}
+    \let\l/one{\grip/treelvl{l1}{1}{Layer 1}}
+    \let\n/x0{\grip/treenode{x0}{0}{2.0}{X_0}{}}
+    \let\n/x1{\grip/treenode{x1}{1}{1.3}{X_1}{x0}}
+    \let\n/y1{\grip/treesep{y1}{1}{2.7}{\Delta Y_1}{x0}}
+    \let\fr/s{\grip/frame/rows{1}{\l/zero#draw\l/one#draw\n/x0#draw\n/x1#draw\n/y1#draw}}
+    \fr/s#draw
+  }}
+
   \li{\strong{No halo and no equals sign.} Tree figures never appear inside a
   rule-labeled equality (\ref{grip-003L}), carry no rewrite halo, and display
   no running scalar.}
+
   \li{\strong{Rules through Circuits only.} Whenever an algebraic elimination
   or coarse-graining calculation is performed on the structure depicted by a
   tree figure, the rewrite rules and running scalars are carried by Circuits
   block-mean boxes (\ref{grip-004O}, \ref{grip-004P}) or Circuits separation
   and gluing (\ref{grip-004K}). Every tree figure names explicitly in its
-  accompanying text what each node and each level denote.}
+  accompanying text what each node and each level denote (illustrated in
+  \ref{grip-0062} through \ref{grip-0064}).}
 }
