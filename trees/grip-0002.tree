@@ -23,8 +23,14 @@
   \patch{\grip/item/new}[self]{
     [kind]{wire}
     [parity]{even}
+    [botparity]{}
+    [splitrow]{}
+    [botlabel]{}
     [close]{}
-    [more]{, parity=\self#parity, close=\self#close}
+    [start]{}
+    [end]{}
+    [skip]{}
+    [more]{, parity=\self#parity, botparity=\self#botparity, splitrow=\self#splitrow, botlabel={\self#botlabel}, close=\self#close, start=\self#start, end=\self#end, skip={\self#skip}}
   }
 }
 
@@ -35,6 +41,53 @@
     [to]{}
     [row]{1}
     [more]{, from=\self#from, to=\self#to, row=\self#row}
+  }
+}
+
+\def\grip/cross/new{
+  \patch{\grip/item/new}[self]{
+    [kind]{cross}
+    [from]{}
+    [to]{}
+    [row]{1}
+    [parity]{even}
+    [rparity]{even}
+    [more]{, from=\self#from, to=\self#to, row=\self#row, parity=\self#parity, rparity=\self#rparity}
+  }
+}
+
+\def\grip/cup/new{
+  \patch{\grip/item/new}[self]{
+    [kind]{cup}
+    [from]{}
+    [to]{}
+    [row]{1}
+    [parity]{even}
+    [more]{, from=\self#from, to=\self#to, row=\self#row, parity=\self#parity}
+  }
+}
+
+\def\grip/caparch/new{
+  \patch{\grip/item/new}[self]{
+    [kind]{caparch}
+    [from]{}
+    [to]{}
+    [row]{1}
+    [parity]{even}
+    [more]{, from=\self#from, to=\self#to, row=\self#row, parity=\self#parity}
+  }
+}
+
+\def\grip/spider/new{
+  \patch{\grip/item/new}[self]{
+    [kind]{spider}
+    [from]{}
+    [to]{}
+    [row]{1}
+    [style]{copy}
+    [dir]{dot}
+    [parity]{even}
+    [more]{, from=\self#from, to=\self#to, row=\self#row, style=\self#style, dir=\self#dir, parity=\self#parity}
   }
 }
 
@@ -70,7 +123,7 @@
   }
 }
 
-\def\grip/swap/new{
+\def\grip/swapchains/new{
   \object[self]{
     [top]{\grip/chain/new}
     [bottom]{\grip/chain/new}
@@ -80,11 +133,34 @@
 
 \def\grip/even[id][label]{\patch{\grip/wire/new}{[id]{\id}[label]{\label}}}
 \def\grip/odd[id][label]{\patch{\grip/wire/new}{[id]{\id}[label]{\label}[parity]{odd}}}
+\def\grip/wire/switch[wire][row][botparity][botlabel]{
+  \patch{\wire}{[splitrow]{\row}[botparity]{\botparity}[botlabel]{\botlabel}}
+}
+\def\grip/wire/bot[wire][botlabel]{\patch{\wire}{[botlabel]{\botlabel}}}
+\def\grip/wire/span[wire][start][end]{\patch{\wire}{[start]{\start}[end]{\end}}}
+\def\grip/wire/skip[wire][skip]{\patch{\wire}{[skip]{\skip}}}
 \def\grip/closed[wire][row]{\patch{\wire}{[close]{\row}}}
 \def\grip/box[id][from][to][row][label]{
   \patch{\grip/box/new}{[id]{\id}[from]{\from}[to]{\to}[row]{\row}[label]{\label}}
 }
+\def\grip/cross[id][from][to][row][parity][rparity]{
+  \patch{\grip/cross/new}{[id]{\id}[from]{\from}[to]{\to}[row]{\row}[parity]{\parity}[rparity]{\rparity}}
+}
+\def\grip/cup[id][from][to][row][parity]{
+  \patch{\grip/cup/new}{[id]{\id}[from]{\from}[to]{\to}[row]{\row}[parity]{\parity}}
+}
+\def\grip/caparch[id][from][to][row][parity]{
+  \patch{\grip/caparch/new}{[id]{\id}[from]{\from}[to]{\to}[row]{\row}[parity]{\parity}}
+}
+\def\grip/copy[id][from][to][row][dir]{
+  \patch{\grip/spider/new}{[id]{\id}[from]{\from}[to]{\to}[row]{\row}[style]{copy}[dir]{\dir}}
+}
+\def\grip/add[id][from][to][row][dir]{
+  \patch{\grip/spider/new}{[id]{\id}[from]{\from}[to]{\to}[row]{\row}[style]{add}[dir]{\dir}}
+}
 \def\grip/frame[items]{\patch{\grip/frame/new}{[items]{\items}}}
+\def\grip/frame/rows[rows][items]{\patch{\grip/frame/new}{[rows]{\rows}[items]{\items}}}
+\def\grip/frame/halo[rows][halo][items]{\patch{\grip/frame/new}{[rows]{\rows}[halo]{\halo}[items]{\items}}}
 \def\grip/rewrite[source][rule][scalar][halo][items]{
   \patch{\grip/step/new}{
     [source]{\source}
@@ -95,4 +171,16 @@
   }
 }
 \def\grip/chain[first][second]{\patch{\grip/chain/new}{[first]{\first}[second]{\second}}}
-\def\grip/swap[upper][lower]{\patch{\grip/swap/new}{[top]{\upper}[bottom]{\lower}}}
+\def\grip/chain/prod[first][second][prod]{
+  \patch{\grip/chain/new}[self]{
+    [first]{\first}
+    [second]{\second}
+    [draw]{\begin{gripstep}\self#first#lhs#draw \self#first#eq \self#second#lhs#draw \self#second#eq \self#second#target#draw\gripprod{\prod}\end{gripstep}}
+  }
+}
+\def\grip/step/prod[step][prod]{
+  \patch{\step}[self]{
+    [draw]{\begin{gripstep}\self#lhs#draw \self#eq \self#target#draw\gripprod{\prod}\end{gripstep}}
+  }
+}
+\def\grip/swapchains[upper][lower]{\patch{\grip/swapchains/new}{[top]{\upper}[bottom]{\lower}}}

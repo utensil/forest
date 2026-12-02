@@ -1,0 +1,86 @@
+\import{grip-macros}
+\meta{agent-authored}{true}
+\tag{math}
+\tag{grip}
+\taxon{Proposition}
+\title{Koszul coherence for odd wires and homogeneous boxes}
+\date{2026-12-01}
+
+\p{\strong{Setting:} Algebraic (finite free #{\mathbb{Z}/2\mathbb{Z}}-graded
+modules over a commutative unital ring #{k} in #{\mathsf{sFreeMod}_k}).}
+
+\p{Let #{V_1, \dots, V_m} be finite free \vocabk{super modules}{grip-001Z} over
+#{k}, each concentrated in a single parity #{p_i \in \{\grip/evenmark,
+\grip/oddmark\}}, and let #{\sigma \in S_m} be a permutation of wires.}
+
+\ol{
+  \li{\strong{Reordering sign.} Every decomposition of #{\sigma} into adjacent
+  Koszul crossings #{\grip/swap} (\ref{grip-0022}) evaluates to the same
+  isomorphism #{V_1 \otimes_k \cdots \otimes_k V_m \to
+  V_{\sigma^{-1}(1)} \otimes_k \cdots \otimes_k V_{\sigma^{-1}(m)}}, acting on
+  homogeneous tensors by}
+  ##{
+    v_1 \otimes \cdots \otimes v_m
+    \longmapsto
+    (-1)^{N_{\mathrm{odd}}(\sigma)}\,
+    v_{\sigma^{-1}(1)} \otimes \cdots \otimes v_{\sigma^{-1}(m)},
+  }
+  \p{where #{N_{\mathrm{odd}}(\sigma) = |\{(i, j) : 1 \le i < j \le m,\ p_i = p_j = \grip/oddmark,\ \sigma(i) > \sigma(j)\}|}
+  is the number of inversions of #{\sigma} restricted to pairs of odd wires.
+  In particular, the sign #{(-1)^{N_{\mathrm{odd}}(\sigma)}} depends only on
+  the parity of the permutation induced by #{\sigma} on the relative order of
+  odd wires, and a 3-cycle of odd wires carries sign #{(-1)^2 = +1}.}
+  \li{\strong{Graded interchange of homogeneous boxes.} Equip
+  #{\operatorname{Hom}_k(U, U')} with its #{\mathbb{Z}/2\mathbb{Z}}-grading and
+  define the graded tensor product of homogeneous #{k}-linear maps
+  #{f : U \to U'} and #{g : V \to V'} of parities #{|f|, |g| \in
+  \{\grip/evenmark, \grip/oddmark\}} by
+  #{(f \otimes_k g)(u \otimes v) = (-1)^{|g||u|} f(u) \otimes g(v)}. Then
+  vertically exchanging the order of #{f} and #{g} on parallel wires satisfies}
+  ##{
+    (f \otimes_k \grip/id_{V'}) \circ (\grip/id_U \otimes_k g)
+    = (-1)^{|f||g|}\,
+      (\grip/id_{U'} \otimes_k g) \circ (f \otimes_k \grip/id_V).
+  }
+}
+
+\proof{
+  \p{For (1), #{\grip/swap} equips #{\mathsf{sFreeMod}_k} with a symmetric
+  monoidal structure (\ref{grip-0022} (1)), so the symmetric-group relations
+  #{\grip/swap_{W, U} \circ \grip/swap_{U, W} = \grip/id_{U \otimes W}},
+  far commutativity, and the Yang-Baxter equation hold identically on every
+  triple of wires. Consequently any two decompositions of #{\sigma} into
+  adjacent crossings evaluate to the exact same morphism. To compute its sign
+  on #{v_1 \otimes \cdots \otimes v_m}, choose any reduced word for #{\sigma}
+  as a product of adjacent transpositions: two wires #{i < j} cross in a
+  reduced word if and only if #{\sigma(i) > \sigma(j)}, and by \ref{grip-0022}
+  a crossing multiplies by #{-1} if and only if both wires are odd
+  (#{p_i = p_j = \grip/oddmark}). Multiplying over all crossings yields
+  #{(-1)^{N_{\mathrm{odd}}(\sigma)}}. For the 3-cycle
+  #{\sigma = (1\ 3\ 2)} on 3 odd wires (sending wire #{1} to position #{3},
+  #{2} to #{1}, and #{3} to #{2}, so #{(V_1, V_2, V_3)} reorders to
+  #{(V_2, V_3, V_1)}), the inverted pairs are #{(1, 2)} and #{(1, 3)}, giving
+  #{N_{\mathrm{odd}}(\sigma) = 2} and sign #{(-1)^2 = +1}.}
+
+  \p{For (2), evaluate both sides on a homogeneous tensor #{u \otimes v \in U
+  \otimes_k V}. Because #{|\grip/id| = \grip/evenmark} and
+  #{|f(u)| \equiv |f| + |u| \pmod 2}, the left-hand side sends}
+
+  ##{
+    u \otimes v
+    \xmapsto{\grip/id_U \otimes_k g} (-1)^{|g||u|} u \otimes g(v)
+    \xmapsto{f \otimes_k \grip/id_{V'}} (-1)^{|g||u|} f(u) \otimes g(v),
+  }
+
+  \p{whereas the right-hand side without the prefactor sends}
+
+  ##{
+    u \otimes v
+    \xmapsto{f \otimes_k \grip/id_V} f(u) \otimes v
+    \xmapsto{\grip/id_{U'} \otimes_k g} (-1)^{|g|(|f| + |u|)} f(u) \otimes g(v).
+  }
+
+  \p{Since #{(-1)^{|g|(|f| + |u|)} = (-1)^{|f||g|}\,(-1)^{|g||u|}}, multiplying
+  the right-hand side by #{(-1)^{|f||g|}} makes both sides equal on all
+  homogeneous tensors, hence on all of #{U \otimes_k V}.}
+}

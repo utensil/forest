@@ -1,0 +1,36 @@
+\import{grip-macros}
+\import{grip-0002}
+\meta{agent-authored}{true}
+\tag{math}
+\tag{grip}
+\taxon{Notation}
+\title{The crossing sign}
+\date{2026-12-01}
+
+\p{By \ref{grip-003G} (implementing Design choice D8, \ref{grip-003B}), the
+symmetric crossing of two wires carries no braiding data: crossing two even
+wires or an even wire with an odd wire costs factor #{+1}, whereas crossing two
+odd (dashed) wires carries the Koszul sign #{-1} relative to the underlying
+ungraded transposition. Likewise, an odd box #{f : U \to U'} reverses wire
+parity (for instance, from an even solid wire #{U} above to an odd dashed wire
+#{U'} below), and sliding two odd boxes #{f : U \to U'} and #{g : V \to V'}
+vertically past one another on parallel wires applies the Koszul interchange
+rule with scalar #{-1}, while sliding an even box past any wire or box carries
+#{+1}:}
+
+\grip/fig{
+  \let\w/aL{\grip/wire/switch{\grip/even{wa}{U}}{1}{odd}{U'}}
+  \let\w/bL{\grip/wire/switch{\grip/even{wb}{V}}{2}{odd}{V'}}
+  \let\w/aR{\grip/wire/switch{\grip/even{wa}{U}}{2}{odd}{U'}}
+  \let\w/bR{\grip/wire/switch{\grip/even{wb}{V}}{1}{odd}{V'}}
+  \let\b/fA{\grip/box{bf}{wa}{wa}{1}{f}}
+  \let\b/gA{\grip/box{bg}{wb}{wb}{2}{g}}
+  \let\b/gB{\grip/box{bg}{wb}{wb}{1}{g}}
+  \let\b/fB{\grip/box{bf}{wa}{wa}{2}{f}}
+  \let\fr/lhs{\grip/frame/rows{2}{\w/aL#draw\w/bL#draw\b/fA#draw\b/gA#draw}}
+  \let\st/k{\grip/rewrite{\fr/lhs}{Koszul}{-1}{bf,bg}{\w/aR#draw\w/bR#draw\b/gB#draw\b/fB#draw}}
+  \st/k#draw
+}
+
+\p{The worked example in \ref{grip-003N} applies this rule twice to evaluate
+the sign of a 3-cycle on 3 odd boxes and on 3 odd wires.}

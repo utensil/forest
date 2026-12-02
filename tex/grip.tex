@@ -2,11 +2,19 @@
 % Engine-agnostic TikZ only (renders under both latex+dvisvgm and lualatex).
 % Public API, called only by draw methods in the grip-0002 object tree:
 %   \begin{gripframe}{rows=<n>, halo={<id>,...}} ... \end{gripframe}
-%   \pic{grip wire={id=<id>, parity=even|odd, label=<math>, close=<row>}};
+%   \pic{grip wire={id=<id>, parity=even|odd, label=<math>, botlabel=<math>,
+%                   close=<row>, start=<row>, end=<row>, skip={<r1>,...}}};
 %   \pic{grip box={id=<id>, from=<wire id>, to=<wire id>, row=<n>, label=<math>}};
+%   \pic{grip cross={id=<id>, from=<wire id>, to=<wire id>, row=<n>,
+%                    parity=even|odd, rparity=even|odd}};
+%   \pic{grip cup={id=<id>, from=<wire id>, to=<wire id>, row=<n>, parity=even|odd}};
+%   \pic{grip caparch={id=<id>, from=<wire id>, to=<wire id>, row=<n>, parity=even|odd}};
+%   \pic{grip spider={id=<id>, from=<wire id>, to=<wire id>, row=<n>,
+%                     style=copy|add, dir=dot|split|merge|ysplit|ymerge, parity=even|odd}};
 %   \begin{gripstep} ... \end{gripstep}
 %   \gripeq{<rule>}{<scalar>}
 %   \gripswap{<row 1>}{<row 2>}{<product 1>}{<product 2>}
+%   \gripprod{<scalar product>}
 \ifcsname grip@loaded\endcsname\expandafter\endinput\fi
 \expandafter\gdef\csname grip@loaded\endcsname{}
 
@@ -15,15 +23,17 @@
 
 \makeatletter
 % ---- the only lengths in the system ----
-\pgfkeys{/grip/geom/.cd, dx/.initial=0.75, row/.initial=0.8, gap/.initial=2pt}
+\pgfkeys{/grip/geom/.cd, dx/.initial=0.72, row/.initial=0.78, gap/.initial=2pt}
 \def\grip@g#1{\pgfkeysvalueof{/grip/geom/#1}}
 
 % ---- core visual vocabulary ----
 \tikzset{
   grip even/.style={line width=0.8pt},
   grip odd/.style={line width=0.8pt, dash pattern=on 3pt off 1.5pt},
-  grip box/.style={draw, fill=white, rounded corners=1pt, minimum height=6mm, inner sep=2pt},
+  grip box/.style={draw, fill=white, rounded corners=1pt, minimum height=5.8mm, inner sep=2pt},
   grip cap/.style={circle, fill=black, inner sep=0pt, minimum size=1.6mm},
+  grip copy/.style={circle, draw, fill=black, inner sep=0pt, minimum size=2.4mm},
+  grip add/.style={circle, draw, fill=white, inner sep=0pt, minimum size=2.4mm},
   grip label/.style={inner sep=1.5pt, font=\small},
   grip halo/.style={fill=blue!14, rounded corners=3pt, inner sep=3pt, minimum width=5mm},
 }
@@ -34,13 +44,18 @@
     rows/.initial=2, halo/.initial=,
     .unknown/.code={\PackageError{grip}{unknown frame key \pgfkeyscurrentname}{}},
   /grip/item/.is family, /grip/item/.cd,
-    id/.initial=, label/.initial=, parity/.initial=even, close/.initial=,
+    id/.initial=, label/.initial=, botlabel/.initial=,
+    parity/.initial=even, botparity/.initial=, splitrow/.initial=,
+    rparity/.initial=even,
+    close/.initial=, start/.initial=, end/.initial=, skip/.initial=,
     from/.initial=, to/.initial=, row/.initial=1,
+    style/.initial=copy, dir/.initial=dot,
     .unknown/.code={\PackageError{grip}{unknown item key \pgfkeyscurrentname}{}},
 }
 \def\grip@k#1{\pgfkeysvalueof{/grip/item/#1}}
 
 \newcount\grip@ncols
+\newcount\grip@nwirepaths
 \newcount\grip@nlabels
 \gdef\grip@closed@list{}
 
@@ -65,28 +80,86 @@
 
 % labels sit past a wire's open end, outside the frame, clear of it
 \def\grip@label#1#2#3#4{%
-  \global\advance\grip@nlabels by 1
-  \node[grip label, anchor=#2, shift={(#3)},
-        name path global=grip-label-\the\grip@nlabels] at (#1) {$#4$};}
+  \def\grip@tmp@lbl{#4}%
+  \ifx\grip@tmp@lbl\@empty\else
+    \global\advance\grip@nlabels by 1
+    \node[grip label, anchor=#2, shift={(#3)},
+          name path global=grip-label-\the\grip@nlabels] at (#1) {$#4$};%
+  \fi}
+
+% draw a straight wire segment on the current column and register it for overlap checks
+\def\grip@drawseg#1#2#3#4{%
+  \pgfmathparse{#2 > #3 + 0.005 ? 1 : 0}%
+  \ifnum\pgfmathresult=1
+    \global\advance\grip@nwirepaths by 1
+    \draw[grip #4, name path global=grip-wire-\the\grip@nwirepaths]
+      (#1,#2) -- (#1,#3);%
+  \fi}
 
 \tikzset{
+  % grip wire: skip={r1,r2,...} expects row numbers in ascending order.
+  % Optional splitrow=<r> with botparity=even|odd switches parity at row <r> (for odd boxes).
   pics/grip wire/.style={code={%
-    \pgfkeys{/grip/item/.cd, id=, label=, parity=even, close=, #1}%
+    \pgfkeys{/grip/item/.cd, id=, label=, botlabel=, parity=even,
+             botparity=, splitrow=, close=, start=, end=, skip=, #1}%
     \global\advance\grip@ncols by 1
     \edef\grip@id{\grip@k{id}}%
-    \expandafter\xdef\csname grip@col@\grip@id\endcsname{\the\grip@ncols}%
     \pgfmathsetmacro\grip@x{\the\grip@ncols*\grip@g{dx}}%
+    \edef\grip@start{\grip@k{start}}%
+    \edef\grip@end{\grip@k{end}}%
     \edef\grip@close{\grip@k{close}}%
+    \edef\grip@skip{\grip@k{skip}}%
+    \edef\grip@par{\grip@k{parity}}%
+    \edef\grip@bpar{\grip@k{botparity}}%
+    \edef\grip@srow{\grip@k{splitrow}}%
+    \ifx\grip@start\@empty
+      \pgfmathsetmacro\grip@yt{0}%
+    \else
+      \pgfmathsetmacro\grip@yt{-\grip@start*\grip@g{row}}%
+    \fi
     \ifx\grip@close\@empty
-      \pgfmathsetmacro\grip@yb{\grip@bottom}\else
-      \pgfmathsetmacro\grip@yb{-\grip@close*\grip@g{row}}\fi
+      \ifx\grip@end\@empty
+        \pgfmathsetmacro\grip@yb{\grip@bottom}%
+      \else
+        \pgfmathsetmacro\grip@yb{-\grip@end*\grip@g{row}}%
+      \fi
+    \else
+      \pgfmathsetmacro\grip@yb{-\grip@close*\grip@g{row}}%
+    \fi
     \coordinate (\grip@id/top) at (\grip@x,0);
     \coordinate (\grip@id/bot) at (\grip@x,\grip@yb);
-    \draw[grip \grip@k{parity}, name path global=grip-wire-\the\grip@ncols]
-      (\grip@id/top) -- (\grip@id/bot);
-    \grip@label{\grip@id/top}{south}{0,\grip@g{gap}}{\grip@k{label}}%
+    \ifx\grip@skip\@empty
+      \ifx\grip@srow\@empty
+        \grip@drawseg{\grip@x}{\grip@yt}{\grip@yb}{\grip@par}%
+      \else
+        \pgfmathsetmacro\grip@ysp{-\grip@srow*\grip@g{row}}%
+        \ifx\grip@bpar\@empty\edef\grip@bpar{\grip@par}\fi
+        \grip@drawseg{\grip@x}{\grip@yt}{\grip@ysp}{\grip@par}%
+        \grip@drawseg{\grip@x}{\grip@ysp}{\grip@yb}{\grip@bpar}%
+      \fi
+    \else
+      \edef\grip@ycur{\grip@yt}%
+      \@for\grip@sr:=\grip@skip\do{%
+        \ifx\grip@sr\@empty\else
+          \pgfmathsetmacro\grip@yhi{-(\grip@sr-0.5)*\grip@g{row}}%
+          \pgfmathsetmacro\grip@ylo{-(\grip@sr+0.5)*\grip@g{row}}%
+          \grip@drawseg{\grip@x}{\grip@ycur}{\grip@yhi}{\grip@par}%
+          \edef\grip@ycur{\grip@ylo}%
+        \fi}%
+      \grip@drawseg{\grip@x}{\grip@ycur}{\grip@yb}{\grip@par}%
+    \fi
+    \ifx\grip@start\@empty
+      \grip@label{\grip@id/top}{south}{0,\grip@g{gap}}{\grip@k{label}}%
+    \fi
     \ifx\grip@close\@empty
-      \grip@label{\grip@id/bot}{north}{0,-\grip@g{gap}}{\grip@k{label}}%
+      \ifx\grip@end\@empty
+        \edef\grip@bl{\grip@k{botlabel}}%
+        \ifx\grip@bl\@empty
+          \grip@label{\grip@id/bot}{north}{0,-\grip@g{gap}}{\grip@k{label}}%
+        \else
+          \grip@label{\grip@id/bot}{north}{0,-\grip@g{gap}}{\grip@k{botlabel}}%
+        \fi
+      \fi
     \else
       \node[grip cap] (\grip@id/cap) at (\grip@id/bot) {};
       \coordinate (\grip@id/seg) at (\grip@x,{-(\grip@close-0.55)*\grip@g{row}});
@@ -96,19 +169,145 @@
   pics/grip box/.style={code={%
     \pgfkeys{/grip/item/.cd, id=, label=, from=, to=, row=1, #1}%
     \path let \p1=(\grip@k{from}/top), \p2=(\grip@k{to}/top) in
-      node[grip box, minimum width={\x2-\x1+0.6cm}] (\grip@k{id})
+      node[grip box, minimum width={\x2-\x1+0.56cm}] (\grip@k{id})
         at ({(\x1+\x2)/2},{-\grip@k{row}*\grip@g{row} cm}) {$\grip@k{label}$};
+  }},
+  pics/grip cross/.style={code={%
+    \pgfkeys{/grip/item/.cd, id=, label=, from=, to=, row=1,
+             parity=even, rparity=even, #1}%
+    \pgfmathsetmacro\grip@yhi{-(\grip@k{row}-0.5)*\grip@g{row}}%
+    \pgfmathsetmacro\grip@ymid{-\grip@k{row}*\grip@g{row}}%
+    \pgfmathsetmacro\grip@ylo{-(\grip@k{row}+0.5)*\grip@g{row}}%
+    \path let \p1=(\grip@k{from}/top), \p2=(\grip@k{to}/top) in
+      coordinate (grip@c1) at (\x1,\grip@yhi cm)
+      coordinate (grip@c2) at (\x2,\grip@yhi cm)
+      coordinate (grip@c3) at (\x1,\grip@ylo cm)
+      coordinate (grip@c4) at (\x2,\grip@ylo cm)
+      coordinate (grip@m1) at (\x1,\grip@ymid cm)
+      coordinate (grip@m2) at (\x2,\grip@ymid cm);
+    \global\advance\grip@nwirepaths by 1
+    \draw[grip \grip@k{parity}, name path global=grip-wire-\the\grip@nwirepaths]
+      (grip@c1) .. controls (grip@m1) and (grip@m2) .. (grip@c4);
+    \global\advance\grip@nwirepaths by 1
+    \draw[grip \grip@k{rparity}, name path global=grip-wire-\the\grip@nwirepaths]
+      (grip@c2) .. controls (grip@m2) and (grip@m1) .. (grip@c3);
+    \node[inner sep=0pt, fit=(grip@c1)(grip@c2)(grip@c3)(grip@c4)] (\grip@k{id}) {};
+  }},
+  pics/grip cup/.style={code={%
+    \pgfkeys{/grip/item/.cd, id=, label=, from=, to=, row=1, parity=even, #1}%
+    \pgfmathsetmacro\grip@yhi{-(\grip@k{row}-0.5)*\grip@g{row}}%
+    \pgfmathsetmacro\grip@ylo{-(\grip@k{row}+0.22)*\grip@g{row}}%
+    \global\advance\grip@nwirepaths by 1
+    \path let \p1=(\grip@k{from}/top), \p2=(\grip@k{to}/top) in
+      coordinate (grip@u1) at (\x1,\grip@yhi cm)
+      coordinate (grip@u2) at (\x2,\grip@yhi cm)
+      coordinate (grip@u3) at (\x1,\grip@ylo cm)
+      coordinate (grip@u4) at (\x2,\grip@ylo cm);
+    \draw[grip \grip@k{parity}, name path global=grip-wire-\the\grip@nwirepaths]
+      (grip@u1) .. controls (grip@u3) and (grip@u4) .. (grip@u2);
+    \node[inner sep=0pt, fit=(grip@u1)(grip@u2)(grip@u3)(grip@u4)] (\grip@k{id}) {};
+  }},
+  pics/grip caparch/.style={code={%
+    \pgfkeys{/grip/item/.cd, id=, label=, from=, to=, row=1, parity=even, #1}%
+    \pgfmathsetmacro\grip@yhi{-(\grip@k{row}-0.22)*\grip@g{row}}%
+    \pgfmathsetmacro\grip@ylo{-(\grip@k{row}+0.5)*\grip@g{row}}%
+    \global\advance\grip@nwirepaths by 1
+    \path let \p1=(\grip@k{from}/top), \p2=(\grip@k{to}/top) in
+      coordinate (grip@a1) at (\x1,\grip@ylo cm)
+      coordinate (grip@a2) at (\x2,\grip@ylo cm)
+      coordinate (grip@a3) at (\x1,\grip@yhi cm)
+      coordinate (grip@a4) at (\x2,\grip@yhi cm);
+    \draw[grip \grip@k{parity}, name path global=grip-wire-\the\grip@nwirepaths]
+      (grip@a1) .. controls (grip@a3) and (grip@a4) .. (grip@a2);
+    \node[inner sep=0pt, fit=(grip@a1)(grip@a2)(grip@a3)(grip@a4)] (\grip@k{id}) {};
+  }},
+  pics/grip spider/.style={code={%
+    \pgfkeys{/grip/item/.cd, id=, label=, from=, to=, row=1,
+             style=copy, dir=dot, parity=even, #1}%
+    \pgfmathsetmacro\grip@ymid{-\grip@k{row}*\grip@g{row}}%
+    \pgfmathsetmacro\grip@yhi{-(\grip@k{row}-0.5)*\grip@g{row}}%
+    \pgfmathsetmacro\grip@ylo{-(\grip@k{row}+0.5)*\grip@g{row}}%
+    \edef\grip@dir{\grip@k{dir}}%
+    \def\grip@dir@dot{dot}%
+    \def\grip@dir@split{split}%
+    \def\grip@dir@merge{merge}%
+    \def\grip@dir@ysplit{ysplit}%
+    \def\grip@dir@ymerge{ymerge}%
+    \ifx\grip@dir\grip@dir@dot
+      \path let \p1=(\grip@k{from}/top) in
+        node[grip \grip@k{style}] (\grip@k{id}) at (\x1,\grip@ymid cm) {};
+    \else\ifx\grip@dir\grip@dir@split
+      \path let \p1=(\grip@k{from}/top), \p2=(\grip@k{to}/top) in
+        coordinate (grip@s0) at (\x1,\grip@ymid cm)
+        coordinate (grip@s2) at (\x2,\grip@ylo cm)
+        coordinate (grip@sc) at (\x2,\grip@ymid cm);
+      \global\advance\grip@nwirepaths by 1
+      \draw[grip \grip@k{parity}, name path global=grip-wire-\the\grip@nwirepaths]
+        (grip@s0) .. controls (grip@sc) .. (grip@s2);
+      \node[grip \grip@k{style}] (\grip@k{id}/dot) at (grip@s0) {};
+      \node[inner sep=0pt, fit=(\grip@k{id}/dot)(grip@s2)] (\grip@k{id}) {};
+    \else\ifx\grip@dir\grip@dir@merge
+      \path let \p1=(\grip@k{from}/top), \p2=(\grip@k{to}/top) in
+        coordinate (grip@s0) at (\x1,\grip@ymid cm)
+        coordinate (grip@s2) at (\x2,\grip@yhi cm)
+        coordinate (grip@sc) at (\x2,\grip@ymid cm);
+      \global\advance\grip@nwirepaths by 1
+      \draw[grip \grip@k{parity}, name path global=grip-wire-\the\grip@nwirepaths]
+        (grip@s2) .. controls (grip@sc) .. (grip@s0);
+      \node[grip \grip@k{style}] (\grip@k{id}/dot) at (grip@s0) {};
+      \node[inner sep=0pt, fit=(\grip@k{id}/dot)(grip@s2)] (\grip@k{id}) {};
+    \else\ifx\grip@dir\grip@dir@ysplit
+      \path let \p1=(\grip@k{from}/top), \p2=(\grip@k{to}/top) in
+        coordinate (grip@st) at ({(\x1+\x2)/2},\grip@yhi cm)
+        coordinate (grip@s0) at ({(\x1+\x2)/2},\grip@ymid cm)
+        coordinate (grip@s1) at (\x1,\grip@ylo cm)
+        coordinate (grip@s2) at (\x2,\grip@ylo cm)
+        coordinate (grip@sc1) at (\x1,\grip@ymid cm)
+        coordinate (grip@sc2) at (\x2,\grip@ymid cm);
+      \global\advance\grip@nwirepaths by 1
+      \draw[grip \grip@k{parity}, name path global=grip-wire-\the\grip@nwirepaths]
+        (grip@st) -- (grip@s0);
+      \global\advance\grip@nwirepaths by 1
+      \draw[grip \grip@k{parity}, name path global=grip-wire-\the\grip@nwirepaths]
+        (grip@s0) .. controls (grip@sc1) .. (grip@s1);
+      \global\advance\grip@nwirepaths by 1
+      \draw[grip \grip@k{parity}, name path global=grip-wire-\the\grip@nwirepaths]
+        (grip@s0) .. controls (grip@sc2) .. (grip@s2);
+      \node[grip \grip@k{style}] (\grip@k{id}/dot) at (grip@s0) {};
+      \node[inner sep=0pt, fit=(\grip@k{id}/dot)(grip@s1)(grip@s2)] (\grip@k{id}) {};
+    \else\ifx\grip@dir\grip@dir@ymerge
+      \path let \p1=(\grip@k{from}/top), \p2=(\grip@k{to}/top) in
+        coordinate (grip@sb) at ({(\x1+\x2)/2},\grip@ylo cm)
+        coordinate (grip@s0) at ({(\x1+\x2)/2},\grip@ymid cm)
+        coordinate (grip@s1) at (\x1,\grip@yhi cm)
+        coordinate (grip@s2) at (\x2,\grip@yhi cm)
+        coordinate (grip@sc1) at (\x1,\grip@ymid cm)
+        coordinate (grip@sc2) at (\x2,\grip@ymid cm);
+      \global\advance\grip@nwirepaths by 1
+      \draw[grip \grip@k{parity}, name path global=grip-wire-\the\grip@nwirepaths]
+        (grip@s0) -- (grip@sb);
+      \global\advance\grip@nwirepaths by 1
+      \draw[grip \grip@k{parity}, name path global=grip-wire-\the\grip@nwirepaths]
+        (grip@s1) .. controls (grip@sc1) .. (grip@s0);
+      \global\advance\grip@nwirepaths by 1
+      \draw[grip \grip@k{parity}, name path global=grip-wire-\the\grip@nwirepaths]
+        (grip@s2) .. controls (grip@sc2) .. (grip@s0);
+      \node[grip \grip@k{style}] (\grip@k{id}/dot) at (grip@s0) {};
+      \node[inner sep=0pt, fit=(\grip@k{id}/dot)(grip@s1)(grip@s2)] (\grip@k{id}) {};
+    \else
+      \PackageError{grip}{unknown spider dir \grip@dir}{}%
+    \fi\fi\fi\fi\fi
   }},
 }
 
-% overlap guard: a label crossing a wire stops the build (empty-frame safe)
+% overlap guard: a label crossing any wire path stops the build (empty-frame safe)
 \def\grip@test#1{\path[name intersections={of=#1, total=\t}]
   \pgfextra{\ifnum\t>0 \PackageError{grip}{label crosses wire (#1)}{}\fi};}
 \def\grip@check{%
   \ifnum\grip@nlabels>0
-    \ifnum\grip@ncols>0
+    \ifnum\grip@nwirepaths>0
       \foreach \l in {1,...,\the\grip@nlabels}{%
-        \foreach \w in {1,...,\the\grip@ncols}{%
+        \foreach \w in {1,...,\the\grip@nwirepaths}{%
           \edef\grip@pair{grip-label-\l\space and grip-wire-\w}%
           \expandafter\grip@test\expandafter{\grip@pair}}}%
     \fi
@@ -130,7 +329,7 @@
 
 \newenvironment{gripframe}[1]{%
   \pgfkeys{/grip/frame/.cd, rows=2, halo=, #1}%
-  \global\grip@ncols=0 \global\grip@nlabels=0
+  \global\grip@ncols=0 \global\grip@nwirepaths=0 \global\grip@nlabels=0
   \grip@reset@closed
   \begin{tikzpicture}[baseline=(current bounding box.center)]}%
   {\grip@halo\grip@check\grip@reset@closed\end{tikzpicture}}
@@ -139,6 +338,9 @@
 \newcommand\gripeq[2]{\;\mathrel{\overset{\raisebox{3pt}{\scriptsize #1}}%
   {\underset{\raisebox{-2pt}{$\scriptstyle #2$}}{\;=\;}}}\;}
 
+% running scalar readout displayed cleanly beside a derivation chain
+\newcommand\gripprod[1]{\quad\mbox{\small$\bigl[\text{scalar: }#1\bigr]$}}
+
 % two chains from the same source to the same target, products stacked at the right
 \newcommand\gripswap[4]{%
   \begin{tabular}{@{}l@{\qquad}c@{}}
@@ -146,6 +348,13 @@
        & \rotatebox{90}{$=$}\\[1ex]
     #2 & $#4$
   \end{tabular}}
+\newsavebox{\grip@stepbox}
+\newenvironment{gripstep}{%
+  \begin{lrbox}{\grip@stepbox}$\displaystyle}{%
+  $\end{lrbox}%
+  \ifdim\wd\grip@stepbox>\linewidth
+    \resizebox{\linewidth}{!}{\usebox{\grip@stepbox}}%
+  \else
+    \usebox{\grip@stepbox}%
+  \fi}
 \makeatother
-
-\newenvironment{gripstep}{$\displaystyle}{$}

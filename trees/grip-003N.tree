@@ -1,0 +1,65 @@
+\import{grip-macros}
+\import{grip-0002}
+\meta{agent-authored}{true}
+\tag{math}
+\tag{grip}
+\taxon{Example}
+\title{The sign of a 3-cycle of odd wires and odd boxes}
+\date{2026-12-01}
+
+\p{\strong{Setting:} Algebraic (finite free #{\mathbb{Z}/2\mathbb{Z}}-graded
+modules over a commutative unital ring #{k} in #{\mathsf{sFreeMod}_k}).}
+
+\p{Let #{U_1, U_2, U_3} be 3 purely even finite free super modules over #{k},
+let #{W_1, W_2, W_3} be 3 purely odd finite free super modules over #{k}, and
+let #{f : U_1 \to W_1}, #{g : U_2 \to W_2}, and #{h : U_3 \to W_3} be odd
+#{k}-linear maps (so each box switches its solid even input wire to a dashed
+odd output wire, and nontrivial odd maps exist whenever #{U_i} and #{W_i} have
+positive rank). Moving #{f} from the top row to the bottom row performs the
+cyclic reordering #{(f, g, h) \mapsto (g, h, f)} in 2 Koszul-interchange steps
+(\ref{grip-003G} (2), \ref{grip-003H}), each carrying scalar #{-1}, so the
+running scalar multiplies to #{(-1)(-1) = +1}:}
+
+\grip/fig{
+  \let\w/aA{\grip/wire/switch{\grip/even{a}{U_1}}{1}{odd}{W_1}}
+  \let\w/bA{\grip/wire/switch{\grip/even{b}{U_2}}{2}{odd}{W_2}}
+  \let\w/cA{\grip/wire/switch{\grip/even{c}{U_3}}{3}{odd}{W_3}}
+  \let\w/aB{\grip/wire/switch{\grip/even{a}{U_1}}{2}{odd}{W_1}}
+  \let\w/bB{\grip/wire/switch{\grip/even{b}{U_2}}{1}{odd}{W_2}}
+  \let\w/cB{\grip/wire/switch{\grip/even{c}{U_3}}{3}{odd}{W_3}}
+  \let\w/aC{\grip/wire/switch{\grip/even{a}{U_1}}{3}{odd}{W_1}}
+  \let\w/cC{\grip/wire/switch{\grip/even{c}{U_3}}{2}{odd}{W_3}}
+  \let\b/fA{\grip/box{bf}{a}{a}{1}{f}}
+  \let\b/gA{\grip/box{bg}{b}{b}{2}{g}}
+  \let\b/hA{\grip/box{bh}{c}{c}{3}{h}}
+  \let\b/gB{\grip/box{bg}{b}{b}{1}{g}}
+  \let\b/fB{\grip/box{bf}{a}{a}{2}{f}}
+  \let\b/hB{\grip/box{bh}{c}{c}{3}{h}}
+  \let\b/hC{\grip/box{bh}{c}{c}{2}{h}}
+  \let\b/fC{\grip/box{bf}{a}{a}{3}{f}}
+  \let\fr/one{\grip/frame/rows{3}{\w/aA#draw\w/bA#draw\w/cA#draw\b/fA#draw\b/gA#draw\b/hA#draw}}
+  \let\st/one{\grip/rewrite{\fr/one}{Koszul}{-1}{bf,bg}{\w/aB#draw\w/bB#draw\w/cB#draw\b/gB#draw\b/fB#draw\b/hB#draw}}
+  \let\st/two{\grip/rewrite{\st/one#target}{Koszul}{-1}{bf,bh}{\w/aC#draw\w/bB#draw\w/cC#draw\b/gB#draw\b/hC#draw\b/fC#draw}}
+  \let\ch/main{\grip/chain/prod{\st/one}{\st/two}{(-1)(-1)=+1}}
+  \ch/main#draw
+}
+
+\p{Likewise, on 3 purely odd finite free super modules #{V_1, V_2, V_3}, the
+cyclic wire permutation
+#{\sigma = (1\ 3\ 2) : V_1 \otimes V_2 \otimes V_3 \to V_2 \otimes V_3 \otimes V_1}
+decomposes into 2 adjacent odd crossings:}
+
+\grip/fig{
+  \let\w/a{\grip/wire/skip{\grip/wire/bot{\grip/odd{a}{V_1}}{V_2}}{1}}
+  \let\w/b{\grip/wire/skip{\grip/wire/bot{\grip/odd{b}{V_2}}{V_3}}{1,2}}
+  \let\w/c{\grip/wire/skip{\grip/wire/bot{\grip/odd{c}{V_3}}{V_1}}{2}}
+  \let\x/ab{\grip/cross{xab}{a}{b}{1}{odd}{odd}}
+  \let\x/bc{\grip/cross{xbc}{b}{c}{2}{odd}{odd}}
+  \let\fr/cyc{\grip/frame/rows{2}{\w/a#draw\w/b#draw\w/c#draw\x/ab#draw\x/bc#draw}}
+  \fr/cyc#draw
+}
+
+\p{Each adjacent odd crossing contributes #{-1} relative to the underlying
+ungraded permutation #{v_1 \otimes v_2 \otimes v_3 \mapsto v_2 \otimes v_3
+\otimes v_1}, matching the inverted-pair count #{N_{\mathrm{odd}}(\sigma) = 2}
+and total sign #{(-1)^2 = +1} proved in \ref{grip-003G} (1).}
