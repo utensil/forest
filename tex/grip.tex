@@ -37,6 +37,9 @@
 %   \gripstringtrace, \gripstringtele
 %   \gripspinbinor, \gripspinloop, \gripspintlsq, \gripspintlsnake, \gripspinjw
 %   \gripglabimonoid, \gripglaparallel, \gripglaseries, \gripglaladder
+%   \gripfeynvtx, \gripfeynwick, \gripfeynmelon, \gripfeynlog, \gripfeynquartic
+%   \griptnnode, \griptntransfer, \griptnising, \griptndecim, \griptnring
+%   \gripgrasspf
 \ifcsname grip@loaded\endcsname\expandafter\endinput\fi
 \expandafter\gdef\csname grip@loaded\endcsname{}
 
@@ -1186,5 +1189,354 @@
       \node[grip label, anchor=west] at ($(c2)+( 0.08,0)$) {$2$};
     \end{scope}
     \node[anchor=west] at (8.95,0) {\mbox{\small$\bigl[\text{scalar: }(1, 2)\bigr]$}};
+  \end{tikzpicture}}}
+
+% ---- Ch.3 Feynman diagrams (engine-agnostic) ----
+\newcommand\gripfeynvtx{\gripfit{%
+  \begin{tikzpicture}[baseline=(mid.base)]
+    \coordinate (mid) at (0,0);
+    % 3-valent vertex
+    \begin{scope}
+      \node[grip wickvtx] (v3) at (0,0) {};
+      \draw[grip even] (0, 0.58) -- (v3);
+      \draw[grip even] (-0.52,-0.46) -- (v3);
+      \draw[grip even] ( 0.52,-0.46) -- (v3);
+      \node[font=\scriptsize, anchor=north] at (0,-0.56) {3-valent};
+    \end{scope}
+    % 4-valent vertex
+    \begin{scope}[xshift=2.6cm]
+      \node[grip wickvtx] (v4) at (0,0) {};
+      \draw[grip even] (-0.48, 0.48) -- (v4);
+      \draw[grip even] ( 0.48, 0.48) -- (v4);
+      \draw[grip even] (-0.48,-0.48) -- (v4);
+      \draw[grip even] ( 0.48,-0.48) -- (v4);
+      \node[font=\scriptsize, anchor=north] at (0,-0.56) {4-valent};
+    \end{scope}
+  \end{tikzpicture}}}
+
+\newcommand\gripfeynwick{\gripfit{%
+  \begin{tikzpicture}[baseline=(mid.base)]
+    \coordinate (mid) at (0,0.22);
+    % LHS: 4 baseline ticks
+    \begin{scope}
+      \begin{scope}[on background layer]
+        \node[grip halo, fit={(-0.12,-0.16) (1.62,0.34)}] {};
+      \end{scope}
+      \draw[grip baseline] (-0.22,0) -- (1.72,0);
+      \foreach \i/\x in {1/0, 2/0.5, 3/1.0, 4/1.5} {
+        \node[grip tick] at (\x,0) {};
+        \node[font=\scriptsize, anchor=north] at (\x,-0.08) {$\i$};
+      }
+    \end{scope}
+    \node at (2.35,0.22) {$\gripeq{Wick}{1}$};
+    % Matching 1: (12)(34)
+    \begin{scope}[xshift=3.15cm]
+      \draw[grip baseline] (-0.18,0) -- (1.68,0);
+      \foreach \i/\x in {1/0, 2/0.5, 3/1.0, 4/1.5} {
+        \node[grip tick] at (\x,0) {};
+        \node[font=\scriptsize, anchor=north] at (\x,-0.08) {$\i$};
+      }
+      \draw[grip even] (0,0) .. controls (0,0.46) and (0.5,0.46) .. (0.5,0);
+      \draw[grip even] (1.0,0) .. controls (1.0,0.46) and (1.5,0.46) .. (1.5,0);
+    \end{scope}
+    \node at (5.15,0.22) {$+$};
+    % Matching 2: (13)(24)
+    \begin{scope}[xshift=5.65cm]
+      \draw[grip baseline] (-0.18,0) -- (1.68,0);
+      \foreach \i/\x in {1/0, 2/0.5, 3/1.0, 4/1.5} {
+        \node[grip tick] at (\x,0) {};
+        \node[font=\scriptsize, anchor=north] at (\x,-0.08) {$\i$};
+      }
+      \draw[grip even] (0,0) .. controls (0,0.62) and (1.0,0.62) .. (1.0,0);
+      \draw[grip even] (0.5,0) .. controls (0.5,0.62) and (1.5,0.62) .. (1.5,0);
+    \end{scope}
+    \node at (7.65,0.22) {$+$};
+    % Matching 3: (14)(23)
+    \begin{scope}[xshift=8.15cm]
+      \draw[grip baseline] (-0.18,0) -- (1.68,0);
+      \foreach \i/\x in {1/0, 2/0.5, 3/1.0, 4/1.5} {
+        \node[grip tick] at (\x,0) {};
+        \node[font=\scriptsize, anchor=north] at (\x,-0.08) {$\i$};
+      }
+      \draw[grip even] (0,0) .. controls (0,0.72) and (1.5,0.72) .. (1.5,0);
+      \draw[grip even] (0.5,0) .. controls (0.5,0.38) and (1.0,0.38) .. (1.0,0);
+    \end{scope}
+  \end{tikzpicture}}}
+
+\newcommand\gripfeynmelon{\gripfit{%
+  \begin{tikzpicture}[baseline=(mid.base)]
+    \coordinate (mid) at (0,0);
+    % Two quartic vertices with 4 parallel propagators (4-melon)
+    \begin{scope}
+      \node[grip wickvtx] (u) at (-0.85,0) {};
+      \node[grip wickvtx] (v) at ( 0.85,0) {};
+      \begin{scope}[on background layer]
+        \node[grip halo, fit={(u)(v) (0,0.60) (0,-0.60)}] {};
+      \end{scope}
+      \draw[grip even] (u) .. controls (-0.42, 0.72) and (0.42, 0.72) .. (v);
+      \draw[grip even] (u) .. controls (-0.42, 0.28) and (0.42, 0.28) .. (v);
+      \draw[grip even] (u) .. controls (-0.42,-0.28) and (0.42,-0.28) .. (v);
+      \draw[grip even] (u) .. controls (-0.42,-0.72) and (0.42,-0.72) .. (v);
+      \node[grip label, anchor=east] at ($(u)+(-0.24,0)$) {$u$};
+      \node[grip label, anchor=west] at ($(v)+( 0.24,0)$) {$v$};
+    \end{scope}
+    \node[anchor=west] at (1.72,0) {$\displaystyle \longmapsto\;\frac{(-\lambda)^2}{48}\, W(\Gamma)
+      \quad\bigl(|\operatorname{Aut}(\Gamma)| = 2!\cdot 4! = 48\bigr)$};
+  \end{tikzpicture}}}
+
+\newcommand\gripfeynlog{\gripfit{%
+  \begin{tikzpicture}[baseline=(mid.base)]
+    \coordinate (mid) at (0,0);
+    \node at (-0.52,0) {$\log\Bigl(1 +{}$};
+    % Connected 2-loop theta/melon
+    \begin{scope}[xshift=0.82cm]
+      \node[grip wickvtx] (a) at (-0.36,0) {};
+      \node[grip wickvtx] (b) at ( 0.36,0) {};
+      \draw[grip even] (a) .. controls (-0.15, 0.36) and (0.15, 0.36) .. (b);
+      \draw[grip even] (a) -- (b);
+      \draw[grip even] (a) .. controls (-0.15,-0.36) and (0.15,-0.36) .. (b);
+    \end{scope}
+    \node at (1.84,0) {$+\;\tfrac{1}{2}$};
+    % Disconnected pair inside halo (drops out under log)
+    \begin{scope}[xshift=3.10cm]
+      \begin{scope}[on background layer]
+        \node[grip halo, fit={(-0.56,-0.34) (1.32,0.34)}] {};
+      \end{scope}
+      \node[grip wickvtx] (c1) at (-0.34,0) {};
+      \node[grip wickvtx] (c2) at ( 0.22,0) {};
+      \draw[grip even] (c1) .. controls (-0.18, 0.28) and (0.06, 0.28) .. (c2);
+      \draw[grip even] (c1) -- (c2);
+      \draw[grip even] (c1) .. controls (-0.18,-0.28) and (0.06,-0.28) .. (c2);
+      \node[grip wickvtx] (d1) at ( 0.56,0) {};
+      \node[grip wickvtx] (d2) at ( 1.12,0) {};
+      \draw[grip even] (d1) .. controls (0.72, 0.28) and (0.96, 0.28) .. (d2);
+      \draw[grip even] (d1) -- (d2);
+      \draw[grip even] (d1) .. controls (0.72,-0.28) and (0.96,-0.28) .. (d2);
+    \end{scope}
+    \node at (5.05,0) {$+\,\cdots\Bigr)$};
+    \node at (6.25,0) {$\gripeq{conn}{1}$};
+    % RHS: connected only
+    \begin{scope}[xshift=7.55cm]
+      \node[grip wickvtx] (e1) at (-0.36,0) {};
+      \node[grip wickvtx] (e2) at ( 0.36,0) {};
+      \draw[grip even] (e1) .. controls (-0.15, 0.36) and (0.15, 0.36) .. (e2);
+      \draw[grip even] (e1) -- (e2);
+      \draw[grip even] (e1) .. controls (-0.15,-0.36) and (0.15,-0.36) .. (e2);
+    \end{scope}
+    \node[anchor=west] at (8.18,0) {$+\;\cdots\;\text{(connected only)}$};
+  \end{tikzpicture}}}
+
+\newcommand\gripfeynquartic{\gripfit{%
+  \begin{tikzpicture}[baseline=(mid.base)]
+    \coordinate (mid) at (0,0);
+    % j=1 (6 ext, coeff 8)
+    \begin{scope}
+      \node[grip wickvtx] (u) at (-0.42,0) {};
+      \node[grip wickvtx] (v) at ( 0.42,0) {};
+      \draw[grip even] (u) -- (v);
+      \foreach \a in {120,180,240} {\draw[grip even] (u) -- +(\a:0.34);}
+      \foreach \a in {60,0,-60}    {\draw[grip even] (v) -- +(\a:0.34);}
+      \node[font=\scriptsize, anchor=north] at (0,-0.52) {$j=1\ (8)$};
+    \end{scope}
+    % j=2 (4 ext, coeff 36)
+    \begin{scope}[xshift=2.35cm]
+      \node[grip wickvtx] (u) at (-0.45,0) {};
+      \node[grip wickvtx] (v) at ( 0.45,0) {};
+      \draw[grip even] (u) .. controls (-0.18, 0.30) and (0.18, 0.30) .. (v);
+      \draw[grip even] (u) .. controls (-0.18,-0.30) and (0.18,-0.30) .. (v);
+      \foreach \a in {135,225} {\draw[grip even] (u) -- +(\a:0.34);}
+      \foreach \a in {45,-45}  {\draw[grip even] (v) -- +(\a:0.34);}
+      \node[font=\scriptsize, anchor=north] at (0,-0.52) {$j=2\ (36)$};
+    \end{scope}
+    % j=3 (2 ext, coeff 48)
+    \begin{scope}[xshift=4.70cm]
+      \node[grip wickvtx] (u) at (-0.45,0) {};
+      \node[grip wickvtx] (v) at ( 0.45,0) {};
+      \draw[grip even] (u) .. controls (-0.18, 0.36) and (0.18, 0.36) .. (v);
+      \draw[grip even] (u) -- (v);
+      \draw[grip even] (u) .. controls (-0.18,-0.36) and (0.18,-0.36) .. (v);
+      \draw[grip even] (u) -- +(180:0.34);
+      \draw[grip even] (v) -- +(0:0.34);
+      \node[font=\scriptsize, anchor=north] at (0,-0.52) {$j=3\ (48)$};
+    \end{scope}
+    % j=4 (0 ext, coeff 12)
+    \begin{scope}[xshift=7.05cm]
+      \node[grip wickvtx] (u) at (-0.48,0) {};
+      \node[grip wickvtx] (v) at ( 0.48,0) {};
+      \draw[grip even] (u) .. controls (-0.22, 0.46) and (0.22, 0.46) .. (v);
+      \draw[grip even] (u) .. controls (-0.22, 0.18) and (0.22, 0.18) .. (v);
+      \draw[grip even] (u) .. controls (-0.22,-0.18) and (0.22,-0.18) .. (v);
+      \draw[grip even] (u) .. controls (-0.22,-0.46) and (0.22,-0.46) .. (v);
+      \node[font=\scriptsize, anchor=north] at (0,-0.52) {$j=4\ (12)$};
+    \end{scope}
+  \end{tikzpicture}}}
+
+% ---- Ch.3 Tensor networks (engine-agnostic) ----
+\newcommand\griptnnode{\gripfit{%
+  \begin{tikzpicture}[baseline=(mid.base)]
+    \coordinate (mid) at (0,0);
+    \node[grip box, minimum width=9mm, minimum height=7mm] (t) at (0,0) {$T$};
+    \draw[grip even] (t.north) -- +(0, 0.42) node[above, font=\scriptsize] {$i_1$};
+    \draw[grip even] (t.east)  -- +(0.42, 0) node[right, font=\scriptsize] {$i_2$};
+    \draw[grip even] (t.south) -- +(0,-0.42) node[below, font=\scriptsize] {$i_3$};
+    \draw[grip even] (t.west)  -- +(-0.42,0) node[left,  font=\scriptsize] {$i_4$};
+  \end{tikzpicture}}}
+
+\newcommand\griptntransfer{\gripfit{%
+  \begin{tikzpicture}[baseline=(mid.base)]
+    \coordinate (mid) at (0,0);
+    \node[grip box, minimum width=7mm] (t1) at (-1.15,0) {$T$};
+    \node[grip box, minimum width=7mm] (t2) at ( 0.00,0) {$T$};
+    \node[grip box, minimum width=7mm] (t3) at ( 1.15,0) {$T$};
+    \draw[grip even] (t1.east) -- (t2.west);
+    \draw[grip even] (t2.east) -- (t3.west);
+    \draw[grip even] (t3.east) -- (1.85,0)
+      .. controls (2.15,0) and (2.15,-0.78) .. (1.85,-0.78)
+      -- (-1.85,-0.78)
+      .. controls (-2.15,-0.78) and (-2.15,0) .. (-1.85,0)
+      -- (t1.west);
+    \node[anchor=west] at (2.35,0) {$=\;\operatorname{tr}(T^3)$};
+  \end{tikzpicture}}}
+
+\newcommand\griptnising{\gripfit{%
+  \begin{tikzpicture}[baseline=(mid.base)]
+    \coordinate (mid) at (0,0);
+    % Lattice edge u--v with matching external incident stubs
+    \begin{scope}
+      \coordinate (u) at (-0.85,0);
+      \coordinate (v) at ( 0.85,0);
+      \begin{scope}[on background layer]
+        \node[grip halo, fit={(-0.98,-0.28) (0.98,0.28)}] {};
+      \end{scope}
+      \draw[grip even] (u) -- node[above, font=\scriptsize, inner sep=2pt] {$B_e$} (v);
+      \draw[grip even] (u) -- +(-0.36, 0.34);
+      \draw[grip even] (u) -- +(-0.36,-0.34);
+      \draw[grip even] (v) -- +( 0.36, 0.34);
+      \draw[grip even] (v) -- +( 0.36,-0.34);
+      \node[grip copy] at (u) {};
+      \node[grip copy] at (v) {};
+      \node[font=\scriptsize, anchor=north] at ($(u)+(0,-0.16)$) {$u$};
+      \node[font=\scriptsize, anchor=north] at ($(v)+(0,-0.16)$) {$v$};
+    \end{scope}
+    \node at (2.25,0) {$\gripeq{copy}{1}$};
+    % Copy spiders joined by 2-valent bond box B_e
+    \begin{scope}[xshift=4.85cm]
+      \node[grip copy] (su) at (-1.15,0) {};
+      \node[grip box, minimum width=7.5mm, minimum height=5.2mm] (be) at (0,0) {$B_e$};
+      \node[grip copy] (sv) at ( 1.15,0) {};
+      \draw[grip even] (su) -- (be.west);
+      \draw[grip even] (be.east) -- (sv);
+      \draw[grip even] (su) -- +(-0.36, 0.34);
+      \draw[grip even] (su) -- +(-0.36,-0.34);
+      \draw[grip even] (sv) -- +( 0.36, 0.34);
+      \draw[grip even] (sv) -- +( 0.36,-0.34);
+      \node[font=\scriptsize, anchor=north] at ($(su)+(0,-0.16)$) {$\Delta^{(u)}$};
+      \node[font=\scriptsize, anchor=north] at ($(sv)+(0,-0.16)$) {$\Delta^{(v)}$};
+    \end{scope}
+  \end{tikzpicture}}}
+
+\newcommand\griptndecim{\gripfit{%
+  \begin{tikzpicture}[baseline=(mid.base)]
+    \coordinate (mid) at (0,0);
+    % LHS: B_{a,t} -- copy(summed spin) -- B_{a,t}
+    \begin{scope}
+      \node[grip box, minimum width=9.2mm] (b1) at (-0.95,0) {$B_{a,t}$};
+      \node[grip copy] (s0) at (0,0) {};
+      \node[grip box, minimum width=9.2mm] (b2) at ( 0.95,0) {$B_{a,t}$};
+      \begin{scope}[on background layer]
+        \node[grip halo, fit=(b1)(s0)(b2)] {};
+      \end{scope}
+      \draw[grip even] (-1.75,0) -- (b1.west);
+      \draw[grip even] (b1.east) -- (s0);
+      \draw[grip even] (s0) -- (b2.west);
+      \draw[grip even] (b2.east) -- (1.75,0);
+    \end{scope}
+    \node at (2.75,0) {$\gripeq{decim}{2 a^2}$};
+    % RHS: B_{1,t^2}
+    \begin{scope}[xshift=4.75cm]
+      \node[grip box, minimum width=10.5mm] (br) at (0,0) {$B_{1,t^2}$};
+      \draw[grip even] (-1.05,0) -- (br.west);
+      \draw[grip even] (br.east) -- (1.05,0);
+    \end{scope}
+  \end{tikzpicture}}}
+
+\newcommand\griptnring{\gripfit{%
+  \begin{tikzpicture}[baseline=(mid.base)]
+    \coordinate (mid) at (0,0);
+    % 4-site ring
+    \begin{scope}
+      \draw[grip even] (0,0) circle (0.64cm);
+      \node[grip box, minimum width=5.6mm, minimum height=4.4mm, font=\scriptsize] (b1) at (0, 0.64) {$a,t$};
+      \node[grip box, minimum width=5.6mm, minimum height=4.4mm, font=\scriptsize] (b2) at (0,-0.64) {$a,t$};
+      \node[grip box, minimum width=5.6mm, minimum height=4.4mm, font=\scriptsize] (b3) at (-0.64,0) {$a,t$};
+      \node[grip box, minimum width=5.6mm, minimum height=4.4mm, font=\scriptsize] (b4) at ( 0.64,0) {$a,t$};
+      \begin{scope}[on background layer]
+        \node[grip halo, fit=(b1)(b2)(b3)(b4)] {};
+      \end{scope}
+      \node[font=\scriptsize, anchor=north] at (0,-1.08) {$Z_4(a,t)$};
+    \end{scope}
+    \node at (2.00,0) {$\gripeq{decim}{4a^4}$};
+    % 2-site ring
+    \begin{scope}[xshift=3.85cm]
+      \draw[grip even] (0,0) circle (0.54cm);
+      \node[grip box, minimum width=6.4mm, minimum height=4.4mm, font=\scriptsize] (c1) at (0, 0.54) {$1,t^2$};
+      \node[grip box, minimum width=6.4mm, minimum height=4.4mm, font=\scriptsize] (c2) at (0,-0.54) {$1,t^2$};
+      \begin{scope}[on background layer]
+        \node[grip halo, fit={(c1)(c2) (-0.58,0) (0.58,0)}] {};
+      \end{scope}
+      \node[font=\scriptsize, anchor=north] at (0,-1.08) {$Z_2(1,t^2)$};
+    \end{scope}
+    \node at (5.45,0) {$\gripeq{decim}{2}$};
+    % 1-site loop
+    \begin{scope}[xshift=6.95cm]
+      \draw[grip even] (0,0) circle (0.48cm);
+      \node[grip box, minimum width=6.4mm, minimum height=4.4mm, font=\scriptsize] at (0, 0.48) {$1,t^4$};
+      \node[font=\scriptsize, anchor=north] at (0,-1.08) {$Z_1(1,t^4)$};
+    \end{scope}
+    \node[anchor=west] at (7.80,0) {\mbox{\small$\bigl[\text{scalar: }8a^4\bigr]$}};
+  \end{tikzpicture}}}
+
+% ---- Ch.3 Grassmann 4-site Pfaffian matchings (engine-agnostic) ----
+\newcommand\gripgrasspf{\gripfit{%
+  \begin{tikzpicture}[baseline=(mid.base)]
+    \coordinate (mid) at (0,0.28);
+    % Matching 1: (12)(34), 0 crossings -> +1
+    \begin{scope}
+      \draw[grip baseline] (-0.18,0) -- (1.68,0);
+      \foreach \i/\x in {1/0, 2/0.5, 3/1.0, 4/1.5} {
+        \node[grip tick] at (\x,0) {};
+        \node[font=\scriptsize, anchor=north] at (\x,-0.08) {$\i$};
+      }
+      \draw[grip odd, grip arrow lr] (0,0) .. controls (0,0.48) and (0.5,0.48) .. (0.5,0);
+      \draw[grip odd, grip arrow lr] (1.0,0) .. controls (1.0,0.48) and (1.5,0.48) .. (1.5,0);
+      \node[font=\scriptsize, anchor=north] at (0.75,-0.46) {0 crossings};
+    \end{scope}
+    \node at (2.10,0.28) {$-$};
+    % Matching 2: (13)(24), 1 crossing -> -1
+    \begin{scope}[xshift=2.65cm]
+      \begin{scope}[on background layer]
+        \node[grip halo, fit={(0.36,0.22) (1.14,0.62)}] {};
+      \end{scope}
+      \draw[grip baseline] (-0.18,0) -- (1.68,0);
+      \foreach \i/\x in {1/0, 2/0.5, 3/1.0, 4/1.5} {
+        \node[grip tick] at (\x,0) {};
+        \node[font=\scriptsize, anchor=north] at (\x,-0.08) {$\i$};
+      }
+      \draw[grip odd, grip arrow lr] (0,0) .. controls (0,0.64) and (1.0,0.64) .. (1.0,0);
+      \draw[grip odd, grip arrow lr] (0.5,0) .. controls (0.5,0.64) and (1.5,0.64) .. (1.5,0);
+      \node[font=\scriptsize, anchor=north] at (0.75,-0.46) {1 crossing};
+    \end{scope}
+    \node at (4.75,0.28) {$+$};
+    % Matching 3: (14)(23), 0 crossings -> +1
+    \begin{scope}[xshift=5.30cm]
+      \draw[grip baseline] (-0.18,0) -- (1.68,0);
+      \foreach \i/\x in {1/0, 2/0.5, 3/1.0, 4/1.5} {
+        \node[grip tick] at (\x,0) {};
+        \node[font=\scriptsize, anchor=north] at (\x,-0.08) {$\i$};
+      }
+      \draw[grip odd, grip arrow lr] (0,0) .. controls (0,0.76) and (1.5,0.76) .. (1.5,0);
+      \draw[grip odd, grip arrow lr] (0.5,0) .. controls (0.5,0.38) and (1.0,0.38) .. (1.0,0);
+      \node[font=\scriptsize, anchor=north] at (0.75,-0.46) {0 crossings};
+    \end{scope}
   \end{tikzpicture}}}
 \makeatother

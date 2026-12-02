@@ -1,0 +1,73 @@
+\import{grip-macros}
+\import{grip-0002}
+\meta{agent-authored}{true}
+\tag{math}
+\tag{grip}
+\taxon{Notation}
+\title{Grassmann rules: Koszul crossing, odd matching sign, and closed fermion loop}
+\date{2026-12-02}
+
+\p{By \ref{grip-0022}, \ref{grip-0024}, and \ref{grip-0026}, the odd elements
+of \ref{grip-007P} obey three exact sign rules over any commutative unital
+ring #{k}:}
+
+\ol{
+  \li{\strong{Koszul crossing sign.} Crossing two odd homogeneous elements
+  #{u \in U}, #{v \in V} via
+  #{\grip/swap_{U, V}(u \otimes v) = (-1)^{|u||v|} v \otimes u} reverses their
+  order and contributes running scalar #{-1} (proved in \ref{grip-0022} (1)):
+  \grip/fig{
+    \let\w/l{\grip/wire/skip{\grip/wire/span{\grip/wire/bot{\grip/odd{wl}{U}}{V}}{1}{}}{2}}
+    \let\w/r{\grip/wire/skip{\grip/wire/span{\grip/wire/bot{\grip/odd{wr}{V}}{U}}{1}{}}{2}}
+    \let\b/u{\grip/box{bu}{wl}{wl}{1}{u}}
+    \let\b/v{\grip/box{bv}{wr}{wr}{1}{v}}
+    \let\c/x{\grip/cross{cx}{wl}{wr}{2}{odd}{odd}}
+    \let\fr/lhs{\grip/frame/rows{2}{\w/l#draw\w/r#draw\b/u#draw\b/v#draw\c/x#draw}}
+    \let\u/l{\grip/wire/span{\grip/odd{ul}{V}}{1}{}}
+    \let\u/r{\grip/wire/span{\grip/odd{ur}{U}}{1}{}}
+    \let\b/vr{\grip/box{bvr}{ul}{ul}{1}{v}}
+    \let\b/ur{\grip/box{bur}{ur}{ur}{1}{u}}
+    \let\st/k{\grip/rewrite{\fr/lhs}{Koszul}{-1}{bu,bv,cx}{\u/l#draw\u/r#draw\b/vr#draw\b/ur#draw}}
+    \st/k#draw
+  }}
+
+  \li{\strong{Odd matching crossing sign.} Uncrossing two intersecting odd
+  pairing chords by swapping adjacent middle baseline ticks multiplies the
+  running scalar by #{-1}, so any odd matching carries sign
+  #{(-1)^{\text{crossings}}} (from the odd reordering sign of \ref{grip-0022}
+  (2) and \ref{grip-0024}, illustrated in \ref{grip-0025}):
+  \grip/fig{
+    \let\t/1{\grip/tick{t1}{1}}
+    \let\t/2{\grip/tick{t2}{2}}
+    \let\t/3{\grip/tick{t3}{3}}
+    \let\t/4{\grip/tick{t4}{4}}
+    \let\b/l{\grip/baseline{bl}{t1}{t4}}
+    \let\c/1{\grip/oddchord{c1}{t1}{t3}{0.85}{lr}{}}
+    \let\c/2{\grip/oddchord{c2}{t2}{t4}{0.85}{lr}{}}
+    \let\fr/lhs{\grip/frame/rows{1}{\t/1#draw\t/2#draw\t/3#draw\t/4#draw\b/l#draw\c/1#draw\c/2#draw}}
+    \let\u/1{\grip/tick{u1}{1}}
+    \let\u/2{\grip/tick{u2}{3}}
+    \let\u/3{\grip/tick{u3}{2}}
+    \let\u/4{\grip/tick{u4}{4}}
+    \let\b/r{\grip/baseline{br}{u1}{u4}}
+    \let\d/1{\grip/oddchord{d1}{u1}{u2}{0.75}{lr}{}}
+    \let\d/2{\grip/oddchord{d2}{u3}{u4}{0.75}{lr}{}}
+    \let\st/m{\grip/rewrite{\fr/lhs}{cross}{-1}{c1,c2}{\u/1#draw\u/2#draw\u/3#draw\u/4#draw\b/r#draw\d/1#draw\d/2#draw}}
+    \st/m#draw
+  }}
+
+  \li{\strong{Closed fermion loop sign.} Removing a closed odd super-trace loop
+  on a purely odd free module #{V_1} multiplies the running scalar by
+  #{-\operatorname{rank}_k V_1} (in particular, each single-mode closed
+  fermion cycle contributes #{-1}, proved in \ref{grip-0022} (3) and
+  \ref{grip-0026}):
+  \grip/fig{
+    \let\w/a{\grip/wire/span{\grip/odd{wa}{}}{1}{1}}
+    \let\w/b{\grip/wire/span{\grip/odd{wb}{}}{1}{1}}
+    \let\l/p{\patch{\grip/loop{lp}{wa}{wb}{1}{V_1}}{[parity]{odd}}}
+    \let\e/m{\grip/empty{em}{1}}
+    \let\fr/lhs{\grip/frame/rows{1}{\w/a#draw\w/b#draw\l/p#draw}}
+    \let\st/f{\grip/rewrite{\fr/lhs}{loop}{-\operatorname{rk} V_1}{lp}{\e/m#draw}}
+    \st/f#draw
+  }}
+}
