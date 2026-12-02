@@ -35,7 +35,7 @@
 \expandafter\gdef\csname grip@loaded\endcsname{}
 
 \RequirePackage{amsmath,amssymb,graphicx,tikz}
-\usetikzlibrary{fit,backgrounds,intersections,calc,decorations.markings}
+\usetikzlibrary{fit,backgrounds,intersections,calc,decorations.markings,arrows.meta}
 
 \makeatletter
 % ---- the only lengths in the system ----
@@ -512,5 +512,64 @@
     \resizebox{\linewidth}{!}{\usebox{\grip@stepbox}}%
   \else
     \usebox{\grip@stepbox}%
+  \fi}
+
+% reader-guide architecture roadmap (8-chapter overview, engine-agnostic)
+\tikzset{
+  grip rbox/.style={draw=black, line width=0.55pt, rounded corners=2pt, align=center,
+    execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000},
+    font=\sffamily\small, minimum height=9mm, inner sep=3.5pt, text width=#1, fill=white},
+  grip rext/.style={draw=black, densely dotted, line width=0.5pt, rounded corners=2pt, align=center,
+    execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000},
+    font=\sffamily\small, text=black!70, minimum height=8mm, inner sep=3.5pt, text width=#1, fill=black!2},
+  grip rarr/.style={-{Stealth[length=2.2mm]}, line width=0.6pt, draw=black},
+  grip rlab/.style={font=\sffamily\footnotesize\itshape, inner sep=1.8pt, fill=white, align=center},
+}
+\newsavebox{\grip@roadmapbox}
+\newcommand\griproadmap{%
+  \begin{lrbox}{\grip@roadmapbox}%
+  \begin{tikzpicture}[x=1cm, y=1cm, font=\sffamily]
+    \node[grip rext=11.0cm] (P) at (5.7, 0.0) {\textbf{1\enspace Introduction}\\[-1pt]
+      {\footnotesize motivation · shared conventions · can one visual syntax express symmetry, elimination, perturbation, and hierarchy?}};
+    \node[grip rbox=5.2cm] (C2) at (2.8, -2.55) {\textbf{2\enspace Foundational calculi}\\[-1pt]
+      {\footnotesize string diagrams · spin networks\\ graphical linear algebra · Markov}};
+    \node[grip rbox=5.2cm] (C3) at (8.6, -2.55) {\textbf{3\enspace Physical calculi}\\[-1pt]
+      {\footnotesize Feynman diagrams · ZX-calculus\\ tensor networks · Grassmann}};
+    \node[grip rbox=11.0cm] (C4) at (5.7, -5.05) {\textbf{4\enspace Comparison}\\[-1pt]
+      {\footnotesize monoidal backbone · one rule per equals · fusions · failure modes and design choices}};
+    \node[grip rbox=11.0cm] (C5) at (5.7, -7.45) {\textbf{5\enspace The graphical language}\\[-1pt]
+      {\footnotesize shared syntax · Strands · Circuits · Pairings · Trees · Interfaces}};
+    \node[grip rbox=11.0cm] (C6) at (5.7, -9.85) {\textbf{6\enspace Semantics}\\[-1pt]
+      {\footnotesize evaluation coherence · strand averaging\\ wire closing · Wick and fermion signs · interfaces}};
+    \node[grip rbox=5.2cm] (C7) at (2.8, -12.40) {\textbf{7\enspace Specializations}\\[-1pt]
+      {\footnotesize real Gaussian · complex unitary\\ Berezin orderings · compact Haar}};
+    \node[grip rbox=5.2cm] (C8) at (8.6, -12.40) {\textbf{8\enspace Outlook}\\[-1pt]
+      {\footnotesize refinement · ring completeness\\ modular failures · scope and limitations}};
+
+    % P -> C2, C3
+    \draw[grip rarr] (P.south) -- (5.7, -1.10) -| (C2.north);
+    \draw[grip rarr] (5.7, -1.10) -| (C3.north);
+    \node[grip rlab] at (5.7, -1.10) {what graphical calculi already work in physics, and where do they stop?};
+
+    % C2, C3 -> C4
+    \draw[grip rarr] (C2.south) |- (5.7, -3.90) -- (C4.north);
+    \draw[grip rarr] (C3.south) |- (5.7, -3.90);
+    \node[grip rlab] at (5.7, -3.90) {what structure is shared, and what breaks when calculi merge?};
+
+    % C4 -> C5
+    \draw[grip rarr] (C4.south) -- node[grip rlab, midway] {how do we specify one shared visual grammar with four disciplined families?} (C5.north);
+
+    % C5 -> C6
+    \draw[grip rarr] (C5.south) -- node[grip rlab, midway] {why is every drawing rule sound over commutative rings and analytic spaces?} (C6.north);
+
+    % C6 -> C7, C8
+    \draw[grip rarr] (C6.south -| C7.north) -- node[grip rlab, midway] {how do ring rules specialize\\ to concrete physics?} (C7.north);
+    \draw[grip rarr] (C6.south -| C8.north) -- node[grip rlab, midway] {what remains open beyond\\ finite-ring soundness?} (C8.north);
+  \end{tikzpicture}%
+  \end{lrbox}%
+  \ifdim\wd\grip@roadmapbox>\linewidth
+    \resizebox{\linewidth}{!}{\usebox{\grip@roadmapbox}}%
+  \else
+    \usebox{\grip@roadmapbox}%
   \fi}
 \makeatother
