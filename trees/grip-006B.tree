@@ -1,0 +1,69 @@
+\import{grip-macros}
+\meta{agent-authored}{true}
+\tag{math}
+\tag{grip}
+\taxon{Proposition}
+\title{Berezin order conventions for odd closing}
+\date{2026-12-01}
+
+\p{\strong{Setting:} Algebraic (commutative unital ring #{k}, finite free
+#{k}-module #{V = X \oplus Y} with #{\operatorname{rank}_k Y = n}, paired
+Grassmann generators #{(\bar{\psi}_X, \psi_X)} on #{X} and
+#{(\bar{\psi}_{Y, j}, \psi_{Y, j})} (#{j = 1, \dots, n}) on #{Y}, and a paired
+quadratic form #{-\bar{\psi} Q_{\mathrm{odd}} \psi} with invertible #{Y}-block
+#{D : Y \to Y} and Schur complement #{S = A - B D^{-1} C} as in
+\ref{grip-005K} (1)).}
+
+\p{Compare three standard Berezin integration orderings on the eliminated
+generators of #{Y}:}
+
+\ol{
+  \li{\strong{Interleaved order (the convention of \ref{grip-005K} (1)).}
+  Writing #{\mathcal{D}_{\mathrm{int}} Y = \prod_{j=1}^n d\bar{\psi}_{Y, j}\, d\psi_{Y, j}},}
+  ##{
+    \int \mathcal{D}_{\mathrm{int}} Y\, \exp(-\bar{\psi} Q_{\mathrm{odd}} \psi)
+    = (\det D)\, \exp(-\bar{\psi}_X S \psi_X).
+  }
+  \li{\strong{Forward-grouped order.} Writing
+  #{\mathcal{D}_{\mathrm{grp}} Y = d\bar{\psi}_{Y, 1} \cdots d\bar{\psi}_{Y, n}\, d\psi_{Y, 1} \cdots d\psi_{Y, n}},
+  the partial odd closing emits the exact comparison sign
+  #{(-1)^{n(n - 1)/2}}:}
+  ##{
+    \int \mathcal{D}_{\mathrm{grp}} Y\, \exp(-\bar{\psi} Q_{\mathrm{odd}} \psi)
+    = (-1)^{n(n - 1)/2} (\det D)\, \exp(-\bar{\psi}_X S \psi_X).
+  }
+  \li{\strong{Nested (palindromic) grouped order.} Setting
+  ##{
+    \mathcal{D}_{\mathrm{nest}} Y = d\bar{\psi}_{Y, 1} \cdots d\bar{\psi}_{Y, n}\, d\psi_{Y, n} \cdots d\psi_{Y, 1}
+  }
+  cancels the comparison sign identically:}
+  ##{
+    \int \mathcal{D}_{\mathrm{nest}} Y\, \exp(-\bar{\psi} Q_{\mathrm{odd}} \psi)
+    = (\det D)\, \exp(-\bar{\psi}_X S \psi_X).
+  }
+}
+
+\proof{
+  \p{Part (1) is \ref{grip-005K} (1). Because the differential operators
+  #{d\bar{\psi}_{Y, j}} and #{d\psi_{Y, j}} anticommute pairwise, comparing
+  #{\mathcal{D}_{\mathrm{grp}} Y} with #{\mathcal{D}_{\mathrm{int}} Y} moves
+  each #{d\psi_{Y, j}} past #{n - j} barred differentials
+  #{d\bar{\psi}_{Y, j+1}, \dots, d\bar{\psi}_{Y, n}}, accumulating
+  #{\sum_{j=1}^n (n - j) = \frac{n(n - 1)}{2}} adjacent odd swaps (matching
+  \ref{grip-0023} (2) and the chord-crossing count of \ref{grip-005E} (3)).
+  Hence #{\mathcal{D}_{\mathrm{grp}} Y = (-1)^{n(n - 1)/2} \mathcal{D}_{\mathrm{int}} Y},
+  proving (2).}
+
+  \p{For (3), reversing the order of the #{n} odd differentials from
+  #{d\psi_{Y, 1}, \dots, d\psi_{Y, n}} to the reversed product
+  #{d\psi_{Y, n}, \dots, d\psi_{Y, 1}} introduces a second factor of
+  #{(-1)^{n(n - 1)/2}} (the sign of the order reversal on #{n} elements),
+  giving
+  ##{
+    \mathcal{D}_{\mathrm{nest}} Y = (-1)^{n(n - 1)/2} \mathcal{D}_{\mathrm{grp}} Y = \mathcal{D}_{\mathrm{int}} Y,
+  }
+  which yields (3). In all three conventions, placing retained #{X} generators
+  before or after eliminated #{Y} generators changes the sign by #{+1}, because
+  both #{\mathcal{D} Y} (degree #{2n}) and #{-\bar{\psi} Q_{\mathrm{odd}} \psi}
+  are even.}
+}

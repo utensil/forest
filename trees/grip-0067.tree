@@ -1,0 +1,74 @@
+\import{grip-macros}
+\meta{agent-authored}{true}
+\tag{math}
+\tag{grip}
+\taxon{Proposition}
+\title{Real Gaussian running scalar}
+\date{2026-12-01}
+
+\p{\strong{Setting:} Real analytic (finite-dimensional Euclidean orthogonal
+splitting #{V = X \oplus Y} over #{\mathbb{R}} with canonical Euclidean
+volume, positive definite precision form #{Q} on #{V} or positive definite
+interior block #{C = \grip/pr_Y Q \iota_Y > 0}, and the positive-determinant
+submonoid #{\mathbb{N} \times \mathbb{R}_{>0} \subset \mathbb{N} \times \mathbb{R}^{\times}}
+of the ring-formal running scalar monoid of \ref{grip-004D}).}
+
+\p{Define #{\gamma : \mathbb{N} \times \mathbb{R}_{>0} \to \mathbb{R}_{>0}} by}
+
+##{
+  \gamma(q, d) = (2\pi)^{q/2} d^{-1/2}.
+}
+
+\p{Then:}
+
+\ol{
+  \li{\strong{Monoid homomorphism for wire closing.} The map #{\gamma} is a
+  monoid homomorphism from #{\mathbb{N} \times \mathbb{R}_{>0}} (with
+  #{(q_1, d_1)\cdot(q_2, d_2) = (q_1 + q_2, d_1 d_2)}) to #{\mathbb{R}_{>0}}
+  under multiplication. For every even closing of an internal wire #{Y} with
+  #{C > 0} (\ref{grip-004E}), #{\gamma} maps the ring-formal running scalar
+  #{(\dim_{\mathbb{R}} Y, \det C)} to the exact real-analytic fiber-integral
+  normalizer #{c_C = (2\pi)^{q/2} (\det C)^{-1/2}} (#{q = \dim_{\mathbb{R}} Y}),
+  and preserves the associativity identity of \ref{grip-004H}.}
+  \li{\strong{Agreement of formal and Lebesgue Gaussian moments.} Whenever
+  #{Q > 0} on #{V} (#{n = \dim_{\mathbb{R}} V}), for every polynomial
+  #{P \in \operatorname{Sym}(V^*)} the ring-formal Wick functional
+  #{\omega_Q(P)} of \ref{grip-001P} equals the normalized real Lebesgue
+  expectation}
+  ##{
+    \omega_Q(P)
+    = c_Q^{-1} \int_V P(v)\, \exp\Bigl(-\frac{1}{2}\langle v, Q v \rangle\Bigr)\, dv,
+    \qquad
+    c_Q = \gamma(n, \det Q).
+  }
+}
+
+\proof{
+  \p{For (1), directly}
+
+  ##{
+    \gamma(q_1 + q_2,\, d_1 d_2)
+    = (2\pi)^{(q_1 + q_2)/2} (d_1 d_2)^{-1/2}
+    = \gamma(q_1, d_1)\, \gamma(q_2, d_2),
+  }
+
+  \p{and #{\gamma(0, 1) = 1}. Under \ref{grip-004E} (1)-(2), closing #{Y} with
+  #{C > 0} emits #{(\dim_{\mathbb{R}} Y, \det C)} in the ring-formal model and
+  #{c_C = (2\pi)^{(\dim_{\mathbb{R}} Y)/2} (\det C)^{-1/2} = \gamma(\dim_{\mathbb{R}} Y, \det C)}
+  in the real-analytic model; applying the homomorphism #{\gamma} to the
+  Haynsworth product identity of \ref{grip-004H} gives
+  #{c_{C_1} c_{\widetilde{C}_2} = c_{C_{12}}}.}
+
+  \p{For (2), by linearity it suffices to check monomials
+  #{P = \ell_1 \cdots \ell_r} with #{\ell_a \in V^*}. Since #{Q > 0},
+  completing the square on the moment-generating function
+  #{M(t) = c_Q^{-1} \int_V \exp(\langle t, v \rangle - \frac{1}{2}\langle v, Q v \rangle)\, dv}
+  for #{t \in V^*} yields #{M(t) = \exp(\frac{1}{2}\langle t, Q^{-1} t \rangle)};
+  differentiating #{r} times at #{t = 0} under the integral sign (justified by
+  dominated convergence for #{Q > 0}, matching \ref{grip-001P} (3)) produces
+  #{0} for odd #{r} and
+  #{\sum_{\pi \in \mathcal{M}_r} \prod_{\{a, b\} \in \pi} Q^{-1}(\ell_a, \ell_b)}
+  for even #{r}, which coincides identically with
+  #{\omega_Q(\ell_1 \cdots \ell_r) = \langle \ell_1 \cdots \ell_r \rangle_{Q^{-1}}}
+  by \ref{grip-001P} and \ref{grip-0050}.}
+}

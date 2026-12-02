@@ -1,0 +1,62 @@
+\import{grip-macros}
+\meta{agent-authored}{true}
+\tag{math}
+\tag{grip}
+\taxon{Proposition}
+\title{Unitary Fourier box over the complex numbers}
+\date{2026-12-01}
+
+\p{\strong{Setting:} Algebraic (finite-dimensional complex Euclidean space
+#{X = \mathbb{C}^{\mathbb{Z}/n\mathbb{Z}}} with standard inner product,
+period #{n \ge 1}, primitive #{n}-th root of unity #{\omega = e^{2\pi i / n}},
+and the unnormalized Fourier box #{F_{jk} = \omega^{jk}} of \ref{grip-004Q}).}
+
+\p{Define the unitary Fourier box #{U = n^{-1/2} F : X \to X}, with matrix
+entries #{U_{jk} = n^{-1/2} e^{2\pi i j k / n}} (#{j, k \in \mathbb{Z}/n\mathbb{Z}}).
+Then:}
+
+\ol{
+  \li{\strong{Unitarity and circulant diagonalization.} #{U} is unitary
+  (#{U^{-1} = U^{\dagger}}, with #{(U^{\dagger})_{kj} = n^{-1/2} \omega^{-jk}}).
+  For every circulant operator #{M = \sum_{s=0}^{n-1} m_s \Sigma^s} on #{X}
+  (where #{(\Sigma u)_j = u_{j - 1}} is the cyclic shift of \ref{grip-004Q}),
+  #{U M U^{\dagger} = \operatorname{diag}(\lambda_0, \dots, \lambda_{n-1})} is
+  diagonal with eigenvalues #{\lambda_r = \sum_{s=0}^{n-1} m_s \omega^{r s}}.}
+  \li{\strong{Symmetric spider-exchange scalars.} Pushing #{U} across the copy
+  (pointwise product #{\odot}) and add (cyclic convolution #{*}) spiders of
+  \ref{grip-004Q} (2) splits the asymmetric scalars #{1} and #{n} symmetrically
+  into #{n^{1/2}} and #{n^{1/2}} (equivalently,
+  #{U(u \odot v) = n^{-1/2}(U u) * (U v)} when pushing #{U} from output to
+  inputs):}
+  ##{
+    U(u * v) = n^{1/2}\, (U u) \odot (U v),
+    \qquad
+    (U u) * (U v) = n^{1/2}\, U(u \odot v).
+  }
+}
+
+\proof{
+  \p{Since #{\omega = e^{2\pi i / n}} satisfies #{\omega^n = 1} and
+  #{\sum_{j=0}^{n-1} \omega^{j r} = 0} for #{1 \le r < n}, #{\omega} is a
+  principal #{n}-th root of unity in #{\mathbb{C}} with
+  #{\overline{\omega} = \omega^{-1}}. By \ref{grip-004Q} (1),
+  #{(U^{\dagger} U)_{kl} = n^{-1} \sum_{j=0}^{n-1} \omega^{j(l - k)} = \delta_{kl}},
+  so #{U^{-1} = U^{\dagger}}. Substituting #{F = n^{1/2} U} and
+  #{F^{-1} = n^{-1/2} U^{\dagger}} into #{F M F^{-1} = \operatorname{diag}(\lambda_r)}
+  cancels the scalar factors and yields #{U M U^{\dagger} = \operatorname{diag}(\lambda_r)},
+  proving (1).}
+
+  \p{For (2), substituting #{F = n^{1/2} U} into \ref{grip-004Q} (2) gives}
+
+  ##{
+    n^{1/2}\, U(u * v) = F(u * v) = (F u) \odot (F v) = n\, (U u) \odot (U v)
+  }
+
+  \p{and}
+
+  ##{
+    n\, (U u) * (U v) = (F u) * (F v) = n\, F(u \odot v) = n^{3/2}\, U(u \odot v);
+  }
+
+  \p{dividing by #{n^{1/2}} and #{n} respectively yields both identities.}
+}
