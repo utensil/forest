@@ -43,6 +43,9 @@
 %   \gripsdimloops
 %   \gripstrandclose, \gripstrandwilson, \gripstrandface, \gripstrandsphere
 %   \gripstrandbend, \gripstrandsplit, \gripstrandreg, \gripstrandassoc
+%   \grippairsplit, \grippairwickfour, \grippairslide, \grippairsign
+%   \grippairfermitwo, \grippairodd, \grippairpffour, \grippairshift
+%   \gripifacecp, \gripifaceeo, \gripifacesc, \gripifacect, \gripindexfamilies
 \ifcsname grip@loaded\endcsname\expandafter\endinput\fi
 \expandafter\gdef\csname grip@loaded\endcsname{}
 
@@ -1804,6 +1807,501 @@
       \node[grip label, anchor=north] at (-0.72,-1.08) {$U$};
       \node[grip label, anchor=north] at ( 0.06,-1.08) {$V$};
       \node[grip label, anchor=north] at ( 0.78,-1.08) {$W$};
+    \end{scope}
+  \end{tikzpicture}}}
+
+% ---- Ch.5 Pairings: W2 conditional line split ----
+\newcommand\grippairsplit{\gripfit{%
+  \begin{tikzpicture}[baseline=(mid.base)]
+    \coordinate (mid) at (0,0.22);
+    % LHS: chord K on l_1, l_2
+    \begin{scope}
+      \begin{scope}[on background layer]
+        \node[grip halo, fit={(0,0.08) (1.10,0.82)}] {};
+      \end{scope}
+      \draw[grip baseline] (-0.20,0) -- (1.30,0);
+      \node[grip tick] at (0,0) {};
+      \node[grip tick] at (1.10,0) {};
+      \node[font=\scriptsize, anchor=north] at (0,-0.08) {$\ell_1$};
+      \node[font=\scriptsize, anchor=north] at (1.10,-0.08) {$\ell_2$};
+      \draw[grip even] (0,0) .. controls (0,0.68) and (1.10,0.68) .. (1.10,0);
+      \node[font=\scriptsize, anchor=south] at (0.55,0.52) {$K$};
+    \end{scope}
+    \node at (1.98,0.22) {$\gripeq{W2}{1}$};
+    % RHS term 1: K_S on l_{1,X}, l_{2,X}
+    \begin{scope}[xshift=2.85cm]
+      \draw[grip baseline] (-0.22,0) -- (1.42,0);
+      \node[grip tick] at (0,0) {};
+      \node[grip tick] at (1.20,0) {};
+      \node[font=\scriptsize, anchor=north] at (0,-0.08) {$\ell_{1,X}$};
+      \node[font=\scriptsize, anchor=north] at (1.20,-0.08) {$\ell_{2,X}$};
+      \draw[grip even] (0,0) .. controls (0,0.68) and (1.20,0.68) .. (1.20,0);
+      \node[font=\scriptsize, anchor=south] at (0.60,0.52) {$K_S$};
+    \end{scope}
+    \node at (4.68,0.22) {$+$};
+    % RHS term 2: K_C on l_{1,Y}, l_{2,Y}
+    \begin{scope}[xshift=5.32cm]
+      \draw[grip baseline] (-0.22,0) -- (1.42,0);
+      \node[grip tick] at (0,0) {};
+      \node[grip tick] at (1.20,0) {};
+      \node[font=\scriptsize, anchor=north] at (0,-0.08) {$\ell_{1,Y}$};
+      \node[font=\scriptsize, anchor=north] at (1.20,-0.08) {$\ell_{2,Y}$};
+      \draw[grip even] (0,0) .. controls (0,0.68) and (1.20,0.68) .. (1.20,0);
+      \node[font=\scriptsize, anchor=south] at (0.60,0.52) {$K_C$};
+    \end{scope}
+  \end{tikzpicture}}}
+
+% ---- Ch.5 Pairings: 4-point bosonic Wick moment (3 matchings) ----
+\newcommand\grippairwickfour{\gripfit{%
+  \begin{tikzpicture}[baseline=(mid.base)]
+    \coordinate (mid) at (0,0.28);
+    % Matching 1: (12)(34)
+    \begin{scope}
+      \draw[grip baseline] (-0.18,0) -- (1.68,0);
+      \foreach \i/\x in {1/0, 2/0.5, 3/1.0, 4/1.5} {
+        \node[grip tick] at (\x,0) {};
+        \node[font=\scriptsize, anchor=north] at (\x,-0.08) {$\ell_{\i}$};
+      }
+      \draw[grip even] (0,0) .. controls (0,0.48) and (0.5,0.48) .. (0.5,0);
+      \draw[grip even] (1.0,0) .. controls (1.0,0.48) and (1.5,0.48) .. (1.5,0);
+      \node[font=\scriptsize, anchor=north] at (0.75,-0.52) {$K_{12}K_{34}$};
+    \end{scope}
+    \node at (2.10,0.28) {$+$};
+    % Matching 2: (13)(24)
+    \begin{scope}[xshift=2.65cm]
+      \draw[grip baseline] (-0.18,0) -- (1.68,0);
+      \foreach \i/\x in {1/0, 2/0.5, 3/1.0, 4/1.5} {
+        \node[grip tick] at (\x,0) {};
+        \node[font=\scriptsize, anchor=north] at (\x,-0.08) {$\ell_{\i}$};
+      }
+      \draw[grip even] (0,0) .. controls (0,0.64) and (1.0,0.64) .. (1.0,0);
+      \draw[grip even] (0.5,0) .. controls (0.5,0.64) and (1.5,0.64) .. (1.5,0);
+      \node[font=\scriptsize, anchor=north] at (0.75,-0.52) {$K_{13}K_{24}$};
+    \end{scope}
+    \node at (4.75,0.28) {$+$};
+    % Matching 3: (14)(23)
+    \begin{scope}[xshift=5.30cm]
+      \draw[grip baseline] (-0.18,0) -- (1.68,0);
+      \foreach \i/\x in {1/0, 2/0.5, 3/1.0, 4/1.5} {
+        \node[grip tick] at (\x,0) {};
+        \node[font=\scriptsize, anchor=north] at (\x,-0.08) {$\ell_{\i}$};
+      }
+      \draw[grip even] (0,0) .. controls (0,0.78) and (1.5,0.78) .. (1.5,0);
+      \draw[grip even] (0.5,0) .. controls (0.5,0.38) and (1.0,0.38) .. (1.0,0);
+      \node[font=\scriptsize, anchor=north] at (0.75,-0.52) {$K_{14}K_{23}$};
+    \end{scope}
+  \end{tikzpicture}}}
+
+% ---- Ch.5 Pairings: K0 even slide past odd ticks and odd lines ----
+\newcommand\grippairslide{\gripfit{%
+  \begin{tikzpicture}[baseline=(mid.base)]
+    \coordinate (mid) at (0,0.28);
+    % LHS: x_1, theta_1, x_2, theta_2 (even chord crosses odd chord)
+    \begin{scope}
+      \begin{scope}[on background layer]
+        \node[grip halo, fit={(0.12,0.12) (1.68,0.70)}] {};
+      \end{scope}
+      \draw[grip baseline] (-0.20,0) -- (2.00,0);
+      \node[grip tick] at (0,0) {};
+      \node[grip tick] at (0.60,0) {};
+      \node[grip tick] at (1.20,0) {};
+      \node[grip tick] at (1.80,0) {};
+      \node[font=\scriptsize, anchor=north] at (0,-0.08) {$x_1$};
+      \node[font=\scriptsize, anchor=north] at (0.60,-0.08) {$\theta_1$};
+      \node[font=\scriptsize, anchor=north] at (1.20,-0.08) {$x_2$};
+      \node[font=\scriptsize, anchor=north] at (1.80,-0.08) {$\theta_2$};
+      \draw[grip even] (0,0) .. controls (0,0.72) and (1.20,0.72) .. (1.20,0);
+      \draw[grip odd, grip arrow lr] (0.60,0) .. controls (0.60,0.72) and (1.80,0.72) .. (1.80,0);
+    \end{scope}
+    \node at (2.72,0.28) {$\gripeq{K0}{+1}$};
+    % RHS: x_1, x_2, theta_1, theta_2 (uncrossed)
+    \begin{scope}[xshift=3.62cm]
+      \draw[grip baseline] (-0.20,0) -- (2.00,0);
+      \node[grip tick] at (0,0) {};
+      \node[grip tick] at (0.60,0) {};
+      \node[grip tick] at (1.20,0) {};
+      \node[grip tick] at (1.80,0) {};
+      \node[font=\scriptsize, anchor=north] at (0,-0.08) {$x_1$};
+      \node[font=\scriptsize, anchor=north] at (0.60,-0.08) {$x_2$};
+      \node[font=\scriptsize, anchor=north] at (1.20,-0.08) {$\theta_1$};
+      \node[font=\scriptsize, anchor=north] at (1.80,-0.08) {$\theta_2$};
+      \draw[grip even] (0,0) .. controls (0,0.56) and (0.60,0.56) .. (0.60,0);
+      \draw[grip odd, grip arrow lr] (1.20,0) .. controls (1.20,0.56) and (1.80,0.56) .. (1.80,0);
+    \end{scope}
+  \end{tikzpicture}}}
+
+% ---- Ch.5 Pairings: K2 matching sign (crossing vs reversed arrow) ----
+\newcommand\grippairsign{\gripfit{%
+  \begin{tikzpicture}[baseline=(mid.base)]
+    \coordinate (mid) at (0,0.22);
+    % Panel 1: 1 crossing, 0 reversed -> -1
+    \begin{scope}
+      \begin{scope}[on background layer]
+        \node[grip halo, fit={(0.40,0.22) (1.25,0.68)}] {};
+      \end{scope}
+      \draw[grip baseline] (-0.18,0) -- (1.83,0);
+      \foreach \i/\x in {1/0, 2/0.55, 3/1.10, 4/1.65} {
+        \node[grip tick] at (\x,0) {};
+        \node[font=\scriptsize, anchor=north] at (\x,-0.08) {$\i$};
+      }
+      \draw[grip odd, grip arrow lr] (0,0) .. controls (0,0.70) and (1.10,0.70) .. (1.10,0);
+      \draw[grip odd, grip arrow lr] (0.55,0) .. controls (0.55,0.70) and (1.65,0.70) .. (1.65,0);
+      \node[font=\scriptsize, anchor=north] at (0.82,-0.48) {$\operatorname{cr}=1,\;\operatorname{rev}=0 \;\Rightarrow\; -1$};
+    \end{scope}
+    % Panel 2: 0 crossings, 1 reversed -> -1
+    \begin{scope}[xshift=3.85cm]
+      \begin{scope}[on background layer]
+        \node[grip halo, fit={(0.20,0.30) (0.90,0.68)}] {};
+      \end{scope}
+      \draw[grip baseline] (-0.22,0) -- (1.32,0);
+      \node[grip tick] at (0,0) {};
+      \node[grip tick] at (1.10,0) {};
+      \node[font=\scriptsize, anchor=north] at (0,-0.08) {$1$};
+      \node[font=\scriptsize, anchor=north] at (1.10,-0.08) {$2$};
+      \draw[grip odd, grip arrow rl] (0,0) .. controls (0,0.68) and (1.10,0.68) .. (1.10,0);
+      \node[font=\scriptsize, anchor=north] at (0.55,-0.48) {$\operatorname{cr}=0,\;\operatorname{rev}=1 \;\Rightarrow\; -1$};
+    \end{scope}
+  \end{tikzpicture}}}
+
+% ---- Ch.5 Pairings: two-site fermion matching signs ----
+\newcommand\grippairfermitwo{\gripfit{%
+  \begin{tikzpicture}[baseline=(mid.base)]
+    \coordinate (mid) at (0,0.28);
+    % Panel 1: identity matching (psi_1->bar psi_1)(psi_2->bar psi_2)
+    \begin{scope}
+      \draw[grip baseline] (-0.22,0) -- (2.17,0);
+      \node[grip tick] at (0,0) {};
+      \node[grip tick] at (0.65,0) {};
+      \node[grip tick] at (1.30,0) {};
+      \node[grip tick] at (1.95,0) {};
+      \node[font=\scriptsize, anchor=north] at (0,-0.08) {$\psi_1$};
+      \node[font=\scriptsize, anchor=north] at (0.65,-0.08) {$\bar{\psi}_1$};
+      \node[font=\scriptsize, anchor=north] at (1.30,-0.08) {$\psi_2$};
+      \node[font=\scriptsize, anchor=north] at (1.95,-0.08) {$\bar{\psi}_2$};
+      \draw[grip odd, grip arrow lr] (0,0) .. controls (0,0.56) and (0.65,0.56) .. (0.65,0);
+      \draw[grip odd, grip arrow lr] (1.30,0) .. controls (1.30,0.56) and (1.95,0.56) .. (1.95,0);
+      \node[font=\scriptsize, anchor=north] at (0.98,-0.56) {$\operatorname{cr}=0,\;\operatorname{rev}=0 \;\Rightarrow\; +1$};
+    \end{scope}
+    % Panel 2: swapped matching (psi_2->bar psi_1)(psi_1->bar psi_2)
+    \begin{scope}[xshift=3.45cm]
+      \begin{scope}[on background layer]
+        \node[grip halo, fit={(0.72,0.16) (1.24,0.48)}] {};
+      \end{scope}
+      \draw[grip baseline] (-0.22,0) -- (2.17,0);
+      \node[grip tick] at (0,0) {};
+      \node[grip tick] at (0.65,0) {};
+      \node[grip tick] at (1.30,0) {};
+      \node[grip tick] at (1.95,0) {};
+      \node[font=\scriptsize, anchor=north] at (0,-0.08) {$\psi_1$};
+      \node[font=\scriptsize, anchor=north] at (0.65,-0.08) {$\bar{\psi}_1$};
+      \node[font=\scriptsize, anchor=north] at (1.30,-0.08) {$\psi_2$};
+      \node[font=\scriptsize, anchor=north] at (1.95,-0.08) {$\bar{\psi}_2$};
+      \draw[grip odd, grip arrow lr] (0,0) .. controls (0,0.92) and (1.95,0.92) .. (1.95,0);
+      \draw[grip odd, grip arrow rl] (0.65,0) .. controls (0.65,0.48) and (1.30,0.48) .. (1.30,0);
+      \node[font=\scriptsize, anchor=north] at (0.98,-0.56) {$\operatorname{cr}=0,\;\operatorname{rev}=1 \;\Rightarrow\; -1$};
+    \end{scope}
+  \end{tikzpicture}}}
+
+% ---- Ch.5 Pairings: K3 odd pairing ----
+\newcommand\grippairodd{\gripfit{%
+  \begin{tikzpicture}[baseline=(mid.base)]
+    \coordinate (mid) at (0,0.22);
+    % LHS: two odd ticks theta_{i_1}, theta_{i_2}
+    \begin{scope}
+      \begin{scope}[on background layer]
+        \node[grip halo, fit={(-0.12,0.00) (1.22,0.22)}] {};
+      \end{scope}
+      \draw[grip baseline] (-0.22,0) -- (1.32,0);
+      \node[grip tick] at (0,0) {};
+      \node[grip tick] at (1.10,0) {};
+      \node[font=\scriptsize, anchor=north] at (0,-0.22) {$\theta_{i_1}$};
+      \node[font=\scriptsize, anchor=north] at (1.10,-0.22) {$\theta_{i_2}$};
+    \end{scope}
+    \node at (2.05,0.22) {$\gripeq{K3}{1}$};
+    % RHS: oriented odd chord C_{i_1,i_2}
+    \begin{scope}[xshift=2.95cm]
+      \draw[grip baseline] (-0.22,0) -- (1.32,0);
+      \node[grip tick] at (0,0) {};
+      \node[grip tick] at (1.10,0) {};
+      \node[font=\scriptsize, anchor=north] at (0,-0.22) {$\theta_{i_1}$};
+      \node[font=\scriptsize, anchor=north] at (1.10,-0.22) {$\theta_{i_2}$};
+      \draw[grip odd, grip arrow lr] (0,0) .. controls (0,0.68) and (1.10,0.68) .. (1.10,0);
+      \node[font=\scriptsize, anchor=south] at (0.55,0.54) {$C_{i_1, i_2}$};
+    \end{scope}
+  \end{tikzpicture}}}
+
+% ---- Ch.5 Pairings: 4-generator Pfaffian matchings ----
+\newcommand\grippairpffour{\gripfit{%
+  \begin{tikzpicture}[baseline=(mid.base)]
+    \coordinate (mid) at (0,0.28);
+    % Matching 1: (12)(34) -> +C_{12}C_{34}
+    \begin{scope}
+      \draw[grip baseline] (-0.18,0) -- (1.68,0);
+      \foreach \i/\x in {1/0, 2/0.5, 3/1.0, 4/1.5} {
+        \node[grip tick] at (\x,0) {};
+        \node[font=\scriptsize, anchor=north] at (\x,-0.08) {$\theta_{\i}$};
+      }
+      \draw[grip odd, grip arrow lr] (0,0) .. controls (0,0.48) and (0.5,0.48) .. (0.5,0);
+      \draw[grip odd, grip arrow lr] (1.0,0) .. controls (1.0,0.48) and (1.5,0.48) .. (1.5,0);
+      \node[font=\scriptsize, anchor=north] at (0.75,-0.52) {$C_{12}C_{34}$};
+    \end{scope}
+    \node at (2.10,0.28) {$-$};
+    % Matching 2: (13)(24) -> -C_{13}C_{24}
+    \begin{scope}[xshift=2.65cm]
+      \begin{scope}[on background layer]
+        \node[grip halo, fit={(0.36,0.22) (1.14,0.62)}] {};
+      \end{scope}
+      \draw[grip baseline] (-0.18,0) -- (1.68,0);
+      \foreach \i/\x in {1/0, 2/0.5, 3/1.0, 4/1.5} {
+        \node[grip tick] at (\x,0) {};
+        \node[font=\scriptsize, anchor=north] at (\x,-0.08) {$\theta_{\i}$};
+      }
+      \draw[grip odd, grip arrow lr] (0,0) .. controls (0,0.64) and (1.0,0.64) .. (1.0,0);
+      \draw[grip odd, grip arrow lr] (0.5,0) .. controls (0.5,0.64) and (1.5,0.64) .. (1.5,0);
+      \node[font=\scriptsize, anchor=north] at (0.75,-0.52) {$C_{13}C_{24}$};
+    \end{scope}
+    \node at (4.75,0.28) {$+$};
+    % Matching 3: (14)(23) -> +C_{14}C_{23}
+    \begin{scope}[xshift=5.30cm]
+      \draw[grip baseline] (-0.18,0) -- (1.68,0);
+      \foreach \i/\x in {1/0, 2/0.5, 3/1.0, 4/1.5} {
+        \node[grip tick] at (\x,0) {};
+        \node[font=\scriptsize, anchor=north] at (\x,-0.08) {$\theta_{\i}$};
+      }
+      \draw[grip odd, grip arrow lr] (0,0) .. controls (0,0.78) and (1.5,0.78) .. (1.5,0);
+      \draw[grip odd, grip arrow lr] (0.5,0) .. controls (0.5,0.38) and (1.0,0.38) .. (1.0,0);
+      \node[font=\scriptsize, anchor=north] at (0.75,-0.52) {$C_{14}C_{23}$};
+    \end{scope}
+  \end{tikzpicture}}}
+
+% ---- Ch.5 Pairings: W3 Wick vertex shift ----
+\newcommand\grippairshift{\gripfit{%
+  \begin{tikzpicture}[baseline=(mid.base)]
+    \coordinate (mid) at (0,0);
+    % LHS: single Wick vertex W_n(l_1 + l_2)
+    \begin{scope}
+      \begin{scope}[on background layer]
+        \node[grip halo, fit={(-0.22,-0.12) (0.22,0.16)}] {};
+      \end{scope}
+      \draw[grip baseline] (-0.55,0) -- (0.55,0);
+      \node[grip wickvtx] (v0) at (0,0) {};
+      \node[font=\scriptsize, anchor=north] at (0,-0.32) {$W_n(\ell_1{+}\ell_2)$};
+    \end{scope}
+    \node at (1.35,0) {$\gripeq{W3}{1}$};
+    \node[anchor=west] at (2.05,0) {$\displaystyle\sum_{j=0}^{n} \binom{n}{j}$};
+    % RHS: two Wick vertices W_{n-j}(l_1) and W_j(l_2)
+    \begin{scope}[xshift=4.35cm]
+      \draw[grip baseline] (-0.38,0) -- (1.68,0);
+      \node[grip wickvtx] (v1) at (0.05,0) {};
+      \node[grip wickvtx] (v2) at (1.25,0) {};
+      \node[font=\scriptsize, anchor=north] at (0.05,-0.32) {$W_{n-j}(\ell_1)$};
+      \node[font=\scriptsize, anchor=north] at (1.25,-0.32) {$W_j(\ell_2)$};
+    \end{scope}
+  \end{tikzpicture}}}
+
+% ---- Ch.5 Interfaces: IP1 Circuits -> Pairings ----
+\newcommand\gripifacecp{\gripfit{%
+  \begin{tikzpicture}[baseline=(mid.base)]
+    \coordinate (mid) at (0,0);
+    % LHS: Circuits Q on X (open) and Y (capped) with polynomial insertion l_1 l_2
+    \begin{scope}
+      \draw[grip even] (-0.36, 0.72) -- (-0.36,-0.72);
+      \draw[grip even] ( 0.36, 0.72) -- ( 0.36,-0.46);
+      \node[grip box, minimum width=1.22cm, minimum height=4.8mm, font=\scriptsize] (q) at (0, 0.14) {$Q$};
+      \node[grip cap] (yc) at (0.36,-0.46) {};
+      \node[grip label, anchor=south] at (-0.36, 0.76) {$X$};
+      \node[grip label, anchor=south] at ( 0.36, 0.76) {$Y$};
+      \node[grip label, anchor=north] at (-0.36,-0.76) {$X$};
+      \node[font=\scriptsize, anchor=north] at (0.36,-0.64) {$\ell_1\ell_2$};
+      \begin{scope}[on background layer]
+        \node[grip halo, fit=(q)(yc)] {};
+      \end{scope}
+    \end{scope}
+    \node at (1.50,0) {$\gripeq{IP1}{c_C}$};
+    % RHS: retained S on X times (uncontracted harmonic legs + contracted K_C chord)
+    \begin{scope}[xshift=2.62cm]
+      \draw[grip even] (0, 0.72) -- (0,-0.72);
+      \node[grip box, minimum width=6.0mm, minimum height=4.8mm, font=\scriptsize] at (0,0) {$S$};
+      \node[grip label, anchor=south] at (0, 0.76) {$X$};
+      \node[grip label, anchor=north] at (0,-0.76) {$X$};
+    \end{scope}
+    \node at (3.25,0) {$\Bigl($};
+    % Term 1: uncontracted harmonic ticks l_{1,X}, l_{2,X}
+    \begin{scope}[xshift=3.72cm, yshift=-0.16cm]
+      \draw[grip baseline] (-0.20,0) -- (1.28,0);
+      \node[grip tick] at (0,0) {};
+      \node[grip tick] at (1.08,0) {};
+      \node[font=\scriptsize, anchor=north] at (0,-0.08) {$\ell_{1,X}$};
+      \node[font=\scriptsize, anchor=north] at (1.08,-0.08) {$\ell_{2,X}$};
+    \end{scope}
+    \node at (5.38,0) {$+$};
+    % Term 2: contracted fluctuation chord K_C = C^{-1}
+    \begin{scope}[xshift=5.95cm, yshift=-0.16cm]
+      \draw[grip baseline] (-0.20,0) -- (1.36,0);
+      \node[grip tick] at (0,0) {};
+      \node[grip tick] at (1.16,0) {};
+      \node[font=\scriptsize, anchor=north] at (0,-0.08) {$\ell_{1,Y}$};
+      \node[font=\scriptsize, anchor=north] at (1.16,-0.08) {$\ell_{2,Y}$};
+      \draw[grip even] (0,0) .. controls (0,0.68) and (1.16,0.68) .. (1.16,0);
+      \node[font=\scriptsize, anchor=south] at (0.58,0.52) {$K_C = C^{-1}$};
+    \end{scope}
+    \node at (7.58,0) {$\Bigr)$};
+  \end{tikzpicture}}}
+
+% ---- Ch.5 Interfaces: IP2 Circuits even -> odd parity lift ----
+\newcommand\gripifaceeo{\gripfit{%
+  \begin{tikzpicture}[baseline=(mid.base)]
+    \coordinate (mid) at (0,0);
+    % Left: even closing
+    \begin{scope}
+      \draw[grip even] (-0.34, 0.68) -- (-0.34,-0.68);
+      \draw[grip even] ( 0.34, 0.68) -- ( 0.34,-0.44);
+      \node[grip box, minimum width=1.16cm, minimum height=4.6mm, font=\scriptsize] (qe) at (0, 0.14) {$Q$};
+      \node[grip cap] (ye) at (0.34,-0.44) {};
+      \node[grip label, anchor=south] at (-0.34, 0.72) {$X$};
+      \node[grip label, anchor=south] at ( 0.34, 0.72) {$Y$};
+      \node[grip label, anchor=north] at (-0.34,-0.72) {$X$};
+      \begin{scope}[on background layer]
+        \node[grip halo, fit=(qe)(ye)] {};
+      \end{scope}
+    \end{scope}
+    \node at (1.80,0) {$\gripeq{C2}{(\operatorname{rank} Y,\,\det C)}$};
+    \begin{scope}[xshift=3.52cm]
+      \draw[grip even] (0, 0.68) -- (0,-0.68);
+      \node[grip box, minimum width=5.6mm, minimum height=4.6mm, font=\scriptsize] at (0,0) {$S$};
+      \node[grip label, anchor=south] at (0, 0.72) {$X$};
+      \node[grip label, anchor=north] at (0,-0.72) {$X$};
+    \end{scope}
+    \node[font=\scriptsize\itshape, text=black!65] at (1.75,-1.18) {even closing};
+    % Divider
+    \draw[draw=black!25, dashed] (4.42, 0.92) -- (4.42,-1.28);
+    % Right: odd closing
+    \begin{scope}[xshift=5.50cm]
+      \draw[grip odd] (-0.34, 0.68) -- (-0.34,-0.68);
+      \draw[grip odd] ( 0.34, 0.68) -- ( 0.34,-0.44);
+      \node[grip box, minimum width=1.16cm, minimum height=4.6mm, font=\scriptsize] (qo) at (0, 0.14) {$Q_{\mathrm{odd}}$};
+      \node[grip cap] (yo) at (0.34,-0.44) {};
+      \node[grip label, anchor=south] at (-0.34, 0.72) {$X$};
+      \node[grip label, anchor=south] at ( 0.34, 0.72) {$Y$};
+      \node[grip label, anchor=north] at (-0.34,-0.72) {$X$};
+      \begin{scope}[on background layer]
+        \node[grip halo, fit=(qo)(yo)] {};
+      \end{scope}
+    \end{scope}
+    \node at (6.85,0) {$\gripeq{IP2}{\det D}$};
+    \begin{scope}[xshift=8.00cm]
+      \draw[grip odd] (0, 0.68) -- (0,-0.68);
+      \node[grip box, minimum width=5.6mm, minimum height=4.6mm, font=\scriptsize] at (0,0) {$S$};
+      \node[grip label, anchor=south] at (0, 0.72) {$X$};
+      \node[grip label, anchor=north] at (0,-0.72) {$X$};
+    \end{scope}
+    \node[font=\scriptsize\itshape, text=black!65] at (6.75,-1.18) {paired odd closing};
+  \end{tikzpicture}}}
+
+% ---- Ch.5 Interfaces: IP3 Strands -> Circuits equivariant block decomposition ----
+\newcommand\gripifacesc{\gripfit{%
+  \begin{tikzpicture}[baseline=(mid.base)]
+    \coordinate (mid) at (0,0);
+    % LHS: G-equivariant precision box Q on X, Y
+    \begin{scope}
+      \draw[grip even] (-0.38, 0.76) -- (-0.38,-0.76);
+      \draw[grip even] ( 0.38, 0.76) -- ( 0.38,-0.76);
+      \node[grip box, minimum width=1.28cm, minimum height=5.0mm, font=\scriptsize] (q) at (0,0) {$Q$};
+      \node[grip label, anchor=south] at (-0.38, 0.80) {$X$};
+      \node[grip label, anchor=south] at ( 0.38, 0.80) {$Y$};
+      \node[grip label, anchor=north] at (-0.38,-0.80) {$X$};
+      \node[grip label, anchor=north] at ( 0.38,-0.80) {$Y$};
+      \begin{scope}[on background layer]
+        \node[grip halo, fit=(q)] {};
+      \end{scope}
+    \end{scope}
+    \node at (1.50,0) {$\gripeq{IP3}{1}$};
+    \node[anchor=west] at (2.18,0) {$\displaystyle\bigoplus_{\rho \in \widehat{G}}$};
+    % RHS: sector block Q_rho on X_rho, Y_rho
+    \begin{scope}[xshift=4.22cm]
+      \draw[grip even] (-0.42, 0.76) -- (-0.42,-0.76);
+      \draw[grip even] ( 0.42, 0.76) -- ( 0.42,-0.76);
+      \node[grip box, minimum width=1.34cm, minimum height=5.0mm, font=\scriptsize] at (0,0) {$Q_{\rho}$};
+      \node[grip label, anchor=south] at (-0.42, 0.80) {$X_{\rho}$};
+      \node[grip label, anchor=south] at ( 0.42, 0.80) {$Y_{\rho}$};
+      \node[grip label, anchor=north] at (-0.42,-0.80) {$X_{\rho}$};
+      \node[grip label, anchor=north] at ( 0.42,-0.80) {$Y_{\rho}$};
+    \end{scope}
+  \end{tikzpicture}}}
+
+% ---- Ch.5 Interfaces: IP4 Circuits -> Trees correspondence ----
+\newcommand\gripifacect{\gripfit{%
+  \begin{tikzpicture}[baseline=(mid.base)]
+    \coordinate (mid) at (0,0);
+    % LHS: Circuits block-mean box E_1
+    \begin{scope}
+      \draw[grip even] (-0.38, 0.72) -- (-0.38, 0.24);
+      \draw[grip even] ( 0.38, 0.72) -- ( 0.38, 0.24);
+      \draw[grip even] (0,-0.24) -- (0,-0.72);
+      \node[grip block, minimum width=1.24cm, minimum height=4.8mm, font=\scriptsize] at (0,0) {$E_1$};
+      \node[grip label, anchor=south] at (-0.38, 0.76) {$x_1$};
+      \node[grip label, anchor=south] at ( 0.38, 0.76) {$x_2$};
+      \node[grip label, anchor=north] at (0,-0.76) {$B_1$};
+    \end{scope}
+    \node at (1.55,0) {$\overset{\mathrm{IP4}}{\longleftrightarrow}$};
+    % RHS: 2-level tree B_1 -> x_1, x_2
+    \begin{scope}[xshift=4.15cm]
+      \node[grip treelvl] at (-0.75, 0.45) {Level 1};
+      \node[grip treelvl] at (-0.75,-0.45) {Level 0};
+      \node[grip treenode] (b1) at (0.35, 0.45) {$B_1$};
+      \node[grip treenode] (x1) at (-0.15,-0.45) {$x_1$};
+      \node[grip treenode] (x2) at ( 0.85,-0.45) {$x_2$};
+      \draw[grip treeedge] (b1.south) -- (x1.north);
+      \draw[grip treeedge] (b1.south) -- (x2.north);
+    \end{scope}
+  \end{tikzpicture}}}
+
+% ---- Ch.1 Index: 4-family visual legend ----
+\newcommand\gripindexfamilies{\gripfit{%
+  \begin{tikzpicture}[baseline=(mid.base)]
+    \coordinate (mid) at (0,0);
+    % 1. Strands
+    \begin{scope}
+      \draw[draw=black!25, rounded corners=3pt] (-0.98,-1.18) rectangle (0.98, 1.05);
+      \draw[grip even] (-0.34, 0.56) -- (-0.34,-0.56);
+      \draw[grip even] ( 0.34, 0.56) -- ( 0.34,-0.56);
+      \node[grip bead, minimum width=1.12cm] at (0,0) {$G$};
+      \node[font=\scriptsize, anchor=south] at (-0.34, 0.58) {$\rho$};
+      \node[font=\scriptsize, anchor=south] at ( 0.34, 0.58) {$\tau$};
+      \node[font=\scriptsize\bfseries, anchor=north] at (0,-0.74) {Strands};
+    \end{scope}
+    % 2. Circuits
+    \begin{scope}[xshift=2.30cm]
+      \draw[draw=black!25, rounded corners=3pt] (-0.98,-1.18) rectangle (0.98, 1.05);
+      \draw[grip even] (-0.34, 0.56) -- (-0.34,-0.56);
+      \draw[grip even] ( 0.34, 0.56) -- ( 0.34,-0.44);
+      \node[grip box, minimum width=1.12cm, minimum height=4.4mm, font=\scriptsize] at (0, 0.08) {$Q$};
+      \node[grip cap] at (0.34,-0.44) {};
+      \node[font=\scriptsize, anchor=south] at (-0.34, 0.58) {$X$};
+      \node[font=\scriptsize, anchor=south] at ( 0.34, 0.58) {$Y$};
+      \node[font=\scriptsize\bfseries, anchor=north] at (0,-0.74) {Circuits};
+    \end{scope}
+    % 3. Pairings
+    \begin{scope}[xshift=4.60cm]
+      \draw[draw=black!25, rounded corners=3pt] (-0.98,-1.18) rectangle (0.98, 1.05);
+      \draw[grip baseline] (-0.70,-0.22) -- (0.70,-0.22);
+      \node[grip tick] at (-0.48,-0.22) {};
+      \node[grip tick] at ( 0.48,-0.22) {};
+      \node[font=\scriptsize, anchor=north] at (-0.48,-0.28) {$\ell_1$};
+      \node[font=\scriptsize, anchor=north] at ( 0.48,-0.28) {$\ell_2$};
+      \draw[grip even] (-0.48,-0.22) .. controls (-0.48,0.46) and (0.48,0.46) .. (0.48,-0.22);
+      \node[font=\scriptsize, anchor=south] at (0,0.32) {$K$};
+      \node[font=\scriptsize\bfseries, anchor=north] at (0,-0.74) {Pairings};
+    \end{scope}
+    % 4. Trees
+    \begin{scope}[xshift=6.90cm]
+      \draw[draw=black!25, rounded corners=3pt] (-0.98,-1.18) rectangle (0.98, 1.05);
+      \node[grip treenode, minimum width=5.4mm, minimum height=4.2mm] (t0) at (0, 0.48) {$X_0$};
+      \node[grip treenode, minimum width=5.4mm, minimum height=4.2mm] (t1) at (-0.44,-0.36) {$X_1$};
+      \node[grip treesep, minimum width=5.4mm, minimum height=4.0mm] (t2) at ( 0.44,-0.36) {$\Delta Y_1$};
+      \draw[grip treeedge] (t0.south) -- (t1.north);
+      \draw[grip treeedge] (t0.south) -- (t2.north);
+      \node[font=\scriptsize\bfseries, anchor=north] at (0,-0.74) {Trees};
     \end{scope}
   \end{tikzpicture}}}
 \makeatother
