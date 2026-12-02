@@ -1,0 +1,90 @@
+\import{grip-macros}
+\meta{agent-authored}{true}
+\tag{math}
+\tag{grip}
+\taxon{Proposition}
+\title{Transfer loops}
+\date{2026-12-01}
+
+\p{\strong{Setting:} Algebraic (finite free modules over a commutative unital
+ring #{k} with #{1_k \neq 0}) for (1) and the ring-formal part of (2); real
+analytic (finite-dimensional Euclidean space #{X} over #{\mathbb{R}} with
+canonical Euclidean volume) for the real-analytic part of (2); analytic
+(separable Hilbert space #{L^2(M, \mu)} on a compact metric space #{M} with a
+finite Borel measure #{\mu} of full support) for (3).}
+
+\p{Closing the top wire of a transfer chain back into its bottom wire evaluates
+a cyclic trace in all three settings:}
+
+\ol{
+  \li{\strong{Ring transfer loop.} For composable linear maps
+  #{T_j : V_j \to V_{j+1}} (#{j = 1, \dots, m}, #{V_{m+1} = V_1}) between
+  finite free #{k}-modules, bending the top wire of #{T_m \cdots T_1} back to
+  its bottom wire via \ref{grip-000D} and \ref{grip-003I} yields the ring trace
+  #{\grip/tr(T_m \cdots T_1) \in k}, which is invariant under cyclic shifts of
+  the factors.}
+  \li{\strong{Gaussian transfer loop.} Let #{Q_1} be a symmetric precision form
+  on #{X \oplus X} with blocks
+  #{Q_1 = \begin{pmatrix} A_1 & B_1 \\ B_1^* & A_2 \end{pmatrix}}. Gluing
+  #{m \ge 1} copies around a periodic ring of #{m} sites #{X^{\oplus m}} (with
+  #{x_{m+1} = x_1}) defines a symmetric precision form #{Q_{\mathrm{ring}}} on
+  #{X^{\oplus m}}. In the ring-formal model (with a fixed pairing or basis on
+  #{X}), whenever #{Q_{\mathrm{ring}}} is invertible over #{k}, closing all
+  #{m} internal wires by \ref{grip-004E} (1) yields the running scalar
+  #{(m \operatorname{rank}_k X, \det Q_{\mathrm{ring}})}. Over #{\mathbb{R}}
+  with #{d = \dim X} and #{Q_1 > 0}, #{Q_{\mathrm{ring}} > 0} automatically
+  and closing all #{m} internal wires by \ref{grip-004E} (2) yields the exact
+  partition function}
+  ##{
+    Z_m
+    = \int_{X^{\oplus m}} \prod_{j=1}^{m} w_1(x_j, x_{j+1})\, dx_1 \cdots dx_m
+    = (2\pi)^{m d / 2} (\det Q_{\mathrm{ring}})^{-1/2},
+  }
+  \p{where #{w_1(x, x') = \exp(-\frac{1}{2}\langle (x, x'), Q_1 (x, x')\rangle)}.}
+  \li{\strong{Trace-class continuous integral kernels.} Let #{T} be a
+  trace-class operator on #{L^2(M, \mu)} represented by a continuous integral
+  kernel #{\kappa \in C(M \times M)}, meaning
+  #{(T f)(x) = \int_M \kappa(x, y) f(y)\, d\mu(y)} for every
+  #{f \in L^2(M, \mu)}. Then the operator trace equals the diagonal integral}
+  ##{
+    \grip/tr(T) = \int_M \kappa(x, x)\, d\mu(x)
+  }
+  \p{(\citet{Chapter 3, Theorem 3.9}{simon2005trace}, cited, not proved here;
+  when #{T} is self-adjoint and positive semidefinite, Mercer's theorem
+  expresses #{\kappa} as an absolutely and uniformly convergent eigenfunction
+  series whose diagonal integral reproduces the same trace).}
+}
+
+\proof{
+  \p{For (1), \ref{grip-000D} and \ref{grip-003I} identify the closed trace loop
+  of an endomorphism #{T : V_1 \to V_1} with #{\grip/tr(T)}. Applying this to
+  #{T = T_m \cdots T_1} gives #{\grip/tr(T_m \cdots T_1)}, and
+  #{\grip/tr(U W) = \grip/tr(W U)} for composable maps between finite free
+  #{k}-modules gives cyclic invariance.}
+
+  \p{For (2), for any #{(x_1, \dots, x_m) \in X^{\oplus m}} (with
+  #{x_{m+1} = x_1}), the total bilinear form is}
+
+  ##{
+    \langle (x_1, \dots, x_m),\, Q_{\mathrm{ring}}(x_1, \dots, x_m)\rangle
+    = \sum_{j=1}^{m} \langle (x_j, x_{j+1}),\, Q_1(x_j, x_{j+1})\rangle.
+  }
+
+  \p{In the ring-formal model, applying \ref{grip-004E} (1) to the trivial
+  retained wire #{\{0\}} and closed wire #{Y = X^{\oplus m}} of rank
+  #{m \operatorname{rank}_k X} yields the running scalar
+  #{(m \operatorname{rank}_k X, \det Q_{\mathrm{ring}})} whenever
+  #{Q_{\mathrm{ring}}} is invertible. Over #{\mathbb{R}} with #{Q_1 > 0},
+  each summand is nonnegative and vanishes only when #{x_j = x_{j+1} = 0}, so
+  #{Q_{\mathrm{ring}} > 0} on #{X^{\oplus m}} (in particular, for #{m = 1},
+  #{Q_{\mathrm{ring}} = A_1 + A_2 + B_1 + B_1^{\dagger} > 0}). Applying
+  \ref{grip-004E} (2) gives
+  #{Z_m = (2\pi)^{m d / 2} (\det Q_{\mathrm{ring}})^{-1/2}}. Moreover, by
+  \ref{grip-004H}, closing the #{m} site wires in any order produces the same
+  product of running scalars.}
+
+  \p{For (3), the identity #{\grip/tr(T) = \int_M \kappa(x, x)\, d\mu(x)} for a
+  trace-class integral operator with continuous kernel on a compact metric space
+  with a finite Borel measure of full support is
+  \citet{Chapter 3, Theorem 3.9}{simon2005trace} (cited, not proved here).}
+}

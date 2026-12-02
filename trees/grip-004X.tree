@@ -1,0 +1,111 @@
+\import{grip-macros}
+\meta{agent-authored}{true}
+\tag{math}
+\tag{grip}
+\taxon{Example}
+\title{One-dimensional Gaussian free field on a circle conditioned on two points}
+\date{2026-12-01}
+
+\p{\strong{Setting:} Analytic (centered Radon Gaussian probability measure on
+#{L^2(S^1)} with continuous sample paths in #{C(S^1)}, where
+#{S^1 = \mathbb{R} / L \mathbb{Z}} has circumference #{L > 0} and mass
+#{m > 0}).}
+
+\p{Consider the one-dimensional massive Laplacian
+#{Q = -\frac{d^2}{dx^2} + m^2} on #{L^2(S^1)}. On the orthonormal Fourier basis
+#{e_n(x) = L^{-1/2} e^{2\pi i n x / L}} (#{n \in \mathbb{Z}}), #{Q} has
+eigenvalues #{\mu_n = (2\pi n / L)^2 + m^2}. Because
+#{\sum_{n \in \mathbb{Z}} \mu_n^{-1} < \infty}, its inverse #{K = Q^{-1}} is
+positive and trace class on #{L^2(S^1)}, defining the centered Radon Gaussian
+measure #{\mu = \mathcal{N}(0, K)} of the continuum massive Gaussian free field
+on #{S^1}. Its covariance kernel is the continuous periodic Green's function}
+
+##{
+  G(x, y)
+  = \frac{\cosh\bigl(m (L / 2 - d(x, y))\bigr)}{2 m \sinh(m L / 2)},
+}
+
+\p{where #{d(x, y) \in [0, L / 2]} is the geodesic distance on #{S^1}. The
+Cameron-Martin space of #{\mu} is the periodic Sobolev space #{H^1(S^1)} with
+inner product}
+
+##{
+  \langle f, g \rangle_{H^1}
+  = \int_{S^1} \bigl(f'(x) g'(x) + m^2 f(x) g(x)\bigr)\, dx.
+}
+
+\p{For every #{x_0 \in S^1}, integrating by parts on #{S^1 \setminus \{x_0\}}
+and using the derivative jump #{G'(x_0^+, x_0) - G'(x_0^-, x_0) = -1} confirms
+the reproducing identity #{\langle G(\cdot, x_0), f \rangle_{H^1} = f(x_0)}
+for all #{f \in H^1(S^1)}. Since #{G(x, x) - G(x, y) = O(d(x, y))}, the
+field admits a continuous modification, so #{\mu} is supported on #{C(S^1)}
+and point evaluations #{\phi \mapsto \phi(x_0)} are well-defined centered
+Gaussian linear functionals.}
+
+\p{Now fix two distinct points #{x_1, x_2 \in S^1}, splitting
+#{S^1 \setminus \{x_1, x_2\}} into two disjoint open arcs #{I_1} and #{I_2} of
+lengths #{L_1, L_2 > 0} (#{L_1 + L_2 = L}). Pushing #{\mu} forward along the
+continuous linear embedding
+#{C(S^1) \hookrightarrow \mathbb{R}^2 \oplus L^2(S^1)},
+#{\phi \mapsto ((\phi(x_1), \phi(x_2)), \phi)}, produces a centered Radon
+Gaussian measure on #{\mathbb{R}^2 \oplus L^2(S^1)} with the same
+Cameron-Martin space #{H^1(S^1)} (embedded via
+#{f \mapsto ((f(x_1), f(x_2)), f)}). Conditioning on the boundary wire
+#{(\phi(x_1), \phi(x_2)) = (a, b) \in \mathbb{R}^2} therefore implements the
+Cameron-Martin orthogonal splitting of \ref{grip-004W} (1):}
+
+\ol{
+  \li{\strong{Fluctuation subspace.} The closed subspace vanishing at the
+  boundary wire is}
+  ##{
+    H_I
+    = \{f \in H^1(S^1) : f(x_1) = f(x_2) = 0\}
+    = H_0^1(I_1) \oplus H_0^1(I_2),
+  }
+  \p{an orthogonal direct sum in #{H^1(S^1)} because #{I_1} and #{I_2} are
+  disjoint.}
+  \li{\strong{Harmonic-extension subspace.} By the reproducing identity,
+  #{f \in H_I} if and only if #{\langle G(\cdot, x_j), f \rangle_{H^1} = 0}
+  for #{j = 1, 2}, so the orthogonal complement is the two-dimensional space}
+  ##{
+    H_B = H_I^{\perp} = \operatorname{span}\{G(\cdot, x_1),\, G(\cdot, x_2)\}.
+  }
+  \p{The unique #{h_{a,b} \in H_B} with #{h_{a,b}(x_1) = a} and
+  #{h_{a,b}(x_2) = b} solves #{(-d^2/dx^2 + m^2) h_{a,b} = 0} on each open arc;
+  in arc-length coordinate #{t \in [0, \ell]} along an arc of length
+  #{\ell \in \{L_1, L_2\}} joining #{a} to #{b},}
+  ##{
+    h_{a,b}(t)
+    = \frac{a \sinh(m (\ell - t)) + b \sinh(m t)}{\sinh(m \ell)}.
+  }
+  \li{\strong{Conditional law and spatial Markov property.} Fixing the boundary
+  values #{(\phi(x_1), \phi(x_2)) = (a, b)}, the conditional field splits as
+  #{\phi = h_{a,b} + \eta_1 + \eta_2}, where #{\eta_1} and #{\eta_2} are
+  independent centered Dirichlet Gaussian fields on #{I_1} and #{I_2} with
+  Cameron-Martin spaces #{H_0^1(I_1)} and #{H_0^1(I_2)} and Dirichlet
+  covariances}
+  ##{
+    G_{\ell}^{\mathrm{Dir}}(s, t)
+    = \frac{\sinh(m \min(s, t))\, \sinh(m (\ell - \max(s, t)))}{m \sinh(m \ell)}
+  }
+  \p{on #{[0, \ell]}. Because #{H_0^1(I_1) \perp H_0^1(I_2)}, the two arcs are
+  conditionally independent given #{(\phi(x_1), \phi(x_2))}, realizing
+  continuum separation (rule C5, \ref{grip-004K}).}
+}
+
+\p{As an explicit sanity check at antipodal points #{L_1 = L_2 = L / 2}, the
+boundary energy #{\langle h_{a,b}, h_{a,b} \rangle_{H^1}} evaluates via
+integration by parts to #{\langle (a, b), S (a, b) \rangle} with Schur
+precision}
+
+##{
+  S
+  = \begin{pmatrix}
+      2 m \coth(m L / 2) & -2 m / \sinh(m L / 2) \\
+      -2 m / \sinh(m L / 2) & 2 m \coth(m L / 2)
+    \end{pmatrix},
+}
+
+\p{whose inverse equals the #{2 \times 2} boundary covariance matrix
+#{\bigl(G(x_i, x_j)\bigr)_{i,j=1}^{2}} (with
+#{\det(G(x_i, x_j)) = (\cosh^2(m L / 2) - 1) / (4 m^2 \sinh^2(m L / 2)) = 1 / (4 m^2)}).}

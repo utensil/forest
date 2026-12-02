@@ -1,0 +1,84 @@
+\import{grip-macros}
+\meta{agent-authored}{true}
+\tag{math}
+\tag{grip}
+\taxon{Proposition}
+\title{Associativity of wire closing}
+\date{2026-12-01}
+
+\p{\strong{Setting:} Algebraic (finite free modules #{X, Y_1, Y_2} over a
+commutative unital ring #{k} with #{1_k \neq 0}) for the ring-formal
+statement; real analytic (orthogonal Euclidean splitting
+#{X \oplus Y_1 \oplus Y_2} with positive definite interior block) for the
+real normalizer.}
+
+\p{Let #{Q} be a symmetric bilinear form on #{X \oplus Y_1 \oplus Y_2} with
+interior block #{C_{12}} on #{Y_1 \oplus Y_2}, and let #{C_1} and #{C_2} denote
+the diagonal restrictions of #{C_{12}} to #{Y_1} and #{Y_2}. Suppose #{C_1} and
+#{C_{12}} are invertible over #{k} (equivalently, #{C_1} and the interior Schur
+complement #{\widetilde{C}_2 = C_2 - C_{21} C_1^{-1} C_{12}'} are invertible;
+over #{\mathbb{R}}, #{C_{12} > 0} suffices). Then closing #{Y_1} then #{Y_2}
+produces the exact same Schur precision box #{S} on #{X} and the exact same
+running scalar product in #{\mathbb{N} \times k^{\times}} (and in
+#{\mathbb{R}_{>0}}) as closing #{Y_1 \oplus Y_2} simultaneously (rule C4):}
+
+##{
+  \bigl(\operatorname{rank}_k Y_1, \det C_1\bigr)
+  \cdot
+  \bigl(\operatorname{rank}_k Y_2, \det \widetilde{C}_2\bigr)
+  = \bigl(\operatorname{rank}_k (Y_1 \oplus Y_2), \det C_{12}\bigr),
+}
+
+\p{the Haynsworth quotient formula (\citet{Section 2}{haynsworth1968inertia}).
+When #{C_2} is also invertible, closing #{Y_2} then #{Y_1} yields the same
+precision box #{S} and running scalar product as well.}
+
+\proof{
+  \p{Write #{Y = Y_1 \oplus Y_2} and partition #{C_{12}} on #{Y_1 \oplus Y_2}
+  into diagonal blocks #{C_1, C_2} and off-diagonal blocks #{C_{12}', C_{21} =
+  (C_{12}')^*}. Eliminating #{Y_1} first via \ref{grip-004E} (1) replaces #{Q}
+  by its Schur complement #{Q_{X \oplus Y_2}} on #{X \oplus Y_2}, whose blocks
+  are #{\widetilde{A} = A - B_1 C_1^{-1} B_1^*},
+  #{\widetilde{B}_2 = B_2 - B_1 C_1^{-1} C_{12}'}, and
+  #{\widetilde{C}_2 = C_2 - C_{21} C_1^{-1} C_{12}'}. By \ref{grip-004E} (1)
+  applied inside #{Y_1 \oplus Y_2}, #{\det C_{12} = (\det C_1)(\det \widetilde{C}_2)},
+  so invertibility of #{C_1} and #{C_{12}} is equivalent to invertibility of
+  #{C_1} and #{\widetilde{C}_2} and equates the product of running scalars}
+
+  ##{
+    \begin{aligned}
+      (\operatorname{rank}_k Y_1, \det C_1)
+      \cdot (\operatorname{rank}_k Y_2, \det \widetilde{C}_2)
+      &= (\operatorname{rank}_k Y_1 + \operatorname{rank}_k Y_2,\, (\det C_1)(\det \widetilde{C}_2)) \\
+      &= (\operatorname{rank}_k Y,\, \det C_{12}).
+    \end{aligned}
+  }
+
+  \p{Moreover, for any #{x \in X}, the unique stationary solution
+  #{(y_1^*, y_2^*) = -C_{12}^{-1} B_Y^* x} satisfies both linear block equations
+  #{C_1 y_1^* + C_{12}' y_2^* + B_1^* x = 0} and
+  #{C_{21} y_1^* + C_2 y_2^* + B_2^* x = 0}. Solving the first for
+  #{y_1^* = -C_1^{-1}(B_1^* x + C_{12}' y_2^*)} and substituting into the second
+  gives #{\widetilde{C}_2 y_2^* + \widetilde{B}_2^* x = 0}, so
+  #{y_2^* = -\widetilde{C}_2^{-1} \widetilde{B}_2^* x}. Substituting #{y_1^*}
+  and #{y_2^*} into the sequential Schur complement
+  #{S_{\mathrm{seq}} = \widetilde{A} - \widetilde{B}_2 \widetilde{C}_2^{-1} \widetilde{B}_2^*}
+  yields the direct linear-map identity}
+
+  ##{
+    \begin{aligned}
+      S_{\mathrm{seq}} x
+      &= (A - B_1 C_1^{-1} B_1^*) x
+         + (B_2 - B_1 C_1^{-1} C_{12}') y_2^* \\
+      &= A x + B_1 y_1^* + B_2 y_2^*
+      = (A - B_Y C_{12}^{-1} B_Y^*) x
+      = S x
+    \end{aligned}
+  }
+
+  \p{for every #{x \in X} (without requiring #{2 \in k^{\times}}), proving
+  #{S_{\mathrm{seq}} = S : X \to X^*}. When #{C_2} is also invertible, swapping
+  the roles of #{Y_1} and #{Y_2} proves order independence. Over #{\mathbb{R}}
+  with #{C_{12} > 0}, both #{C_1 > 0} and #{\widetilde{C}_2 > 0}, and
+  #{c_{C_1} c_{\widetilde{C}_2} = (2\pi)^{(q_1 + q_2)/2} ((\det C_1)(\det \widetilde{C}_2))^{-1/2} = c_{C_{12}}}.}
+}

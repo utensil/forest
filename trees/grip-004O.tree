@@ -1,0 +1,71 @@
+\import{grip-macros}
+\meta{agent-authored}{true}
+\tag{math}
+\tag{grip}
+\taxon{Proposition}
+\title{Block-mean boxes and fluctuation projectors}
+\date{2026-12-01}
+
+\p{\strong{Setting:} Algebraic (finite set of sites #{\Omega} partitioned into
+blocks #{\mathcal{B} = \{B_1, \dots, B_m\}} with each block size
+#{|B_a| \in k^{\times}} over a commutative unital ring #{k} with #{1_k \neq 0};
+specializing to orthogonal projections over #{\mathbb{R}}).}
+
+\p{On the site module #{V = k^{\Omega}}, define the block-mean operator
+#{E_{\mathcal{B}} : V \to V} sending a field #{\phi} on block #{B_a} to the
+constant value #{\frac{1}{|B_a|} \sum_{i \in B_a} \phi_i}, and the zero-sum
+fluctuation operator #{P_{\mathcal{B}} = \grip/id_V - E_{\mathcal{B}}}. Then
+(rule C7):}
+
+\ol{
+  \li{\strong{Idempotence and splitting.} #{E_{\mathcal{B}}^2 = E_{\mathcal{B}}},
+  #{P_{\mathcal{B}}^2 = P_{\mathcal{B}}}, and
+  #{E_{\mathcal{B}} P_{\mathcal{B}} = P_{\mathcal{B}} E_{\mathcal{B}} = 0},
+  giving a direct-sum splitting #{V = X_{\mathcal{B}} \oplus Y_{\mathcal{B}}}
+  into block-constant fields #{X_{\mathcal{B}} = \grip/im(E_{\mathcal{B}})} and
+  zero-sum block fluctuations #{Y_{\mathcal{B}} = \grip/im(P_{\mathcal{B}})}.
+  Over #{\mathbb{R}} with the site inner product, #{E_{\mathcal{B}}} and
+  #{P_{\mathcal{B}}} are self-adjoint orthogonal projections.}
+  \li{\strong{Telescoping of nested partitions.} If #{\mathcal{B}_0,
+  \mathcal{B}_1, \dots, \mathcal{B}_r} is a nested sequence of partitions
+  starting from the singleton partition #{\mathcal{B}_0} (so
+  #{E_0 = \grip/id_V}, each block of #{\mathcal{B}_j} is a union of blocks of
+  #{\mathcal{B}_{j-1}}, and all block sizes are units in #{k^{\times}}), then
+  #{E_j E_{j-1} = E_{j-1} E_j = E_j}, the incremental fluctuation projectors
+  #{\Delta P_j = E_{j-1} - E_j} are mutually orthogonal idempotents, and
+  #{\grip/id_V = E_r + \sum_{j=1}^r \Delta P_j}.}
+  \li{\strong{Layer-by-layer Gaussian closing.} For any precision box #{Q} on
+  #{V} whose fluctuation blocks on #{\grip/im(\Delta P_j)} are successively
+  invertible (in particular, whenever #{Q} commutes with every #{E_j} and is
+  invertible on each fluctuation summand, or over #{\mathbb{R}} whenever
+  #{Q > 0}), closing #{\grip/im(\Delta P_1), \dots, \grip/im(\Delta P_r)}
+  layer by layer equals closing #{Y_{\mathcal{B}_r}} directly, with identical
+  coarse precision box #{S_r} on #{X_{\mathcal{B}_r}} and identical running
+  scalar product.}
+}
+
+\proof{
+  \p{For (1), averaging a constant #{c} over #{B_a} returns
+  #{\frac{1}{|B_a|} (|B_a| c) = c}, so #{E_{\mathcal{B}}^2 = E_{\mathcal{B}}}.
+  Consequently #{P_{\mathcal{B}}^2 = (\grip/id - E_{\mathcal{B}})^2 =
+  \grip/id - 2 E_{\mathcal{B}} + E_{\mathcal{B}} = P_{\mathcal{B}}} and
+  #{E_{\mathcal{B}} P_{\mathcal{B}} = P_{\mathcal{B}} E_{\mathcal{B}} = 0},
+  giving #{V = \grip/im(E_{\mathcal{B}}) \oplus \grip/im(P_{\mathcal{B}})}.
+  On each block #{B_a}, #{(E_{\mathcal{B}})_{ij} = 1/|B_a|} is symmetric, so
+  over #{\mathbb{R}} both projections are self-adjoint.}
+
+  \p{For (2), every field constant on blocks of #{\mathcal{B}_j} is already
+  constant on the finer blocks of #{\mathcal{B}_{j-1}}, so
+  #{E_{j-1} E_j = E_j}; conversely, averaging first over finer sub-blocks
+  #{B' \subseteq B} with weights #{|B'| / |B|} reproduces the coarse average
+  over #{B}, so #{E_j E_{j-1} = E_j}. Thus
+  #{\Delta P_j \Delta P_{\ell} = (E_{j-1} - E_j)(E_{\ell - 1} - E_{\ell}) =
+  \delta_{j\ell}\Delta P_j}, and the telescoping sum yields
+  #{\grip/id_V = E_r + \sum_{j=1}^r (E_{j-1} - E_j)}.}
+
+  \p{For (3), the telescoping splitting decomposes the total fluctuation space
+  as #{Y_{\mathcal{B}_r} = \bigoplus_{j=1}^r \grip/im(\Delta P_j)}. Applying
+  associativity of wire closing (\ref{grip-004H}) inductively across the #{r}
+  layers proves equality of the final coarse precision box and running scalar
+  product.}
+}

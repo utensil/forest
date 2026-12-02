@@ -43,6 +43,11 @@
   grip add/.style={circle, draw, fill=white, inner sep=0pt, minimum size=2.4mm},
   grip bead/.style={draw, fill=black!10, rounded corners=3.5pt, minimum width=5.6mm, minimum height=4.0mm, inner sep=1.5pt, font=\scriptsize},
   grip transport/.style={draw, double, fill=white, rounded corners=1pt, minimum width=5.8mm, minimum height=5.2mm, inner sep=2pt, font=\small},
+  grip kern/.style={draw, fill=white, rounded corners=1pt, minimum height=5.8mm, inner sep=2pt,
+    append after command={
+      \pgfextra{\draw[line width=0.7pt, ->, >=stealth] (\tikzlastnode.south) -- ++(0,-1.8mm);}}},
+  grip block/.style={draw, fill=black!8, rounded corners=1pt, minimum height=5.8mm, inner sep=2pt},
+  grip fourier/.style={draw, line width=1.1pt, fill=white, rounded corners=2pt, minimum height=5.8mm, inner sep=2pt},
   grip empty/.style={draw=black!35, dashed, rounded corners=2pt, minimum width=6.5mm, minimum height=6.5mm, inner sep=1.5pt, font=\scriptsize, text=black!55},
   grip label/.style={inner sep=1.5pt, font=\small},
   grip halo/.style={fill=blue!14, rounded corners=3pt, inner sep=3pt, minimum width=5mm},
@@ -353,6 +358,18 @@
   pics/grip empty/.style={code={%
     \pgfkeys{/grip/item/.cd, id=, label=, row=1, #1}%
     \node[grip empty] (\grip@k{id}) at (0,{-\grip@k{row}*\grip@g{row} cm}) {$\varnothing$};
+  }},
+  pics/grip cbox/.style={code={%
+    \pgfkeys{/grip/item/.cd, id=, label=, from=, to=, row=1, role=prec, #1}%
+    \edef\grip@role{\grip@k{role}}%
+    \def\grip@r@kern{kern}\def\grip@r@block{block}\def\grip@r@fourier{fourier}%
+    \ifx\grip@role\grip@r@kern\def\grip@bstyle{grip kern}%
+    \else\ifx\grip@role\grip@r@block\def\grip@bstyle{grip block}%
+    \else\ifx\grip@role\grip@r@fourier\def\grip@bstyle{grip fourier}%
+    \else\def\grip@bstyle{grip box}\fi\fi\fi
+    \path let \p1=(\grip@k{from}/top), \p2=(\grip@k{to}/top) in
+      node[\grip@bstyle, minimum width={\x2-\x1+0.56cm}] (\grip@k{id})
+        at ({(\x1+\x2)/2},{-\grip@k{row}*\grip@g{row} cm}) {$\grip@k{label}$};
   }},
 }
 

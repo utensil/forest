@@ -131,6 +131,17 @@
   }
 }
 
+\def\grip/cbox/new{
+  \patch{\grip/item/new}[self]{
+    [kind]{cbox}
+    [from]{}
+    [to]{}
+    [row]{1}
+    [role]{prec}
+    [more]{, from=\self#from, to=\self#to, row=\self#row, role=\self#role}
+  }
+}
+
 \def\grip/frame/new{
   \object[self]{
     [rows]{2}
@@ -215,6 +226,18 @@
 }
 \def\grip/empty[id][row]{
   \patch{\grip/empty/new}{[id]{\id}[row]{\row}}
+}
+\def\grip/precbox[id][from][to][row][label]{
+  \patch{\grip/cbox/new}{[id]{\id}[from]{\from}[to]{\to}[row]{\row}[label]{\label}[role]{prec}}
+}
+\def\grip/kernbox[id][from][to][row][label]{
+  \patch{\grip/cbox/new}{[id]{\id}[from]{\from}[to]{\to}[row]{\row}[label]{\label}[role]{kern}}
+}
+\def\grip/blockbox[id][from][to][row][label]{
+  \patch{\grip/cbox/new}{[id]{\id}[from]{\from}[to]{\to}[row]{\row}[label]{\label}[role]{block}}
+}
+\def\grip/fourierbox[id][from][to][row][label]{
+  \patch{\grip/cbox/new}{[id]{\id}[from]{\from}[to]{\to}[row]{\row}[label]{\label}[role]{fourier}}
 }
 \def\grip/frame[items]{\patch{\grip/frame/new}{[items]{\items}}}
 \def\grip/frame/rows[rows][items]{\patch{\grip/frame/new}{[rows]{\rows}[items]{\items}}}

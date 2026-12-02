@@ -1,0 +1,59 @@
+\import{grip-macros}
+\meta{agent-authored}{true}
+\tag{math}
+\tag{grip}
+\taxon{Proposition}
+\title{The Fourier box}
+\date{2026-12-01}
+
+\p{\strong{Setting:} Algebraic (commutative unital ring #{k} with a positive
+integer period #{n \in k^{\times}} and a principal #{n}-th root of unity
+#{\omega \in k}, meaning #{\omega^n = 1_k} and #{\sum_{j=0}^{n-1} \omega^{j r} = 0}
+for #{1 \le r < n}, as in \ref{grip-0005}).}
+
+\p{On the finite free cycle module #{X = k^{\mathbb{Z}/n\mathbb{Z}}}, define
+the discrete Fourier box #{F : X \to X} in the standard site basis
+#{(e_j)_{j \in \mathbb{Z}/n\mathbb{Z}}} by
+#{(F u)_r = \sum_{j=0}^{n-1} \omega^{j r} u_j} (with inverse
+#{(F^{-1} \hat{u})_j = \frac{1}{n} \sum_{r=0}^{n-1} \omega^{-j r} \hat{u}_r}).
+Then (rule C8):}
+
+\ol{
+  \li{\strong{Circulant diagonalization.} For the cyclic shift operator
+  #{(\Sigma u)_j = u_{j - 1}}, conjugation by #{F} turns #{\Sigma} into the
+  diagonal phase operator #{(F \Sigma F^{-1} \hat{u})_r = \omega^r \hat{u}_r}.
+  Consequently every circulant operator #{T = \sum_{m=0}^{n-1} t_m \Sigma^m}
+  diagonalizes under #{F} to multiplication by the symbol
+  #{\hat{t}_r = \sum_{m=0}^{n-1} t_m \omega^{m r}} on Fourier mode #{r}.}
+  \li{\strong{Spider exchange (wrapping \ref{grip-002G}).} Writing #{\odot}
+  for pointwise multiplication and #{*} for cyclic convolution on
+  #{k^{\mathbb{Z}/n\mathbb{Z}}}, #{F} exchanges copy and addition spiders with
+  exact scalars #{1} and #{n}:}
+  ##{
+    F(u * v) = (F u) \odot (F v),
+    \qquad
+    (F u) * (F v) = n\, F(u \odot v).
+  }
+}
+
+\proof{
+  \p{For (1), by character orthogonality
+  #{\sum_{r=0}^{n-1} \omega^{(j - \ell) r} = n\,\delta_{j, \ell}} (using
+  #{n \in k^{\times}} and principality of #{\omega}, as in \ref{grip-002G}),
+  #{F} is invertible with inverse #{(F^{-1})_{jr} = n^{-1}\omega^{-jr}}.
+  Applying #{F} to the shifted vector #{\Sigma u} gives}
+
+  ##{
+    (F \Sigma u)_r
+    = \sum_{j=0}^{n-1} \omega^{j r} u_{j - 1}
+    = \sum_{m=0}^{n-1} \omega^{(m + 1) r} u_m
+    = \omega^r (F u)_r,
+  }
+
+  \p{so #{F \Sigma F^{-1}} multiplies mode #{r} by #{\omega^r}. By linearity
+  over #{k}, every polynomial #{T = \sum_m t_m \Sigma^m} conjugates to the
+  diagonal operator with entries #{\hat{t}_r = \sum_m t_m \omega^{m r}}.}
+
+  \p{For (2), both convolution-to-pointwise identities with exact scalars #{1}
+  and #{n} are proved verbatim in \ref{grip-002G}.}
+}

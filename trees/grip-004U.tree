@@ -1,0 +1,94 @@
+\import{grip-macros}
+\meta{agent-authored}{true}
+\tag{math}
+\tag{grip}
+\taxon{Proposition}
+\title{Reflection doubling}
+\date{2026-12-01}
+
+\p{\strong{Setting:} Real or complex analytic (#{\sigma}-finite measure spaces
+#{(X, \nu)} and #{(M_+, \mu)} for (1); finite-dimensional Euclidean spaces
+#{X, M_+} over #{\mathbb{R}} with canonical Euclidean volume for (2)).}
+
+\p{Gluing a half-space Circuits box to its reflected conjugate across a
+boundary separator wire #{X} produces a positive semidefinite Gram pairing:}
+
+\ol{
+  \li{\strong{General half-space Gram positivity.} Let
+  #{w \in L^2(X \times M_+, \nu \otimes \mu)} be a measurable half-space weight,
+  and let #{f_1, \dots, f_r \in L^2(M_+, \mu)} be half-space observables.
+  Define #{\phi_j(x) = \int_{M_+} w(x, y) f_j(y)\, d\mu(y)}. Then each
+  #{\phi_j} lies in #{L^2(X, \nu)}, and the reflection-doubled matrix}
+  ##{
+    G_{ij}
+    = \int_X \left(\int_{M_+} \overline{w(x, y_-)}\, \overline{f_i(y_-)}\, d\mu(y_-)\right)
+      \left(\int_{M_+} w(x, y_+)\, f_j(y_+)\, d\mu(y_+)\right) d\nu(x)
+  }
+  \p{is the Gram matrix #{G_{ij} = \langle \phi_i, \phi_j \rangle_{L^2(X, \nu)}},
+  hence Hermitian positive semidefinite (real symmetric positive semidefinite
+  when #{w} and #{f_1, \dots, f_r} are real).}
+  \li{\strong{Reflection-symmetric Gaussian precision boxes.} Let
+  #{M_- \cong M_+} and let #{Q} be a symmetric positive-definite precision on
+  #{M_- \oplus X \oplus M_+} with zero direct coupling between #{M_-} and
+  #{M_+} and reflection-equal blocks
+  #{Q_{M_- M_-} = Q_{M_+ M_+} = C}, #{Q_{X M_-} = Q_{X M_+} = B}, and
+  #{Q_{XX} = A}. Write #{\Theta(y_-, x, y_+) = (y_+, x, y_-)} for the
+  reflection involution and #{\mathbb{E}_Q} for expectation under the
+  normalized Gaussian measure #{Z_Q^{-1} w_Q(y_-, x, y_+)\, dy_-\, dx\, dy_+}.
+  Then for any bounded measurable real observables #{f_1, \dots, f_r} depending
+  only on #{y_+ \in M_+}, the reflection-doubled matrix
+  #{R_{ij} = \mathbb{E}_Q[(f_i \circ \Theta)\, f_j]} is symmetric positive
+  semidefinite.}
+}
+
+\proof{
+  \p{For (1), by Tonelli's theorem and the Cauchy-Schwarz inequality on
+  #{L^2(M_+, \mu)},}
+
+  ##{
+    \int_X \left(\int_{M_+} |w(x, y)\, f_j(y)|\, d\mu(y)\right)^2 d\nu(x)
+    \le \|w\|_{L^2(X \times M_+)}^2 \, \|f_j\|_{L^2(M_+)}^2 < \infty.
+  }
+
+  \p{Thus #{\phi_j(x)} is well defined for #{\nu}-almost every #{x \in X} and
+  belongs to #{L^2(X, \nu)}. Directly from the definition,
+  #{G_{ij} = \int_X \overline{\phi_i(x)}\, \phi_j(x)\, d\nu(x) = \langle \phi_i, \phi_j \rangle_{L^2(X, \nu)}}.
+  For any scalars #{c_1, \dots, c_r \in \mathbb{C}},}
+
+  ##{
+    \sum_{i, j = 1}^{r} \overline{c_i} c_j G_{ij}
+    = \int_X \left|\sum_{j=1}^{r} c_j \phi_j(x)\right|^2 d\nu(x) \ge 0,
+  }
+
+  \p{so #{(G_{ij})} is positive semidefinite.}
+
+  \p{For (2), because #{Q_{M_- M_+} = 0}, splitting #{\langle x, A x \rangle}
+  equally across the separator #{X} (as in \ref{grip-004K}) factors the joint
+  weight as #{w_Q(y_-, x, y_+) = w_+(x, y_-)\, w_+(x, y_+)}, where}
+
+  ##{
+    w_+(x, y)
+    = \exp\Bigl(-\tfrac{1}{4}\langle x, A x \rangle
+      - \langle x, B y \rangle
+      - \tfrac{1}{2}\langle y, C y \rangle\Bigr).
+  }
+
+  \p{Because #{Q > 0}, both #{C > 0} and the boundary Schur complement
+  #{S = A - 2 B C^{-1} B^{\dagger} > 0} (by \ref{grip-004E} (2) applied to
+  closing #{M_- \oplus M_+}). Completing the square in #{y} gives
+  #{\int_{M_+} w_+(x, y)\, dy = c_C \exp(-\frac{1}{4}\langle x, S x \rangle)},
+  whose square is integrable over #{X}. Therefore, for any bounded measurable
+  real observables #{f_1, \dots, f_r} on #{M_+}, the half-space integrals
+  #{\phi_j(x) = \int_{M_+} w_+(x, y) f_j(y)\, dy} satisfy
+  #{|\phi_j(x)| \le \|f_j\|_{\infty} c_C \exp(-\frac{1}{4}\langle x, S x \rangle)}
+  and hence lie in #{L^2(X)}. Applying Fubini's theorem across the separator
+  #{X} gives}
+
+  ##{
+    R_{ij}
+    = Z_Q^{-1} \int_X \phi_i(x)\, \phi_j(x)\, dx
+    = Z_Q^{-1} \langle \phi_i, \phi_j \rangle_{L^2(X)},
+  }
+
+  \p{which is symmetric positive semidefinite because #{Z_Q > 0}.}
+}

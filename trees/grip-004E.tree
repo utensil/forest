@@ -1,0 +1,96 @@
+\import{grip-macros}
+\meta{agent-authored}{true}
+\tag{math}
+\tag{grip}
+\taxon{Proposition}
+\title{Closing an internal wire}
+\date{2026-12-01}
+
+\p{\strong{Setting:} Algebraic (finite free modules #{X, Y} over a commutative
+unital ring #{k} with #{1_k \neq 0}, equipped with a fixed nondegenerate
+pairing or fixed bases so determinants of symmetric forms are well defined in
+#{k}) for (1) and (3); real analytic (finite-dimensional Euclidean orthogonal
+sum #{X \oplus Y} over #{\mathbb{R}} with canonical Euclidean volume) for (2).}
+
+\p{Let #{Q : X \oplus Y \to (X \oplus Y)^*} be a symmetric bilinear form with
+block restrictions #{A = \iota_X^* Q \iota_X}, #{B = \iota_X^* Q \iota_Y},
+#{B^* = \iota_Y^* Q \iota_X}, and #{C = \iota_Y^* Q \iota_Y}. Whenever #{C} is
+invertible, define the Schur complement #{S = A - B C^{-1} B^* : X \to X^*}.
+Then closing the internal wire #{Y} (rule C2) satisfies:}
+
+\ol{
+  \li{\strong{Ring-formal elimination.} Under the block congruence
+  #{U^* Q U = S \oplus C} with #{U(x, y) = (x, y - C^{-1} B^* x)}, the Schur
+  box #{S} is symmetric, #{\det Q = (\det C)(\det S)} relative to the fixed
+  pairing or bases on #{X} and #{Y}, and closing #{Y} records the running
+  scalar #{(\operatorname{rank}_k Y, \det C) \in \mathbb{N} \times k^{\times}}.}
+  \li{\strong{Real-analytic fiber integral.} Over #{\mathbb{R}} with an
+  orthogonal Euclidean splitting #{X \oplus Y} (#{q = \dim Y}) and #{C > 0}
+  (so #{B^* = B^{\dagger}}), integrating the open Gaussian weight
+  #{w_Q(x, y) = \exp(-\frac{1}{2}\langle (x, y), Q(x, y)\rangle)} over #{Y}
+  yields}
+  ##{
+    \int_Y w_Q(x, y)\, dy
+    = c_C\, w_S(x),
+    \qquad
+    c_C = (2\pi)^{q/2} (\det C)^{-1/2},
+  }
+  \p{for every #{x \in X}, with #{S > 0} whenever #{Q > 0}.}
+  \li{\strong{Ring-formal Wick factorization.} When #{2 \in k^{\times}} and
+  both #{Q} and #{C} are invertible (so #{S} is also invertible), let
+  #{\omega_Q = \langle \cdot \rangle_{Q^{-1}}} denote the normalized
+  ring-formal Gaussian moment functional on #{\operatorname{Sym}((X \oplus Y)^*)}
+  of \ref{grip-001P} (and similarly #{\omega_S}, #{\omega_C}). Defining the
+  algebraic conditional expectation}
+  ##{
+    E_Y
+    = \bigl(\grip/id_{\operatorname{Sym}(X^*)} \otimes \omega_C\bigr)
+      \circ \operatorname{Sym}(U^*)
+    : \operatorname{Sym}\bigl((X \oplus Y)^*\bigr)
+    \to \operatorname{Sym}(X^*),
+  }
+  \p{we have the exact factorization #{\omega_Q = \omega_S \circ E_Y}; on any
+  linear functional #{\ell_Y \in Y^*}, #{U^*(\ell_Y) = -\ell_Y \circ C^{-1} B^* + \ell_Y}
+  decomposes #{\ell_Y} into its harmonic extension on #{X} plus a centered
+  fluctuation on #{Y} paired with covariance #{C^{-1}}.}
+}
+
+\proof{
+  \p{For (1), set #{M = -C^{-1} B^* : X \to Y} and #{U(x, y) = (x, y + M x)} on
+  #{X \oplus Y}. Direct expansion of #{Q(U(x, y), U(x', y'))} using
+  #{B + M^* C = 0} (since #{C^* = C}) eliminates the cross terms and gives}
+
+  ##{
+    (U^* Q U)\bigl((x, y), (x', y')\bigr)
+    = \langle x, S x' \rangle + \langle y, C y' \rangle,
+  }
+
+  \p{showing that #{S = A - B C^{-1} B^*} is symmetric. Since #{U} is unit
+  block-triangular, #{\det U = 1_k}, so relative to the fixed pairing or bases
+  on #{X} and #{Y} we obtain #{\det Q = (\det U^*)(\det Q)(\det U) =
+  (\det C)(\det S)}. Because #{C} is invertible over #{k}, #{\det C \in
+  k^{\times}}, so #{(\operatorname{rank}_k Y, \det C) \in \mathbb{N} \times
+  k^{\times}}.}
+
+  \p{For (2), setting #{u = y - M x = y + C^{-1} B^{\dagger} x} completes the
+  square: #{\langle (x, y), Q(x, y)\rangle = \langle x, S x\rangle + \langle u,
+  C u\rangle}. Translation invariance of Lebesgue measure on #{Y} and the
+  standard positive-definite Gaussian integral #{\int_Y e^{-\frac{1}{2}\langle
+  u, C u\rangle}\,du = (2\pi)^{q/2} (\det C)^{-1/2} = c_C} give
+  #{\int_Y w_Q(x, y)\,dy = c_C\, w_S(x)}. If #{Q > 0}, then for every nonzero
+  #{x \in X} we have #{(x, M x) \neq 0}, so #{\langle x, S x\rangle = \langle
+  (x, M x), Q(x, M x)\rangle > 0}, proving #{S > 0}.}
+
+  \p{For (3), because #{U^* Q U = S \oplus C}, we have
+  #{Q^{-1} = U (S^{-1} \oplus C^{-1}) U^*}, so for any linear functionals
+  #{\alpha, \beta \in (X \oplus Y)^*} the pairing
+  #{\langle \alpha, Q^{-1} \beta \rangle} equals
+  #{\langle U^* \alpha, (S^{-1} \oplus C^{-1}) U^* \beta \rangle}. Applying
+  the formal Wick pairing formula of \ref{grip-001P} to the block-diagonal
+  covariance #{S^{-1} \oplus C^{-1}} factors every perfect matching on
+  #{\operatorname{Sym}(X^* \oplus Y^*) \cong \operatorname{Sym}(X^*) \otimes_k \operatorname{Sym}(Y^*)}
+  into independent #{S^{-1}}-pairings on #{X^*} and #{C^{-1}}-pairings on
+  #{Y^*}. Thus #{\omega_Q = (\omega_S \otimes \omega_C) \circ \operatorname{Sym}(U^*)
+  = \omega_S \circ E_Y}, and for #{\ell_Y \in Y^*} we have
+  #{(U^* \ell_Y)(x, u) = \ell_Y(u + M x) = (-\ell_Y \circ C^{-1} B^*)(x) + \ell_Y(u)}.}
+}
