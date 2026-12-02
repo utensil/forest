@@ -1292,3 +1292,24 @@ section:has(> details > summary > header .agent-authored-watermark)
     > h1 {
     overflow-wrap: anywhere;
 }
+
+/* AGENT-NOTE: Skip layout and paint for off-screen open leaf transcluded blocks without breaking nested TOC anchor jumps or inflating collapsed details. */
+article
+    section.block
+    section.block:not(:has(section.block)):not(:has(> details:not([open]))),
+footer section.block:not(:has(section.block)):not(:has(> details:not([open]))) {
+    content-visibility: auto;
+    contain-intrinsic-block-size: auto 240px;
+}
+
+@media print {
+    article
+        section.block
+        section.block:not(:has(section.block)):not(:has(> details:not([open]))),
+    footer
+        section.block:not(:has(section.block)):not(
+            :has(> details:not([open]))
+        ) {
+        content-visibility: visible;
+    }
+}
