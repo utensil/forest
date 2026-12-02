@@ -1,0 +1,75 @@
+\import{grip-macros}
+\import{grip-0002}
+\meta{agent-authored}{true}
+\tag{math}
+\tag{grip}
+\taxon{Example}
+\title{Conditional Feynman rules from disintegration and pairing}
+\date{2026-12-01}
+
+\p{\strong{Setting:} Real analytic (orthogonal Euclidean splitting
+#{X \oplus Y} over #{\mathbb{R}} with positive definite precision
+#{Q = \begin{pmatrix} A & B \\ B^{\dagger} & C \end{pmatrix} > 0},
+Schur complement #{S = A - B C^{-1} B^{\dagger} > 0}, harmonic extension
+#{h_X(x) = (x, -C^{-1} B^{\dagger} x)}, and a polynomial interaction
+#{\mathcal{V}(x, y)} on #{X \oplus Y} — for instance, quartic — expanded as a
+formal power series in #{\lambda} through order #{\lambda^2}, where every
+polynomial Gaussian moment integrates absolutely because #{C > 0}).}
+
+\p{To compute the formal perturbative effective weight on the retained wire #{X},}
+
+##{
+  I_{\lambda}(x)
+  = \sum_{n=0}^{\infty} \frac{(-\lambda)^n}{n!}
+    \int_Y w_Q(x, y)\, \mathcal{V}(x, y)^n\, dy,
+}
+
+\p{combine Circuits rule C6 (\ref{grip-004L}) with the single interface IP1
+(\ref{grip-005J}):}
+
+\p{\strong{Step 1 (Circuits disintegration C6).} Factor the open precision
+box #{Q} on #{X \oplus Y} into the retained precision box #{S} on #{X} copied
+into the directed conditional kernel box
+#{\kappa_{Y \mid X} = \mathcal{N}(-C^{-1} B^{\dagger} x,\, C^{-1})}, with exact
+running scalar #{c_C = (2\pi)^{q/2} (\det C)^{-1/2}}:}
+
+\grip/fig{
+  \let\w/x{\grip/wire/span{\grip/even{wx}{X}}{1.5}{}}
+  \let\w/y{\grip/wire/span{\grip/even{wy}{Y}}{1.5}{}}
+  \let\b/q{\grip/precbox{bq}{wx}{wy}{1.5}{Q}}
+  \let\w/xR{\grip/wire/span{\grip/even{wxR}{X}}{1}{}}
+  \let\w/yR{\grip/wire/span{\grip/even{wyR}{Y}}{2.5}{}}
+  \let\b/s{\grip/precbox{bs}{wxR}{wxR}{1}{S}}
+  \let\sp/c{\grip/copy{spc}{wxR}{wyR}{2}{split}}
+  \let\b/k{\grip/kernbox{bk}{wyR}{wyR}{3}{\kappa_{Y \mid X}}}
+  \let\fr/lhs{\grip/frame/rows{3}{\w/x#draw\w/y#draw\b/q#draw}}
+  \let\st/c{\grip/rewrite{\fr/lhs}{C6}{c_C}{bq}{\w/xR#draw\w/yR#draw\b/s#draw\sp/c#draw\b/k#draw}}
+  \st/c#draw
+}
+
+\p{\strong{Step 2 (Interface IP1 to Pairings).} By \ref{grip-005J}, hand the
+conditional expectation #{\mathbb{E}_{\kappa_{Y \mid X}}[e^{-\lambda \mathcal{V}(x, y)}]}
+to Pairings: every polynomial leg of #{\mathcal{V}(x, y)} decomposes into its
+retained harmonic value #{h_X(x)} plus a centered fluctuation
+#{\eta \sim \mathcal{N}(0, C^{-1})} on #{Y}. Expanding
+#{-\log \mathbb{E}_{\kappa_{Y \mid X}}[e^{-\lambda \mathcal{V}(h_X(x) + \iota_Y \eta)}]}
+to second order yields the effective interacting action}
+
+##{
+  \begin{aligned}
+    I_{\lambda}(x)
+    &= c_C\, w_S(x)\, \exp\bigl(-F_{\lambda}(x)\bigr), \\
+    F_{\lambda}(x)
+    &= \lambda\, \mathbb{E}[\mathcal{V}(h_X(x) + \iota_Y \eta)]
+       - \frac{\lambda^2}{2}\, \operatorname{Var}\bigl(\mathcal{V}(h_X(x) + \iota_Y \eta)\bigr)
+       + O(\lambda^3).
+  \end{aligned}
+}
+
+\p{Reading the variance term on the Pairings baseline (\ref{grip-0050},
+\ref{grip-005A}) recovers the exact background-dependent Feynman rules: every
+uncontracted external leg evaluates on the full harmonic extension #{h_X(x)},
+every internal eliminated chord carries the conditional covariance #{C^{-1}} on
+#{Y}, disconnected pairings between the two copies of #{\mathcal{V}} cancel in
+the variance, and the Gaussian running scalar #{c_C} remains explicitly outside
+#{F_{\lambda}(x)}.}

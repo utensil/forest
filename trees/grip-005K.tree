@@ -1,0 +1,112 @@
+\import{grip-macros}
+\import{grip-0002}
+\meta{agent-authored}{true}
+\tag{math}
+\tag{grip}
+\taxon{Proposition}
+\title{Circuits even to odd: parity extension}
+\date{2026-12-01}
+
+\p{\strong{Setting:} Algebraic (finite free #{k}-modules over a commutative
+unital ring #{k} in (1)-(2); Grassmann algebra #{\Lambda = \Lambda_0 \oplus \Lambda_1}
+with #{2 \in k^{\times}} and invertible body blocks in (3), with complex even
+scalar #{c_C = (\det C)^{-1}} formally or #{\pi^{q} (\det C)^{-1}} against
+#{\prod_{j=1}^q d(\operatorname{Re} z_j)\, d(\operatorname{Im} z_j)} over
+#{\mathbb{C}^q} for #{C > 0}).}
+
+\p{Closing an odd internal Circuits wire uses the cap of \ref{grip-004E} with
+parity-dependent scalars (interface rule IP2):}
+
+\ol{
+  \li{\strong{Complex paired odd closing.} On #{X \oplus Y} with paired
+  generators #{(\bar{\psi}_X, \psi_X)}, #{(\bar{\psi}_Y, \psi_Y)}, form
+  #{-\bar{\psi} Q_{\mathrm{odd}} \psi} with blocks #{(A, B, C, D)}, and
+  invertible #{D : Y \to Y}, interleaved Berezin integration over #{Y} gives
+  #{S = A - B D^{-1} C} and scalar #{\det D \in k^{\times}}:}
+  ##{
+    \int \left(\prod_{j} d\bar{\psi}_{Y, j}\, d\psi_{Y, j}\right)
+      \exp(-\bar{\psi} Q_{\mathrm{odd}} \psi)
+    = (\det D)\, \exp(-\bar{\psi}_X S \psi_X).
+  }
+  \li{\strong{Real alternating odd closing.} On #{X \oplus Y}
+  (#{\operatorname{rank}_k Y = 2r}) with #{(\theta_X, \theta_Y)} and
+  alternating form #{-\sum_{i < j} Q_{ij} \theta_i \theta_j} (invertible
+  #{Y}-block #{A_{\mathrm{odd}}}), reverse-ordered Berezin integration
+  #{d\theta_{Y, 2r} \cdots d\theta_{Y, 1}} (\ref{grip-0024} (1)) gives
+  #{S_{\mathrm{odd}} = Q_{XX} + Q_{XY} A_{\mathrm{odd}}^{-1} Q_{XY}^T} and
+  scalar #{\grip/pf(-A_{\mathrm{odd}}) = (-1)^r \grip/pf(A_{\mathrm{odd}}) \in k^{\times}}.}
+  \li{\strong{Coupled even-odd boxes.} Over #{\Lambda}, couple rank-#{q} even
+  #{X} (invertible body #{C}) to #{r} complex odd pairs #{Y} (invertible body
+  #{D}). Closing \em{real} #{y \in X} coupled via
+  #{y^T (B_1 \bar{\psi} + B_2 \psi)} (#{B_1, B_2 \in \Lambda_1^{q \times r}})
+  adds #{-\frac{1}{2}(B_1 \bar{\psi} + B_2 \psi)^T C^{-1} (B_1 \bar{\psi} + B_2 \psi)};
+  for #{r \ge 2}, anomalous #{\bar{\psi}_a \bar{\psi}_b} and
+  #{\psi_a \psi_b} terms appear generically, forcing Pfaffian closing
+  #{\grip/pf(\widetilde{D}_{|C})}. For \em{complex} #{(\bar{z}, z)} with
+  #{U(1)}-coupling #{\bar{z}^T B_1 \psi + \bar{\psi}^T B_2 z}, only
+  #{-\bar{\psi}^T B_2 C^{-1} B_1 \psi} appears, so solid even #{X} and dashed
+  odd #{Y} closings commute (boundary #{0 \to 0}) with
+  #{c_C \det D_{|C} = (\det D)\, c_{C_{|D}}}:}
+}
+
+\grip/fig{
+  \let\w/x{\grip/closed{\grip/wire/span{\grip/even{wx}{}}{1}{}}{2}}
+  \let\w/y{\grip/closed{\grip/wire/span{\grip/odd{wy}{}}{1}{}}{2}}
+  \let\b/q{\grip/precbox{bq}{wx}{wy}{1}{Q_{X,Y}}}
+  \let\fr/zero{\grip/frame/rows{2}{\w/x#draw\w/y#draw\b/q#draw}}
+  \let\w/yA{\grip/closed{\grip/wire/span{\grip/odd{wyA}{}}{1}{}}{2}}
+  \let\b/sA{\grip/precbox{bsA}{wyA}{wyA}{1}{D_{|C}}}
+  \let\e/A{\grip/empty{eA}{1.5}}
+  \let\st/t1{\grip/rewrite{\fr/zero}{C2}{c_C}{bq,wx}{\w/yA#draw\b/sA#draw}}
+  \let\st/t2{\grip/rewrite{\st/t1#target}{IP2}{\det D_{|C}}{bsA,wyA}{\e/A#draw}}
+  \let\w/xB{\grip/closed{\grip/wire/span{\grip/even{wxB}{}}{1}{}}{2}}
+  \let\b/sB{\grip/precbox{bsB}{wxB}{wxB}{1}{C_{|D}}}
+  \let\e/B{\grip/empty{eB}{1.5}}
+  \let\st/b1{\grip/rewrite{\fr/zero}{IP2}{\det D}{bq,wy}{\w/xB#draw\b/sB#draw}}
+  \let\st/b2{\grip/rewrite{\st/b1#target}{C2}{c_{C_{|D}}}{bsB,wxB}{\e/B#draw}}
+  \let\ch/t{\grip/chain{\st/t1}{\st/t2}}
+  \let\ch/b{\grip/chain{\st/b1}{\st/b2}}
+  \let\sw/p{\grip/swapchains{\ch/t}{\ch/b}}
+  \sw/p#draw
+}
+
+\proof{
+  \p{For (1), setting #{\chi_Y = \psi_Y + D^{-1} C \psi_X} and
+  #{\bar{\chi}_Y = \bar{\psi}_Y + \bar{\psi}_X B D^{-1}} yields
+  #{\bar{\psi} Q_{\mathrm{odd}} \psi = \bar{\psi}_X S \psi_X + \bar{\chi}_Y D \chi_Y}.
+  Both quadratic terms are even, so their finite exponentials multiply. Any
+  term in the shifted expansion using an #{X}-generator shift has fewer than
+  #{2 \operatorname{rank}_k Y} eliminated generators and vanishes under the
+  partial #{Y}-integral; the top term evaluates to #{\det D} by
+  \ref{grip-0023} (1).}
+
+  \p{For (2), shifting #{\eta_Y = \theta_Y + A_{\mathrm{odd}}^{-1} Q_{YX} \theta_X}
+  (#{Q_{YX} = -Q_{XY}^T}) completes the alternating form to
+  #{Q_{XX} + Q_{XY} A_{\mathrm{odd}}^{-1} Q_{XY}^T} on #{X} plus
+  #{A_{\mathrm{odd}}} on #{\eta_Y}; top-degree shift invariance yields
+  #{\grip/pf(-A_{\mathrm{odd}}) = (-1)^r \grip/pf(A_{\mathrm{odd}})} by
+  \ref{grip-0024} (1).}
+
+  \p{For (3), in the real-even case, #{B_1 \bar{\psi}} and #{B_2 \psi} have
+  even entries in #{\Lambda_0}, so completing the square in #{y} adds
+  #{-\frac{1}{2}(B_1 \bar{\psi} + B_2 \psi)^T C^{-1} (B_1 \bar{\psi} + B_2 \psi)}.
+  For #{r \ge 2}, even at #{q = 1} with #{C = 1},
+  #{(b_1 \cdot \bar{\psi})^2 = -2 \sum_{a < b} b_{1, a} b_{1, b}\, \bar{\psi}_a \bar{\psi}_b \neq 0}
+  generically, forcing Pfaffian closing (2). For a complex even wire
+  #{(\bar{z}, z)} with #{U(1)}-conserving coupling
+  #{\bar{z}^T C z + \bar{z}^T B_1 \psi + \bar{\psi}^T B_2 z}, completing the
+  square in #{(\bar{z}, z)} yields #{D_{|C} = D - B_2 C^{-1} B_1} while
+  integrating #{(\bar{\psi}, \psi)} first yields #{C_{|D} = C - B_1 D^{-1} B_2}.
+  Setting the odd matrices #{U = B_2 C^{-1} \in \Lambda_1^{r \times q}} and
+  #{V = B_1 D^{-1} \in \Lambda_1^{q \times r}}, we have
+  #{D_{|C} = (I_r - U V) D} and #{C_{|D} = (I_q - V U) C}, so the Berezinian
+  identity #{(\det C)^{-1} \det D_{|C} = (\det D)(\det C_{|D})^{-1}} reduces
+  to #{\det(I_r - U V)\, \det(I_q - V U) = 1}. Over #{\Lambda_{\mathbb{Q}}},
+  both #{U V} and #{V U} have nilpotent even entries, and passing one odd
+  matrix factor across #{2m - 1} odd factors gives
+  #{\grip/tr((U V)^m) = -\grip/tr((V U)^m)} for every #{m \ge 1}; hence
+  #{\log\det(I_r - U V) = -\sum_{m \ge 1} \frac{1}{m}\grip/tr((U V)^m) = -\log\det(I_q - V U)},
+  giving #{\det(I_r - U V)\det(I_q - V U) = 1} universally in
+  #{\Lambda_{\mathbb{Z}} \hookrightarrow \Lambda_{\mathbb{Q}}} and thus over
+  every commutative unital ring #{k}.}
+}
