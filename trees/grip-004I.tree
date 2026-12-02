@@ -32,9 +32,33 @@ three rules, each requiring invertibility of the closed interior block #{C}
     \st/c#draw
   }}
 
-  \li{\strong{C3 (series and star-mesh).} Closing the central node of a star
-  or series resistor network specializes C2 with running scalar
-  #{(1, \sum_i g_i)} (proved in \ref{grip-004G}).}
+  \li{\strong{C3 (series and star-mesh).} Closing the central interior wire
+  #{Y} of an #{m}-arm star resistor network with conductances
+  #{g_1, \dots, g_m} and invertible sum #{g_{\mathrm{tot}} = \sum_{i=1}^m g_i \in k^{\times}}
+  specializes C2 with running scalar #{(1, g_{\mathrm{tot}})}, yielding the
+  effective series conductance (#{m = 2}) and pairwise star-mesh conductances
+  (proved in \ref{grip-004G}):
+  ##{
+    \begin{aligned}
+      g_{\mathrm{eff}} &= \frac{g_1 g_2}{g_1 + g_2} && (m = 2), \\
+      g_{ij} &= \frac{g_i g_j}{g_{\mathrm{tot}}} && (i \neq j).
+    \end{aligned}
+  }
+  For #{m = 2} (series closing) and #{m = 3} (star-triangle reduction):
+  \grip/fig{
+    \let\w/1{\grip/even{s1}{X_1}}
+    \let\w/y{\grip/closed{\grip/even{sy}{Y}}{2.6}}
+    \let\w/2{\grip/even{s2}{X_2}}
+    \let\b/1{\grip/precbox{g1}{s1}{sy}{1}{g_1}}
+    \let\b/2{\grip/precbox{g2}{sy}{s2}{2}{g_2}}
+    \let\fr/lhs{\grip/frame/rows{3}{\w/1#draw\w/y#draw\w/2#draw\b/1#draw\b/2#draw}}
+    \let\u/1{\grip/even{u1}{X_1}}
+    \let\u/2{\grip/even{u2}{X_2}}
+    \let\b/e{\grip/precbox{ge}{u1}{u2}{1.8}{g_{\mathrm{eff}}}}
+    \let\st/s{\grip/rewrite{\fr/lhs}{C3}{(1, g_1+g_2)}{g1,g2,sy}{\u/1#draw\u/2#draw\b/e#draw}}
+    \st/s#draw
+  }
+  \grip/circuits/starmesh}
 
   \li{\strong{C4 (associativity).} Closing multiple internal wires in any order
   produces the same final Schur box and the same accumulated running scalar

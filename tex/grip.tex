@@ -33,7 +33,7 @@
 %   \gripprod{<scalar product>}
 %   \griproadmap
 %   \gripzxgen, \gripzxfuse, \gripzxcolor, \gripzxcnotbell
-%   \gripcircuitsgen
+%   \gripcircuitsgen, \gripcircuitsstarmesh
 \ifcsname grip@loaded\endcsname\expandafter\endinput\fi
 \expandafter\gdef\csname grip@loaded\endcsname{}
 
@@ -812,4 +812,47 @@
     \\[-1pt]
     {\scriptsize Precision box $Q$} & {\scriptsize Copy spider ($\bullet$)} & {\scriptsize Add spider ($\circ$)} & {\scriptsize Capped wire $Y$}
   \end{tabular}}}
+
+% ---- Circuits C3 star-triangle (Y-Delta) rewrite (engine-agnostic) ----
+\newcommand\gripcircuitsstarmesh{\gripfit{%
+  \begin{tikzpicture}[baseline=(mid.base)]
+    \coordinate (mid) at (0,0);
+    % LHS: 3-terminal star with capped interior node 0
+    \begin{scope}
+      \coordinate (p1) at ( 0.00, 0.92);
+      \coordinate (p2) at (-0.92,-0.62);
+      \coordinate (p3) at ( 0.92,-0.62);
+      \coordinate (p0) at ( 0.00,-0.08);
+      \begin{scope}[on background layer]
+        \node[grip halo, fit=(p0) ($(p0)!0.48!(p1)$) ($(p0)!0.48!(p2)$) ($(p0)!0.48!(p3)$)] {};
+      \end{scope}
+      \draw[grip even] (p1) -- node[right, font=\scriptsize, inner sep=2pt] {$g_1$} (p0);
+      \draw[grip even] (p2) -- node[above left, font=\scriptsize, inner sep=1.5pt] {$g_2$} (p0);
+      \draw[grip even] (p3) -- node[above right, font=\scriptsize, inner sep=1.5pt] {$g_3$} (p0);
+      \node[grip add] at (p1) {};
+      \node[grip add] at (p2) {};
+      \node[grip add] at (p3) {};
+      \node[grip cap] at (p0) {};
+      \node[grip label, anchor=south] at ($(p1)+(0,0.08)$) {$1$};
+      \node[grip label, anchor=north east] at ($(p2)+(-0.04,-0.04)$) {$2$};
+      \node[grip label, anchor=north west] at ($(p3)+( 0.04,-0.04)$) {$3$};
+      \node[font=\scriptsize, anchor=north] at ($(p0)+(0,-0.10)$) {$0$};
+    \end{scope}
+    \node at (2.25, 0.08) {$\gripeq{C3}{(1,\, g_{\mathrm{tot}})}$};
+    % RHS: complete boundary triangle with pairwise conductances g_{ij}
+    \begin{scope}[xshift=4.55cm]
+      \coordinate (q1) at ( 0.00, 0.92);
+      \coordinate (q2) at (-0.92,-0.62);
+      \coordinate (q3) at ( 0.92,-0.62);
+      \draw[grip even] (q1) -- node[left, font=\scriptsize, inner sep=2.5pt] {$g_{12}$} (q2);
+      \draw[grip even] (q1) -- node[right, font=\scriptsize, inner sep=2.5pt] {$g_{13}$} (q3);
+      \draw[grip even] (q2) -- node[below, font=\scriptsize, inner sep=2pt] {$g_{23}$} (q3);
+      \node[grip add] at (q1) {};
+      \node[grip add] at (q2) {};
+      \node[grip add] at (q3) {};
+      \node[grip label, anchor=south] at ($(q1)+(0,0.08)$) {$1$};
+      \node[grip label, anchor=north east] at ($(q2)+(-0.04,-0.04)$) {$2$};
+      \node[grip label, anchor=north west] at ($(q3)+( 0.04,-0.04)$) {$3$};
+    \end{scope}
+  \end{tikzpicture}}}
 \makeatother
