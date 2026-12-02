@@ -1,0 +1,61 @@
+\import{grip-macros}
+\import{grip-0002}
+\meta{agent-authored}{true}
+\tag{math}
+\tag{grip}
+\taxon{Example}
+\title{Gaussian free field on a path conditioned on its ends}
+\date{2026-12-02}
+
+\p{\strong{Setting:} Real-analytic (applying C6 of \ref{grip-004M}, proved in
+\ref{grip-004L} (1) for #{C > 0}) on a three-vertex unit-weight path
+#{1 - 2 - 3} with boundary #{X = \{1, 3\}} and interior #{Y = \{2\}}; over any
+commutative unital ring #{k} with #{1_k \neq 0} and #{2 \in k^{\times}}, the
+same ungrounded Laplacian gives the algebraic Schur congruence and closing
+scalar #{(1, 2)} of \ref{grip-004E} (1) (while the ring-formal Wick
+factorization of \ref{grip-004L} (2) applies once #{Q} is grounded).}
+
+\p{Ordering the coordinates as #{(x_1, x_3, y_2)}, the graph Laplacian
+precision box is}
+
+##{
+  Q = \begin{pmatrix}
+    1 & 0 & -1 \\
+    0 & 1 & -1 \\
+    -1 & -1 & 2
+  \end{pmatrix},
+}
+
+\p{which has strictly positive interior block #{C = (2) > 0} and cross-block
+#{B = (-1, -1)^{\top}} (even though the ungrounded full Laplacian has a
+one-dimensional constant kernel).}
+
+\p{Applying disintegration C6 (\ref{grip-004M}) factors the open Gaussian
+weight into the retained boundary precision box}
+
+##{
+  S
+  = \begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix}
+    - 2^{-1} \begin{pmatrix} -1 \\ -1 \end{pmatrix} \begin{pmatrix} -1 & -1 \end{pmatrix}
+  = \frac{1}{2} \begin{pmatrix} 1 & -1 \\ -1 & 1 \end{pmatrix},
+}
+
+\p{copied into the normalized conditional Markov kernel #{\kappa_{Y \mid X}}
+with harmonic mean #{M(x_1, x_3) = -C^{-1} B^{\top}(x_1, x_3)^{\top} = \frac{1}{2}(x_1 + x_3)}
+and conditional variance #{C^{-1} = 1/2}, while moving the scalar
+#{c_C = (2\pi)^{1/2} \cdot 2^{-1/2} = \sqrt{\pi}} (ring-formal #{(1, 2)}) into
+the running scalar:}
+
+\grip/fig{
+  \let\w/x{\grip/wire/span{\grip/even{wx}{X}}{1.5}{}}
+  \let\w/y{\grip/wire/span{\grip/even{wy}{Y}}{1.5}{}}
+  \let\b/q{\grip/precbox{bq}{wx}{wy}{1.5}{Q}}
+  \let\w/xR{\grip/wire/span{\grip/even{wxR}{X}}{1}{}}
+  \let\w/yR{\grip/wire/span{\grip/even{wyR}{Y}}{2.5}{}}
+  \let\b/s{\grip/precbox{bs}{wxR}{wxR}{1}{S}}
+  \let\sp/c{\grip/copy{spc}{wxR}{wyR}{2}{split}}
+  \let\b/k{\grip/kernbox{bk}{wyR}{wyR}{3}{\kappa_{Y \mid X}}}
+  \let\fr/lhs{\grip/frame/rows{3}{\w/x#draw\w/y#draw\b/q#draw}}
+  \let\st/d{\grip/rewrite{\fr/lhs}{C6}{\sqrt{\pi}}{bq}{\w/xR#draw\w/yR#draw\b/s#draw\sp/c#draw\b/k#draw}}
+  \st/d#draw
+}
