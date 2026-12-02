@@ -5,52 +5,47 @@
 \tag{grip}
 \taxon{Notation}
 \title{Strand averaging: face expansion and edge fusion}
-\date{2026-12-01}
+\date{2026-12-02}
 
 \p{When the ground ring #{k} is a splitting field of a finite group #{G} with
 #{\operatorname{char}(k) \nmid |G|} (the hypotheses of \ref{grip-003W}), two
 averaging rules reduce closed gauge-theory diagrams to sums over irreducible
 representations #{\rho \in \widehat{G}}:}
 
-\ul{
+\ol{
   \li{\strong{R1 (face expansion).} By \ref{grip-003W} (3), every class
-  function #{f : G \to k} expands uniquely as
-  #{f(h) = \sum_{\rho \in \widehat{G}} c_{\rho}\, \chi_{\rho}(h)} with
-  #{c_{\rho} = \frac{1}{|G|} \sum_{h \in G} f(h)\, \chi_{\rho}(h^{-1})}.
-  Graphically, a plaquette carrying weight #{f(U_p)} splits into a sum over
-  closed #{\rho}-strands carrying transport #{U_p} and running scalar
-  #{c_{\rho}}.}
+  function #{f : G \to k} expands uniquely in the character basis as
+  ##{
+    \begin{aligned}
+      f(h) &= \sum_{\rho \in \widehat{G}} c_{\rho}\,\chi_{\rho}(h), \\
+      c_{\rho} &= \frac{1}{|G|} \sum_{h \in G} f(h)\,\chi_{\rho}(h^{-1}).
+    \end{aligned}
+  }
+  Graphically, a plaquette carrying class weight #{f(U_p)} expands into a sum
+  over closed #{\rho}-strands carrying transport #{\rho(U_p)} weighted by
+  #{c_{\rho}}:
+  \grip/strand/face}
+
   \li{\strong{R2 (edge fusion).} By \ref{grip-003W} (2), averaging a shared
-  edge carrying two opposite strands #{\rho} and #{\tau^*} vanishes unless
-  #{\rho = \tau}, in which case it cuts the bead, pairs the top ends by an
-  evaluation turn-back (specifically
-  #{\grip/ev_{V_{\rho}} \circ \grip/swap_{V_{\rho}, V_{\rho}^*}} on
+  edge carrying two opposite strands #{\rho} and #{\tau^*} vanishes whenever
+  #{\rho \neq \tau}. When #{\rho = \tau}, R2 cuts the bead, pairs the top ends
+  by an evaluation turn-back
+  (#{\grip/ev_{V_{\rho}} \circ \grip/swap_{V_{\rho}, V_{\rho}^*}} on
   #{V_{\rho} \otimes_k V_{\rho}^*}) and the bottom ends by a coevaluation arch,
-  and emits the scalar factor #{(\dim_k V_{\rho})^{-1}}:}
+  and emits the scalar #{(\dim_k V_{\rho})^{-1}}:
+  \grip/fig{
+    \let\w/a{\grip/even{wa}{\rho}}
+    \let\w/b{\grip/even{wb}{\rho^*}}
+    \let\b/e{\grip/bead/span{be}{wa}{wb}{1.5}{P_G}}
+    \let\w/aR{\grip/wire/skip{\grip/even{waR}{\rho}}{1,2}}
+    \let\w/bR{\grip/wire/skip{\grip/even{wbR}{\rho^*}}{1,2}}
+    \let\c/u{\grip/cup{cu}{waR}{wbR}{1}{even}}
+    \let\c/a{\grip/caparch{ca}{waR}{wbR}{2}{even}}
+    \let\fr/lhs{\grip/frame/rows{2}{\w/a#draw\w/b#draw\b/e#draw}}
+    \let\st/r{\grip/rewrite{\fr/lhs}{R2}{1/\dim\rho}{be}{\w/aR#draw\w/bR#draw\c/u#draw\c/a#draw}}
+    \st/r#draw
+  }}
 }
 
-\grip/fig{
-  \let\w/a{\grip/even{wa}{\rho}}
-  \let\w/b{\grip/even{wb}{\rho^*}}
-  \let\b/e{\grip/bead/span{be}{wa}{wb}{1.5}{P_G}}
-  \let\w/aR{\grip/wire/skip{\grip/even{waR}{\rho}}{1,2}}
-  \let\w/bR{\grip/wire/skip{\grip/even{wbR}{\rho^*}}{1,2}}
-  \let\c/u{\grip/cup{cu}{waR}{wbR}{1}{even}}
-  \let\c/a{\grip/caparch{ca}{waR}{wbR}{2}{even}}
-  \let\fr/lhs{\grip/frame/rows{2}{\w/a#draw\w/b#draw\b/e#draw}}
-  \let\st/r{\grip/rewrite{\fr/lhs}{R2}{1/\dim\rho}{be}{\w/aR#draw\w/bR#draw\c/u#draw\c/a#draw}}
-  \st/r#draw
-}
-
-\p{\strong{Worked example (the two-face sphere).} Represent #{S^2} by 1 vertex,
-1 equator edge carrying #{U \in G}, and 2 hemisphere plaquettes carrying class
-weights #{f_1(U)} and #{f_2(U^{-1})} (#{|V| - |E| + P = 1 - 1 + 2 = 2}).
-Expanding both hemispheres by R1 gives
-#{\sum_{\rho, \tau} c_{1,\rho} c_{2,\tau}\,\chi_{\rho}(U)\,\chi_{\tau}(U^{-1})}.
-Averaging the shared edge by R2 sets #{\rho = \tau} with scalar
-#{(\dim_k V_{\rho})^{-1}} and fuses the two traces into 1 empty loop around the
-unique vertex; evaluating that loop by R3 contributes #{\dim_k V_{\rho}}, so
-#{(\dim_k V_{\rho})^{-1} \cdot \dim_k V_{\rho} = 1} and
-#{Z_{S^2}(f_1, f_2) = \sum_{\rho \in \widehat{G}} c_{1,\rho} c_{2,\rho}},
-matching character orthogonality
-#{\frac{1}{|G|} \sum_{U \in G} f_1(U) f_2(U^{-1}) = \sum_{\rho} c_{1,\rho} c_{2,\rho}}.}
+\p{A worked evaluation combining R1, R2, and R3 on the two-face sphere appears
+in \ref{grip-007U}.}

@@ -40,6 +40,9 @@
 %   \gripfeynvtx, \gripfeynwick, \gripfeynmelon, \gripfeynlog, \gripfeynquartic
 %   \griptnnode, \griptntransfer, \griptnising, \griptndecim, \griptnring
 %   \gripgrasspf
+%   \gripsdimloops
+%   \gripstrandclose, \gripstrandwilson, \gripstrandface, \gripstrandsphere
+%   \gripstrandbend, \gripstrandsplit, \gripstrandreg, \gripstrandassoc
 \ifcsname grip@loaded\endcsname\expandafter\endinput\fi
 \expandafter\gdef\csname grip@loaded\endcsname{}
 
@@ -1537,6 +1540,270 @@
       \draw[grip odd, grip arrow lr] (0,0) .. controls (0,0.76) and (1.5,0.76) .. (1.5,0);
       \draw[grip odd, grip arrow lr] (0.5,0) .. controls (0.5,0.38) and (1.0,0.38) .. (1.0,0);
       \node[font=\scriptsize, anchor=north] at (0.75,-0.46) {0 crossings};
+    \end{scope}
+  \end{tikzpicture}}}
+
+% ---- Ch.5 Shared syntax: super-dimension closed loops ----
+\newcommand\gripsdimloops{\gripfit{%
+  \begin{tikzpicture}[baseline=(mid.base)]
+    \coordinate (mid) at (0,0);
+    % Even loop -> +r
+    \begin{scope}
+      \node[draw, grip even, circle, minimum width=0.72cm] (le) at (0,0) {};
+      \node[grip label, anchor=west] (tle) at ([xshift=5.5pt]le.east) {$V$};
+      \begin{scope}[on background layer]
+        \node[grip halo, fit=(le)] {};
+      \end{scope}
+      \node[font=\scriptsize, anchor=north] at (0,-0.56) {even, $\operatorname{rank} r$};
+    \end{scope}
+    \node at (1.70,0) {$\gripeq{sdim}{+r}$};
+    \node[grip empty] at (2.95,0) {$\varnothing$};
+    % Odd loop -> -r
+    \begin{scope}[xshift=4.95cm]
+      \node[draw, grip odd, circle, minimum width=0.72cm] (lo) at (0,0) {};
+      \node[grip label, anchor=west] (tlo) at ([xshift=5.5pt]lo.east) {$W$};
+      \begin{scope}[on background layer]
+        \node[grip halo, fit=(lo)] {};
+      \end{scope}
+      \node[font=\scriptsize, anchor=north] at (0,-0.56) {odd, $\operatorname{rank} r$};
+    \end{scope}
+    \node at (6.65,0) {$\gripeq{sdim}{-r}$};
+    \node[grip empty] at (7.90,0) {$\varnothing$};
+  \end{tikzpicture}}}
+
+% ---- Ch.5 Strands: T4 closed transport loop ----
+\newcommand\gripstrandclose{\gripfit{%
+  \begin{tikzpicture}[baseline=(mid.base)]
+    \coordinate (mid) at (0,0);
+    \begin{scope}
+      \draw[grip even] (0,0) circle (0.50cm);
+      \node[grip transport, minimum width=7.2mm, minimum height=4.8mm, font=\scriptsize] (tr) at (-0.50,0) {$\rho(g)$};
+      \node[grip label, anchor=west] at (0.68,0) {$\rho$};
+      \begin{scope}[on background layer]
+        \node[grip halo, fit={(tr) (0.50,0.50) (0.50,-0.50)}] {};
+      \end{scope}
+    \end{scope}
+    \node at (2.05,0) {$\gripeq{T4}{\chi_{\rho}(g)}$};
+    \node[grip empty] at (3.45,0) {$\varnothing$};
+  \end{tikzpicture}}}
+
+% ---- Ch.5 Strands: Wilson-loop gauge invariance (R0 + T2) ----
+% All transport coupons sit on the left descending rho-arc, matching grip-000D trace.
+\newcommand\gripstrandwilson{\gripfit{%
+  \begin{tikzpicture}[baseline=(mid.base)]
+    \coordinate (mid) at (0,0);
+    % Frame 1: left arc top-to-bottom rho(h^{-1}), rho(U), rho(h)
+    \begin{scope}
+      \draw[grip even] (-0.42, 0.72) -- (-0.42,-0.72)
+        .. controls (-0.42,-1.08) and (0.44,-1.08) .. (0.44,-0.72)
+        -- (0.44, 0.72)
+        .. controls (0.44, 1.08) and (-0.42, 1.08) .. (-0.42, 0.72);
+      \node[grip transport, minimum width=8.6mm, minimum height=4.2mm, font=\scriptsize] (a1) at (-0.42, 0.56) {$\rho(h^{-1})$};
+      \node[grip transport, minimum width=8.6mm, minimum height=4.2mm, font=\scriptsize] (a2) at (-0.42, 0.00) {$\rho(U)$};
+      \node[grip transport, minimum width=8.6mm, minimum height=4.2mm, font=\scriptsize] (a3) at (-0.42,-0.56) {$\rho(h)$};
+      \node[grip label, anchor=west] at (0.62, 0) {$\rho$};
+      \begin{scope}[on background layer]
+        \node[grip halo, fit={(a1)(a3) (0.44, 0.96) (0.44,-0.96)}] {};
+      \end{scope}
+    \end{scope}
+    \node at (1.72, 0) {$\gripeq{R0}{1}$};
+    % Frame 2: cyclicity moves rho(h) to top of left arc -> rho(h), rho(h^{-1}), rho(U)
+    \begin{scope}[xshift=3.45cm]
+      \draw[grip even] (-0.42, 0.72) -- (-0.42,-0.72)
+        .. controls (-0.42,-1.08) and (0.44,-1.08) .. (0.44,-0.72)
+        -- (0.44, 0.72)
+        .. controls (0.44, 1.08) and (-0.42, 1.08) .. (-0.42, 0.72);
+      \node[grip transport, minimum width=8.6mm, minimum height=4.2mm, font=\scriptsize] (b1) at (-0.42, 0.56) {$\rho(h)$};
+      \node[grip transport, minimum width=8.6mm, minimum height=4.2mm, font=\scriptsize] (b2) at (-0.42, 0.00) {$\rho(h^{-1})$};
+      \node[grip transport, minimum width=8.6mm, minimum height=4.2mm, font=\scriptsize] (b3) at (-0.42,-0.56) {$\rho(U)$};
+      \node[grip label, anchor=west] at (0.62, 0) {$\rho$};
+      \begin{scope}[on background layer]
+        \node[grip halo, fit=(b1)(b2)] {};
+      \end{scope}
+    \end{scope}
+    \node at (5.17, 0) {$\gripeq{T2}{1}$};
+    % Frame 3: just rho(U) on left arc
+    \begin{scope}[xshift=6.80cm]
+      \draw[grip even] (-0.42, 0.62) -- (-0.42,-0.62)
+        .. controls (-0.42,-0.96) and (0.44,-0.96) .. (0.44,-0.62)
+        -- (0.44, 0.62)
+        .. controls (0.44, 0.96) and (-0.42, 0.96) .. (-0.42, 0.62);
+      \node[grip transport, minimum width=8.6mm, minimum height=4.4mm, font=\scriptsize] at (-0.42, 0) {$\rho(U)$};
+      \node[grip label, anchor=west] at (0.62, 0) {$\rho$};
+    \end{scope}
+  \end{tikzpicture}}}
+
+% ---- Ch.5 Strands: R1 face expansion ----
+\newcommand\gripstrandface{\gripfit{%
+  \begin{tikzpicture}[baseline=(mid.base)]
+    \coordinate (mid) at (0,0);
+    % LHS: shaded plaquette f(U_p)
+    \begin{scope}
+      \node[draw, grip even, fill=black!7, rounded corners=2pt, minimum width=1.18cm, minimum height=1.02cm, font=\scriptsize] (pl) at (0,0) {$f(U_p)$};
+      \begin{scope}[on background layer]
+        \node[grip halo, fit=(pl)] {};
+      \end{scope}
+    \end{scope}
+    \node at (1.50,0) {$\gripeq{R1}{1}$};
+    \node[anchor=west] (sm) at (2.25,0) {$\displaystyle\sum_{\rho \in \widehat{G}} c_{\rho}$};
+    % RHS: closed rho-loop carrying transport rho(U_p)
+    \begin{scope}[xshift=4.85cm]
+      \draw[grip even] (0,0) circle (0.50cm);
+      \node[grip transport, minimum width=7.8mm, minimum height=4.6mm, font=\scriptsize] at (-0.50,0) {$\rho(U_p)$};
+      \node[grip label, anchor=west] at (0.54,0) {$\rho$};
+    \end{scope}
+  \end{tikzpicture}}}
+
+% ---- Ch.5 Strands: two-face sphere S^2 worked example (R2 -> R3 on matched channel) ----
+\newcommand\gripstrandsphere{\gripfit{%
+  \begin{tikzpicture}[baseline=(mid.base)]
+    \coordinate (mid) at (0,0);
+    % Step 0: two matched loops rho and rho* meeting at shared averaged edge P_G
+    \begin{scope}
+      \draw[grip even] (-0.22, 0.44) .. controls (-1.12, 0.56) and (-1.12,-0.56) .. (-0.22,-0.44);
+      \draw[grip even] (-0.22, 0.44) -- (-0.22,-0.44);
+      \draw[grip even] ( 0.22, 0.44) .. controls ( 1.12, 0.56) and ( 1.12,-0.56) .. ( 0.22,-0.44);
+      \draw[grip even] ( 0.22, 0.44) -- ( 0.22,-0.44);
+      \node[grip bead, minimum width=8.6mm] (bd) at (0,0) {$P_G$};
+      \node[font=\scriptsize, anchor=east] at (-0.90,0) {$\rho$};
+      \node[font=\scriptsize, anchor=west] at ( 0.90,0) {$\rho^*$};
+      \begin{scope}[on background layer]
+        \node[grip halo, fit=(bd)] {};
+      \end{scope}
+    \end{scope}
+    \node at (2.25,0) {$\gripeq{R2}{1/\dim\rho}$};
+    % Step 1: single empty loop rho
+    \begin{scope}[xshift=4.05cm]
+      \node[draw, grip even, circle, minimum width=0.86cm] (lp) at (0,0) {};
+      \node[grip label, anchor=west] at ([xshift=5.5pt]lp.east) {$\rho$};
+      \begin{scope}[on background layer]
+        \node[grip halo, fit=(lp)] {};
+      \end{scope}
+    \end{scope}
+    \node at (5.75,0) {$\gripeq{R3}{\dim\rho}$};
+    \node[grip empty] (em) at (7.10,0) {$\varnothing$};
+    \node[anchor=west] at (7.70,0) {\mbox{\small$\bigl[\text{scalar: }1\bigr]$}};
+  \end{tikzpicture}}}
+
+% ---- Ch.5 Strands: E1 transport slide around turn-back ----
+\newcommand\gripstrandbend{\gripfit{%
+  \begin{tikzpicture}[baseline=(mid.base)]
+    \coordinate (mid) at (0,-0.25);
+    % LHS: cup with rho(g) on right leg
+    \begin{scope}
+      \draw[grip even] (-0.56, 0.50) -- (-0.56,-0.28) .. controls (-0.56,-0.80) and (0.56,-0.80) .. (0.56,-0.28) -- (0.56, 0.50);
+      \node[grip transport, minimum width=7.2mm, minimum height=4.6mm, font=\scriptsize] (trL) at (0.56, 0.04) {$\rho(g)$};
+      \node[grip label, anchor=south] at (-0.56, 0.55) {$\rho^*$};
+      \node[grip label, anchor=south] at ( 0.56, 0.55) {$\rho$};
+      \begin{scope}[on background layer]
+        \node[grip halo, fit={(trL) (-0.60,-0.68) (0.60,-0.68)}] {};
+      \end{scope}
+    \end{scope}
+    \node at (1.85,-0.25) {$\gripeq{E1}{1}$};
+    % RHS: cup with rho*(g^{-1}) on left leg
+    \begin{scope}[xshift=3.70cm]
+      \draw[grip even] (-0.56, 0.50) -- (-0.56,-0.28) .. controls (-0.56,-0.80) and (0.56,-0.80) .. (0.56,-0.28) -- (0.56, 0.50);
+      \node[grip transport, minimum width=9.0mm, minimum height=4.6mm, font=\scriptsize] at (-0.56, 0.04) {$\rho^*(g^{-1})$};
+      \node[grip label, anchor=south] at (-0.56, 0.55) {$\rho^*$};
+      \node[grip label, anchor=south] at ( 0.56, 0.55) {$\rho$};
+    \end{scope}
+  \end{tikzpicture}}}
+
+% ---- Ch.5 Strands: E2 Maschke channel split ----
+\newcommand\gripstrandsplit{\gripfit{%
+  \begin{tikzpicture}[baseline=(mid.base)]
+    \coordinate (mid) at (0,0);
+    % LHS: two parallel wires U, V
+    \begin{scope}
+      \draw[grip even] (-0.38, 1.02) -- (-0.38,-1.02);
+      \draw[grip even] ( 0.38, 1.02) -- ( 0.38,-1.02);
+      \node[grip label, anchor=south] at (-0.38, 1.07) {$U$};
+      \node[grip label, anchor=south] at ( 0.38, 1.07) {$V$};
+      \node[grip label, anchor=north] at (-0.38,-1.07) {$U$};
+      \node[grip label, anchor=north] at ( 0.38,-1.07) {$V$};
+      \begin{scope}[on background layer]
+        \node[grip halo, fit={(-0.46, 0.62) (0.46,-0.62)}] {};
+      \end{scope}
+    \end{scope}
+    \node at (1.35,0) {$\gripeq{E2}{1}$};
+    \node[anchor=west] at (2.05,0) {$\displaystyle\sum_{\sigma,\alpha}$};
+    % RHS: p_{sigma,alpha} above iota_{sigma,alpha} joined by sigma
+    \begin{scope}[xshift=3.85cm]
+      \draw[grip even] (-0.38, 1.02) -- (-0.38, 0.46);
+      \draw[grip even] ( 0.38, 1.02) -- ( 0.38, 0.46);
+      \draw[grip even] (0, 0.46) -- (0,-0.46);
+      \draw[grip even] (-0.38,-0.46) -- (-0.38,-1.02);
+      \draw[grip even] ( 0.38,-0.46) -- ( 0.38,-1.02);
+      \node[grip box, minimum width=1.18cm, minimum height=4.8mm, font=\scriptsize] at (0, 0.46) {$p_{\sigma,\alpha}$};
+      \node[grip box, minimum width=1.18cm, minimum height=4.8mm, font=\scriptsize] at (0,-0.46) {$\iota_{\sigma,\alpha}$};
+      \node[grip label, anchor=west] at (0.06, 0) {$\sigma$};
+      \node[grip label, anchor=south] at (-0.38, 1.07) {$U$};
+      \node[grip label, anchor=south] at ( 0.38, 1.07) {$V$};
+      \node[grip label, anchor=north] at (-0.38,-1.07) {$U$};
+      \node[grip label, anchor=north] at ( 0.38,-1.07) {$V$};
+    \end{scope}
+  \end{tikzpicture}}}
+
+% ---- Ch.5 Strands: R6 regular character expansion ----
+\newcommand\gripstrandreg{\gripfit{%
+  \begin{tikzpicture}[baseline=(mid.base)]
+    \coordinate (mid) at (0,0);
+    % LHS: regular loop with L_h
+    \begin{scope}
+      \draw[grip even] (0,0) circle (0.50cm);
+      \node[grip transport, minimum width=6.6mm, minimum height=4.6mm, font=\scriptsize] (lh) at (-0.50,0) {$L_h$};
+      \node[grip label, anchor=west] at (0.68,0) {$\mathrm{reg}$};
+      \begin{scope}[on background layer]
+        \node[grip halo, fit={(lh) (0.50,0.50) (0.50,-0.50)}] {};
+      \end{scope}
+    \end{scope}
+    \node at (2.15,0) {$\gripeq{R6}{1}$};
+    \node[anchor=west] at (2.88,0) {$\displaystyle\sum_{\rho \in \widehat{G}} (\dim_k V_{\rho})$};
+    % RHS: rho loop with rho(h)
+    \begin{scope}[xshift=6.25cm]
+      \draw[grip even] (0,0) circle (0.50cm);
+      \node[grip transport, minimum width=7.2mm, minimum height=4.6mm, font=\scriptsize] at (-0.50,0) {$\rho(h)$};
+      \node[grip label, anchor=west] at (0.54,0) {$\rho$};
+    \end{scope}
+  \end{tikzpicture}}}
+
+% ---- Ch.5 Strands: E4 channel reassociation (canonical isomorphism) ----
+\newcommand\gripstrandassoc{\gripfit{%
+  \begin{tikzpicture}[baseline=(mid.base)]
+    \coordinate (mid) at (0,0);
+    % LHS: left-nested tree tau -> (sigma, W) -> (U, V, W)
+    \begin{scope}
+      \draw[grip even] (0, 1.08) -- (0, 0.50);
+      \draw[grip even] (-0.42, 0.48) -- (-0.42,-0.32);
+      \draw[grip even] ( 0.72, 0.48) -- ( 0.72,-1.04);
+      \draw[grip even] (-0.78,-0.34) -- (-0.78,-1.04);
+      \draw[grip even] (-0.06,-0.34) -- (-0.06,-1.04);
+      \node[grip box, minimum width=1.42cm, minimum height=4.6mm, font=\scriptsize] (t1) at (0.15, 0.48) {$\iota_2$};
+      \node[grip box, minimum width=1.08cm, minimum height=4.6mm, font=\scriptsize] (t2) at (-0.42,-0.34) {$\iota_1$};
+      \node[grip label, anchor=south] at (0, 1.12) {$\tau$};
+      \node[grip label, anchor=east] at (-0.48, 0.07) {$\sigma$};
+      \node[grip label, anchor=north] at (-0.78,-1.08) {$U$};
+      \node[grip label, anchor=north] at (-0.06,-1.08) {$V$};
+      \node[grip label, anchor=north] at ( 0.72,-1.08) {$W$};
+      \begin{scope}[on background layer]
+        \node[grip halo, fit=(t1)(t2)] {};
+      \end{scope}
+    \end{scope}
+    \node at (1.92,0) {$\xrightarrow[\;\sim\;]{\;\mathrm{E4}\;}$};
+    % RHS: right-nested tree tau -> (U, mu) -> (U, V, W)
+    \begin{scope}[xshift=3.85cm]
+      \draw[grip even] (0, 1.08) -- (0, 0.50);
+      \draw[grip even] (-0.72, 0.48) -- (-0.72,-1.04);
+      \draw[grip even] ( 0.42, 0.48) -- ( 0.42,-0.32);
+      \draw[grip even] ( 0.06,-0.34) -- ( 0.06,-1.04);
+      \draw[grip even] ( 0.78,-0.34) -- ( 0.78,-1.04);
+      \node[grip box, minimum width=1.42cm, minimum height=4.6mm, font=\scriptsize] (r1) at (-0.15, 0.48) {$\iota'_2$};
+      \node[grip box, minimum width=1.08cm, minimum height=4.6mm, font=\scriptsize] (r2) at (0.42,-0.34) {$\iota'_1$};
+      \node[grip label, anchor=south] at (0, 1.12) {$\tau$};
+      \node[grip label, anchor=west] at (0.48, 0.07) {$\mu$};
+      \node[grip label, anchor=north] at (-0.72,-1.08) {$U$};
+      \node[grip label, anchor=north] at ( 0.06,-1.08) {$V$};
+      \node[grip label, anchor=north] at ( 0.78,-1.08) {$W$};
     \end{scope}
   \end{tikzpicture}}}
 \makeatother
