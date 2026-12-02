@@ -1,0 +1,109 @@
+\import{grip-macros}
+\import{grip-0002}
+\meta{agent-authored}{true}
+\tag{math}
+\tag{grip}
+\taxon{Notation}
+\title{Basic strand rules}
+\date{2026-12-02}
+
+\p{The 8 basic rules of Strands govern transport coupons, intertwiners, loops,
+and averaging beads over any commutative unital ring #{k}, with
+#{|G| \in k^{\times}} for rules R4 and R5 (\ref{grip-003S}, \ref{grip-003T}):}
+
+\ol{
+  \li{\strong{T1 (compose).} Stacking #{\rho(g_1)} above #{\rho(g_2)} merges
+  into #{\rho(g_2 g_1)} (reading top to bottom):
+  \grip/fig{
+    \let\w/a{\grip/even{wa}{\rho}}
+    \let\t/1{\grip/transport{t1}{wa}{1}{\rho(g_1)}}
+    \let\t/2{\grip/transport{t2}{wa}{2}{\rho(g_2)}}
+    \let\t/m{\grip/transport{tm}{wa}{1.5}{\rho(g_2 g_1)}}
+    \let\fr/lhs{\grip/frame/rows{2}{\w/a#draw\t/1#draw\t/2#draw}}
+    \let\st/r{\grip/rewrite{\fr/lhs}{T1}{1}{t1,t2}{\w/a#draw\t/m#draw}}
+    \st/r#draw
+  }}
+
+  \li{\strong{T2 (reverse).} Stacking inverse transport coupons cancels to the
+  bare strand (#{\rho(g^{-1}) \circ \rho(g) = \grip/id_{V_{\rho}}}):
+  \grip/fig{
+    \let\w/a{\grip/even{wa}{\rho}}
+    \let\t/1{\grip/transport{t1}{wa}{1}{\rho(g)}}
+    \let\t/2{\grip/transport{t2}{wa}{2}{\rho(g^{-1})}}
+    \let\fr/lhs{\grip/frame/rows{2}{\w/a#draw\t/1#draw\t/2#draw}}
+    \let\st/r{\grip/rewrite{\fr/lhs}{T2}{1}{t1,t2}{\w/a#draw}}
+    \st/r#draw
+  }}
+
+  \li{\strong{T3 (slide).} Any #{k[G]}-intertwiner coupon
+  #{f : V_{\rho} \to V_{\sigma}} slides freely past matching transport coupons
+  (#{f \circ \rho(g) = \sigma(g) \circ f}):
+  \grip/fig{
+    \let\w/a{\grip/wire/bot{\grip/even{wa}{\rho}}{\sigma}}
+    \let\t/1{\grip/transport{t1}{wa}{1}{\rho(g)}}
+    \let\c/1{\grip/coupon{c1}{wa}{wa}{2}{f}}
+    \let\c/2{\grip/coupon{c2}{wa}{wa}{1}{f}}
+    \let\t/2{\grip/transport{t2}{wa}{2}{\sigma(g)}}
+    \let\fr/lhs{\grip/frame/rows{2}{\w/a#draw\t/1#draw\c/1#draw}}
+    \let\st/r{\grip/rewrite{\fr/lhs}{T3}{1}{t1,c1}{\w/a#draw\c/2#draw\t/2#draw}}
+    \st/r#draw
+  }}
+
+  \li{\strong{T4 (close).} Closing a loop carrying transport #{\rho(g)}
+  evaluates to the character #{\grip/tr(\rho(g)) = \chi_{\rho}(g)}:
+  \grip/strand/close}
+
+  \li{\strong{R0 (deform).} Planar deformation preserves evaluation
+  (\ref{grip-003F}, \ref{grip-003S} (1)); in particular, coupons on parallel
+  even strands slide past one another with scalar #{1}:
+  \grip/fig{
+    \let\w/a{\grip/even{wa}{\rho}}
+    \let\w/b{\grip/even{wb}{\tau}}
+    \let\c/f1{\grip/coupon{cf1}{wa}{wa}{1}{f}}
+    \let\c/h1{\grip/coupon{ch1}{wb}{wb}{2}{h}}
+    \let\c/h2{\grip/coupon{ch2}{wb}{wb}{1}{h}}
+    \let\c/f2{\grip/coupon{cf2}{wa}{wa}{2}{f}}
+    \let\fr/lhs{\grip/frame/rows{2}{\w/a#draw\w/b#draw\c/f1#draw\c/h1#draw}}
+    \let\st/r{\grip/rewrite{\fr/lhs}{R0}{1}{cf1,ch1}{\w/a#draw\w/b#draw\c/h2#draw\c/f2#draw}}
+    \st/r#draw
+  }}
+
+  \li{\strong{R3 (loop).} Removing an empty loop #{\rho} multiplies the running
+  scalar by #{(\operatorname{rank}_k V_{\rho}) \cdot 1_k} (\ref{grip-003S} (2)):
+  \grip/fig{
+    \let\w/a{\grip/wire/span{\grip/even{wa}{}}{1}{1}}
+    \let\w/b{\grip/wire/span{\grip/even{wb}{}}{1}{1}}
+    \let\l/p{\grip/loop{lp}{wa}{wb}{1}{\rho}}
+    \let\e/m{\grip/empty{em}{1}}
+    \let\fr/lhs{\grip/frame/rows{1}{\w/a#draw\w/b#draw\l/p#draw}}
+    \let\st/r{\grip/rewrite{\fr/lhs}{R3}{\operatorname{rank} V_{\rho}}{lp}{\e/m#draw}}
+    \st/r#draw
+  }}
+
+  \li{\strong{R4 (absorb).} A bead absorbs any adjacent transport coupon with
+  scalar #{1} (\ref{grip-003T} (1)):
+  \grip/fig{
+    \let\w/a{\grip/even{wa}{\rho}}
+    \let\t/g{\grip/transport{tg}{wa}{1}{\rho(g)}}
+    \let\b/g{\grip/bead{bg}{wa}{2}{G}}
+    \let\b/m{\grip/bead{bm}{wa}{1.5}{G}}
+    \let\fr/lhs{\grip/frame/rows{2}{\w/a#draw\t/g#draw\b/g#draw}}
+    \let\st/r{\grip/rewrite{\fr/lhs}{R4}{1}{tg,bg}{\w/a#draw\b/m#draw}}
+    \st/r#draw
+  }}
+
+  \li{\strong{R5 (idempotent).} Two beads in series on the same strand merge
+  into one with scalar #{1} (\ref{grip-003T} (2)):
+  \grip/fig{
+    \let\w/a{\grip/even{wa}{\rho}}
+    \let\b/1{\grip/bead{b1}{wa}{1}{G}}
+    \let\b/2{\grip/bead{b2}{wa}{2}{G}}
+    \let\b/m{\grip/bead{bm}{wa}{1.5}{G}}
+    \let\fr/lhs{\grip/frame/rows{2}{\w/a#draw\b/1#draw\b/2#draw}}
+    \let\st/r{\grip/rewrite{\fr/lhs}{R5}{1}{b1,b2}{\w/a#draw\b/m#draw}}
+    \st/r#draw
+  }}
+}
+
+\p{A short Wilson-loop derivation using R0, T2, and T4 appears in
+\ref{grip-007T}.}

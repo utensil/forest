@@ -4,73 +4,56 @@
 \tag{math}
 \tag{grip}
 \taxon{Notation}
-\title{Strands, coupons, beads, and basic rules}
-\date{2026-12-01}
+\title{Strands elements: strands, coupons, and beads}
+\date{2026-12-02}
 
 \p{In the Strands family (\ref{grip-003S}, \ref{grip-003T}), every wire is an
-even representation wire carrying a finite free #{k[G]}-module #{(\rho, V)}:}
+even representation wire carrying a finite free #{k[G]}-module #{(\rho, V)}
+over a commutative unital ring #{k}. Specializing the shared syntax of
+\ref{grip-006V}, Strands introduces 4 visual elements whose basic rewrite rules
+follow in \ref{grip-007S}:}
 
-\ul{
+\ol{
   \li{\strong{Strand.} A solid wire (\newvocab{strand}) labeled #{\rho} denotes
-  #{\grip/id_{V_{\rho}}}.}
-  \li{\strong{Coupon and transport coupon.} A standard box denotes a
-  #{k[G]}-intertwiner (\newvocab{coupon}). A double-framed box labeled
-  #{\rho(g)} denotes the group action of #{g \in G} (\newvocab{transport
-  coupon}); transport coupons are #{k}-linear maps on #{V_{\rho}} that satisfy
-  the homomorphism rules below.}
-  \li{\strong{Bead.} When #{G} is finite and #{|G| \in k^{\times}}, a shaded
-  pill labeled #{G} on one or more parallel strands denotes the diagonal
-  normalized group average (\newvocab{bead})
-  #{P_G = \frac{1}{|G|} \sum_{h \in G} \rho(h)}.}
+  the identity intertwiner #{\grip/id_{V_{\rho}}}:
+  \grip/fig{
+    \let\w/a{\grip/even{wa}{\rho}}
+    \let\fr/s{\grip/frame/rows{1}{\w/a#draw}}
+    \fr/s#draw
+  }}
+
+  \li{\strong{Intertwiner coupon.} A standard box (\newvocab{coupon}) denotes a
+  #{k[G]}-intertwiner #{f : V_{\rho} \to V_{\sigma}}:
+  \grip/fig{
+    \let\w/a{\grip/wire/bot{\grip/even{wa}{\rho}}{\sigma}}
+    \let\c/f{\grip/coupon{cf}{wa}{wa}{1}{f}}
+    \let\fr/c{\grip/frame/rows{1}{\w/a#draw\c/f#draw}}
+    \fr/c#draw
+  }}
+
+  \li{\strong{Transport coupon.} A double-framed box labeled #{\rho(g)} denotes
+  the group action of #{g \in G} (\newvocab{transport coupon}); transport
+  coupons are #{k}-linear maps on #{V_{\rho}} obeying the homomorphism rules in
+  \ref{grip-007S}:
+  \grip/fig{
+    \let\w/a{\grip/even{wa}{\rho}}
+    \let\t/g{\grip/transport{tg}{wa}{1}{\rho(g)}}
+    \let\fr/t{\grip/frame/rows{1}{\w/a#draw\t/g#draw}}
+    \fr/t#draw
+  }}
+
+  \li{\strong{Averaging bead.} When #{G} is finite and #{|G| \in k^{\times}}, a
+  shaded pill labeled #{G} (or #{P_G}) spanning one or more parallel strands
+  denotes the diagonal normalized group average (\newvocab{bead}), acting on
+  parallel strands #{\rho, \tau} as
+  ##{
+    P_G = \frac{1}{|G|} \sum_{h \in G} \rho(h) \otimes \tau(h).
+  }
+  \grip/fig{
+    \let\w/a{\grip/even{wa}{\rho}}
+    \let\w/b{\grip/even{wb}{\tau}}
+    \let\b/g{\grip/bead/span{bg}{wa}{wb}{1}{G}}
+    \let\fr/b{\grip/frame/rows{1}{\w/a#draw\w/b#draw\b/g#draw}}
+    \fr/b#draw
+  }}
 }
-
-\p{The base rules hold over any commutative unital ring #{k} (with
-#{|G| \in k^{\times}} for R4 and R5):}
-
-\ul{
-  \li{\strong{T1 (compose) and T2 (reverse).} Stacking #{\rho(g_1)} above
-  #{\rho(g_2)} merges into #{\rho(g_2 g_1)} (reading top to bottom), and
-  #{\rho(g^{-1}) \circ \rho(g) = \grip/id_{V_{\rho}}}.}
-  \li{\strong{T3 (slide) and T4 (close).} Any intertwiner coupon #{f} slides
-  freely past matching transport coupons (#{\rho(g)} on outputs equals
-  #{\rho(g)} on inputs); closing a transport loop computes the character
-  #{\grip/tr(\rho(g)) = \chi_{\rho}(g)}.}
-  \li{\strong{R0 (deform) and R3 (loop).} Planar deformation preserves
-  evaluation (\ref{grip-003F} and \ref{grip-003S} (1)); removing an empty loop
-  #{\rho} multiplies the running scalar by #{(\operatorname{rank}_k V_{\rho}) \cdot 1_k}
-  (\ref{grip-003S} (2)):}
-}
-
-\grip/fig{
-  \let\w/a{\grip/wire/span{\grip/even{wa}{}}{1}{1}}
-  \let\w/b{\grip/wire/span{\grip/even{wb}{}}{1}{1}}
-  \let\l/p{\grip/loop{lp}{wa}{wb}{1}{\rho}}
-  \let\e/m{\grip/empty{em}{1}}
-  \let\fr/lhs{\grip/frame/rows{1}{\w/a#draw\w/b#draw\l/p#draw}}
-  \let\st/r{\grip/rewrite{\fr/lhs}{R3}{\operatorname{rank} V_{\rho}}{lp}{\e/m#draw}}
-  \st/r#draw
-}
-
-\ul{
-  \li{\strong{R4 (absorb) and R5 (idempotent).} A bead absorbs any adjacent
-  transport coupon with scalar #{1}, and two beads in series merge into one
-  (\ref{grip-003T}):}
-}
-
-\grip/fig{
-  \let\w/a{\grip/even{wa}{\rho}}
-  \let\t/g{\grip/transport{tg}{wa}{1}{\rho(g)}}
-  \let\b/g{\grip/bead{bg}{wa}{2}{G}}
-  \let\b/m{\grip/bead{bm}{wa}{1.5}{G}}
-  \let\fr/lhs{\grip/frame/rows{2}{\w/a#draw\t/g#draw\b/g#draw}}
-  \let\st/r{\grip/rewrite{\fr/lhs}{R4}{1}{tg,bg}{\w/a#draw\b/m#draw}}
-  \st/r#draw
-}
-
-\p{\strong{Formula translation (Wilson-loop gauge invariance).} Under a gauge
-transformation #{h \in G} acting at one vertex of a closed loop with holonomy
-#{U}, the loop carries #{\rho(h^{-1})} above #{\rho(U)} above #{\rho(h)}
-(evaluating top to bottom as #{\rho(h) \circ \rho(U) \circ \rho(h^{-1})});
-sliding #{\rho(h)} around the trace by cyclicity (\ref{grip-000D}, R0 and T4)
-and canceling #{\rho(h^{-1}) \circ \rho(h) = \grip/id} (T2) leaves the character
-#{\chi_{\rho}(h U h^{-1}) = \chi_{\rho}(U)} unchanged.}

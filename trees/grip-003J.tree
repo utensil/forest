@@ -5,55 +5,73 @@
 \tag{grip}
 \taxon{Notation}
 \title{Cups and caps}
-\date{2026-12-01}
+\date{2026-12-02}
 
-\p{By \ref{grip-003I}, every dualizable wire #{V} (in particular, every finite
-free or finitely generated projective super module over #{k}) carries
-turn-back generators drawn with the same parity as #{V} (reading top to bottom,
-so coevaluation appears as an upper arch and evaluation as a lower U-turn, the
-vertical mirror of the bottom-to-top [dual-object](grip-0009) cup and cap
-names):}
+\p{By \ref{grip-003I}, every dualizable wire #{V} (such as a finite free or
+finitely generated projective super module over #{k}) carries two turn-back
+generators drawn with the same parity as #{V}. Reading top to bottom mirrors
+the bottom-to-top [dual-object](grip-0009) cup and cap names:}
 
-\ul{
-  \li{\strong{Coevaluation arch.} Reading top to bottom,
+\ol{
+  \li{\strong{Coevaluation arch.} The map
   #{\grip/coev_V : k \to V \otimes V^*} is drawn as an upper arch opening
   downward, creating a wire #{V} on the left and #{V^*} on the right from empty
-  space.}
-  \li{\strong{Evaluation turn-back.} Reading top to bottom,
+  space:
+  \grip/fig{
+    \let\w/l{\grip/wire/bot{\grip/wire/span{\grip/even{wl}{}}{1.5}{}}{V}}
+    \let\w/r{\grip/wire/bot{\grip/wire/span{\grip/even{wr}{}}{1.5}{}}{V^*}}
+    \let\c/a{\grip/caparch{ca}{wl}{wr}{1}{even}}
+    \let\fr/a{\grip/frame/rows{1}{\w/l#draw\w/r#draw\c/a#draw}}
+    \fr/a#draw
+  }}
+
+  \li{\strong{Evaluation turn-back.} The map
   #{\grip/ev_V : V^* \otimes V \to k} is drawn as a lower turn-back opening
-  upward, closing #{V^*} on the left and #{V} on the right into empty space.}
+  upward, closing #{V^*} on the left and #{V} on the right into empty space:
+  \grip/fig{
+    \let\w/l{\grip/wire/span{\grip/even{wl}{V^*}}{}{0.5}}
+    \let\w/r{\grip/wire/span{\grip/even{wr}{V}}{}{0.5}}
+    \let\c/u{\grip/cup{cu}{wl}{wr}{1}{even}}
+    \let\fr/u{\grip/frame/rows{1}{\w/l#draw\w/r#draw\c/u#draw}}
+    \fr/u#draw
+  }}
 }
 
 \p{Turn-backs are permitted only on wires whose object has a dual in the active
-semantic category (for instance, infinite-dimensional Hilbert spaces and Markov
-categories omit them, by \ref{grip-000F} and \ref{grip-002W}). On any
-dualizable wire #{V}, the snake rule straightens an arch followed by a
-turn-back with scalar #{1}, shown below for an odd wire #{V} (reading
-#{(\grip/id_V \otimes \grip/ev_V) \circ (\grip/coev_V \otimes \grip/id_V) = \grip/id_V}
-top to bottom):}
+semantic category (infinite-dimensional Hilbert spaces and Markov categories
+omit them, by \ref{grip-000F} and \ref{grip-002W}). Two local rules govern
+turn-backs:}
 
-\grip/fig{
-  \let\w/a{\grip/wire/span{\grip/odd{wa}{V}}{1.5}{}}
-  \let\w/b{\grip/wire/span{\grip/odd{wb}{}}{1.5}{1.5}}
-  \let\w/c{\grip/wire/span{\grip/odd{wc}{V}}{}{1.5}}
-  \let\c/cap{\grip/caparch{cap}{wa}{wb}{1}{odd}}
-  \let\c/cup{\grip/cup{cup}{wb}{wc}{2}{odd}}
-  \let\w/s{\grip/odd{ws}{V}}
-  \let\fr/lhs{\grip/frame/rows{2}{\w/a#draw\w/b#draw\w/c#draw\c/cap#draw\c/cup#draw}}
-  \let\st/snk{\grip/rewrite{\fr/lhs}{snake}{1}{cap,cup}{\w/s#draw}}
-  \st/snk#draw
+\ol{
+  \li{\strong{Snake rule.} On any dualizable wire #{V}, straightening an arch
+  followed by a turn-back carries scalar #{1}, shown below for an odd wire
+  #{V} (reading #{(\grip/id_V \otimes \grip/ev_V) \circ (\grip/coev_V \otimes
+  \grip/id_V) = \grip/id_V} top to bottom):
+  \grip/fig{
+    \let\w/a{\grip/wire/span{\grip/odd{wa}{V}}{1.5}{}}
+    \let\w/b{\grip/wire/span{\grip/odd{wb}{}}{1.5}{1.5}}
+    \let\w/c{\grip/wire/span{\grip/odd{wc}{V}}{}{1.5}}
+    \let\c/cap{\grip/caparch{cap}{wa}{wb}{1}{odd}}
+    \let\c/cup{\grip/cup{cup}{wb}{wc}{2}{odd}}
+    \let\w/s{\grip/odd{ws}{V}}
+    \let\fr/lhs{\grip/frame/rows{2}{\w/a#draw\w/b#draw\w/c#draw\c/cap#draw\c/cup#draw}}
+    \let\st/snk{\grip/rewrite{\fr/lhs}{snake}{1}{cap,cup}{\w/s#draw}}
+    \st/snk#draw
+  }}
+
+  \li{\strong{Closed loop (super-dimension).} Closing an empty loop on a finite
+  free super module #{V \cong k^{p|q}} (with #{1_k \neq 0}) removes the loop
+  via
+  ##{
+    \begin{aligned}
+      &\grip/ev_V \circ \grip/swap_{V, V^*} \circ \grip/coev_V(1_k) \\
+      &\quad= \grip/sdim(V) \cdot 1_k
+       = (p - q)\cdot 1_k
+    \end{aligned}
+  }
+  and multiplies the running scalar by #{\grip/sdim(V)\cdot 1_k}
+  (\ref{grip-003I} (2)). In particular, a purely even free loop of rank #{r}
+  emits #{+r \cdot 1_k}, while a purely odd free loop of rank #{r} emits
+  #{-r \cdot 1_k}:
+  \grip/sdim/loops}
 }
-
-\p{Closing an empty loop on a finite free super module #{V \cong k^{p|q}}
-(with #{1_k \neq 0}) removes the loop via the composite}
-
-##{
-  \grip/ev_V \circ \grip/swap_{V, V^*} \circ \grip/coev_V(1_k)
-  = \grip/sdim(V) \cdot 1_k
-  = (p - q)\cdot 1_k
-}
-
-\p{and multiplies the running scalar by #{\grip/sdim(V)\cdot 1_k}
-(\ref{grip-003I} (2)). In particular, a closed loop on a purely even free wire
-of rank #{r} contributes #{+r \cdot 1_k}, while a closed loop on a purely odd
-free wire of rank #{r} contributes #{-r \cdot 1_k}.}

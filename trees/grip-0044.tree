@@ -5,38 +5,55 @@
 \tag{grip}
 \taxon{Notation}
 \title{Invariant tensors in strands}
-\date{2026-12-01}
+\date{2026-12-02}
 
 \p{Over any commutative unital ring #{k} (for E1) and over a splitting field
 #{k} of a finite group #{G} with #{\operatorname{char}(k) \nmid |G|} (for E2
 to E4 and R6), 5 structural rules rewrite invariant-tensor diagrams:}
 
-\ul{
-  \li{\strong{E1 (snake).} Dual strands #{\rho^*} carry contragredient
-  turn-backs satisfying both snake identities and reversing transport coupons
-  around bends (\ref{grip-003Z}).}
-  \li{\strong{E2 (split).} A bead or identity on parallel strands splits as a
-  sum over irreducible channels #{\sigma \in \widehat{G}} and dual invariant
-  intertwiner coupons #{(\iota_{\sigma, \alpha}, p_{\sigma, \alpha})}
-  (\ref{grip-0040}).}
-  \li{\strong{E3 (Schur) and R6 (regular).} Any intertwiner coupon #{f} on an
-  irreducible strand #{\rho} collapses to the bare strand with scalar
-  #{\grip/tr(f) / \dim_k V_{\rho}} (and vanishes between distinct irreducibles),
-  while the regular character expands as
-  #{|G|\,\delta_{h, 1} = \sum_{\rho \in \widehat{G}} (\dim_k V_{\rho})\,\chi_{\rho}(h)}
-  (\ref{grip-0041}).}
+\ol{
+  \li{\strong{E1 (snake and transport bend).} Dual strands #{\rho^*} carry
+  contragredient turn-backs satisfying both snake identities and reversing
+  transport coupons around bends (\ref{grip-003Z}):
+  \grip/fig{
+    \let\w/a{\grip/wire/span{\grip/even{wa}{\rho}}{1.5}{}}
+    \let\w/b{\grip/wire/span{\grip/even{wb}{}}{1.5}{1.5}}
+    \let\w/c{\grip/wire/span{\grip/even{wc}{\rho}}{}{1.5}}
+    \let\c/cap{\grip/caparch{cap}{wa}{wb}{1}{even}}
+    \let\c/cup{\grip/cup{cup}{wb}{wc}{2}{even}}
+    \let\w/s{\grip/even{ws}{\rho}}
+    \let\fr/lhs{\grip/frame/rows{2}{\w/a#draw\w/b#draw\w/c#draw\c/cap#draw\c/cup#draw}}
+    \let\st/snk{\grip/rewrite{\fr/lhs}{E1}{1}{cap,cup}{\w/s#draw}}
+    \st/snk#draw
+  }
+  \grip/strand/bend}
+
+  \li{\strong{E2 (split).} The identity on parallel strands #{U, V} splits over
+  irreducible channels #{\sigma \in \widehat{G}} and dual intertwiner bases
+  #{(p_{\sigma, \alpha}, \iota_{\sigma, \alpha})} (\ref{grip-0040}); splitting
+  a bead #{P_G} retains only the trivial channel #{\sigma = \mathbf{1}}:
+  \grip/strand/split}
+
+  \li{\strong{E3 (Schur).} Any intertwiner coupon #{f} on an irreducible strand
+  #{\rho} collapses to the bare strand with scalar
+  #{\grip/tr(f) / \dim_k V_{\rho}}, and vanishes between distinct irreducibles
+  (\ref{grip-0041} (1)):
+  \grip/fig{
+    \let\w/a{\grip/even{wa}{\rho}}
+    \let\c/f{\grip/coupon{cf}{wa}{wa}{1.5}{f}}
+    \let\fr/lhs{\grip/frame/rows{2}{\w/a#draw\c/f#draw}}
+    \let\st/r{\grip/rewrite{\fr/lhs}{E3}{\grip/tr(f)/\dim\rho}{cf}{\w/a#draw}}
+    \st/r#draw
+  }}
+
+  \li{\strong{R6 (regular).} The regular character loop carrying left
+  multiplication #{L_h} expands into irreducible transport loops weighted by
+  #{\dim_k V_{\rho}} (\ref{grip-0041} (2)), giving
+  #{|G|\,\delta_{h, 1} = \sum_{\rho \in \widehat{G}} (\dim_k V_{\rho})\,\chi_{\rho}(h)}:
+  \grip/strand/reg}
+
   \li{\strong{E4 (reassociate).} Reassociating a 3-strand channel tree between
   left-nested and right-nested intertwiner spaces applies the canonical
-  isomorphism of \ref{grip-0043} without introducing numerical #{6j} symbols.}
-}
-
-\p{In particular, E3 reduces any intertwiner coupon #{f} on an irreducible
-strand #{\rho} to a bare strand carrying its Schur scalar:}
-
-\grip/fig{
-  \let\w/a{\grip/even{wa}{\rho}}
-  \let\c/f{\grip/coupon{cf}{wa}{wa}{1.5}{f}}
-  \let\fr/lhs{\grip/frame/rows{2}{\w/a#draw\c/f#draw}}
-  \let\st/r{\grip/rewrite{\fr/lhs}{E3}{\grip/tr(f)/\dim\rho}{cf}{\w/a#draw}}
-  \st/r#draw
+  isomorphism of \ref{grip-0043} without introducing numerical #{6j} symbols:
+  \grip/strand/assoc}
 }
