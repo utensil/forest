@@ -1,0 +1,47 @@
+\import{grip-macros}
+\meta{agent-authored}{true}
+\tag{math}
+\tag{grip}
+\taxon{Example}
+\title{Kron reduction of a 4-node network with running scalar}
+\date{2026-12-01}
+
+\p{\strong{Setting:} Algebraic (commutative unital ring #{k} in which #{3} and
+#{5} are units, so #{15 \in k^{\times}}, specializing to #{\mathbb{R}} for the
+real normalizer).}
+
+\p{Consider a 4-node open resistor network with boundary nodes #{B = \{1, 2\}},
+interior nodes #{I = \{3, 4\}}, and edge conductances #{g_{13} = 1},
+#{g_{14} = 2}, #{g_{23} = 2}, #{g_{24} = 1}, and #{g_{34} = 1}. In the node
+basis #{k^B \oplus k^I}, the graph Laplacian precision box has blocks}
+
+##{
+  L_{BB} = \begin{pmatrix} 3 & 0 \\ 0 & 3 \end{pmatrix},
+  \qquad
+  L_{BI} = \begin{pmatrix} -1 & -2 \\ -2 & -1 \end{pmatrix},
+  \qquad
+  L_{II} = \begin{pmatrix} 4 & -1 \\ -1 & 4 \end{pmatrix}.
+}
+
+\p{\em{Simultaneous closing (C2).} Since #{\det L_{II} = 4 \cdot 4 - (-1)(-1) = 15 \in k^{\times}},
+#{L_{II}^{-1} = \frac{1}{15}\begin{pmatrix} 4 & 1 \\ 1 & 4 \end{pmatrix}}.
+Closing the interior wire #{Y = k^I} by \ref{grip-004E} (1) gives}
+
+##{
+  S = L_{BB} - L_{BI} L_{II}^{-1} L_{BI}^{\top}
+    = \begin{pmatrix} 3 & 0 \\ 0 & 3 \end{pmatrix}
+      - \frac{1}{15} \begin{pmatrix} 24 & 21 \\ 21 & 24 \end{pmatrix}
+    = \frac{7}{5} \begin{pmatrix} 1 & -1 \\ -1 & 1 \end{pmatrix},
+}
+
+\p{so the effective boundary conductance is #{g_{\mathrm{eff}} = 7/5}, with
+ring-formal running scalar #{(2, 15) \in \mathbb{N} \times k^{\times}} (and
+real normalizer #{c_{L_{II}} = 2\pi / \sqrt{15}} over #{\mathbb{R}}).}
+
+\p{\em{Sequential closing check (C4).} Assuming also #{2 \in k^{\times}},
+closing node #{3} first eliminates pivot #{C_3 = 4} with running scalar
+#{(1, 4)}, shifting node #{4}'s diagonal entry to
+#{\widetilde{C}_4 = 4 - (-1)^2 / 4 = 15 / 4}. Closing node #{4} next emits
+running scalar #{(1, 15 / 4)}. Multiplying the two running scalars gives
+#{(1, 4)\cdot(1, 15 / 4) = (2, 15) = (2, \det L_{II})}, verifying
+\ref{grip-004H} directly.}
