@@ -1,0 +1,78 @@
+\import{grip-macros}
+\meta{agent-authored}{true}
+\tag{math}
+\tag{grip}
+\taxon{Proposition}
+\title{Refinement and coarse-graining: proved instances and open general problem}
+\date{2026-12-01}
+
+\p{\strong{Setting:} Algebraic in (1) (finite site set #{\Omega} over a
+commutative unital ring #{k} with #{1_k \neq 0}) and algebraic/analytic in (2)
+(finite group #{G} over a splitting field #{k} with #{\operatorname{char}(k) \nmid |G|},
+or compact connected Lie group #{G} with bi-invariant metric, on polygonal cell
+decompositions of a connected closed orientable surface #{\Sigma_g} of genus #{g}).}
+
+\p{Two concrete refinement-commutation laws hold in Grip:}
+
+\ol{
+  \li{\strong{Finite Gaussian coarse-graining commutes with evaluation.} In the
+  setting of \ref{grip-004O}, for any nested sequence of site partitions
+  #{\mathcal{B}_0, \dots, \mathcal{B}_r} starting from the singleton partition
+  #{\mathcal{B}_0} whose block sizes are units in #{k^{\times}}, and any
+  Circuits precision box #{Q} whose incremental fluctuation blocks on
+  #{\grip/im(\Delta P_j)} are successively invertible (equivalently, the leading
+  interior block on #{\bigoplus_{\ell=1}^j \grip/im(\Delta P_\ell)} is
+  invertible for every #{1 \le j \le r}; in particular #{Q > 0} over
+  #{\mathbb{R}}), sequential closing along the refinement tower produces the
+  exact same coarse precision box #{S_r} and running scalar product as
+  single-step closing of #{Y_{\mathcal{B}_r}}.}
+  \li{\strong{Surface subdivision invariance in 2D gauge theory.} On a
+  connected closed orientable surface #{\Sigma_g} of genus #{g} partitioned
+  into #{P} polygonal plaquettes of areas #{t_1, \dots, t_P > 0} summing to
+  #{a}, both the 2D finite-group Strands partition function weighted by a
+  normalized convolution semigroup of class functions #{(f_t)_{t > 0}}
+  (satisfying #{f_{t_1} * f_{t_2} = f_{t_1 + t_2}}, equivalently
+  ##{
+    \frac{c_\rho(t_1)}{\dim_k V_\rho} \cdot \frac{c_\rho(t_2)}{\dim_k V_\rho}
+    = \frac{c_\rho(t_1 + t_2)}{\dim_k V_\rho}
+    \qquad (\rho \in \widehat{G})
+  }
+  on character coefficients) and the 2D compact Yang-Mills heat-kernel
+  partition function
+  #{Z = \sum_{\rho \in \widehat{G}} (\dim \rho)^{2 - 2g} e^{-a c_2(\rho) / 2}}
+  (\ref{grip-0049}) depend only on #{g} and the total area #{a > 0},
+  independently of the cellular subdivision.}
+}
+
+\p{\strong{Open problem.} Constructing a uniform functorial refinement and
+coarse-graining theory across all 4 Grip families (with explicit running-scalar
+cocycle laws for non-Gaussian interactions and general Pairings graphs), and
+proving convergence of refined lattice evaluations to continuum Radon Gaussian
+(\ref{grip-004W}) or interacting quantum-field evaluations in general dimension,
+remain open.}
+
+\proof{
+  \p{Part (1) is proved in \ref{grip-004O} (3) by induction on the telescoping
+  fluctuation splitting using associativity of wire closing (\ref{grip-004H}).
+  For the finite-group half of (2), applying the exact R1, R2, and R3
+  surface reduction of \ref{grip-003Y} with plaquette-dependent class weights
+  #{f_{t_1}, \dots, f_{t_P}} multiplies the per-plaquette normalized characters
+  #{c_\rho(t_p) / \dim_k V_\rho} across the #{P} faces, yielding}
+
+  ##{
+    Z_{\Sigma_g}(\{f_{t_p}\})
+    = \sum_{\rho \in \widehat{G}} (\dim_k V_\rho)^{2 - 2g}
+      \prod_{p=1}^P \frac{c_\rho(t_p)}{\dim_k V_\rho}
+    = \sum_{\rho \in \widehat{G}} (\dim_k V_\rho)^{2 - 2g}
+      \frac{c_\rho(a)}{\dim_k V_\rho},
+  }
+
+  \p{which depends only on #{g} and #{a = \sum_{p=1}^P t_p}. The compact
+  connected Lie group half of (2) is proved in \ref{grip-0049} using
+  heat-kernel multiplicativity
+  ##{
+    e^{-t_1 c_2(\rho) / 2} e^{-t_2 c_2(\rho) / 2}
+    = e^{-(t_1 + t_2) c_2(\rho) / 2}
+  }
+  and Fubini's theorem.}
+}
