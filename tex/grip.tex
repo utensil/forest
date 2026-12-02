@@ -32,6 +32,8 @@
 %   \gripswap{<row 1>}{<row 2>}{<product 1>}{<product 2>}
 %   \gripprod{<scalar product>}
 %   \griproadmap
+%   \gripzxgen, \gripzxfuse, \gripzxcolor, \gripzxcnotbell
+%   \gripcircuitsgen
 \ifcsname grip@loaded\endcsname\expandafter\endinput\fi
 \expandafter\gdef\csname grip@loaded\endcsname{}
 
@@ -571,4 +573,180 @@
   \else
     \usebox{\grip@roadmapbox}%
   \fi}
+
+% ---- helper to keep wide visual-legend figures inside \linewidth ----
+\newsavebox{\grip@fitbox}
+\newcommand\gripfit[1]{%
+  \begin{lrbox}{\grip@fitbox}#1\end{lrbox}%
+  \ifdim\wd\grip@fitbox>\linewidth
+    \resizebox{\linewidth}{!}{\usebox{\grip@fitbox}}%
+  \else
+    \usebox{\grip@fitbox}%
+  \fi}
+
+% ---- survey ZX-calculus visual pilot (engine-agnostic) ----
+\tikzset{
+  grip zx wire/.style={line width=0.8pt, draw=black},
+  grip zx z/.style={circle, draw=green!55!black, fill=green!22, line width=0.8pt,
+                    minimum size=5.2mm, inner sep=1pt, font=\scriptsize},
+  grip zx x/.style={circle, draw=red!65!black, fill=red!22, line width=0.8pt,
+                    minimum size=5.2mm, inner sep=1pt, font=\scriptsize},
+  grip zx h/.style={rectangle, draw=orange!75!black, fill=yellow!35, line width=0.8pt,
+                    minimum size=4.4mm, inner sep=1.4pt, font=\scriptsize},
+}
+
+\newcommand\gripzxgen{\gripfit{%
+  \begin{tikzpicture}[baseline=(c.base)]
+    \coordinate (c) at (0,0);
+    % Z-spider
+    \node[grip zx z] (z) at (0,0) {$\alpha$};
+    \draw[grip zx wire] (-0.42,0.62) .. controls (-0.42,0.32) .. (z);
+    \draw[grip zx wire] ( 0.42,0.62) .. controls ( 0.42,0.32) .. (z);
+    \node[font=\tiny] at (0, 0.50) {$\cdots$};
+    \draw[grip zx wire] (z) .. controls (-0.42,-0.32) .. (-0.42,-0.62);
+    \draw[grip zx wire] (z) .. controls ( 0.42,-0.32) .. ( 0.42,-0.62);
+    \node[font=\tiny] at (0,-0.50) {$\cdots$};
+    \node[font=\scriptsize, anchor=north] at (0,-0.68) {$Z^m_r(\alpha)$ (computational)};
+
+    % X-spider
+    \begin{scope}[xshift=3.8cm]
+      \node[grip zx x] (x) at (0,0) {$\beta$};
+      \draw[grip zx wire] (-0.42,0.62) .. controls (-0.42,0.32) .. (x);
+      \draw[grip zx wire] ( 0.42,0.62) .. controls ( 0.42,0.32) .. (x);
+      \node[font=\tiny] at (0, 0.50) {$\cdots$};
+      \draw[grip zx wire] (x) .. controls (-0.42,-0.32) .. (-0.42,-0.62);
+      \draw[grip zx wire] (x) .. controls ( 0.42,-0.32) .. ( 0.42,-0.62);
+      \node[font=\tiny] at (0,-0.50) {$\cdots$};
+      \node[font=\scriptsize, anchor=north] at (0,-0.68) {$X^m_r(\beta)$ (Hadamard)};
+    \end{scope}
+
+    % Hadamard box
+    \begin{scope}[xshift=7.3cm]
+      \node[grip zx h] (h) at (0,0) {$H$};
+      \draw[grip zx wire] (0,0.62) -- (h) -- (0,-0.62);
+      \node[font=\scriptsize, anchor=north] at (0,-0.68) {Hadamard box $H$};
+    \end{scope}
+  \end{tikzpicture}}}
+
+\newcommand\gripzxfuse{\gripfit{%
+  \begin{tikzpicture}[baseline=(mid.base)]
+    \coordinate (mid) at (0,0);
+    \begin{scope}
+      \node[grip zx z] (a) at (-0.32, 0.24) {$\alpha$};
+      \node[grip zx z] (b) at ( 0.32,-0.24) {$\beta$};
+      \begin{scope}[on background layer]
+        \node[grip halo, fit=(a)(b)] {};
+      \end{scope}
+      \draw[grip zx wire] (-0.65,0.80) -- (a);
+      \draw[grip zx wire] ( 0.00,0.80) -- (a);
+      \draw[grip zx wire] ( 0.65,0.80) -- (b);
+      \draw[grip zx wire] (a) -- (b);
+      \draw[grip zx wire] (a) -- (-0.50,-0.80);
+      \draw[grip zx wire] (b) -- ( 0.50,-0.80);
+    \end{scope}
+    \node at (1.75, 0) {$\gripeq{fuse}{1}$};
+    \begin{scope}[xshift=3.5cm]
+      \node[grip zx z, minimum size=6.8mm] (ab) at (0,0) {$\alpha{+}\beta$};
+      \draw[grip zx wire] (-0.60,0.80) -- (ab);
+      \draw[grip zx wire] ( 0.00,0.80) -- (ab);
+      \draw[grip zx wire] ( 0.60,0.80) -- (ab);
+      \draw[grip zx wire] (ab) -- (-0.50,-0.80);
+      \draw[grip zx wire] (ab) -- ( 0.50,-0.80);
+    \end{scope}
+  \end{tikzpicture}}}
+
+\newcommand\gripzxcolor{\gripfit{%
+  \begin{tikzpicture}[baseline=(mid.base)]
+    \coordinate (mid) at (0,0);
+    \begin{scope}
+      \node[grip zx z] (z) at (0,0) {$\alpha$};
+      \node[grip zx h] (h1) at (-0.40, 0.50) {$H$};
+      \node[grip zx h] (h2) at ( 0.40, 0.50) {$H$};
+      \node[grip zx h] (h3) at ( 0.00,-0.52) {$H$};
+      \begin{scope}[on background layer]
+        \node[grip halo, fit=(z)(h1)(h2)(h3)] {};
+      \end{scope}
+      \draw[grip zx wire] (-0.40,0.92) -- (h1) -- (z);
+      \draw[grip zx wire] ( 0.40,0.92) -- (h2) -- (z);
+      \draw[grip zx wire] (z) -- (h3) -- (0,-0.92);
+    \end{scope}
+    \node at (1.75, 0) {$\gripeq{color}{1}$};
+    \begin{scope}[xshift=3.4cm]
+      \node[grip zx x] (x) at (0,0) {$\alpha$};
+      \draw[grip zx wire] (-0.40,0.92) -- (x);
+      \draw[grip zx wire] ( 0.40,0.92) -- (x);
+      \draw[grip zx wire] (x) -- (0,-0.92);
+    \end{scope}
+  \end{tikzpicture}}}
+
+\newcommand\gripzxcnotbell{\gripfit{%
+  \begin{tikzpicture}[baseline=(mid.base)]
+    \coordinate (mid) at (0,0);
+    % Step 0: (|+> \otimes |0>) into CNOT with scalar sqrt(2)/2 = 1/sqrt(2)
+    \begin{scope}
+      \node[grip zx z] (s1) at (-0.48, 0.55) {$0$};
+      \node[grip zx x] (s2) at ( 0.48, 0.55) {$0$};
+      \node[grip zx z] (c1) at (-0.48,-0.08) {$0$};
+      \node[grip zx x] (t1) at ( 0.48,-0.08) {$0$};
+      \begin{scope}[on background layer]
+        \node[grip halo, fit=(s1)(c1)] {};
+      \end{scope}
+      \draw[grip zx wire] (s1) -- (c1) -- (-0.48,-0.78);
+      \draw[grip zx wire] (s2) -- (t1) -- ( 0.48,-0.78);
+      \draw[grip zx wire] (c1) -- (t1);
+    \end{scope}
+    \node at (1.65, 0) {$\gripeq{fuse}{1}$};
+    % Step 1: Z spiders fused
+    \begin{scope}[xshift=3.3cm]
+      \node[grip zx z] (c2) at (-0.48, 0.12) {$0$};
+      \node[grip zx x] (s3) at ( 0.48, 0.55) {$0$};
+      \node[grip zx x] (t2) at ( 0.48,-0.08) {$0$};
+      \begin{scope}[on background layer]
+        \node[grip halo, fit=(s3)(t2)] {};
+      \end{scope}
+      \draw[grip zx wire] (c2) -- (-0.48,-0.78);
+      \draw[grip zx wire] (c2) -- (t2);
+      \draw[grip zx wire] (s3) -- (t2) -- ( 0.48,-0.78);
+    \end{scope}
+    \node at (4.95, 0) {$\gripeq{fuse}{1}$};
+    % Step 2: X spiders fused -> bare Z^0_2(0) Bell cup
+    \begin{scope}[xshift=6.5cm]
+      \node[grip zx z] (b0) at (0, 0.18) {$0$};
+      \draw[grip zx wire] (b0) .. controls (-0.45,0.02) .. (-0.45,-0.78);
+      \draw[grip zx wire] (b0) .. controls ( 0.45,0.02) .. ( 0.45,-0.78);
+    \end{scope}
+    \node[anchor=west] at (7.15, 0) {\mbox{\small$\bigl[\text{total scalar: }\tfrac{1}{\sqrt{2}}\bigr]$}};
+  \end{tikzpicture}}}
+
+% ---- Circuits 4-element visual legend ----
+\newcommand\gripcircuitsgen{\gripfit{%
+  \begin{tabular}{cccc}
+    \begin{gripframe}{rows=2}
+      \pic{grip wire={id=w1, parity=even, label=X}};
+      \pic{grip wire={id=w2, parity=even, label=Y}};
+      \pic{grip cbox={id=q, from=w1, to=w2, row=1.5, role=prec, label=Q}};
+    \end{gripframe}
+    &
+    \begin{gripframe}{rows=2}
+      \pic{grip wire={id=c1, parity=even, label=X, start=2}};
+      \pic{grip wire={id=cm, parity=even, label=X, end=1}};
+      \pic{grip wire={id=c2, parity=even, label=X, start=2}};
+      \pic{grip spider={id=sp1, from=c1, to=c2, row=1.5, style=copy, dir=ysplit}};
+    \end{gripframe}
+    &
+    \begin{gripframe}{rows=2}
+      \pic{grip wire={id=a1, parity=even, label=X, end=1}};
+      \pic{grip wire={id=am, parity=even, label=X, start=2}};
+      \pic{grip wire={id=a2, parity=even, label=X, end=1}};
+      \pic{grip spider={id=sp2, from=a1, to=a2, row=1.5, style=add, dir=ymerge}};
+    \end{gripframe}
+    &
+    \begin{gripframe}{rows=2}
+      \pic{grip wire={id=x1, parity=even, label=X}};
+      \pic{grip wire={id=y1, parity=even, label=Y, close=2}};
+      \pic{grip cbox={id=qc, from=x1, to=y1, row=1, role=prec, label=Q}};
+    \end{gripframe}
+    \\[-1pt]
+    {\scriptsize Precision box $Q$} & {\scriptsize Copy spider ($\bullet$)} & {\scriptsize Add spider ($\circ$)} & {\scriptsize Capped wire $Y$}
+  \end{tabular}}}
 \makeatother

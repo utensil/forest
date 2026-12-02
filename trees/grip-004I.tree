@@ -5,38 +5,54 @@
 \tag{grip}
 \taxon{Notation}
 \title{Closing internal wires}
-\date{2026-12-01}
+\date{2026-12-02}
 
 \p{By \ref{grip-004E}, \ref{grip-004G}, and \ref{grip-004H}, closing an
-internal wire #{Y} of a precision box #{Q} on #{X \oplus Y} is governed by 3
-rules, each requiring invertibility of the closed interior block #{C} (and
-#{C > 0} in the real-analytic model):}
+internal wire #{Y} of a precision box #{Q} on #{X \oplus Y} is governed by
+three rules, each requiring invertibility of the closed interior block #{C}
+(and #{C > 0} in the real-analytic model):}
 
-\ul{
+\ol{
   \li{\strong{C2 (close).} Removing a capped wire #{Y} replaces #{Q} by its
   Schur box #{S = A - B C^{-1} B^*} and emits the running scalar
   #{(\operatorname{rank}_k Y, \det C) \in \mathbb{N} \times k^{\times}} (or
-  #{c_C = (2\pi)^{q/2} (\det C)^{-1/2}} over #{\mathbb{R}}):}
-}
+  #{c_C = (2\pi)^{q/2} (\det C)^{-1/2}} over #{\mathbb{R}}), proved in
+  \ref{grip-004E}:
+  \grip/fig{
+    \let\w/x{\grip/even{wx}{X}}
+    \let\w/y{\grip/closed{\grip/even{wy}{Y}}{2}}
+    \let\b/q{\grip/precbox{bq}{wx}{wy}{1}{Q}}
+    \let\w/xR{\grip/even{wxR}{X}}
+    \let\b/s{\grip/precbox{bs}{wxR}{wxR}{1.5}{S}}
+    \let\fr/lhs{\grip/frame/rows{2}{\w/x#draw\w/y#draw\b/q#draw}}
+    \let\st/c{\grip/rewrite{\fr/lhs}{C2}{(\operatorname{rank} Y, \det C)}{bq,wy}{\w/xR#draw\b/s#draw}}
+    \st/c#draw
+  }}
 
-\grip/fig{
-  \let\w/x{\grip/even{wx}{X}}
-  \let\w/y{\grip/closed{\grip/even{wy}{Y}}{2}}
-  \let\b/q{\grip/precbox{bq}{wx}{wy}{1}{Q}}
-  \let\w/xR{\grip/even{wxR}{X}}
-  \let\b/s{\grip/precbox{bs}{wxR}{wxR}{1.5}{S}}
-  \let\fr/lhs{\grip/frame/rows{2}{\w/x#draw\w/y#draw\b/q#draw}}
-  \let\st/c{\grip/rewrite{\fr/lhs}{C2}{(\operatorname{rank} Y, \det C)}{bq,wy}{\w/xR#draw\b/s#draw}}
-  \st/c#draw
-}
-
-\ul{
-  \li{\strong{C3 (series and star-mesh).} Closing the central node of a star
-  or series resistor network applies C2 with running scalar
-  #{(1, \sum_i g_i)} (\ref{grip-004G}).}
-  \li{\strong{C4 (associativity).} Closing multiple internal wires in any
-  order produces the same Schur box and the same product of running scalars
-  (\ref{grip-004H}).}
+  \li{\strong{C3 (series and star-mesh) and C4 (associativity).} Closing the
+  central node of a star or series resistor network applies C2 with running
+  scalar #{(1, \sum_i g_i)} (\ref{grip-004G}). Closing multiple internal wires
+  in any order produces the same final Schur box and the same product of
+  running scalars (proved in \ref{grip-004H}); for two rank-one internal wires
+  #{Y_1, Y_2} (#{\operatorname{rank}_k Y_1 = \operatorname{rank}_k Y_2 = 1})
+  with successive invertible #{1 \times 1} pivots #{d_2, d_1 \in k^{\times}},
+  the running scalars multiply to #{(2, d_1 d_2)} with #{d_1 d_2 = \det C_{12}}:
+  \grip/fig{
+    \let\w/0{\grip/even{w0}{X}}
+    \let\w/1{\grip/closed{\grip/even{w1}{Y_1}}{2}}
+    \let\w/2{\grip/closed{\grip/even{w2}{Y_2}}{2}}
+    \let\b/0{\grip/precbox{q0}{w0}{w2}{1}{Q}}
+    \let\fr/0{\grip/frame/rows{2}{\w/0#draw\w/1#draw\w/2#draw\b/0#draw}}
+    \let\u/0{\grip/even{u0}{X}}
+    \let\u/1{\grip/closed{\grip/even{u1}{Y_1}}{2}}
+    \let\b/1{\grip/precbox{q1}{u0}{u1}{1}{S_1}}
+    \let\st/1{\grip/rewrite{\fr/0}{C2}{(1, d_2)}{q0,w2}{\u/0#draw\u/1#draw\b/1#draw}}
+    \let\v/0{\grip/even{v0}{X}}
+    \let\b/2{\grip/precbox{q2}{v0}{v0}{1.5}{S_2}}
+    \let\st/2{\grip/rewrite{\st/1#target}{C2}{(1, d_1)}{q1,u1}{\v/0#draw\b/2#draw}}
+    \let\ch/all{\grip/chain/prod{\st/1}{\st/2}{(2, d_1 d_2)}}
+    \ch/all#draw
+  }}
 }
 
 \p{\strong{Formula translation (4-rung unit ladder with running scalar).}
@@ -44,4 +60,5 @@ Closing the interior nodes of the 4-rung unit ladder of \ref{grip-0014}
 step by step via C3 and C4 yields both the effective boundary conductance
 #{g_{\mathrm{eff}} = 21 / 34} and the exact product of eliminated node pivots
 #{2 \cdot (5 / 2) \cdot (13 / 5) \cdot (34 / 13) = 34} as the running scalar
-determinant #{\det L_{II} = 34}.}
+determinant #{\det L_{II} = 34} (computed in \ref{grip-0014} via \ref{grip-004G}
+and \ref{grip-004H}; see also the 4-node Kron reduction in \ref{grip-004J}).}
