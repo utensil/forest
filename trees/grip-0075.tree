@@ -1,0 +1,50 @@
+\import{grip-macros}
+\import{grip-0002}
+\meta{agent-authored}{true}
+\tag{math}
+\tag{grip}
+\taxon{Notation}
+\title{Circuits spider rules}
+\date{2026-12-02}
+
+\p{The filled copy spiders and open add spiders of \ref{grip-004D} obey the
+special commutative Frobenius and bimonoid equations on even Circuits wires
+(proved in \ref{grip-003K}):}
+
+\ol{
+  \li{\strong{C1a (spider fusion).} Adjacent copy spiders (and symmetrically
+  adjacent add spiders) on Circuits wires fuse into a single spider with running
+  scalar #{1} (proved in \ref{grip-003K}):
+  \grip/fig{
+    \let\w/x{\grip/even{x}{X}}
+    \let\w/y{\grip/wire/span{\grip/even{y}{X}}{1.5}{}}
+    \let\w/z{\grip/wire/span{\grip/even{z}{X}}{2.5}{}}
+    \let\s/1{\grip/copy{s1}{x}{y}{1}{split}}
+    \let\s/2{\grip/copy{s2}{y}{z}{2}{split}}
+    \let\fr/lhs{\grip/frame/rows{2}{\w/x#draw\w/y#draw\w/z#draw\s/1#draw\s/2#draw}}
+    \let\w/xR{\grip/wire/span{\grip/even{xR}{X}}{2}{}}
+    \let\w/yR{\grip/even{yR}{X}}
+    \let\w/zR{\grip/wire/span{\grip/even{zR}{X}}{2}{}}
+    \let\s/3{\grip/copy{s3}{xR}{zR}{1.5}{ysplit}}
+    \let\st/c{\grip/rewrite{\fr/lhs}{C1}{1}{s1,s2}{\w/xR#draw\w/yR#draw\w/zR#draw\s/3#draw}}
+    \st/c#draw
+  }}
+
+  \li{\strong{C1b (copy–add doubling).} Stacking a copy spider directly above
+  an add spider on a Circuits wire #{X} evaluates to
+  #{\nabla_X \circ \Delta_X = 2\,\grip/id_X}, represented as the
+  multiplication-by-#{2} box with running scalar #{1} over any commutative
+  unital ring #{k} (proved in \ref{grip-003K}):
+  \grip/fig{
+    \let\w/l{\grip/wire/span{\grip/even{wl}{}}{1.5}{1.5}}
+    \let\w/m{\grip/wire/skip{\grip/even{wm}{X}}{1,2}}
+    \let\w/r{\grip/wire/span{\grip/even{wr}{}}{1.5}{1.5}}
+    \let\s/cp{\grip/copy{cp}{wl}{wr}{1}{ysplit}}
+    \let\s/ad{\grip/add{ad}{wl}{wr}{2}{ymerge}}
+    \let\w/o{\grip/even{wo}{X}}
+    \let\b/two{\grip/box{btwo}{wo}{wo}{1.5}{2}}
+    \let\fr/lhs{\grip/frame/rows{2}{\w/l#draw\w/m#draw\w/r#draw\s/cp#draw\s/ad#draw}}
+    \let\st/d{\grip/rewrite{\fr/lhs}{C1}{1}{cp,ad}{\w/o#draw\b/two#draw}}
+    \st/d#draw
+  }}
+}
