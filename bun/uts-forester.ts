@@ -203,29 +203,54 @@ document.addEventListener('DOMContentLoaded', () => {
     const langblock_toggle = document.getElementById('langblock-toggle')
     if (langblock_toggle) langblock_toggle.onclick = togglelang
 
+    // Pre-index TOC entries once to avoid repeated querySelector scans during scroll.
+    const tocEntriesById = new Map<string, HTMLElement>()
+    const tocLeafById = new Map<string, boolean>()
+    for (const el of document.querySelectorAll<HTMLElement>(
+        'nav#toc [data-target^="#"]',
+    )) {
+        const target = el.getAttribute('data-target')
+        if (!target) continue
+        const id = target.slice(1)
+        if (!tocEntriesById.has(id)) {
+            tocEntriesById.set(id, el)
+            tocLeafById.set(id, !el.parentElement?.querySelector('ul li'))
+        }
+    }
+
+    let pendingTocScrollTarget: HTMLElement | null = null
+    let tocScrollRaf = 0
+    const scheduleTocScroll = (target: HTMLElement) => {
+        pendingTocScrollTarget = target
+        if (tocScrollRaf) return
+        tocScrollRaf = requestAnimationFrame(() => {
+            tocScrollRaf = 0
+            if (pendingTocScrollTarget) {
+                pendingTocScrollTarget.scrollIntoView({ block: 'center' })
+                pendingTocScrollTarget = null
+            }
+        })
+    }
+
     const content_out_of_sight_observer = new IntersectionObserver(
         (entries) => {
             for (const entry of entries) {
                 const details = entry.target.querySelector(
                     'section > details[id]',
                 )
-                const id = details.getAttribute('id')
-                // console.log(entry);
+                const id = details?.getAttribute('id')
+                if (!id) continue
 
-                const toc_entry = document.querySelector(
-                    `nav#toc [data-target="#${id}"]`,
-                )
+                const toc_entry = tocEntriesById.get(id)
 
-                if (
-                    !entry.isIntersecting &&
-                    toc_entry &&
-                    !toc_entry.parentElement.querySelector('ul li')
-                ) {
-                    // console.log("Scrolling out of view", entry.target, entry.intersectionRatio, entry.isIntersecting, entry);
-                    const toc_container = toc_entry
-                        .closest('li')
-                        .parentElement.closest('li')
-                    if (toc_container) toc_container.classList.remove('active')
+                if (!entry.isIntersecting) {
+                    if (toc_entry && tocLeafById.get(id)) {
+                        const toc_container = toc_entry
+                            .closest('li')
+                            ?.parentElement?.closest('li')
+                        if (toc_container)
+                            toc_container.classList.remove('active')
+                    }
                     content_out_of_sight_observer.unobserve(entry.target)
                 }
             }
@@ -234,70 +259,45 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const toc_out_of_sight_observer = new IntersectionObserver((entries) => {
         for (const entry of entries) {
-            // console.log(entry);
             toc_out_of_sight_observer.unobserve(entry.target)
-            if (!entry.isIntersecting) {
-                // console.log("Scrolling into view", entry.target);
-                entry.target.scrollIntoView({ block: 'center' })
+            if (!entry.isIntersecting && entry.target instanceof HTMLElement) {
+                scheduleTocScroll(entry.target)
             }
         }
     })
 
     const observer = new IntersectionObserver((entries) => {
         for (const entry of entries) {
-            // console.log(entry);
             const id = entry.target.getAttribute('id')
-            if (entry.intersectionRatio > 0) {
-                // handle only leaf sections
-                // if(entry.target.querySelector(`section`)) {
-                //     return;
-                // }
-                const toc_entry = document.querySelector(
-                    `nav#toc [data-target="#${id}"]`,
-                )
+            if (!id) continue
+            const toc_entry = tocEntriesById.get(id)
+            if (!toc_entry || !tocLeafById.get(id)) continue
 
-                if (
-                    toc_entry &&
-                    !toc_entry.parentElement.querySelector('ul li')
-                ) {
-                    const toc_container = toc_entry
-                        .closest('li')
-                        .parentElement.closest('li')
-                    if (toc_container) toc_container.classList.add('active')
-                    toc_out_of_sight_observer.observe(toc_entry)
-                }
-                // else {
-                //     target_element = document.querySelector(`#${id} h1`);
-                //     console.warn("Not found", target_element.textContent);
-                // }
+            if (entry.intersectionRatio > 0) {
+                const toc_container = toc_entry
+                    .closest('li')
+                    ?.parentElement?.closest('li')
+                if (toc_container) toc_container.classList.add('active')
+                toc_out_of_sight_observer.observe(toc_entry)
             } else {
-                // handle only leaf sections
-                // if(entry.target.querySelector(`section`)) {
-                //     return;
-                // }
-                const toc_entry = document.querySelector(
-                    `nav#toc [data-target="#${id}"]`,
-                )
-                if (
-                    toc_entry &&
-                    !toc_entry.parentElement.querySelector('ul li')
-                ) {
-                    // toc_entry.parentElement.parentElement.classList.remove('active');
-                    content_out_of_sight_observer.observe(
-                        entry.target
-                            .closest('details')
-                            .parentElement.closest('details'),
-                    )
+                const parentDetails = entry.target
+                    .closest('details')
+                    ?.parentElement?.closest('details')
+                if (parentDetails) {
+                    content_out_of_sight_observer.observe(parentDetails)
                 }
             }
         }
     })
 
-    // Track all sections that have an `id` applied
+    // Track only leaf TOC sections that have an `id` applied
     for (const section of document.querySelectorAll(
         'article section > details[id]',
     )) {
-        observer.observe(section)
+        const id = section.getAttribute('id')
+        if (id && tocLeafById.get(id)) {
+            observer.observe(section)
+        }
     }
 })
 
