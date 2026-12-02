@@ -1,0 +1,67 @@
+\import{grip-macros}
+\import{grip-0002}
+\meta{agent-authored}{true}
+\tag{math}
+\tag{grip}
+\taxon{Notation}
+\title{String-diagram elements: wires, boxes, crossings, and turn-backs}
+\date{2026-12-02}
+
+\p{In a [symmetric monoidal](grip-0008) or [compact closed category](grip-0009),
+diagrams read top to bottom from inputs to outputs. Every string diagram is
+built from 4 visual elements whose local rewrite rules follow in
+\ref{grip-0078}:}
+
+\ol{
+  \li{A \strong{wire} denotes an object #{V}, and a \strong{box} denotes a
+  morphism #{f : V \to W} entering at the top and exiting at the bottom:
+  \grip/fig{
+    \let\w/v{\grip/wire/bot{\grip/even{wv}{V}}{W}}
+    \let\b/f{\grip/box{bf}{wv}{wv}{1.5}{f}}
+    \let\fr/b{\grip/frame/rows{2}{\w/v#draw\b/f#draw}}
+    \fr/b#draw
+  }}
+
+  \li{\strong{Sequential composition} #{g \circ f} stacks boxes vertically along
+  a wire, while \strong{monoidal product} #{f \otimes h} places boxes side by
+  side (the unit object #{I} is drawn as empty space):
+  \grip/fig{
+    \let\w/a{\grip/wire/bot{\grip/even{wa}{V}}{U}}
+    \let\b/f{\grip/box{bf}{wa}{wa}{1}{f}}
+    \let\b/g{\grip/box{bg}{wa}{wa}{2}{g}}
+    \let\fr/seq{\grip/frame/rows{2}{\w/a#draw\b/f#draw\b/g#draw}}
+    \let\w/l{\grip/wire/bot{\grip/even{wl}{V}}{W}}
+    \let\w/r{\grip/wire/bot{\grip/even{wr}{X}}{Y}}
+    \let\b/fl{\grip/box{bfl}{wl}{wl}{1.5}{f}}
+    \let\b/hr{\grip/box{bhr}{wr}{wr}{1.5}{h}}
+    \let\fr/par{\grip/frame/rows{2}{\w/l#draw\w/r#draw\b/fl#draw\b/hr#draw}}
+    \fr/seq#draw \qquad\qquad \fr/par#draw
+  }}
+
+  \li{A \strong{symmetry crossing} denotes #{\grip/swap_{V,W} : V \otimes W \to W \otimes V}
+  without over-or-under braiding data:
+  \grip/fig{
+    \let\w/l{\grip/wire/skip{\grip/wire/bot{\grip/even{wl}{V}}{W}}{1.5}}
+    \let\w/r{\grip/wire/skip{\grip/wire/bot{\grip/even{wr}{W}}{V}}{1.5}}
+    \let\c/x{\grip/cross{cx}{wl}{wr}{1.5}{even}{even}}
+    \let\fr/x{\grip/frame/rows{2}{\w/l#draw\w/r#draw\c/x#draw}}
+    \fr/x#draw
+  }}
+
+  \li{On a dualizable object #{V} with [dual object](grip-0009) #{V^*},
+  \strong{coevaluation} #{\grip/coev_V : I \to V \otimes V^*} appears top to
+  bottom as an upper arch creating two wires, and \strong{evaluation}
+  #{\grip/ev_V : V^* \otimes V \to I} appears as a lower turn-back closing two
+  wires:
+  \grip/fig{
+    \let\w/1{\grip/wire/span{\grip/even{w1}{V}}{1.5}{}}
+    \let\w/2{\grip/wire/span{\grip/even{w2}{V^*}}{1.5}{}}
+    \let\c/a{\grip/caparch{ca}{w1}{w2}{1}{even}}
+    \let\fr/coev{\grip/frame/rows{2}{\w/1#draw\w/2#draw\c/a#draw}}
+    \let\u/1{\grip/wire/span{\grip/even{u1}{V^*}}{}{1.5}}
+    \let\u/2{\grip/wire/span{\grip/even{u2}{V}}{}{1.5}}
+    \let\c/u{\grip/cup{cu}{u1}{u2}{2}{even}}
+    \let\fr/ev{\grip/frame/rows{2}{\u/1#draw\u/2#draw\c/u#draw}}
+    \fr/coev#draw \qquad\qquad \fr/ev#draw
+  }}
+}

@@ -1,0 +1,89 @@
+\import{grip-macros}
+\import{grip-0002}
+\meta{agent-authored}{true}
+\tag{math}
+\tag{grip}
+\taxon{Notation}
+\title{Markov-category rules: normalization, determinism, disintegration, and independence}
+\date{2026-12-02}
+
+\p{By the [Markov category](grip-001A) and [conditional](grip-001B) axioms
+(verified for finite stochastic matrices in \ref{grip-001D} and \ref{grip-001E}),
+the elements of \ref{grip-007G} obey 4 graphical rules (every Markov morphism
+preserves total mass, so all rewrite rules carry scalar #{1}):}
+
+\ol{
+  \li{\strong{Normalization (naturality of discard).} Discarding the output of
+  any stochastic kernel #{f : X \to Y} reduces to discarding the input,
+  #{\mathrm{del}_Y \circ f = \mathrm{del}_X}:
+  \grip/fig{
+    \let\w/x{\grip/closed{\grip/even{wx}{X}}{2.2}}
+    \let\b/f{\grip/kernbox{bf}{wx}{wx}{1}{f}}
+    \let\fr/lhs{\grip/frame/rows{2}{\w/x#draw\b/f#draw}}
+    \let\u/x{\grip/closed{\grip/even{ux}{X}}{1.5}}
+    \let\st/n{\grip/rewrite{\fr/lhs}{norm}{1}{bf,wx}{\u/x#draw}}
+    \st/n#draw
+  }}
+
+  \li{\strong{Determinism.} A morphism #{f : X \to Y} is
+  [deterministic](grip-001A) if and only if it commutes with copying,
+  #{\mathrm{copy}_Y \circ f = (f \otimes f) \circ \mathrm{copy}_X}:
+  \grip/fig{
+    \let\w/l{\grip/wire/span{\grip/even{wl}{Y}}{2.5}{}}
+    \let\w/m{\grip/wire/span{\grip/even{wm}{X}}{}{1.5}}
+    \let\w/r{\grip/wire/span{\grip/even{wr}{Y}}{2.5}{}}
+    \let\b/f{\grip/kernbox{bf}{wm}{wm}{1}{f}}
+    \let\s/c{\grip/copy{sc}{wl}{wr}{2}{ysplit}}
+    \let\fr/lhs{\grip/frame/rows{2}{\w/l#draw\w/m#draw\w/r#draw\b/f#draw\s/c#draw}}
+    \let\u/l{\grip/wire/span{\grip/even{ul}{Y}}{1.5}{}}
+    \let\u/m{\grip/wire/span{\grip/even{um}{X}}{}{0.5}}
+    \let\u/r{\grip/wire/span{\grip/even{ur}{Y}}{1.5}{}}
+    \let\s/c2{\grip/copy{sc2}{ul}{ur}{1}{ysplit}}
+    \let\b/fl{\grip/kernbox{bfl}{ul}{ul}{2}{f}}
+    \let\b/fr{\grip/kernbox{bfr}{ur}{ur}{2}{f}}
+    \let\st/d{\grip/rewrite{\fr/lhs}{det}{1}{bf,sc}{\u/l#draw\u/m#draw\u/r#draw\s/c2#draw\b/fl#draw\b/fr#draw}}
+    \st/d#draw
+  }}
+
+  \li{\strong{Disintegration.} A joint state #{p : I \to X \otimes Y} admits a
+  [disintegration](grip-001B) when it factors into its #{X}-marginal #{p_X}
+  copied into a conditional kernel #{c : X \to Y},
+  #{p = (\grip/id_X \otimes c) \circ \mathrm{copy}_X \circ p_X} (proved for
+  finite sets in \ref{grip-001E}):
+  \grip/fig{
+    \let\w/x{\grip/wire/span{\grip/even{wx}{X}}{1.5}{}}
+    \let\w/y{\grip/wire/span{\grip/even{wy}{Y}}{1.5}{}}
+    \let\b/p{\grip/box{bp}{wx}{wy}{1.5}{p}}
+    \let\fr/lhs{\grip/frame/rows{3}{\w/x#draw\w/y#draw\b/p#draw}}
+    \let\u/x{\grip/wire/span{\grip/even{ux}{X}}{1}{}}
+    \let\u/y{\grip/wire/span{\grip/even{uy}{Y}}{2.5}{}}
+    \let\b/px{\grip/box{bpx}{ux}{ux}{1}{p_X}}
+    \let\s/c{\grip/copy{sc}{ux}{uy}{2}{split}}
+    \let\b/c{\grip/kernbox{bc}{uy}{uy}{3}{c}}
+    \let\st/di{\grip/rewrite{\fr/lhs}{disint}{1}{bp}{\u/x#draw\u/y#draw\b/px#draw\s/c#draw\b/c#draw}}
+    \st/di#draw
+  }}
+
+  \li{\strong{Conditional independence (#{X \perp Z \mid Y}).} A tripartite
+  state #{p : I \to X \otimes Y \otimes Z} exhibits
+  [conditional independence](grip-001B) #{X \perp Z \mid Y} when it factors
+  through its #{Y}-marginal #{p_Y} copied into independent kernels
+  #{f : Y \to X} and #{g : Y \to Z}:
+  \grip/fig{
+    \let\w/x{\grip/wire/span{\grip/even{wx}{X}}{1.5}{}}
+    \let\w/y{\grip/wire/span{\grip/even{wy}{Y}}{1.5}{}}
+    \let\w/z{\grip/wire/span{\grip/even{wz}{Z}}{1.5}{}}
+    \let\b/p{\grip/box{bp}{wx}{wz}{1.5}{p}}
+    \let\fr/lhs{\grip/frame/rows{3}{\w/x#draw\w/y#draw\w/z#draw\b/p#draw}}
+    \let\u/x{\grip/wire/span{\grip/even{ux}{X}}{2.5}{}}
+    \let\u/y{\grip/wire/span{\grip/even{uy}{Y}}{1}{}}
+    \let\u/z{\grip/wire/span{\grip/even{uz}{Z}}{2.5}{}}
+    \let\b/py{\grip/box{bpy}{uy}{uy}{1}{p_Y}}
+    \let\s/l{\grip/copy{sl}{uy}{ux}{2}{split}}
+    \let\s/r{\grip/copy{sr}{uy}{uz}{2}{split}}
+    \let\b/f{\grip/kernbox{bf}{ux}{ux}{3}{f}}
+    \let\b/g{\grip/kernbox{bg}{uz}{uz}{3}{g}}
+    \let\st/ci{\grip/rewrite{\fr/lhs}{indep}{1}{bp}{\u/x#draw\u/y#draw\u/z#draw\b/py#draw\s/l#draw\s/r#draw\b/f#draw\b/g#draw}}
+    \st/ci#draw
+  }}
+}
