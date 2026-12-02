@@ -1,0 +1,45 @@
+\import{grip-macros}
+\import{grip-0002}
+\meta{agent-authored}{true}
+\tag{math}
+\tag{grip}
+\taxon{Notation}
+\title{Markov-category elements: kernels, copy dots, and discard caps}
+\date{2026-12-02}
+
+\p{In a [Markov category](grip-001A) (with [conditionals](grip-001B)), wires
+carry measurable or finite state spaces and diagrams read top to bottom from
+conditioning inputs to sampled outputs. Three visual elements generate the
+synthetic probability calculus whose rules follow in \ref{grip-007H}:}
+
+\ol{
+  \li{A \strong{stochastic kernel box} #{f : X \to Y} (drawn with a downward
+  output arrow) maps an input #{x \in X} to a probability distribution on #{Y}:
+  \grip/fig{
+    \let\w/x{\grip/wire/bot{\grip/even{wx}{X}}{Y}}
+    \let\b/f{\grip/kernbox{bf}{wx}{wx}{1.5}{f}}
+    \let\fr/k{\grip/frame/rows{2}{\w/x#draw\b/f#draw}}
+    \fr/k#draw
+  }}
+
+  \li{A filled [copy morphism](grip-001A) #{\mathrm{copy}_X : X \to X \otimes X}
+  duplicates a realized value on wire #{X} (so both downstream wires see the
+  same sample):
+  \grip/fig{
+    \let\w/l{\grip/wire/span{\grip/even{c1}{X}}{2}{}}
+    \let\w/m{\grip/wire/span{\grip/even{cm}{X}}{}{1}}
+    \let\w/r{\grip/wire/span{\grip/even{c2}{X}}{2}{}}
+    \let\s/c{\grip/copy{sp1}{c1}{c2}{1.5}{ysplit}}
+    \let\fr/c{\grip/frame/rows{2}{\w/l#draw\w/m#draw\w/r#draw\s/c#draw}}
+    \fr/c#draw
+  }}
+
+  \li{A terminal [delete morphism](grip-001A) #{\mathrm{del}_X : X \to I}
+  marginalizes (integrates or sums) out wire #{X} into the empty monoidal unit
+  #{I}:
+  \grip/fig{
+    \let\w/x{\grip/closed{\grip/even{wx}{X}}{1.5}}
+    \let\fr/d{\grip/frame/rows{2}{\w/x#draw}}
+    \fr/d#draw
+  }}
+}

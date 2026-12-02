@@ -1,0 +1,50 @@
+\import{grip-macros}
+\import{grip-0002}
+\meta{agent-authored}{true}
+\tag{math}
+\tag{grip}
+\taxon{Example}
+\title{Disintegrating a two-bit joint distribution}
+\date{2026-12-02}
+
+\p{\strong{Setting:} Finite stochastic matrices #{\mathsf{FinStoch}} on
+#{X = Y = \{0, 1\}} (general finite disintegration is proved in
+\ref{grip-001E}, and infinite-dimensional Gaussian disintegration follows in
+\ref{grip-001I}).}
+
+\p{Consider the joint probability state #{p : 1 \to X \times Y} with entries}
+
+##{
+  \begin{aligned}
+    p(0, 0) &= \frac{1}{2}, & p(0, 1) &= 0, \\
+    p(1, 0) &= \frac{1}{4}, & p(1, 1) &= \frac{1}{4}.
+  \end{aligned}
+}
+
+\p{Discarding #{Y} via #{\mathrm{del}_Y} sums each row to give the uniform
+#{X}-marginal #{p_X(0) = p_X(1) = \frac{1}{2}}. Dividing each row by
+#{p_X(x) > 0} defines the unique conditional kernel #{c : X \to Y}:}
+
+##{
+  \begin{aligned}
+    c(\cdot \mid 0) &= (1,\, 0), \\
+    c(\cdot \mid 1) &= \Bigl(\frac{1}{2},\, \frac{1}{2}\Bigr).
+  \end{aligned}
+}
+
+\p{Applying the disintegration rule of \ref{grip-007H} reproduces #{p} by
+sampling #{x \sim p_X}, copying #{x}, and feeding one copy into #{c}:}
+
+\grip/fig{
+  \let\w/x{\grip/wire/span{\grip/even{wx}{X}}{1.5}{}}
+  \let\w/y{\grip/wire/span{\grip/even{wy}{Y}}{1.5}{}}
+  \let\b/p{\grip/box{bp}{wx}{wy}{1.5}{p}}
+  \let\fr/lhs{\grip/frame/rows{3}{\w/x#draw\w/y#draw\b/p#draw}}
+  \let\u/x{\grip/wire/span{\grip/even{ux}{X}}{1}{}}
+  \let\u/y{\grip/wire/span{\grip/even{uy}{Y}}{2.5}{}}
+  \let\b/px{\grip/box{bpx}{ux}{ux}{1}{p_X}}
+  \let\s/c{\grip/copy{sc}{ux}{uy}{2}{split}}
+  \let\b/c{\grip/kernbox{bc}{uy}{uy}{3}{c}}
+  \let\st/di{\grip/rewrite{\fr/lhs}{disint}{1}{bp}{\u/x#draw\u/y#draw\b/px#draw\s/c#draw\b/c#draw}}
+  \st/di#draw
+}
