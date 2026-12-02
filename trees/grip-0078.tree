@@ -1,0 +1,53 @@
+\import{grip-macros}
+\import{grip-0002}
+\meta{agent-authored}{true}
+\tag{math}
+\tag{grip}
+\taxon{Notation}
+\title{String-diagram rules: interchange, snakes, and traces}
+\date{2026-12-02}
+
+\p{By \ref{grip-000B}, \ref{grip-000C}, and \ref{grip-000D}, manipulating the
+string-diagram elements of \ref{grip-0077} obeys three local graphical rewrite
+rules:}
+
+\ol{
+  \li{\strong{Interchange (sliding).} Boxes on independent parallel wires slide
+  freely past each other without changing the composite morphism (running
+  scalar #{1}, \ref{grip-000B}):
+  \grip/fig{
+    \let\w/l{\grip/wire/bot{\grip/even{wl}{V}}{W}}
+    \let\w/r{\grip/wire/bot{\grip/even{wr}{X}}{Y}}
+    \let\b/f{\grip/box{bf}{wl}{wl}{1}{f}}
+    \let\b/h{\grip/box{bh}{wr}{wr}{2}{h}}
+    \let\fr/lhs{\grip/frame/rows{2}{\w/l#draw\w/r#draw\b/f#draw\b/h#draw}}
+    \let\u/l{\grip/wire/bot{\grip/even{ul}{V}}{W}}
+    \let\u/r{\grip/wire/bot{\grip/even{ur}{X}}{Y}}
+    \let\b/f2{\grip/box{bf2}{ul}{ul}{2}{f}}
+    \let\b/h2{\grip/box{bh2}{ur}{ur}{1}{h}}
+    \let\st/i{\grip/rewrite{\fr/lhs}{slide}{1}{bf,bh}{\u/l#draw\u/r#draw\b/f2#draw\b/h2#draw}}
+    \st/i#draw
+  }}
+
+  \li{\strong{Snake straightening.} On a dualizable wire #{V}, an arch followed
+  by a turn-back straightens to the identity wire with running scalar #{1}
+  (proved in \ref{grip-000C}):
+  \grip/fig{
+    \let\w/a{\grip/wire/span{\grip/even{wa}{V}}{1.5}{}}
+    \let\w/b{\grip/wire/span{\grip/even{wb}{}}{1.5}{1.5}}
+    \let\w/c{\grip/wire/span{\grip/even{wc}{V}}{}{1.5}}
+    \let\c/cap{\grip/caparch{cap}{wa}{wb}{1}{even}}
+    \let\c/cup{\grip/cup{cup}{wb}{wc}{2}{even}}
+    \let\w/s{\grip/even{ws}{V}}
+    \let\fr/lhs{\grip/frame/rows{2}{\w/a#draw\w/b#draw\w/c#draw\c/cap#draw\c/cup#draw}}
+    \let\st/snk{\grip/rewrite{\fr/lhs}{snake}{1}{cap,cup}{\w/s#draw}}
+    \st/snk#draw
+  }}
+
+  \li{\strong{Trace loop.} Closing an endomorphism #{f : V \to V} with a
+  coevaluation arch and evaluation turn-back computes the categorical trace
+  #{\grip/tr(f)}; in particular, an empty loop on a finite free module #{V}
+  removes the loop and multiplies the running scalar by #{\operatorname{rank}_k V}
+  (proved in \ref{grip-000D}):
+  \grip/string/trace}
+}
