@@ -25,6 +25,8 @@
 %   \pic{grip baseline={id=<id>, from=<tick id>, to=<tick id>}};
 %   \pic{grip chord={id=<id>, from=<tick id>, to=<tick id>, height=<h>,
 %                    parity=even|odd, arrow=none|lr|rl, label=<math>}};
+%   \pic{grip treelvl={id=<id>, level=<n>, label=<text>}};
+%   \pic{grip treenode={id=<id>, level=<n>, col=<x>, label=<math>, parent=<id>, role=node|sep}};
 %   \begin{gripstep} ... \end{gripstep}
 %   \gripeq{<rule>}{<scalar>}
 %   \gripswap{<row 1>}{<row 2>}{<product 1>}{<product 2>}
@@ -63,6 +65,10 @@
   grip arrow rl/.style={postaction={decorate}, decoration={markings, mark=at position 0.5 with {\arrowreversed{stealth}}}},
   grip label/.style={inner sep=1.5pt, font=\small},
   grip halo/.style={fill=blue!14, rounded corners=3pt, inner sep=3pt, minimum width=5mm},
+  grip treenode/.style={draw, fill=white, rounded corners=2pt, minimum width=6.6mm, minimum height=5.0mm, inner sep=2pt, font=\scriptsize},
+  grip treesep/.style={draw, dashed, fill=black!6, rounded corners=2pt, minimum width=6.6mm, minimum height=4.6mm, inner sep=2pt, font=\scriptsize},
+  grip treelvl/.style={font=\scriptsize\itshape, text=black!65, anchor=east},
+  grip treeedge/.style={line width=0.7pt, draw=black!75},
 }
 
 % ---- keys: the contract. Unknown keys are errors, so no raw TikZ can enter ----
@@ -78,6 +84,7 @@
     from/.initial=, to/.initial=, row/.initial=1,
     style/.initial=copy, dir/.initial=dot, role/.initial=intertwiner,
     height/.initial=0.7, arrow/.initial=none,
+    level/.initial=0, col/.initial=1, parent/.initial=,
     .unknown/.code={\PackageError{grip}{unknown item key \pgfkeyscurrentname}{}},
 }
 \def\grip@k#1{\pgfkeysvalueof{/grip/item/#1}}
@@ -429,6 +436,22 @@
     \edef\grip@lbl{\grip@k{label}}%
     \ifx\grip@lbl\@empty\else
       \grip@label{grip@chapex}{south}{0,2.5pt}{\grip@k{label}}%
+    \fi
+  }},
+  pics/grip treelvl/.style={code={%
+    \pgfkeys{/grip/item/.cd, id=, label=, level=0, #1}%
+    \node[grip treelvl] (\grip@k{id}) at (0,{-\grip@k{level}*\grip@g{row} cm}) {\grip@k{label}};
+  }},
+  pics/grip treenode/.style={code={%
+    \pgfkeys{/grip/item/.cd, id=, label=, level=0, col=1, parent=, role=node, #1}%
+    \edef\grip@role{\grip@k{role}}%
+    \def\grip@r@sep{sep}%
+    \ifx\grip@role\grip@r@sep\def\grip@tstyle{grip treesep}%
+    \else\def\grip@tstyle{grip treenode}\fi
+    \node[\grip@tstyle] (\grip@k{id}) at ({\grip@k{col}*\grip@g{dx} cm},{-\grip@k{level}*\grip@g{row} cm}) {$\grip@k{label}$};
+    \edef\grip@par{\grip@k{parent}}%
+    \ifx\grip@par\@empty\else
+      \draw[grip treeedge] (\grip@par.south) -- (\grip@k{id}.north);
     \fi
   }},
 }
