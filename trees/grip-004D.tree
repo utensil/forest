@@ -1,47 +1,80 @@
 \import{grip-macros}
+\import{grip-0002}
 \meta{agent-authored}{true}
 \tag{math}
 \tag{grip}
 \taxon{Notation}
 \title{Circuits wires, spiders, and precision boxes}
-\date{2026-12-01}
+\date{2026-12-02}
 
 \p{In the Circuits family, every even wire #{X} carries a finite free module
 over a commutative unital ring #{k} (or a separable real Hilbert or Banach
 space in the analytic extension proved in \ref{grip-004B}). The shared syntax
-of \ref{grip-006V} (proved in \ref{grip-003D}) is specialized with 4 generator
-conventions:}
+of \ref{grip-006V} (proved in \ref{grip-003D}) is specialized with 4 visual
+elements and their spider rules:}
 
-\ul{
-  \li{\strong{C1 (copy and add spiders).} Filled copy spiders
-  #{(\Delta_X, \epsilon_X)} and open add spiders #{(\nabla_X, \eta_X)} act on
-  Circuits wires and obey the Frobenius, bimonoid, and scalar-reversal laws of
-  \ref{grip-003K}.}
-  \li{\strong{Linear boxes and precision boxes.} A standard box denotes a
-  linear map or linear relation in #{\mathsf{LinRel}_k}. A
-  \newvocab{precision box} #{Q} on wires #{X \oplus Y} denotes a symmetric
-  bilinear form #{Q : X \oplus Y \to (X \oplus Y)^*} (with block restrictions
-  #{A = \iota_X^* Q \iota_X}, #{B = \iota_X^* Q \iota_Y},
+\ol{
+  \li{\strong{Elements (wires, precision boxes, copy/add spiders, and closing
+  caps).} A standard box denotes a linear map or linear relation in
+  #{\mathsf{LinRel}_k}; a \newvocab{precision box} #{Q} on wires #{X \oplus Y}
+  denotes a symmetric bilinear form #{Q : X \oplus Y \to (X \oplus Y)^*} (with
+  block restrictions #{A = \iota_X^* Q \iota_X}, #{B = \iota_X^* Q \iota_Y},
   #{B^* = \iota_Y^* Q \iota_X}, #{C = \iota_Y^* Q \iota_Y}, or self-adjoint
-  compressions #{A = \grip/pr_X Q \iota_X}, #{B = \grip/pr_X Q \iota_Y},
-  #{C = \grip/pr_Y Q \iota_Y} on an orthogonal splitting, as in
-  \ref{grip-0005}) paired with a running scalar.}
-  \li{\strong{Closing cap.} A solid terminal dot on an internal wire #{Y}
-  denotes closing (eliminating or integrating out) #{Y}. Closing is a partial
-  operation defined only when the interior block #{C} is invertible (and
-  positive definite in the real-analytic model).}
-  \li{\strong{Three semantic models.} (1) \em{Ring-formal} over #{k}, where
-  each even closing records #{(\operatorname{rank}_k Y, \det C)} in the
-  multiplicative monoid #{\mathbb{N} \times k^{\times}} with
-  #{(q_1, d_1)\cdot(q_2, d_2) = (q_1 + q_2, d_1 d_2)} (requiring #{1_k \neq 0}
-  for unique ranks, with #{\det C \in k^{\times}} evaluated relative to a fixed
-  nondegenerate pairing putting #{C} in operator form #{Y \to Y}, or a fixed
-  basis or volume element on #{Y}, as in \ref{grip-001F}), and the formal Wick
-  functional #{\omega_Q} is defined when #{2 \in k^{\times}} and #{Q} is
-  invertible; (2) \em{Real-analytic}
-  (#{k = \mathbb{R}}, orthogonal Euclidean splittings, #{C > 0}, Lebesgue
-  integration with running scalar #{c_C = (2\pi)^{q/2} (\det C)^{-1/2}});
-  (3) \em{Infinite-dimensional analytic} (centered Radon Gaussian measures on
-  separable Banach or Hilbert spaces with Cameron-Martin splitting and
-  relative Fredholm determinants).}
+  compressions on an orthogonal splitting, as in \ref{grip-0005}) paired with a
+  running scalar. Filled copy spiders #{(\Delta_X, \epsilon_X)} copy a
+  coordinate; open add spiders #{(\nabla_X, \eta_X)} add coordinates; and a
+  solid terminal dot on an internal wire #{Y} marks #{Y} to be closed
+  (eliminated or integrated out) when the interior block #{C} is invertible
+  (and positive definite in the real-analytic model):
+  \grip/circuits/gen}
+
+  \li{\strong{C1a (spider fusion).} Adjacent copy spiders (and symmetrically
+  adjacent add spiders) on Circuits wires fuse into a single spider with running
+  scalar #{1} (proved in \ref{grip-003K}):
+  \grip/fig{
+    \let\w/x{\grip/even{x}{X}}
+    \let\w/y{\grip/wire/span{\grip/even{y}{X}}{1.5}{}}
+    \let\w/z{\grip/wire/span{\grip/even{z}{X}}{2.5}{}}
+    \let\s/1{\grip/copy{s1}{x}{y}{1}{split}}
+    \let\s/2{\grip/copy{s2}{y}{z}{2}{split}}
+    \let\fr/lhs{\grip/frame/rows{2}{\w/x#draw\w/y#draw\w/z#draw\s/1#draw\s/2#draw}}
+    \let\w/xR{\grip/wire/span{\grip/even{xR}{X}}{2}{}}
+    \let\w/yR{\grip/even{yR}{X}}
+    \let\w/zR{\grip/wire/span{\grip/even{zR}{X}}{2}{}}
+    \let\s/3{\grip/copy{s3}{xR}{zR}{1.5}{ysplit}}
+    \let\st/c{\grip/rewrite{\fr/lhs}{C1}{1}{s1,s2}{\w/xR#draw\w/yR#draw\w/zR#draw\s/3#draw}}
+    \st/c#draw
+  }}
+
+  \li{\strong{C1b (copy–add doubling).} Stacking a copy spider directly above
+  an add spider on a Circuits wire #{X} evaluates to
+  #{\nabla_X \circ \Delta_X = 2\,\grip/id_X}, represented as the
+  multiplication-by-#{2} box with running scalar #{1} over any commutative
+  unital ring #{k} (proved in \ref{grip-003K}):
+  \grip/fig{
+    \let\w/l{\grip/wire/span{\grip/even{wl}{}}{1.5}{1.5}}
+    \let\w/m{\grip/wire/skip{\grip/even{wm}{X}}{1,2}}
+    \let\w/r{\grip/wire/span{\grip/even{wr}{}}{1.5}{1.5}}
+    \let\s/cp{\grip/copy{cp}{wl}{wr}{1}{ysplit}}
+    \let\s/ad{\grip/add{ad}{wl}{wr}{2}{ymerge}}
+    \let\w/o{\grip/even{wo}{X}}
+    \let\b/two{\grip/box{btwo}{wo}{wo}{1.5}{2}}
+    \let\fr/lhs{\grip/frame/rows{2}{\w/l#draw\w/m#draw\w/r#draw\s/cp#draw\s/ad#draw}}
+    \let\st/d{\grip/rewrite{\fr/lhs}{C1}{1}{cp,ad}{\w/o#draw\b/two#draw}}
+    \st/d#draw
+  }}
 }
+
+\p{\strong{Three semantic models.} (1) \em{Ring-formal} over #{k}, where each
+even closing records #{(\operatorname{rank}_k Y, \det C)} in the multiplicative
+monoid #{\mathbb{N} \times k^{\times}} with
+#{(q_1, d_1)\cdot(q_2, d_2) = (q_1 + q_2, d_1 d_2)} (requiring #{1_k \neq 0}
+for unique ranks, with #{\det C \in k^{\times}} evaluated relative to a fixed
+nondegenerate pairing putting #{C} in operator form #{Y \to Y}, or a fixed
+basis or volume element on #{Y}, as in \ref{grip-001F}), and the formal Wick
+functional #{\omega_Q} is defined when #{2 \in k^{\times}} and #{Q} is
+invertible; (2) \em{Real-analytic} (#{k = \mathbb{R}}, orthogonal Euclidean
+splittings, #{C > 0}, Lebesgue integration with running scalar
+#{c_C = (2\pi)^{q/2} (\det C)^{-1/2}}); (3) \em{Infinite-dimensional analytic}
+(centered Radon Gaussian measures on separable Banach or Hilbert spaces with
+Cameron-Martin splitting and relative Fredholm determinants).}
