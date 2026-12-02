@@ -18,6 +18,13 @@
 %   \pic{grip loop={id=<id>, from=<wire id>, to=<wire id>, row=<n>,
 %                   parity=even|odd, label=<math>}};
 %   \pic{grip empty={id=<id>, row=<n>}};
+%   \pic{grip cbox={id=<id>, from=<wire id>, to=<wire id>, row=<n>,
+%                   role=prec|kern|block|fourier, label=<math>}};
+%   \pic{grip tick={id=<id>, label=<math>}};
+%   \pic{grip wickvtx={id=<id>, label=<math>}};
+%   \pic{grip baseline={id=<id>, from=<tick id>, to=<tick id>}};
+%   \pic{grip chord={id=<id>, from=<tick id>, to=<tick id>, height=<h>,
+%                    parity=even|odd, arrow=none|lr|rl, label=<math>}};
 %   \begin{gripstep} ... \end{gripstep}
 %   \gripeq{<rule>}{<scalar>}
 %   \gripswap{<row 1>}{<row 2>}{<product 1>}{<product 2>}
@@ -26,7 +33,7 @@
 \expandafter\gdef\csname grip@loaded\endcsname{}
 
 \RequirePackage{amsmath,amssymb,graphicx,tikz}
-\usetikzlibrary{fit,backgrounds,intersections,calc}
+\usetikzlibrary{fit,backgrounds,intersections,calc,decorations.markings}
 
 \makeatletter
 % ---- the only lengths in the system ----
@@ -49,6 +56,11 @@
   grip block/.style={draw, fill=black!8, rounded corners=1pt, minimum height=5.8mm, inner sep=2pt},
   grip fourier/.style={draw, line width=1.1pt, fill=white, rounded corners=2pt, minimum height=5.8mm, inner sep=2pt},
   grip empty/.style={draw=black!35, dashed, rounded corners=2pt, minimum width=6.5mm, minimum height=6.5mm, inner sep=1.5pt, font=\scriptsize, text=black!55},
+  grip baseline/.style={line width=0.6pt, draw=black!65},
+  grip tick/.style={circle, fill=black, inner sep=0pt, minimum size=1.4mm},
+  grip wickvtx/.style={circle, draw, fill=black!75, inner sep=0pt, minimum size=2.6mm},
+  grip arrow lr/.style={postaction={decorate}, decoration={markings, mark=at position 0.5 with {\arrow{stealth}}}},
+  grip arrow rl/.style={postaction={decorate}, decoration={markings, mark=at position 0.5 with {\arrowreversed{stealth}}}},
   grip label/.style={inner sep=1.5pt, font=\small},
   grip halo/.style={fill=blue!14, rounded corners=3pt, inner sep=3pt, minimum width=5mm},
 }
@@ -65,6 +77,7 @@
     close/.initial=, start/.initial=, end/.initial=, skip/.initial=,
     from/.initial=, to/.initial=, row/.initial=1,
     style/.initial=copy, dir/.initial=dot, role/.initial=intertwiner,
+    height/.initial=0.7, arrow/.initial=none,
     .unknown/.code={\PackageError{grip}{unknown item key \pgfkeyscurrentname}{}},
 }
 \def\grip@k#1{\pgfkeysvalueof{/grip/item/#1}}
@@ -370,6 +383,53 @@
     \path let \p1=(\grip@k{from}/top), \p2=(\grip@k{to}/top) in
       node[\grip@bstyle, minimum width={\x2-\x1+0.56cm}] (\grip@k{id})
         at ({(\x1+\x2)/2},{-\grip@k{row}*\grip@g{row} cm}) {$\grip@k{label}$};
+  }},
+  pics/grip tick/.style={code={%
+    \pgfkeys{/grip/item/.cd, id=, label=, #1}%
+    \global\advance\grip@ncols by 1
+    \edef\grip@id{\grip@k{id}}%
+    \pgfmathsetmacro\grip@x{\the\grip@ncols*\grip@g{dx}}%
+    \coordinate (\grip@id/top) at (\grip@x,0);
+    \node[grip tick] (\grip@id) at (\grip@x,0) {};
+    \grip@label{\grip@id}{north}{0,-3pt}{\grip@k{label}}%
+  }},
+  pics/grip wickvtx/.style={code={%
+    \pgfkeys{/grip/item/.cd, id=, label=, #1}%
+    \global\advance\grip@ncols by 1
+    \edef\grip@id{\grip@k{id}}%
+    \pgfmathsetmacro\grip@x{\the\grip@ncols*\grip@g{dx}}%
+    \coordinate (\grip@id/top) at (\grip@x,0);
+    \node[grip wickvtx] (\grip@id) at (\grip@x,0) {};
+    \grip@label{\grip@id}{north}{0,-3.5pt}{\grip@k{label}}%
+  }},
+  pics/grip baseline/.style={code={%
+    \pgfkeys{/grip/item/.cd, id=, from=, to=, #1}%
+    \global\advance\grip@nwirepaths by 1
+    \path let \p1=(\grip@k{from}/top), \p2=(\grip@k{to}/top) in
+      \pgfextra{\draw[grip baseline, name path global=grip-wire-\the\grip@nwirepaths]
+        (\x1-0.3cm,0) -- (\x2+0.3cm,0);};
+  }},
+  pics/grip chord/.style={code={%
+    \pgfkeys{/grip/item/.cd, id=, from=, to=, height=0.7, parity=even, arrow=none, label=, #1}%
+    \edef\grip@arr{\grip@k{arrow}}%
+    \def\grip@a@lr{lr}\def\grip@a@rl{rl}%
+    \ifx\grip@arr\grip@a@lr\def\grip@astyle{grip arrow lr}%
+    \else\ifx\grip@arr\grip@a@rl\def\grip@astyle{grip arrow rl}%
+    \else\def\grip@astyle{}\fi\fi
+    \path let \p1=(\grip@k{from}/top), \p2=(\grip@k{to}/top) in
+      coordinate (grip@ch1) at (\x1,0)
+      coordinate (grip@ch2) at (\x2,0)
+      coordinate (grip@chc1) at (\x1,{\grip@k{height}*0.8 cm})
+      coordinate (grip@chc2) at (\x2,{\grip@k{height}*0.8 cm})
+      coordinate (grip@chapex) at ({(\x1+\x2)/2},{\grip@k{height}*0.62 cm});
+    \global\advance\grip@nwirepaths by 1
+    \draw[grip \grip@k{parity}, \grip@astyle, name path global=grip-wire-\the\grip@nwirepaths]
+      (grip@ch1) .. controls (grip@chc1) and (grip@chc2) .. (grip@ch2);
+    \node[inner sep=0pt, fit=(grip@ch1)(grip@ch2)(grip@chapex)] (\grip@k{id}) {};
+    \edef\grip@lbl{\grip@k{label}}%
+    \ifx\grip@lbl\@empty\else
+      \grip@label{grip@chapex}{south}{0,2.5pt}{\grip@k{label}}%
+    \fi
   }},
 }
 

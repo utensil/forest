@@ -142,6 +142,39 @@
   }
 }
 
+\def\grip/tick/new{
+  \patch{\grip/item/new}[self]{
+    [kind]{tick}
+  }
+}
+
+\def\grip/wickvtx/new{
+  \patch{\grip/item/new}[self]{
+    [kind]{wickvtx}
+  }
+}
+
+\def\grip/baseline/new{
+  \patch{\grip/item/new}[self]{
+    [kind]{baseline}
+    [from]{}
+    [to]{}
+    [more]{, from=\self#from, to=\self#to}
+  }
+}
+
+\def\grip/chord/new{
+  \patch{\grip/item/new}[self]{
+    [kind]{chord}
+    [from]{}
+    [to]{}
+    [height]{0.7}
+    [parity]{even}
+    [arrow]{none}
+    [more]{, from=\self#from, to=\self#to, height=\self#height, parity=\self#parity, arrow=\self#arrow}
+  }
+}
+
 \def\grip/frame/new{
   \object[self]{
     [rows]{2}
@@ -238,6 +271,21 @@
 }
 \def\grip/fourierbox[id][from][to][row][label]{
   \patch{\grip/cbox/new}{[id]{\id}[from]{\from}[to]{\to}[row]{\row}[label]{\label}[role]{fourier}}
+}
+\def\grip/tick[id][label]{
+  \patch{\grip/tick/new}{[id]{\id}[label]{\label}}
+}
+\def\grip/wickvtx[id][label]{
+  \patch{\grip/wickvtx/new}{[id]{\id}[label]{\label}}
+}
+\def\grip/baseline[id][from][to]{
+  \patch{\grip/baseline/new}{[id]{\id}[from]{\from}[to]{\to}}
+}
+\def\grip/chord[id][from][to][height][label]{
+  \patch{\grip/chord/new}{[id]{\id}[from]{\from}[to]{\to}[height]{\height}[parity]{even}[arrow]{none}[label]{\label}}
+}
+\def\grip/oddchord[id][from][to][height][arrow][label]{
+  \patch{\grip/chord/new}{[id]{\id}[from]{\from}[to]{\to}[height]{\height}[parity]{odd}[arrow]{\arrow}[label]{\label}}
 }
 \def\grip/frame[items]{\patch{\grip/frame/new}{[items]{\items}}}
 \def\grip/frame/rows[rows][items]{\patch{\grip/frame/new}{[rows]{\rows}[items]{\items}}}

@@ -1,0 +1,103 @@
+\import{grip-macros}
+\meta{agent-authored}{true}
+\tag{math}
+\tag{grip}
+\taxon{Proposition}
+\title{The sign of a matching is its crossing parity}
+\date{2026-12-01}
+
+\p{\strong{Setting:} Algebraic (commutative unital ring #{k} and the
+\vocabk{Grassmann algebra}{grip-001Z} #{\Lambda_k(a_1, \dots, a_{2m})} on
+#{2m} odd generators placed in baseline order #{1 < 2 < \dots < 2m}).}
+
+\p{Let #{\vec{\pi} = ((p_1, q_1), \dots, (p_m, q_m))} be an oriented perfect
+matching of #{\{1, \dots, 2m\}} (partitioning #{\{1, \dots, 2m\}} into #{m}
+ordered pairs). Define its universal anticommutation sign
+#{\varepsilon(\vec{\pi}) \in \{+1, -1\}} in the integral exterior algebra
+#{\Lambda_{\mathbb{Z}}(a_1, \dots, a_{2m})} (where #{a_1 \cdots a_{2m}} is a
+free #{\mathbb{Z}}-basis generator) by}
+
+##{
+  a_1 a_2 \cdots a_{2m}
+  = \varepsilon(\vec{\pi}) \prod_{r=1}^{m} (a_{p_r} a_{q_r})
+}
+
+\p{(independent of the order of the #{m} pairs because each quadratic factor
+#{a_{p_r} a_{q_r}} is even and commutes). Let #{\operatorname{cr}(\vec{\pi})}
+be the number of pairs of distinct chords whose endpoints interleave on the
+baseline (meaning #{u_1 < v_1 < u_2 < v_2} after ordering each chord's two
+endpoints #{u_1 < u_2} and #{v_1 < v_2}), and let
+#{\operatorname{rev}(\vec{\pi}) = |\{r : p_r > q_r\}|} be the number of pairs
+written against the baseline order. Then (rule K2):}
+
+##{
+  \varepsilon(\vec{\pi})
+  = (-1)^{\operatorname{cr}(\vec{\pi}) + \operatorname{rev}(\vec{\pi})},
+}
+
+\p{and by specialization along #{\mathbb{Z} \to k}, the identity}
+
+##{
+  a_1 a_2 \cdots a_{2m}
+  = (-1)^{\operatorname{cr}(\vec{\pi}) + \operatorname{rev}(\vec{\pi})}
+    \prod_{r=1}^{m} (a_{p_r} a_{q_r})
+}
+
+\p{holds in #{\Lambda_k(a_1, \dots, a_{2m})} over every commutative unital ring
+#{k}.}
+
+\proof{
+  \p{Work in #{\Lambda_{\mathbb{Z}}(a_1, \dots, a_{2m})}, where
+  #{a_1 \cdots a_{2m}} is a free #{\mathbb{Z}}-basis element so the sign
+  #{\varepsilon(\vec{\pi}) \in \{+1, -1\}} is uniquely determined. First reduce
+  to forward-oriented pairs (#{p_r < q_r} for every #{r}). Reversing any single
+  pair #{(p_r, q_r)} multiplies #{a_{p_r} a_{q_r} = -a_{q_r} a_{p_r}} by
+  #{-1}, leaves #{\operatorname{cr}(\vec{\pi})} unchanged, and changes
+  #{\operatorname{rev}(\vec{\pi})} by #{\pm 1}; both sides therefore flip sign
+  identically. It remains to prove #{\varepsilon(\pi) = (-1)^{\operatorname{cr}(\pi)}}
+  when #{p_r < q_r} for all #{r} and #{p_1 < p_2 < \dots < p_m}.}
+
+  \p{We induct on #{m \ge 0} (with base cases #{m = 0}, empty product #{+1},
+  and #{m = 1}, #{a_1 a_2 = (+1) a_1 a_2} with #{0} crossings). For #{m \ge 1},
+  the first chord is #{(1, q_1)} with #{q_1 > 1}. Moving #{a_{q_1}} left past
+  the #{q_1 - 2} odd generators #{a_2, \dots, a_{q_1 - 1}} via #{q_1 - 2}
+  adjacent transpositions yields}
+
+  ##{
+    a_1 a_2 \cdots a_{2m}
+    = (-1)^{q_1 - 2}\, (a_1 a_{q_1}) \cdot (a_2 \cdots \widehat{a_{q_1}} \cdots a_{2m}).
+  }
+
+  \p{Partition the remaining #{m - 1} chords according to how many endpoints
+  they place inside the open interval #{I = \{2, \dots, q_1 - 1\}}: a nested
+  chord has both endpoints in #{I} (contributing #{2} to #{|I|} and #{0}
+  crossings with #{(1, q_1)}), an exterior chord has neither endpoint in #{I}
+  (contributing #{0} to #{|I|} and #{0} crossings), and a crossing chord has
+  exactly #{1} endpoint in #{I} and #{1} endpoint greater than #{q_1}
+  (contributing #{1} to #{|I|} and #{1} crossing with #{(1, q_1)}). Hence
+  #{q_1 - 2 = |I| = 2 k_{\mathrm{in}} + c_1}, where #{c_1} is the number of
+  chords crossing #{(1, q_1)}, so #{(-1)^{q_1 - 2} = (-1)^{c_1}}.}
+
+  \p{Removing #{(1, q_1)} leaves a forward-oriented matching #{\pi'} on the
+  #{2m - 2} remaining positions with #{\operatorname{cr}(\pi') = \operatorname{cr}(\pi) - c_1}.
+  By the induction hypothesis,}
+
+  ##{
+    a_2 \cdots \widehat{a_{q_1}} \cdots a_{2m}
+    = (-1)^{\operatorname{cr}(\pi')} \prod_{r=2}^{m} (a_{p_r} a_{q_r}).
+  }
+
+  \p{Multiplying the two signs gives
+  #{\varepsilon(\pi) = (-1)^{c_1} (-1)^{\operatorname{cr}(\pi) - c_1} = (-1)^{\operatorname{cr}(\pi)}},
+  and specializing along #{\mathbb{Z} \to k} yields the identity in
+  #{\Lambda_k(a_1, \dots, a_{2m})}.}
+
+  \p{\em{Adjacent-transposition check.} Equivalently, swapping two adjacent
+  baseline positions belonging to distinct chords toggles whether those two
+  chords cross (changing #{\operatorname{cr}} by #{\pm 1} and preserving
+  #{\operatorname{rev}}), while swapping the two adjacent endpoints of a single
+  chord changes #{\operatorname{rev}} by #{\pm 1} and preserves
+  #{\operatorname{cr}}; in both cases both sides multiply by #{-1}. For
+  #{m = 1, 2, 3}, the formula agrees with the direct sign tables of
+  \ref{grip-0025} and \ref{grip-0053}.}
+}
