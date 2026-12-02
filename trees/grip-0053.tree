@@ -1,0 +1,66 @@
+\import{grip-macros}
+\meta{agent-authored}{true}
+\tag{math}
+\tag{grip}
+\taxon{Example}
+\title{Free-fermion determinant on three sites on the baseline}
+\date{2026-12-01}
+
+\p{\strong{Setting:} Algebraic (commutative unital ring #{k}, Grassmann
+generators #{\psi_1, \bar{\psi}_1, \psi_2, \bar{\psi}_2, \psi_3, \bar{\psi}_3}
+in interleaved baseline order #{1 < 2 < 3 < 4 < 5 < 6}, and a #{3 \times 3}
+propagator matrix #{K = (K_{ij})} over #{k}).}
+
+\p{Each permutation #{\sigma \in S_3} defines a bipartite matching pairing each
+#{\bar{\psi}_i} (position #{2i}) with #{\psi_{\sigma(i)}} (position
+#{2\sigma(i) - 1}). We verify rule K2 (\ref{grip-0052}) across all #{3! = 6}
+matchings in both chord orientations:}
+
+\ul{
+  \li{\strong{Orientation A:} each chord written #{(\bar{\psi}_i, \psi_{\sigma(i)})}
+  with weight #{-K_{i, \sigma(i)}} (contributing #{(-1)^3 = -1} across the
+  three chords).}
+  \li{\strong{Orientation B:} each chord written #{(\psi_{\sigma(i)}, \bar{\psi}_i)}
+  with weight #{+K_{i, \sigma(i)}}.}
+}
+
+\p{Writing each #{\sigma \in S_3} in one-line notation
+#{(\sigma(1), \sigma(2), \sigma(3))}, evaluating crossings
+#{\operatorname{cr}} and reversed pairs #{\operatorname{rev}} directly on the
+baseline #{(1, 2, 3, 4, 5, 6)} gives:}
+
+\ol{
+  \li{#{\sigma = (1, 2, 3)} (#{\operatorname{sgn} = +1}, #{c(\sigma) = 3}
+  cycles): chords #{\{1, 2\}, \{3, 4\}, \{5, 6\}} have #{\operatorname{cr} = 0}.
+  Orientation A has #{\operatorname{rev} = 3}, so K2 #{= (-1)^3 = -1} and net
+  sign #{(-1)^3(-1) = +1}; Orientation B has #{\operatorname{rev} = 0}, so K2
+  #{= +1}.}
+  \li{#{\sigma = (1, 3, 2)} (#{\operatorname{sgn} = -1}, #{c(\sigma) = 2}):
+  chords #{\{1, 2\}, \{4, 5\}, \{3, 6\}} are nested (#{\operatorname{cr} = 0}).
+  Orientation A has #{\operatorname{rev} = 2} (K2 #{= +1}, net #{-1});
+  Orientation B has #{\operatorname{rev} = 1} (K2 #{= -1}).}
+  \li{#{\sigma = (2, 1, 3)} (#{\operatorname{sgn} = -1}, #{c(\sigma) = 2}):
+  chords #{\{2, 3\}, \{1, 4\}, \{5, 6\}} are nested (#{\operatorname{cr} = 0}).
+  Orientation A has #{\operatorname{rev} = 2} (K2 #{= +1}, net #{-1});
+  Orientation B has #{\operatorname{rev} = 1} (K2 #{= -1}).}
+  \li{#{\sigma = (2, 3, 1)} (#{\operatorname{sgn} = +1}, #{c(\sigma) = 1}):
+  chords #{\{2, 3\}, \{4, 5\}, \{1, 6\}} are nested (#{\operatorname{cr} = 0}).
+  Orientation A has #{\operatorname{rev} = 1} (K2 #{= -1}, net #{+1});
+  Orientation B has #{\operatorname{rev} = 2} (K2 #{= +1}).}
+  \li{#{\sigma = (3, 1, 2)} (#{\operatorname{sgn} = +1}, #{c(\sigma) = 1}):
+  chords #{\{2, 5\}, \{1, 4\}, \{3, 6\}} cross pairwise
+  (#{\operatorname{cr} = 3}). Orientation A has #{\operatorname{rev} = 2}
+  (K2 #{= (-1)^5 = -1}, net #{+1}); Orientation B has #{\operatorname{rev} = 1}
+  (K2 #{= (-1)^4 = +1}).}
+  \li{#{\sigma = (3, 2, 1)} (#{\operatorname{sgn} = -1}, #{c(\sigma) = 2}):
+  chords #{\{2, 5\}, \{3, 4\}, \{1, 6\}} are nested (#{\operatorname{cr} = 0}).
+  Orientation A has #{\operatorname{rev} = 2} (K2 #{= +1}, net #{-1});
+  Orientation B has #{\operatorname{rev} = 1} (K2 #{= -1}).}
+}
+
+\p{In every one of the 6 matchings, Orientation A yields K2 parity
+#{(-1)^{c(\sigma)}} (one #{-1} per fermion loop) and net weight
+#{(-1)^3 (-1)^{c(\sigma)} = \operatorname{sgn}(\sigma)}, while Orientation B
+yields K2 sign #{(-1)^{3 - c(\sigma)} = \operatorname{sgn}(\sigma)} directly.
+Summing over all 6 matchings reproduces
+#{\sum_{\sigma \in S_3} \operatorname{sgn}(\sigma) K_{1,\sigma(1)} K_{2,\sigma(2)} K_{3,\sigma(3)} = \det K}.}

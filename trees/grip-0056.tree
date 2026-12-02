@@ -1,0 +1,113 @@
+\import{grip-macros}
+\meta{agent-authored}{true}
+\tag{math}
+\tag{grip}
+\taxon{Proposition}
+\title{Wick vertices pair without self-lines}
+\date{2026-12-01}
+
+\p{\strong{Setting:} Algebraic (finite free #{k}-module #{V} over any
+commutative unital ring #{k} with symmetric covariance pairing
+#{K : V^* \times V^* \to k} and associated
+\vocabk{Gaussian expectation}{grip-001M}
+#{\langle \cdot \rangle_K : \operatorname{Sym}(V^*) \to k} of \ref{grip-001P};
+no division by factorials or by #{2} is required).}
+
+\p{For each integer #{n \ge 0}, linear form #{\ell \in V^*}, and variance
+parameter #{s \in k}, define the #{n}-th Wick polynomial over #{k} with exact
+integer coefficients (writing #{W_n(\ell; K(\ell, \ell)) = \mathopen{:}\ell^n\mathclose{:}_K}
+for the Wick-ordered power of #{\ell}) by}
+
+##{
+  W_n(\ell; s)
+  = \sum_{r=0}^{\lfloor n / 2 \rfloor}
+      (-1)^r \binom{n}{2r} (2r - 1)!!\, s^r \ell^{n - 2r}
+  \in \operatorname{Sym}(V^*),
+}
+
+\p{where #{(-1)!! = 1}. Then:}
+
+\ol{
+  \li{\strong{Vertex shift (W3).} For all #{\ell_1, \ell_2 \in V^*} and
+  #{s_1, s_2 \in k},}
+  ##{
+    W_n(\ell_1 + \ell_2; s_1 + s_2)
+    = \sum_{j=0}^{n} \binom{n}{j}
+        W_{n - j}(\ell_1; s_1)\, W_j(\ell_2; s_2).
+  }
+  \li{\strong{No self-lines (W4).} For any linear forms #{\ell_1, \dots, \ell_r \in V^*}
+  with variances #{s_a = K(\ell_a, \ell_a)} and degrees #{n_1, \dots, n_r \ge 0},
+  the expectation under #{\langle \cdot \rangle_K} of the product
+  #{\prod_{a=1}^r W_{n_a}(\ell_a; s_a)} equals the sum over all perfect
+  matchings of the #{r} vertices (vertex #{a} having #{n_a} labeled legs)
+  having no self-line joining two legs of the same vertex #{a}, with each line
+  between vertices #{a} and #{b} weighted by #{K(\ell_a, \ell_b)}.}
+  \li{\strong{Exact two-vertex integer count (W4).} For two #{n}-valent Wick
+  vertices #{W_n(\ell_1; s_1)} and #{W_n(\ell_2; s_2)}, the partial contraction
+  joining #{j} legs of vertex #{1} to #{j} legs of vertex #{2}
+  (#{0 \le j \le n}) has exact integer multiplicity #{\binom{n}{j}^2 j!} over
+  #{k}, leaving #{n - j} uncontracted legs on each vertex. In particular,
+  #{\langle W_n(\ell_1; s_1)\, W_m(\ell_2; s_2) \rangle_K = \delta_{n, m}\, n!\, K(\ell_1, \ell_2)^n}.}
+}
+
+\proof{
+  \p{Because every coefficient in #{W_n(\ell; s)} and every Wick contraction
+  weight in \ref{grip-001P} is a polynomial with integer coefficients in the
+  indeterminates #{\ell_a} and #{K_{ab} = K(\ell_a, \ell_b)}, it suffices to
+  verify (1) and (2) as universal polynomial identities over #{\mathbb{Z}}
+  (equivalently inside the rational formal power series ring over #{\mathbb{Q}},
+  since #{\mathbb{Z} \hookrightarrow \mathbb{Q}} is injective), and then
+  specialize to any commutative unital ring #{k}.}
+
+  \p{Over #{\mathbb{Q}}, the exponential generating function of the integer
+  polynomials #{W_n(x; s)} is}
+
+  ##{
+    \sum_{n=0}^{\infty} W_n(x; s)\, \frac{t^n}{n!}
+    = \exp\Bigl(t x - \frac{1}{2} s t^2\Bigr),
+  }
+
+  \p{since the coefficient of #{t^n / n!} in #{\exp(t x)\exp(-\frac{1}{2} s t^2)}
+  is}
+
+  ##{
+    \sum_{r \ge 0} \frac{n!}{(n - 2r)!\, 2^r r!} (-1)^r s^r x^{n - 2r}
+    = \sum_{r \ge 0} (-1)^r \binom{n}{2r} (2r - 1)!!\, s^r x^{n - 2r}.
+  }
+
+  \p{For (1), the identity
+  #{\exp(t(x_1 + x_2) - \frac{1}{2}(s_1 + s_2) t^2) = \exp(t x_1 - \frac{1}{2} s_1 t^2)\exp(t x_2 - \frac{1}{2} s_2 t^2)}
+  in #{\mathbb{Q}[x_1, x_2, s_1, s_2][{[t]}]} extracts at #{t^n / n!} the
+  exact polynomial identity
+  #{W_n(x_1 + x_2; s_1 + s_2) = \sum_{j=0}^{n} \binom{n}{j} W_{n-j}(x_1; s_1) W_j(x_2; s_2)}
+  over #{\mathbb{Z}}, proving W3 over #{k}.}
+
+  \p{For (2), applying \ref{grip-001P} term by term to
+  #{\exp(\sum_{a=1}^r t_a \ell_a)} gives (as each #{m}-edge pairing on #{2m}
+  labeled legs contributes once per factor of #{2^m m!})}
+
+  ##{
+    \Bigl\langle \exp\Bigl(\sum_{a=1}^{r} t_a \ell_a\Bigr) \Bigr\rangle_K
+    = \exp\Bigl(\frac{1}{2}\sum_{a, b = 1}^{r} K_{ab}\, t_a t_b\Bigr).
+  }
+
+  \p{Multiplying by #{\prod_{a=1}^r \exp(-\frac{1}{2} K_{aa} t_a^2)} cancels
+  every diagonal term #{a = b} identically:}
+
+  ##{
+    \Bigl\langle \prod_{a=1}^{r} \exp\Bigl(t_a \ell_a - \frac{1}{2} K_{aa} t_a^2\Bigr) \Bigr\rangle_K
+    = \exp\Bigl(\sum_{1 \le a < b \le r} K_{ab}\, t_a t_b\Bigr).
+  }
+
+  \p{Extracting the coefficient of #{\prod_{a=1}^r t_a^{n_a} / n_a!} counts
+  each multi-graph on #{\{1, \dots, r\}} without self-loops weighted by the
+  exact number of ways to match the labeled half-edges at each vertex into
+  those edges, proving (2) over #{\mathbb{Z}} and hence over #{k}.}
+
+  \p{For (3), choosing #{j} of the #{n} labeled legs on vertex #{1}
+  (#{\binom{n}{j}} ways), choosing #{j} of the #{n} labeled legs on vertex #{2}
+  (#{\binom{n}{j}} ways), and bijecting the two #{j}-element subsets (#{j!}
+  ways) gives #{\binom{n}{j}^2 j!} pairings with #{j} inter-vertex lines and no
+  self-lines. When all legs are contracted, no self-lines forces #{n = m = j},
+  yielding #{\delta_{n, m}\, n!\, K(\ell_1, \ell_2)^n}.}
+}

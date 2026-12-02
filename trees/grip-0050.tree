@@ -1,0 +1,64 @@
+\import{grip-macros}
+\meta{agent-authored}{true}
+\tag{math}
+\tag{grip}
+\taxon{Proposition}
+\title{Wick contraction and conditional split over a ring}
+\date{2026-12-01}
+
+\p{\strong{Setting:} Algebraic (finite free #{k}-module #{V} over a commutative
+unital ring #{k} with #{2 \in k^{\times}} and an invertible symmetric bilinear
+form #{Q : V \to V^*} with inverse covariance #{K = Q^{-1} : V^* \times V^* \to k}).}
+
+\p{Let #{\omega_Q = \langle \cdot \rangle_K : \operatorname{Sym}(V^*) \to k} be
+the normalized ring-formal \vocabk{Gaussian expectation}{grip-001M} of
+\ref{grip-001P}.}
+
+\ol{
+  \li{\strong{Pair contraction (W1).} For any linear forms
+  #{\ell_1, \dots, \ell_r \in V^*}, #{\omega_Q(\ell_1 \cdots \ell_r) = 0} when
+  #{r} is odd, and when #{r = 2m} is even,}
+  ##{
+    \omega_Q(\ell_1 \cdots \ell_{2m})
+    = \sum_{\pi \in \mathcal{M}_{2m}}
+      \prod_{\{a, b\} \in \pi} K(\ell_a, \ell_b),
+  }
+  \p{summed over all #{(2m - 1)!!} perfect matchings of #{\{1, \dots, 2m\}}.}
+  \li{\strong{Conditional line split (W2).} Suppose #{V = X \oplus Y} is a
+  direct-sum splitting with block restrictions #{A = \iota_X^* Q \iota_X},
+  #{B = \iota_X^* Q \iota_Y}, and invertible interior block
+  #{C = \iota_Y^* Q \iota_Y} over #{k}, with Schur complement
+  #{S = A - B C^{-1} B^*} on #{X} and harmonic extension map
+  #{h_X(x) = (x, -C^{-1} B^* x) : X \to V}. For each #{\ell \in V^*},
+  decompose #{\ell} into its retained harmonic pull-back
+  #{\ell_X = \ell \circ h_X \in X^*} and its fluctuation component
+  #{\ell_Y = \ell \circ \iota_Y \in Y^*}. Then the covariance splits additively:}
+  ##{
+    K(\ell, \ell')
+    = K_S(\ell_X, \ell'_X) + K_C(\ell_Y, \ell'_Y),
+    \qquad
+    K_S = S^{-1},
+    \quad
+    K_C = C^{-1}.
+  }
+  \p{Equivalently, applying the algebraic conditional expectation #{E_Y} of
+  \ref{grip-004E} (3) sums over partial matchings pairing a subset of ticks by
+  eliminated lines #{K_C} and evaluating each remaining tick on its harmonic
+  extension #{\ell_X} for subsequent pairing by #{K_S}.}
+}
+
+\proof{
+  \p{Part (1) is the diagrammatic restatement of \ref{grip-001P} (1)-(2).}
+
+  \p{For (2), by the block congruence #{U^* Q U = S \oplus C} of
+  \ref{grip-004E} (1) with #{U(x, u) = (x, u - C^{-1} B^* x) = h_X(x) + \iota_Y(u)},
+  both #{Q} and #{C} being invertible implies #{S} is invertible, and
+  #{K = Q^{-1} = U (S^{-1} \oplus C^{-1}) U^*}. Evaluating on
+  #{\ell, \ell' \in V^*} using #{U^* \ell = (\ell \circ h_X, \ell \circ \iota_Y) = (\ell_X, \ell_Y)}
+  yields #{K(\ell, \ell') = S^{-1}(\ell_X, \ell'_X) + C^{-1}(\ell_Y, \ell'_Y)}.
+  Expanding each chord #{K(\ell_a, \ell_b)} in (1) as the sum of a
+  #{K_S}-chord and a #{K_C}-chord (or applying #{\omega_Q = \omega_S \circ E_Y}
+  from \ref{grip-004E} (3)) splits every perfect matching into an eliminated
+  #{K_C}-matching on a subset of ticks and a retained #{K_S}-matching on the
+  remaining harmonic-extended ticks.}
+}

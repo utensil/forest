@@ -1,0 +1,51 @@
+\import{grip-macros}
+\import{grip-0002}
+\meta{agent-authored}{true}
+\tag{math}
+\tag{grip}
+\taxon{Notation}
+\title{Baselines, covariance lines, and Wick pairings}
+\date{2026-12-01}
+
+\p{In the Pairings family, a word of linear forms #{\ell_1 \cdots \ell_r} is
+drawn left to right as ticks on a horizontal \newvocab{baseline}, and a
+\newvocab{covariance line} is a chord above the baseline joining two contracted
+ticks with value #{K(\ell_a, \ell_b)}. By \ref{grip-0050}, two bosonic pairing
+rules govern words on the baseline:}
+
+\ul{
+  \li{\strong{W1 (pair).} Evaluating a word of #{2m} even ticks replaces the
+  baseline word by the sum over all #{(2m - 1)!!} chord matchings above the
+  baseline, each chord contributing #{K(\ell_a, \ell_b)} to the running scalar
+  (odd-length words evaluate to #{0}). For two ticks #{\ell_1, \ell_2}, there
+  is a single chord matching:}
+}
+
+\grip/fig{
+  \let\t/a{\grip/tick{t1}{\ell_1}}
+  \let\t/b{\grip/tick{t2}{\ell_2}}
+  \let\b/l{\grip/baseline{bl}{t1}{t2}}
+  \let\c/one{\grip/chord{c1}{t1}{t2}{0.8}{K}}
+  \let\fr/lhs{\grip/frame/rows{1}{\t/a#draw\t/b#draw\b/l#draw}}
+  \let\st/w{\grip/rewrite{\fr/lhs}{W1}{1}{t1,t2}{\t/a#draw\t/b#draw\b/l#draw\c/one#draw}}
+  \st/w#draw
+}
+
+\ul{
+  \li{\strong{W2 (conditional split).} Under a direct-sum splitting
+  #{V = X \oplus Y} with invertible #{C}, each covariance chord #{K} splits
+  additively into a retained chord #{K_S = S^{-1}} on harmonic-extended ticks
+  plus an eliminated fluctuation chord #{K_C = C^{-1}} (\ref{grip-0050} (2)).}
+}
+
+\p{\strong{Formula translation (reading a pairing diagram back as a moment).}
+For 4 ticks #{\ell_1, \ell_2, \ell_3, \ell_4} on the baseline, the three chord
+matchings #{(12)(34)}, #{(13)(24)}, and #{(14)(23)} translate directly into the
+4-point Wick moment}
+
+##{
+  \omega_Q(\ell_1 \ell_2 \ell_3 \ell_4)
+  = K(\ell_1, \ell_2) K(\ell_3, \ell_4)
+    + K(\ell_1, \ell_3) K(\ell_2, \ell_4)
+    + K(\ell_1, \ell_4) K(\ell_2, \ell_3).
+}
