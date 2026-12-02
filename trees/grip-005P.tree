@@ -1,0 +1,110 @@
+\import{grip-macros}
+\meta{agent-authored}{true}
+\tag{math}
+\tag{grip}
+\taxon{Proposition}
+\title{Gauss into Circuits and the non-functoriality of disintegration}
+\date{2026-12-01}
+
+\p{\strong{Setting:} Real analytic (finite-dimensional Euclidean spaces over
+#{\mathbb{R}} with canonical Euclidean volume; the symmetric monoidal
+semicategory #{\mathsf{Gauss}_{>0}} of centered linear-Gaussian kernels
+#{(M, \Sigma) : X \to Y} with strictly positive definite noise covariance
+#{\Sigma > 0} inside Fritz's Gaussian Markov category (\ref{grip-001C},
+\citet{Section 6}{fritz2020synthetic}), or its unital subcategory obtained by
+adjoining identity and symmetry wires; and real-analytic Circuits precision
+boxes paired with positive running scalars).}
+
+\p{The relationship between #{\mathsf{Gauss}_{>0}} and real-analytic Circuits
+is asymmetric (interface rule IP6):}
+
+\ol{
+  \li{\strong{Faithful symmetric monoidal embedding.} Sending a centered
+  Gaussian kernel #{(M, \Sigma) : X \to Y} (density
+  #{c_{\Sigma^{-1}}^{-1} \exp(-\frac{1}{2}\langle y - M x, \Sigma^{-1}(y - M x)\rangle)})
+  to the open precision box on #{X \oplus Y} with precision}
+  ##{
+    Q_{M, \Sigma}
+    = \begin{pmatrix}
+        M^{\dagger} \Sigma^{-1} M & -M^{\dagger} \Sigma^{-1} \\
+        -\Sigma^{-1} M & \Sigma^{-1}
+      \end{pmatrix}
+  }
+  \p{and running scalar #{c_{\Sigma^{-1}}^{-1} = (2\pi)^{-q_Y / 2} (\det \Sigma)^{-1/2}}
+  (and mapping adjoined identity and symmetry wires to bare wires and
+  crossings) defines a faithful symmetric monoidal embedding
+  #{\Phi : \mathsf{Gauss}_{>0} \hookrightarrow \mathsf{Circuits}_{\mathbb{R}}}.
+  Every embedded kernel box has zero input Schur complement (#{S_X = 0}), and
+  gluing #{\Phi(M_1, \Sigma_1) : X \to Y} to #{\Phi(M_2, \Sigma_2) : Y \to Z}
+  and closing the intermediate wire #{Y} via \ref{grip-004E} (2) reproduces
+  #{\Phi(M_2 M_1,\, \Sigma_2 + M_2 \Sigma_1 M_2^{\dagger})} with exact running
+  scalar #{c_{(\Sigma_2 + M_2 \Sigma_1 M_2^{\dagger})^{-1}}^{-1}}.}
+  \li{\strong{Disintegration is not functorial on Circuits.} Assigning to a
+  positive definite precision box #{Q} on #{X \oplus Y} its conditional kernel
+  #{\kappa_{Y \mid X} = (-C^{-1} B^{\dagger}, C^{-1})} via \ref{grip-004L}
+  fails to preserve composition whenever #{M_2 S_2 \neq 0} (in particular, for
+  every #{Q_2 > 0} with nonzero cross coupling #{B_2 \neq 0}), because closing
+  #{Y} shifts the composite covariance to
+  #{\Sigma_{12} = \Sigma_2 + M_2(\Sigma_1^{-1} + S_2)^{-1} M_2^{\dagger}}
+  instead of #{\Sigma_{\mathrm{comp}} = \Sigma_2 + M_2 \Sigma_1 M_2^{\dagger}}.
+  Explicitly, for #{X = Y = Z = \mathbb{R}} and
+  #{Q_1 = Q_2 = \begin{pmatrix} 2 & 1 \\ 1 & 1 \end{pmatrix} > 0}, each box
+  disintegrates to #{(M_i, \Sigma_i) = (-1, 1)} (with #{S_1 = S_2 = 1}), whose
+  #{\mathsf{Gauss}_{>0}}-composite is #{(M_{\mathrm{comp}}, \Sigma_{\mathrm{comp}}) = (+1, 2)};
+  yet gluing #{Q_1} and #{Q_2} along #{Y} and closing #{Y} in Circuits gives
+  #{Q_{12} = \frac{1}{3}\begin{pmatrix} 5 & -1 \\ -1 & 2 \end{pmatrix}}, whose
+  disintegration is #{(M_{12}, \Sigma_{12}) = (\frac{1}{2}, \frac{3}{2}) \neq (+1, 2)}.}
+}
+
+\proof{
+  \p{For (1), directly #{S_X = M^{\dagger}\Sigma^{-1} M - (-M^{\dagger}\Sigma^{-1})\Sigma(-\Sigma^{-1} M) = 0},
+  and distinct #{(M, \Sigma)} have distinct blocks #{(\Sigma^{-1}, -\Sigma^{-1} M)},
+  so #{\Phi} is faithful (and sends orthogonal direct sums to block-diagonal
+  precision boxes with multiplied running scalars). For composable kernels
+  #{(M_1, \Sigma_1) : X \to Y} and #{(M_2, \Sigma_2) : Y \to Z}, gluing
+  #{\Phi(M_1, \Sigma_1)} and #{\Phi(M_2, \Sigma_2)} on #{X \oplus Y \oplus Z}
+  places interior block #{C_Y = \Sigma_1^{-1} + M_2^{\dagger} \Sigma_2^{-1} M_2 > 0}
+  on #{Y}. By the Woodbury identity (comparing the two LDU factorizations of
+  #{\begin{pmatrix} \Sigma_1^{-1} & -M_2^{\dagger} \\ M_2 & \Sigma_2 \end{pmatrix}}),}
+
+  ##{
+    \Sigma_c^{-1}
+    = \bigl(\Sigma_2 + M_2 \Sigma_1 M_2^{\dagger}\bigr)^{-1}
+    = \Sigma_2^{-1} - \Sigma_2^{-1} M_2 C_Y^{-1} M_2^{\dagger} \Sigma_2^{-1},
+  }
+
+  \p{and #{\Sigma_2^{-1} M_2 C_Y^{-1} \Sigma_1^{-1} = \Sigma_c^{-1} M_2}.
+  Eliminating #{Y} via \ref{grip-004E} (2) therefore yields the #{(X, Z)}
+  Schur box #{Q_{M_2 M_1, \Sigma_c}}. Equating the two block determinants of
+  #{\begin{pmatrix} \Sigma_1^{-1} & -M_2^{\dagger} \\ M_2 & \Sigma_2 \end{pmatrix}}
+  gives #{(\det \Sigma_2)(\det C_Y) = (\det \Sigma_1^{-1})(\det \Sigma_c)},
+  whence}
+
+  ##{
+    (\det \Sigma_1)^{-1/2} (\det \Sigma_2)^{-1/2} (\det C_Y)^{-1/2}
+    = (\det \Sigma_c)^{-1/2};
+  }
+
+  \p{combining with #{(2\pi)^{-q_Y/2} (2\pi)^{-q_Z/2} (2\pi)^{+q_Y/2} = (2\pi)^{-q_Z/2}}
+  yields exact running scalar #{c_{\Sigma_c^{-1}}^{-1}}.}
+
+  \p{For (2), writing #{Q_i = S_i \oplus 0 + Q_{M_i, \Sigma_i}} via
+  \ref{grip-004L} adds #{S_2} to the intermediate #{Y}-block, replacing
+  #{\Sigma_1^{-1}} by #{\widetilde{\Sigma}_1^{-1} = \Sigma_1^{-1} + S_2} in
+  part (1) and yielding
+  #{\Sigma_{12} = \Sigma_2 + M_2 (\Sigma_1^{-1} + S_2)^{-1} M_2^{\dagger}}.
+  Because #{S_2 > 0} gives #{(\Sigma_1^{-1} + S_2)^{-1} < \Sigma_1}, the
+  discrepancy #{\Sigma_{\mathrm{comp}} - \Sigma_{12} = M_2(\Sigma_1 - (\Sigma_1^{-1} + S_2)^{-1}) M_2^{\dagger}}
+  is nonzero whenever #{M_2 S_2 \neq 0}. Specifically, with
+  #{Q_1 = Q_2 = \begin{pmatrix} 2 & 1 \\ 1 & 1 \end{pmatrix}}
+  (symmetric, trace #{3}, determinant #{1 > 0}), each box has #{A = 2},
+  #{B = 1}, #{C = 1}, giving #{M_i = -1}, #{\Sigma_i = 1}, and #{S_i = 1}.
+  Composing in #{\mathsf{Gauss}_{>0}} gives #{M_{\mathrm{comp}} = (-1)(-1) = 1}
+  and #{\Sigma_{\mathrm{comp}} = 1 + (-1)^2 \cdot 1 = 2}. Gluing #{Q_1} and
+  #{Q_2} on #{(x, y, z) \in \mathbb{R}^3} sums their #{y}-blocks to
+  #{Q_{\mathrm{tot}} = \begin{pmatrix} 2 & 1 & 0 \\ 1 & 3 & 1 \\ 0 & 1 & 1 \end{pmatrix}}.
+  Closing #{y} (pivot #{C_Y = 3}) produces
+  #{Q_{12} = \begin{pmatrix} 2 & 0 \\ 0 & 1 \end{pmatrix} - \frac{1}{3}\begin{pmatrix} 1 & 1 \\ 1 & 1 \end{pmatrix} = \frac{1}{3}\begin{pmatrix} 5 & -1 \\ -1 & 2 \end{pmatrix}},
+  whose disintegration has #{M_{12} = -(2/3)^{-1}(-1/3) = \frac{1}{2}} and
+  #{\Sigma_{12} = (2/3)^{-1} = \frac{3}{2}}, proving non-functoriality.}
+}

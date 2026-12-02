@@ -1,0 +1,99 @@
+\import{grip-macros}
+\meta{agent-authored}{true}
+\tag{math}
+\tag{grip}
+\taxon{Proposition}
+\title{Strands through Circuits: equivariant sector decomposition}
+\date{2026-12-01}
+
+\p{\strong{Setting:} Algebraic (finite group #{G}, splitting field #{k} with
+#{\operatorname{char}(k) \nmid |G|}, finite-dimensional #{k[G]}-modules
+#{X, Y} with #{G}-action #{\pi} and #{G}-invariant nondegenerate symmetric
+pairing, and #{G}-equivariant self-adjoint precision box
+#{Q : X \oplus Y \to X \oplus Y} with invertible #{C = \grip/pr_Y Q \iota_Y});
+real analytic (#{k = \mathbb{R}}, orthogonal #{G}-action, #{C > 0}, indexing
+real-irreducible sectors #{\alpha \in \widehat{G}_{\mathbb{R}}} by pairing
+conjugates #{\{\rho, \bar{\rho}\}}).}
+
+\p{For #{\rho \in \widehat{G}}, define the central Strands projector}
+
+##{
+  P_{\rho}
+  = \frac{\dim_k V_{\rho}}{|G|} \sum_{h \in G} \chi_{\rho}(h^{-1})\, \pi(h),
+}
+
+\p{giving #{X = \bigoplus_{\rho} X_{\rho}}, #{Y = \bigoplus_{\rho} Y_{\rho}}
+(over #{\mathbb{R}}, real orthogonal projections #{P_{\alpha} = P_{\rho}} for
+#{\rho \cong \bar{\rho}} and #{P_{\alpha} = P_{\rho} + P_{\bar{\rho}}} for
+#{\rho \not\cong \bar{\rho}} in #{\mathbb{R}[G]}). Then (interface
+rule IP3):}
+
+\ol{
+  \li{\strong{Block-diagonal decomposition.} Because #{Q} is a
+  #{k[G]}-intertwiner, #{Q} preserves every isotypic sector:
+  #{Q = \bigoplus_{\rho} Q_{\rho}} on #{\bigoplus_{\rho} (X_{\rho} \oplus Y_{\rho})},
+  with interior blocks #{C = \bigoplus_{\rho} C_{\rho}} all invertible.}
+  \li{\strong{Sectorwise closing and running-scalar factorization.} Closing the
+  full internal wire #{Y} produces the block-diagonal Schur box
+  #{S = \bigoplus_{\rho} S_{\rho}} (where
+  #{S_{\rho} = A_{\rho} - B_{\rho} C_{\rho}^{-1} B_{\rho}^{\dagger}}) and
+  factors the running scalar across all sectors:}
+  ##{
+    \begin{aligned}
+      (\operatorname{rank}_k Y,\, \det C)
+      &= \prod_{\rho \in \widehat{G}} (\operatorname{rank}_k Y_{\rho},\, \det C_{\rho}), \\
+      c_C
+      &= \prod_{\alpha \in \widehat{G}_{\mathbb{R}}} c_{C_{\alpha}}
+      \qquad (k = \mathbb{R},\ C > 0).
+    \end{aligned}
+  }
+  \li{\strong{Beads commute with closing, retaining decoupled factors.} For
+  every sector #{\rho}, placing the isotypic Strands bead #{P_{\rho}} on #{X}
+  commutes with closing #{Y} (#{P_{\rho} S = S P_{\rho}}, restricting to
+  #{S_{\rho}} on #{X_{\rho}} and #{0} on #{X_{\tau}} for #{\tau \neq \rho});
+  when all of #{Y} is closed before or after projecting #{X} onto sector
+  #{\rho}, the decoupled-sector scalars #{\prod_{\tau \neq \rho} c_{C_{\tau}}}
+  (or #{\prod_{\tau \neq \rho} (\operatorname{rank}_k Y_{\tau}, \det C_{\tau})})
+  remain in the running scalar.}
+}
+
+\proof{
+  \p{For (1), we first verify that #{(P_{\rho})_{\rho \in \widehat{G}}} are
+  central orthogonal idempotents summing to #{\grip/id}. On any irreducible
+  representation #{V_{\tau}}, #{\frac{1}{|G|} \sum_{h \in G} \chi_{\rho}(h^{-1}) \tau(h)}
+  is a #{G}-intertwiner (as #{\chi_{\rho}} is a class function) and hence a
+  scalar #{\lambda \grip/id_{V_{\tau}}} by \ref{grip-0041}. Taking traces and
+  applying character orthogonality (taking the trace in \ref{grip-003W} (2)) gives
+  #{\lambda \dim_k V_{\tau} = \frac{1}{|G|}\sum_{h \in G} \chi_{\rho}(h^{-1}) \chi_{\tau}(h) = \delta_{\rho\tau}},
+  so #{P_{\rho}|_{V_{\tau}} = \delta_{\rho\tau} \grip/id_{V_{\tau}}}. By
+  Maschke semisimplicity (\ref{grip-0040}), #{P_{\rho} P_{\tau} = \delta_{\rho\tau} P_{\rho}}
+  and #{\sum_{\rho} P_{\rho} = \grip/id} on #{X \oplus Y}. Over #{\mathbb{R}}
+  with orthogonal #{G}-action, combining each non-real conjugate pair into
+  #{P_{\alpha} = P_{\rho} + P_{\bar{\rho}}} yields real self-adjoint central
+  orthogonal projections in #{\mathbb{R}[G]} summing to #{\grip/id}. Because
+  #{Q} commutes with #{\pi(h)} for all #{h \in G}, #{Q} commutes with every
+  #{P_{\rho}} (and #{P_{\alpha}}), mapping each sector into itself and giving
+  #{Q = \bigoplus Q_{\rho}}, #{A = \bigoplus A_{\rho}},
+  #{B = \bigoplus B_{\rho}}, #{C = \bigoplus C_{\rho}}, with #{C} invertible
+  if and only if every diagonal block #{C_{\rho}} is invertible.}
+
+  \p{For (2), inverting #{C} blockwise gives
+  #{S = A - B C^{-1} B^{\dagger} = \bigoplus (A_{\rho} - B_{\rho} C_{\rho}^{-1} B_{\rho}^{\dagger}) = \bigoplus S_{\rho}}.
+  Additivity of rank (#{\operatorname{rank}_k Y = \sum \operatorname{rank}_k Y_{\rho}})
+  and multiplicativity of block determinants (#{\det C = \prod \det C_{\rho}})
+  give the monoid product in #{\mathbb{N} \times k^{\times}}, and over
+  #{\mathbb{R}} with #{C > 0} give
+  #{c_C = (2\pi)^{(\sum_{\alpha} q_{\alpha})/2} (\prod_{\alpha} \det C_{\alpha})^{-1/2} = \prod_{\alpha} c_{C_{\alpha}}}.}
+
+  \p{For (3), #{P_{\rho}} projects #{X} onto #{X_{\rho}} and commutes with
+  #{S}, so #{P_{\rho} S = S P_{\rho}} restricts to #{S_{\rho}} on #{X_{\rho}}
+  and vanishes on all other sectors. Because closing all of #{Y} integrates out
+  every #{Y_{\tau}}, every sector contributes its factor #{c_{C_{\tau}}} to the
+  running scalar regardless of whether #{X} is projected onto #{X_{\rho}}.}
+
+  \p{\em{Bilinear-form remark.} For a #{G}-invariant symmetric bilinear form
+  #{Q : V \to V^*} without a #{G}-invariant identification #{V \cong V^*},
+  Schur's lemma pairs #{V_{\rho}} with #{V_{\rho^*}}, so #{Q} decomposes over
+  self-dual sectors #{\rho \cong \rho^*} and dual pairs #{\{\rho, \rho^*\}}
+  with the identical Schur and running-scalar factorization.}
+}

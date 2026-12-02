@@ -1,0 +1,75 @@
+\import{grip-macros}
+\meta{agent-authored}{true}
+\tag{math}
+\tag{grip}
+\taxon{Proposition}
+\title{Circuits to Pairings: evaluation identity}
+\date{2026-12-01}
+
+\p{\strong{Setting:} Algebraic (finite free splitting #{V = X \oplus Y} over a
+commutative unital ring #{k} with #{2 \in k^{\times}}, invertible symmetric
+bilinear form #{Q : V \to V^*} whose interior block #{C = \iota_Y^* Q \iota_Y}
+is invertible, with Schur complement #{S = A - B C^{-1} B^*}); real analytic
+(Euclidean #{X \oplus Y} with #{Q > 0}) for Lebesgue integration.}
+
+\p{Let #{\ell_1, \dots, \ell_r \in V^*} be linear forms placed as polynomial
+legs on a Circuits \vocabk{precision box}{grip-004D} #{Q} on #{X \oplus Y}.
+Disintegrating #{Q} along #{Y} (\ref{grip-004L}) and handing the eliminated
+kernel box #{\kappa_{Y \mid X}} to Pairings (\ref{grip-0050}) yields the
+exact evaluation identity (interface rule IP1):}
+
+\ol{
+  \li{\strong{Conditional pairing evaluation.} Applying the algebraic
+  conditional expectation #{E_Y} of \ref{grip-004E} (3) to the product
+  #{\ell_1 \cdots \ell_r} evaluates to the Pairings baseline sum over all
+  subsets #{U \subseteq \{1, \dots, r\}} of even cardinality and all perfect
+  matchings #{\pi \in \mathcal{M}_U}, weighted by the eliminated propagator
+  #{K_C = C^{-1}} on each contracted pair and evaluating every uncontracted leg
+  #{c \notin U} on its harmonic extension #{h_X(x) = (x, -C^{-1} B^* x)}:}
+  ##{
+    E_Y(\ell_1 \cdots \ell_r)(x)
+    = \sum_{\substack{U \subseteq \{1, \dots, r\} \\ |U|\text{ even}}}
+      \left(\sum_{\pi \in \mathcal{M}_U}
+        \prod_{\{a, b\} \in \pi} C^{-1}(\ell_{a, Y}, \ell_{b, Y})\right)
+      \prod_{c \notin U} \ell_c\bigl(h_X(x)\bigr),
+  }
+  \p{where #{\ell_{a, Y} = \ell_a \circ \iota_Y \in Y^*}.}
+  \li{\strong{Full moment identity.} Closing the internal wire #{Y} against
+  #{C} multiplies the unnormalized fiber integral by the Circuits running
+  scalar #{(\operatorname{rank}_k Y, \det C)} (or
+  #{c_C = (2\pi)^{q/2} (\det C)^{-1/2}} with #{q = \dim Y} over #{\mathbb{R}}):}
+  ##{
+    \int_Y w_Q(x, y)\, \ell_1 \cdots \ell_r\, dy
+    = c_C\, w_S(x)\, E_Y(\ell_1 \cdots \ell_r)(x).
+  }
+  \p{Subsequently closing the retained wire #{X} against #{S} multiplies further
+  by #{(\operatorname{rank}_k X, \det S)} (or #{c_S}, with #{c_C c_S = c_Q}),
+  while the normalized expectation satisfies
+  #{\omega_Q(\ell_1 \cdots \ell_r) = \omega_S\bigl(E_Y(\ell_1 \cdots \ell_r)\bigr)},
+  matching Pairings rules W1 and W2 (\ref{grip-0050}).}
+}
+
+\proof{
+  \p{Write each #{\ell_a(x, y) = \ell_a(h_X(x)) + \ell_{a, Y}(u)} in the
+  square-completed coordinates #{(x, u)} with #{u = y + C^{-1} B^* x}
+  (\ref{grip-004E} (1)). Expanding the product
+  #{\prod_{a=1}^r (\ell_a(h_X(x)) + \ell_{a, Y}(u))} over all subsets
+  #{U \subseteq \{1, \dots, r\}} of indices choosing the fluctuation term
+  #{\ell_{a, Y}(u)} gives}
+
+  ##{
+    \prod_{a=1}^{r} \ell_a(x, y)
+    = \sum_{U \subseteq \{1, \dots, r\}}
+      \left(\prod_{c \notin U} \ell_c\bigl(h_X(x)\bigr)\right)
+      \left(\prod_{a \in U} \ell_{a, Y}(u)\right).
+  }
+
+  \p{By \ref{grip-004L} and \ref{grip-004E} (3), #{E_Y} treats #{x} as constant
+  and applies the centered Gaussian expectation #{\omega_C} on #{u} with
+  covariance #{K_C = C^{-1}}. Evaluating #{\omega_C(\prod_{a \in U} \ell_{a, Y}(u))}
+  by Pairings rule W1 (\ref{grip-0050} (1)) annihilates odd #{|U|} and expands
+  even #{|U|} as #{\sum_{\pi \in \mathcal{M}_U} \prod_{\{a, b\} \in \pi} C^{-1}(\ell_{a, Y}, \ell_{b, Y})},
+  proving (1). Part (2) follows directly from #{\omega_Q = \omega_S \circ E_Y}
+  (\ref{grip-004E} (3)) and the unnormalized fiber integral of \ref{grip-004E} (2)
+  over #{\mathbb{R}}.}
+}
