@@ -1,0 +1,105 @@
+\import{grip-macros}
+\meta{agent-authored}{true}
+\tag{math}
+\tag{grip}
+\taxon{Lemma}
+\title{Matrix orthogonality by edge averaging}
+\date{2026-12-01}
+
+\p{\strong{Setting:} Algebraic (finite group #{G} and a splitting field #{k}
+of #{G} whose characteristic does not divide #{|G|}, so #{|G| \in k^{\times}},
+every irreducible representation #{\rho} satisfies
+#{\dim_k V_{\rho} \mid |G|} and hence #{\dim_k V_{\rho} \in k^{\times}}, and
+#{\operatorname{End}_{k[G]}(V_{\rho}) = k \cdot \grip/id_{V_{\rho}}}).}
+
+\p{Let #{(\rho, V_{\rho})} and #{(\tau, V_{\tau})} be absolutely irreducible
+finite-dimensional representations of #{G} over #{k}, chosen from a fixed
+system #{\widehat{G}} of pairwise non-isomorphic representatives.}
+
+\ol{
+  \li{\strong{Conjugation average.} For every #{k}-linear map
+  #{M : V_{\tau} \to V_{\rho}},}
+  ##{
+    \frac{1}{|G|} \sum_{h \in G} \rho(h)\, M\, \tau(h^{-1})
+    = \begin{cases}
+        0 & \text{if } \rho \neq \tau, \\
+        \dfrac{\grip/tr(M)}{\dim_k V_{\rho}}\,\grip/id_{V_{\rho}} & \text{if } \rho = \tau.
+      \end{cases}
+  }
+  \li{\strong{Opposite-strand edge average.} Equivalently, as an endomorphism
+  of #{V_{\rho} \otimes_k V_{\tau}^*},}
+  ##{
+    \frac{1}{|G|} \sum_{h \in G} \rho(h) \otimes_k \tau^*(h)
+    = \begin{cases}
+        0 & \text{if } \rho \neq \tau, \\
+        \begin{aligned}
+          \dfrac{1}{\dim_k V_{\rho}}\,&
+          \grip/coev_{V_{\rho}} \circ \grip/ev_{V_{\rho}} \\
+          &\circ \grip/swap_{V_{\rho}, V_{\rho}^*}
+        \end{aligned} & \text{if } \rho = \tau.
+      \end{cases}
+  }
+  \li{\strong{Character orthogonality and class-function basis (R1).} The
+  irreducible characters #{\chi_{\rho}(h) = \grip/tr(\rho(h))} satisfy
+  #{\frac{1}{|G|} \sum_{h \in G} \chi_{\rho}(h)\,\chi_{\tau}(h^{-1}) = \delta_{\rho\tau}}
+  and form a #{k}-basis of the space of class functions #{G \to k}. Hence
+  every class function #{f : G \to k} expands uniquely as
+  #{f(h) = \sum_{\rho \in \widehat{G}} c_{\rho}\,\chi_{\rho}(h)} with
+  #{c_{\rho} = \frac{1}{|G|} \sum_{h \in G} f(h)\,\chi_{\rho}(h^{-1})}.}
+}
+
+\proof{
+  \p{For (1), set #{\mathcal{A}(M) = \frac{1}{|G|} \sum_{h \in G} \rho(h) M
+  \tau(h^{-1}) : V_{\tau} \to V_{\rho}}. For any #{g \in G}, reindexing
+  #{h' = g h} gives}
+
+  ##{
+    \rho(g)\,\mathcal{A}(M)
+    = \frac{1}{|G|} \sum_{h \in G} \rho(g h)\, M\, \tau((g h)^{-1})\,\tau(g)
+    = \mathcal{A}(M)\,\tau(g),
+  }
+
+  \p{so #{\mathcal{A}(M) \in \operatorname{Hom}_{k[G]}(V_{\tau}, V_{\rho})}.
+  Because #{\rho} and #{\tau} are irreducible, Schur's lemma forces
+  #{\mathcal{A}(M) = 0} whenever #{\rho \neq \tau}. When #{\rho = \tau},
+  absolute irreducibility gives #{\mathcal{A}(M) = \lambda\,\grip/id_{V_{\rho}}}
+  for a scalar #{\lambda \in k}. Taking the trace of both sides and using
+  #{\grip/tr(\rho(h) M \rho(h^{-1})) = \grip/tr(M)} yields
+  #{\grip/tr(M) = \lambda\,\dim_k V_{\rho}}, so
+  #{\lambda = \grip/tr(M) / \dim_k V_{\rho}} (valid because
+  #{\dim_k V_{\rho} \in k^{\times}}).}
+
+  \p{For (2), under the canonical isomorphism
+  #{\Phi : V_{\rho} \otimes_k V_{\tau}^* \xrightarrow{\sim} \operatorname{Hom}_k(V_{\tau}, V_{\rho})},
+  #{\Phi(v \otimes \alpha)(w) = \alpha(w)\,v}, the operator
+  #{\rho(h) \otimes_k \tau^*(h)} corresponds to conjugation
+  #{M \mapsto \rho(h) M \tau(h^{-1})}. On the right-hand side for
+  #{\rho = \tau},}
+
+  ##{
+    \grip/coev_{V_{\rho}} \circ \grip/ev_{V_{\rho}} \circ
+    \grip/swap_{V_{\rho}, V_{\rho}^*}(v \otimes \alpha)
+    = \alpha(v)\,\grip/coev_{V_{\rho}}(1_k),
+  }
+
+  \p{which #{\Phi} maps to #{\alpha(v)\,\grip/id_{V_{\rho}} =
+  \grip/tr(\Phi(v \otimes \alpha))\,\grip/id_{V_{\rho}}}. Dividing by
+  #{\dim_k V_{\rho}} matches (1) identically.}
+
+  \p{For (3), choosing bases of #{V_{\rho}} and #{V_{\tau}} and testing (1) on
+  matrix units #{E_{jk}} gives
+  #{\frac{1}{|G|} \sum_{h \in G} \rho(h)_{ij}\,\tau(h^{-1})_{kl} = \delta_{\rho\tau}\delta_{il}\delta_{jk} / \dim_k V_{\rho}}.
+  Setting #{i = j} and #{k = l} and summing over #{i} and #{k} yields
+  #{\frac{1}{|G|} \sum_{h \in G} \chi_{\rho}(h)\,\chi_{\tau}(h^{-1}) = \delta_{\rho\tau}},
+  so the characters #{\{\chi_{\rho} : \rho \in \widehat{G}\}} are #{k}-linearly
+  independent. Because #{k} is a splitting field with #{\operatorname{char}(k) \nmid |G|},
+  Maschke's theorem and the Artin-Wedderburn decomposition
+  #{k[G] \cong \prod_{\rho \in \widehat{G}} \operatorname{End}_k(V_{\rho})}
+  show that the center #{Z(k[G])} has dimension #{|\widehat{G}|}; on the other
+  hand, the conjugacy-class sums form a #{k}-basis of #{Z(k[G])}, so
+  #{|\widehat{G}|} equals the number of conjugacy classes of #{G}, which is the
+  dimension of the space of class functions #{G \to k}. Hence
+  #{\{\chi_{\rho}\}} is a basis of class functions, and pairing any
+  #{f = \sum_{\tau} c_{\tau} \chi_{\tau}} against #{\chi_{\rho}(h^{-1})}
+  recovers #{c_{\rho} = \frac{1}{|G|} \sum_{h \in G} f(h)\,\chi_{\rho}(h^{-1})}.}
+}

@@ -1,0 +1,90 @@
+\import{grip-macros}
+\meta{agent-authored}{true}
+\tag{math}
+\tag{grip}
+\taxon{Example}
+\title{Two-dimensional finite-group gauge theory on a closed surface}
+\date{2026-12-01}
+
+\p{\strong{Setting:} Algebraic (finite group #{G}, splitting field #{k} of #{G}
+with #{\operatorname{char}(k) \nmid |G|}, and a finite cell decomposition of a
+connected closed orientable surface #{\Sigma_g} of genus #{g \ge 0} with
+#{|V_{\Sigma}|} vertices, #{|E_{\Sigma}|} oriented edges, and #{P} nonempty
+polygonal plaquettes satisfying Euler's relation
+#{|V_{\Sigma}| - |E_{\Sigma}| + P = 2 - 2g}).}
+
+\p{Assign a class function #{f : G \to k} with character expansion
+#{f(h) = \sum_{\rho \in \widehat{G}} c_{\rho}\,\chi_{\rho}(h)} to every
+plaquette #{p}. The normalized partition function}
+
+##{
+  Z_{\Sigma_g}(f)
+  = \frac{1}{|G|^{|E_{\Sigma}|}}
+    \sum_{U : E_{\Sigma} \to G} \prod_{p=1}^P f(U_{\partial p})
+}
+
+\p{evaluates in Strands by R1, R2, and R3 (\ref{grip-003X}) to the Migdal-Witten
+surface character formula (\citet{p. 414, Equation (9)}{migdal1975recursion};
+\citet{Sections 2.2-2.3, Equations (2.44)-(2.51)}{witten1991quantum}):}
+
+##{
+  Z_{\Sigma_g}(f)
+  = \sum_{\rho \in \widehat{G}}
+      (\dim_k V_{\rho})^{2 - 2g}
+      \left(\frac{c_{\rho}}{\dim_k V_{\rho}}\right)^P.
+}
+
+\p{\em{Derivation.} First apply R1 to each of the #{P} plaquettes, obtaining
+a sum over assignments #{\rho_p \in \widehat{G}} with running scalar
+#{\prod_{p=1}^P c_{\rho_p}} and one closed #{\rho_p}-strand tracing the
+oriented boundary #{\partial p} of each plaquette. Because #{\Sigma_g} is
+orientable, every edge #{e \in E_{\Sigma}} appears twice across plaquette
+boundaries with opposite orientations, carrying #{\rho_{p_1}(U_e)} and
+#{\rho_{p_2}(U_e^{-1})}.}
+
+\p{Next apply R2 (\ref{grip-003W} (2)) to average every edge #{e \in E_{\Sigma}}.
+Each edge forces the two adjacent plaquettes to carry the same representation
+#{\rho_{p_1} = \rho_{p_2}} and multiplies the running scalar by
+#{(\dim_k V_{\rho})^{-1}}. Because #{\Sigma_g} is connected, the dual
+adjacency graph of plaquettes is connected, so all #{P} plaquettes share a
+single label #{\rho \in \widehat{G}}, and the #{|E_{\Sigma}|} edges contribute
+#{(\dim_k V_{\rho})^{-|E_{\Sigma}|}}.}
+
+\p{At each edge cut by R2, the evaluation and coevaluation turn-backs connect
+adjacent plaquette corners meeting at the same endpoint of #{e}. Walking around
+the circular link of each vertex #{v \in V_{\Sigma}} closes into exactly 1
+empty #{\rho}-loop per vertex (including when an edge is a self-loop or borders
+the same plaquette twice, because the cyclic link order at #{v} fixes the
+closed cycle). Applying R3 to the #{|V_{\Sigma}|} empty loops multiplies the
+running scalar by #{(\dim_k V_{\rho})^{|V_{\Sigma}|}}. Multiplying the scalar
+factors for fixed #{\rho} gives}
+
+##{
+  \begin{aligned}
+    c_{\rho}^P \, (\dim_k V_{\rho})^{|V_{\Sigma}| - |E_{\Sigma}|}
+    &= (\dim_k V_{\rho})^{|V_{\Sigma}| - |E_{\Sigma}| + P}
+       \left(\frac{c_{\rho}}{\dim_k V_{\rho}}\right)^P \\
+    &= (\dim_k V_{\rho})^{2 - 2g}
+       \left(\frac{c_{\rho}}{\dim_k V_{\rho}}\right)^P,
+  \end{aligned}
+}
+
+\p{and summing over #{\rho \in \widehat{G}} yields the stated formula.}
+
+\p{\em{Explicit check for #{G = S_3}.} Over #{\mathbb{Q}}, #{S_3} has 3
+irreducible representations: trivial (#{\dim 1}), sign (#{\dim 1}), and
+standard (#{\dim 2}), with #{1^2 + 1^2 + 2^2 = 6 = |S_3|}. Take the class
+function #{f(1) = 6}, #{f(\text{transposition}) = 2}, and
+#{f(\text{3-cycle}) = 0}; its character coefficients are #{c_{\mathrm{triv}} = 2},
+#{c_{\mathrm{sgn}} = 0}, and #{c_{\mathrm{std}} = 2}.}
+
+\ul{
+  \li{\strong{Sphere (#{g = 0}, #{P = 2}, #{|E| = 1}, #{|V| = 1}).} The
+  surface formula gives #{1^2 (2/1)^2 + 1^2 (0/1)^2 + 2^2 (2/2)^2 = 4 + 0 + 4 = 8},
+  matching the direct sum #{\frac{1}{6}(1 \cdot 6^2 + 3 \cdot 2^2 + 2 \cdot 0^2) = 48/6 = 8}.}
+  \li{\strong{Torus (#{g = 1}, #{P = 1}, #{|E| = 2}, #{|V| = 1}).} The
+  surface formula gives #{1^0 (2/1)^1 + 1^0 (0/1)^1 + 2^0 (2/2)^1 = 2 + 0 + 1 = 3}.
+  Directly, the single plaquette has commutator holonomy #{[a, b] = a b a^{-1} b^{-1}},
+  which equals #{1} for 18 commuting pairs in #{S_3 \times S_3} and a 3-cycle
+  for the remaining 18 pairs, giving #{\frac{1}{36}(18 \cdot 6 + 18 \cdot 0) = 3}.}
+}
