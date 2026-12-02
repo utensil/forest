@@ -4,14 +4,21 @@
 \tag{grip}
 \taxon{Definition}
 \title{Phase spiders, Hadamard boxes, and qudit Fourier maps}
-\date{2026-12-01}
+\date{2026-12-02}
 
 \p{Over #{\mathbb{C}}, let #{|0\rangle, |1\rangle} be the standard
-computational basis of #{\mathbb{C}^2}, and let
-#{|+\rangle = \frac{1}{\sqrt{2}}(|0\rangle + |1\rangle)} and
-#{|-\rangle = \frac{1}{\sqrt{2}}(|0\rangle - |1\rangle)} be the conjugate
-Hadamard basis. For integers #{m, r \ge 0} and phase #{\alpha \in \mathbb{R}},
-the \newvocab{Z and X spiders} #{Z^m_r(\alpha), X^m_r(\alpha) : (\mathbb{C}^2)^{\otimes m} \to (\mathbb{C}^2)^{\otimes r}}
+computational basis of #{\mathbb{C}^2}, and let the conjugate Hadamard basis be}
+
+##{
+  \begin{aligned}
+    |+\rangle &= \frac{1}{\sqrt{2}}\bigl(|0\rangle + |1\rangle\bigr), \\
+    |-\rangle &= \frac{1}{\sqrt{2}}\bigl(|0\rangle - |1\rangle\bigr).
+  \end{aligned}
+}
+
+\p{For integers #{m, r \ge 0} and phase #{\alpha \in \mathbb{R}}, the
+\newvocab{Z and X spiders}
+#{Z^m_r(\alpha), X^m_r(\alpha) : (\mathbb{C}^2)^{\otimes m} \to (\mathbb{C}^2)^{\otimes r}}
 are the linear maps (\citet{Sections 2.1 and 2.3}{coecke2011interacting};
 \citet{Section 3.1}{vandewetering2020zx})}
 
@@ -27,29 +34,39 @@ are the linear maps (\citet{Sections 2.1 and 2.3}{coecke2011interacting};
 }
 
 \p{The single-qubit \newvocab{Hadamard box} (written #{H} throughout this
-chapter, scoped distinctly from a general Hilbert space) is the unitary
+section, scoped distinctly from a general Hilbert space) is the unitary
 involution #{H : \mathbb{C}^2 \to \mathbb{C}^2} sending #{|0\rangle \mapsto |+\rangle}
 and #{|1\rangle \mapsto |-\rangle} (\citet{Section 3.6}{vandewetering2020zx}).}
 
 \p{More generally, let #{k} be a commutative unital ring, let #{n \ge 1}, and
 fix the standard basis #{(e_j)_{j \in \mathbb{Z}/n\mathbb{Z}}} of #{k^n} with
 dual basis #{(e^j)}. For any tuple #{c = (c_0, \dots, c_{n-1}) \in k^n}, the
-\newvocab{qudit phase spider} #{\delta^m_r(c) : (k^n)^{\otimes m} \to (k^n)^{\otimes r}}
-is defined by}
+\newvocab{qudit phase spider}
+#{\delta^m_r(c) : (k^n)^{\otimes m} \to (k^n)^{\otimes r}} is defined by}
 
 ##{
   \delta^m_r(c)
   = \sum_{j \in \mathbb{Z}/n\mathbb{Z}}
-    c_j\, e_j^{\otimes r} \otimes (e^j)^{\otimes m}
+    c_j\, e_j^{\otimes r} \otimes (e^j)^{\otimes m}.
 }
 
-\p{(with #{\delta^m_r = \delta^m_r(1, \dots, 1)} the unphased copy spider; in
-particular, #{\delta^2_1} is the pointwise Hadamard product
-#{(u \odot v)_j = u_j v_j}). The \newvocab{cyclic addition spider}
-#{\mu : k^n \otimes_k k^n \to k^n} is the group-algebra convolution product
-#{\mu(e_s \otimes e_t) = e_{s + t \bmod n}}, written #{(a * b)_r = \sum_{s \in \mathbb{Z}/n\mathbb{Z}} a_s b_{r - s}}.
-When #{k} contains a principal #{n}-th root of unity #{\omega} (meaning
+\p{Setting #{c = (1, \dots, 1)} gives the unphased copy spider
+#{\delta^m_r}; in particular, #{\delta^2_1} is the pointwise Hadamard product
+#{(u \odot v)_j = u_j v_j}.}
+
+\p{The \newvocab{cyclic addition spider} #{\mu : k^n \otimes_k k^n \to k^n} is
+the group-algebra convolution product #{\mu(e_s \otimes e_t) = e_{s + t \bmod n}},
+written}
+
+##{
+  (a * b)_r = \sum_{s \in \mathbb{Z}/n\mathbb{Z}} a_s\, b_{r - s}.
+}
+
+\p{When #{k} contains a principal #{n}-th root of unity #{\omega} (meaning
 #{\omega^n = 1} and #{\sum_{j=0}^{n-1} \omega^{jr} = 0} for #{1 \le r < n}, as
 in \ref{grip-0005}), the \newvocab{discrete Fourier box} #{F : k^n \to k^n} is
-the #{k}-linear map with matrix entries #{F_{jm} = \omega^{jm}}, namely
-#{(Fa)_j = \sum_{m=0}^{n-1} \omega^{jm} a_m}.}
+the #{k}-linear map with matrix entries #{F_{jm} = \omega^{jm}}:}
+
+##{
+  (Fa)_j = \sum_{m=0}^{n-1} \omega^{jm} a_m.
+}

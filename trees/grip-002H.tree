@@ -4,12 +4,13 @@
 \tag{grip}
 \taxon{Example}
 \title{CNOT, Bell-state preparation, and teleportation in ZX}
-\date{2026-12-01}
+\date{2026-12-02}
 
 \p{\strong{Setting:} Algebraic over #{\mathbb{C}} on qubit registers
 #{(\mathbb{C}^2)^{\otimes m}} with exact running scalars. This adapts
 \citet{Sections 3.2.1 and 3.3.1}{coecke2011interacting} and
-\citet{Sections 2.1 and 5}{vandewetering2020zx}.}
+\citet{Sections 2.1 and 5}{vandewetering2020zx}, giving the computational-basis
+verification behind \ref{grip-0074}.}
 
 \p{Join a 1-to-2 [Z spider](grip-002C) #{Z^1_2(0)} on the control qubit to a
 2-to-1 [X spider](grip-002C) #{X^2_1(0)} on the target qubit. On computational
@@ -19,10 +20,10 @@ basis vectors #{|x, y\rangle} (#{x, y \in \{0, 1\}}), using
 
 ##{
   \begin{aligned}
-    \langle a, b \mid \bigl(\grip/id \otimes X^2_1(0)\bigr)
-      \bigl(Z^1_2(0) \otimes \grip/id\bigr) \mid x, y \rangle
-    &= \delta_{a, x}\, \frac{1 + (-1)^{b + x + y}}{2\sqrt{2}} \\
-    &= \frac{1}{\sqrt{2}}\, \delta_{a, x}\, \delta_{b, x \oplus y},
+    &\langle a, b \mid \bigl(\grip/id \otimes X^2_1(0)\bigr)
+      \bigl(Z^1_2(0) \otimes \grip/id\bigr) \mid x, y \rangle \\
+    &\qquad = \delta_{a, x}\, \frac{1 + (-1)^{b + x + y}}{2\sqrt{2}} \\
+    &\qquad = \frac{1}{\sqrt{2}}\, \delta_{a, x}\, \delta_{b, x \oplus y},
   \end{aligned}
 }
 
@@ -35,44 +36,61 @@ operator is realized with exact running scalar #{\sqrt{2}}:}
     \circ \bigl(Z^1_2(0) \otimes \grip/id\bigr).
 }
 
-\p{To prepare the normalized Bell state
-#{|\Phi^+\rangle = \frac{1}{\sqrt{2}}(|00\rangle + |11\rangle)}, note from
+\p{To prepare the normalized Bell state #{|\Phi^+\rangle}, recall from
 \ref{grip-002D} that #{|+\rangle \otimes |0\rangle = \frac{1}{2}\, Z^0_1(0) \otimes X^0_1(0)}.
 Applying #{\operatorname{CNOT}} and fusing both same-color pairs by
-\ref{grip-002E} (#{Z^1_2(0) \circ Z^0_1(0) = Z^0_2(0)} and
-#{X^2_1(0) \circ (\grip/id \otimes X^0_1(0)) = X^1_1(0) = \grip/id}) gives}
+\ref{grip-002E},}
 
 ##{
-  \operatorname{CNOT}\bigl(|+\rangle \otimes |0\rangle\bigr)
-  = \frac{\sqrt{2}}{2}\, Z^0_2(0)
-  = \frac{1}{\sqrt{2}}\bigl(|00\rangle + |11\rangle\bigr)
-  = |\Phi^+\rangle.
+  \begin{aligned}
+    Z^1_2(0) \circ Z^0_1(0) &= Z^0_2(0), \\
+    X^2_1(0) \circ \bigl(\grip/id \otimes X^0_1(0)\bigr) &= X^1_1(0) = \grip/id,
+  \end{aligned}
 }
 
-\p{Finally, the unnormalized Bell cup and cap of \ref{grip-000E} coincide in
+\p{yields}
+
+##{
+  \begin{aligned}
+    \operatorname{CNOT}\bigl(|+\rangle \otimes |0\rangle\bigr)
+    &= \frac{\sqrt{2}}{2}\, Z^0_2(0) \\
+    &= \frac{1}{\sqrt{2}}\bigl(|00\rangle + |11\rangle\bigr) \\
+    &= |\Phi^+\rangle.
+  \end{aligned}
+}
+
+\p{Next, the unnormalized Bell cup and cap of \ref{grip-000E} coincide in
 both spider colors by direct expansion in #{|+\rangle, |-\rangle}:}
 
 ##{
   \begin{aligned}
-    Z^0_2(0) &= |00\rangle + |11\rangle = |{+}\,{+}\rangle + |{-}\,{-}\rangle = X^0_2(0), \\
-    Z^2_0(0) &= \langle 00| + \langle 11| = \langle {+}\,{+}| + \langle {-}\,{-}| = X^2_0(0).
+    Z^0_2(0)
+    &= |00\rangle + |11\rangle \\
+    &= |{+}\,{+}\rangle + |{-}\,{-}\rangle
+     = X^0_2(0), \\
+    Z^2_0(0)
+    &= \langle 00| + \langle 11| \\
+    &= \langle {+}\,{+}| + \langle {-}\,{-}|
+     = X^2_0(0).
   \end{aligned}
 }
 
 \p{In quantum teleportation, the Bell measurement branch
 #{\frac{1}{\sqrt{2}} Z^2_0(0)(U_a^{\dagger} \otimes \grip/id)} and Bob's
 matching Pauli correction #{U_a} place a matching pair of #{\pi}-spiders on
-the bent wire (each contributing #{\frac{1}{\sqrt{2}}} from the normalized
-Bell state and effect). By \ref{grip-002E}, the two Z-branch spiders fuse
+the bent wire, each contributing #{\frac{1}{\sqrt{2}}} from the normalized
+Bell state and effect. By \ref{grip-002E}, the two Z-branch spiders fuse
 directly to}
 
 ##{
-  \frac{1}{2}\, Z^1_1(\pi) \bigl(Z^2_0(0) \otimes \grip/id\bigr)
-    \bigl(Z^1_1(\pi) \otimes Z^0_2(0)\bigr)
-  = \frac{1}{2}\, Z^1_1(2\pi)
-  = \frac{1}{2}\, \grip/id,
+  \begin{aligned}
+    &\frac{1}{2}\, Z^1_1(\pi) \bigl(Z^2_0(0) \otimes \grip/id\bigr)
+      \bigl(Z^1_1(\pi) \otimes Z^0_2(0)\bigr) \\
+    &\qquad = \frac{1}{2}\, Z^1_1(2\pi) \\
+    &\qquad = \frac{1}{2}\, \grip/id.
+  \end{aligned}
 }
 
-\p{and replacing #{Z} by #{X} gives the identical cancellation for #{X^1_1(\pi)}
+\p{Replacing #{Z} by #{X} gives the identical cancellation for #{X^1_1(\pi)}
 (and their product handles #{Y = i X Z}), recovering the snake reduction of
 \ref{grip-000E} for #{d = 2} with exact running scalar #{\frac{1}{2}}.}
