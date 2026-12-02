@@ -1,0 +1,53 @@
+\import{grip-macros}
+\meta{agent-authored}{true}
+\tag{math}
+\tag{grip}
+\taxon{Proposition}
+\title{Duals and snake on representation strands}
+\date{2026-12-01}
+
+\p{\strong{Setting:} Algebraic (finite free #{k}-modules carrying a linear
+action of a group #{G} over a commutative unital ring #{k} in
+#{\mathsf{Rep}_k(G)}).}
+
+\p{Let #{(\rho, V)} be a finite free #{k[G]}-module, and equip the dual module
+#{V^* = \operatorname{Hom}_k(V, k)} with the contragredient action
+#{\rho^*(g)(\alpha)(v) = \alpha(\rho(g^{-1}) v)}. Then the canonical maps
+#{\grip/ev_V : V^* \otimes_k V \to k} and #{\grip/coev_V : k \to V \otimes_k V^*}
+of \ref{grip-000C} are #{k[G]}-intertwiners satisfying both snake equations in
+#{\mathsf{Rep}_k(G)} (rule E1), and sliding a transport coupon around a
+turn-back reverses its group element:}
+
+##{
+  \begin{aligned}
+    \grip/ev_V \circ (\grip/id_{V^*} \otimes_k \rho(g))
+    &= \grip/ev_V \circ (\rho^*(g^{-1}) \otimes_k \grip/id_V), \\
+    (\rho(g) \otimes_k \grip/id_{V^*}) \circ \grip/coev_V
+    &= (\grip/id_V \otimes_k \rho^*(g^{-1})) \circ \grip/coev_V.
+  \end{aligned}
+}
+
+\proof{
+  \p{For #{\alpha \in V^*} and #{v \in V},}
+
+  ##{
+    \grip/ev_V\bigl((\rho^*(g)\alpha) \otimes (\rho(g) v)\bigr)
+    = (\rho^*(g)\alpha)(\rho(g) v)
+    = \alpha\bigl(\rho(g^{-1})\rho(g) v\bigr)
+    = \alpha(v)
+    = \grip/ev_V(\alpha \otimes v),
+  }
+
+  \p{so #{\grip/ev_V} is a #{k[G]}-intertwiner (with trivial #{G}-action on
+  #{k}). Under the canonical isomorphism
+  #{\Phi : V \otimes_k V^* \xrightarrow{\sim} \operatorname{End}_k(V)}, the
+  diagonal action #{\rho(g) \otimes_k \rho^*(g)} acts on #{\operatorname{End}_k(V)}
+  by conjugation #{T \mapsto \rho(g) T \rho(g^{-1})}, which fixes
+  #{\grip/id_V = \Phi(\grip/coev_V(1_k))}; hence #{\grip/coev_V} is a
+  #{k[G]}-intertwiner. Both snake equations hold by \ref{grip-000C}. Finally,
+  replacing #{\alpha} by #{\rho^*(g^{-1})\alpha} in the evaluation identity
+  gives #{\grip/ev_V(\alpha \otimes \rho(g) v) = \grip/ev_V(\rho^*(g^{-1})\alpha \otimes v)},
+  and applying #{\grip/id_V \otimes_k \rho^*(g^{-1})} to
+  #{(\rho(g) \otimes_k \rho^*(g)) \circ \grip/coev_V = \grip/coev_V} gives the
+  coevaluation transport-slide identity.}
+}

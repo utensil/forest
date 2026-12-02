@@ -91,6 +91,46 @@
   }
 }
 
+\def\grip/bead/new{
+  \patch{\grip/item/new}[self]{
+    [kind]{bead}
+    [from]{}
+    [to]{}
+    [row]{1}
+    [more]{, from=\self#from, to=\self#to, row=\self#row}
+  }
+}
+
+\def\grip/coupon/new{
+  \patch{\grip/item/new}[self]{
+    [kind]{coupon}
+    [from]{}
+    [to]{}
+    [row]{1}
+    [role]{intertwiner}
+    [more]{, from=\self#from, to=\self#to, row=\self#row, role=\self#role}
+  }
+}
+
+\def\grip/loop/new{
+  \patch{\grip/item/new}[self]{
+    [kind]{loop}
+    [from]{}
+    [to]{}
+    [row]{1}
+    [parity]{even}
+    [more]{, from=\self#from, to=\self#to, row=\self#row, parity=\self#parity}
+  }
+}
+
+\def\grip/empty/new{
+  \patch{\grip/item/new}[self]{
+    [kind]{empty}
+    [row]{1}
+    [more]{, row=\self#row}
+  }
+}
+
 \def\grip/frame/new{
   \object[self]{
     [rows]{2}
@@ -157,6 +197,24 @@
 }
 \def\grip/add[id][from][to][row][dir]{
   \patch{\grip/spider/new}{[id]{\id}[from]{\from}[to]{\to}[row]{\row}[style]{add}[dir]{\dir}}
+}
+\def\grip/bead[id][wire][row][label]{
+  \patch{\grip/bead/new}{[id]{\id}[from]{\wire}[row]{\row}[label]{\label}}
+}
+\def\grip/bead/span[id][from][to][row][label]{
+  \patch{\grip/bead/new}{[id]{\id}[from]{\from}[to]{\to}[row]{\row}[label]{\label}}
+}
+\def\grip/coupon[id][from][to][row][label]{
+  \patch{\grip/coupon/new}{[id]{\id}[from]{\from}[to]{\to}[row]{\row}[label]{\label}[role]{intertwiner}}
+}
+\def\grip/transport[id][wire][row][label]{
+  \patch{\grip/coupon/new}{[id]{\id}[from]{\wire}[to]{\wire}[row]{\row}[label]{\label}[role]{transport}}
+}
+\def\grip/loop[id][from][to][row][label]{
+  \patch{\grip/loop/new}{[id]{\id}[from]{\from}[to]{\to}[row]{\row}[label]{\label}}
+}
+\def\grip/empty[id][row]{
+  \patch{\grip/empty/new}{[id]{\id}[row]{\row}}
 }
 \def\grip/frame[items]{\patch{\grip/frame/new}{[items]{\items}}}
 \def\grip/frame/rows[rows][items]{\patch{\grip/frame/new}{[rows]{\rows}[items]{\items}}}

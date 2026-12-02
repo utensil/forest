@@ -1,0 +1,47 @@
+\import{grip-macros}
+\meta{agent-authored}{true}
+\tag{math}
+\tag{grip}
+\taxon{Proposition}
+\title{Coherence of strand evaluation}
+\date{2026-12-01}
+
+\p{\strong{Setting:} Algebraic (finite free #{k}-modules carrying a linear
+action of a group #{G} over a commutative unital ring #{k}, with
+#{k[G]}-intertwiners and the diagonal #{G}-action on tensor products).}
+
+\p{Let #{\mathsf{Rep}_k(G)} denote the category of finite free #{k}-modules
+equipped with a #{k}-linear action of #{G}, with morphisms the
+#{k[G]}-intertwiners and monoidal product #{V \otimes_k W} carrying the
+diagonal action #{g \cdot (v \otimes w) = (g \cdot v) \otimes (g \cdot w)}.}
+
+\ol{
+  \li{Every well-typed strand diagram built from even wires labeled by objects
+  of #{\mathsf{Rep}_k(G)}, boxes labeled by intertwiners, vertical stacking,
+  horizontal juxtaposition, and symmetric crossings evaluates to a well-defined
+  #{k[G]}-intertwiner independent of planar deformation and contraction order.}
+  \li{On any object #{(\rho, V)} of #{\mathsf{Rep}_k(G)}, the closed empty
+  loop evaluates to #{(\operatorname{rank}_k V) \cdot 1_k \in k}.}
+}
+
+\proof{
+  \p{For (1), the forgetful functor #{\mathsf{Rep}_k(G) \to \mathsf{FreeMod}_k
+  \subset \mathsf{sFreeMod}_k} (placing every wire in even parity
+  #{\grip/evenmark}) is strict symmetric monoidal: the associators, unitors,
+  and ungraded symmetry #{\grip/swap_{V, W}(v \otimes w) = w \otimes v} all
+  commute with the diagonal #{G}-action, and composites and tensor products of
+  #{k[G]}-intertwiners remain #{k[G]}-intertwiners. Applying \ref{grip-003F}
+  directly on the underlying finite free #{k}-modules proves that evaluation is
+  well defined and independent of planar drawing and contraction order.}
+
+  \p{For (2), equipping #{V^* = \operatorname{Hom}_k(V, k)} with the
+  contragredient action #{(g \cdot \alpha)(v) = \alpha(g^{-1} \cdot v)} gives
+  #{\grip/ev_V((g \cdot \alpha) \otimes (g \cdot v)) = \alpha(v)},
+  so #{\grip/ev_V} is a #{k[G]}-intertwiner; under the canonical equivariant
+  isomorphism #{V \otimes_k V^* \cong \operatorname{End}_k(V)},
+  #{\grip/coev_V(1_k)} corresponds to #{\grip/id_V}, which is fixed by
+  conjugation, so #{\grip/coev_V} is also a #{k[G]}-intertwiner. Under the forgetful functor, the closed loop
+  #{\grip/ev_V \circ \grip/swap_{V, V^*} \circ \grip/coev_V(1_k)} evaluates to
+  #{\grip/sdim(V) \cdot 1_k = (\operatorname{rank}_k V) \cdot 1_k} by
+  \ref{grip-003I} (2), since #{V_1 = 0}.}
+}

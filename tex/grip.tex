@@ -2,8 +2,9 @@
 % Engine-agnostic TikZ only (renders under both latex+dvisvgm and lualatex).
 % Public API, called only by draw methods in the grip-0002 object tree:
 %   \begin{gripframe}{rows=<n>, halo={<id>,...}} ... \end{gripframe}
-%   \pic{grip wire={id=<id>, parity=even|odd, label=<math>, botlabel=<math>,
-%                   close=<row>, start=<row>, end=<row>, skip={<r1>,...}}};
+%   \pic{grip wire={id=<id>, parity=even|odd, botparity=even|odd, splitrow=<n>,
+%                   label=<math>, botlabel=<math>, close=<row>, start=<row>,
+%                   end=<row>, skip={<r1>,...}}};
 %   \pic{grip box={id=<id>, from=<wire id>, to=<wire id>, row=<n>, label=<math>}};
 %   \pic{grip cross={id=<id>, from=<wire id>, to=<wire id>, row=<n>,
 %                    parity=even|odd, rparity=even|odd}};
@@ -11,6 +12,12 @@
 %   \pic{grip caparch={id=<id>, from=<wire id>, to=<wire id>, row=<n>, parity=even|odd}};
 %   \pic{grip spider={id=<id>, from=<wire id>, to=<wire id>, row=<n>,
 %                     style=copy|add, dir=dot|split|merge|ysplit|ymerge, parity=even|odd}};
+%   \pic{grip bead={id=<id>, from=<wire id>, to=<wire id>, row=<n>, label=<math>}};
+%   \pic{grip coupon={id=<id>, from=<wire id>, to=<wire id>, row=<n>,
+%                     role=intertwiner|transport, label=<math>}};
+%   \pic{grip loop={id=<id>, from=<wire id>, to=<wire id>, row=<n>,
+%                   parity=even|odd, label=<math>}};
+%   \pic{grip empty={id=<id>, row=<n>}};
 %   \begin{gripstep} ... \end{gripstep}
 %   \gripeq{<rule>}{<scalar>}
 %   \gripswap{<row 1>}{<row 2>}{<product 1>}{<product 2>}
@@ -34,6 +41,9 @@
   grip cap/.style={circle, fill=black, inner sep=0pt, minimum size=1.6mm},
   grip copy/.style={circle, draw, fill=black, inner sep=0pt, minimum size=2.4mm},
   grip add/.style={circle, draw, fill=white, inner sep=0pt, minimum size=2.4mm},
+  grip bead/.style={draw, fill=black!10, rounded corners=3.5pt, minimum width=5.6mm, minimum height=4.0mm, inner sep=1.5pt, font=\scriptsize},
+  grip transport/.style={draw, double, fill=white, rounded corners=1pt, minimum width=5.8mm, minimum height=5.2mm, inner sep=2pt, font=\small},
+  grip empty/.style={draw=black!35, dashed, rounded corners=2pt, minimum width=6.5mm, minimum height=6.5mm, inner sep=1.5pt, font=\scriptsize, text=black!55},
   grip label/.style={inner sep=1.5pt, font=\small},
   grip halo/.style={fill=blue!14, rounded corners=3pt, inner sep=3pt, minimum width=5mm},
 }
@@ -49,7 +59,7 @@
     rparity/.initial=even,
     close/.initial=, start/.initial=, end/.initial=, skip/.initial=,
     from/.initial=, to/.initial=, row/.initial=1,
-    style/.initial=copy, dir/.initial=dot,
+    style/.initial=copy, dir/.initial=dot, role/.initial=intertwiner,
     .unknown/.code={\PackageError{grip}{unknown item key \pgfkeyscurrentname}{}},
 }
 \def\grip@k#1{\pgfkeysvalueof{/grip/item/#1}}
@@ -297,6 +307,52 @@
     \else
       \PackageError{grip}{unknown spider dir \grip@dir}{}%
     \fi\fi\fi\fi\fi
+  }},
+  pics/grip bead/.style={code={%
+    \pgfkeys{/grip/item/.cd, id=, label=, from=, to=, row=1, #1}%
+    \edef\grip@to{\grip@k{to}}%
+    \ifx\grip@to\@empty
+      \path let \p1=(\grip@k{from}/top) in
+        node[grip bead] (\grip@k{id}) at (\x1,{-\grip@k{row}*\grip@g{row} cm}) {$\grip@k{label}$};
+    \else
+      \path let \p1=(\grip@k{from}/top), \p2=(\grip@k{to}/top) in
+        node[grip bead, minimum width={\x2-\x1+0.56cm}] (\grip@k{id})
+          at ({(\x1+\x2)/2},{-\grip@k{row}*\grip@g{row} cm}) {$\grip@k{label}$};
+    \fi
+  }},
+  pics/grip coupon/.style={code={%
+    \pgfkeys{/grip/item/.cd, id=, label=, from=, to=, row=1, role=intertwiner, #1}%
+    \edef\grip@role{\grip@k{role}}%
+    \def\grip@r@tr{transport}%
+    \ifx\grip@role\grip@r@tr
+      \path let \p1=(\grip@k{from}/top), \p2=(\grip@k{to}/top) in
+        node[grip transport, minimum width={\x2-\x1+0.54cm}] (\grip@k{id})
+          at ({(\x1+\x2)/2},{-\grip@k{row}*\grip@g{row} cm}) {$\grip@k{label}$};
+    \else
+      \path let \p1=(\grip@k{from}/top), \p2=(\grip@k{to}/top) in
+        node[grip box, minimum width={\x2-\x1+0.56cm}] (\grip@k{id})
+          at ({(\x1+\x2)/2},{-\grip@k{row}*\grip@g{row} cm}) {$\grip@k{label}$};
+    \fi
+  }},
+  pics/grip loop/.style={code={%
+    \pgfkeys{/grip/item/.cd, id=, label=, from=, to=, row=1, parity=even, #1}%
+    \path let \p1=(\grip@k{from}/top), \p2=(\grip@k{to}/top) in
+      coordinate (grip@lc) at ({(\x1+\x2)/2},{-\grip@k{row}*\grip@g{row} cm})
+      coordinate (grip@ll) at (\x1,{-\grip@k{row}*\grip@g{row} cm})
+      coordinate (grip@lr) at (\x2,{-\grip@k{row}*\grip@g{row} cm});
+    \global\advance\grip@nwirepaths by 1
+    \path let \p1=(grip@ll), \p2=(grip@lr) in
+      \pgfextra{\pgfmathsetmacro\grip@rx{max(0.32, (\x2-\x1)/28.45274/2)}}
+      node[draw, grip \grip@k{parity}, circle, minimum width={2*\grip@rx cm},
+           name path global=grip-wire-\the\grip@nwirepaths] (\grip@k{id}) at (grip@lc) {};
+    \edef\grip@lbl{\grip@k{label}}%
+    \ifx\grip@lbl\@empty\else
+      \grip@label{\grip@k{id}.east}{west}{\grip@g{gap},0}{\grip@k{label}}%
+    \fi
+  }},
+  pics/grip empty/.style={code={%
+    \pgfkeys{/grip/item/.cd, id=, label=, row=1, #1}%
+    \node[grip empty] (\grip@k{id}) at (0,{-\grip@k{row}*\grip@g{row} cm}) {$\varnothing$};
   }},
 }
 

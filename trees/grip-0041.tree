@@ -1,0 +1,51 @@
+\import{grip-macros}
+\meta{agent-authored}{true}
+\tag{math}
+\tag{grip}
+\taxon{Proposition}
+\title{Schur's lemma and the regular character}
+\date{2026-12-01}
+
+\p{\strong{Setting:} Algebraic (finite group #{G} and a splitting field #{k}
+of #{G} with #{\operatorname{char}(k) \nmid |G|}).}
+
+\ol{
+  \li{\strong{Schur bubble (E3).} For any pairwise non-isomorphic absolutely
+  irreducible representations #{\rho, \tau \in \widehat{G}} and any
+  #{k[G]}-intertwiner #{f : V_{\tau} \to V_{\rho}},}
+  ##{
+    f = \begin{cases}
+          0 & \text{if } \rho \neq \tau, \\
+          \dfrac{\grip/tr(f)}{\dim_k V_{\rho}}\,\grip/id_{V_{\rho}} & \text{if } \rho = \tau.
+        \end{cases}
+  }
+  \li{\strong{Regular character (R6).} On the regular #{k[G]}-module #{k[G]}
+  (left multiplication), the character #{\chi_{\mathrm{reg}}(h) =
+  \grip/tr(L_h)} equals #{|G|\,\delta_{h, 1}} and decomposes over
+  #{\widehat{G}} as}
+  ##{
+    \chi_{\mathrm{reg}}(h)
+    = |G|\,\delta_{h, 1}
+    = \sum_{\rho \in \widehat{G}} (\dim_k V_{\rho})\,\chi_{\rho}(h).
+  }
+  \p{In particular, evaluating at #{h = 1} recovers
+  #{|G| \cdot 1_k = \sum_{\rho \in \widehat{G}} (\dim_k V_{\rho})^2 \cdot 1_k}.}
+}
+
+\proof{
+  \p{For (1), because #{f} is already a #{k[G]}-intertwiner,
+  #{\rho(h) f \tau(h^{-1}) = f} for every #{h \in G}, so averaging over #{G}
+  leaves #{f} unchanged; \ref{grip-003W} (1) therefore yields (1) immediately.}
+
+  \p{For (2), in the group basis #{(e_x)_{x \in G}} of #{k[G]}, left
+  multiplication #{L_h(e_x) = e_{h x}} fixes every basis vector when #{h = 1}
+  and has no fixed basis vectors when #{h \neq 1}, giving
+  #{\chi_{\mathrm{reg}}(h) = |G|\,\delta_{h, 1}}. On the other hand, by
+  \ref{grip-0040} (1) applied to #{k[G]}, each irreducible #{\rho \in
+  \widehat{G}} appears in #{k[G]} with multiplicity
+  #{\dim_k \operatorname{Hom}_{k[G]}(V_{\rho}, k[G]) = \dim_k \operatorname{Hom}_k(V_{\rho}, k) = \dim_k V_{\rho}}
+  (via the Frobenius reciprocity isomorphism #{\phi \mapsto \mathrm{coeff}_{e_1} \circ \phi},
+  with inverse #{\alpha \mapsto (v \mapsto \sum_{g \in G} \alpha(\rho(g^{-1}) v)\, e_g)}).
+  Taking traces on both sides gives
+  #{|G|\,\delta_{h, 1} = \sum_{\rho \in \widehat{G}} (\dim_k V_{\rho})\,\chi_{\rho}(h)}.}
+}

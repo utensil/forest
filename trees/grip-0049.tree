@@ -1,0 +1,80 @@
+\import{grip-macros}
+\meta{agent-authored}{true}
+\tag{math}
+\tag{grip}
+\taxon{Example}
+\title{Two-dimensional Yang-Mills on a closed surface}
+\date{2026-12-01}
+
+\p{\strong{Setting:} Analytic (compact connected Lie group #{G} with a fixed
+bi-invariant Riemannian metric defining the Laplace-Beltrami operator
+#{\Delta_G} and nonnegative quadratic Casimir eigenvalues #{c_2(\rho) \ge 0} on
+each irreducible unitary representation #{\rho \in \widehat{G}}, normalized
+Haar measure #{\mu_G}, and a connected closed orientable surface #{\Sigma_g} of
+genus #{g \ge 0} and total area #{a > 0} partitioned into #{P} polygonal
+plaquettes of positive areas #{t_1, \dots, t_P > 0} with
+#{\sum_{p=1}^P t_p = a}).}
+
+\p{Assign to each plaquette #{p} of area #{t_p > 0} the heat-kernel weight
+#{p_{t_p}(h)} on #{G}, whose character expansion is (cited, not proved here,
+from \citet{Section 2.3, Equations (2.44)-(2.51)}{witten1991quantum} and
+\citet{p. 414}{migdal1975recursion})}
+
+##{
+  p_{t_p}(h)
+  = \sum_{\rho \in \widehat{G}}
+      (\dim_{\mathbb{C}} V_{\rho})\,
+      e^{-t_p c_2(\rho) / 2}\,\chi_{\rho}(h),
+}
+
+\p{so #{c_{\rho}(t_p) = (\dim_{\mathbb{C}} V_{\rho})\,e^{-t_p c_2(\rho) / 2}}.
+For a compact connected Lie group, #{\dim_{\mathbb{C}} V_{\rho}} grows at most
+polynomially in the highest weight #{\lambda_{\rho}} (by Weyl's dimension
+formula, cited, not proved here, from
+\citet{Chapter VI}{brocker1985representations}) while
+#{c_2(\rho) = \|\lambda_{\rho} + \delta\|^2 - \|\delta\|^2}
+grows quadratically in #{\|\lambda_{\rho}\|}. Because #{t_p > 0}, Gaussian
+decay overwhelms polynomial growth, verifying the absolute summability
+hypothesis of \ref{grip-0048} on every plaquette:}
+
+##{
+  \sum_{\rho \in \widehat{G}} |c_{\rho}(t_p)|\,\dim_{\mathbb{C}} V_{\rho}
+  = \sum_{\rho \in \widehat{G}}
+      (\dim_{\mathbb{C}} V_{\rho})^2\,e^{-t_p c_2(\rho) / 2}
+  < \infty.
+}
+
+\p{Thus Fubini's theorem licenses interchanging the #{P} infinite R1 sums with
+Haar integration over #{G^{|E_{\Sigma}|}}. Applying Haar edge fusion R2
+(\ref{grip-0047} (2)) on each of the #{|E_{\Sigma}|} edges forces all #{P}
+plaquettes on the connected surface #{\Sigma_g} to carry one common
+representation #{\rho \in \widehat{G}}, contributing
+#{(\dim_{\mathbb{C}} V_{\rho})^{-|E_{\Sigma}|}}, while the #{|V_{\Sigma}|}
+vertex links close into empty loops with factor
+#{(\dim_{\mathbb{C}} V_{\rho})^{|V_{\Sigma}|}} by R3. Multiplying the
+plaquette weights gives}
+
+##{
+  \prod_{p=1}^P \frac{c_{\rho}(t_p)}{\dim_{\mathbb{C}} V_{\rho}}
+  = \prod_{p=1}^P e^{-t_p c_2(\rho) / 2}
+  = e^{-\left(\sum_{p=1}^P t_p\right) c_2(\rho) / 2}
+  = e^{-a c_2(\rho) / 2},
+}
+
+\p{and combining with #{|V_{\Sigma}| - |E_{\Sigma}| + P = 2 - 2g} yields the
+exact two-dimensional Yang-Mills partition function}
+
+##{
+  Z_{\Sigma_g}(a)
+  = \int_{G^{|E_{\Sigma}|}}
+      \prod_{p=1}^P p_{t_p}(U_{\partial p})\,
+      \prod_{e \in E_{\Sigma}} d\mu_G(U_e)
+  = \sum_{\rho \in \widehat{G}}
+      (\dim_{\mathbb{C}} V_{\rho})^{2 - 2g}\,e^{-a c_2(\rho) / 2}.
+}
+
+\p{Because #{a > 0} and #{(\dim_{\mathbb{C}} V_{\rho})^{2 - 2g}} grows at most
+polynomially (and decays for #{g \ge 2}), the final series converges
+absolutely. Moreover, the result depends only on the genus #{g} and total area
+#{a = \sum_{p=1}^P t_p}, proving exact invariance under arbitrary subdivision
+of the plaquette decomposition.}

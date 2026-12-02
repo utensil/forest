@@ -1,0 +1,50 @@
+\import{grip-macros}
+\import{grip-0002}
+\meta{agent-authored}{true}
+\tag{math}
+\tag{grip}
+\taxon{Example}
+\title{The neutral Gauss-law projector}
+\date{2026-12-01}
+
+\p{\strong{Setting:} Algebraic (finite group #{G}, commutative unital ring #{k}
+with #{|G| \in k^{\times}}, and a finite oriented graph #{\Gamma = (V_{\Gamma},
+E_{\Gamma})} with a finite free #{k[G]}-module #{V_e} assigned to each edge
+#{e \in E_{\Gamma}} and global ambient state space
+#{\mathcal{H}_{\Gamma} = \bigotimes_{e \in E_{\Gamma}} (V_e \otimes_k V_e^*)}).}
+
+\p{Regrouping tensor factors by endpoints gives the canonical isomorphism}
+
+##{
+  \mathcal{H}_{\Gamma}
+  \cong \bigotimes_{v \in V_{\Gamma}}
+    \left(\bigotimes_{s(e) = v} V_e \otimes_k \bigotimes_{t(e) = v} V_e^*\right),
+}
+
+\p{where the gauge group #{G} at vertex #{v} acts diagonally on #{V_e} for
+outgoing edges #{s(e) = v} and by the contragredient action on #{V_e^*} for
+incoming edges #{t(e) = v} (a self-loop places both #{V_e} and #{V_e^*} at its
+common vertex #{v}). Placing one bead #{P_G^{(v)}} (\ref{grip-003T},
+\ref{grip-003U}) across the tensor factors at #{v} defines the vertex Gauss-law
+operator on #{\mathcal{H}_{\Gamma}}; because distinct vertices act on disjoint
+tensor factors, the global neutral projector
+#{\Pi_{\mathrm{Gauss}} = \prod_{v \in V_{\Gamma}} P_G^{(v)}} is independent
+of vertex order.}
+
+\p{By \ref{grip-003T}, each vertex bead absorbs any local vertex gauge
+transformation #{\rho_v(g_v)} via R4 and is idempotent via R5:}
+
+\grip/fig{
+  \let\w/a{\grip/even{wa}{\rho_1}}
+  \let\w/b{\grip/even{wb}{\rho_2}}
+  \let\b/one{\grip/bead/span{b1}{wa}{wb}{1}{P_G^{(v)}}}
+  \let\b/two{\grip/bead/span{b2}{wa}{wb}{2}{P_G^{(v)}}}
+  \let\b/mid{\grip/bead/span{bm}{wa}{wb}{1.5}{P_G^{(v)}}}
+  \let\fr/lhs{\grip/frame/rows{2}{\w/a#draw\w/b#draw\b/one#draw\b/two#draw}}
+  \let\st/r{\grip/rewrite{\fr/lhs}{R5}{1}{b1,b2}{\w/a#draw\w/b#draw\b/mid#draw}}
+  \st/r#draw
+}
+
+\p{Consequently #{\Pi_{\mathrm{Gauss}}^2 = \Pi_{\mathrm{Gauss}}} and
+#{\grip/im(\Pi_{\mathrm{Gauss}})} is precisely the submodule of gauge-invariant
+states satisfying Gauss's law at every vertex.}
