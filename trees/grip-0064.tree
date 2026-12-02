@@ -1,0 +1,44 @@
+\import{grip-macros}
+\import{grip-0002}
+\meta{agent-authored}{true}
+\tag{math}
+\tag{grip}
+\taxon{Example}
+\title{Junction tree with separators}
+\date{2026-12-01}
+
+\p{\strong{Setting:} Real analytic or algebraic (a triangulated graph on the
+5 vertices #{\{1, 2, 3, 4, 5\}} decomposed into three maximal cliques
+#{C_1 = \{1, 2, 3\}}, #{C_2 = \{2, 3, 4\}}, and #{C_3 = \{3, 4, 5\}} with
+pairwise intersections #{S_{12} = C_1 \cap C_2 = \{2, 3\}} and
+#{S_{23} = C_2 \cap C_3 = \{3, 4\}}).}
+
+\p{Following \ref{grip-0061}, each level alternates between clique nodes (solid
+boxes, Root clique #{C_2} at top and Child cliques #{C_1, C_3} at bottom) and
+separator nodes (dashed boxes, Separators #{S_{12}, S_{23}} in the middle
+level). Every vertex appearing in two cliques appears in every clique and
+separator along the unique tree path joining them (vertex
+#{3 \in C_1 \cap C_3} lies in #{S_{12}}, #{C_2}, and #{S_{23}}), satisfying
+the running intersection property:}
+
+\grip/fig{
+  \let\l/r{\grip/treelvl{lr}{0}{Root clique}}
+  \let\l/s{\grip/treelvl{ls}{1}{Separators}}
+  \let\l/c{\grip/treelvl{lc}{2}{Child cliques}}
+  \let\n/c2{\grip/treenode{c2}{0}{3.0}{C_2 = \{2,3,4\}}{}}
+  \let\n/s12{\grip/treesep{s12}{1}{1.6}{S_{12} = \{2,3\}}{c2}}
+  \let\n/s23{\grip/treesep{s23}{1}{4.4}{S_{23} = \{3,4\}}{c2}}
+  \let\n/c1{\grip/treenode{c1}{2}{1.6}{C_1 = \{1,2,3\}}{s12}}
+  \let\n/c3{\grip/treenode{c3}{2}{4.4}{C_3 = \{3,4,5\}}{s23}}
+  \let\fr/t{\grip/frame/rows{2}{\l/r#draw\l/s#draw\l/c#draw\n/c2#draw\n/s12#draw\n/s23#draw\n/c1#draw\n/c3#draw}}
+  \fr/t#draw
+}
+
+\p{In Circuits, a Gaussian precision box #{Q} supported on this triangulated
+graph glues three clique precision boxes along the separator wires #{S_{12}}
+and #{S_{23}}. By rule C5 (\ref{grip-004K} (1)), when #{k = \mathbb{R}} and
+#{Q > 0}, the variables in #{C_1 \setminus S_{12} = \{1\}} and
+#{C_3 \setminus S_{23} = \{5\}} are conditionally independent given #{S_{12}}
+(or given #{S_{23}}); by \ref{grip-004K} (2), whenever the leaf blocks
+#{Q_{11}, Q_{55} \in k^{\times}} are invertible, closing leaf vertices #{1} and
+#{5} commutes with gluing across the separators.}

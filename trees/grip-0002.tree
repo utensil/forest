@@ -175,6 +175,25 @@
   }
 }
 
+\def\grip/treelvl/new{
+  \patch{\grip/item/new}[self]{
+    [kind]{treelvl}
+    [level]{0}
+    [more]{, level=\self#level}
+  }
+}
+
+\def\grip/treenode/new{
+  \patch{\grip/item/new}[self]{
+    [kind]{treenode}
+    [level]{0}
+    [col]{1}
+    [parent]{}
+    [role]{node}
+    [more]{, level=\self#level, col=\self#col, parent=\self#parent, role=\self#role}
+  }
+}
+
 \def\grip/frame/new{
   \object[self]{
     [rows]{2}
@@ -286,6 +305,15 @@
 }
 \def\grip/oddchord[id][from][to][height][arrow][label]{
   \patch{\grip/chord/new}{[id]{\id}[from]{\from}[to]{\to}[height]{\height}[parity]{odd}[arrow]{\arrow}[label]{\label}}
+}
+\def\grip/treelvl[id][level][label]{
+  \patch{\grip/treelvl/new}{[id]{\id}[level]{\level}[label]{\label}}
+}
+\def\grip/treenode[id][level][col][label][parent]{
+  \patch{\grip/treenode/new}{[id]{\id}[level]{\level}[col]{\col}[label]{\label}[parent]{\parent}[role]{node}}
+}
+\def\grip/treesep[id][level][col][label][parent]{
+  \patch{\grip/treenode/new}{[id]{\id}[level]{\level}[col]{\col}[label]{\label}[parent]{\parent}[role]{sep}}
 }
 \def\grip/frame[items]{\patch{\grip/frame/new}{[items]{\items}}}
 \def\grip/frame/rows[rows][items]{\patch{\grip/frame/new}{[rows]{\rows}[items]{\items}}}
