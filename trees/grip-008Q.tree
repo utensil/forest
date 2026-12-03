@@ -1,0 +1,162 @@
+\import{grip-macros}
+\meta{agent-authored}{true}
+\tag{math}
+\tag{grip}
+\taxon{Proposition}
+\title{Classical Markov kernels as diagonal channels (IP9)}
+\date{2026-12-03}
+
+\p{\strong{Setting:} Finite sets #{X, Y, Z} with complex Hilbert spaces
+#{\mathbb{C}^X} (orthonormal basis #{\{|x\rangle\}_{x \in X}}), commutative
+diagonal #{C^*}-subalgebras #{\mathbb{C}^X \subseteq \grip/bh(\mathbb{C}^X)}
+spanned by #{|x\rangle\langle x|}, and inclusions
+#{\iota_X : \mathbb{C}^X \hookrightarrow \grip/bh(\mathbb{C}^X)}. Write
+#{\mathcal{D}_X} for the diagonal Umegaki conditional expectation
+(\ref{grip-008K} (2)):}
+
+##{
+  \mathcal{D}_X(\rho)
+  := \sum_{x \in X} \langle x|\rho|x\rangle\, |x\rangle\langle x|.
+}
+
+\p{A finite Markov kernel #{P : X \to Y} (morphism of the
+\vocabk{Markov category}{grip-001A} #{\mathsf{FinStoch}}) is a stochastic matrix
+#{(P_{y|x})} with #{P_{y|x} \ge 0} and #{\sum_{y \in Y} P_{y|x} = 1} for every
+#{x \in X}.}
+
+\ol{
+  \li{\strong{Full and faithful monoidal embedding on diagonal algebras.} For
+  each Markov kernel #{P : X \to Y}, define
+  #{\Phi_P^{\mathrm{comm}} : \mathbb{C}^X \to \mathbb{C}^Y} on basis
+  projections by}
+  ##{
+    \Phi_P^{\mathrm{comm}}(|x\rangle\langle x|)
+    := \sum_{y \in Y} P_{y|x}\, |y\rangle\langle y|.
+  }
+  \p{The assignment #{X \mapsto \mathbb{C}^X},
+  #{P \mapsto \Phi_P^{\mathrm{comm}}} is a symmetric monoidal equivalence
+  (full, faithful, and essentially surjective) from #{\mathsf{FinStoch}} to the
+  category of CPTP maps between finite-dimensional commutative #{C^*}-algebras
+  (with the canonical basis trace #{\grip/tr_{\mathbb{C}^X}}). It preserves
+  identities, composition, tensor products, symmetry swaps, and
+  discard/marginalization:}
+  ##{
+    \begin{aligned}
+      \Phi_{\grip/id_X}^{\mathrm{comm}} &= \grip/id_{\mathbb{C}^X},
+      & \Phi_{Q \circ P}^{\mathrm{comm}} &= \Phi_Q^{\mathrm{comm}} \circ \Phi_P^{\mathrm{comm}}, \\
+      \grip/tr_{\mathbb{C}^Y} \circ \Phi_P^{\mathrm{comm}} &= \grip/tr_{\mathbb{C}^X}.
+    \end{aligned}
+  }
+
+  \li{\strong{Dephasing extension on full matrix algebras (IP9).} Define
+  #{\Phi_P : \grip/bh(\mathbb{C}^X) \to \grip/bh(\mathbb{C}^Y)} by}
+  ##{
+    \Phi_P(\rho)
+    := \sum_{x \in X} \sum_{y \in Y} P_{y|x}\, \langle x|\rho|x\rangle\, |y\rangle\langle y|
+    = \bigl(\iota_Y \circ \Phi_P^{\mathrm{comm}} \circ \mathcal{D}_X\bigr)(\rho).
+  }
+  \p{Then #{\Phi_P} is a CPTP channel with Kraus operators
+  #{K_{y, x} = \sqrt{P_{y|x}}\,|y\rangle\langle x|}, preserves composition
+  (#{\Phi_{Q \circ P} = \Phi_Q \circ \Phi_P}), tensor products
+  (#{\Phi_{P \otimes R} = \Phi_P \otimes \Phi_R}), and discard
+  (#{\grip/tr_{\mathbb{C}^Y} \circ \Phi_P = \grip/tr_{\mathbb{C}^X}}), and maps
+  the identity kernel #{\grip/id_X} to diagonal dephasing
+  #{\Phi_{\grip/id_X} = \mathcal{D}_X} (which differs from
+  #{\grip/id_{\grip/bh(\mathbb{C}^X)}} whenever #{|X| \ge 2}).}
+}
+
+\proof{
+  \p{For (1), we first verify complete positivity and trace preservation of
+  #{\Phi_P^{\mathrm{comm}}}. For any #{n \ge 1}, identify
+  #{\mathbb{C}^X \otimes M_n(\mathbb{C})} with
+  #{\bigoplus_{x \in X} M_n(\mathbb{C})}. A positive element is a tuple of
+  positive semidefinite matrices #{(A_x)_{x \in X}}, and}
+
+  ##{
+    \bigl(\Phi_P^{\mathrm{comm}} \otimes \grip/id_{M_n}\bigr)\bigl((A_x)_{x \in X}\bigr)
+    = \left(\sum_{x \in X} P_{y|x}\, A_x\right)_{y \in Y}
+    \ge 0,
+  }
+
+  \p{because each #{P_{y|x} \ge 0}. On each basis projection,}
+
+  ##{
+    \grip/tr_{\mathbb{C}^Y}\bigl(\Phi_P^{\mathrm{comm}}(|x\rangle\langle x|)\bigr)
+    = \sum_{y \in Y} P_{y|x}
+    = 1
+    = \grip/tr_{\mathbb{C}^X}(|x\rangle\langle x|),
+  }
+
+  \p{confirming trace preservation.}
+
+  \p{Identity, composition, tensor-product, and swap preservation follow
+  directly on basis projections:}
+
+  ##{
+    \begin{aligned}
+      \bigl(\Phi_Q^{\mathrm{comm}} \circ \Phi_P^{\mathrm{comm}}\bigr)(|x\rangle\langle x|)
+      &= \sum_{y \in Y} \sum_{z \in Z} Q_{z|y} P_{y|x}\, |z\rangle\langle z|
+       = \Phi_{Q \circ P}^{\mathrm{comm}}(|x\rangle\langle x|), \\
+      \Phi_{P \otimes R}^{\mathrm{comm}}(|x, u\rangle\langle x, u|)
+      &= \sum_{y, v} P_{y|x} R_{v|u}\, |y, v\rangle\langle y, v| \\
+      &= \bigl(\Phi_P^{\mathrm{comm}} \otimes \Phi_R^{\mathrm{comm}}\bigr)(|x, u\rangle\langle x, u|).
+    \end{aligned}
+  }
+
+  \p{For faithfulness and fullness, let #{\Psi : \mathbb{C}^X \to \mathbb{C}^Y}
+  be any CPTP map. Setting}
+
+  ##{
+    P_{y|x} := \langle y|\Psi(|x\rangle\langle x|)|y\rangle
+  }
+
+  \p{recovers #{\Psi = \Phi_P^{\mathrm{comm}}} uniquely. Positivity of
+  #{\Psi} on #{|x\rangle\langle x| \ge 0} gives #{P_{y|x} \ge 0}, and trace
+  preservation yields}
+
+  ##{
+    \sum_{y \in Y} P_{y|x}
+    = \grip/tr_{\mathbb{C}^Y}\bigl(\Psi(|x\rangle\langle x|)\bigr)
+    = 1,
+  }
+
+  \p{so #{P} is a unique Markov kernel.}
+
+  \p{For (2), direct evaluation with #{K_{y, x} = \sqrt{P_{y|x}}\,|y\rangle\langle x|}
+  gives}
+
+  ##{
+    \sum_{x \in X} \sum_{y \in Y} K_{y, x} \rho K_{y, x}^{\dagger}
+    = \sum_{x \in X} \sum_{y \in Y} P_{y|x}\, \langle x|\rho|x\rangle\, |y\rangle\langle y|
+    = \Phi_P(\rho),
+  }
+
+  \p{and Kraus completeness holds because}
+
+  ##{
+    \sum_{x \in X} \sum_{y \in Y} K_{y, x}^{\dagger} K_{y, x}
+    = \sum_{x \in X} \left(\sum_{y \in Y} P_{y|x}\right) |x\rangle\langle x|
+    = \sum_{x \in X} |x\rangle\langle x|
+    = \grip/id_{\mathbb{C}^X}.
+  }
+
+  \p{Hence #{\Phi_P} is CPTP by \ref{grip-008G} (1) and (3). Since
+  #{\mathcal{D}_Y \circ \iota_Y = \grip/id_{\mathbb{C}^Y}},}
+
+  ##{
+    \begin{aligned}
+      \Phi_Q \circ \Phi_P
+      &= \iota_Z \circ \Phi_Q^{\mathrm{comm}} \circ (\mathcal{D}_Y \circ \iota_Y)
+         \circ \Phi_P^{\mathrm{comm}} \circ \mathcal{D}_X \\
+      &= \iota_Z \circ \Phi_{Q \circ P}^{\mathrm{comm}} \circ \mathcal{D}_X
+       = \Phi_{Q \circ P}.
+    \end{aligned}
+  }
+
+  \p{Because #{\mathcal{D}_{X \times U} = \mathcal{D}_X \otimes \mathcal{D}_U}
+  and #{\iota_{Y \times V} = \iota_Y \otimes \iota_V}, tensor products
+  satisfy #{\Phi_{P \otimes R} = \Phi_P \otimes \Phi_R}. Finally, setting
+  #{P = \grip/id_X} gives #{\Phi_{\grip/id_X} = \iota_X \circ \mathcal{D}_X = \mathcal{D}_X},
+  which annihilates off-diagonal matrix units #{|x\rangle\langle x'|}
+  (#{x \neq x'}) whenever #{|X| \ge 2}.}
+}
