@@ -22,6 +22,8 @@
 %   \pic{grip empty={id=<id>, row=<n>}};
 %   \pic{grip cbox={id=<id>, from=<wire id>, to=<wire id>, row=<n>,
 %                   role=prec|kern|block|fourier, label=<math>}};
+%   \pic{grip cliff={id=<id>, from=<wire id>, row=<n>,
+%                    role=gen|grade|refl, label=<math>}};
 %   \pic{grip tick={id=<id>, label=<math>}};
 %   \pic{grip wickvtx={id=<id>, label=<math>}};
 %   \pic{grip baseline={id=<id>, from=<tick id>, to=<tick id>}};
@@ -76,6 +78,9 @@
       \pgfextra{\draw[line width=0.7pt, ->, >=stealth] (\tikzlastnode.south) -- ++(0,-1.8mm);}}},
   grip block/.style={draw, fill=black!8, rounded corners=1pt, minimum height=5.8mm, inner sep=2pt},
   grip fourier/.style={draw, line width=1.1pt, fill=white, rounded corners=2pt, minimum height=5.8mm, inner sep=2pt},
+  grip cliff gen/.style={circle, draw=black, fill=white, line width=0.7pt, minimum size=5.0mm, inner sep=0.8pt, font=\scriptsize},
+  grip cliff grade/.style={draw=black, fill=black!12, line width=0.8pt, minimum width=5.2mm, minimum height=4.8mm, inner sep=1.2pt, font=\scriptsize},
+  grip cliff refl/.style={draw=black, fill=white, line width=0.8pt, rounded corners=2.5pt, minimum width=5.2mm, minimum height=4.4mm, inner sep=1.2pt, font=\scriptsize},
   grip empty/.style={draw=black!35, dashed, rounded corners=2pt, minimum width=6.5mm, minimum height=6.5mm, inner sep=1.5pt, font=\scriptsize, text=black!55},
   grip baseline/.style={line width=0.6pt, draw=black!65},
   grip tick/.style={circle, fill=black, inner sep=0pt, minimum size=1.4mm},
@@ -446,6 +451,17 @@
     \path let \p1=(\grip@k{from}/top), \p2=(\grip@k{to}/top) in
       node[\grip@bstyle, minimum width={\x2-\x1+0.56cm}] (\grip@k{id})
         at ({(\x1+\x2)/2},{-\grip@k{row}*\grip@g{row} cm}) {$\grip@k{label}$};
+  }},
+  pics/grip cliff/.style={code={%
+    \pgfkeys{/grip/item/.cd, id=, label=, from=, row=1, role=gen, #1}%
+    \edef\grip@role{\grip@k{role}}%
+    \def\grip@r@grade{grade}\def\grip@r@refl{refl}%
+    \ifx\grip@role\grip@r@grade\def\grip@cstyle{grip cliff grade}%
+    \else\ifx\grip@role\grip@r@refl\def\grip@cstyle{grip cliff refl}%
+    \else\def\grip@cstyle{grip cliff gen}\fi\fi
+    \path let \p1=(\grip@k{from}/top) in
+      node[\grip@cstyle] (\grip@k{id})
+        at (\x1,{-\grip@k{row}*\grip@g{row} cm}) {$\grip@k{label}$};
   }},
   pics/grip tick/.style={code={%
     \pgfkeys{/grip/item/.cd, id=, label=, #1}%

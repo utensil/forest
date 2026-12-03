@@ -1,0 +1,76 @@
+\import{grip-macros}
+\import{grip-0002}
+\meta{agent-authored}{true}
+\tag{math}
+\tag{grip}
+\taxon{Notation}
+\title{Clifford generators, grading, supertrace, and reflection}
+\date{2026-12-03}
+
+\p{Extending interface IP5 (\ref{grip-005O}) without opening products into
+coordinate indices, 4 operator-level elements act on super-module wires (in
+#{\mathsf{sFreeMod}_k} for (1)-(3), and on real or complex inner-product spaces
+for (4); proved in \ref{grip-0084} and \ref{grip-0085}):}
+
+\ol{
+  \li{\strong{Clifford generator bead.} A circular bead labeled #{L_u} (or
+  #{c(u)}, #{\gamma_a}) on a graded Clifford or spinor super-module wire #{S = S_0 \oplus S_1}
+  (drawn solid as a composite graded module) denotes an odd generator
+  endomorphism mapping #{S_0 \leftrightarrow S_1} and satisfying anticommutation
+  over any commutative unital ring #{k}:
+  ##{
+    L_u L_v + L_v L_u = b_q(u, v)\,\grip/id
+  }
+  with #{b_q(u, v) = q(u + v) - q(u) - q(v)} (\ref{grip-0084} (1)):
+  \grip/fig{
+    \let\w/a{\grip/even{wa}{S}}
+    \let\g/1{\grip/cliffgen{g1}{wa}{1}{L_v}}
+    \let\g/2{\grip/cliffgen{g2}{wa}{2}{L_u}}
+    \let\fr/g{\grip/frame/rows{2}{\w/a#draw\g/1#draw\g/2#draw}}
+    \fr/g#draw
+  }}
+
+  \li{\strong{Parity grading box.} A shaded square labeled #{\Gamma} denotes
+  the even grading involution #{\Gamma|_{M_0} = +\grip/id},
+  #{\Gamma|_{M_1} = -\grip/id}. It satisfies #{\Gamma^2 = \grip/id} and
+  anticommutes with every odd generator bead (#{\Gamma \circ L_u = -L_u \circ \Gamma},
+  read top to bottom, \ref{grip-0084} (2)):
+  \grip/fig{
+    \let\w/a{\grip/even{wa}{S}}
+    \let\c/u{\grip/cliffgen{cu}{wa}{1}{L_u}}
+    \let\c/g{\grip/cliffgrade{cg}{wa}{2}{\Gamma}}
+    \let\fr/lhs{\grip/frame/rows{2}{\w/a#draw\c/u#draw\c/g#draw}}
+    \let\w/b{\grip/even{wb}{S}}
+    \let\d/g{\grip/cliffgrade{dg}{wb}{1}{\Gamma}}
+    \let\d/u{\grip/cliffgen{du}{wb}{2}{L_u}}
+    \let\st/g{\grip/rewrite{\fr/lhs}{IP5}{-1}{cu,cg}{\w/b#draw\d/g#draw\d/u#draw}}
+    \st/g#draw
+  }}
+
+  \li{\strong{Canonical supertrace.} On a finite free super-module #{M}, the
+  supertrace #{\grip/str(A) = \grip/tr(\Gamma A)} satisfies graded cyclicity
+  ##{
+    \grip/str(A B) = (-1)^{|A||B|} \grip/str(B A)
+  }
+  for homogeneous #{A, B} (\ref{grip-0084} (3)). A native graded closed loop in
+  #{\mathsf{sFreeMod}_k} already evaluates to #{\grip/str(A)} via the Koszul
+  swap (\ref{grip-003I}); an explicit #{\Gamma} box is inserted only inside an
+  ungraded even-wire trace loop, never inside a native graded loop.}
+
+  \li{\strong{Reflection involution badge.} A rounded badge labeled #{\Theta}
+  denotes a linear unitary involution (#{\Theta^{\dagger} = \Theta},
+  #{\Theta^2 = \grip/id}) or an antiunitary reflection (#{\Theta^2 = \grip/id})
+  on an inner-product super-module (\ref{grip-0085}):
+  \grip/fig{
+    \let\w/a{\grip/even{wa}{H}}
+    \let\r/1{\grip/cliffrefl{r1}{wa}{1}{\Theta}}
+    \let\r/2{\grip/cliffrefl{r2}{wa}{2}{\Theta}}
+    \let\fr/lhs{\grip/frame/rows{2}{\w/a#draw\r/1#draw\r/2#draw}}
+    \let\w/b{\grip/even{wb}{H}}
+    \let\st/r{\grip/rewrite{\fr/lhs}{IP5}{1}{r1,r2}{\w/b#draw}}
+    \st/r#draw
+  }}
+}
+
+\p{A spinor volume-element supertrace calculation illustrating these rules
+appears in \ref{grip-0086}.}
