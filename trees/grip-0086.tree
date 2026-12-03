@@ -1,0 +1,93 @@
+\import{grip-macros}
+\import{grip-0002}
+\meta{agent-authored}{true}
+\tag{math}
+\tag{grip}
+\taxon{Example}
+\title{Supertrace of the Clifford volume element on a spinor module}
+\date{2026-12-03}
+
+\p{\strong{Setting:} Algebraic over any commutative unital ring #{k} in (1);
+complex Euclidean over #{\mathbb{C}} in (2).}
+
+\p{On the regular module #{\mathrm{Cl}(V, q)} of any finite free quadratic
+#{k}-module #{(V, q)} of rank #{m \ge 1}, left multiplication #{L_a} has
+vanishing supertrace for every #{a}. Splitting #{V = V' \oplus k v_m} and
+#{A = \mathrm{Cl}(V', q|_{V'})} gives the graded decomposition
+#{\mathrm{Cl}(V, q) = A \oplus A v_m}, where #{A v_m} carries opposite parity
+to #{A}.}
+
+\p{Writing #{a x = p(x) + r(x) v_m} for #{x \in A} yields}
+
+##{
+  a(x v_m) = (a x) v_m = q(v_m) r(x) + p(x) v_m,
+}
+
+\p{so #{L_a} has the same diagonal block #{p} on #{A} and on #{A v_m}, giving}
+
+##{
+  \grip/str_{\mathrm{Cl}(V, q)}(L_a)
+  = \grip/str_A(p) - \grip/str_A(p)
+  = 0.
+}
+
+\p{The nonvanishing volume-element supertrace lives instead on a
+#{\mathbb{Z}/2\mathbb{Z}}-graded spinor module #{S} of rank #{2^n}.}
+
+\ol{
+  \li{\strong{Ring-general split hyperbolic spinor module.} Let #{W} be a free
+  #{k}-module of rank #{n} with basis #{(w_1, \dots, w_n)} and dual basis
+  #{(w^1, \dots, w^n)} of #{W^*}. Equip #{V = W \oplus W^*} with
+  #{q(w + \alpha) = \alpha(w)}, and let #{S = \Lambda_k(W)} carry the odd
+  Clifford action #{c(w + \alpha) = \varepsilon_w + \iota_{\alpha}}.}
+
+  \p{Define pairwise orthogonal vectors #{e_{2j-1} = w_j + w^j} and
+  #{e_{2j} = w_j - w^j} in #{V} (#{q(e_{2j-1}) = +1}, #{q(e_{2j}) = -1},
+  forming an orthogonal basis whenever #{2 \in k^{\times}}).}
+
+  \p{On any exterior monomial in #{\Lambda_k(W)}, #{c(e_{2j-1}) c(e_{2j})} acts
+  as #{+1} when #{w_j} is absent and as #{-1} when #{w_j} is present.
+  Multiplying over #{j = 1, \dots, n} gives}
+  ##{
+    \begin{aligned}
+      c(e_1) c(e_2) \cdots c(e_{2n}) &= \Gamma, \\
+      \grip/str_S\bigl(c(e_1) \cdots c(e_{2n})\bigr)
+      &= \grip/tr_S(\Gamma^2)
+       = 2^n \cdot 1_k.
+    \end{aligned}
+  }
+
+  \li{\strong{Complex Euclidean spinors and Pauli case (#{n = 1}).} Over
+  #{\mathbb{C}}, setting #{\gamma_{2j-1} = c(e_{2j-1})} and
+  #{\gamma_{2j} = i\,c(e_{2j})} yields Euclidean generators satisfying}
+  ##{
+    \gamma_a \gamma_b + \gamma_b \gamma_a = 2 \delta_{ab}\,\grip/id_S,
+  }
+  \p{with #{\gamma_1 \cdots \gamma_{2n} = i^n \Gamma} and
+  #{\grip/str_S(\gamma_1 \cdots \gamma_{2n}) = (2i)^n}.}
+}
+
+\p{For #{n = 1} on #{S = \mathbb{C}^2} in the basis #{(1, w_1)}, the operators
+are the Pauli matrices #{\gamma_1 = \sigma_1}, #{\gamma_2 = \sigma_2}, and
+#{\Gamma = \sigma_3}. Every single generator has #{\grip/str_S(\sigma_a) = 0}
+by \ref{grip-0084} (3), while the volume element #{\sigma_1 \circ \sigma_2}
+(read top to bottom) collapses directly to #{i\,\Gamma} and evaluates to
+#{2i}:}
+
+\grip/fig{
+  \let\w/a{\grip/even{wa}{S}}
+  \let\g/2{\grip/cliffgen{g2}{wa}{1}{\sigma_2}}
+  \let\g/1{\grip/cliffgen{g1}{wa}{2}{\sigma_1}}
+  \let\fr/lhs{\grip/frame/rows{2}{\w/a#draw\g/2#draw\g/1#draw}}
+  \let\w/b{\grip/even{wb}{S}}
+  \let\g/m{\grip/cliffgrade{gm}{wb}{1.5}{\Gamma}}
+  \let\st/p{\grip/rewrite{\fr/lhs}{IP5}{i}{g2,g1}{\w/b#draw\g/m#draw}}
+  \st/p#draw
+}
+
+##{
+  \grip/str_S(\sigma_1 \sigma_2)
+  = \grip/tr(\sigma_3 \sigma_1 \sigma_2)
+  = \grip/tr(i\,\grip/id_2)
+  = 2i.
+}

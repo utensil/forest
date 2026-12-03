@@ -145,6 +145,16 @@
   }
 }
 
+\def\grip/cliff/new{
+  \patch{\grip/item/new}[self]{
+    [kind]{cliff}
+    [from]{}
+    [row]{1}
+    [role]{gen}
+    [more]{, from=\self#from, row=\self#row, role=\self#role}
+  }
+}
+
 \def\grip/tick/new{
   \patch{\grip/item/new}[self]{
     [kind]{tick}
@@ -300,6 +310,15 @@
 }
 \def\grip/fourierbox[id][from][to][row][label]{
   \patch{\grip/cbox/new}{[id]{\id}[from]{\from}[to]{\to}[row]{\row}[label]{\label}[role]{fourier}}
+}
+\def\grip/cliffgen[id][from][row][label]{
+  \patch{\grip/cliff/new}{[id]{\id}[from]{\from}[row]{\row}[label]{\label}[role]{gen}}
+}
+\def\grip/cliffgrade[id][from][row][label]{
+  \patch{\grip/cliff/new}{[id]{\id}[from]{\from}[row]{\row}[label]{\label}[role]{grade}}
+}
+\def\grip/cliffrefl[id][from][row][label]{
+  \patch{\grip/cliff/new}{[id]{\id}[from]{\from}[row]{\row}[label]{\label}[role]{refl}}
 }
 \def\grip/tick[id][label]{
   \patch{\grip/tick/new}{[id]{\id}[label]{\label}}

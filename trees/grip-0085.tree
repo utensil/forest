@@ -1,0 +1,138 @@
+\import{grip-macros}
+\meta{agent-authored}{true}
+\tag{math}
+\tag{grip}
+\taxon{Proposition}
+\title{Reflection involution and graded positivity}
+\date{2026-12-03}
+
+\p{\strong{Setting:} Real or complex analytic (finite-dimensional real or
+complex inner-product space #{H} with inner product #{\langle \cdot, \cdot \rangle}
+conjugate-linear in the first slot for (1) and the first half of (2);
+#{\sigma}-finite measure spaces #{(X, \nu)} and #{(M_+, \mu)} coupled to a
+finite-dimensional complex Hilbert space #{(S, \langle \cdot, \cdot \rangle_S)}
+for the second half of (2)).}
+
+\p{The two standard reflection involutions on inner-product super-modules obey
+distinct Hermiticity, trace, and positivity rules:}
+
+\ol{
+  \li{\strong{Linear unitary involution.} Let #{\Theta \in \operatorname{End}(H)}
+  be linear with #{\Theta^{\dagger} = \Theta} and #{\Theta^2 = \grip/id_H}.
+  Then the reflection form #{\langle u, v \rangle_{\Theta} := \langle \Theta u, v \rangle}
+  is Hermitian (real symmetric over #{\mathbb{R}}), positive definite on
+  #{\ker(\Theta - \grip/id_H)}, and satisfies}
+  ##{
+    \grip/tr\bigl((\Theta A \Theta)(\Theta B \Theta)\bigr) = \grip/tr(A B)
+  }
+  \p{for all #{A, B \in \operatorname{End}(H)} (reducing to
+  #{\grip/tr(\Theta A \Theta B) = \grip/tr(A B)} whenever #{A} or #{B} commutes
+  with #{\Theta}). If #{H = H_0 \oplus H_1} is orthogonally graded and
+  #{\Theta \Gamma = -\Gamma \Theta} (for the parity grading #{\Gamma} of
+  \ref{grip-0084} (2)), then #{\langle \Theta u, u \rangle = 0} on every
+  homogeneous vector #{u}.}
+
+  \li{\strong{Antiunitary reflection and graded half-space Gram positivity.}
+  Let #{\Theta : H \to H} be a conjugate-linear antiunitary involution on a
+  complex inner-product space (#{\Theta^2 = \grip/id_H} and
+  #{\langle \Theta u, \Theta v \rangle = \langle v, u \rangle}). Then every
+  linear #{A \in \operatorname{End}_{\mathbb{C}}(H)} satisfies}
+  ##{
+    \grip/tr(\Theta A \Theta) = \overline{\grip/tr(A)},
+  }
+  \p{which equals #{\grip/tr(A)} whenever #{\grip/tr(A) \in \mathbb{R}} (in
+  particular whenever #{\Theta A \Theta = A}).}
+
+  \p{Moreover, let #{w : X \times M_+ \to \operatorname{End}_{\mathbb{C}}(S)}
+  be a measurable matrix weight satisfying}
+  ##{
+    \int_{X \times M_+} \|w(x, y)\|_{\mathrm{HS}}^2\, d(\nu \otimes \mu) < \infty,
+  }
+  \p{and let #{f_1, \dots, f_r \in L^2(M_+, \mu; S)} be half-space spinor
+  fields. Define the boundary fields}
+  ##{
+    \phi_j(x) = \int_{M_+} w(x, y) f_j(y)\, d\mu(y).
+  }
+  \p{Then each #{\phi_j \in L^2(X, \nu; S)}, and the reflection-doubled matrix}
+  ##{
+    G_{ij}
+    = \int_X \langle \phi_i(x), \phi_j(x) \rangle_S\, d\nu(x)
+    = \langle \phi_i, \phi_j \rangle_{L^2(X, \nu; S)}
+  }
+  \p{is Hermitian positive semidefinite, extending \ref{grip-004U} (1) to
+  vector- and spinor-valued half-space functionals.}
+}
+
+\proof{
+  \p{For (1), because #{\Theta^{\dagger} = \Theta},}
+
+  ##{
+    \overline{\langle u, v \rangle_{\Theta}}
+    = \overline{\langle \Theta u, v \rangle}
+    = \langle v, \Theta u \rangle
+    = \langle \Theta v, u \rangle
+    = \langle v, u \rangle_{\Theta},
+  }
+
+  \p{so #{\langle \cdot, \cdot \rangle_{\Theta}} is Hermitian. On
+  #{\ker(\Theta - \grip/id_H)}, #{\langle u, u \rangle_{\Theta} = \|u\|^2 > 0}
+  for every nonzero #{u}. Since #{\Theta^2 = \grip/id_H}, trace cyclicity gives}
+
+  ##{
+    \grip/tr\bigl((\Theta A \Theta)(\Theta B \Theta)\bigr)
+    = \grip/tr(\Theta A B \Theta)
+    = \grip/tr(\Theta^2 A B)
+    = \grip/tr(A B).
+  }
+
+  \p{If #{B} commutes with #{\Theta} then #{\Theta B \Theta = B}, and if #{A}
+  commutes with #{\Theta} then #{\Theta A \Theta = A \Theta^2 = A}, reducing
+  the identity directly to #{\grip/tr(\Theta A \Theta B) = \grip/tr(A B)}. If
+  #{\Theta \Gamma = -\Gamma \Theta}, then #{\Theta} swaps #{H_0} and #{H_1},
+  which are orthogonal, so #{\langle \Theta u, u \rangle = 0} for every
+  homogeneous #{u}.}
+
+  \p{For the first claim of (2), let #{(e_k)} be an orthonormal basis of #{H}.
+  Antiunitarity gives #{\langle \Theta e_j, \Theta e_k \rangle = \delta_{jk}}
+  (since #{\langle e_k, e_j \rangle = \delta_{jk}}), so #{(\Theta e_k)} is also
+  an orthonormal basis. Since #{\Theta^2 = \grip/id_H}, antiunitarity gives}
+
+  ##{
+    \begin{aligned}
+      \langle e_k, \Theta A \Theta e_k \rangle
+      &= \langle \Theta(\Theta e_k), \Theta(A \Theta e_k) \rangle \\
+      &= \langle A \Theta e_k, \Theta e_k \rangle
+       = \overline{\langle \Theta e_k, A \Theta e_k \rangle}.
+    \end{aligned}
+  }
+
+  \p{Summing over #{k} yields
+  #{\grip/tr(\Theta A \Theta) = \overline{\grip/tr(A)}}.}
+
+  \p{For the second claim of (2), because the operator norm is bounded by the
+  Hilbert-Schmidt norm,}
+
+  ##{
+    \|w(x, y) f_j(y)\|_S \le \|w(x, y)\|_{\mathrm{HS}}\, \|f_j(y)\|_S.
+  }
+
+  \p{Cauchy-Schwarz and Tonelli's theorem then give}
+
+  ##{
+    \int_X \left(\int_{M_+} \|w(x, y) f_j(y)\|_S\, d\mu(y)\right)^2 d\nu(x)
+    \le \|w\|_{L^2}^2\, \|f_j\|_{L^2}^2
+    < \infty.
+  }
+
+  \p{Hence #{\phi_j(x)} converges absolutely in #{S} for #{\nu}-almost every
+  #{x \in X} and lies in #{L^2(X, \nu; S)}. For any scalars
+  #{c_1, \dots, c_r \in \mathbb{C}},}
+
+  ##{
+    \sum_{i, j = 1}^{r} \overline{c_i} c_j G_{ij}
+    = \int_X \Bigl\|\sum_{j=1}^{r} c_j \phi_j(x)\Bigr\|_S^2 d\nu(x)
+    \ge 0,
+  }
+
+  \p{proving that #{(G_{ij})} is Hermitian positive semidefinite.}
+}

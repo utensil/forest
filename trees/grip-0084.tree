@@ -1,0 +1,119 @@
+\import{grip-macros}
+\meta{agent-authored}{true}
+\tag{math}
+\tag{grip}
+\taxon{Proposition}
+\title{Clifford anticommutation and supertrace cyclicity over rings}
+\date{2026-12-03}
+
+\p{\strong{Setting:} Algebraic (a commutative unital ring #{k}, a finite free
+quadratic #{k}-module #{(V, q)} with associated symmetric bilinear form
+#{b_q(u, v) = q(u + v) - q(u) - q(v)}, and finite free
+#{\mathbb{Z}/2\mathbb{Z}}-graded #{k}-modules in #{\mathsf{sFreeMod}_k}).}
+
+\p{The Clifford generator, grading, and supertrace rules of \ref{grip-0083}
+hold universally over #{k} without dividing by #{2}:}
+
+\ol{
+  \li{\strong{Clifford anticommutation.} For each #{u \in V}, let
+  #{L_u \in \operatorname{End}_k(\mathrm{Cl}(V, q))} denote the odd
+  left-multiplication endomorphism #{L_u(a) = \mu_{\mathrm{Cl}}(u \otimes a)}.
+  Then for all #{u, v \in V},
+  ##{
+    L_u L_v + L_v L_u = b_q(u, v)\,\grip/id_{\mathrm{Cl}(V, q)}.
+  }
+  More generally, on any #{\mathbb{Z}/2\mathbb{Z}}-graded
+  #{\mathrm{Cl}(V, q)}-module #{S} with action #{c : \mathrm{Cl}(V, q) \to \operatorname{End}_k(S)},
+  the odd operators #{c(u)} satisfy #{c(u) c(v) + c(v) c(u) = b_q(u, v)\,\grip/id_S}.}
+
+  \li{\strong{Parity grading involution.} On any #{\mathbb{Z}/2\mathbb{Z}}-graded
+  #{k}-module #{M = M_0 \oplus M_1}, define the even operator
+  #{\Gamma = \grip/id_{M_0} \oplus (-\grip/id_{M_1})}. Then
+  #{\Gamma^2 = \grip/id_M}, and every homogeneous #{A \in \operatorname{End}_k(M)}
+  satisfies
+  ##{
+    \Gamma A = (-1)^{|A|} A \Gamma.
+  }
+  In particular, #{\Gamma} commutes with every even endomorphism and
+  anticommutes with every odd Clifford generator #{c(u)}.}
+
+  \li{\strong{Supertrace and graded cyclicity.} When #{M = M_0 \oplus M_1} is
+  finite free over #{k}, write a general #{A \in \operatorname{End}_k(M)} in
+  even-odd blocks as #{A = \left(\begin{smallmatrix} A_{00} & A_{01} \\ A_{10} & A_{11} \end{smallmatrix}\right)}.
+  The canonical supertrace
+  ##{
+    \grip/str(A)
+    := \grip/tr(\Gamma A)
+    = \grip/tr(A_{00}) - \grip/tr(A_{11})
+  }
+  equals the closed graded trace loop of \ref{grip-003I} (2). It vanishes on
+  every odd endomorphism, and for homogeneous #{A, B \in \operatorname{End}_k(M)}
+  satisfies
+  ##{
+    \grip/str(A B) = (-1)^{|A||B|} \grip/str(B A),
+  }
+  so #{\grip/str([A, B]_s) = 0} for the supercommutator
+  #{[A, B]_s = A B - (-1)^{|A||B|} B A}.}
+}
+
+\proof{
+  \p{For (1), by \ref{grip-005O} (3), the algebra relation
+  #{u v + v u = b_q(u, v) \cdot 1} holds in #{\mathrm{Cl}(V, q)} for all
+  #{u, v \in V}. Associativity of #{\mu_{\mathrm{Cl}}} makes
+  #{a \mapsto L_a} a unital algebra homomorphism
+  #{\mathrm{Cl}(V, q) \to \operatorname{End}_k(\mathrm{Cl}(V, q))}.}
+
+  \p{Applying #{a \mapsto L_a} (or any graded algebra homomorphism
+  #{c : \mathrm{Cl}(V, q) \to \operatorname{End}_k(S)}) directly to
+  #{u v + v u = b_q(u, v) \cdot 1} yields
+  #{L_u L_v + L_v L_u = b_q(u, v)\,\grip/id} and
+  #{c(u) c(v) + c(v) c(u) = b_q(u, v)\,\grip/id_S}.}
+
+  \p{For (2), #{\Gamma^2 = \grip/id_{M_0} \oplus (-\grip/id_{M_1})^2 = \grip/id_M}.
+  For any homogeneous #{A} of degree #{|A| \in \{0, 1\}} and homogeneous
+  #{m \in M_d}, #{A m} has degree #{d + |A| \pmod 2}, so}
+
+  ##{
+    \begin{aligned}
+      (\Gamma A)(m)
+      &= (-1)^{d + |A|} A m \\
+      &= (-1)^{|A|} A\bigl((-1)^d m\bigr)
+       = (-1)^{|A|} (A \Gamma)(m).
+    \end{aligned}
+  }
+
+  \p{For (3), in the block splitting #{M = M_0 \oplus M_1},
+  #{\Gamma A} has diagonal blocks #{A_{00}} and #{-A_{11}}, so
+  #{\grip/tr(\Gamma A) = \grip/tr(A_{00}) - \grip/tr(A_{11})}. In the closed
+  graded trace loop}
+
+  ##{
+    \grip/ev_M \circ \grip/swap_{M, M^*}
+      \circ (A \otimes_k \grip/id_{M^*}) \circ \grip/coev_M(1_k),
+  }
+
+  \p{#{\grip/ev_M} annihilates the parity-mismatched off-diagonal blocks
+  #{A_{10}} and #{A_{01}}, while #{\grip/swap_{M, M^*}} contributes #{+1} on
+  #{M_0 \otimes_k M_0^*} and #{-1} on #{M_1 \otimes_k M_1^*} (as in
+  \ref{grip-003I} (2)), giving the same value.}
+
+  \p{Every odd endomorphism has #{A_{00} = 0} and #{A_{11} = 0}, so
+  #{\grip/str(A) = 0}. For homogeneous #{A, B}, if #{|A| + |B| \equiv 1 \pmod 2}
+  then both #{A B} and #{B A} are odd and both sides vanish.}
+
+  \p{Otherwise #{|A| = |B|}, so using #{\Gamma B = (-1)^{|B|} B \Gamma} and
+  ordinary trace cyclicity over #{k},}
+
+  ##{
+    \begin{aligned}
+      \grip/str(A B)
+      &= \grip/tr(\Gamma A B)
+       = \grip/tr(B \Gamma A) \\
+      &= (-1)^{|B|} \grip/tr(\Gamma B A)
+       = (-1)^{|A||B|} \grip/str(B A),
+    \end{aligned}
+  }
+
+  \p{since #{|A| = |B| \in \{0, 1\}} implies #{|A||B| = |B|}. Subtracting the
+  two sides gives #{\grip/str([A, B]_s) = 0}.}
+}
