@@ -1,0 +1,41 @@
+\import{ag-macros}
+\meta{agent-authored}{true}
+\tag{ag}
+\tag{math}
+\taxon{Proposition}
+\title{Étale branch splitting for nodal curves}
+\date{2026-12-03}
+
+\p{Let #{k} be a field with #{\operatorname{char}(k) \neq 2}, let #{g \in k[x]} be a polynomial that is not a square in #{k[x]} with #{g(0) \neq 0}, and let #{C = \Spec k[x,y]/(y^2 - x^2 g(x))}.}
+
+\ol{
+\li{The polynomial #{y^2 - x^2 g(x)} is irreducible in #{k[x,y]}. Consequently #{C} is irreducible, and every nonempty Zariski open subset #{U \subset C} is irreducible.}
+\li{Let #{S = (k[x,u]/(u^2 - g(x)))_{2u}}. Then #{k[x] \to S} is a \vocabk{standard étale}{ag-002C} ring map, and the base change #{C' = C \times_{\AA^1_x} \Spec S} is a reduced, reducible affine curve whose two distinct smooth irreducible components are
+##{B_+ = V(y - xu) \cong \Spec S, \qquad B_- = V(y + xu) \cong \Spec S.}
+Their scheme-theoretic intersection is #{B_+ \cap B_- \cong \Spec k[u]/(u^2 - g(0))}, which is reduced and finite of degree #{2} over #{k}; whenever #{g(0) = c^2} for some #{c \in k^\times} (in particular whenever #{k = \bar{k}}), #{B_+} and #{B_-} meet transversely at the two #{k}-rational points #{(x,y,u) = (0,0,\pm c)}.}
+}
+
+\proof{
+\p{For (1), view #{P(y) = y^2 - x^2 g(x)} as a monic quadratic polynomial in #{k[x][y]}. Any nontrivial factorization in #{k[x,y]} must have the form #{P(y) = (y - a(x))(y - b(x))} (up to units in #{k^\times}) with #{a, b \in k[x]}, forcing #{b = -a} and #{a(x)^2 = x^2 g(x)}.}
+
+\p{Because #{k[x]} is a unique factorization domain and #{x} divides #{a(x)^2}, we may write #{a(x) = x q(x)} with #{q \in k[x]}. Cancelling #{x^2} gives #{g(x) = q(x)^2}, contradicting the hypothesis. Thus #{C} is irreducible, and any two nonempty open subsets of a nonempty open #{U \subset C} are nonempty open subsets of #{C} and therefore meet, so #{U} is irreducible.}
+
+\p{For (2), take #{f(u) = u^2 - g(x)}. It is monic over #{k[x]} with derivative #{f'(u) = 2u} inverted in #{S}, so #{k[x] \to S} is [standard étale](ag-002C). The same degree-two argument shows that #{u^2 - g(x)} is irreducible in #{k[x,u]}.}
+
+\p{Since #{\operatorname{char}(k) \neq 2} and #{g \neq 0}, the element #{2u} is nonzero in the integral domain #{k[x,u]/(u^2 - g(x))}, so #{S} is an integral domain and #{\Spec S} is irreducible. Its Jacobian #{(-g'(x),\, 2u)} has invertible second entry #{2u \in S^\times}, so #{\Spec S} is smooth of dimension #{1} over #{k}.}
+
+\p{Using #{u^2 = g(x)} in #{S}, the coordinate ring of the base change #{C' = C \times_{\AA^1_x} \Spec S} is
+##{R' = k[x,y]/(y^2 - x^2 g(x)) \otimes_{k[x]} S \cong S[y]/\big((y - xu)(y + xu)\big).}
+Consider the ring map #{R' \to S \times S} sending #{h(y)} to #{(h(xu), h(-xu))}. If #{(y - xu)Q(y)} vanishes at #{y = -xu}, then #{-2xu\, Q(-xu) = 0} in #{S}; because #{2u \in S^\times} and #{k[x] \hookrightarrow S} is injective, #{x \neq 0} in #{S}, so #{Q(-xu) = 0} and #{y + xu} divides #{Q(y)}.}
+
+\p{Hence #{R' \hookrightarrow S \times S} is injective and #{R'} is reduced. Every prime of #{R'} contains #{y - xu} or #{y + xu}, so #{C' = B_+ \cup B_-} with #{B_\pm = V(y \mp xu) \cong \Spec S}; neither contains the other because #{2xu \neq 0} in #{S}.}
+
+\p{Finally, the scheme-theoretic intersection #{B_+ \cap B_-} has coordinate ring
+##{\begin{aligned}
+S[y]/(y - xu,\, y + xu) &\cong S/(2xu) = S/(x)\\
+&\cong \big(k[u]/(u^2 - g(0))\big)_{2u} = k[u]/(u^2 - g(0)),
+\end{aligned}}
+because #{g(0) \neq 0} and #{\operatorname{char}(k) \neq 2} already make #{2u} invertible in #{k[u]/(u^2 - g(0))}. Since #{\gcd(u^2 - g(0), 2u) = 1}, the polynomial #{u^2 - g(0)} is separable, so #{k[u]/(u^2 - g(0))} is reduced and two-dimensional over #{k}.}
+
+\p{When #{g(0) = c^2}, the Chinese Remainder Theorem splits #{k[u]/(u^2 - c^2) \cong k \times k}. At each point #{p = (0, 0, u_0)} with #{u_0 = \pm c}, the local ring of #{B_+ \cap B_-} is the reduced field #{k} (equivalently, the differentials #{d(y - xu)|_p = dy - u_0\, dx} and #{d(y + xu)|_p = dy + u_0\, dx} are linearly independent because #{2u_0 \neq 0}), so #{B_+} and #{B_-} meet transversely at #{(0, 0, \pm c)}.}
+}

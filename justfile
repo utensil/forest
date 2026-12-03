@@ -160,7 +160,7 @@ verify-render:
 build-pdfs:
     #!/usr/bin/env bash
     set -euo pipefail
-    fixtures=(spin-0001 hopf-0001 ca-0001 fgap-0001 fgap-001F fgap-001G fcap-0001 connes-0001 tt-0001 uts-000C ftip-0001 ftip-00NX frap-0001 fdip-0001 grip-0001)
+    fixtures=(spin-0001 hopf-0001 ca-0001 fgap-0001 fgap-001F fgap-001G fcap-0001 connes-0001 tt-0001 uts-000C ftip-0001 ftip-00NX frap-0001 fdip-0001 grip-0001 ag-0001)
     if command -v nproc >/dev/null 2>&1; then
         jobs="$(nproc)"
     else
@@ -192,7 +192,7 @@ build-pdfs:
 verify-pdfs:
     #!/usr/bin/env bash
     set -euo pipefail
-    fixtures=(spin-0001 hopf-0001 ca-0001 fgap-0001 fgap-001F fgap-001G fcap-0001 connes-0001 tt-0001 uts-000C ftip-0001 ftip-00NX frap-0001 fdip-0001 grip-0001)
+    fixtures=(spin-0001 hopf-0001 ca-0001 fgap-0001 fgap-001F fgap-001G fcap-0001 connes-0001 tt-0001 uts-000C ftip-0001 ftip-00NX frap-0001 fdip-0001 grip-0001 ag-0001)
     ./verify-forester-output.sh output/forest "${fixtures[@]}"
     bash ./verify-pdf-dates.sh "${fixtures[@]}"
 

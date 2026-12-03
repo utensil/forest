@@ -1,0 +1,139 @@
+\import{ag-macros}
+\meta{agent-authored}{true}
+\tag{ag}
+\tag{math}
+\taxon{Example}
+\title{Ordinary node versus ordinary cusp}
+\date{2026-12-03}
+
+\p{Let #{k = \bar{k}} with #{\operatorname{char}(k) = 0} (the [tangent cone](ag-001W) and smoothness check hold whenever #{\operatorname{char}(k) \neq 2}). Consider first the ordinary node #{C_{\mathrm{node}} = V(f)} defined by
+##{f(x,y) = y^2 - x^2(x + 1) = (y^2 - x^2) - x^3.}
+Its [initial form](ag-001W) at #{0 = (0,0)} is
+##{f_2(x,y) = y^2 - x^2 = (y - x)(y + x),}
+so #{m_0(C_{\mathrm{node}}) = 2} and the tangent cone splits into two transverse lines #{y = \pm x}. Its partial derivatives are
+##{f_x = -x(3x + 2), \qquad f_y = 2y.}
+Globally, #{f_x = f_y = 0} vanishes at both #{(0,0)} and #{(-2/3, 0)}, so the global quotient #{k[x,y]/(f_x, f_y)} has dimension #{2}. Inside the [local ring](ag-001O) #{\OO_{\AA^2,0}}, however, #{3x + 2} is a unit, so #{J_0(f) = (x, y)\OO_{\AA^2,0}} and #{f \in J_0(f)}. Hence #{\mu_0(f) = \tau_0(f) = 1}.}
+
+\p{Compare this with the ordinary cusp #{C_{\mathrm{cusp}} = V(g)} where #{g(x,y) = y^2 - x^3}. Its initial form at #{0} is #{g_2 = y^2}, giving #{m_0(C_{\mathrm{cusp}}) = 2} and a single double tangent line #{y = 0}. The partial derivatives #{g_x = -3x^2} and #{g_y = 2y} generate #{J_0(g) = (x^2, y)\OO_{\AA^2,0}}, which already contains #{g}, so
+##{\OO_{\AA^2,0}/J_0(g) \cong k[x]/(x^2)}
+has basis #{\{1, x\}} and #{\mu_0(g) = \tau_0(g) = 2}. Even though #{C_{\mathrm{cusp}}(\RR)} is homeomorphic to #{\RR}, intersecting the complex curves in #{\CC^2} with a small three-sphere #{S^3_\varepsilon} exposes the algebraic difference topologically \citet{Section 1}{milnor1968singular}: stereographically projected to #{\RR^3}, #{C_{\mathrm{node}}(\CC) \cap S^3_\varepsilon} is the Hopf link (two linked circles matching two local complex branches), whereas #{C_{\mathrm{cusp}}(\CC) \cap S^3_\varepsilon} is a single trefoil knot.}
+
+\tikzfig{\startverb
+\begin{tikzpicture}[>=stealth, font=\small]
+  % Top-left: Node real curve + tangent cone
+  \begin{scope}[shift={(0,3.1)}]
+    \draw[->, gray!60] (-1.4,0) -- (1.4,0) node[right, black] {$x$};
+    \draw[->, gray!60] (0,-1.1) -- (0,1.15) node[above, black] {$y$};
+    % Tangent cone y = +- x
+    \draw[dashed, orange!85!black, thick] (-0.95,-0.95) -- (0.95,0.95);
+    \draw[dashed, orange!85!black, thick] (-0.95,0.95) -- (0.95,-0.95);
+    % Nodal cubic parametric: x = t^2 - 1, y = t(t^2 - 1)
+    \draw[thick, blue!75!black, domain=-1.38:1.38, samples=80] plot ({\x*\x - 1}, {\x*(\x*\x - 1)});
+    \fill[red!75!black] (0,0) circle (2.2pt);
+    \node[above, font=\footnotesize\bfseries] at (0,1.65) {Node $y^2 = x^2(x+1)$};
+    \node[below, font=\scriptsize, align=center] at (0,-1.18) {$C_0: y^2-x^2=0$, $\mu_0=\tau_0=1$};
+  \end{scope}
+
+  % Top-right: Cusp real curve + tangent cone
+  \begin{scope}[shift={(5.4,3.1)}]
+    \draw[->, gray!60] (-0.6,0) -- (1.7,0) node[right, black] {$x$};
+    \draw[->, gray!60] (0,-1.1) -- (0,1.15) node[above, black] {$y$};
+    % Double tangent line y^2 = 0
+    \draw[dashed, orange!85!black, thick] (-0.45,0.055) -- (1.45,0.055);
+    \draw[dashed, orange!85!black, thick] (-0.45,-0.055) -- (1.45,-0.055);
+    % Cusp parametric: x = t^2, y = t^3
+    \draw[thick, blue!75!black, domain=-1.05:1.05, samples=80] plot ({\x*\x}, {\x*\x*\x});
+    \fill[red!75!black] (0,0) circle (2.2pt);
+    \node[above, font=\footnotesize\bfseries] at (0.55,1.65) {Cusp $y^2 = x^3$};
+    \node[below, font=\scriptsize, align=center] at (0.55,-1.18) {$C_0: y^2=0$ (double), $\mu_0=\tau_0=2$};
+  \end{scope}
+
+  % Bottom-left: Stereographic S^3 -> R^3 Hopf link for node
+  % Circle centers (-0.38,0) and (+0.38,0), radius 0.62; exact intersections at (0, +-0.490)
+  % Angle on left circle at (0,+0.490) is +52.2 deg; at (0,-0.490) is -52.2 deg.
+  % Angle on right circle at (0,+0.490) is +127.8 deg; at (0,-0.490) is -127.8 deg.
+  \begin{scope}[shift={(0,-0.4)}]
+    \draw[very thick, blue!75!black] (-0.38,0) circle (0.62);
+    % Teal goes OVER blue at top (0, +0.490): erase blue briefly, draw full teal
+    \draw[white, line width=4.5pt] (-0.38,0) ++(40:0.62) arc[start angle=40, end angle=65, radius=0.62];
+    \draw[very thick, teal!75!black] (0.38,0) circle (0.62);
+    % Blue goes OVER teal at bottom (0, -0.490): erase teal briefly, redraw blue
+    \draw[white, line width=4.5pt] (0.38,0) ++(-140:0.62) arc[start angle=-140, end angle=-115, radius=0.62];
+    \draw[very thick, blue!75!black] (-0.38,0) ++(-70:0.62) arc[start angle=-70, end angle=-35, radius=0.62];
+    \node[above, font=\footnotesize\bfseries] at (0,0.85) {$C_{\mathrm{node}}(\mathbb{C}) \cap S^3_\varepsilon \subset \mathbb{R}^3$};
+    \node[below, font=\scriptsize, align=center] at (0,-0.85) {Hopf link (2 complex branches)};
+  \end{scope}
+
+  % Bottom-right: Stereographic S^3 -> R^3 Trefoil knot for cusp
+  \begin{scope}[shift={(5.4,-0.4)}]
+    \draw[very thick, purple!75!black, domain=0:360, samples=140]
+      plot ({0.28*(sin(\x) + 2*sin(2*\x)) + 0.55}, {0.28*(cos(\x) - 2*cos(2*\x))});
+    % Clean white under-crossing gaps at the three trefoil crossings
+    % Exact crossings: under at 15.52, 135.52, 255.52 deg; over at 224.48, 344.48, 104.48 deg
+    \draw[white, line width=4.0pt, domain=7:24, samples=16]
+      plot ({0.28*(sin(\x) + 2*sin(2*\x)) + 0.55}, {0.28*(cos(\x) - 2*cos(2*\x))});
+    \draw[white, line width=4.0pt, domain=127:144, samples=16]
+      plot ({0.28*(sin(\x) + 2*sin(2*\x)) + 0.55}, {0.28*(cos(\x) - 2*cos(2*\x))});
+    \draw[white, line width=4.0pt, domain=247:264, samples=16]
+      plot ({0.28*(sin(\x) + 2*sin(2*\x)) + 0.55}, {0.28*(cos(\x) - 2*cos(2*\x))});
+    % Redraw over-strands cleanly
+    \draw[very thick, purple!75!black, domain=212:237, samples=20]
+      plot ({0.28*(sin(\x) + 2*sin(2*\x)) + 0.55}, {0.28*(cos(\x) - 2*cos(2*\x))});
+    \draw[very thick, purple!75!black, domain=332:357, samples=20]
+      plot ({0.28*(sin(\x) + 2*sin(2*\x)) + 0.55}, {0.28*(cos(\x) - 2*cos(2*\x))});
+    \draw[very thick, purple!75!black, domain=92:117, samples=20]
+      plot ({0.28*(sin(\x) + 2*sin(2*\x)) + 0.55}, {0.28*(cos(\x) - 2*cos(2*\x))});
+    \node[above, font=\footnotesize\bfseries] at (0.55,0.85) {$C_{\mathrm{cusp}}(\mathbb{C}) \cap S^3_\varepsilon \subset \mathbb{R}^3$};
+    \node[below, font=\scriptsize, align=center] at (0.55,-0.85) {Trefoil knot (1 twisted complex branch)};
+  \end{scope}
+\end{tikzpicture}
+\stopverb}
+
+\webonly{
+\figure{
+\shadertoy{iTime-0}\verb>>>|
+#define AS_LIB 1
+
+int get_shape() {
+    return (int(floor(iTime * 0.25)) % 2 == 0) ? 7 : 6;
+}
+
+#include "/forest/shader/implicit.glsl"
+
+void mainImage( out vec4 fragColor, in vec2 fragCoord )
+{
+    vec2 uv = 2.*(fragCoord-iResolution.xy/2.)/iResolution.y;
+    vec3 camPos = vec3(4.,0.,0.);
+    vec3 camDir = -normalize(camPos);
+    float zoom = 1.3;
+    float fov = 0.4*zoom;
+    vec3 rayPos = camPos;
+    vec3 rayDir = normalize(camDir + fov*vec3(0., uv.x, uv.y));
+
+    vec2 mouse = initMouse + vec2(0.06*sin(iTime*0.6), 0.03*cos(iTime*0.4));
+    float yaw = clamp(-mouse.x * 2.*PI, -PI, PI);
+    float pitch = clamp(mouse.y * PI * 1.2, -PI*0.5, PI*0.5);
+    mat3 rot = mat3(cos(yaw), sin(yaw), 0., -sin(yaw), cos(yaw), 0., 0., 0., 1.);
+    rot = rot * mat3(cos(pitch), 0., -sin(pitch), 0., 1., 0., sin(pitch), 0., cos(pitch));
+    camPos = rot*camPos;
+    camDir = rot*camDir;
+    rayPos = rot*rayPos;
+    rayDir = rot*rayDir;
+
+    vec3 hitPoint = raycast(rayPos, rayDir);
+    if (hitPoint == BINGO) { fragColor = vec4(BINGO, 1.0); return; }
+    if (hitPoint == NOBOUNDHIT || hitPoint == NOHIT || hitPoint == ESCAPEDBOUNDS || hitPoint == MAXITERREACHED) {
+        fragColor = vec4(0.0, 0.0, 0.0, 0.0); return;
+    }
+
+    vec3 grad = gradf(hitPoint + 1.1*EPS*(-rayDir));
+    float s = -sign(dot(grad, rayDir));
+    vec3 col = clamp(with_color_mode(grad, s, hitPoint, camPos), 0., 1.);
+    col = with_surface_pattern(col, hitPoint);
+    col = clamp(with_shading(col, grad, s, rayDir), 0., 1.);
+    fragColor = vec4(col, 1.0);
+}
+>>>
+\figcaption{Real-locus 3D extruded sheets (hover to orbit and alternate between the nodal cubic sheet #{x^2 - y^2(y+1) = 0} and the cuspidal sheet #{x^2 - y^3 = 0}).}
+}
+}
