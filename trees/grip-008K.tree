@@ -1,0 +1,236 @@
+\import{grip-macros}
+\meta{agent-authored}{true}
+\tag{math}
+\tag{grip}
+\taxon{Proposition}
+\title{Finite-dimensional C*-algebras, dagger Frobenius structure, and Umegaki conditional expectations}
+\date{2026-12-03}
+
+\p{\strong{Setting:} A finite-dimensional complex unital #{C^*}-algebra
+#{\mathcal{M} \cong \bigoplus_{\alpha=1}^{s} M_{n_{\alpha}}(\mathbb{C})}
+(by the standard finite-dimensional #{C^*}-structure theorem) for (1); a unital
+#{C^*}-subalgebra #{\mathcal{N} \subseteq \grip/bh(H)} on a finite-dimensional
+complex Hilbert space #{H} for (2).}
+
+\ol{
+  \li{\strong{Dagger Frobenius structure and trace normalization.} Equip
+  #{\mathcal{M}} with the weighted Hilbert-Schmidt inner product (#{w_{\alpha} > 0}):}
+  ##{
+    \langle X, Y \rangle_w
+    := \sum_{\alpha=1}^{s} w_{\alpha}\, \grip/tr_{M_{n_{\alpha}}}(X_{\alpha}^{\dagger} Y_{\alpha}).
+  }
+  \p{Let #{\mu : \mathcal{M} \otimes \mathcal{M} \to \mathcal{M}} be
+  multiplication, #{\eta : \mathbb{C} \to \mathcal{M}} the unit, and
+  #{\delta_w := \mu^{\dagger}}, #{\varepsilon_w := \eta^{\dagger}} their
+  adjoints in #{\langle \cdot, \cdot \rangle_w}. Let #{P_{\alpha}} be the
+  central minimal projections of #{\mathcal{M}}.}
+  \p{Then #{(\mathcal{M}, \mu, \eta, \delta_w, \varepsilon_w)} is a dagger
+  Frobenius algebra (compare the commutative observable case in
+  \citet{Section 6.1}{coecke2011interacting}), obeying the Frobenius law}
+  ##{
+    (\mu \otimes \grip/id)(\grip/id \otimes \delta_w)
+    = \delta_w \circ \mu
+    = (\grip/id \otimes \mu)(\delta_w \otimes \grip/id),
+  }
+  \p{and its bubble composition #{\mu \circ \delta_w} is the central positive
+  invertible multiplier}
+  ##{
+    (\mu \circ \delta_w)(X)
+    = \sum_{\alpha=1}^{s} \frac{n_{\alpha}}{w_{\alpha}}\, P_{\alpha} X.
+  }
+  \p{In particular:}
+  \ol{
+    \li{under the unnormalized block trace (#{w_{\alpha} = 1}),
+    #{(\mu \circ \delta)(X) = \sum_{\alpha} n_{\alpha} P_{\alpha} X};}
+    \li{under the regular (Plancherel) trace (#{w_{\alpha} = n_{\alpha}}),
+    where #{L_X(Y) := X Y} is left multiplication,
+    ##{
+      \tau_{\mathrm{reg}}(X)
+      = \sum_{\alpha=1}^{s} n_{\alpha}\, \grip/tr_{M_{n_{\alpha}}}(X_{\alpha})
+      = \grip/tr_{\mathcal{M}}(L_X),
+    }
+    exact specialness holds: #{\mu \circ \delta_{\mathrm{reg}} = \grip/id_{\mathcal{M}}};}
+    \li{when #{\mathcal{M} \subseteq \grip/bh(H)} has blocks
+    #{M_{n_{\alpha}}(\mathbb{C}) \otimes \grip/id_{m_{\alpha}}} and inherits
+    the ambient trace #{\grip/tr_H} (#{w_{\alpha} = m_{\alpha}}),
+    ##{
+      (\mu \circ \delta_H)(X)
+      = \sum_{\alpha=1}^{s} \frac{n_{\alpha}}{m_{\alpha}}\, P_{\alpha} X.
+    }}
+  }
+
+  \li{\strong{Umegaki conditional expectation (Q4).} Decompose
+  ##{
+    H \cong \bigoplus_{\alpha=1}^{s} (\mathbb{C}^{n_{\alpha}} \otimes \mathbb{C}^{m_{\alpha}}),
+    \qquad
+    \mathcal{N} = \bigoplus_{\alpha=1}^{s} (M_{n_{\alpha}}(\mathbb{C}) \otimes \grip/id_{m_{\alpha}})
+  }
+  with central projections #{P_{\alpha}}. The map
+  #{\mathcal{E} : \grip/bh(H) \to \mathcal{N}} defined by
+  ##{
+    \mathcal{E}(X)
+    := \bigoplus_{\alpha=1}^{s}
+       \left(\frac{1}{m_{\alpha}}\,\grip/tr_{\mathbb{C}^{m_{\alpha}}}(P_{\alpha} X P_{\alpha})
+       \otimes \grip/id_{m_{\alpha}}\right)
+  }
+  is CPTP, unital, idempotent (#{\mathcal{E} \circ \mathcal{E} = \mathcal{E}}),
+  satisfies bimodule pull-through #{\mathcal{E}(a X b) = a\,\mathcal{E}(X)\,b}
+  for all #{a, b \in \mathcal{N}}, and is the orthogonal projection of
+  #{\grip/bh(H)} onto #{\mathcal{N}} in #{\langle \cdot, \cdot \rangle_{\grip/hs}}.
+  Moreover, #{\mathcal{E}} is the unique #{\grip/tr_H}-preserving conditional
+  expectation from #{\grip/bh(H)} onto #{\mathcal{N}}.}
+}
+
+\proof{
+  \p{For (1), let #{E_{ij}^{(\alpha)}} (#{1 \le i, j \le n_{\alpha}}) denote
+  the standard matrix units of block #{\alpha}. Equip
+  #{\mathcal{M} \otimes \mathcal{M}} with the product inner product}
+
+  ##{
+    \langle X_1 \otimes X_2, Y_1 \otimes Y_2 \rangle_w
+    = \langle X_1, Y_1 \rangle_w \langle X_2, Y_2 \rangle_w.
+  }
+
+  \p{Testing #{\delta_w = \mu^{\dagger}} on any #{A, B \in \mathcal{M}} gives}
+
+  ##{
+    \langle E_{ij}^{(\alpha)}, A B \rangle_w
+    = w_{\alpha} (A_{\alpha} B_{\alpha})_{ij}
+    = w_{\alpha} \sum_{k=1}^{n_{\alpha}} (A_{\alpha})_{ik} (B_{\alpha})_{kj}.
+  }
+
+  \p{Because #{\langle E_{ik}^{(\alpha)}, A \rangle_w = w_{\alpha} (A_{\alpha})_{ik}},
+  the unique element representing this functional is}
+
+  ##{
+    \delta_w(E_{ij}^{(\alpha)})
+    = \frac{1}{w_{\alpha}} \sum_{k=1}^{n_{\alpha}}
+      E_{ik}^{(\alpha)} \otimes E_{kj}^{(\alpha)}.
+  }
+
+  \p{Associativity of #{\mu} implies coassociativity of #{\delta_w = \mu^{\dagger}}.
+  The adjoint #{\varepsilon_w = \eta^{\dagger}} is}
+
+  ##{
+    \varepsilon_w(X)
+    = \langle \grip/id_{\mathcal{M}}, X \rangle_w
+    = \sum_{\alpha=1}^{s} w_{\alpha}\, \grip/tr_{M_{n_{\alpha}}}(X_{\alpha}),
+  }
+
+  \p{and satisfies both counit laws (by taking adjoints of the unit laws for
+  #{\mu} and #{\eta}, or directly on matrix units):}
+
+  ##{
+    (\varepsilon_w \otimes \grip/id)\delta_w(E_{ij}^{(\alpha)})
+    = (\grip/id \otimes \varepsilon_w)\delta_w(E_{ij}^{(\alpha)})
+    = E_{ij}^{(\alpha)}.
+  }
+
+  \p{For any basis pair #{E_{ab}^{(\alpha)} \otimes E_{cd}^{(\beta)}}, direct
+  evaluation gives}
+
+  ##{
+    \begin{aligned}
+      \delta_w(E_{ab}^{(\alpha)} E_{cd}^{(\beta)})
+      &= \frac{\delta_{\alpha\beta}\delta_{bc}}{w_{\alpha}}
+         \sum_{k=1}^{n_{\alpha}} E_{ak}^{(\alpha)} \otimes E_{kd}^{(\alpha)} \\
+      &= (\mu \otimes \grip/id)\bigl(E_{ab}^{(\alpha)} \otimes \delta_w(E_{cd}^{(\beta)})\bigr) \\
+      &= (\grip/id \otimes \mu)\bigl(\delta_w(E_{ab}^{(\alpha)}) \otimes E_{cd}^{(\beta)}\bigr),
+    \end{aligned}
+  }
+
+  \p{proving the Frobenius law by bilinearity. Composing #{\mu} with
+  #{\delta_w} gives}
+
+  ##{
+    (\mu \circ \delta_w)(E_{ij}^{(\alpha)})
+    = \frac{1}{w_{\alpha}} \sum_{k=1}^{n_{\alpha}} E_{ik}^{(\alpha)} E_{kj}^{(\alpha)}
+    = \frac{n_{\alpha}}{w_{\alpha}} E_{ij}^{(\alpha)},
+  }
+
+  \p{so #{(\mu \circ \delta_w)(X) = \sum_{\alpha} (n_{\alpha}/w_{\alpha}) P_{\alpha} X}.
+  For #{w_{\alpha} = n_{\alpha}}, left multiplication #{L_X} on block #{\alpha}
+  has trace #{n_{\alpha} \grip/tr_{M_{n_{\alpha}}}(X_{\alpha})}, yielding (a),
+  (b), and (c).}
+
+  \p{For (2), let #{\iota_{\alpha}} be the isometric inclusion of
+  #{\mathbb{C}^{n_{\alpha}} \otimes \mathbb{C}^{m_{\alpha}}} into #{H}
+  (#{\iota_{\alpha}\iota_{\alpha}^{\dagger} = P_{\alpha}}), choose an
+  orthonormal basis #{\{|r\rangle\}_{r=1}^{m_{\alpha}}} of
+  #{\mathbb{C}^{m_{\alpha}}}, and define the Kraus operators}
+
+  ##{
+    V_{\alpha; r, l}
+    := \frac{1}{\sqrt{m_{\alpha}}}\,
+       \iota_{\alpha} (\grip/id_{n_{\alpha}} \otimes |r\rangle\langle l|) \iota_{\alpha}^{\dagger}
+    \qquad (1 \le r, l \le m_{\alpha}).
+  }
+
+  \p{Writing #{X_{\alpha} := \iota_{\alpha}^{\dagger} X \iota_{\alpha}},
+  summing over #{l} computes the partial trace over #{\mathbb{C}^{m_{\alpha}}}
+  and summing over #{r} restores #{\grip/id_{m_{\alpha}}}:}
+
+  ##{
+    \sum_{\alpha=1}^{s} \sum_{r,l=1}^{m_{\alpha}}
+      V_{\alpha; r, l} X V_{\alpha; r, l}^{\dagger}
+    = \sum_{\alpha=1}^{s} \frac{1}{m_{\alpha}}\,
+      \iota_{\alpha} \bigl(\grip/tr_{\mathbb{C}^{m_{\alpha}}}(X_{\alpha}) \otimes \grip/id_{m_{\alpha}}\bigr)
+      \iota_{\alpha}^{\dagger}
+    = \mathcal{E}(X).
+  }
+
+  \p{Moreover, the Kraus completeness sum reduces directly to}
+
+  ##{
+    \sum_{\alpha=1}^{s} \sum_{r,l=1}^{m_{\alpha}}
+      V_{\alpha; r, l}^{\dagger} V_{\alpha; r, l}
+    = \sum_{\alpha=1}^{s} P_{\alpha}
+    = \grip/id_H,
+  }
+
+  \p{so #{\mathcal{E}} is CPTP by \ref{grip-008G} (1) and (3). Directly from
+  the block formula, #{\mathcal{E}(\grip/id_H) = \grip/id_H}.}
+
+  \p{For #{a, b \in \mathcal{N}} with block components #{A_{\alpha}} and
+  #{B_{\alpha}}, partial trace over #{\mathbb{C}^{m_{\alpha}}} pulls out
+  operators on #{\mathbb{C}^{n_{\alpha}}}:}
+
+  ##{
+    \begin{aligned}
+      \grip/tr_{\mathbb{C}^{m_{\alpha}}}&\bigl((A_{\alpha} \otimes \grip/id_{m_{\alpha}}) X_{\alpha} (B_{\alpha} \otimes \grip/id_{m_{\alpha}})\bigr) \\
+      &= A_{\alpha}\,\grip/tr_{\mathbb{C}^{m_{\alpha}}}(X_{\alpha})\,B_{\alpha},
+    \end{aligned}
+  }
+
+  \p{proving #{\mathcal{E}(a X b) = a\,\mathcal{E}(X)\,b}. Taking
+  #{X = b = \grip/id_H} gives #{\mathcal{E}(a) = a} for all #{a \in \mathcal{N}},
+  hence #{\mathcal{E} \circ \mathcal{E} = \mathcal{E}}.}
+
+  \p{For any #{y \in \mathcal{N}} with block components #{Y_{\alpha}},
+  evaluating the ambient trace gives}
+
+  ##{
+    \begin{aligned}
+      \grip/tr_H\bigl(y^{\dagger} \mathcal{E}(X)\bigr)
+      &= \sum_{\alpha=1}^{s} \grip/tr_{\mathbb{C}^{n_{\alpha}}}
+        \bigl(Y_{\alpha}^{\dagger} \grip/tr_{\mathbb{C}^{m_{\alpha}}}(X_{\alpha})\bigr) \\
+      &= \sum_{\alpha=1}^{s} \grip/tr\bigl((Y_{\alpha}^{\dagger} \otimes \grip/id_{m_{\alpha}}) X_{\alpha}\bigr)
+       = \grip/tr_H(y^{\dagger} X),
+    \end{aligned}
+  }
+
+  \p{showing that #{\mathcal{E}} is the Hilbert-Schmidt orthogonal projection
+  onto #{\mathcal{N}}. If #{\mathcal{E}' : \grip/bh(H) \to \mathcal{N}} is any
+  #{\grip/tr_H}-preserving conditional expectation, then for every
+  #{y \in \mathcal{N}},}
+
+  ##{
+    \grip/tr_H\bigl(y^{\dagger} \mathcal{E}'(X)\bigr)
+    = \grip/tr_H\bigl(\mathcal{E}'(y^{\dagger} X)\bigr)
+    = \grip/tr_H(y^{\dagger} X)
+    = \grip/tr_H\bigl(y^{\dagger} \mathcal{E}(X)\bigr),
+  }
+
+  \p{so #{\mathcal{E}'(X) - \mathcal{E}(X) \in \mathcal{N} \cap \mathcal{N}^{\perp} = \{0\}}
+  and therefore #{\mathcal{E}' = \mathcal{E}}.}
+}

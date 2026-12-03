@@ -1,0 +1,84 @@
+\import{grip-macros}
+\import{grip-0002}
+\meta{agent-authored}{true}
+\tag{math}
+\tag{grip}
+\taxon{Notation}
+\title{Conditional expectations, GNS purification, and KMS modular bends}
+\date{2026-12-03}
+
+\p{Two further primitives extend Channels from maps between full matrix
+algebras to unital #{C^*}-subalgebras and faithful states: tinted conditional
+expectation boxes (rule Q4, proved in \ref{grip-008K}) and modular GNS
+purification bends (rule Q5, proved in \ref{grip-008L}).}
+
+\ol{
+  \li{\strong{Conditional-expectation box.} For a unital #{C^*}-subalgebra
+  #{\mathcal{N} \subseteq \grip/bh(H)}, a shaded double-framed box
+  #{\mathcal{E}} on #{\widehat{H}} denotes the unique #{\grip/tr_H}-preserving
+  Umegaki conditional expectation #{\mathcal{E} : \grip/bh(H) \to \mathcal{N}}
+  (\ref{grip-008K} (2)). It is CPTP, unital (#{\mathcal{E}(\grip/id_H) = \grip/id_H}),
+  and idempotent (#{\mathcal{E} \circ \mathcal{E} = \mathcal{E}}).}
+
+  \li{\strong{Q4 (Umegaki bimodule pull-through).} For any #{a, b \in \mathcal{N}},
+  let #{M_{a,b}(X) := a X b} denote the #{\mathcal{N}}-bimodule action pill on
+  #{\widehat{H}}. Bimodule actions slide cleanly through #{\mathcal{E}}
+  (#{\mathcal{E}(a X b) = a\,\mathcal{E}(X)\,b}, proved in \ref{grip-008K} (2)):
+  \grip/fig{
+    \let\w/l{\grip/qwire{wl}{\widehat{H}}}
+    \let\b/m{\grip/modbead{bm}{wl}{1}{M_{a,b}}}
+    \let\b/e{\grip/condbox{be}{wl}{wl}{2}{\mathcal{E}}}
+    \let\w/r{\grip/qwire{wr}{\widehat{H}}}
+    \let\b/er{\grip/condbox{ber}{wr}{wr}{1}{\mathcal{E}}}
+    \let\b/mr{\grip/modbead{bmr}{wr}{2}{M_{a,b}}}
+    \let\fr/lhs{\grip/frame/rows{2}{\w/l#draw\b/m#draw\b/e#draw}}
+    \let\st/q4{\grip/rewrite{\fr/lhs}{Q4}{}{bm,be}{\w/r#draw\b/er#draw\b/mr#draw}}
+    \st/q4#draw
+  }}
+
+  \li{\strong{GNS purification bend and modular operators.} Given a faithful
+  state #{\omega(a) = \grip/tr_H(\rho a)} (#{\rho \in \mathcal{M}}, #{\rho > 0},
+  #{\grip/tr_H(\rho) = 1}) on a finite-dimensional unital #{C^*}-subalgebra
+  #{\mathcal{M} \subseteq \grip/bh(H)}, the vector #{\Omega_{\rho} = \rho^{1/2}}
+  in #{\mathcal{H}_{\mathrm{GNS}} = (\mathcal{M}, \langle \cdot, \cdot \rangle_{\grip/hs})}
+  is drawn as a doubled cap labeled #{\rho^{1/2}}.}
+  \p{Its left leg carries the left action #{\pi(\mathcal{M})} (drawn as pills
+  #{a, b}), while its right leg carries the purifying commutant
+  #{J \pi(\mathcal{M}) J = \pi(\mathcal{M})'}. The Tomita-Takesaki modular
+  operators are the antiunitary involution #{J(x) = x^{\dagger}} and positive
+  operator #{\Delta(x) = \rho x \rho^{-1}}, with modular flow
+  #{\sigma_t^{\omega}(a) = \rho^{it} a \rho^{-it}} (\ref{grip-008L} (1)-(2)).}
+
+  \li{\strong{Q5 (KMS modular bend).} Evaluating #{\omega(a b)} as the closed
+  GNS expectation #{\langle \rho^{1/2}, a b \rho^{1/2} \rangle_{\grip/hs}}
+  allows moving #{a} around the #{\rho^{1/2}} bend onto the other side of #{b}
+  at the cost of applying #{\sigma_{-i}^{\omega}(a) = \rho a \rho^{-1}}
+  (\ref{grip-008L} (3)):
+  ##{
+    \omega(a b) = \omega\bigl(b\,\sigma_{-i}^{\omega}(a)\bigr).
+  }
+  For a Gibbs state #{\rho_{\beta} = Z_{\beta}^{-1} e^{-\beta H_0}} with
+  Heisenberg flow #{\alpha_t(a) = e^{it H_0} a e^{-it H_0}}, this reads
+  #{\omega_{\beta}(a b) = \omega_{\beta}(b\,\alpha_{i\beta}(a))}:
+  \grip/fig{
+    \let\w/la{\grip/qwire/span{\grip/qwire{wla}{}}{1.1}{2.7}}
+    \let\w/ra{\grip/qwire/span{\grip/qwire{wra}{}}{1.1}{2.7}}
+    \let\c/ta{\grip/qcap{cta}{wla}{wra}{0.6}{\rho^{1/2}}}
+    \let\c/ba{\grip/qcup{cba}{wla}{wra}{3.2}{\rho^{1/2}}}
+    \let\b/b1{\grip/modbead{bb1}{wla}{1.5}{b}}
+    \let\b/a1{\grip/modbead{ba1}{wla}{2.3}{a}}
+    \let\w/lb{\grip/qwire/span{\grip/qwire{wlb}{}}{1.1}{2.7}}
+    \let\w/rb{\grip/qwire/span{\grip/qwire{wrb}{}}{1.1}{2.7}}
+    \let\c/tb{\grip/qcap{ctb}{wlb}{wrb}{0.6}{\rho^{1/2}}}
+    \let\c/bb{\grip/qcup{cbb}{wlb}{wrb}{3.2}{\rho^{1/2}}}
+    \let\b/a2{\grip/modbead{ba2}{wlb}{1.5}{\sigma_{-i}^{\omega}(a)}}
+    \let\b/b2{\grip/modbead{bb2}{wlb}{2.3}{b}}
+    \let\fr/lhs{\grip/frame/rows{3}{\w/la#draw\w/ra#draw\c/ta#draw\c/ba#draw\b/b1#draw\b/a1#draw}}
+    \let\st/q5{\grip/rewrite{\fr/lhs}{Q5}{}{ba1,cba}{\w/lb#draw\w/rb#draw\c/tb#draw\c/bb#draw\b/a2#draw\b/b2#draw}}
+    \st/q5#draw
+  }}
+}
+
+\p{In infinite-dimensional von Neumann algebras, the GNS construction and
+modular bend survive, whereas finite-dimensional discard caps fail on infinite
+and Type III factors (\ref{grip-008M}).}

@@ -1,0 +1,59 @@
+\import{grip-macros}
+\import{grip-0002}
+\meta{agent-authored}{true}
+\tag{math}
+\tag{grip}
+\taxon{Example}
+\title{Diagonal dephasing on M2(C) as a conditional expectation}
+\date{2026-12-03}
+
+\p{Take #{H = \mathbb{C}^2} and let #{\mathcal{N} \cong \mathbb{C}^2 \subseteq M_2(\mathbb{C})}
+be the commutative unital #{C^*}-subalgebra of diagonal matrices, with central
+projections #{P_0 = |0\rangle\langle 0|} and #{P_1 = |1\rangle\langle 1|}
+(#{n_0 = n_1 = 1}, #{m_0 = m_1 = 1}). We verify \ref{grip-008K} and rule Q4.}
+
+\ol{
+  \li{\strong{Umegaki block formula and Kraus form.} Since each multiplicity
+  is #{m_{\alpha} = 1}, the block formula of \ref{grip-008K} (2) reduces to
+  diagonal dephasing:}
+  ##{
+    \mathcal{E}(X)
+    = P_0 X P_0 + P_1 X P_1
+    = \begin{pmatrix} x_{00} & 0 \\ 0 & x_{11} \end{pmatrix}.
+  }
+  \p{The Kraus operators #{P_0, P_1} satisfy #{P_0^2 + P_1^2 = \grip/id_2}, so
+  #{\mathcal{E}} is CPTP, unital (#{\mathcal{E}(\grip/id_2) = \grip/id_2}),
+  and idempotent (#{\mathcal{E}^2 = \mathcal{E}}).}
+
+  \li{\strong{Bimodule pull-through (Q4) and orthogonality.} For any diagonal
+  matrices #{a = \operatorname{diag}(a_0, a_1)} and
+  #{b = \operatorname{diag}(b_0, b_1)} in #{\mathcal{N}},}
+  ##{
+    \mathcal{E}(a X b)
+    = \begin{pmatrix} a_0 x_{00} b_0 & 0 \\ 0 & a_1 x_{11} b_1 \end{pmatrix}
+    = a\,\mathcal{E}(X)\,b,
+  }
+  \p{matching rule Q4:}
+  \grip/fig{
+    \let\w/l{\grip/qwire{wl}{\widehat{\mathbb{C}^2}}}
+    \let\b/m{\grip/modbead{bm}{wl}{1}{M_{a,b}}}
+    \let\b/e{\grip/condbox{be}{wl}{wl}{2}{\mathcal{E}}}
+    \let\w/r{\grip/qwire{wr}{\widehat{\mathbb{C}^2}}}
+    \let\b/er{\grip/condbox{ber}{wr}{wr}{1}{\mathcal{E}}}
+    \let\b/mr{\grip/modbead{bmr}{wr}{2}{M_{a,b}}}
+    \let\fr/lhs{\grip/frame/rows{2}{\w/l#draw\b/m#draw\b/e#draw}}
+    \let\st/q4{\grip/rewrite{\fr/lhs}{Q4}{}{bm,be}{\w/r#draw\b/er#draw\b/mr#draw}}
+    \st/q4#draw
+  }
+  \p{Moreover, #{X - \mathcal{E}(X)} is purely off-diagonal, so
+  #{\grip/tr(y^{\dagger}(X - \mathcal{E}(X))) = 0} for every #{y \in \mathcal{N}}.}
+
+  \li{\strong{Dagger Frobenius trace normalization check.} On the diagonal
+  subalgebra #{\mathcal{N} \cong \mathbb{C}^2}, #{n_{\alpha} = m_{\alpha} = 1}
+  gives #{\mu \circ \delta_H = \grip/id_{\mathcal{N}}} directly. On the full
+  matrix algebra #{M_2(\mathbb{C})} (#{n = 2}), unnormalized trace (#{w = 1})
+  gives #{\mu \circ \delta = 2\grip/id}, whereas the regular trace
+  #{\tau_{\mathrm{reg}} = 2\grip/tr} (#{w = 2}) restores exact specialness
+  #{\mu \circ \delta_{\mathrm{reg}} = \grip/id}, illustrating \ref{grip-008K}
+  (1).}
+}
