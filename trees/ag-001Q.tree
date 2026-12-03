@@ -1,0 +1,55 @@
+\import{ag-macros}
+\meta{agent-authored}{true}
+\tag{ag}
+\tag{math}
+\taxon{Example}
+\title{Parabolic tangency and the double plane}
+\date{2026-12-03}
+
+\p{Let #{k = \bar{k}} with #{\operatorname{char}(k) \neq 2}, and intersect the parabola #{F = V(y - x^2)} with the horizontal line #{G_t = V(y - t)} \citet{Example 2.4}{gathmann2023plane}. Globally, eliminating #{y = t} gives the two-dimensional quotient
+##{k[x,y]/(y - x^2, y - t) \cong k[x]/(x^2 - t), \qquad \dim_k k[x]/(x^2 - t) = 2}
+for every #{t \in k}. When #{t \neq 0}, the Chinese Remainder Theorem splits #{k[x]/(x^2 - t)} into #{k \times k}, recording two simple crossings at #{p_\pm = (\pm\sqrt{t}, t)} with #{I_{p_+}(F, G_t) = I_{p_-}(F, G_t) = 1}. At the origin #{0 = (0,0)}, however, #{y - t} is a unit in the [local ring](ag-001O) #{\OO_{\AA^2,0}} whenever #{t \neq 0}, so the local contact count jumps from #{0} to #{2}:
+##{\dim_k \OO_{\AA^2,0}/(y - x^2, y - t) = \begin{cases} 2 & \text{if } t = 0, \\ 0 & \text{if } t \neq 0. \end{cases}}
+Over #{\RR}, the two simple crossings disappear into complex conjugate points #{(\pm i\sqrt{|t|}, t) \in \CC^2} for #{t < 0}, while the global dimension over #{\CC} stays equal to #{2}.}
+
+\p{A one-variable shadow of the same phenomenon appears in the double plane #{V(x^2)} versus the simple plane #{V(x)} in #{\AA^3_k}. Both equations cut out the same point set #{\{x = 0\}}, yet their ideals differ: #{k[x,y,z]/(x^2)} retains a nonzero nilpotent element #{x} with #{x^2 = 0}. Even numerically, multiplicity leaves a visible signature: for #{f(x) = x}, Newton's iteration #{x_{n+1} = x_n - f(x_n)/f'(x_n)} lands on the root in one step, whereas for #{f(x) = x^2} the vanishing derivative #{f'(0) = 0} degrades convergence to linear halving #{x_{n+1} = x_n / 2} while sign-change bracketing detects no sign flip at all.}
+
+\tikzfig{\startverb
+\begin{tikzpicture}[>=stealth, font=\small]
+  % Left group: Parabolic collision (t > 0, t = 0, t < 0)
+  \begin{scope}[shift={(0,0)}]
+    \draw[->, gray!70] (-1.5,0) -- (1.6,0) node[right, black] {$x$};
+    \draw[->, gray!70] (0,-0.5) -- (0,2.15) node[above, black] {$y$};
+    \draw[thick, blue!75!black, domain=-1.35:1.35, samples=60] plot (\x, {\x*\x});
+    % t > 0
+    \draw[thick, teal!75!black] (-1.45,1.0) -- (1.45,1.0);
+    \fill[teal!75!black] (-1,1) circle (2pt) (1,1) circle (2pt);
+    \node[right, teal!75!black, font=\scriptsize] at (1.5,1.0) {$t>0$: $I_{p_\pm}=1$};
+    % t = 0
+    \draw[thick, red!75!black] (-1.45,0.0) -- (1.45,0.0);
+    \fill[red!75!black] (0,0) circle (2.6pt);
+    \node[below right, red!75!black, font=\scriptsize] at (0.12,-0.04) {$t=0$: $I_0=2$};
+    % t < 0
+    \draw[thick, dashed, orange!85!black] (-1.45,-0.52) -- (1.45,-0.52);
+    \node[right, orange!85!black, font=\scriptsize] at (1.5,-0.52) {$t<0$: $(\pm i\sqrt{|t|},t)\in\mathbb{C}^2$};
+    \node[above, font=\footnotesize\bfseries] at (0,2.75) {Parabolic collision $y=x^2 \cap y=t$};
+    \node[below, font=\scriptsize, align=center] at (0,-0.95) {Global $\dim k[x,y]/(y-x^2,y-t)=2$ for all $t$};
+  \end{scope}
+
+  % Right group: f(x)=x vs f(x)=x^2 and Newton halving
+  \begin{scope}[shift={(6.1,0)}]
+    \draw[->, gray!70] (-1.5,0) -- (1.55,0) node[right, black] {$x$};
+    \draw[->, gray!70] (0,-1.0) -- (0,2.15) node[above, black] {$f(x)$};
+    \draw[thick, teal!75!black, domain=-0.95:1.35, samples=2] plot (\x, {\x});
+    \node[right, teal!75!black, font=\scriptsize, align=left] at (1.32,1.52) {$f(x)=x$\\(sign flip)};
+    \draw[thick, red!75!black, domain=-1.35:1.35, samples=60] plot (\x, {\x*\x});
+    \node[left, red!75!black, font=\scriptsize] at (-1.32,1.72) {$f(x)=x^2$};
+    % Newton steps x0=1 -> 0.5 -> 0.25
+    \fill[red!75!black] (1.0,1.0) circle (1.8pt) (0.5,0.25) circle (1.8pt) (0.25,0.0625) circle (1.8pt);
+    \draw[->, red!70!black, densely dotted] (1.0,1.0) -- (0.5,0) -- (0.5,0.25) -- (0.25,0);
+    \node[right, red!75!black, font=\scriptsize, align=left] at (0.88,0.42) {Newton:\\$x_{n+1}=x_n/2$};
+    \node[above, font=\footnotesize\bfseries] at (0,2.75) {Simple vs.\ double root};
+    \node[below, font=\scriptsize, align=center] at (0,-1.1) {$V(x^2)=V(x)$, yet $f'(0)=0$};
+  \end{scope}
+\end{tikzpicture}
+\stopverb}
