@@ -3,13 +3,15 @@
 % Public API, called only by draw methods in the grip-0002 object tree:
 %   \begin{gripframe}{rows=<n>, halo={<id>,...}} ... \end{gripframe}
 %   \pic{grip wire={id=<id>, parity=even|odd, botparity=even|odd, splitrow=<n>,
-%                   label=<math>, botlabel=<math>, close=<row>, start=<row>,
-%                   end=<row>, skip={<r1>,...}}};
+%                   label=<math>, botlabel=<math>, close=<row>, closeproj=<row>,
+%                   start=<row>, end=<row>, skip={<r1>,...}}};
 %   \pic{grip box={id=<id>, from=<wire id>, to=<wire id>, row=<n>, label=<math>}};
 %   \pic{grip cross={id=<id>, from=<wire id>, to=<wire id>, row=<n>,
 %                    parity=even|odd, rparity=even|odd}};
-%   \pic{grip cup={id=<id>, from=<wire id>, to=<wire id>, row=<n>, parity=even|odd}};
-%   \pic{grip caparch={id=<id>, from=<wire id>, to=<wire id>, row=<n>, parity=even|odd}};
+%   \pic{grip cup={id=<id>, from=<wire id>, to=<wire id>, row=<n>, parity=even|odd,
+%                  fscup=none|sym|skew}};
+%   \pic{grip caparch={id=<id>, from=<wire id>, to=<wire id>, row=<n>, parity=even|odd,
+%                      fscup=none|sym|skew}};
 %   \pic{grip spider={id=<id>, from=<wire id>, to=<wire id>, row=<n>,
 %                     style=copy|add, dir=dot|split|merge|ysplit|ymerge, parity=even|odd}};
 %   \pic{grip bead={id=<id>, from=<wire id>, to=<wire id>, row=<n>, label=<math>}};
@@ -63,6 +65,8 @@
   grip odd/.style={line width=0.8pt, dash pattern=on 3pt off 1.5pt},
   grip box/.style={draw, fill=white, rounded corners=1pt, minimum height=5.8mm, inner sep=2pt},
   grip cap/.style={circle, fill=black, inner sep=0pt, minimum size=1.6mm},
+  grip capproj/.style={circle, draw=black, line width=0.7pt, fill=white, inner sep=0pt, minimum size=2.4mm},
+  grip fsmark/.style={circle, draw=black, line width=0.5pt, fill=white, inner sep=0.3pt, minimum size=2.8mm, font=\tiny},
   grip copy/.style={circle, draw, fill=black, inner sep=0pt, minimum size=2.4mm},
   grip add/.style={circle, draw, fill=white, inner sep=0pt, minimum size=2.4mm},
   grip bead/.style={draw, fill=black!10, rounded corners=3.5pt, minimum width=5.6mm, minimum height=4.0mm, inner sep=1.5pt, font=\scriptsize},
@@ -95,9 +99,10 @@
     id/.initial=, label/.initial=, botlabel/.initial=,
     parity/.initial=even, botparity/.initial=, splitrow/.initial=,
     rparity/.initial=even,
-    close/.initial=, start/.initial=, end/.initial=, skip/.initial=,
+    close/.initial=, closeproj/.initial=, start/.initial=, end/.initial=, skip/.initial=,
     from/.initial=, to/.initial=, row/.initial=1,
     style/.initial=copy, dir/.initial=dot, role/.initial=intertwiner,
+    fscup/.initial=none,
     height/.initial=0.7, arrow/.initial=none,
     level/.initial=0, col/.initial=1, parent/.initial=,
     .unknown/.code={\PackageError{grip}{unknown item key \pgfkeyscurrentname}{}},
@@ -151,13 +156,14 @@
   % Optional splitrow=<r> with botparity=even|odd switches parity at row <r> (for odd boxes).
   pics/grip wire/.style={code={%
     \pgfkeys{/grip/item/.cd, id=, label=, botlabel=, parity=even,
-             botparity=, splitrow=, close=, start=, end=, skip=, #1}%
+             botparity=, splitrow=, close=, closeproj=, start=, end=, skip=, #1}%
     \global\advance\grip@ncols by 1
     \edef\grip@id{\grip@k{id}}%
     \pgfmathsetmacro\grip@x{\the\grip@ncols*\grip@g{dx}}%
     \edef\grip@start{\grip@k{start}}%
     \edef\grip@end{\grip@k{end}}%
     \edef\grip@close{\grip@k{close}}%
+    \edef\grip@cproj{\grip@k{closeproj}}%
     \edef\grip@skip{\grip@k{skip}}%
     \edef\grip@par{\grip@k{parity}}%
     \edef\grip@bpar{\grip@k{botparity}}%
@@ -168,10 +174,14 @@
       \pgfmathsetmacro\grip@yt{-\grip@start*\grip@g{row}}%
     \fi
     \ifx\grip@close\@empty
-      \ifx\grip@end\@empty
-        \pgfmathsetmacro\grip@yb{\grip@bottom}%
+      \ifx\grip@cproj\@empty
+        \ifx\grip@end\@empty
+          \pgfmathsetmacro\grip@yb{\grip@bottom}%
+        \else
+          \pgfmathsetmacro\grip@yb{-\grip@end*\grip@g{row}}%
+        \fi
       \else
-        \pgfmathsetmacro\grip@yb{-\grip@end*\grip@g{row}}%
+        \pgfmathsetmacro\grip@yb{-\grip@cproj*\grip@g{row}}%
       \fi
     \else
       \pgfmathsetmacro\grip@yb{-\grip@close*\grip@g{row}}%
@@ -202,13 +212,20 @@
       \grip@label{\grip@id/top}{south}{0,\grip@g{gap}}{\grip@k{label}}%
     \fi
     \ifx\grip@close\@empty
-      \ifx\grip@end\@empty
-        \edef\grip@bl{\grip@k{botlabel}}%
-        \ifx\grip@bl\@empty
-          \grip@label{\grip@id/bot}{north}{0,-\grip@g{gap}}{\grip@k{label}}%
-        \else
-          \grip@label{\grip@id/bot}{north}{0,-\grip@g{gap}}{\grip@k{botlabel}}%
+      \ifx\grip@cproj\@empty
+        \ifx\grip@end\@empty
+          \edef\grip@bl{\grip@k{botlabel}}%
+          \ifx\grip@bl\@empty
+            \grip@label{\grip@id/bot}{north}{0,-\grip@g{gap}}{\grip@k{label}}%
+          \else
+            \grip@label{\grip@id/bot}{north}{0,-\grip@g{gap}}{\grip@k{botlabel}}%
+          \fi
         \fi
+      \else
+        \node[grip capproj] (\grip@id/cap) at (\grip@id/bot) {};
+        \fill[black] (\grip@id/cap.center) circle (0.55mm);
+        \coordinate (\grip@id/seg) at (\grip@x,{-(\grip@cproj-0.55)*\grip@g{row}});
+        \expandafter\grip@mark@closed\expandafter{\grip@id}%
       \fi
     \else
       \node[grip cap] (\grip@id/cap) at (\grip@id/bot) {};
@@ -244,32 +261,56 @@
     \node[inner sep=0pt, fit=(grip@c1)(grip@c2)(grip@c3)(grip@c4)] (\grip@k{id}) {};
   }},
   pics/grip cup/.style={code={%
-    \pgfkeys{/grip/item/.cd, id=, label=, from=, to=, row=1, parity=even, #1}%
+    \pgfkeys{/grip/item/.cd, id=, label=, from=, to=, row=1, parity=even, fscup=none, #1}%
     \pgfmathsetmacro\grip@yhi{-(\grip@k{row}-0.5)*\grip@g{row}}%
     \pgfmathsetmacro\grip@ylo{-(\grip@k{row}+0.22)*\grip@g{row}}%
+    \pgfmathsetmacro\grip@ym{(\grip@yhi+3*\grip@ylo)/4}%
     \global\advance\grip@nwirepaths by 1
     \path let \p1=(\grip@k{from}/top), \p2=(\grip@k{to}/top) in
       coordinate (grip@u1) at (\x1,\grip@yhi cm)
       coordinate (grip@u2) at (\x2,\grip@yhi cm)
       coordinate (grip@u3) at (\x1,\grip@ylo cm)
-      coordinate (grip@u4) at (\x2,\grip@ylo cm);
+      coordinate (grip@u4) at (\x2,\grip@ylo cm)
+      coordinate (grip@um) at ({(\x1+\x2)/2},\grip@ym cm);
     \draw[grip \grip@k{parity}, name path global=grip-wire-\the\grip@nwirepaths]
       (grip@u1) .. controls (grip@u3) and (grip@u4) .. (grip@u2);
-    \node[inner sep=0pt, fit=(grip@u1)(grip@u2)(grip@u3)(grip@u4)] (\grip@k{id}) {};
+    \edef\grip@fs{\grip@k{fscup}}%
+    \def\grip@fs@sym{sym}\def\grip@fs@skew{skew}%
+    \ifx\grip@fs\grip@fs@sym
+      \node[grip fsmark] (\grip@k{id}/fs) at (grip@um) {$+$};
+      \node[inner sep=0pt, fit=(grip@u1)(grip@u2)(grip@u3)(grip@u4)(\grip@k{id}/fs)] (\grip@k{id}) {};
+    \else\ifx\grip@fs\grip@fs@skew
+      \node[grip fsmark] (\grip@k{id}/fs) at (grip@um) {$-$};
+      \node[inner sep=0pt, fit=(grip@u1)(grip@u2)(grip@u3)(grip@u4)(\grip@k{id}/fs)] (\grip@k{id}) {};
+    \else
+      \node[inner sep=0pt, fit=(grip@u1)(grip@u2)(grip@u3)(grip@u4)] (\grip@k{id}) {};
+    \fi\fi
   }},
   pics/grip caparch/.style={code={%
-    \pgfkeys{/grip/item/.cd, id=, label=, from=, to=, row=1, parity=even, #1}%
+    \pgfkeys{/grip/item/.cd, id=, label=, from=, to=, row=1, parity=even, fscup=none, #1}%
     \pgfmathsetmacro\grip@yhi{-(\grip@k{row}-0.22)*\grip@g{row}}%
     \pgfmathsetmacro\grip@ylo{-(\grip@k{row}+0.5)*\grip@g{row}}%
+    \pgfmathsetmacro\grip@ym{(\grip@ylo+3*\grip@yhi)/4}%
     \global\advance\grip@nwirepaths by 1
     \path let \p1=(\grip@k{from}/top), \p2=(\grip@k{to}/top) in
       coordinate (grip@a1) at (\x1,\grip@ylo cm)
       coordinate (grip@a2) at (\x2,\grip@ylo cm)
       coordinate (grip@a3) at (\x1,\grip@yhi cm)
-      coordinate (grip@a4) at (\x2,\grip@yhi cm);
+      coordinate (grip@a4) at (\x2,\grip@yhi cm)
+      coordinate (grip@am) at ({(\x1+\x2)/2},\grip@ym cm);
     \draw[grip \grip@k{parity}, name path global=grip-wire-\the\grip@nwirepaths]
       (grip@a1) .. controls (grip@a3) and (grip@a4) .. (grip@a2);
-    \node[inner sep=0pt, fit=(grip@a1)(grip@a2)(grip@a3)(grip@a4)] (\grip@k{id}) {};
+    \edef\grip@fs{\grip@k{fscup}}%
+    \def\grip@fs@sym{sym}\def\grip@fs@skew{skew}%
+    \ifx\grip@fs\grip@fs@sym
+      \node[grip fsmark] (\grip@k{id}/fs) at (grip@am) {$+$};
+      \node[inner sep=0pt, fit=(grip@a1)(grip@a2)(grip@a3)(grip@a4)(\grip@k{id}/fs)] (\grip@k{id}) {};
+    \else\ifx\grip@fs\grip@fs@skew
+      \node[grip fsmark] (\grip@k{id}/fs) at (grip@am) {$-$};
+      \node[inner sep=0pt, fit=(grip@a1)(grip@a2)(grip@a3)(grip@a4)(\grip@k{id}/fs)] (\grip@k{id}) {};
+    \else
+      \node[inner sep=0pt, fit=(grip@a1)(grip@a2)(grip@a3)(grip@a4)] (\grip@k{id}) {};
+    \fi\fi
   }},
   pics/grip spider/.style={code={%
     \pgfkeys{/grip/item/.cd, id=, label=, from=, to=, row=1,

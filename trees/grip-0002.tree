@@ -27,10 +27,11 @@
     [splitrow]{}
     [botlabel]{}
     [close]{}
+    [closeproj]{}
     [start]{}
     [end]{}
     [skip]{}
-    [more]{, parity=\self#parity, botparity=\self#botparity, splitrow=\self#splitrow, botlabel={\self#botlabel}, close=\self#close, start=\self#start, end=\self#end, skip={\self#skip}}
+    [more]{, parity=\self#parity, botparity=\self#botparity, splitrow=\self#splitrow, botlabel={\self#botlabel}, close=\self#close, closeproj=\self#closeproj, start=\self#start, end=\self#end, skip={\self#skip}}
   }
 }
 
@@ -63,7 +64,8 @@
     [to]{}
     [row]{1}
     [parity]{even}
-    [more]{, from=\self#from, to=\self#to, row=\self#row, parity=\self#parity}
+    [fscup]{none}
+    [more]{, from=\self#from, to=\self#to, row=\self#row, parity=\self#parity, fscup=\self#fscup}
   }
 }
 
@@ -74,7 +76,8 @@
     [to]{}
     [row]{1}
     [parity]{even}
-    [more]{, from=\self#from, to=\self#to, row=\self#row, parity=\self#parity}
+    [fscup]{none}
+    [more]{, from=\self#from, to=\self#to, row=\self#row, parity=\self#parity, fscup=\self#fscup}
   }
 }
 
@@ -243,6 +246,7 @@
 \def\grip/wire/span[wire][start][end]{\patch{\wire}{[start]{\start}[end]{\end}}}
 \def\grip/wire/skip[wire][skip]{\patch{\wire}{[skip]{\skip}}}
 \def\grip/closed[wire][row]{\patch{\wire}{[close]{\row}}}
+\def\grip/closedproj[wire][row]{\patch{\wire}{[closeproj]{\row}}}
 \def\grip/box[id][from][to][row][label]{
   \patch{\grip/box/new}{[id]{\id}[from]{\from}[to]{\to}[row]{\row}[label]{\label}}
 }
@@ -252,8 +256,14 @@
 \def\grip/cup[id][from][to][row][parity]{
   \patch{\grip/cup/new}{[id]{\id}[from]{\from}[to]{\to}[row]{\row}[parity]{\parity}}
 }
+\def\grip/fscup[id][from][to][row][fscup]{
+  \patch{\grip/cup/new}{[id]{\id}[from]{\from}[to]{\to}[row]{\row}[parity]{even}[fscup]{\fscup}}
+}
 \def\grip/caparch[id][from][to][row][parity]{
   \patch{\grip/caparch/new}{[id]{\id}[from]{\from}[to]{\to}[row]{\row}[parity]{\parity}}
+}
+\def\grip/fscaparch[id][from][to][row][fscup]{
+  \patch{\grip/caparch/new}{[id]{\id}[from]{\from}[to]{\to}[row]{\row}[parity]{even}[fscup]{\fscup}}
 }
 \def\grip/copy[id][from][to][row][dir]{
   \patch{\grip/spider/new}{[id]{\id}[from]{\from}[to]{\to}[row]{\row}[style]{copy}[dir]{\dir}}

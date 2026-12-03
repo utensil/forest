@@ -27,15 +27,39 @@ turn-back reverses its group element:}
   \end{aligned}
 }
 
+\p{Suppose further that #{V} carries a chosen nondegenerate #{G}-invariant
+bilinear pairing #{\beta : V \otimes_k V \to k} satisfying
+#{\beta(v, u) = \epsilon\,\beta(u, v)} with #{\epsilon \in \{+1, -1\}}
+(over a splitting field of characteristic #{\neq 2}, every self-dual
+irreducible #{V} has a unique such pairing up to scalar, and #{\epsilon} is
+its Frobenius-Schur indicator). Setting #{\theta(v)(w) = \beta(v, w)} and}
+
+##{
+  \grip/coev_{\beta} = (\grip/id_V \otimes_k \theta^{-1}) \circ \grip/coev_V
+}
+
+\p{(matching \ref{grip-000M} for #{\epsilon = -1}), both unoriented snakes
+equal #{+\grip/id_V}, reversing the self-dual cup multiplies by #{\epsilon},
+and the unoriented self-dual loop evaluates to
+#{\epsilon \cdot \operatorname{rank}_k V}:}
+
+##{
+  \beta \circ \grip/swap_{V, V} = \epsilon\,\beta,
+  \qquad
+  \beta\bigl(\grip/coev_{\beta}(1_k)\bigr) = \epsilon \cdot \operatorname{rank}_k V.
+}
+
 \proof{
   \p{For #{\alpha \in V^*} and #{v \in V},}
 
   ##{
-    \grip/ev_V\bigl((\rho^*(g)\alpha) \otimes (\rho(g) v)\bigr)
-    = (\rho^*(g)\alpha)(\rho(g) v)
-    = \alpha\bigl(\rho(g^{-1})\rho(g) v\bigr)
-    = \alpha(v)
-    = \grip/ev_V(\alpha \otimes v),
+    \begin{aligned}
+      \grip/ev_V\bigl((\rho^*(g)\alpha) \otimes (\rho(g) v)\bigr)
+      &= (\rho^*(g)\alpha)(\rho(g) v) \\
+      &= \alpha\bigl(\rho(g^{-1})\rho(g) v\bigr)
+       = \alpha(v)
+       = \grip/ev_V(\alpha \otimes v),
+    \end{aligned}
   }
 
   \p{so #{\grip/ev_V} is a #{k[G]}-intertwiner (with trivial #{G}-action on
@@ -50,4 +74,22 @@ turn-back reverses its group element:}
   and applying #{\grip/id_V \otimes_k \rho^*(g^{-1})} to
   #{(\rho(g) \otimes_k \rho^*(g)) \circ \grip/coev_V = \grip/coev_V} gives the
   coevaluation transport-slide identity.}
+
+  \p{For the self-dual pairing #{(\beta, \epsilon)}, #{G}-invariance of
+  #{\beta} makes #{\theta : V \xrightarrow{\sim} V^*} a #{k[G]}-isomorphism.
+  Choose any basis #{(e_i)} of #{V} with dual basis #{(e^i)} of #{V^*}, and set
+  #{f_i = \theta^{-1}(e^i)} (a #{k}-basis of #{V} since #{\theta} is an
+  isomorphism) so that #{\beta(f_i, e_j) = e^i(e_j) = \delta_{ij}} and
+  #{\grip/coev_{\beta}(1_k) = \sum_i e_i \otimes f_i}.}
+
+  \p{Testing the left snake on #{f_j} gives
+  #{\sum_i \beta(f_j, e_i) f_i = f_j}, and testing the right snake on #{e_j}
+  gives #{\sum_i e_i \beta(f_i, e_j) = e_j}, so both unoriented snakes equal
+  #{+\grip/id_V}. Finally, using #{\beta(e_i, f_i) = \epsilon\,\beta(f_i, e_i) = \epsilon},}
+
+  ##{
+    \beta\bigl(\grip/coev_{\beta}(1_k)\bigr)
+    = \sum_{i=1}^{\operatorname{rank}_k V} \beta(e_i, f_i)
+    = \epsilon \cdot \operatorname{rank}_k V.
+  }
 }
