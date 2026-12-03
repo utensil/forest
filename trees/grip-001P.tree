@@ -31,21 +31,27 @@ forms #{\ell_1, \dots, \ell_r \in V^*}:}
 }
 
 \proof{
-  \p{First, verify that the formula #{W_K(\ell_1 \cdots \ell_r)} defined by
-  #{0} for odd #{r} and #{\sum_{\pi \in \mathcal{M}_{2m}} \prod_{\{a,b\} \in \pi} K(\ell_a, \ell_b)}
-  for #{r = 2m} (with #{W_K(1) = 1}) is well defined on
-  #{\operatorname{Sym}(V^*)} and satisfies the defining recursion of
-  #{\langle \cdot \rangle_K}. Multilinearity in #{\ell_1, \dots, \ell_r} holds
-  because #{K} is bilinear, and symmetry under permutations of
-  #{\{1, \dots, r\}} holds because relabeling indices bijects
-  #{\mathcal{M}_{2m}} onto itself and #{K} is symmetric. For any #{r \ge 1},
+  \p{First, set #{W_K(1) = 1}, define #{W_K(\ell_1 \cdots \ell_r) = 0} for odd
+  #{r}, and for even #{r = 2m} set}
+
+  ##{
+    W_K(\ell_1 \cdots \ell_{2m})
+    = \sum_{\pi \in \mathcal{M}_{2m}} \prod_{\{a,b\} \in \pi} K(\ell_a, \ell_b).
+  }
+
+  \p{Multilinearity in #{\ell_1, \dots, \ell_r} holds because #{K} is bilinear,
+  and symmetry under permutations of #{\{1, \dots, r\}} holds because relabeling
+  indices bijects #{\mathcal{M}_{2m}} onto itself and #{K} is symmetric; hence
+  #{W_K} is well defined on #{\operatorname{Sym}(V^*)}. For any #{r \ge 1},
   grouping each pairing #{\pi \in \mathcal{M}_r} by the unique partner
   #{j \in \{2, \dots, r\}} paired with #{1} gives}
 
   ##{
-    W_K(\ell_1 \cdot \ell_2 \cdots \ell_r)
-    = \sum_{j=2}^r K(\ell_1, \ell_j)\, W_K\Bigl(\prod_{i \notin \{1, j\}} \ell_i\Bigr)
-    = W_K\bigl(\partial_{K(\ell_1, \cdot)}(\ell_2 \cdots \ell_r)\bigr),
+    \begin{aligned}
+      W_K(\ell_1 \cdot \ell_2 \cdots \ell_r)
+      &= \sum_{j=2}^r K(\ell_1, \ell_j)\, W_K\Bigl(\prod_{i \notin \{1, j\}} \ell_i\Bigr) \\
+      &= W_K\bigl(\partial_{K(\ell_1, \cdot)}(\ell_2 \cdots \ell_r)\bigr),
+    \end{aligned}
   }
 
   \p{using the Leibniz rule for the derivation #{\partial_{K(\ell_1, \cdot)}}
@@ -54,11 +60,16 @@ forms #{\ell_1, \dots, \ell_r \in V^*}:}
   and #{\langle \ell \cdot P \rangle_K = \langle \partial_{K(\ell, \cdot)} P \rangle_K}
   is uniquely determined and equals #{W_K}, proving (1) and (2).}
 
-  \p{For (3), over #{\mathbb{R}} with #{Q = K^{-1} > 0}, let #{e_{\ell} = K\ell \in \mathbb{R}^d}
-  so #{\langle e_{\ell}, Q x \rangle = \ell(x)}. Since the Gaussian density
-  #{p(x) = (2\pi)^{-d/2}(\det Q)^{1/2} \exp(-\frac{1}{2}\langle x, Q x \rangle)}
-  decays faster than any polynomial and satisfies
-  #{\partial_{e_{\ell}} p(x) = -\ell(x)\, p(x)}, integration by parts yields}
+  \p{For (3), over #{\mathbb{R}} with #{Q = K^{-1} > 0}, let
+  #{e_{\ell} = K\ell \in \mathbb{R}^d} so #{\langle e_{\ell}, Q x \rangle = \ell(x)}.
+  The Gaussian density}
+
+  ##{
+    p(x) = (2\pi)^{-d/2}(\det Q)^{1/2} \exp\Bigl(-\frac{1}{2}\langle x, Q x \rangle\Bigr)
+  }
+
+  \p{decays faster than any polynomial and satisfies
+  #{\partial_{e_{\ell}} p(x) = -\ell(x)\, p(x)}, so integration by parts yields}
 
   ##{
     \int_{\mathbb{R}^d} \ell(x)\, P(x)\, p(x)\, dx

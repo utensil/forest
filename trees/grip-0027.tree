@@ -53,25 +53,39 @@ edge weights #{w_e \in k} (#{e \in E_{\Gamma}}), vertex masses #{m_v \in k}
 
   \p{Since #{X_e} and #{\bar{\psi}_v \psi_v} are even and square to #{0},
   they commute. For each edge #{e} with endpoints #{s, t}, multiplying the 4
-  factors #{(1 - w_e \bar{\psi}_s\psi_s)(1 + w_e \bar{\psi}_s\psi_t)(1 + w_e \bar{\psi}_t\psi_s)(1 - w_e \bar{\psi}_t\psi_t)}
-  yields #{1 - w_e X_e} over any commutative ring #{k} (the degree-4 terms
-  cancel), and #{(1 - a\bar{\psi}_u\psi_v)(1 - b\bar{\psi}_u\psi_v) = 1 - (a + b)\bar{\psi}_u\psi_v}.
+  factors gives}
+
+  ##{
+    (1 - w_e \bar{\psi}_s\psi_s)(1 + w_e \bar{\psi}_s\psi_t)
+    (1 + w_e \bar{\psi}_t\psi_s)(1 - w_e \bar{\psi}_t\psi_t)
+    = 1 - w_e X_e
+  }
+
+  \p{over any commutative ring #{k} (the degree-4 terms cancel), and
+  #{(1 - a\bar{\psi}_u\psi_v)(1 - b\bar{\psi}_u\psi_v) = 1 - (a + b)\bar{\psi}_u\psi_v}.
   By \ref{grip-0023} applied to #{D = L_{\Gamma} + \operatorname{diag}(m)},}
 
   ##{
     \begin{aligned}
-      \det\bigl(L_{\Gamma} + \operatorname{diag}(m)\bigr)
-      &= \int \left(\prod_{v \in V_{\Gamma}} d\bar{\psi}_v \, d\psi_v\right)
+      &\det\bigl(L_{\Gamma} + \operatorname{diag}(m)\bigr) \\
+      &\quad= \int \left(\prod_{v \in V_{\Gamma}} d\bar{\psi}_v \, d\psi_v\right)
          \prod_{e \in E_{\Gamma}} (1 - w_e X_e)
          \prod_{v \in V_{\Gamma}} (1 - m_v \bar{\psi}_v \psi_v) \\
-      &= \sum_{\mathcal{F} \subseteq E_{\Gamma},\, R \subseteq V_{\Gamma}}
+      &\quad= \sum_{\mathcal{F} \subseteq E_{\Gamma},\, R \subseteq V_{\Gamma}}
          \left(\prod_{e \in \mathcal{F}} w_e\right)
          \left(\prod_{v \in R} m_v\right)
          I(\mathcal{F}, R),
     \end{aligned}
   }
 
-  \p{where #{I(\mathcal{F}, R) = \int \bigl(\prod_v d\bar{\psi}_v d\psi_v\bigr) \bigl(\prod_{e \in \mathcal{F}} (-X_e)\bigr) \bigl(\prod_{v \in R} \psi_v \bar{\psi}_v\bigr)}.}
+  \p{where}
+
+  ##{
+    I(\mathcal{F}, R)
+    = \int \left(\prod_{v \in V_{\Gamma}} d\bar{\psi}_v d\psi_v\right)
+      \left(\prod_{e \in \mathcal{F}} (-X_e)\right)
+      \left(\prod_{v \in R} \psi_v \bar{\psi}_v\right).
+  }
 
   \p{First, every factor #{-X_e} and #{\psi_v \bar{\psi}_v} has total Grassmann
   degree #{2}, so #{I(\mathcal{F}, R) = 0} unless #{|\mathcal{F}| + |R| = |V_{\Gamma}|}.
@@ -97,9 +111,15 @@ edge weights #{w_e \in k} (#{e \in E_{\Gamma}}), vertex masses #{m_v \in k}
   #{\int d\bar{\psi}_r d\psi_r (\psi_r \bar{\psi}_r) = +1}. For #{|V_T| \ge 2},
   pick a leaf #{u \in V_T \setminus \{r\}} attached to its unique neighbor #{p}
   by an edge #{e \in T}. Because #{u \neq r}, the only factor containing
-  #{\psi_u} or #{\bar{\psi}_u} is
-  #{-X_e = (\psi_u - \psi_p)(\bar{\psi}_u - \bar{\psi}_p) = \psi_u \bar{\psi}_u - \psi_u \bar{\psi}_p - \psi_p \bar{\psi}_u + \psi_p \bar{\psi}_p}.
-  Integrating over #{d\bar{\psi}_u d\psi_u} annihilates the last three terms
+  #{\psi_u} or #{\bar{\psi}_u} is}
+
+  ##{
+    -X_e
+    = (\psi_u - \psi_p)(\bar{\psi}_u - \bar{\psi}_p)
+    = \psi_u \bar{\psi}_u - \psi_u \bar{\psi}_p - \psi_p \bar{\psi}_u + \psi_p \bar{\psi}_p.
+  }
+
+  \p{Integrating over #{d\bar{\psi}_u d\psi_u} annihilates the last three terms
   and maps #{\psi_u \bar{\psi}_u \mapsto +1}, reducing to the rooted tree
   #{(T \setminus \{u\}, r)}. Thus #{I(\mathcal{F}, R) = 1} for every rooted
   spanning forest and #{0} otherwise, proving (1).}

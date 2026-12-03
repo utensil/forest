@@ -58,15 +58,24 @@ measurable spatial interaction region #{\Omega \subset \mathbb{R}^d} with
 }
 
 \proof{
-  \p{For (1), the integrand #{\frac{1}{|p|^2 + m^2}} is continuous and bounded
-  above by #{m^{-2}} on the compact ball #{B_{\Lambda} = \{p \in \mathbb{R}^d : |p| \le \Lambda\}},
-  which has finite Lebesgue measure. Evenness in #{p} makes #{K_{\Lambda}}
-  real-valued and symmetric (#{K_{\Lambda}(-z) = K_{\Lambda}(z)});
-  differentiation under the integral sign on the compact domain #{B_{\Lambda}}
-  shows #{K_{\Lambda} \in C^{\infty}(\mathbb{R}^d)}; and for any finite points
-  #{x_a \in \mathbb{R}^d} and complex scalars #{c_a},
-  #{\sum_{a, b} c_a K_{\Lambda}(x_a - x_b) \overline{c_b} = \int_{B_{\Lambda}} |\sum_a c_a e^{i p \cdot x_a}|^2 (|p|^2 + m^2)^{-1} (2\pi)^{-d} dp \ge 0}.
-  When the #{x_a} are pairwise distinct, the real-analytic trigonometric
+  \p{For (1), the integrand #{(|p|^2 + m^2)^{-1}} is continuous and bounded
+  above by #{m^{-2}} on the compact ball
+  #{B_{\Lambda} = \{p \in \mathbb{R}^d : |p| \le \Lambda\}}, which has finite
+  Lebesgue measure. Evenness in #{p} makes #{K_{\Lambda}} real-valued and
+  symmetric (#{K_{\Lambda}(-z) = K_{\Lambda}(z)}), and differentiation under
+  the integral sign on #{B_{\Lambda}} shows
+  #{K_{\Lambda} \in C^{\infty}(\mathbb{R}^d)}.}
+
+  \p{For any finite points #{x_a \in \mathbb{R}^d} and complex scalars #{c_a},}
+
+  ##{
+    \sum_{a, b} c_a K_{\Lambda}(x_a - x_b) \overline{c_b}
+    = \int_{B_{\Lambda}} \Bigl|\sum_a c_a e^{i p \cdot x_a}\Bigr|^2
+      \frac{1}{|p|^2 + m^2}\, \frac{d^d p}{(2\pi)^d}
+    \ge 0.
+  }
+
+  \p{When the #{x_a} are pairwise distinct, the real-analytic trigonometric
   polynomial #{\sum_a c_a e^{i p \cdot x_a}} cannot vanish identically on the
   open interior of #{B_{\Lambda}} unless every #{c_a = 0}, so the covariance
   matrix is strictly positive definite on distinct points. Since
@@ -82,15 +91,32 @@ measurable spatial interaction region #{\Omega \subset \mathbb{R}^d} with
 
   \p{For (2), applying the uniform bound #{|K_{\Lambda}(x_{s(e)} - x_{t(e)})| \le K_{\Lambda}(0)}
   to each of the #{|E_{\Gamma}|} edges (where #{s(e), t(e) \in V_{\Gamma}} are
-  the endpoints of #{e}, possibly equal for a self-loop) yields
-  #{\int_{\Omega^{|V_{\Gamma}|}} \prod_e |K_{\Lambda}(x_{s(e)} - x_{t(e)})|\, \prod_v dx_v \le \operatorname{vol}(\Omega)^{|V_{\Gamma}|} K_{\Lambda}(0)^{|E_{\Gamma}|} < \infty},
-  proving absolute convergence. Because #{K_{\Lambda} \in C^{\infty}(\mathbb{R}^d)},
-  #{\phi_{\Lambda}} has a continuous (hence jointly measurable) modification,
-  and each #{\phi_{\Lambda}(x)} is centered Gaussian with variance
-  #{K_{\Lambda}(0)}. By the generalized Hölder inequality, for any integers
-  #{d_1, \dots, d_n \ge 1},
-  #{\int_{\Omega^n} \mathbb{E}\bigl[\prod_{r=1}^n |\phi_{\Lambda}(x_r)|^{d_r}\bigr]\, dx_1 \cdots dx_n \le \operatorname{vol}(\Omega)^n \prod_{r=1}^n \mathbb{E}\bigl[|\phi_{\Lambda}(0)|^{n d_r}\bigr]^{1/n} < \infty}.
-  Fubini's theorem therefore commutes #{\mathbb{E}} with integration over
+  the endpoints of #{e}, possibly equal for a self-loop) proves absolute
+  convergence:}
+
+  ##{
+    \int_{\Omega^{|V_{\Gamma}|}}
+      \prod_{e \in E_{\Gamma}} \bigl|K_{\Lambda}(x_{s(e)} - x_{t(e)})\bigr|\,
+      \prod_{v \in V_{\Gamma}} dx_v
+    \le \operatorname{vol}(\Omega)^{|V_{\Gamma}|}\, K_{\Lambda}(0)^{|E_{\Gamma}|}
+    < \infty.
+  }
+
+  \p{Because #{K_{\Lambda} \in C^{\infty}(\mathbb{R}^d)}, #{\phi_{\Lambda}}
+  has a continuous (hence jointly measurable) modification, and each
+  #{\phi_{\Lambda}(x)} is centered Gaussian with variance #{K_{\Lambda}(0)}.
+  By the generalized Hölder inequality, for any integers
+  #{d_1, \dots, d_n \ge 1},}
+
+  ##{
+    \int_{\Omega^n} \mathbb{E}\Bigl[\prod_{r=1}^n |\phi_{\Lambda}(x_r)|^{d_r}\Bigr]\,
+      dx_1 \cdots dx_n
+    \le \operatorname{vol}(\Omega)^n
+        \prod_{r=1}^n \mathbb{E}\bigl[|\phi_{\Lambda}(0)|^{n d_r}\bigr]^{1/n}
+    < \infty.
+  }
+
+  \p{Fubini's theorem therefore commutes #{\mathbb{E}} with integration over
   #{\Omega^n}. Outside the Lebesgue-null union of diagonals #{x_r = x_s}
   (#{r \neq s}), the finite-dimensional covariance matrix
   #{(K_{\Lambda}(x_r - x_s))_{r,s=1}^n} is strictly positive definite by (1),
