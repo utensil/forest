@@ -33,20 +33,31 @@ sets in #{\mathsf{FinStoch}}).}
 }
 
 \proof{
-  \p{For (1), the #{(X, Y)}-marginal of #{p} is
-  #{p_{X,Y}(x, y) = \sum_{z \in Z} p_X(x)\,f(y \mid x)\,g(z \mid y) = p_X(x)\,f(y \mid x)}
-  because #{\sum_{z \in Z} g(z \mid y) = 1}. Applying \ref{grip-001E} to
-  #{p_{X,Y}} given #{Y} produces a stochastic kernel #{\tilde{f} : Y \to X}
-  with #{p_{X,Y}(x, y) = p_Y(y)\,\tilde{f}(x \mid y)}. Substituting this into
-  #{p} gives}
+  \p{For (1), since #{\sum_{z \in Z} g(z \mid y) = 1}, the #{(X, Y)}-marginal
+  of #{p} is}
+
+  ##{
+    p_{X,Y}(x, y)
+    = \sum_{z \in Z} p_X(x)\,f(y \mid x)\,g(z \mid y)
+    = p_X(x)\,f(y \mid x).
+  }
+
+  \p{Applying \ref{grip-001E} to #{p_{X,Y}} given #{Y} produces a stochastic
+  kernel #{\tilde{f} : Y \to X} with
+  #{p_{X,Y}(x, y) = p_Y(y)\,\tilde{f}(x \mid y)}. Substituting this into #{p}
+  gives}
 
   ##{
     p(x, y, z) = p_Y(y)\,\tilde{f}(x \mid y)\,g(z \mid y),
   }
 
-  \p{which is the exact factorization
-  #{(\tilde{f} \otimes \grip/id_Y \otimes g) \circ (\mathrm{copy}_Y \otimes \grip/id_Y) \circ \mathrm{copy}_Y \circ p_Y}
-  defining #{X \perp Z \mid Y}.}
+  \p{which is the exact factorization defining #{X \perp Z \mid Y}:}
+
+  ##{
+    p = (\tilde{f} \otimes \grip/id_Y \otimes g)
+        \circ (\mathrm{copy}_Y \otimes \grip/id_Y)
+        \circ \mathrm{copy}_Y \circ p_Y.
+  }
 
   \p{For (2), #{p(x, y, z) = p_Y(y)\,f(x \mid y)\,g(z \mid y)} is already in
   the required factorization form with marginal #{p_Y}.}
@@ -62,15 +73,16 @@ sets in #{\mathsf{FinStoch}}).}
 
   \p{proving unconditional independence #{X \perp Z}. To exhibit failure of
   #{X \perp Z \mid Y} whenever #{|X|, |Y|, |Z| \ge 2}, choose distinct elements
-  #{x_0, x_1 \in X}, #{y_0, y_1 \in Y}, #{z_0, z_1 \in Z}, put uniform mass
+  #{x_0, x_1 \in X}, #{y_0, y_1 \in Y}, and #{z_0, z_1 \in Z}. Put uniform mass
   #{\frac{1}{2}} on #{\{x_0, x_1\}} and #{\{z_0, z_1\}} (zero elsewhere), and
   define deterministic parity #{h(y_{a \oplus b} \mid x_a, z_b) = 1} for
-  #{a, b \in \{0, 1\}} (and #{h(y_0 \mid x, z) = 1} for other inputs). Then
-  #{p_Y(y_0) = \frac{1}{2}}, #{p(x_0, y_0, z_0) = p(x_1, y_0, z_1) = \frac{1}{4}},
-  and #{p(x_0, y_0, z_1) = p(x_1, y_0, z_0) = 0}. If
+  #{a, b \in \{0, 1\}} (and #{h(y_0 \mid x, z) = 1} for other inputs).}
+
+  \p{Then #{p_Y(y_0) = \frac{1}{2}},
+  #{p(x_0, y_0, z_0) = p(x_1, y_0, z_1) = \frac{1}{4}}, and
+  #{p(x_0, y_0, z_1) = p(x_1, y_0, z_0) = 0}. If
   #{p(x, y_0, z) = p_Y(y_0)\, f(x \mid y_0)\, g(z \mid y_0)} held for any
   kernels #{f, g}, then #{f(x_0 \mid y_0)\, g(z_0 \mid y_0) = \frac{1}{2}} and
   #{f(x_1 \mid y_0)\, g(z_1 \mid y_0) = \frac{1}{2}} would force all 4 factors
-  #{f(x_0 \mid y_0)}, #{g(z_0 \mid y_0)}, #{f(x_1 \mid y_0)}, #{g(z_1 \mid y_0)}
   to be strictly positive, contradicting #{p(x_0, y_0, z_1) = 0}.}
 }

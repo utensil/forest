@@ -39,34 +39,53 @@ continuous dual #{H^*}. Then:}
   #{e_m^*(v) = \langle e_m, v \rangle} be the corresponding orthonormal basis
   of #{H^*}.}
 
-  \p{For (1), consider the finite-rank tensors
-  #{x_N = \sum_{m=1}^N \frac{1}{m}\, e_m^* \otimes e_m \in H^* \widehat{\otimes}_2 H}.
-  Because #{(e_m^* \otimes e_n)_{m,n \ge 1}} is orthonormal in
-  #{H^* \widehat{\otimes}_2 H}, the sequence #{(x_N)} converges in
-  #{H^* \widehat{\otimes}_2 H} to #{x = \sum_{m=1}^{\infty} \frac{1}{m}\, e_m^* \otimes e_m}
-  with norm #{\|x\|_2 = \bigl(\sum_{m=1}^{\infty} \frac{1}{m^2}\bigr)^{1/2} = \frac{\pi}{\sqrt{6}} < \infty}.
-  Yet the algebraic evaluation gives #{\grip/ev_H(x_N) = \sum_{m=1}^N \frac{1}{m} \to \infty}
-  as #{N \to \infty}, so canonical #{\grip/ev_H} is unbounded on #{H^* \widehat{\otimes}_2 H}.
+  \p{For (1), consider the finite-rank tensors}
+
+  ##{
+    x_N = \sum_{m=1}^N \frac{1}{m}\, e_m^* \otimes e_m \in H^* \widehat{\otimes}_2 H.
+  }
+
+  \p{Because #{(e_m^* \otimes e_n)_{m,n \ge 1}} is orthonormal in
+  #{H^* \widehat{\otimes}_2 H}, the sequence #{(x_N)} converges to
+  #{x = \sum_{m=1}^{\infty} \frac{1}{m}\, e_m^* \otimes e_m} with norm
+  #{\|x\|_2 = \pi / \sqrt{6} < \infty}, whereas algebraic evaluation diverges:}
+
+  ##{
+    \grip/ev_H(x_N) = \sum_{m=1}^N \frac{1}{m} \longrightarrow \infty
+    \qquad (N \to \infty).
+  }
+
+  \p{Thus canonical #{\grip/ev_H} is unbounded on #{H^* \widehat{\otimes}_2 H}.
   Similarly, the partial sums #{\sum_{m=1}^N e_m \otimes e_m^*} have squared
-  norm #{N \to \infty} and do not converge in #{H \widehat{\otimes}_2 H^*}.
-  More generally, suppose #{H} had any dual object #{H^{\vee}} in
+  norm #{N \to \infty} and do not converge in #{H \widehat{\otimes}_2 H^*}.}
+
+  \p{More generally, suppose #{H} had any dual object #{H^{\vee}} in
   #{(\mathsf{Hilb}, \widehat{\otimes}_2)} with bounded
   #{\grip/ev : H^{\vee} \widehat{\otimes}_2 H \to \mathbb{C}} and
   #{\grip/coev : \mathbb{C} \to H \widehat{\otimes}_2 H^{\vee}} satisfying the
   first snake equation. Choose an orthonormal basis #{(f_p)_{p \in J}} of
-  #{H^{\vee}}, expand #{\grip/coev(1) = \sum_{m,p} c_{mp}\, e_m \otimes f_p}
-  with #{\sum_{m,p} |c_{mp}|^2 = \|\grip/coev(1)\|_2^2 < \infty}, and by the
-  Riesz representation theorem on #{H^{\vee} \widehat{\otimes}_2 H} write
-  #{\grip/ev(f_p \otimes e_q) = \overline{a_{pq}}} with
-  #{\sum_{p,q} |a_{pq}|^2 = \|\grip/ev\|^2 < \infty}. Then the composite
-  #{T = (\grip/id_H \otimes \grip/ev) \circ (\grip/coev \otimes \grip/id_H)}
-  has matrix entries #{\langle e_m, T e_q \rangle = \sum_{p \in J} c_{mp}\,\overline{a_{pq}}},
-  so Cauchy-Schwarz gives}
+  #{H^{\vee}}, expand #{\grip/coev(1) = \sum_{m,p} c_{mp}\, e_m \otimes f_p},
+  and by the Riesz representation theorem on #{H^{\vee} \widehat{\otimes}_2 H}
+  write #{\grip/ev(f_p \otimes e_q) = \overline{a_{pq}}}, so that}
 
   ##{
-    \sum_{m,q} |\langle e_m, T e_q \rangle|^2
-    \le \sum_{m,q} \left(\sum_{p \in J} |c_{mp}|^2\right)\left(\sum_{p \in J} |a_{pq}|^2\right)
-    = \|\grip/coev(1)\|_2^2 \, \|\grip/ev\|^2 < \infty.
+    \sum_{m,p} |c_{mp}|^2 = \|\grip/coev(1)\|_2^2 < \infty,
+    \qquad
+    \sum_{p,q} |a_{pq}|^2 = \|\grip/ev\|^2 < \infty.
+  }
+
+  \p{Then the snake composite
+  #{T = (\grip/id_H \otimes \grip/ev) \circ (\grip/coev \otimes \grip/id_H)}
+  has matrix entries #{\langle e_m, T e_q \rangle = \sum_{p \in J} c_{mp}\,\overline{a_{pq}}},
+  and Cauchy-Schwarz gives}
+
+  ##{
+    \begin{aligned}
+      \sum_{m,q} |\langle e_m, T e_q \rangle|^2
+      &\le \sum_{m,q} \left(\sum_{p \in J} |c_{mp}|^2\right)
+                      \left(\sum_{p \in J} |a_{pq}|^2\right) \\
+      &= \|\grip/coev(1)\|_2^2 \, \|\grip/ev\|^2 < \infty.
+    \end{aligned}
   }
 
   \p{Thus #{T} is Hilbert-Schmidt, contradicting the snake equation
@@ -75,37 +94,71 @@ continuous dual #{H^*}. Then:}
   \p{For (2), define #{\Psi : H_2 \otimes H_1^* \to \mathrm{HS}(H_1, H_2)} on
   elementary tensors by #{\Psi(v \otimes f)(u) = f(u)\,v}. On orthonormal bases
   #{(f_j)} of #{H_1} and #{(g_i)} of #{H_2}, #{\Psi(g_i \otimes f_j^*)} is the
-  rank-one operator #{|g_i\rangle\langle f_j|}; these operators are mutually
-  orthogonal in #{\mathrm{HS}(H_1, H_2)} since
-  #{\langle |g_i\rangle\langle f_j|, |g_{i'}\rangle\langle f_{j'}| \rangle_{\mathrm{HS}} = \sum_r \langle f_j^*(f_r) g_i, f_{j'}^*(f_r) g_{i'} \rangle = \delta_{ii'}\delta_{jj'}},
-  and any #{A \in \mathrm{HS}(H_1, H_2)} orthogonal to all of them has
-  #{\langle g_i, A f_j \rangle = 0} for all #{i, j}, hence #{A = 0}. Thus
+  rank-one operator #{|g_i\rangle\langle f_j|}; these are orthonormal in
+  #{\mathrm{HS}(H_1, H_2)} since}
+
+  ##{
+    \bigl\langle |g_i\rangle\langle f_j|,\; |g_{i'}\rangle\langle f_{j'}| \bigr\rangle_{\mathrm{HS}}
+    = \sum_r \bigl\langle f_j^*(f_r)\, g_i,\; f_{j'}^*(f_r)\, g_{i'} \bigr\rangle
+    = \delta_{ii'}\delta_{jj'}.
+  }
+
+  \p{Any #{A \in \mathrm{HS}(H_1, H_2)} orthogonal to all of them satisfies
+  #{\langle g_i, A f_j \rangle = 0} for all #{i, j}, hence #{A = 0}; thus
   #{\Psi} extends uniquely to a unitary isomorphism
-  #{H_2 \widehat{\otimes}_2 H_1^* \xrightarrow{\sim} \mathrm{HS}(H_1, H_2)}.
-  For bounded #{S, T} and #{A \in \mathrm{HS}}, #{\|S A T\|_{\mathrm{HS}} \le \|S\|\|A\|_{\mathrm{HS}}\|T\|},
-  and for Hilbert-Schmidt #{A, B}, #{\|A \widehat{\otimes}_2 B\|_{\mathrm{HS}} = \|A\|_{\mathrm{HS}}\|B\|_{\mathrm{HS}}},
-  whereas for any nonzero #{A \in \mathrm{HS}} and infinite-dimensional #{K},
-  #{\|A \widehat{\otimes}_2 \grip/id_K\|_{\mathrm{HS}} = \infty}. For
+  #{H_2 \widehat{\otimes}_2 H_1^* \xrightarrow{\sim} \mathrm{HS}(H_1, H_2)}.}
+
+  \p{For bounded #{S, T} and #{A, B \in \mathrm{HS}}, we have
+  #{\|S A T\|_{\mathrm{HS}} \le \|S\|\|A\|_{\mathrm{HS}}\|T\|} and
+  #{\|A \widehat{\otimes}_2 B\|_{\mathrm{HS}} = \|A\|_{\mathrm{HS}}\|B\|_{\mathrm{HS}}},
+  whereas #{\|A \widehat{\otimes}_2 \grip/id_K\|_{\mathrm{HS}} = \infty} for any
+  nonzero #{A \in \mathrm{HS}} and infinite-dimensional #{K}. For
   #{A, B \in \mathrm{HS}(H_1, H_2)}, Cauchy-Schwarz on singular values implies
-  #{A^{\dagger} B \in L^1(H_1)} with
-  #{\grip/tr(A^{\dagger} B) = \sum_j \langle f_j, A^{\dagger} B f_j \rangle = \sum_j \langle A f_j, B f_j \rangle = \langle A, B \rangle_{\mathrm{HS}}}.}
+  #{A^{\dagger} B \in L^1(H_1)} with}
+
+  ##{
+    \grip/tr(A^{\dagger} B)
+    = \sum_j \langle f_j, A^{\dagger} B f_j \rangle
+    = \sum_j \langle A f_j, B f_j \rangle
+    = \langle A, B \rangle_{\mathrm{HS}}.
+  }
 
   \p{For (3), every element #{t \in H^* \widehat{\otimes}_{\pi} H} admits a
   convergent representation #{t = \sum_{m=1}^{\infty} f_m \otimes v_m} with
-  #{\sum_{m=1}^{\infty} \|f_m\|\|v_m\| < \infty}, and its projective norm is
+  #{\sum_{m=1}^{\infty} \|f_m\|\|v_m\| < \infty}, and projective norm
   #{\|t\|_{\pi} = \inf \sum_m \|f_m\|\|v_m\|}. The map
   #{t \mapsto T(u) = \sum_m f_m(u)\,v_m} sends #{H^* \widehat{\otimes}_{\pi} H}
-  isometrically onto #{L^1(H)}: on the one hand,
-  #{\|T\|_1 = \sup_{\|S\| \le 1} |\grip/tr(ST)| = \sup_{\|S\| \le 1} |\sum_m f_m(S v_m)| \le \sum_m \|f_m\|\|v_m\|},
-  so #{\|T\|_1 \le \|t\|_{\pi}}; on the other hand, the singular-value
+  isometrically onto #{L^1(H)}: on the one hand,}
+
+  ##{
+    \|T\|_1
+    = \sup_{\|S\| \le 1} |\grip/tr(ST)|
+    = \sup_{\|S\| \le 1} \Bigl|\sum_m f_m(S v_m)\Bigr|
+    \le \sum_m \|f_m\|\|v_m\|,
+  }
+
+  \p{so #{\|T\|_1 \le \|t\|_{\pi}}; on the other hand, the singular-value
   decomposition #{T = \sum_m s_m |g_m\rangle\langle h_m|} of any
   #{T \in L^1(H)} exhibits #{t = \sum_m (s_m h_m^*) \otimes g_m} with
-  #{\|t\|_{\pi} \le \sum_m s_m = \|T\|_1}. Because
-  #{\bigl|\sum_m f_m(v_m)\bigr| \le \sum_m \|f_m\|\|v_m\|}, canonical evaluation
-  extends uniquely to a bounded functional of norm at most #{1} (and norm #{1}
-  since #{\grip/ev_H(e_1^* \otimes e_1) = 1}). Expanding in #{(e_r)_{r \ge 1}},
-  Cauchy-Schwarz gives
-  #{\sum_{m,r} |f_m(e_r)|\,|\langle e_r, v_m \rangle| \le \sum_m \|f_m\|\|v_m\| < \infty},
-  so Fubini's theorem yields
-  #{\grip/tr(T) = \sum_r \langle e_r, T e_r \rangle = \sum_m f_m(v_m) = \grip/ev_H(t)}.}
+  #{\|t\|_{\pi} \le \sum_m s_m = \|T\|_1}.}
+
+  \p{Because #{\bigl|\sum_m f_m(v_m)\bigr| \le \sum_m \|f_m\|\|v_m\|},
+  canonical evaluation extends uniquely to a bounded functional of norm at most
+  #{1} (and norm #{1} since #{\grip/ev_H(e_1^* \otimes e_1) = 1}). Expanding in
+  #{(e_r)_{r \ge 1}}, Cauchy-Schwarz gives}
+
+  ##{
+    \sum_{m,r} |f_m(e_r)|\,|\langle e_r, v_m \rangle|
+    \le \sum_m \|f_m\|\|v_m\|
+    < \infty,
+  }
+
+  \p{so Fubini's theorem yields}
+
+  ##{
+    \grip/tr(T)
+    = \sum_r \langle e_r, T e_r \rangle
+    = \sum_m f_m(v_m)
+    = \grip/ev_H(t).
+  }
 }

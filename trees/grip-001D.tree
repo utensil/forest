@@ -12,12 +12,20 @@ column-stochastic matrices).}
 \p{Let #{\mathsf{FinStoch}} have finite sets #{X} as objects and nonnegative
 matrices #{f = (f(y \mid x))_{y \in Y,\, x \in X}} satisfying
 #{\sum_{y \in Y} f(y \mid x) = 1} for every #{x \in X} as morphisms
-#{f : X \to Y}, with composition
-#{(g \circ f)(z \mid x) = \sum_{y \in Y} g(z \mid y)\,f(y \mid x)}, monoidal
-product #{X \times Y} (unit #{1 = \{*\}}), pointwise product of kernels
-#{(f_1 \otimes f_2)(y_1, y_2 \mid x_1, x_2) = f_1(y_1 \mid x_1)\,f_2(y_2 \mid x_2)},
-copy #{\mathrm{copy}_X(x_1, x_2 \mid x) = \delta_{x_1, x}\,\delta_{x_2, x}},
-and delete #{\mathrm{del}_X(* \mid x) = 1}. Then:}
+#{f : X \to Y}, with monoidal product #{X \times Y} (unit #{1 = \{*\}}) and
+operations}
+
+##{
+  \begin{aligned}
+    (g \circ f)(z \mid x) &= \sum_{y \in Y} g(z \mid y)\,f(y \mid x), \\
+    (f_1 \otimes f_2)(y_1, y_2 \mid x_1, x_2) &= f_1(y_1 \mid x_1)\,f_2(y_2 \mid x_2), \\
+    \mathrm{copy}_X(x_1, x_2 \mid x) &= \delta_{x_1, x}\,\delta_{x_2, x},
+    \qquad
+    \mathrm{del}_X(* \mid x) = 1.
+  \end{aligned}
+}
+
+\p{Then:}
 
 \ol{
   \li{#{\mathsf{FinStoch}} is a \vocabk{Markov category}{grip-001A}.}
@@ -31,19 +39,33 @@ and delete #{\mathrm{del}_X(* \mid x) = 1}. Then:}
 
 \proof{
   \p{For (1), matrix multiplication of column-stochastic matrices is
-  associative and preserves column sums:
-  #{\sum_z (g \circ f)(z \mid x) = \sum_y f(y \mid x) \sum_z g(z \mid y) = \sum_y f(y \mid x) = 1}.
-  The identity matrix #{\grip/id_X(x' \mid x) = \delta_{x', x}} is the unit,
+  associative and preserves column sums:}
+
+  ##{
+    \sum_z (g \circ f)(z \mid x)
+    = \sum_y f(y \mid x) \sum_z g(z \mid y)
+    = \sum_y f(y \mid x)
+    = 1.
+  }
+
+  \p{The identity matrix #{\grip/id_X(x' \mid x) = \delta_{x', x}} is the unit,
   and Cartesian product with pointwise multiplication makes
-  #{\mathsf{FinStoch}} a symmetric monoidal category. For each #{X},
-  #{\mathrm{copy}_X} is coassociative and cocommutative because
-  #{\delta_{x_1,x}\delta_{x_2,x}\delta_{x_3,x}} is symmetric in
+  #{\mathsf{FinStoch}} a symmetric monoidal category.}
+
+  \p{For each #{X}, #{\mathrm{copy}_X} is coassociative and cocommutative
+  because #{\delta_{x_1,x}\delta_{x_2,x}\delta_{x_3,x}} is symmetric in
   #{x_1, x_2, x_3}, and counital because
   #{\sum_{x_2} \mathrm{copy}_X(x_1, x_2 \mid x)\,\mathrm{del}_X(* \mid x_2) = \delta_{x_1, x}}.
-  Compatibility with #{\times} holds because
+  Compatibility with #{\times} follows from
   #{\delta_{(x_1,y_1),(x,y)}\delta_{(x_2,y_2),(x,y)} = (\delta_{x_1,x}\delta_{x_2,x})(\delta_{y_1,y}\delta_{y_2,y})},
-  and naturality of deletion is precisely the normalization condition:
-  #{(\mathrm{del}_Y \circ f)(* \mid x) = \sum_{y \in Y} 1 \cdot f(y \mid x) = 1 = \mathrm{del}_X(* \mid x)}.}
+  and naturality of deletion is precisely the normalization condition:}
+
+  ##{
+    (\mathrm{del}_Y \circ f)(* \mid x)
+    = \sum_{y \in Y} 1 \cdot f(y \mid x)
+    = 1
+    = \mathrm{del}_X(* \mid x).
+  }
 
   \p{For (2), comparing entries #{(y_1, y_2 \mid x)} on both sides of the
   determinism equation #{\mathrm{copy}_Y \circ f = (f \otimes f) \circ \mathrm{copy}_X}
