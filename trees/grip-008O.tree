@@ -1,0 +1,79 @@
+\import{grip-macros}
+\import{grip-0002}
+\meta{agent-authored}{true}
+\tag{math}
+\tag{grip}
+\taxon{Example}
+\title{Two-level Gibbs thermal state and KMS bend}
+\date{2026-12-03}
+
+\p{Take #{\mathcal{M} = M_2(\mathbb{C})} with Hamiltonian
+#{H_0 = \frac{\omega_0}{2}\sigma_3} (#{\omega_0 > 0}) and inverse temperature
+#{\beta > 0}. We verify the GNS purification, modular operator, and KMS bend
+Q5 of \ref{grip-008L}.}
+
+\ol{
+  \li{\strong{Gibbs density matrix and GNS purification.} The partition
+  function is #{Z_{\beta} = \grip/tr(e^{-\beta H_0}) = 2\cosh(\beta\omega_0/2)},
+  giving the faithful density matrix and GNS purification vector}
+  ##{
+    \begin{aligned}
+      \rho_{\beta}
+      &= \frac{1}{Z_{\beta}}
+         \begin{pmatrix} e^{-\beta\omega_0/2} & 0 \\ 0 & e^{\beta\omega_0/2} \end{pmatrix}, \\
+      \Omega_{\beta}
+      &= \rho_{\beta}^{1/2}
+       = \frac{1}{\sqrt{Z_{\beta}}}
+         \begin{pmatrix} e^{-\beta\omega_0/4} & 0 \\ 0 & e^{\beta\omega_0/4} \end{pmatrix}.
+    \end{aligned}
+  }
+
+  \li{\strong{Modular action on ladder operators.} Let #{\sigma_+ = |0\rangle\langle 1|}
+  and #{\sigma_- = |1\rangle\langle 0|}. Because #{[H_0, \sigma_+] = \omega_0 \sigma_+},
+  the Heisenberg flow is #{\alpha_t(\sigma_+) = e^{i\omega_0 t}\sigma_+}, which
+  extends analytically to #{\alpha_{i\beta}(\sigma_+) = e^{-\beta\omega_0}\sigma_+}.
+  Direct matrix multiplication confirms the modular operator action:}
+  ##{
+    \Delta(\sigma_+)
+    = \rho_{\beta} \sigma_+ \rho_{\beta}^{-1}
+    = e^{-\beta\omega_0} \sigma_+
+    = \sigma_{-i}^{\omega_{\beta}}(\sigma_+).
+  }
+
+  \li{\strong{KMS bend verification (Q5).} Computing both thermal expectations
+  directly yields}
+  ##{
+    \begin{aligned}
+      \omega_{\beta}(\sigma_+ \sigma_-)
+      &= \omega_{\beta}(|0\rangle\langle 0|)
+       = \frac{e^{-\beta\omega_0/2}}{Z_{\beta}}, \\
+      \omega_{\beta}(\sigma_- \sigma_+)
+      &= \omega_{\beta}(|1\rangle\langle 1|)
+       = \frac{e^{\beta\omega_0/2}}{Z_{\beta}},
+    \end{aligned}
+  }
+  \p{so}
+  ##{
+    \omega_{\beta}(\sigma_+ \sigma_-)
+    = e^{-\beta\omega_0}\,\omega_{\beta}(\sigma_- \sigma_+)
+    = \omega_{\beta}\bigl(\sigma_-\,\alpha_{i\beta}(\sigma_+)\bigr),
+  }
+  \p{matching rule Q5 with exact Boltzmann factor #{e^{-\beta\omega_0}}:}
+  \grip/fig{
+    \let\w/la{\grip/qwire/span{\grip/qwire{wla}{}}{1.1}{2.7}}
+    \let\w/ra{\grip/qwire/span{\grip/qwire{wra}{}}{1.1}{2.7}}
+    \let\c/ta{\grip/qcap{cta}{wla}{wra}{0.6}{\Omega_{\beta}}}
+    \let\c/ba{\grip/qcup{cba}{wla}{wra}{3.2}{\Omega_{\beta}}}
+    \let\b/b1{\grip/modbead{bb1}{wla}{1.5}{\sigma_-}}
+    \let\b/a1{\grip/modbead{ba1}{wla}{2.3}{\sigma_+}}
+    \let\w/lb{\grip/qwire/span{\grip/qwire{wlb}{}}{1.1}{2.7}}
+    \let\w/rb{\grip/qwire/span{\grip/qwire{wrb}{}}{1.1}{2.7}}
+    \let\c/tb{\grip/qcap{ctb}{wlb}{wrb}{0.6}{\Omega_{\beta}}}
+    \let\c/bb{\grip/qcup{cbb}{wlb}{wrb}{3.2}{\Omega_{\beta}}}
+    \let\b/a2{\grip/modbead{ba2}{wlb}{1.5}{\sigma_+}}
+    \let\b/b2{\grip/modbead{bb2}{wlb}{2.3}{\sigma_-}}
+    \let\fr/lhs{\grip/frame/rows{3}{\w/la#draw\w/ra#draw\c/ta#draw\c/ba#draw\b/b1#draw\b/a1#draw}}
+    \let\st/q5{\grip/rewrite{\fr/lhs}{Q5}{e^{-\beta\omega_0}}{ba1,cba}{\w/lb#draw\w/rb#draw\c/tb#draw\c/bb#draw\b/a2#draw\b/b2#draw}}
+    \st/q5#draw
+  }
+}
