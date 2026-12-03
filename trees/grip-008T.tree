@@ -1,0 +1,83 @@
+\import{grip-macros}
+\import{grip-0002}
+\meta{agent-authored}{true}
+\tag{math}
+\tag{grip}
+\taxon{Example}
+\title{SU(2) Werner twirling and two-mode fermionic thermal Wick reduction}
+\date{2026-12-03}
+
+\p{We illustrate interfaces IP10 (\ref{grip-008R}) and IP11 (\ref{grip-008S})
+on two standard finite-dimensional models.}
+
+\ol{
+  \li{\strong{SU(2) Werner twirling (IP10).} Let #{G = \mathrm{SU}(2)} act on
+  #{H = \mathbb{C}^2 \otimes \mathbb{C}^2} by #{\rho(U) = U \otimes U}. The
+  irreducible decomposition is #{\mathbb{C}^2 \otimes \mathbb{C}^2 = V_s \oplus V_t},
+  with singlet dimension #{d_s = 1} and triplet dimension #{d_t = 3}. Writing
+  #{F} for the swap operator on #{\mathbb{C}^2 \otimes \mathbb{C}^2}, the
+  orthogonal isotypic projections are #{P_s = \frac{1}{2}(\grip/id_4 - F)} and
+  #{P_t = \frac{1}{2}(\grip/id_4 + F)}.}
+  \p{Because both multiplicities equal #{1}, \ref{grip-008R} (2) yields the
+  Werner twirling projection:}
+  ##{
+    \mathcal{T}_{\mathrm{SU}(2)}(X)
+    = \grip/tr(P_s X)\, P_s + \frac{1}{3}\,\grip/tr(P_t X)\, P_t.
+  }
+  \p{Evaluating on #{|00\rangle\langle 00|} (purely in #{V_t}) gives
+  #{\frac{1}{3} P_t}, while evaluating on #{|01\rangle\langle 01|}
+  (#{\grip/tr(P_s X) = \grip/tr(P_t X) = \frac{1}{2}}) gives
+  #{\frac{1}{2} P_s + \frac{1}{6} P_t}, both trace-1 and #{\mathrm{SU}(2)}-invariant.}
+
+  \li{\strong{Two-mode fermionic thermal 4-point Wick reduction (IP11).} On
+  #{\mathrm{CAR}(\mathbb{C}^2)}, take the Hermitian hopping matrix}
+  ##{
+    h = \varepsilon_0 \grip/id_2 + t \sigma_1
+    = \begin{pmatrix} \varepsilon_0 & t \\ t & \varepsilon_0 \end{pmatrix}
+    \qquad (\varepsilon_0, t \in \mathbb{R}),
+  }
+  \p{whose eigenvalues are #{\varepsilon_{\pm} = \varepsilon_0 \pm t} in the
+  orthonormal eigenbasis #{|u_{\pm}\rangle = \frac{1}{\sqrt{2}}(|1\rangle \pm |2\rangle)}.
+  Putting #{f_{\pm} := (1 + e^{\beta \varepsilon_{\pm}})^{-1}}, the partition
+  function and Fermi-Dirac covariance matrix of \ref{grip-008S} (1) are}
+  ##{
+    Z_{\beta} = (1 + e^{-\beta \varepsilon_+})(1 + e^{-\beta \varepsilon_-}),
+    \qquad
+    K_{\beta} = \begin{pmatrix} a & b \\ b & a \end{pmatrix},
+  }
+  \p{with #{a = \frac{1}{2}(f_+ + f_-)} and #{b = \frac{1}{2}(f_+ - f_-)}.
+  Applying IP11 (\ref{grip-008S} (3)) to the 4-point expectation
+  #{\omega_{\beta}(c_1^{\dagger} c_2^{\dagger} c_2 c_1)} yields}
+  ##{
+    \omega_{\beta}(c_1^{\dagger} c_2^{\dagger} c_2 c_1)
+    = \det K_{\beta}
+    = a^2 - b^2
+    = f_+ f_-,
+  }
+  \p{agreeing directly with Fock space: the product
+  #{(c_1^{\dagger} c_1)(c_2^{\dagger} c_2)} equals
+  #{c_1^{\dagger} c_2^{\dagger} c_2 c_1} and projects onto the unique doubly
+  occupied state of energy #{\varepsilon_+ + \varepsilon_-}, whose Gibbs weight
+  is #{e^{-\beta(\varepsilon_+ + \varepsilon_-)} / Z_{\beta} = f_+ f_-}.
+  Diagrammatically, IP11 replaces the thermal loop by the signed Pairings sum
+  of two matchings (the uncrossed #{+a^2} term minus the crossed #{-b^2} term):}
+  \grip/fig{
+    \let\t/a{\grip/tick{ta}{c_1^{\dagger}}}
+    \let\t/b{\grip/tick{tb}{c_2^{\dagger}}}
+    \let\t/c{\grip/tick{tc}{c_2}}
+    \let\t/d{\grip/tick{td}{c_1}}
+    \let\b/l{\grip/baseline{bl}{ta}{td}}
+    \let\ch/1{\grip/oddchord{c1}{ta}{td}{1.55}{lr}{a}}
+    \let\ch/2{\grip/oddchord{c2}{tb}{tc}{0.55}{lr}{a}}
+    \let\fr/m1{\grip/frame/rows{1}{\t/a#draw\t/b#draw\t/c#draw\t/d#draw\b/l#draw\ch/1#draw\ch/2#draw}}
+    \let\t/e{\grip/tick{te}{c_1^{\dagger}}}
+    \let\t/f{\grip/tick{tf}{c_2^{\dagger}}}
+    \let\t/g{\grip/tick{tg}{c_2}}
+    \let\t/h{\grip/tick{th}{c_1}}
+    \let\b/r{\grip/baseline{br}{te}{th}}
+    \let\ch/3{\grip/oddchord{c3}{te}{tg}{1.10}{lr}{b}}
+    \let\ch/4{\grip/oddchord{c4}{tf}{th}{1.10}{lr}{b}}
+    \let\fr/m2{\grip/frame/rows{1}{\t/e#draw\t/f#draw\t/g#draw\t/h#draw\b/r#draw\ch/3#draw\ch/4#draw}}
+    \begin{gripstep}\fr/m1#draw \;-\; \fr/m2#draw\end{gripstep}
+  }
+}

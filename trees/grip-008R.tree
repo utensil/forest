@@ -1,0 +1,157 @@
+\import{grip-macros}
+\meta{agent-authored}{true}
+\tag{math}
+\tag{grip}
+\taxon{Proposition}
+\title{Equivariant channels and Strands twirling projection (IP10)}
+\date{2026-12-03}
+
+\p{\strong{Setting:} A finite group or compact Lie group #{G} with normalized
+Haar measure #{dg} (#{\int_G dg = 1}, specializing to #{\frac{1}{|G|}\sum_{g \in G}}
+for finite #{G}; \ref{grip-0047}, \ref{grip-006D}), and finite-dimensional
+continuous unitary representations #{\rho : G \to \mathrm{U}(H)} and
+#{\sigma : G \to \mathrm{U}(K)}.}
+
+\p{Define the twirling map #{\mathcal{T}_G^{(\rho)} : \grip/bh(H) \to \grip/bh(H)}
+and the commutant unital #{C^*}-subalgebra #{\rho(G)' \subseteq \grip/bh(H)} by}
+
+##{
+  \begin{aligned}
+    \mathcal{T}_G^{(\rho)}(X) &:= \int_G \rho(g) X \rho(g)^{\dagger}\, dg, \\
+    \rho(G)' &:= \{Y \in \grip/bh(H) : Y \rho(g) = \rho(g) Y \text{ for all } g \in G\}.
+  \end{aligned}
+}
+
+\p{Then:}
+
+\ol{
+  \li{\strong{Umegaki conditional expectation onto the commutant.}
+  #{\mathcal{T}_G^{(\rho)}} is the unique #{\grip/tr_H}-preserving Umegaki
+  conditional expectation from #{\grip/bh(H)} onto #{\rho(G)'}
+  (\ref{grip-008K} (2)). In particular, it is CPTP, unital, idempotent, and
+  satisfies #{\mathcal{T}_G^{(\rho)}(a X b) = a\,\mathcal{T}_G^{(\rho)}(X)\,b}
+  for all #{a, b \in \rho(G)'}.}
+
+  \li{\strong{Isotypic block formula.} Decompose #{H} into distinct irreducible
+  unitary representations #{V_{\alpha}} of #{G} (with #{d_{\alpha} = \dim V_{\alpha}},
+  multiplicity spaces #{M_{\alpha}}, and orthogonal isotypic projections
+  #{P_{\alpha}}):}
+  ##{
+    H \cong \bigoplus_{\alpha} (V_{\alpha} \otimes M_{\alpha}),
+    \qquad
+    \rho(G)' = \bigoplus_{\alpha} \bigl(\grip/id_{V_{\alpha}} \otimes \grip/bh(M_{\alpha})\bigr).
+  }
+  \p{Then the twirling projection has the block form}
+  ##{
+    \mathcal{T}_G^{(\rho)}(X)
+    = \bigoplus_{\alpha}
+      \left(\frac{\grip/id_{V_{\alpha}}}{d_{\alpha}} \otimes \grip/tr_{V_{\alpha}}(P_{\alpha} X P_{\alpha})\right).
+  }
+  \p{In particular, when every multiplicity equals #{1} (#{\dim M_{\alpha} = 1}),}
+  ##{
+    \mathcal{T}_G^{(\rho)}(X)
+    = \sum_{\alpha} \frac{\grip/tr_H(P_{\alpha} X)}{d_{\alpha}}\, P_{\alpha}.
+  }
+
+  \li{\strong{Intertwining with equivariant channels (IP10).} If a CPTP channel
+  #{\Phi : \grip/bh(H) \to \grip/bh(K)} is #{G}-covariant, meaning}
+  ##{
+    \Phi\bigl(\rho(g) X \rho(g)^{\dagger}\bigr)
+    = \sigma(g)\,\Phi(X)\,\sigma(g)^{\dagger}
+    \qquad (g \in G,\ X \in \grip/bh(H)),
+  }
+  \p{then #{\Phi} intertwines input and output twirling,}
+  ##{
+    \Phi \circ \mathcal{T}_G^{(\rho)}
+    = \mathcal{T}_G^{(\sigma)} \circ \Phi,
+  }
+  \p{and maps #{\rho(G)'} into #{\sigma(G)'}.}
+}
+
+\proof{
+  \p{For (1), first note that #{\rho(G)'} is a unital #{C^*}-subalgebra of
+  #{\grip/bh(H)} because #{\rho(g)^{\dagger} = \rho(g^{-1})} implies that
+  #{Y \in \rho(G)'} gives #{Y^{\dagger} \in \rho(G)'}. For every #{h \in G},
+  left-invariance of Haar measure gives}
+
+  ##{
+    \rho(h)\,\mathcal{T}_G^{(\rho)}(X)\,\rho(h)^{\dagger}
+    = \int_G \rho(h g) X \rho(h g)^{\dagger}\, dg
+    = \mathcal{T}_G^{(\rho)}(X),
+  }
+
+  \p{so #{\mathcal{T}_G^{(\rho)}(X) \in \rho(G)'}. For any
+  #{a, b \in \rho(G)'}, commuting #{a} and #{b} past #{\rho(g)} and
+  #{\rho(g)^{\dagger}} under the integral yields bimodule pull-through:}
+
+  ##{
+    \mathcal{T}_G^{(\rho)}(a X b)
+    = \int_G a\,\rho(g) X \rho(g)^{\dagger}\, b\, dg
+    = a\,\mathcal{T}_G^{(\rho)}(X)\,b.
+  }
+
+  \p{Setting #{X = \grip/id_H} gives #{\mathcal{T}_G^{(\rho)}(\grip/id_H) = \grip/id_H},
+  hence #{\mathcal{T}_G^{(\rho)}(a) = a} for all #{a \in \rho(G)'}. By
+  cyclicity of the trace and unitarity of #{\rho(g)},}
+
+  ##{
+    \grip/tr_H\bigl(\mathcal{T}_G^{(\rho)}(X)\bigr)
+    = \int_G \grip/tr_H\bigl(\rho(g) X \rho(g)^{\dagger}\bigr)\, dg
+    = \grip/tr_H(X).
+  }
+
+  \p{Each conjugation #{X \mapsto \rho(g) X \rho(g)^{\dagger}} is completely
+  positive, so for every #{n \ge 1} and positive #{A \in \grip/bh(H \otimes \mathbb{C}^n)},}
+
+  ##{
+    \bigl(\mathcal{T}_G^{(\rho)} \otimes \grip/id_{M_n}\bigr)(A)
+    = \int_G (\rho(g) \otimes \grip/id_n)\, A\, (\rho(g) \otimes \grip/id_n)^{\dagger}\, dg
+    \ge 0,
+  }
+
+  \p{showing directly that #{\mathcal{T}_G^{(\rho)}} is CPTP. Combined with
+  bimodule pull-through, unitality, idempotence, and #{\grip/tr_H}-preservation,
+  the uniqueness statement of \ref{grip-008K} (2) identifies
+  #{\mathcal{T}_G^{(\rho)}} as the unique #{\grip/tr_H}-preserving Umegaki
+  conditional expectation onto #{\rho(G)'}.}
+
+  \p{For (2), complete reducibility of finite-dimensional unitary
+  representations of finite or compact Lie groups decomposes #{H} as
+  #{\bigoplus_{\alpha} (V_{\alpha} \otimes M_{\alpha})} with
+  #{\rho(g) = \bigoplus_{\alpha} (\rho_{\alpha}(g) \otimes \grip/id_{M_{\alpha}})}.
+  By Schur's lemma over #{\mathbb{C}},}
+
+  ##{
+    \operatorname{Hom}_G(V_{\alpha}, V_{\beta})
+    = \delta_{\alpha\beta}\,\mathbb{C}\,\grip/id_{V_{\alpha}},
+    \qquad
+    \rho(G)' = \bigoplus_{\alpha} \bigl(\grip/id_{V_{\alpha}} \otimes \grip/bh(M_{\alpha})\bigr).
+  }
+
+  \p{Applying the Umegaki block partial-trace formula of \ref{grip-008K} (2) to
+  #{\mathcal{N} = \rho(G)'} (tracing over each #{V_{\alpha}} of dimension
+  #{d_{\alpha}} and normalizing by #{1/d_{\alpha}}) gives}
+
+  ##{
+    \mathcal{T}_G^{(\rho)}(X)
+    = \bigoplus_{\alpha}
+      \left(\frac{\grip/id_{V_{\alpha}}}{d_{\alpha}} \otimes \grip/tr_{V_{\alpha}}(P_{\alpha} X P_{\alpha})\right).
+  }
+
+  \p{When #{\dim M_{\alpha} = 1}, the partial trace over #{V_{\alpha}} is the
+  scalar #{\grip/tr_H(P_{\alpha} X)} and #{\grip/id_{V_{\alpha}} \otimes 1 = P_{\alpha}},
+  yielding the multiplicity-free formula.}
+
+  \p{For (3), because #{\Phi} is a continuous linear map on finite-dimensional
+  #{\grip/bh(H)}, it commutes with the Haar integral over compact #{G}:}
+
+  ##{
+    \Phi\bigl(\mathcal{T}_G^{(\rho)}(X)\bigr)
+    = \int_G \Phi\bigl(\rho(g) X \rho(g)^{\dagger}\bigr)\, dg
+    = \int_G \sigma(g)\,\Phi(X)\,\sigma(g)^{\dagger}\, dg
+    = \mathcal{T}_G^{(\sigma)}\bigl(\Phi(X)\bigr).
+  }
+
+  \p{In particular, if #{Y \in \rho(G)'}, then #{Y = \mathcal{T}_G^{(\rho)}(Y)}
+  implies #{\Phi(Y) = \mathcal{T}_G^{(\sigma)}(\Phi(Y)) \in \sigma(G)'}.}
+}

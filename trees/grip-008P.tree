@@ -1,0 +1,76 @@
+\import{grip-macros}
+\import{grip-0002}
+\meta{agent-authored}{true}
+\tag{math}
+\tag{grip}
+\taxon{Notation}
+\title{Channels cross-family interfaces (IP9 to IP11)}
+\date{2026-12-03}
+
+\p{Three named interfaces connect Channels (\ref{grip-008D}, \ref{grip-008E})
+to classical Markov kernels, Strands, and Pairings while preserving the
+one-family-per-frame discipline.}
+
+\ol{
+  \li{\strong{IP9 (classical Markov kernels as diagonal channels).} On diagonal
+  commutative #{C^*}-subalgebras #{\mathbb{C}^X \subseteq \grip/bh(\mathbb{C}^X)},
+  finite stochastic matrices #{P : X \to Y} embed via a full and faithful
+  symmetric monoidal functor into CPTP channels preserving identities,
+  composition, tensor products, and discard (\ref{grip-008Q} (1)). On full
+  matrix algebras, the extended channel #{\Phi_P} factors through diagonal
+  dephasing #{\mathcal{D}_X} (\ref{grip-008Q} (2)):
+  \grip/fig{
+    \let\w/l{\grip/qwire/bot{\grip/qwire{wl}{\widehat{\mathbb{C}^X}}}{\widehat{\mathbb{C}^Y}}}
+    \let\b/p{\grip/cptp{bp}{wl}{wl}{1.5}{\Phi_P}}
+    \let\w/r{\grip/qwire/bot{\grip/qwire{wr}{\widehat{\mathbb{C}^X}}}{\widehat{\mathbb{C}^Y}}}
+    \let\b/d{\grip/condbox{bd}{wr}{wr}{1}{\mathcal{D}_X}}
+    \let\b/pc{\grip/cptp{bpc}{wr}{wr}{2}{\Phi_P^{\mathrm{comm}}}}
+    \let\fr/lhs{\grip/frame/rows{2}{\w/l#draw\b/p#draw}}
+    \let\st/ip9{\grip/rewrite{\fr/lhs}{IP9}{}{bp}{\w/r#draw\b/d#draw\b/pc#draw}}
+    \st/ip9#draw
+  }}
+
+  \li{\strong{IP10 (equivariant channels and Strands twirling).} For a finite
+  or compact Lie group #{G} with unitary representations #{\rho} on #{H} and
+  #{\sigma} on #{K}, Haar twirling #{\mathcal{T}_G^{(\rho)}} is the unique
+  #{\grip/tr_H}-preserving Umegaki conditional expectation onto #{\rho(G)'},
+  and every #{G}-covariant channel #{\Phi} intertwines twirling
+  (\ref{grip-008R}):
+  \grip/fig{
+    \let\w/l{\grip/qwire/bot{\grip/qwire{wl}{\widehat{H}}}{\widehat{K}}}
+    \let\b/tl{\grip/condbox{btl}{wl}{wl}{1}{\mathcal{T}_G^{(\rho)}}}
+    \let\b/pl{\grip/cptp{bpl}{wl}{wl}{2}{\Phi}}
+    \let\w/r{\grip/qwire/bot{\grip/qwire{wr}{\widehat{H}}}{\widehat{K}}}
+    \let\b/pc{\grip/cptp{bpc}{wr}{wr}{1}{\Phi}}
+    \let\b/tr{\grip/condbox{btr}{wr}{wr}{2}{\mathcal{T}_G^{(\sigma)}}}
+    \let\fr/lhs{\grip/frame/rows{2}{\w/l#draw\b/tl#draw\b/pl#draw}}
+    \let\st/ip10{\grip/rewrite{\fr/lhs}{IP10}{}{btl,bpl}{\w/r#draw\b/pc#draw\b/tr#draw}}
+    \st/ip10#draw
+  }}
+
+  \li{\strong{IP11 (fermionic KMS states and Pairings Wick reduction).} For a
+  quasi-free fermionic Gibbs state #{\omega_{\beta}} on #{\mathrm{CAR}(\mathbb{C}^n)}
+  with one-particle matrix #{h = h^{\dagger}}, iterating the KMS bend Q5
+  reduces every #{2m}-point expectation to a Pairings crossing-parity matching
+  sum (Pfaffian #{\grip/pf(\Gamma)}, specializing to
+  #{\pm \det((K_{\beta})_{j_r, k_s})} with thermal propagator
+  #{K_{\beta} = (\grip/id_n + e^{\beta h})^{-1}}, \ref{grip-008S}):
+  \grip/fig{
+    \let\w/la{\grip/qwire/span{\grip/qwire{wla}{}}{1.1}{2.7}}
+    \let\w/ra{\grip/qwire/span{\grip/qwire{wra}{}}{1.1}{2.7}}
+    \let\c/ta{\grip/qcap{cta}{wla}{wra}{0.6}{\Omega_{\beta}}}
+    \let\c/ba{\grip/qcup{cba}{wla}{wra}{3.2}{\Omega_{\beta}}}
+    \let\b/j{\grip/modbead{bj}{wla}{1.5}{c_j}}
+    \let\b/k{\grip/modbead{bk}{wla}{2.3}{c_k^{\dagger}}}
+    \let\t/a{\grip/tick{ta}{c_k^{\dagger}}}
+    \let\t/b{\grip/tick{tb}{c_j}}
+    \let\b/l{\grip/baseline{bl}{ta}{tb}}
+    \let\ch/ab{\grip/oddchord{cab}{ta}{tb}{0.9}{lr}{K_{\beta}}}
+    \let\fr/lhs{\grip/frame/rows{3}{\w/la#draw\w/ra#draw\c/ta#draw\c/ba#draw\b/j#draw\b/k#draw}}
+    \let\st/ip11{\grip/rewrite{\fr/lhs}{IP11}{}{bj,bk,cta,cba}{\t/a#draw\t/b#draw\b/l#draw\ch/ab#draw}}
+    \st/ip11#draw
+  }}
+}
+
+\p{Worked illustrations of IP10 (#{\mathrm{SU}(2)} Werner twirling) and IP11
+(two-mode thermal fermionic 4-point reduction) appear in \ref{grip-008T}.}
