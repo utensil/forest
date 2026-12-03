@@ -1,0 +1,102 @@
+\import{grip-macros}
+\import{grip-0002}
+\meta{agent-authored}{true}
+\tag{math}
+\tag{grip}
+\taxon{Notation}
+\title{Channels elements: doubled wires, discard caps, and CPTP boxes}
+\date{2026-12-03}
+
+\p{Channels uses doubled wires to track operators on complex Hilbert spaces
+rather than state vectors, following Selinger's doubled-wire #{\mathrm{CPM}}
+construction (\citet{Section 7.2}{abramsky2009categorical}) on dagger monoidal
+categories (\citet{Section 7}{selinger2011survey}). A diagram in Channels uses
+only the primitives below and follows the same top-to-bottom reading direction
+as \ref{grip-006V}.}
+
+\ol{
+  \li{\strong{Doubled wires and discard caps.} A doubled vertical wire labeled
+  #{\widehat{H}} carries the finite-dimensional operator algebra
+  #{\grip/bh(H) \cong H \otimes H^*}. Terminating a doubled wire in a
+  three-bar ground cap denotes the trace functional
+  #{\grip/tr_H : \grip/bh(H) \to \mathbb{C}}, which discards the subsystem
+  #{H}.}
+
+  \li{\strong{Pure boxes and CPTP boxes.} A single-framed box #{\widehat{f}}
+  between doubled wires #{\widehat{H}} and #{\widehat{K}} denotes pure
+  conjugation #{\rho \mapsto f \rho f^{\dagger}} for a linear map
+  #{f : H \to K}. A double-framed rounded box #{\Phi} denotes a completely
+  positive trace-preserving (CPTP) channel
+  #{\Phi : \grip/bh(H) \to \grip/bh(K)}:
+  \grip/fig{
+    \let\w/a{\grip/qwire{wa}{\widehat{H}}}
+    \let\w/b{\grip/qdiscard{\grip/qwire{wb}{\widehat{H}}}{2}}
+    \let\w/c{\grip/qwire/bot{\grip/qwire{wc}{\widehat{H}}}{\widehat{K}}}
+    \let\b/f{\grip/purebox{bf}{wc}{wc}{1}{\widehat{f}}}
+    \let\w/d{\grip/qwire/bot{\grip/qwire{wd}{\widehat{H}}}{\widehat{K}}}
+    \let\b/p{\grip/cptp{bp}{wd}{wd}{1}{\Phi}}
+    \let\fr/el{\grip/frame/rows{2}{\w/a#draw\w/b#draw\w/c#draw\b/f#draw\w/d#draw\b/p#draw}}
+    \fr/el#draw
+  }}
+
+  \li{\strong{Q1 (causality / trace preservation).} Discarding the output of a
+  CPTP channel #{\Phi} equals discarding its input
+  (#{\grip/tr_K \circ \Phi = \grip/tr_H}, equivalently unitality
+  #{\Phi^*(\grip/id_K) = \grip/id_H} of the Hilbert-Schmidt adjoint; proved in
+  \ref{grip-008G} (3)):
+  \grip/fig{
+    \let\w/l{\grip/qdiscard{\grip/qwire{wl}{\widehat{H}}}{2}}
+    \let\b/p{\grip/cptp{bp}{wl}{wl}{1}{\Phi}}
+    \let\w/r{\grip/qdiscard{\grip/qwire{wr}{\widehat{H}}}{2}}
+    \let\fr/lhs{\grip/frame/rows{2}{\w/l#draw\b/p#draw}}
+    \let\st/q1{\grip/rewrite{\fr/lhs}{Q1}{}{bp,wl}{\w/r#draw}}
+    \st/q1#draw
+  }}
+
+  \li{\strong{Q2 (Stinespring dilation and Choi duality).} Every CPTP channel
+  #{\Phi : \grip/bh(H) \to \grip/bh(K)} factors as a pure isometric conjugation
+  #{\widehat{V}} (#{V : H \to K \otimes E}, #{V^{\dagger} V = \grip/id_H})
+  followed by discarding an ancilla wire #{\widehat{E}} (\ref{grip-008G} (1)
+  and (3)):
+  \grip/fig{
+    \let\w/l{\grip/qwire/bot{\grip/qwire{wl}{\widehat{H}}}{\widehat{K}}}
+    \let\b/p{\grip/cptp{bp}{wl}{wl}{1.5}{\Phi}}
+    \let\w/k{\grip/qwire/bot{\grip/qwire{wk}{\widehat{H}}}{\widehat{K}}}
+    \let\w/e{\grip/qwire/bot{\grip/qdiscard{\grip/qwire/span{\grip/qwire{we}{\widehat{E}}}{1}{2.3}}{2.3}}{\widehat{E}}}
+    \let\b/v{\grip/purebox{bv}{wk}{we}{1}{\widehat{V}}}
+    \let\fr/lhs{\grip/frame/rows{2}{\w/l#draw\b/p#draw}}
+    \let\st/q2{\grip/rewrite{\fr/lhs}{Q2}{}{bp}{\w/k#draw\w/e#draw\b/v#draw}}
+    \st/q2#draw
+  }
+  \p{Equivalently, bending one half of the unnormalized maximally entangled
+  state #{|\Omega\rangle = \sum_{a=1}^{d} |e_a\rangle \otimes |e_a\rangle}
+  through #{\Phi} yields the positive Choi operator
+  #{C_{\Phi} = (\Phi \otimes \grip/id_{\grip/bh(H)})(|\Omega\rangle\langle\Omega|) \ge 0}
+  in #{\grip/bh(K \otimes H)} with #{\grip/tr_K(C_{\Phi}) = \grip/id_H}
+  (\ref{grip-008G} (1)-(3)):}
+  \grip/fig{
+    \let\w/k{\grip/qwire/bot{\grip/qwire/span{\grip/qwire{wk}{\widehat{K}}}{1.1}{}}{\widehat{K}}}
+    \let\w/h{\grip/qwire/bot{\grip/qwire/span{\grip/qwire{wh}{\widehat{H}}}{1.1}{}}{\widehat{H}}}
+    \let\c/o{\grip/qcap{co}{wk}{wh}{0.6}{\Omega}}
+    \let\b/p{\grip/cptp{bp}{wk}{wk}{1.9}{\Phi}}
+    \let\fr/choi{\grip/frame/rows{2}{\w/k#draw\w/h#draw\c/o#draw\b/p#draw}}
+    \fr/choi#draw
+  }}
+
+  \li{\strong{Q3 (Kadison-Schwarz inequality and contractivity).} Unlike the
+  diagrammatic equalities Q1 and Q2, rule Q3 is an operator inequality and norm
+  bound proved directly from Stinespring dilation (\ref{grip-008H}): for every
+  unital CP map #{\Psi = \Phi^* : \grip/bh(K) \to \grip/bh(H)} and every
+  #{A \in \grip/bh(K)},
+  ##{
+    \Psi(A^{\dagger} A) \ge \Psi(A)^{\dagger} \Psi(A),
+    \qquad
+    \|\Psi(A)\| \le \|A\|,
+  }
+  and dually every CPTP channel #{\Phi} contracts the trace norm:
+  ##{
+    \|\Phi(X)\|_1 \le \|X\|_1
+    \qquad
+    (X \in \grip/bh(H)).
+  }}
+}

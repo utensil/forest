@@ -207,6 +207,40 @@
   }
 }
 
+\def\grip/qwire/new{
+  \patch{\grip/item/new}[self]{
+    [kind]{qwire}
+    [botlabel]{}
+    [discard]{}
+    [start]{}
+    [end]{}
+    [skip]{}
+    [more]{, botlabel={\self#botlabel}, discard=\self#discard, start=\self#start, end=\self#end, skip={\self#skip}}
+  }
+}
+
+\def\grip/qbox/new{
+  \patch{\grip/item/new}[self]{
+    [kind]{qbox}
+    [from]{}
+    [to]{}
+    [row]{1}
+    [role]{cptp}
+    [more]{, from=\self#from, to=\self#to, row=\self#row, role=\self#role}
+  }
+}
+
+\def\grip/qbend/new{
+  \patch{\grip/item/new}[self]{
+    [kind]{qbend}
+    [from]{}
+    [to]{}
+    [row]{1}
+    [role]{cup}
+    [more]{, from=\self#from, to=\self#to, row=\self#row, role=\self#role}
+  }
+}
+
 \def\grip/frame/new{
   \object[self]{
     [rows]{2}
@@ -350,6 +384,31 @@
 }
 \def\grip/treesep[id][level][col][label][parent]{
   \patch{\grip/treenode/new}{[id]{\id}[level]{\level}[col]{\col}[label]{\label}[parent]{\parent}[role]{sep}}
+}
+\def\grip/qwire[id][label]{
+  \patch{\grip/qwire/new}{[id]{\id}[label]{\label}}
+}
+\def\grip/qwire/bot[wire][botlabel]{\patch{\wire}{[botlabel]{\botlabel}}}
+\def\grip/qwire/span[wire][start][end]{\patch{\wire}{[start]{\start}[end]{\end}}}
+\def\grip/qwire/skip[wire][skip]{\patch{\wire}{[skip]{\skip}}}
+\def\grip/qdiscard[wire][row]{\patch{\wire}{[discard]{\row}}}
+\def\grip/cptp[id][from][to][row][label]{
+  \patch{\grip/qbox/new}{[id]{\id}[from]{\from}[to]{\to}[row]{\row}[label]{\label}[role]{cptp}}
+}
+\def\grip/purebox[id][from][to][row][label]{
+  \patch{\grip/qbox/new}{[id]{\id}[from]{\from}[to]{\to}[row]{\row}[label]{\label}[role]{pure}}
+}
+\def\grip/condbox[id][from][to][row][label]{
+  \patch{\grip/qbox/new}{[id]{\id}[from]{\from}[to]{\to}[row]{\row}[label]{\label}[role]{cond}}
+}
+\def\grip/modbead[id][wire][row][label]{
+  \patch{\grip/qbox/new}{[id]{\id}[from]{\wire}[row]{\row}[label]{\label}[role]{mod}}
+}
+\def\grip/qcup[id][from][to][row][label]{
+  \patch{\grip/qbend/new}{[id]{\id}[from]{\from}[to]{\to}[row]{\row}[label]{\label}[role]{cup}}
+}
+\def\grip/qcap[id][from][to][row][label]{
+  \patch{\grip/qbend/new}{[id]{\id}[from]{\from}[to]{\to}[row]{\row}[label]{\label}[role]{cap}}
 }
 \def\grip/frame[items]{\patch{\grip/frame/new}{[items]{\items}}}
 \def\grip/frame/rows[rows][items]{\patch{\grip/frame/new}{[rows]{\rows}[items]{\items}}}

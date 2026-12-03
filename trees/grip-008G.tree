@@ -1,0 +1,251 @@
+\import{grip-macros}
+\meta{agent-authored}{true}
+\tag{math}
+\tag{grip}
+\taxon{Proposition}
+\title{Completely positive maps, Stinespring dilation, and Choi duality}
+\date{2026-12-03}
+
+\p{\strong{Setting:} Complex finite-dimensional Hilbert spaces #{H} and #{K}
+with #{d = \dim_{\mathbb{C}} H}, fixed orthonormal basis
+#{\{|e_a\rangle\}_{a=1}^{d}} of #{H}, and unnormalized maximally entangled
+vector}
+
+##{
+  |\Omega\rangle = \sum_{a=1}^{d} |e_a\rangle \otimes |e_a\rangle \in H \otimes H.
+}
+
+\p{Equip #{\grip/bh(H)} and #{\grip/bh(K)} with the Hilbert-Schmidt inner
+product #{\langle X, Y \rangle_{\grip/hs} = \grip/tr(X^{\dagger} Y)}. For any
+linear map #{\Phi : \grip/bh(H) \to \grip/bh(K)}, its Hilbert-Schmidt adjoint
+#{\Phi^* : \grip/bh(K) \to \grip/bh(H)} is defined by}
+
+##{
+  \grip/tr_H\bigl(\Phi^*(X)^{\dagger} \rho\bigr)
+  = \grip/tr_K\bigl(X^{\dagger} \Phi(\rho)\bigr),
+}
+
+\p{and its unnormalized Choi operator #{C_{\Phi} \in \grip/bh(K \otimes H)} is}
+
+##{
+  C_{\Phi}
+  := (\Phi \otimes \grip/id_{\grip/bh(H)})(|\Omega\rangle\langle\Omega|)
+  = \sum_{a,b=1}^{d} \Phi(|e_a\rangle\langle e_b|) \otimes |e_a\rangle\langle e_b|.
+}
+
+\p{Then:}
+
+\ol{
+  \li{\strong{Four-way complete-positivity equivalence (Q2).} The following are
+  equivalent:
+  \ol{
+    \li{#{\Phi} is completely positive: for every #{n \ge 1},
+    #{\Phi \otimes \grip/id_{\grip/bh(\mathbb{C}^n)}} maps positive operators
+    to positive operators;}
+    \li{#{C_{\Phi} \ge 0} in #{\grip/bh(K \otimes H)};}
+    \li{#{\Phi} admits a Kraus decomposition with #{K_j : H \to K} and
+    #{r \le d \dim K}:
+    ##{
+      \Phi(\rho) = \sum_{j=1}^{r} K_j \rho K_j^{\dagger};
+    }}
+    \li{#{\Phi} admits a Stinespring dilation for a finite-dimensional complex
+    Hilbert space #{E} and a linear map #{V : H \to K \otimes E}:
+    ##{
+      \Phi(\rho) = \grip/tr_E(V \rho V^{\dagger}).
+    }}
+  }}
+
+  \li{\strong{Inverse Choi recovery and basis independence.} For every linear
+  map #{\Phi : \grip/bh(H) \to \grip/bh(K)} and every #{\rho \in \grip/bh(H)},
+  ##{
+    \Phi(\rho) = \grip/tr_H\bigl(C_{\Phi}\,(\grip/id_K \otimes \rho^T)\bigr),
+    \qquad
+    \grip/tr_K(C_{\Phi}) = \bigl(\Phi^*(\grip/id_K)^{\dagger}\bigr)^T,
+  }
+  where transposition #{(\cdot)^T} is taken in the basis #{\{|e_a\rangle\}}.
+  When #{\Phi} preserves Hermiticity (in particular, when #{\Phi} is CP),
+  #{\Phi^*(\grip/id_K)} is self-adjoint and
+  #{\grip/tr_K(C_{\Phi}) = \Phi^*(\grip/id_K)^T}. Passing to another
+  orthonormal basis #{\{U|e_a\rangle\}} conjugates #{C_{\Phi}} by the unitary
+  #{\grip/id_K \otimes (U U^T)}, so positivity, spectrum, and trace
+  preservation are basis-independent (canonically,
+  #{C_{\Phi} \in \grip/bh(K \otimes H^*)}).}
+
+  \li{\strong{Five-way trace-preservation equivalence (Q1, Q2).} When #{\Phi}
+  is completely positive with Kraus operators #{\{K_j\}_{j=1}^{r}} and
+  Stinespring map #{V : H \to K \otimes E}, its adjoint is
+  ##{
+    \Phi^*(X)
+    = \sum_{j=1}^{r} K_j^{\dagger} X K_j
+    = V^{\dagger}(X \otimes \grip/id_E) V,
+  }
+  and the following are equivalent:
+  \ol{
+    \li{#{\Phi} is trace-preserving (#{\grip/tr_K \circ \Phi = \grip/tr_H});}
+    \li{#{\Phi^*} is unital (#{\Phi^*(\grip/id_K) = \grip/id_H});}
+    \li{#{\sum_{j=1}^{r} K_j^{\dagger} K_j = \grip/id_H};}
+    \li{#{V} is an isometry (#{V^{\dagger} V = \grip/id_H});}
+    \li{#{\grip/tr_K(C_{\Phi}) = \grip/id_H}.}
+  }}
+}
+
+\proof{
+  \p{For (1), we prove the cycle (a) #{\Rightarrow} (b) #{\Rightarrow} (c)
+  #{\Rightarrow} (d) #{\Rightarrow} (a). Assume (a). Because
+  #{|\Omega\rangle\langle\Omega| \ge 0} in #{\grip/bh(H \otimes H)} and
+  #{H \cong \mathbb{C}^d}, applying #{d}-positivity of #{\Phi} directly yields
+  #{C_{\Phi} \ge 0}, proving (b).}
+
+  \p{Assume (b). By the spectral theorem on #{K \otimes H}, write
+  #{C_{\Phi} = \sum_{j=1}^{r} |v_j\rangle\langle v_j|} where
+  #{r = \operatorname{rank} C_{\Phi} \le d \dim K} and each
+  #{|v_j\rangle \in K \otimes H} absorbs the square root of its positive
+  eigenvalue. For each #{j}, define #{K_j : H \to K} on the orthonormal basis
+  by}
+
+  ##{
+    K_j |e_a\rangle := (\grip/id_K \otimes \langle e_a|)|v_j\rangle,
+    \qquad
+    |v_j\rangle = \sum_{a=1}^{d} (K_j |e_a\rangle) \otimes |e_a\rangle.
+  }
+
+  \p{Expanding #{C_{\Phi}} in this basis yields}
+
+  ##{
+    C_{\Phi}
+    = \sum_{j=1}^{r} \sum_{a,b=1}^{d} K_j |e_a\rangle\langle e_b| K_j^{\dagger}
+      \otimes |e_a\rangle\langle e_b|.
+  }
+
+  \p{Equating the coefficient of #{|e_a\rangle\langle e_b|} on the second
+  factor gives}
+
+  ##{
+    \Phi(|e_a\rangle\langle e_b|)
+    = \sum_{j=1}^{r} K_j |e_a\rangle\langle e_b| K_j^{\dagger}
+  }
+
+  \p{for all #{a, b}, and linearity yields (c).}
+
+  \p{Assume (c). Set #{E = \mathbb{C}^r} with orthonormal basis
+  #{\{|j\rangle\}_{j=1}^{r}} and define #{V : H \to K \otimes E} by}
+
+  ##{
+    V |\psi\rangle := \sum_{j=1}^{r} (K_j |\psi\rangle) \otimes |j\rangle.
+  }
+
+  \p{For every #{\rho \in \grip/bh(H)}, taking the partial trace over #{E} gives}
+
+  ##{
+    \grip/tr_E(V \rho V^{\dagger})
+    = \grip/tr_E\left(\sum_{j,l=1}^{r} K_j \rho K_l^{\dagger} \otimes |j\rangle\langle l|\right)
+    = \sum_{j=1}^{r} K_j \rho K_j^{\dagger}
+    = \Phi(\rho),
+  }
+
+  \p{proving (d).}
+
+  \p{Assume (d). Choose an orthonormal basis #{\{|j\rangle\}_{j=1}^{r}} of
+  #{E} and set #{K_j := (\grip/id_K \otimes \langle j|) V : H \to K}, so
+  #{\Phi(\rho) = \sum_{j=1}^{r} K_j \rho K_j^{\dagger}}. For any #{n \ge 1}
+  and any positive #{X = A^{\dagger} A} in #{\grip/bh(H \otimes \mathbb{C}^n)},}
+
+  ##{
+    (\Phi \otimes \grip/id_{\grip/bh(\mathbb{C}^n)})(A^{\dagger} A)
+    = \sum_{j=1}^{r} \bigl((K_j \otimes \grip/id_{\mathbb{C}^n}) A^{\dagger}\bigr)
+      \bigl((K_j \otimes \grip/id_{\mathbb{C}^n}) A^{\dagger}\bigr)^{\dagger}
+    \ge 0,
+  }
+
+  \p{since each summand has the form #{B_j B_j^{\dagger} \ge 0}. This proves
+  (a) and completes (1).}
+
+  \p{For (2), compute directly from the definition of #{C_{\Phi}} using
+  #{\grip/tr_H(|e_a\rangle\langle e_b| \rho^T) = \langle e_a|\rho|e_b\rangle}:}
+
+  ##{
+    \grip/tr_H\bigl(C_{\Phi}\,(\grip/id_K \otimes \rho^T)\bigr)
+    = \sum_{a,b=1}^{d} \Phi(|e_a\rangle\langle e_b|)\,\langle e_a|\rho|e_b\rangle
+    = \Phi(\rho).
+  }
+
+  \p{For the partial trace over #{K}, setting #{X = \grip/id_K} in the adjoint
+  definition gives}
+
+  ##{
+    \grip/tr_K\bigl(\Phi(|e_a\rangle\langle e_b|)\bigr)
+    = \grip/tr_H\bigl(\Phi^*(\grip/id_K)^{\dagger} |e_a\rangle\langle e_b|\bigr)
+    = \langle e_b|\Phi^*(\grip/id_K)^{\dagger}|e_a\rangle,
+  }
+
+  \p{and summing over #{a, b} yields}
+
+  ##{
+    \grip/tr_K(C_{\Phi})
+    = \sum_{a,b=1}^{d} \langle e_b|\Phi^*(\grip/id_K)^{\dagger}|e_a\rangle\,|e_a\rangle\langle e_b|
+    = \bigl(\Phi^*(\grip/id_K)^{\dagger}\bigr)^T.
+  }
+
+  \p{If #{\Phi} preserves Hermiticity, then every self-adjoint #{\rho} satisfies}
+
+  ##{
+    \grip/tr_H\bigl(\Phi^*(\grip/id_K)^{\dagger} \rho\bigr)
+    = \grip/tr_K(\Phi(\rho))
+    = \overline{\grip/tr_K(\Phi(\rho))}
+    = \grip/tr_H\bigl(\Phi^*(\grip/id_K)\rho\bigr),
+  }
+
+  \p{so #{\Phi^*(\grip/id_K)} is self-adjoint and
+  #{\grip/tr_K(C_{\Phi}) = \Phi^*(\grip/id_K)^T}. Under an orthonormal basis
+  change #{|f_a\rangle = U |e_a\rangle} on #{H}, the transpose trick gives}
+
+  ##{
+    |\Omega_f\rangle
+    = (U \otimes U)|\Omega\rangle
+    = (\grip/id_H \otimes U U^T)|\Omega\rangle.
+  }
+
+  \p{Because #{W := U U^T} is unitary, the Choi operator transforms by unitary
+  conjugation:}
+
+  ##{
+    C_{\Phi}^{(f)}
+    = (\grip/id_K \otimes W)\,C_{\Phi}\,(\grip/id_K \otimes W^{\dagger}).
+  }
+
+  \p{For (3), cyclicity of the trace yields for all #{X \in \grip/bh(K)} and
+  #{\rho \in \grip/bh(H)}:}
+
+  ##{
+    \grip/tr_K(X^{\dagger} \Phi(\rho))
+    = \sum_{j=1}^{r} \grip/tr_K(X^{\dagger} K_j \rho K_j^{\dagger})
+    = \grip/tr_H\left(\left(\sum_{j=1}^{r} K_j^{\dagger} X K_j\right)^{\dagger} \rho\right),
+  }
+
+  \p{giving #{\Phi^*(X) = \sum_{j=1}^{r} K_j^{\dagger} X K_j}. Similarly, for
+  any Stinespring dilation #{V : H \to K \otimes E} of #{\Phi}, the partial
+  trace over #{E} satisfies}
+
+  ##{
+    \grip/tr_K\bigl(X^{\dagger} \grip/tr_E(V \rho V^{\dagger})\bigr)
+    = \grip/tr_{K \otimes E}\bigl((X^{\dagger} \otimes \grip/id_E) V \rho V^{\dagger}\bigr)
+    = \grip/tr_H\bigl((V^{\dagger}(X \otimes \grip/id_E) V)^{\dagger} \rho\bigr),
+  }
+
+  \p{so #{\Phi^*(X) = V^{\dagger}(X \otimes \grip/id_E) V}. At #{X = \grip/id_K},}
+
+  ##{
+    \Phi^*(\grip/id_K)
+    = \sum_{j=1}^{r} K_j^{\dagger} K_j
+    = V^{\dagger} V,
+  }
+
+  \p{which establishes the equivalence of (b), (c), and (d).}
+
+  \p{Finally, (a) holds if and only if
+  #{\grip/tr_H(\Phi^*(\grip/id_K)^{\dagger} \rho) = \grip/tr_H(\grip/id_H^{\dagger} \rho)}
+  for all #{\rho}, which is equivalent to (b) by nondegeneracy of the
+  Hilbert-Schmidt inner product. Since #{\grip/id_H^T = \grip/id_H} and
+  #{\grip/tr_K(C_{\Phi}) = \Phi^*(\grip/id_K)^T} by (2), (b) is also
+  equivalent to (e).}
+}

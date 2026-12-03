@@ -1,0 +1,118 @@
+\import{grip-macros}
+\meta{agent-authored}{true}
+\tag{math}
+\tag{grip}
+\taxon{Proposition}
+\title{Kadison-Schwarz inequality and Stinespring contractivity}
+\date{2026-12-03}
+
+\p{\strong{Setting:} Complex finite-dimensional Hilbert spaces #{H} and #{K}.
+Denote by #{\|A\| = \sup_{\|\psi\| = 1} \|A|\psi\rangle\|} the operator norm
+and by #{\|X\|_1 = \grip/tr\sqrt{X^{\dagger} X}} the trace norm.}
+
+\p{Let #{\Psi : \grip/bh(K) \to \grip/bh(H)} be a unital completely positive
+map and let #{\Phi : \grip/bh(H) \to \grip/bh(K)} be a completely positive
+trace-preserving (CPTP) channel. Then rule Q3 holds:}
+
+\ol{
+  \li{\strong{Kadison-Schwarz inequality.} For every #{A \in \grip/bh(K)},
+  ##{
+    \Psi(A^{\dagger} A) \ge \Psi(A)^{\dagger} \Psi(A).
+  }}
+
+  \li{\strong{Operator-norm contractivity.} For every #{A \in \grip/bh(K)},
+  ##{
+    \|\Psi(A)\| \le \|A\|.
+  }}
+
+  \li{\strong{Trace-norm contractivity.} For every #{X \in \grip/bh(H)},
+  ##{
+    \|\Phi(X)\|_1 \le \|X\|_1.
+  }}
+}
+
+\proof{
+  \p{For (1), let #{\Phi_0 := \Psi^* : \grip/bh(H) \to \grip/bh(K)} be the
+  Hilbert-Schmidt adjoint of #{\Psi}. Because #{\Psi} is completely positive
+  and unital, #{\Phi_0} is completely positive (its Kraus operators are the
+  adjoints of those of #{\Psi}) and trace-preserving:}
+
+  ##{
+    \grip/tr_K(\Phi_0(\rho))
+    = \grip/tr_H\bigl(\Psi(\grip/id_K)^{\dagger} \rho\bigr)
+    = \grip/tr_H(\rho).
+  }
+
+  \p{By \ref{grip-008G} (1) and (3), there exist a finite-dimensional Hilbert
+  space #{E} and an isometry #{V : H \to K \otimes E} (#{V^{\dagger} V = \grip/id_H})
+  such that #{\Psi(A) = V^{\dagger}(A \otimes \grip/id_E) V} for all
+  #{A \in \grip/bh(K)}.}
+
+  \p{The operator #{P := V V^{\dagger}} on #{K \otimes E} satisfies
+  #{P^{\dagger} = P} and #{P^2 = V (V^{\dagger} V) V^{\dagger} = P}. Thus
+  #{\grip/id_{K \otimes E} - P} is an orthogonal projection, hence positive:
+  #{\grip/id_{K \otimes E} - V V^{\dagger} \ge 0}. Factoring directly gives}
+
+  ##{
+    \begin{aligned}
+      \Psi(A^{\dagger} A) - \Psi(A)^{\dagger} \Psi(A)
+      &= V^{\dagger}(A^{\dagger} A \otimes \grip/id_E) V
+         - V^{\dagger}(A^{\dagger} \otimes \grip/id_E) V V^{\dagger} (A \otimes \grip/id_E) V \\
+      &= V^{\dagger}(A^{\dagger} \otimes \grip/id_E)
+         (\grip/id_{K \otimes E} - V V^{\dagger})
+         (A \otimes \grip/id_E) V
+      \ge 0,
+    \end{aligned}
+  }
+
+  \p{because #{B^{\dagger} Q B \ge 0} whenever #{Q \ge 0}. This proves (1).}
+
+  \p{For (2), we have #{A^{\dagger} A \le \|A\|^2 \grip/id_K}. Since #{\Psi}
+  is positive and unital, #{\Psi(A^{\dagger} A) \le \|A\|^2 \grip/id_H}.
+  Combining this with (1), every vector #{|\psi\rangle \in H} satisfies}
+
+  ##{
+    \|\Psi(A)|\psi\rangle\|^2
+    = \langle\psi|\Psi(A)^{\dagger} \Psi(A)|\psi\rangle
+    \le \langle\psi|\Psi(A^{\dagger} A)|\psi\rangle
+    \le \|A\|^2 \|\psi\|^2.
+  }
+
+  \p{Taking square roots and the supremum over unit vectors yields
+  #{\|\Psi(A)\| \le \|A\|}.}
+
+  \p{For (3), we first verify trace-norm duality:}
+
+  ##{
+    \|Y\|_1 = \sup_{\|B\| \le 1} |\grip/tr(B^{\dagger} Y)|.
+  }
+
+  \p{Write the polar decomposition #{Y = U |Y|} on a finite-dimensional Hilbert
+  space with #{U} unitary, and diagonalize #{|Y|} in an orthonormal eigenbasis
+  #{\{|w_j\rangle\}} with singular values #{s_j \ge 0}. Then any #{B} with
+  #{\|B\| \le 1} satisfies}
+
+  ##{
+    |\grip/tr(B^{\dagger} Y)|
+    = \left|\sum_{j} s_j \langle w_j| B^{\dagger} U |w_j\rangle\right|
+    \le \sum_{j} s_j
+    = \|Y\|_1,
+  }
+
+  \p{with equality attained at #{B = U}.}
+
+  \p{Now let #{\Phi : \grip/bh(H) \to \grip/bh(K)} be CPTP. By \ref{grip-008G}
+  (3), its adjoint #{\Phi^* : \grip/bh(K) \to \grip/bh(H)} is unital and
+  completely positive, so #{\|\Phi^*(B)\| \le \|B\| \le 1} for every #{B} with
+  #{\|B\| \le 1} by (2). Therefore,}
+
+  ##{
+    |\grip/tr_K(B^{\dagger} \Phi(X))|
+    = |\grip/tr_H(\Phi^*(B)^{\dagger} X)|
+    \le \|\Phi^*(B)\|\,\|X\|_1
+    \le \|X\|_1.
+  }
+
+  \p{Taking the supremum over all #{B \in \grip/bh(K)} with #{\|B\| \le 1}
+  gives #{\|\Phi(X)\|_1 \le \|X\|_1}.}
+}
