@@ -31,6 +31,12 @@
 %                    parity=even|odd, arrow=none|lr|rl, label=<math>}};
 %   \pic{grip treelvl={id=<id>, level=<n>, label=<text>}};
 %   \pic{grip treenode={id=<id>, level=<n>, col=<x>, label=<math>, parent=<id>, role=node|sep}};
+%   \pic{grip qwire={id=<id>, label=<math>, botlabel=<math>, discard=<row>,
+%                    start=<row>, end=<row>, skip={<r1>,...}}};
+%   \pic{grip qbox={id=<id>, from=<wire id>, to=<wire id>, row=<n>,
+%                   role=cptp|pure|cond|mod, label=<math>}};
+%   \pic{grip qbend={id=<id>, from=<wire id>, to=<wire id>, row=<n>,
+%                    role=cup|cap, label=<math>}};
 %   \begin{gripstep} ... \end{gripstep}
 %   \gripeq{<rule>}{<scalar>}
 %   \gripswap{<row 1>}{<row 2>}{<product 1>}{<product 2>}
@@ -95,6 +101,12 @@
   grip treesep/.style={draw, dashed, fill=black!6, rounded corners=2pt, minimum width=6.6mm, minimum height=4.6mm, inner sep=2pt, font=\scriptsize},
   grip treelvl/.style={font=\scriptsize\itshape, text=black!65, anchor=east},
   grip treeedge/.style={line width=0.7pt, draw=black!75},
+  grip qwire/.style={line width=0.75pt, double, double distance=1.2pt},
+  grip qbox cptp/.style={draw, double, double distance=0.9pt, fill=white, rounded corners=2pt, minimum height=5.8mm, inner sep=2.2pt},
+  grip qbox pure/.style={draw, line width=0.8pt, fill=white, rounded corners=1pt, minimum height=5.8mm, inner sep=2pt},
+  grip qbox cond/.style={draw, double, double distance=0.9pt, fill=black!10, rounded corners=2pt, minimum height=5.8mm, inner sep=2.2pt},
+  grip qbox mod/.style={draw, line width=0.75pt, fill=black!12, rounded corners=3.5pt, minimum width=5.6mm, minimum height=4.4mm, inner sep=1.5pt, font=\scriptsize},
+  grip qbadge/.style={draw=black, line width=0.55pt, fill=white, rounded corners=2.5pt, inner sep=1.2pt, font=\scriptsize},
 }
 
 % ---- keys: the contract. Unknown keys are errors, so no raw TikZ can enter ----
@@ -106,7 +118,7 @@
     id/.initial=, label/.initial=, botlabel/.initial=,
     parity/.initial=even, botparity/.initial=, splitrow/.initial=,
     rparity/.initial=even,
-    close/.initial=, closeproj/.initial=, start/.initial=, end/.initial=, skip/.initial=,
+    close/.initial=, closeproj/.initial=, discard/.initial=, start/.initial=, end/.initial=, skip/.initial=,
     from/.initial=, to/.initial=, row/.initial=1,
     style/.initial=copy, dir/.initial=dot, role/.initial=intertwiner,
     fscup/.initial=none, param/.initial=,
@@ -539,6 +551,133 @@
     \edef\grip@par{\grip@k{parent}}%
     \ifx\grip@par\@empty\else
       \draw[grip treeedge] (\grip@par.south) -- (\grip@k{id}.north);
+    \fi
+  }},
+  pics/grip qwire/.style={code={%
+    \pgfkeys{/grip/item/.cd, id=, label=, botlabel=, discard=, start=, end=, skip=, #1}%
+    \global\advance\grip@ncols by 1
+    \edef\grip@id{\grip@k{id}}%
+    \pgfmathsetmacro\grip@x{\the\grip@ncols*\grip@g{dx}}%
+    \edef\grip@start{\grip@k{start}}%
+    \edef\grip@end{\grip@k{end}}%
+    \edef\grip@disc{\grip@k{discard}}%
+    \edef\grip@skip{\grip@k{skip}}%
+    \ifx\grip@start\@empty
+      \pgfmathsetmacro\grip@yt{0}%
+    \else
+      \pgfmathsetmacro\grip@yt{-\grip@start*\grip@g{row}}%
+    \fi
+    \ifx\grip@disc\@empty
+      \ifx\grip@end\@empty
+        \pgfmathsetmacro\grip@yb{\grip@bottom}%
+      \else
+        \pgfmathsetmacro\grip@yb{-\grip@end*\grip@g{row}}%
+      \fi
+    \else
+      \pgfmathsetmacro\grip@yb{-\grip@disc*\grip@g{row}}%
+    \fi
+    \coordinate (\grip@id/top) at (\grip@x,0);
+    \coordinate (\grip@id/bot) at (\grip@x,\grip@yb);
+    \ifx\grip@skip\@empty
+      \grip@drawseg{\grip@x}{\grip@yt}{\grip@yb}{qwire}%
+    \else
+      \edef\grip@ycur{\grip@yt}%
+      \@for\grip@sr:=\grip@skip\do{%
+        \ifx\grip@sr\@empty\else
+          \pgfmathsetmacro\grip@yhi{-(\grip@sr-0.5)*\grip@g{row}}%
+          \pgfmathsetmacro\grip@ylo{-(\grip@sr+0.5)*\grip@g{row}}%
+          \grip@drawseg{\grip@x}{\grip@ycur}{\grip@yhi}{qwire}%
+          \edef\grip@ycur{\grip@ylo}%
+        \fi}%
+      \grip@drawseg{\grip@x}{\grip@ycur}{\grip@yb}{qwire}%
+    \fi
+    \ifx\grip@start\@empty
+      \grip@label{\grip@id/top}{south}{0,\grip@g{gap}}{\grip@k{label}}%
+    \fi
+    \ifx\grip@disc\@empty
+      \ifx\grip@end\@empty
+        \pgfkeysgetvalue{/grip/item/botlabel}{\grip@bl}%
+        \ifx\grip@bl\@empty
+          \grip@label{\grip@id/bot}{north}{0,-\grip@g{gap}}{\grip@k{label}}%
+        \else
+          \grip@label{\grip@id/bot}{north}{0,-\grip@g{gap}}{\grip@k{botlabel}}%
+        \fi
+      \fi
+    \else
+      \pgfmathsetmacro\grip@xla{\grip@x-0.20}
+      \pgfmathsetmacro\grip@xra{\grip@x+0.20}
+      \pgfmathsetmacro\grip@xlb{\grip@x-0.13}
+      \pgfmathsetmacro\grip@xrb{\grip@x+0.13}
+      \pgfmathsetmacro\grip@xlc{\grip@x-0.06}
+      \pgfmathsetmacro\grip@xrc{\grip@x+0.06}
+      \pgfmathsetmacro\grip@yba{\grip@yb-0.08}
+      \pgfmathsetmacro\grip@ybb{\grip@yb-0.16}
+      \draw[line width=0.85pt] (\grip@xla,\grip@yb) -- (\grip@xra,\grip@yb);
+      \draw[line width=0.85pt] (\grip@xlb,\grip@yba) -- (\grip@xrb,\grip@yba);
+      \draw[line width=0.85pt] (\grip@xlc,\grip@ybb) -- (\grip@xrc,\grip@ybb);
+      \coordinate (grip@dg1) at (\grip@xla,\grip@yb);
+      \coordinate (grip@dg2) at (\grip@xra,\grip@ybb);
+      \node[inner sep=0pt, fit=(grip@dg1)(grip@dg2)] (\grip@id/cap) {};
+      \pgfkeysgetvalue{/grip/item/botlabel}{\grip@bl}%
+      \ifx\grip@bl\@empty\else
+        \grip@label{\grip@id/cap.south}{north}{0,-\grip@g{gap}}{\grip@k{botlabel}}%
+      \fi
+      \coordinate (\grip@id/seg) at (\grip@x,{-(\grip@disc-0.55)*\grip@g{row}});
+      \expandafter\grip@mark@closed\expandafter{\grip@id}%
+    \fi
+  }},
+  pics/grip qbox/.style={code={%
+    \pgfkeys{/grip/item/.cd, id=, label=, from=, to=, row=1, role=cptp, #1}%
+    \edef\grip@role{\grip@k{role}}%
+    \edef\grip@to{\grip@k{to}}%
+    \def\grip@r@pure{pure}\def\grip@r@cond{cond}\def\grip@r@mod{mod}%
+    \ifx\grip@role\grip@r@pure\def\grip@qstyle{grip qbox pure}%
+    \else\ifx\grip@role\grip@r@cond\def\grip@qstyle{grip qbox cond}%
+    \else\ifx\grip@role\grip@r@mod\def\grip@qstyle{grip qbox mod}%
+    \else\def\grip@qstyle{grip qbox cptp}\fi\fi\fi
+    \ifx\grip@to\@empty
+      \path let \p1=(\grip@k{from}/top) in
+        node[\grip@qstyle] (\grip@k{id}) at (\x1,{-\grip@k{row}*\grip@g{row} cm}) {$\grip@k{label}$};
+    \else
+      \path let \p1=(\grip@k{from}/top), \p2=(\grip@k{to}/top) in
+        node[\grip@qstyle, minimum width={\x2-\x1+0.58cm}] (\grip@k{id})
+          at ({(\x1+\x2)/2},{-\grip@k{row}*\grip@g{row} cm}) {$\grip@k{label}$};
+    \fi
+  }},
+  pics/grip qbend/.style={code={%
+    \pgfkeys{/grip/item/.cd, id=, label=, from=, to=, row=1, role=cup, #1}%
+    \edef\grip@role{\grip@k{role}}%
+    \def\grip@r@cap{cap}%
+    \ifx\grip@role\grip@r@cap
+      \pgfmathsetmacro\grip@yhi{-(\grip@k{row}-0.22)*\grip@g{row}}%
+      \pgfmathsetmacro\grip@ylo{-(\grip@k{row}+0.5)*\grip@g{row}}%
+      \pgfmathsetmacro\grip@ym{(\grip@ylo+3*\grip@yhi)/4}%
+      \path let \p1=(\grip@k{from}/top), \p2=(\grip@k{to}/top) in
+        coordinate (grip@qb1) at (\x1,\grip@ylo cm)
+        coordinate (grip@qb2) at (\x2,\grip@ylo cm)
+        coordinate (grip@qb3) at (\x1,\grip@yhi cm)
+        coordinate (grip@qb4) at (\x2,\grip@yhi cm)
+        coordinate (grip@qbm) at ({(\x1+\x2)/2},\grip@ym cm);
+    \else
+      \pgfmathsetmacro\grip@yhi{-(\grip@k{row}-0.5)*\grip@g{row}}%
+      \pgfmathsetmacro\grip@ylo{-(\grip@k{row}+0.22)*\grip@g{row}}%
+      \pgfmathsetmacro\grip@ym{(\grip@yhi+3*\grip@ylo)/4}%
+      \path let \p1=(\grip@k{from}/top), \p2=(\grip@k{to}/top) in
+        coordinate (grip@qb1) at (\x1,\grip@yhi cm)
+        coordinate (grip@qb2) at (\x2,\grip@yhi cm)
+        coordinate (grip@qb3) at (\x1,\grip@ylo cm)
+        coordinate (grip@qb4) at (\x2,\grip@ylo cm)
+        coordinate (grip@qbm) at ({(\x1+\x2)/2},\grip@ym cm);
+    \fi
+    \global\advance\grip@nwirepaths by 1
+    \draw[grip qwire, name path global=grip-wire-\the\grip@nwirepaths]
+      (grip@qb1) .. controls (grip@qb3) and (grip@qb4) .. (grip@qb2);
+    \pgfkeysgetvalue{/grip/item/label}{\grip@lbl}%
+    \ifx\grip@lbl\@empty
+      \node[inner sep=0pt, fit=(grip@qb1)(grip@qb2)(grip@qb3)(grip@qb4)] (\grip@k{id}) {};
+    \else
+      \node[grip qbadge] (\grip@k{id}/lbl) at (grip@qbm) {$\grip@k{label}$};
+      \node[inner sep=0pt, fit=(grip@qb1)(grip@qb2)(grip@qb3)(grip@qb4)(\grip@k{id}/lbl)] (\grip@k{id}) {};
     \fi
   }},
 }
