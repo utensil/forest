@@ -1,0 +1,73 @@
+\import{ag-macros}
+\meta{agent-authored}{true}
+\tag{ag}
+\tag{math}
+\taxon{Example}
+\title{Étale splitting of the nodal cubic}
+\date{2026-12-03}
+
+\p{Specialize \ref{ag-002E} to the nodal cubic #{C = \Spec k[x,y]/(y^2 - x^2(x + 1))} of \ref{ag-001Y}, where #{g(x) = x + 1} over a field #{k} with #{\operatorname{char}(k) \neq 2}. Here #{g(0) = 1 = 1^2}, and eliminating #{x = u^2 - 1} identifies the étale base ring directly with the Laurent polynomial ring
+##{S = \big(k[x,u]/(u^2 - x - 1)\big)_{2u} \cong k[u, u^{-1}].}
+Geometrically, #{\Spec S = \AA^1_u \setminus \{0\} \to \AA^1_x} is the two-to-one unramified cover #{u \mapsto x = u^2 - 1}, omitting only the ramification point #{u = 0} above #{x = -1}.}
+
+\p{Pulling back #{y^2 = x^2(x + 1)} along #{x = u^2 - 1} yields #{y^2 = u^2(u^2 - 1)^2}, so the base change #{C'} splits into two globally distinct smooth curves in the punctured #{(u, y)}-plane:
+##{B_+: y = +u(u^2 - 1), \qquad B_-: y = -u(u^2 - 1) \qquad (u \neq 0).}
+Above the single node #{(x, y) = (0, 0)}, the two components cross transversely at both preimages #{(u, y) = (+1, 0)} and #{(u, y) = (-1, 0)}, with distinct tangent slopes #{dy/du = \pm 2}. Notice the contrast with a blow-up or normalization: blowing up the node pulls the two branches completely apart into disjoint points, whereas the étale neighborhood keeps the local transverse crossing intact while separating the two branches into distinct irreducible components.}
+
+\tikzfig{\startverb
+\begin{tikzpicture}[>=stealth, font=\small]
+  % Left panel: Zariski-irreducible nodal cubic in (x,y)-plane
+  \begin{scope}[shift={(0,0)}]
+    \draw[->, gray!65] (-1.55,0) -- (1.45,0) node[right, black] {$x$};
+    \draw[->, gray!65] (0,-1.3) -- (0,1.35) node[above, black] {$y$};
+    % Excluded ramification line x = -1
+    \draw[dashed, gray!70] (-1.0,-1.18) -- (-1.0,1.18);
+    \node[left, gray!80!black, font=\scriptsize] at (-1.02,0.95) {$x=-1$};
+    % Nodal cubic parametric: x = t^2 - 1, y = t(t^2 - 1)
+    \draw[very thick, blue!75!black, domain=-1.36:1.36, samples=90]
+      plot ({\x*\x - 1}, {\x*(\x*\x - 1)});
+    \fill[red!75!black] (0,0) circle (2.3pt);
+    \draw[thin, red!65!black] (0.38,0.20) -- (0.07,0.04);
+    \node[right, red!75!black, font=\scriptsize] at (0.38,0.22) {$(0,0)$};
+    \node[above, font=\footnotesize\bfseries] at (0,1.88) {Base curve $C$: $y^2 = x^2(x+1)$};
+    \node[below, font=\scriptsize, align=center] at (0,-1.38) {1 Zariski-irreducible component};
+  \end{scope}
+
+  % Center arrow: 2-to-1 etale map
+  \draw[<-, thick, black!80] (1.95,0.15) -- (3.65,0.15);
+  \node[above, font=\scriptsize, align=center] at (2.8,0.22) {2-to-1 étale\\$x = u^2 - 1$};
+  \node[below, font=\scriptsize, gray!75!black] at (2.8,0.08) {($u \neq 0$)};
+
+  % Right panel: Reducible pullback C' = B_+ \cup B_- in (u,y)-plane
+  \begin{scope}[shift={(6.1,0)}]
+    \draw[->, gray!65] (-1.75,0) -- (1.85,0) node[right, black] {$u$};
+    \draw[->, gray!65] (0,-1.3) -- (0,1.35) node[above, black] {$y$};
+    % Punctured ramification line u = 0
+    \draw[dashed, gray!70] (0,-1.18) -- (0,1.18);
+    % B_+: y = +u(u^2 - 1), split around puncture u = 0
+    \draw[very thick, blue!75!black, domain=-1.34:-0.05, samples=50]
+      plot (\x, {\x*(\x*\x - 1)});
+    \draw[very thick, blue!75!black, domain=0.05:1.34, samples=50]
+      plot (\x, {\x*(\x*\x - 1)});
+    % B_-: y = -u(u^2 - 1), split around puncture u = 0
+    \draw[very thick, teal!75!black, domain=-1.34:-0.05, samples=50]
+      plot (\x, {-\x*(\x*\x - 1)});
+    \draw[very thick, teal!75!black, domain=0.05:1.34, samples=50]
+      plot (\x, {-\x*(\x*\x - 1)});
+    % Open circle at punctured origin (u=0)
+    \fill[white] (0,0) circle (2.6pt);
+    \draw[gray!75!black, thick] (0,0) circle (2.6pt);
+    % Transverse crossings at u = +-1
+    \fill[red!75!black] (-1,0) circle (2.3pt) (1,0) circle (2.3pt);
+    \draw[thin, red!65!black] (-1.0,-0.62) -- (-1.0,-0.08);
+    \draw[thin, red!65!black] (1.0,-0.62) -- (1.0,-0.08);
+    \node[below, red!75!black, font=\scriptsize] at (-1.0,-0.62) {$-1$};
+    \node[below, red!75!black, font=\scriptsize] at (1.0,-0.62) {$+1$};
+    % Component labels
+    \node[right, blue!75!black, font=\scriptsize] at (1.32,1.02) {$B_+$};
+    \node[right, teal!75!black, font=\scriptsize] at (1.32,-1.02) {$B_-$};
+    \node[above, font=\footnotesize\bfseries] at (0,1.88) {Étale pullback $C' = B_+ \cup B_-$};
+    \node[below, font=\scriptsize, align=center] at (0,-1.38) {2 smooth components crossing at $u = \pm 1$};
+  \end{scope}
+\end{tikzpicture}
+\stopverb}
