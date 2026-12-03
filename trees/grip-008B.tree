@@ -1,0 +1,163 @@
+\import{grip-macros}
+\import{grip-0002}
+\meta{agent-authored}{true}
+\tag{math}
+\tag{grip}
+\taxon{Example}
+\title{Derived perturbative quartic blocking on a 4-site cycle}
+\date{2026-12-03}
+
+\p{\strong{Setting:} Real analytic on #{\mathbb{R}^4} with massive Gaussian
+precision #{Q = L_{C_4} + m^2 \grip/id_4} (#{m > 0}) and quartic interaction
+#{V(\phi) = g \sum_{x=0}^3 \phi_x^4} expanded formally to #{O(g^2)}. This
+derivation uses zero new primitives, splitting into two consecutive
+single-family figures in accordance with \ref{grip-005V}.}
+
+\p{\strong{Step 1: Coarse-fluctuation decoupling in Circuits (C7, C2).}
+Partition the 4-cycle #{C_4} into two blocks #{\{0, 1\} \sqcup \{2, 3\}}
+(\ref{grip-004P}) and change variables to block averages #{\Phi_1, \Phi_2} and
+half-differences #{\zeta_1, \zeta_2}:}
+
+##{
+  \phi_0 = \Phi_1 + \zeta_1,
+  \quad
+  \phi_1 = \Phi_1 - \zeta_1,
+  \qquad
+  \phi_2 = \Phi_2 + \zeta_2,
+  \quad
+  \phi_3 = \Phi_2 - \zeta_2.
+}
+
+\p{Because the inter-block edge terms satisfy}
+
+##{
+  \begin{aligned}
+    (\phi_1 - \phi_2)^2 + (\phi_3 - \phi_0)^2
+    &= \bigl((\Phi_1 - \Phi_2) - (\zeta_1 + \zeta_2)\bigr)^2 \\
+    &\quad + \bigl((\Phi_1 - \Phi_2) + (\zeta_1 + \zeta_2)\bigr)^2 \\
+    &= 2(\Phi_1 - \Phi_2)^2 + 2(\zeta_1 + \zeta_2)^2,
+  \end{aligned}
+}
+
+\p{the coarse-fluctuation cross block vanishes identically (#{B = 0}), and the
+Gaussian form splits cleanly as
+#{\langle \phi, Q \phi \rangle = \langle \Phi, Q_{\mathrm{c}} \Phi \rangle + \langle \zeta, C \zeta \rangle}
+with}
+
+##{
+  Q_{\mathrm{c}} = 2 \begin{pmatrix} 1 + m^2 & -1 \\ -1 & 1 + m^2 \end{pmatrix},
+  \qquad
+  C = 2 \begin{pmatrix} 3 + m^2 & 1 \\ 1 & 3 + m^2 \end{pmatrix}.
+}
+
+\p{Each coordinate basis vector in #{\phi = (\Phi_1 \pm \zeta_1, \Phi_2 \pm \zeta_2)}
+has Euclidean norm #{\sqrt{2}}, so the linear change of variables has constant
+Jacobian #{d^4\phi = 4\, d^2\Phi\, d^2\zeta}. Closing #{\zeta} against
+#{d\zeta_1\, d\zeta_2} by rule C2 (\ref{grip-004E} (2)) emits
+#{c_C = 2\pi (\det C)^{-1/2}} (equivalently #{2 c_C} against the induced
+Euclidean measure on the fluctuation subspace), while the constant Jacobian
+drops out of the normalized expectation #{\langle \cdot \rangle_C}:}
+
+\grip/fig{
+  \let\w/c{\grip/even{wc}{\Phi}}
+  \let\w/f{\grip/closed{\grip/even{wf}{\zeta}}{2}}
+  \let\b/q{\grip/precbox{bq}{wc}{wf}{1}{Q}}
+  \let\fr/lhs{\grip/frame/rows{2}{\w/c#draw\w/f#draw\b/q#draw}}
+  \let\u/c{\grip/even{uc}{\Phi}}
+  \let\b/qc{\grip/precbox{bqc}{uc}{uc}{1.5}{Q_{\mathrm{c}}}}
+  \let\st/c{\grip/rewrite{\fr/lhs}{C2}{c_C}{bq,wf}{\u/c#draw\b/qc#draw}}
+  \st/c#draw
+}
+
+\p{Inverting #{C} gives the fluctuation covariance #{K_C = C^{-1}}, whose
+on-block variance #{\sigma^2} and cross-block covariance #{\tau} are}
+
+##{
+  \sigma^2 = \frac{3 + m^2}{2(2 + m^2)(4 + m^2)},
+  \qquad
+  \tau = -\frac{1}{2(2 + m^2)(4 + m^2)}.
+}
+
+\p{\strong{Step 2: Wick contraction in Pairings (IP1, W3, W4).} Expanding the
+quartic potential on block #{a \in \{1, 2\}} gives}
+
+##{
+  (\Phi_a + \zeta_a)^4 + (\Phi_a - \zeta_a)^4
+  = 2\Phi_a^4 + 12\Phi_a^2 \zeta_a^2 + 2\zeta_a^4.
+}
+
+\p{Rewriting the fluctuation powers in terms of Wick polynomials via rule W3
+(\ref{grip-0057}, variance shift #{0 = \sigma^2 + (-\sigma^2)}),}
+
+##{
+  \begin{aligned}
+    \zeta_a^2 &= W_2(\zeta_a; \sigma^2) + \sigma^2, \\
+    \zeta_a^4 &= W_4(\zeta_a; \sigma^2) + 6\sigma^2 W_2(\zeta_a; \sigma^2) + 3\sigma^4,
+  \end{aligned}
+}
+
+\p{splits #{V = V_{\mathrm{eff}}^{(1)}(\Phi) + \widetilde{V}(\Phi, \zeta)},
+where the first-order coarse effective potential is}
+
+##{
+  V_{\mathrm{eff}}^{(1)}(\Phi)
+  = \langle V \rangle_C
+  = 2g(\Phi_1^4 + \Phi_2^4)
+    + 12 g \sigma^2 (\Phi_1^2 + \Phi_2^2)
+    + 12 g \sigma^4,
+}
+
+\p{and the mean-zero Wick fluctuation part is}
+
+##{
+  \widetilde{V}(\Phi, \zeta)
+  = 12 g \sum_{a=1}^2 (\Phi_a^2 + \sigma^2) W_2(\zeta_a; \sigma^2)
+    + 2 g \sum_{a=1}^2 W_4(\zeta_a; \sigma^2).
+}
+
+\p{Define #{V_{\mathrm{eff}}(\Phi) := -\log \langle e^{-V(\Phi, \zeta)} \rangle_C}.
+To second order, the connected cumulant expansion gives}
+
+##{
+  V_{\mathrm{eff}}(\Phi)
+  = V_{\mathrm{eff}}^{(1)}(\Phi)
+    - \frac{1}{2}\langle \widetilde{V}^2 \rangle_C
+    + O(g^3).
+}
+
+\p{Passing to Pairings via interface IP1 (\ref{grip-005J}) and applying rule W4
+(\ref{grip-0057}), self-lines vanish and #{W_2} contracts only with #{W_2} via
+#{2! = 2} chords #{K_C} (while #{W_4}-#{W_4} adds only a #{\Phi}-independent
+constant):}
+
+\grip/fig{
+  \let\v/a{\grip/wickvtx{v1}{W_2}}
+  \let\v/b{\grip/wickvtx{v2}{W_2}}
+  \let\b/l{\grip/baseline{bl}{v1}{v2}}
+  \let\v/aR{\grip/wickvtx{v1R}{W_2}}
+  \let\v/bR{\grip/wickvtx{v2R}{W_2}}
+  \let\b/lR{\grip/baseline{blR}{v1R}{v2R}}
+  \let\c/one{\grip/chord{c1}{v1R}{v2R}{0.55}{}}
+  \let\c/two{\grip/chord{c2}{v1R}{v2R}{1.05}{K_C}}
+  \let\fr/lhs{\grip/frame/rows{1}{\v/a#draw\v/b#draw\b/l#draw}}
+  \let\st/w{\grip/rewrite{\fr/lhs}{W4}{2!}{v1,v2}{\v/aR#draw\v/bR#draw\b/lR#draw\c/one#draw\c/two#draw}}
+  \st/w#draw
+}
+
+\p{Substituting #{\langle W_2(\zeta_a; \sigma^2) W_2(\zeta_b; \sigma^2) \rangle_C = 2 (K_C)_{ab}^2}
+yields the #{\Phi}-dependent effective interaction up to #{O(g^2)}:}
+
+##{
+  \begin{aligned}
+    V_{\mathrm{eff}}(\Phi)
+    &= (2g - 144 g^2 \sigma^4)(\Phi_1^4 + \Phi_2^4)
+       - 288 g^2 \tau^2 \Phi_1^2 \Phi_2^2 \\
+    &\quad + \bigl(12 g \sigma^2
+       - 288 g^2 \sigma^2(\sigma^4 + \tau^2)\bigr)(\Phi_1^2 + \Phi_2^2) \\
+    &\quad + \text{const} + O(g^3).
+  \end{aligned}
+}
+
+\p{Thus integrating out the two high-frequency block differences shifts the
+coarse mass, reduces the local quartic coupling by #{-144 g^2 \sigma^4}, and
+generates an induced nonlocal inter-block coupling #{-288 g^2 \tau^2 \Phi_1^2 \Phi_2^2}.}
