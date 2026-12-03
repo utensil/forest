@@ -11,9 +11,14 @@
 #{-\frac{1}{2}\theta^T A \theta} uses #{2 \in k^{\times}}).}
 
 \p{Let #{A = (A_{ij})} be an alternating #{2r \times 2r} matrix over #{k}
-(#{A_{ii} = 0} and #{A_{ij} = -A_{ji}}), and set
-#{\exp\bigl(-\sum_{1 \le i < j \le 2r} A_{ij}\, \theta_i \theta_j\bigr) = \prod_{1 \le i < j \le 2r} (1 - A_{ij}\, \theta_i \theta_j)}
-(which equals #{\exp(-\frac{1}{2}\theta^T A \theta)} when #{2 \in k^{\times}}).
+(#{A_{ii} = 0} and #{A_{ij} = -A_{ji}}), and set}
+
+##{
+  \exp\Bigl(-\sum_{1 \le i < j \le 2r} A_{ij}\, \theta_i \theta_j\Bigr)
+  = \prod_{1 \le i < j \le 2r} (1 - A_{ij}\, \theta_i \theta_j),
+}
+
+\p{which equals #{\exp(-\frac{1}{2}\theta^T A \theta)} when #{2 \in k^{\times}}.
 Then:}
 
 \ol{
@@ -73,24 +78,32 @@ Then:}
   is invertible over #{k}, and #{A^{-1}} is again alternating. Because the
   exponent #{\sum_{i<j} A_{ij}\theta_i\theta_j} is purely even, any odd
   monomial #{\theta_{i_1}\cdots\theta_{i_s}} yields only odd-degree terms and
-  integrates to #{0}. For #{s = 2m}, define
-  #{P(\theta) = \theta_{i_1}\cdots\theta_{i_{2m-1}}} (of odd degree #{2m - 1})
-  and write #{E(\theta) = \exp(-\sum_{a<b} A_{ab}\theta_a\theta_b)}.
-  For every #{j \in \{1, \dots, 2r\}}, the left Berezin derivative of
+  integrates to #{0}.}
+
+  \p{For #{s = 2m}, define #{P(\theta) = \theta_{i_1}\cdots\theta_{i_{2m-1}}}
+  (of odd degree #{2m - 1}) and write
+  #{E(\theta) = \exp(-\sum_{a<b} A_{ab}\theta_a\theta_b)}. For every
+  #{j \in \{1, \dots, 2r\}}, the left Berezin derivative of
   #{P(\theta) E(\theta)} lacks #{\theta_j} and therefore integrates to #{0}.
   Factoring out the terms containing #{\theta_j} writes the product as
   #{(1 - \theta_j \sum_{b=1}^{2r} A_{jb}\theta_b)} times factors free of
   #{\theta_j}; differentiating and using #{(\sum_b A_{jb}\theta_b)^2 = 0} (as
-  an odd square over any commutative ring #{k}) gives
-  #{\partial_{\theta_j} E = -\bigl(\sum_{b=1}^{2r} A_{jb}\theta_b\bigr) E}.
-  Since #{\partial_{\theta_j}(P \cdot E) = (\partial_{\theta_j} P)\, E - P\,(\partial_{\theta_j} E)}
+  an odd square over any commutative ring #{k}) gives}
+
+  ##{
+    \partial_{\theta_j} E = -\Bigl(\sum_{b=1}^{2r} A_{jb}\theta_b\Bigr) E.
+  }
+
+  \p{Since #{\partial_{\theta_j}(P \cdot E) = (\partial_{\theta_j} P)\, E - P\,(\partial_{\theta_j} E)}
   (as #{P} is odd), integrating and dividing by #{\grip/pf(-A)} yields}
 
   ##{
-    \sum_{b=1}^{2r} A_{jb}\, \langle P\, \theta_b \rangle_A
-    = -\langle \partial_{\theta_j} P \rangle_A
-    = -\sum_{a=1}^{2m-1} (-1)^{a-1} \delta_{j, i_a}\,
-      \bigl\langle \theta_{i_1} \cdots \widehat{\theta_{i_a}} \cdots \theta_{i_{2m-1}} \bigr\rangle_A.
+    \begin{aligned}
+      \sum_{b=1}^{2r} A_{jb}\, \langle P\, \theta_b \rangle_A
+      &= -\langle \partial_{\theta_j} P \rangle_A \\
+      &= -\sum_{a=1}^{2m-1} (-1)^{a-1} \delta_{j, i_a}\,
+         \bigl\langle \theta_{i_1} \cdots \widehat{\theta_{i_a}} \cdots \theta_{i_{2m-1}} \bigr\rangle_A.
+    \end{aligned}
   }
 
   \p{Multiplying by #{(A^{-1})_{i_{2m}, j}}, summing over #{j}, and using
@@ -105,6 +118,11 @@ Then:}
 
   \p{By induction on #{m} (with base case #{\langle 1 \rangle_A = 1}), this is
   the recursive expansion of #{\grip/pf(M)} along the last index #{2m}
-  (since #{(-1)^{2m - 1 - a} = (-1)^{a - 1}}), matching
-  #{\sum_{\pi \in \mathcal{M}_{2m}} \operatorname{sgn}(\pi) \prod_{c=1}^m (A^{-1})_{i_{a_c}, i_{b_c}}}.}
+  (since #{(-1)^{2m - 1 - a} = (-1)^{a - 1}}), matching}
+
+  ##{
+    \grip/pf(M)
+    = \sum_{\pi \in \mathcal{M}_{2m}} \operatorname{sgn}(\pi)
+      \prod_{c=1}^m (A^{-1})_{i_{a_c}, i_{b_c}}.
+  }
 }
