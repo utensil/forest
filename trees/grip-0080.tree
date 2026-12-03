@@ -1,0 +1,128 @@
+\import{grip-macros}
+\meta{agent-authored}{true}
+\tag{math}
+\tag{grip}
+\taxon{Proposition}
+\title{Projected wire closing on a complementary summand}
+\date{2026-12-03}
+
+\p{\strong{Setting:} Algebraic (finite free modules #{X, Y} over a commutative
+unital ring #{k} with #{1_k \neq 0}, with a fixed nondegenerate pairing or
+volume element on #{W}) for (1)-(2); real analytic (finite-dimensional
+Euclidean orthogonal sum #{X \oplus Y} over #{\mathbb{R}} with induced
+Euclidean measure on #{W}) for (3).}
+
+\p{Let #{Q : X \oplus Y \to (X \oplus Y)^*} be a symmetric bilinear form with
+blocks #{(A, B, B^*, C)} on #{X \oplus Y}. Suppose #{Y = K \oplus W} is a
+direct-sum splitting into finite free summands such that the restricted block
+#{C_{WW} = \iota_W^* C \iota_W : W \to W^*} is invertible. Let
+#{B_W = B \iota_W : W \to X^*} and #{B_W^* = \iota_W^* B^* : X \to W^*}. Then
+projected closing of #{Y} onto #{W} (rule #{\mathrm{C2}_{\mathrm{proj}}}) satisfies:}
+
+\ol{
+  \li{\strong{Ring-general constrained closing.} Restricting the internal
+  coordinate to #{W} (setting the #{K}-component to #{0}) and closing #{W}
+  produces the symmetric constrained Schur complement
+  ##{
+    S = A - B_W C_{WW}^{-1} B_W^* : X \to X^*
+  }
+  with running scalar #{(\operatorname{rank}_k W, \det C_{WW}) \in \mathbb{N} \times k^{\times}}.}
+
+  \li{\strong{Complement independence.} Suppose in addition that
+  #{Q|_{K \times (X \oplus Y)} = 0} (so #{B|_K = 0} and #{C|_K = 0}). Then both
+  the reduced form #{S} and the running scalar #{(\operatorname{rank}_k W, \det C_{WW})}
+  are independent of the choice of complement #{W} to #{K} in #{Y} (relative to
+  volume elements induced by a fixed volume element on #{Y / K}).}
+
+  \li{\strong{Real-analytic specialization.} Over #{\mathbb{R}}, let
+  #{K = \ker C} and #{W = (\ker C)^{\perp}} with #{C_{WW} > 0} and
+  #{r = \operatorname{rank} C = \dim_{\mathbb{R}} W}. Denote by
+  #{C^+ = \iota_W C_{WW}^{-1} \grip/pr_W} the Moore-Penrose inverse of #{C} and
+  by #{\grip/pdet C = \det C_{WW}} its pseudodeterminant. For the open Gaussian
+  weight
+  ##{
+    w_Q(x, y) = \exp\bigl(-\tfrac{1}{2}\langle (x, y), Q(x, y)\rangle\bigr),
+  }
+  integrating solely over #{W} against the induced Euclidean measure #{dy_W}
+  yields}
+  ##{
+    \int_W w_Q(x, y_W)\, dy_W
+    = (2\pi)^{r/2} (\grip/pdet C)^{-1/2}\, w_S(x),
+  }
+  \p{where #{S = A - B C^+ B^{\dagger}} (and if #{B|_K = 0}, the integrand is
+  invariant along #{K} while the integral over #{K} itself is omitted because
+  a degenerate Gaussian on a nonzero subspace #{K} has infinite mass).}
+}
+
+\proof{
+  \p{For (1), restricting #{Q} along the inclusion
+  #{\grip/id_X \oplus \iota_W : X \oplus W \hookrightarrow X \oplus Y} yields a
+  symmetric bilinear form #{Q_W} on #{X \oplus W} with blocks
+  #{(A, B_W, B_W^*, C_{WW})}. Because #{C_{WW}} is invertible over #{k},
+  applying \ref{grip-004E} (1) directly to #{Q_W} on #{X \oplus W} produces the
+  symmetric Schur complement #{S = A - B_W C_{WW}^{-1} B_W^*} and the running
+  scalar #{(\operatorname{rank}_k W, \det C_{WW}) \in \mathbb{N} \times k^{\times}}.}
+
+  \p{For (2), let #{W'} be a second complement to #{K} in #{Y}, so
+  #{Y = K \oplus W = K \oplus W'}. Every #{w' \in W'} decomposes uniquely as
+  #{w' = k(w') + \phi(w')} with #{k(w') \in K} and #{\phi(w') \in W}, where
+  #{\phi : W' \xrightarrow{\sim} W} is a #{k}-module isomorphism whose induced
+  map on #{Y / K} is the identity. In particular,
+  #{\operatorname{rank}_k W' = \operatorname{rank}_k W}.}
+
+  \p{Because #{Q|_{K \times (X \oplus Y)} = 0}, evaluating #{Q} on
+  #{W' \times W'} and #{X \times W'} annihilates the #{K}-component #{k(w')},
+  giving}
+
+  ##{
+    C_{W'W'} = \phi^* C_{WW} \phi,
+    \qquad
+    B_{W'} = B_W \phi,
+    \qquad
+    B_{W'}^* = \phi^* B_W^*.
+  }
+
+  \p{Substituting these identities into the constrained Schur complement cancels
+  #{\phi} and #{\phi^*}:}
+
+  ##{
+    \begin{aligned}
+      A - B_{W'} C_{W'W'}^{-1} B_{W'}^*
+      &= A - (B_W \phi)\bigl(\phi^{-1} C_{WW}^{-1} (\phi^*)^{-1}\bigr)(\phi^* B_W^*) \\
+      &= A - B_W C_{WW}^{-1} B_W^*.
+    \end{aligned}
+  }
+
+  \p{Likewise, because #{\phi} lifts the identity on #{Y / K}, the induced
+  volume isomorphism satisfies #{\det \phi = 1_k}, so}
+
+  ##{
+    \det C_{W'W'} = (\det \phi^*)(\det C_{WW})(\det \phi) = \det C_{WW}.
+  }
+
+  \p{For (3), in the Euclidean inner product on #{X \oplus Y}, the orthogonal
+  inclusion #{\iota_W : W \hookrightarrow Y} has adjoint
+  #{\iota_W^{\dagger} = \grip/pr_W : Y \to W}. Hence #{B_W = B \iota_W},
+  #{B_W^{\dagger} = \grip/pr_W B^{\dagger}}, and therefore}
+
+  ##{
+    B_W C_{WW}^{-1} B_W^{\dagger}
+    = B \iota_W C_{WW}^{-1} \grip/pr_W B^{\dagger}
+    = B C^+ B^{\dagger}.
+  }
+
+  \p{Because #{X \oplus W} is an orthogonal Euclidean direct sum and
+  #{C_{WW} > 0} on #{W}, applying \ref{grip-004E} (2) to the restricted form
+  #{Q_W} integrated over #{W} with respect to #{dy_W} gives}
+
+  ##{
+    \begin{aligned}
+      \int_W w_Q(x, y_W)\, dy_W
+      &= (2\pi)^{r/2} (\det C_{WW})^{-1/2}\, w_S(x) \\
+      &= (2\pi)^{r/2} (\grip/pdet C)^{-1/2}\, w_S(x),
+    \end{aligned}
+  }
+
+  \p{where #{r = \dim_{\mathbb{R}} W = \operatorname{rank} C} and
+  #{S = A - B C^+ B^{\dagger}}.}
+}
