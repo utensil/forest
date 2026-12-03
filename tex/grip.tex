@@ -21,7 +21,7 @@
 %                   parity=even|odd, label=<math>}};
 %   \pic{grip empty={id=<id>, row=<n>}};
 %   \pic{grip cbox={id=<id>, from=<wire id>, to=<wire id>, row=<n>,
-%                   role=prec|kern|block|fourier, label=<math>}};
+%                   role=prec|kern|block|fourier, param=<wire id>, label=<math>}};
 %   \pic{grip cliff={id=<id>, from=<wire id>, row=<n>,
 %                    role=gen|grade|refl, label=<math>}};
 %   \pic{grip tick={id=<id>, label=<math>}};
@@ -78,6 +78,8 @@
       \pgfextra{\draw[line width=0.7pt, ->, >=stealth] (\tikzlastnode.south) -- ++(0,-1.8mm);}}},
   grip block/.style={draw, fill=black!8, rounded corners=1pt, minimum height=5.8mm, inner sep=2pt},
   grip fourier/.style={draw, line width=1.1pt, fill=white, rounded corners=2pt, minimum height=5.8mm, inner sep=2pt},
+  grip param/.style={line width=0.7pt, double, double distance=1.0pt},
+  grip parampin/.style={draw=black, fill=white, inner sep=0pt, minimum size=1.8mm},
   grip cliff gen/.style={circle, draw=black, fill=white, line width=0.7pt, minimum size=5.0mm, inner sep=0.8pt, font=\scriptsize},
   grip cliff grade/.style={draw=black, fill=black!12, line width=0.8pt, minimum width=5.2mm, minimum height=4.8mm, inner sep=1.2pt, font=\scriptsize},
   grip cliff refl/.style={draw=black, fill=white, line width=0.8pt, rounded corners=2.5pt, minimum width=5.2mm, minimum height=4.4mm, inner sep=1.2pt, font=\scriptsize},
@@ -107,7 +109,7 @@
     close/.initial=, closeproj/.initial=, start/.initial=, end/.initial=, skip/.initial=,
     from/.initial=, to/.initial=, row/.initial=1,
     style/.initial=copy, dir/.initial=dot, role/.initial=intertwiner,
-    fscup/.initial=none,
+    fscup/.initial=none, param/.initial=,
     height/.initial=0.7, arrow/.initial=none,
     level/.initial=0, col/.initial=1, parent/.initial=,
     .unknown/.code={\PackageError{grip}{unknown item key \pgfkeyscurrentname}{}},
@@ -441,8 +443,9 @@
     \node[grip empty] (\grip@k{id}) at (0,{-\grip@k{row}*\grip@g{row} cm}) {$\varnothing$};
   }},
   pics/grip cbox/.style={code={%
-    \pgfkeys{/grip/item/.cd, id=, label=, from=, to=, row=1, role=prec, #1}%
+    \pgfkeys{/grip/item/.cd, id=, label=, from=, to=, row=1, role=prec, param=, #1}%
     \edef\grip@role{\grip@k{role}}%
+    \edef\grip@param{\grip@k{param}}%
     \def\grip@r@kern{kern}\def\grip@r@block{block}\def\grip@r@fourier{fourier}%
     \ifx\grip@role\grip@r@kern\def\grip@bstyle{grip kern}%
     \else\ifx\grip@role\grip@r@block\def\grip@bstyle{grip block}%
@@ -451,6 +454,18 @@
     \path let \p1=(\grip@k{from}/top), \p2=(\grip@k{to}/top) in
       node[\grip@bstyle, minimum width={\x2-\x1+0.56cm}] (\grip@k{id})
         at ({(\x1+\x2)/2},{-\grip@k{row}*\grip@g{row} cm}) {$\grip@k{label}$};
+    \ifx\grip@param\@empty\else
+      \path let \p1=(\grip@k{id}.center), \p3=(\grip@param/top) in
+        coordinate (grip@ptap) at (\x3,\y1)
+        \pgfextra{%
+          \pgfmathparse{\x3 < \x1 ? 1 : 0}%
+          \ifnum\pgfmathresult=1
+            \draw[grip param] (grip@ptap) -- (\grip@k{id}.west);
+          \else
+            \draw[grip param] (\grip@k{id}.east) -- (grip@ptap);
+          \fi};
+      \node[grip parampin] (\grip@k{id}/pin) at (grip@ptap) {};
+    \fi
   }},
   pics/grip cliff/.style={code={%
     \pgfkeys{/grip/item/.cd, id=, label=, from=, row=1, role=gen, #1}%

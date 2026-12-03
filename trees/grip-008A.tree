@@ -1,0 +1,86 @@
+\import{grip-macros}
+\import{grip-0002}
+\meta{agent-authored}{true}
+\tag{math}
+\tag{grip}
+\taxon{Example}
+\title{Gauged triangle plaquette: determinant weight and Ward identity}
+\date{2026-12-03}
+
+\p{\strong{Setting:} Paired-odd Grassmann matter on #{V = \mathbb{C}^3} coupled
+to #{\mathrm{U}(1)} link variables #{U = (u_{12}, u_{23}, u_{31}) \in \mathrm{U}(1)^3}
+on a directed 3-site cycle, with real mass parameter #{m > 2}.}
+
+\p{Consider the #{\mathrm{U}(1)}-gauged hopping precision operator}
+
+##{
+  K_U
+  = m\,\grip/id_3 - \begin{pmatrix}
+      0 & u_{12} & u_{31}^{-1} \\
+      u_{12}^{-1} & 0 & u_{23} \\
+      u_{31} & u_{23}^{-1} & 0
+    \end{pmatrix}.
+}
+
+\p{A local gauge transformation #{g = \operatorname{diag}(e^{i\theta_1}, e^{i\theta_2}, e^{i\theta_3}) \in \mathrm{U}(1)^3}
+acts on link phases by #{u'_{ab} = e^{i\theta_a} u_{ab} e^{-i\theta_b}}, so
+#{K_{g \cdot U} = g K_U g^{-1}}.}
+
+\ol{
+  \li{\strong{Determinant-to-weight reduction (IP8a).} Expanding #{\det K_U}
+  directly in terms of the plaquette holonomy #{u_{\triangle} = u_{12} u_{23} u_{31}}
+  gives}
+  ##{
+    \begin{aligned}
+      Z_{\mathrm{mat}}(U) = \det K_U
+      &= m^3 - 3m - (u_{\triangle} + u_{\triangle}^{-1}) \\
+      &= m^3 - 3m - 2\operatorname{Re}(u_{\triangle}).
+    \end{aligned}
+  }
+  \p{Because #{m > 2} gives the lower bound}
+  ##{
+    \det K_U \ge m^3 - 3m - 2 = (m - 2)(m + 1)^2 > 0,
+  }
+  \p{#{K_U} is invertible for every #{U \in \mathrm{U}(1)^3}. Closing all 3
+  paired-odd matter wires by IP8a (\ref{grip-0088} (2)) emits a purely
+  gauge-invariant Strands Wilson-loop weight #{W(u_{\triangle}) := \det K_U}
+  depending only on #{u_{\triangle}}:}
+  \grip/fig{
+    \let\w/u{\grip/even{wu}{U}}
+    \let\w/m{\grip/closed{\grip/wire/span{\grip/odd{wm}{}}{1}{}}{2}}
+    \let\b/k{\grip/parambox{bk}{wm}{wm}{1}{wu}{K_U}}
+    \let\fr/lhs{\grip/frame/rows{2}{\w/u#draw\w/m#draw\b/k#draw}}
+    \let\u/r{\grip/even{ur}{U}}
+    \let\b/z{\grip/box{bz}{ur}{ur}{1.5}{W(u_{\triangle})}}
+    \let\st/r{\grip/rewrite{\fr/lhs}{IP8a}{1}{bk,wm}{\u/r#draw\b/z#draw}}
+    \st/r#draw
+  }
+
+  \li{\strong{Vertex current conservation and contact term (IP8b).} Varying a
+  single link phase #{u_{ab} \mapsto e^{i\alpha} u_{ab}} defines the
+  expectation value of the persistent link current}
+  ##{
+    J_{ab}(U)
+    := \left.\frac{\partial}{\partial \alpha}\right|_{\alpha=0} \log \det K_U
+    = -\langle \partial_{\alpha} S_{\mathrm{mat}} \rangle_U
+    = \frac{2\operatorname{Im}(u_{\triangle})}{\det K_U}.
+  }
+  \p{Applying the local vertex subgroup #{g_{\theta} = \operatorname{diag}(e^{i\theta}, 1, 1)}
+  at site #{1} shifts #{u_{12}(\theta) = e^{i\theta} u_{12}} and
+  #{u_{31}(\theta) = e^{-i\theta} u_{31}} while fixing #{u_{23}}. By
+  \ref{grip-0089} (2) with #{\mathcal{O} = 1}, the vertex divergence vanishes
+  identically:}
+  ##{
+    J_{12}(U) - J_{31}(U)
+    = \left.\frac{d}{d\theta}\right|_{\theta=0} \log \det K_{g_{\theta} \cdot U}
+    = 0.
+  }
+  \p{Inserting the charged bilocal observable #{\mathcal{O} = \bar{\psi}_1 \psi_2}
+  (which transforms with #{\delta_{\theta}^{(\Phi)} \mathcal{O} = -i\,\bar{\psi}_1 \psi_2})
+  produces the exact nonvanishing contact term of \ref{grip-0089} (2):}
+  ##{
+    \bigl\langle (\delta_{\theta}^{(U)} S_{\mathrm{mat}})\,\bar{\psi}_1 \psi_2 \bigr\rangle_U
+    = -\bigl\langle \delta_{\theta}^{(\Phi)}(\bar{\psi}_1 \psi_2) \bigr\rangle_U
+    = +i\,\langle \bar{\psi}_1 \psi_2 \rangle_U.
+  }
+}
