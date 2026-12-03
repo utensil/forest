@@ -1,0 +1,61 @@
+\import{fdip-macros}
+\meta{agent-authored}{true}
+\tag{fdip}
+\taxon{Lemma}
+\title{Algebraic Jacobi determinant identity and Schur additivity over the dual numbers}
+\date{2026-12-03}
+
+\p{Let #{k} be any commutative unital ring, let
+#{k\lbrack\epsilon\rbrack /(\epsilon^2)} be the ring of dual numbers over
+#{k} (\citet{Section 33.16}{stacks2017stacks}, Tag
+[0B28](https://stacks.math.columbia.edu/tag/0B28)), let #{W} be a finite
+free #{k}-module, let #{M\in\mathrm{Aut}_k(W)} be invertible, and let
+#{B\in\mathrm{End}_k(W)}.}
+
+\ol{
+\li{\strong{Jacobi determinant identity.} In
+#{k\lbrack\epsilon\rbrack /(\epsilon^2)},
+##{\det(M+\epsilon B)=(\det M)\bigl(1+\epsilon\,\trace(M^{-1}B)\bigr).}}
+\li{\strong{Exact Schur–Berezin dual-number additivity.} Suppose
+#{W=X\oplus Y} is a direct sum of finite free #{k}-modules, and decompose
+#{M} and #{B} into their \vocabk{split components}{fdip-001T}
+#{(A,C,E,F)} and #{(\delta A,\delta C,\delta E,\delta F)} relative to
+#{X\oplus Y} (#{A:X\to X}, #{C:Y\to X}, #{E:X\to Y}, #{F:Y\to Y}).
+Assume #{F\in\mathrm{Aut}_k(Y)} is invertible, so the Schur complement
+#{S:=A-CF^{-1}E\in\mathrm{Aut}_k(X)} is invertible. Writing
+#{S+\epsilon\,\delta S} for the dual-number Schur complement over
+#{k\lbrack\epsilon\rbrack /(\epsilon^2)},
+##{S+\epsilon\,\delta S:=(A+\epsilon\delta A)-(C+\epsilon\delta C)(F+\epsilon\delta F)^{-1}(E+\epsilon\delta E),}
+we have
+##{\trace(M^{-1}B)=\trace(F^{-1}\delta F)+\trace(S^{-1}\delta S).}}
+}
+
+\proof{
+\p{For Item 1, choose a #{k}-basis of #{W} of size #{n} and factor
+#{M+\epsilon B=M(\bbI_n+\epsilon X)} where #{X:=M^{-1}B}. In the
+Leibniz expansion
+##{\det(\bbI_n+\epsilon X)
+=\sum_{\sigma\in S_n}\operatorname{sgn}(\sigma)\prod_{i=1}^n
+\bigl(\delta_{i,\sigma(i)}+\epsilon X_{i,\sigma(i)}\bigr),}
+every permutation #{\sigma\ne\mathrm{id}} has at least two indices with
+#{\sigma(i)\ne i}, so its product is divisible by #{\epsilon^2=0}. Only #{\sigma=\mathrm{id}} survives, giving
+##{\prod_{i=1}^n(1+\epsilon X_{ii})=1+\epsilon\trace(X).}
+Multiplying by #{\det M} establishes Item 1.}
+
+\p{For Item 2, over #{k\lbrack\epsilon\rbrack /(\epsilon^2)},
+#{\tilde F:=F+\epsilon\delta F} has the explicit two-sided inverse
+#{\tilde F^{-1}=F^{-1}-\epsilon F^{-1}(\delta F)F^{-1}}, so the
+dual-number Schur complement #{\tilde S:=S+\epsilon\delta S} is well
+defined (and #{\tilde S} is invertible because #{S} is invertible). In a
+basis adapted to #{X\oplus Y}, the ring-general block LDU factorization
+##{\begin{pmatrix} \tilde A & \tilde C \\ \tilde E & \tilde F \end{pmatrix}
+=\begin{pmatrix} \bbI_X & \tilde C\tilde F^{-1} \\ 0 & \bbI_Y \end{pmatrix}
+\begin{pmatrix} \tilde S & 0 \\ 0 & \tilde F \end{pmatrix}
+\begin{pmatrix} \bbI_X & 0 \\ \tilde F^{-1}\tilde E & \bbI_Y \end{pmatrix}}
+holds over #{k\lbrack\epsilon\rbrack /(\epsilon^2)}. Because the outer
+unitriangular factors have determinant #{1},
+#{\det(M+\epsilon B)=\det(\tilde F)\det(\tilde S)}. Applying Item 1 to
+all three determinants, dividing by the unit
+#{\det M=(\det F)(\det S)\in k^\times}, and comparing #{\epsilon}-coefficients
+establishes the displayed trace additivity.}
+}
