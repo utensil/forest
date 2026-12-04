@@ -1,0 +1,102 @@
+\import{grip-macros}
+\meta{agent-authored}{true}
+\tag{math}
+\tag{grip}
+\taxon{Proposition}
+\title{Parameter response of a settled boundary}
+\date{2026-12-04}
+
+\p{\strong{Setting:} Analytic (open neighborhood #{U} of #{u_0} in a real or
+complex Banach parameter space #{E}, bounded operators #{\grip/bh(H)} on a real
+or complex Hilbert space #{H}, and real Fréchet #{C^1} differentiability;
+when #{E} and #{H} are complex and #{S} is holomorphic, the branch in (1) is
+holomorphic as well).}
+
+\p{Let #{u \mapsto S(u) \in \grip/bh(H \oplus H)} be a #{C^1} family of
+\vocabk{gluing cells}{grip-00AE} with block form}
+##{
+  S(u) = \begin{pmatrix} A(u) & B(u) \\ C(u) & D(u) \end{pmatrix},
+  \qquad
+  \Phi(u, K) := A(u) - B(u)\bigl(D(u) + K\bigr)^{-1} C(u).
+}
+\p{Let #{K_0 \in \grip/bh(H)} be a \vocabk{settled boundary}{grip-00AE} for
+#{S(u_0)} with #{D(u_0) + K_0 \in \operatorname{GL}(H)}. The partial derivative
+#{D_K \Phi(u_0, K_0) : \grip/bh(H) \to \grip/bh(H)} acts on
+#{W \in \grip/bh(H)} by}
+
+##{
+  D_K \Phi(u_0, K_0)[W]
+  = B(u_0)\bigl(D(u_0) + K_0\bigr)^{-1} W \bigl(D(u_0) + K_0\bigr)^{-1} C(u_0).
+}
+
+\p{Then:}
+
+\ol{
+  \li{\strong{Banach implicit response.} Whenever #{\grip/id - D_K \Phi(u_0, K_0)}
+  is boundedly invertible on #{\grip/bh(H)} (in particular whenever the
+  spectral radius #{\rho(D_K \Phi(u_0, K_0)) < 1}), there exists a unique local
+  #{C^1} branch #{u \mapsto K_{\infty}(u)} of settled boundaries with
+  #{K_{\infty}(u_0) = K_0}, and its derivative at #{u_0} is}
+  ##{
+    D K_{\infty}(u_0)
+    = \bigl(\grip/id - D_K \Phi(u_0, K_0)\bigr)^{-1}
+      D_u \Phi(u_0, K_0).
+  }
+
+  \li{\strong{Self-adjoint preservation.} If #{S(u) = S(u)^{\dagger}} for all
+  #{u \in U} and #{K_0 = K_0^{\dagger}}, then
+  #{K_{\infty}(u) \in \grip/bh_{\mathrm{sa}}(H)} throughout the local
+  branch.}
+
+  \li{\strong{Automatic invertibility under strict positivity.} If
+  #{S(u_0) = S(u_0)^{\dagger} \ge \varepsilon\grip/id_{H \oplus H} > 0} and
+  #{K_0 \ge 0} is its unique settled boundary from \ref{grip-00AJ}, then
+  #{\rho(D_K \Phi(u_0, K_0)) \le \theta < 1} holds automatically on all of
+  #{\grip/bh(H)}, with #{\theta = M / (\varepsilon + M)} from \ref{grip-00AJ}.}
+}
+
+\proof{
+  \p{For (1), define #{F(u, K) := K - \Phi(u, K)} on the open domain where
+  #{D(u) + K \in \operatorname{GL}(H)}. Because operator inversion is smooth on
+  #{\operatorname{GL}(H)}, #{F} is #{C^1} with #{F(u_0, K_0) = 0} and
+  #{D_K F(u_0, K_0) = \grip/id - D_K \Phi(u_0, K_0)} (via
+  #{d(Z^{-1}) = -Z^{-1}(dZ)Z^{-1}}).}
+  \p{When #{\rho(D_K \Phi(u_0, K_0)) < 1}, the Neumann series
+  #{\sum_{n=0}^{\infty} (D_K \Phi(u_0, K_0))^n} converges in operator norm to
+  #{(\grip/id - D_K \Phi(u_0, K_0))^{-1}}. The Banach implicit function theorem
+  (over #{\mathbb{R}}, or over #{\mathbb{C}} when #{S} is holomorphic) yields
+  the unique local #{C^1} branch #{K_{\infty}(u)}, and differentiating
+  #{F(u, K_{\infty}(u)) = 0} gives the response formula.}
+
+  \p{For (2), because #{S(u) = S(u)^{\dagger}} for all #{u \in U}, we have
+  #{D(u) + K^{\dagger} = (D(u) + K)^{\dagger}} and
+  #{F(u, K^{\dagger}) = F(u, K)^{\dagger}}. Since #{K \mapsto K^{\dagger}} is a
+  continuous real-linear isometry fixing #{K_0}, the adjoint branch
+  #{u \mapsto K_{\infty}(u)^{\dagger}} is also a local #{C^1} solution of
+  #{F(u, K) = 0} through #{K_0} remaining in the same norm ball around #{K_0};
+  uniqueness in (1) therefore forces #{K_{\infty}(u)^{\dagger} = K_{\infty}(u)}
+  throughout the local branch.}
+
+  \p{For (3), write #{L := B(u_0)(D(u_0) + K_0)^{-1}}, so
+  #{D_K \Phi(u_0, K_0)[W] = L W L^{\dagger}} because #{C(u_0) = B(u_0)^{\dagger}}.
+  For #{t > 0}, #{d_T((1 + t) K_0, K_0) = \log(1 + t)}, so \ref{grip-00AJ} (2)
+  gives #{\Phi(u_0, (1 + t) K_0) \le (1 + t)^{\theta} K_0}. Subtracting
+  #{K_0 = \Phi(u_0, K_0)}, dividing by #{t}, and letting #{t \to 0^+} yields
+  #{0 \le L K_0 L^{\dagger} \le \theta K_0}.}
+  \p{Since #{K_0 \ge \varepsilon\grip/id_H > 0} by \ref{grip-00AJ} (1),
+  #{K_0^{\pm 1/2} \in \mathcal{P}_+(H)} are bounded and invertible. Set
+  #{\widetilde{L} := K_0^{-1/2} L K_0^{1/2}} and equip #{\grip/bh(H)} with the
+  equivalent norm #{\|W\|_{K_0} := \|K_0^{-1/2} W K_0^{-1/2}\|}. The bound
+  #{L K_0 L^{\dagger} \le \theta K_0} reads
+  #{\widetilde{L} \widetilde{L}^{\dagger} \le \theta \grip/id_H}, hence
+  #{\|\widetilde{L}\|^2 = \|\widetilde{L} \widetilde{L}^{\dagger}\| \le \theta}.
+  For every #{W \in \grip/bh(H)},}
+  ##{
+    \bigl\|D_K \Phi(u_0, K_0)[W]\bigr\|_{K_0}
+    = \bigl\|\widetilde{L} \bigl(K_0^{-1/2} W K_0^{-1/2}\bigr) \widetilde{L}^{\dagger}\bigr\|
+    \le \|\widetilde{L}\|^2 \|W\|_{K_0}
+    \le \theta \|W\|_{K_0},
+  }
+  \p{so #{\rho(D_K \Phi(u_0, K_0)) \le \theta < 1} on all of
+  #{\grip/bh(H)}.}
+}
