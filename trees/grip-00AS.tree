@@ -1,0 +1,82 @@
+\import{grip-macros}
+\meta{agent-authored}{true}
+\tag{math}
+\tag{grip}
+\taxon{Example}
+\title{Thermal settling of the generalized amplitude-damping channel}
+\date{2026-12-04}
+
+\p{\strong{Setting:} Operator-algebraic (Band 1 of Channels, \ref{grip-008E}:
+a single qubit #{H = \mathbb{C}^2} with dimension #{d = 2}, thermal population
+parameter #{0 < p < 1}, and damping rate #{0 < \gamma \le 1}).}
+
+\p{The generalized amplitude-damping [CPTP channel](grip-009I)
+#{\Phi_{p,\gamma} : \grip/bh(\mathbb{C}^2) \to \grip/bh(\mathbb{C}^2)} models
+repeated contact of a qubit with a finite-temperature bath via the 4
+[Kraus operators](grip-009J) (\ref{grip-008G})}
+
+##{
+  \begin{aligned}
+    E_0 &= \sqrt{p}\begin{pmatrix} 1 & 0 \\ 0 & \sqrt{1 - \gamma} \end{pmatrix},
+    &
+    E_1 &= \sqrt{p}\begin{pmatrix} 0 & \sqrt{\gamma} \\ 0 & 0 \end{pmatrix}, \\
+    E_2 &= \sqrt{1 - p}\begin{pmatrix} \sqrt{1 - \gamma} & 0 \\ 0 & 1 \end{pmatrix},
+    &
+    E_3 &= \sqrt{1 - p}\begin{pmatrix} 0 & 0 \\ \sqrt{\gamma} & 0 \end{pmatrix},
+  \end{aligned}
+}
+
+\p{which satisfy #{\sum_{j=0}^{3} E_j^{\dagger} E_j = \grip/id_{\mathbb{C}^2}}.
+On an arbitrary qubit density matrix #{\rho \in \mathcal{D}(\mathbb{C}^2)} with
+diagonal entries #{r, 1 - r} (#{0 \le r \le 1}) and off-diagonal entry #{z}
+(#{|z|^2 \le r(1 - r)}), one step produces}
+
+##{
+  \Phi_{p,\gamma}(\rho)
+  = \begin{pmatrix}
+      (1 - \gamma) r + \gamma p & \sqrt{1 - \gamma}\, z \\
+      \sqrt{1 - \gamma}\, \bar{z} & (1 - \gamma)(1 - r) + \gamma(1 - p)
+    \end{pmatrix}.
+}
+
+\ol{
+  \li{\strong{One-step primitivity.} Using #{|z|^2 \le r(1 - r)} and completing
+  the square in the determinant of #{\Phi_{p,\gamma}(\rho)} yields}
+  ##{
+    \begin{aligned}
+      \det\Phi_{p,\gamma}(\rho)
+      &\ge \gamma(1 - \gamma)\bigl(r(1 - p) + (1 - r) p - r(1 - r)\bigr) + \gamma^2 p(1 - p) \\
+      &= \gamma(1 - \gamma)(r - p)^2 + \gamma p(1 - p)
+       \ge \gamma p(1 - p) > 0.
+    \end{aligned}
+  }
+  \p{Because #{\grip/tr_{\mathbb{C}^2}(\Phi_{p,\gamma}(\rho)) = 1} and
+  #{\det\Phi_{p,\gamma}(\rho) \ge \gamma p(1 - p) > 0}, both eigenvalues are
+  strictly positive (with smallest eigenvalue at least #{\gamma p(1 - p)}).
+  Thus #{\Phi_{p,\gamma}} is a [primitive channel](grip-00AN) in #{m = 1} step.}
+
+  \li{\strong{Unique faithful Gibbs state and coherence decay.} By
+  \ref{grip-00AP} (2), #{\Phi_{p,\gamma}} admits a unique [faithful](grip-009O)
+  fixed state #{\rho_{\infty} = \operatorname{diag}(p, 1 - p)}. For a qubit
+  Hamiltonian #{H_0 = \operatorname{diag}(0, \Delta E)} with
+  #{p = (1 + e^{-\beta\Delta E})^{-1}}, #{\rho_{\infty}} is the thermal
+  [KMS](grip-009O) Gibbs state #{Z_{\beta}^{-1} e^{-\beta H_0}}. Under #{n \ge 1}
+  repeated cells, the diagonal population error decays as #{(1 - \gamma)^n},
+  while the off-diagonal coherence decays at rate #{\sqrt{1 - \gamma}} per
+  cell:}
+  ##{
+    \Phi_{p,\gamma}^n(\rho) - \rho_{\infty}
+    = \begin{pmatrix}
+        (1 - \gamma)^n (r - p) & (1 - \gamma)^{n / 2} z \\
+        (1 - \gamma)^{n / 2} \bar{z} & -(1 - \gamma)^n (r - p)
+      \end{pmatrix}
+    \xrightarrow{n \to \infty} 0.
+  }
+
+  \li{\strong{Zero-temperature boundary.} At #{p \in \{0, 1\}} (standard
+  amplitude damping, #{0 < \gamma \le 1}), #{\Phi_{p,\gamma}} remains an
+  [ergodic channel](grip-00AN) converging to the pure state
+  #{\operatorname{diag}(1, 0)} (for #{p = 1}) or #{\operatorname{diag}(0, 1)}
+  (for #{p = 0}), but loses primitivity because its fixed state is no longer
+  faithful (\ref{grip-00AO}).}
+}
