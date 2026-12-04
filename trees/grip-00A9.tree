@@ -1,0 +1,59 @@
+\import{grip-macros}
+\meta{agent-authored}{true}
+\tag{math}
+\tag{grip}
+\taxon{Example}
+\title{Infinite resistive ladder and Kron fixed point}
+\date{2026-12-04}
+
+\p{\strong{Setting:} Algebraic over any commutative unital ring #{k} in which
+the resistances, conductances, and elimination pivots named below are units,
+specialized to positive real resistances #{R_1, R_2 > 0}.}
+
+\p{Extend the 4-rung unit ladder of \ref{grip-0014} to a half-infinite ladder
+built by repeating a single 2-terminal cell with series resistance #{R_1 \in k^{\times}}
+(conductance #{g_1 = R_1^{-1}}) followed by a shunt resistance #{R_2 \in k^{\times}}
+(conductance #{g_2 = R_2^{-1}}) to ground. In conductance variables, one cell
+acts on the left and right node potentials #{(u, v)} by the symmetric cell
+precision matrix}
+
+##{
+  S =
+  \begin{pmatrix}
+    g_1 & -g_1 \\
+    -g_1 & g_1 + g_2
+  \end{pmatrix}.
+}
+
+\p{Attaching a boundary conductance #{g} to the right terminal #{v} and
+eliminating the shared interior node #{v} by Kron reduction (\ref{grip-0015})
+with pivot #{d = g_1 + g_2 + g \in k^{\times}} produces the one-cell update}
+
+##{
+  \Phi(g) = g_1 - \frac{g_1^2}{g_1 + g_2 + g}
+  = \frac{g_1 (g_2 + g)}{g_1 + g_2 + g}.
+}
+
+\p{For #{g \in k^{\times}} with #{R = g^{-1}} and #{R_2 + R \in k^{\times}},
+the fixed-point condition #{\Phi(g) = g} takes the parallel-series resistance
+form}
+
+##{
+  R = R_1 + (R_2 \parallel R) = R_1 + \frac{R_2 R}{R_2 + R},
+}
+
+\p{which rearranges to the quadratic relation #{R^2 - R_1 R - R_1 R_2 = 0}.
+Over #{\mathbb{R}} with #{R_1, R_2 > 0}, this equation has two real roots:}
+
+##{
+  R_{\pm} = \frac{R_1}{2} \pm \sqrt{\frac{R_1^2}{4} + R_1 R_2}.
+}
+
+\p{Positivity of passive conductances discards #{R_{-} < 0} and selects the
+unique positive settled resistance #{R_{\infty} = R_{+} > 0}. For the unit
+ladder #{R_1 = R_2 = 1}, this yields the golden ratio
+#{R_{\infty} = (1 + \sqrt{5})/2} and settled conductance
+#{g_{\infty} = R_{\infty}^{-1} = (\sqrt{5} - 1)/2}, which is the limit of the
+finite Fibonacci iterates #{\Phi^n(0)} (#{1/2, 3/5, 8/13, 21/34, \dots}) from
+\ref{grip-0014}. At the fixed point, the per-cell elimination pivot is
+#{d = 2 + g_{\infty} = R_{\infty}^2 = (3 + \sqrt{5})/2}.}
