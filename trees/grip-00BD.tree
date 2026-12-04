@@ -1,0 +1,33 @@
+\import{grip-macros}
+\meta{agent-authored}{true}
+\tag{math}
+\tag{grip}
+\taxon{Remark}
+\title{What did not unify in the machine learning capability test}
+\date{2026-12-04}
+
+\p{The 4 worked examples of this chapter show how far Grip's existing
+5-family language reaches with zero ML-specific primitives, and equally
+where it stops:}
+
+\ol{
+  \li{\strong{Non-smooth activations.} Piecewise-linear activations such as
+  ReLU, hard thresholding, and argmax fall outside Design choice D6
+  ([action boxes](grip-00AX), \ref{grip-00AZ}). Extending stationary closing
+  beyond smooth #{C^1}/#{C^2} layers would require subdifferential or
+  Clarke-calculus semantics rather than smooth [multiplier actions](grip-00AX).}
+  \li{\strong{Stochastic optimization dynamics.} Rules S and E compute exact
+  deterministic parameter gradients of a fixed loss action. Mini-batch noise,
+  adaptive preconditioners, learning-rate dynamics, and implicit regularization
+  of stochastic gradient descent are not captured by stationary closing.}
+  \li{\strong{Non-Gaussian integration beyond stationary phase.} Rule S records
+  classical stationary values with running scalar #{1} (\ref{grip-00AY}). Exact
+  non-Gaussian marginalization, partition functions, and loop corrections
+  require Gaussian integration (C2), Feynman expansions (Pairings), or
+  numerical sampling rather than stationary closing.}
+  \li{\strong{Multiple stationary branches.} When #{\partial_V A = 0} admits
+  multiple solutions (non-convex training objectives, multimodal posteriors, or
+  caustics where #{\partial^2_V A} degenerates), rule S closes only locally
+  along a chosen nondegenerate branch (\ref{grip-00AZ} (1)) and supplies no
+  global branch-selection principle (\ref{grip-00AU}).}
+}
