@@ -13,6 +13,8 @@ separates the two invariants cleanly at #{0 = (0,0)}. Geometrically, substitutin
 exposing two perpendicular cuspidal branches along the negative #{x}- and #{y}-axes joined by a loop in the third quadrant.}
 
 \tikzfig{\startverb
+\definecolor{specBlue}{HTML}{3288BD}
+\definecolor{specRed}{HTML}{D53E4F}
 \begin{tikzpicture}[>=stealth, font=\small, scale=1.15]
   \draw[->, gray!65] (-2.1,0) -- (1.65,0) node[right, black] {$x$};
   \draw[->, gray!65] (0,-2.05) -- (0,1.65) node[above, black] {$y$};
@@ -21,14 +23,14 @@ exposing two perpendicular cuspidal branches along the negative #{x}- and #{y}-a
   \node[above right, gray!80!black, font=\scriptsize] at (0.65,-1.12) {$x+y = -\tfrac{1}{5}$};
   % Symmetric parametrization scaled by 2.2:
   % Branch 1: t in [-0.75, 1.0] -> (x, y) = 2.2*(-t^2/(1+t^5), -t^3/(1+t^5))
-  \draw[very thick, blue!75!black, domain=-0.75:1.0, samples=90]
+  \draw[very thick, specBlue, domain=-0.75:1.0, samples=90]
     plot ({-2.2*\x*\x/(1+\x*\x*\x*\x*\x)}, {-2.2*\x*\x*\x/(1+\x*\x*\x*\x*\x)});
   % Branch 2 (x <-> y symmetry): s in [-0.75, 1.0]
-  \draw[very thick, blue!75!black, domain=-0.75:1.0, samples=90]
+  \draw[very thick, specBlue, domain=-0.75:1.0, samples=90]
     plot ({-2.2*\x*\x*\x/(1+\x*\x*\x*\x*\x)}, {-2.2*\x*\x/(1+\x*\x*\x*\x*\x)});
-  \fill[red!75!black] (0,0) circle (2.5pt);
-  \draw[thin, red!65!black] (0.58,0.55) -- (0.07,0.07);
-  \node[above right, red!75!black, font=\scriptsize, align=left] at (0.54,0.52) {Double cusp at $(0,0)$:\\$\mu_0 = 11,\; \tau_0 = 10$};
+  \fill[specRed] (0,0) circle (2.5pt);
+  \draw[thin, specRed] (0.58,0.55) -- (0.07,0.07);
+  \node[above right, specRed, font=\scriptsize, align=left] at (0.54,0.52) {Double cusp at $(0,0)$:\\$\mu_0 = 11,\; \tau_0 = 10$};
   \node[above, font=\footnotesize\bfseries] at (-0.2,1.98) {Real locus of $f(x,y) = x^5 + y^5 + x^2 y^2 = 0$};
 \end{tikzpicture}
 \stopverb}
@@ -132,7 +134,7 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord) {
     float diff = 0.50 + 0.50 * abs(dot(n, L));
     float rim = pow(max(0.0, 1.0 - abs(dot(n, -rd))), 2.5) * 0.16;
     float singularGlow = isSpine ? 1.0 : smoothstep(0.14, 0.03, length(hp.xy));
-    vec3 baseCol = mix(vec3(0.24, 0.36, 0.74), vec3(0.88, 0.18, 0.18), singularGlow);
+    vec3 baseCol = mix(vec3(0.196, 0.533, 0.741), vec3(0.835, 0.243, 0.310), singularGlow);
     fragColor = vec4(clamp(baseCol * diff + rim, 0.0, 1.0), 1.0);
 }
 >>>
