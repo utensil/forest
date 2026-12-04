@@ -1,0 +1,98 @@
+\import{grip-macros}
+\meta{agent-authored}{true}
+\tag{math}
+\tag{grip}
+\taxon{Notation}
+\title{Circuits action boxes, map-box notation, and stationary closing}
+\date{2026-12-04}
+
+\p{Beyond the quadratic band of \ref{grip-004D}, Circuits admits general
+[action boxes](grip-00AX), [map boxes](grip-00AX) abbreviating
+[multiplier actions](grip-00AX) on Grip's existing dual wires
+(\ref{grip-003D}), and one additional primitive closing rule (rule S), proved
+in \ref{grip-00AZ} and matched to the quadratic band in \ref{grip-00B0}:}
+
+\ol{
+  \li{\strong{Action box and map-box notation.} An [action box](grip-00AX)
+  #{A} on even Circuits wires #{U \oplus V} denotes a polynomial, formal
+  power series, or real-valued variational action #{A(u, v)}. A
+  [map box](grip-00AX) #{f : X \to Y} with dual wire #{Y^*} abbreviates the
+  [multiplier action](grip-00AX)
+  ##{
+    A_f(x, y, \eta) := \langle \eta,\, f(x) - y \rangle
+    \qquad (x \in X,\; y \in Y,\; \eta \in Y^*),
+  }
+  with matching boundary ports #{X} at the top and #{(Y, Y^*)} at the bottom:
+  \grip/fig{\gripfit{\begin{tikzpicture}[baseline=(mid.base)]
+    \coordinate (mid) at (0,0);
+    \begin{scope}[xshift=0cm]
+      \draw[grip even] (-0.48, 0.95) -- (-0.48, 0.34);
+      \draw[grip even] (0.48, 0.95) -- (0.48, 0.34);
+      \draw[grip even] (-0.48, -0.34) -- (-0.48, -0.95);
+      \draw[grip even] (0.48, -0.34) -- (0.48, -0.95);
+      \node[draw=black, line width=1.05pt, fill=black!5, rounded corners=3pt,
+            minimum width=1.65cm, minimum height=0.68cm, font=\small] (A) at (0,0) {$A(u,v)$};
+      \node[grip label, anchor=south] at (-0.48, 0.98) {$U$};
+      \node[grip label, anchor=south] at (0.48, 0.98) {$V$};
+      \node[grip label, anchor=north] at (-0.48, -0.98) {$U$};
+      \node[grip label, anchor=north] at (0.48, -0.98) {$V$};
+    \end{scope}
+    \begin{scope}[xshift=3.8cm]
+      \draw[grip even] (-0.52, 0.95) -- (-0.52, 0.34);
+      \draw[grip even] (-0.52, -0.34) -- (-0.52, -0.95);
+      \draw[grip even] (0.52, -0.34) -- (0.52, -0.95);
+      \node[draw=black, line width=0.9pt, fill=white, rounded corners=2pt,
+            minimum width=1.65cm, minimum height=0.68cm, font=\small] (F) at (0,0) {$y = f(x)$};
+      \node[grip label, anchor=south] at (-0.52, 0.98) {$X$};
+      \node[grip label, anchor=north] at (-0.52, -0.98) {$Y$};
+      \node[grip label, anchor=north] at (0.52, -0.98) {$Y^*$};
+    \end{scope}
+    \node[font=\small] at (5.55, 0) {$:=$};
+    \begin{scope}[xshift=7.75cm]
+      \draw[grip even] (-0.58, 0.95) -- (-0.58, 0.34);
+      \draw[grip even] (-0.58, -0.34) -- (-0.58, -0.95);
+      \draw[grip even] (0.58, -0.34) -- (0.58, -0.95);
+      \node[draw=black, line width=1.05pt, fill=black!5, rounded corners=3pt,
+            minimum width=2.45cm, minimum height=0.68cm, font=\small] (Af) at (0,0) {$\langle \eta, f(x)-y \rangle$};
+      \node[grip label, anchor=south] at (-0.58, 0.98) {$X$};
+      \node[grip label, anchor=north] at (-0.58, -0.98) {$Y$};
+      \node[grip label, anchor=north] at (0.58, -0.98) {$Y^*$};
+    \end{scope}
+  \end{tikzpicture}}}}
+
+  \li{\strong{Rule S (stationary closing).} Capping an internal wire #{V} of an
+  action box #{A} replaces #{A} by the stationary reduced action
+  ##{
+    A^*(u) := A\bigl(u, v^*(u)\bigr)
+  }
+  with running scalar #{1}, guarded upfront by stationarity
+  #{\partial_V A = 0} and invertibility of the interior Hessian
+  #{\partial^2_V A} (or a unique polynomial or global #{C^1} solution; proved
+  in \ref{grip-00AZ}, and shown to reproduce the Schur complement of C2 and the
+  action-level associativity of C4 on precision boxes in \ref{grip-00B0}):
+  \grip/fig{\gripfit{\begin{tikzpicture}[baseline=(eq.base)]
+    \begin{scope}[xshift=0cm]
+      \draw[grip even] (-0.48, 0.95) -- (-0.48, -0.95);
+      \draw[grip even] (0.48, 0.95) -- (0.48, -0.68);
+      \node[draw=black, line width=1.05pt, fill=black!5, rounded corners=3pt,
+            minimum width=1.65cm, minimum height=0.66cm, font=\small] (Al) at (0,0.05) {$A(u,v)$};
+      \node[grip cap] (cap) at (0.48, -0.68) {};
+      \begin{scope}[on background layer]
+        \node[grip halo, fit=(Al)(cap)] {};
+      \end{scope}
+      \node[grip label, anchor=south] at (-0.48, 0.98) {$U$};
+      \node[grip label, anchor=south] at (0.48, 0.98) {$V$};
+      \node[grip label, anchor=north] at (-0.48, -0.98) {$U$};
+    \end{scope}
+    \node (eq) at (2.25, 0.05) {$\gripeq{S}{1}$};
+    \begin{scope}[xshift=4.1cm]
+      \draw[grip even] (0, 0.95) -- (0, -0.95);
+      \node[draw=black, line width=1.05pt, fill=black!5, rounded corners=3pt,
+            minimum width=1.45cm, minimum height=0.66cm, font=\small] (Ar) at (0,0.05) {$A^*(u)$};
+      \node[grip label, anchor=south] at (0, 0.98) {$U$};
+      \node[grip label, anchor=north] at (0, -0.98) {$U$};
+    \end{scope}
+    \node[font=\footnotesize, align=left, anchor=west] at (5.35, 0.05)
+      {guard: $\partial_V A(u, v^*) = 0$,\\ $\partial^2_V A(u, v^*)$ invertible};
+  \end{tikzpicture}}}}
+}

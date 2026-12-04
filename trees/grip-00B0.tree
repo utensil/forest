@@ -1,0 +1,130 @@
+\import{grip-macros}
+\meta{agent-authored}{true}
+\tag{math}
+\tag{grip}
+\taxon{Proposition}
+\title{Quadratic-band identification: stationary closing reproduces C2 and C4}
+\date{2026-12-04}
+
+\p{\strong{Setting:} Finite free modules #{X, Y} (and #{Y = Y_1 \oplus Y_2} for
+associativity) over a commutative unital ring #{k} with #{1_k \neq 0}; over
+#{k} with #{2 \in k^{\times}} (including #{\mathbb{R}}) for (1), and over an
+arbitrary commutative unital ring #{k} (without requiring #{2 \in k^{\times}})
+for (2).}
+
+\p{Let #{Q : X \oplus Y \to (X \oplus Y)^*} be a symmetric
+\vocabk{precision box}{grip-0092} with block restrictions
+#{A = \iota_X^* Q \iota_X}, #{B = \iota_X^* Q \iota_Y},
+#{B^* = \iota_Y^* Q \iota_X}, and #{C = \iota_Y^* Q \iota_Y}, and assume
+#{C : Y \to Y^*} is invertible. Then:}
+
+\ol{
+  \li{\strong{Identification when #{2 \in k^{\times}}.} For the quadratic
+  \vocabk{action box}{grip-00AX}}
+  ##{
+    A_Q(x, y)
+    := \frac{1}{2}\langle x, A x \rangle
+       + \langle x, B y \rangle
+       + \frac{1}{2}\langle y, C y \rangle,
+  }
+  \p{we have #{\partial_Y A_Q(x, y) = B^* x + C y} and constant invertible
+  Hessian #{\partial^2_Y A_Q = C : Y \to Y^*}. Global algebraic
+  \vocabk{stationary closing}{grip-00AX} (rule S, \ref{grip-00AZ} (2)) gives
+  the unique polynomial branch #{y^*(x) = -C^{-1} B^* x} and reduced action}
+  ##{
+    A_Q^*(x)
+    = \frac{1}{2}\langle x, S x \rangle,
+    \qquad
+    S = A - B C^{-1} B^*,
+  }
+  \p{recovering the exact \vocabk{Schur complement}{grip-0092} of rule C2
+  (\ref{grip-004E}). On a splitting #{Y = Y_1 \oplus Y_2} where both
+  #{C_1 := \iota_{Y_1}^* C \iota_{Y_1}} and #{C} are invertible, closing
+  #{Y_1} then #{Y_2} by rule S yields the same reduced action as closing
+  #{Y_1 \oplus Y_2} at once, reproducing the action-level associativity of rule
+  C4 (\ref{grip-004H}).}
+
+  \li{\strong{Quadratic-form identification over arbitrary #{k}.} Without
+  assuming #{2 \in k^{\times}}, let #{q} be a quadratic form on #{X \oplus Y}
+  given by}
+  ##{
+    q(x, y) = q_A(x) + \langle x, B y \rangle + q_C(y),
+  }
+  \p{whose polar bilinear form #{b_q} defined by}
+  ##{
+    b_q\bigl((x, y), (x', y')\bigr)
+    := q(x + x', y + y') - q(x, y) - q(x', y')
+  }
+  \p{equals #{Q} (with invertible #{C = b_{q_C}}). Then
+  #{\partial_Y q(x, y) = B^* x + C y} identically over #{k}, global stationary
+  closing at #{y^*(x) = -C^{-1} B^* x} yields
+  #{q^*(x) := q(x, -C^{-1} B^* x)}, and its polar bilinear form equals the
+  exact Schur complement:}
+  ##{
+    b_{q^*}(x, x')
+    = \langle x,\, (A - B C^{-1} B^*) x' \rangle
+    \qquad (x, x' \in X).
+  }
+}
+
+\proof{
+  \p{For (1), symmetry of #{A} and #{C} with #{2 \in k^{\times}} gives
+  #{\partial_Y A_Q(x, y) = B^* x + C y}, with invertible Hessian #{C}. Setting
+  #{B^* x + C y = 0} gives the unique polynomial solution
+  #{y^*(x) = -C^{-1} B^* x}, and substitution yields}
+
+  ##{
+    \begin{aligned}
+      A_Q^*(x)
+      &= \frac{1}{2}\langle x, A x \rangle
+         - \langle x, B C^{-1} B^* x \rangle
+         + \frac{1}{2}\langle -C^{-1} B^* x,\, C(-C^{-1} B^* x) \rangle \\
+      &= \frac{1}{2}\langle x,\, (A - B C^{-1} B^*) x \rangle
+       = \frac{1}{2}\langle x, S x \rangle.
+    \end{aligned}
+  }
+
+  \p{On #{Y = Y_1 \oplus Y_2} with #{C_1} and #{C} invertible, \ref{grip-004H}
+  ensures that the intermediate #{Y_2}-block
+  #{\widetilde{C}_2 = C_{22} - C_{21} C_1^{-1} C_{12}} after closing #{Y_1} is
+  invertible (so the second rule-S step is guarded) and that the resulting
+  Schur complement coincides with closing #{Y_1 \oplus Y_2} at once.}
+
+  \p{For (2), choose a basis of #{Y} and write}
+
+  ##{
+    q_C(y) = \sum_i c_{ii} y_i^2 + \sum_{i < j} c_{ij} y_i y_j.
+  }
+
+  \p{Its polar bilinear form is}
+
+  ##{
+    b_{q_C}(y, w)
+    = \sum_i 2 c_{ii} y_i w_i + \sum_{i < j} c_{ij}(y_i w_j + y_j w_i),
+  }
+
+  \p{so #{C} has diagonal entries #{2 c_{ii}} and off-diagonal entries
+  #{c_{ij} = c_{ji}}. Differentiating #{q_C(y)} formally in #{y_r} produces
+  #{2 c_{rr} y_r + \sum_{j \neq r} c_{rj} y_j = (C y)_r}, so
+  #{\partial_Y q(x, y) = B^* x + C y} holds without dividing by #{2}. Solving
+  gives #{y^*(x) = -C^{-1} B^* x} and}
+
+  ##{
+    q^*(x)
+    = q_A(x) - \langle x, B C^{-1} B^* x \rangle + q_C(-C^{-1} B^* x).
+  }
+
+  \p{Expand #{b_{q^*}(x, x') = q^*(x + x') - q^*(x) - q^*(x')} term by term.
+  The first term gives #{\langle x, A x' \rangle}, the second gives
+  #{-2\langle x, B C^{-1} B^* x' \rangle} by symmetry of #{B C^{-1} B^*}, and
+  the third gives}
+
+  ##{
+    b_{q_C}\bigl(-C^{-1} B^* x,\, -C^{-1} B^* x'\bigr)
+    = \bigl\langle -C^{-1} B^* x,\, C(-C^{-1} B^* x') \bigr\rangle
+    = \langle x, B C^{-1} B^* x' \rangle.
+  }
+
+  \p{Summing the three contributions cancels the factor of #{2} identically
+  over #{k} and yields #{b_{q^*}(x, x') = \langle x, (A - B C^{-1} B^*) x' \rangle}.}
+}

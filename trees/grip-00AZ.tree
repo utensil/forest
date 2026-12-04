@@ -1,0 +1,119 @@
+\import{grip-macros}
+\meta{agent-authored}{true}
+\tag{math}
+\tag{grip}
+\taxon{Proposition}
+\title{Soundness of stationary closing (rule S)}
+\date{2026-12-04}
+
+\p{\strong{Setting:} Real Hilbert spaces #{U, V} for (1); finite free modules
+over a commutative unital ring #{k} (#{1_k \neq 0}) or real Hilbert spaces for
+(2); finite free #{k}-modules #{U = k^m}, #{V = k^n} with formal power series
+#{k\lbrack\lbrack u, v \rbrack\rbrack} for (3).}
+
+\p{Let #{A} be an \vocabk{action box}{grip-00AX} on #{U \oplus V}. Then the
+\vocabk{stationary closing}{grip-00AX} (rule S) of #{V} is well defined with
+running scalar #{1} in three regimes:}
+
+\ol{
+  \li{\strong{Analytic local closing.} Suppose #{A : \Omega \to \mathbb{R}} is
+  #{C^2} on an open neighborhood #{\Omega \subseteq U \oplus V} of
+  #{(u_0, v_0)}, #{\partial_V A(u_0, v_0) = 0}, and
+  #{\partial^2_V A(u_0, v_0) : V \to V^*} is a bounded linear isomorphism.
+  Then there exist open neighborhoods #{U_0 \ni u_0} and #{V_0 \ni v_0} with
+  #{U_0 \times V_0 \subseteq \Omega} and a unique #{C^1} map
+  #{v^* : U_0 \to V_0} with #{v^*(u_0) = v_0},
+  #{\partial_V A(u, v^*(u)) = 0}, and #{\partial^2_V A(u, v^*(u)) : V \to V^*}
+  a bounded linear isomorphism for all #{u \in U_0}. Moreover,
+  #{A^*(u) := A(u, v^*(u))} is #{C^2} on #{U_0}, with
+  #{D_u A^*(u) = \partial_u A(u, v^*(u))} and Schur-complement Hessian}
+  ##{
+    D^2_u A^*(u)
+    = \partial^2_u A\bigl(u, v^*(u)\bigr)
+      - \partial_{u V} A\bigl(u, v^*(u)\bigr)\,
+        \bigl(\partial^2_V A(u, v^*(u))\bigr)^{-1}\,
+        \partial_{V u} A\bigl(u, v^*(u)\bigr).
+  }
+
+  \li{\strong{Algebraic and decoupled global closing.} In the polynomial band
+  over #{k}, if #{\partial_V A(u, \psi(u)) = 0} admits a unique polynomial
+  solution #{\psi \in \operatorname{Sym}(U^*) \otimes_k V} in
+  #{\operatorname{Sym}(U^*) \otimes_k V^*}, then
+  #{A^*(u) := A(u, \psi(u)) \in \operatorname{Sym}(U^*)} is uniquely
+  determined. In the smooth Hilbert band, if #{A : \Omega \to \mathbb{R}} is
+  #{C^1} and on an open subset #{U_0 \subseteq U} there is a #{C^1} map
+  #{\psi : U_0 \to V} whose graph lies in #{\Omega} such that #{v = \psi(u)}
+  is the unique solution of #{\partial_V A(u, v) = 0} with #{(u, v) \in \Omega}
+  for every #{u \in U_0}, then #{A^*(u) := A(u, \psi(u))} is globally defined
+  and #{C^1} on #{U_0}.}
+
+  \li{\strong{Formal power-series closing.} If
+  #{A \in k\lbrack\lbrack u, v \rbrack\rbrack} satisfies
+  #{\partial_V A(0, 0) = 0} and
+  #{H_0 := \partial^2_V A(0, 0) \in \operatorname{GL}_n(k)}, there is a unique
+  formal series #{v^*(u) \in (u)\, k\lbrack\lbrack u \rbrack\rbrack^n} solving
+  #{\partial_V A(u, v^*(u)) = 0}, and
+  #{A^*(u) := A(u, v^*(u)) \in k\lbrack\lbrack u \rbrack\rbrack} is uniquely
+  determined.}
+}
+
+\proof{
+  \p{For (1), set #{F(u, v) := \partial_V A(u, v)}. Then #{F} is #{C^1},
+  #{F(u_0, v_0) = 0}, and #{D_v F(u_0, v_0) = \partial^2_V A(u_0, v_0)} is a
+  bounded isomorphism. By the Banach implicit function theorem, there exist
+  open neighborhoods #{U_0 \ni u_0}, #{V_0 \ni v_0} with
+  #{U_0 \times V_0 \subseteq \Omega} and a unique #{C^1} map
+  #{v^* : U_0 \to V_0} with #{v^*(u_0) = v_0} and #{F(u, v^*(u)) = 0} on
+  #{U_0}; shrinking #{U_0} keeps #{\partial^2_V A(u, v^*(u))} invertible by
+  openness of bounded linear isomorphisms.}
+
+  \p{Writing #{\partial_{V u} A := D_u(\partial_V A) : U \to V^*} and
+  #{\partial_{u V} A := D_v(\partial_u A) : V \to U^*}, differentiating
+  #{F(u, v^*(u)) = 0} gives}
+
+  ##{
+    D_u v^*(u)
+    = -\bigl(\partial^2_V A(u, v^*(u))\bigr)^{-1}\,
+      \partial_{V u} A\bigl(u, v^*(u)\bigr).
+  }
+
+  \p{By the chain rule and #{\partial_V A(u, v^*(u)) = 0},}
+
+  ##{
+    D_u A^*(u)
+    = \partial_u A\bigl(u, v^*(u)\bigr)
+      + \partial_V A\bigl(u, v^*(u)\bigr) \circ D_u v^*(u)
+    = \partial_u A\bigl(u, v^*(u)\bigr).
+  }
+
+  \p{Since #{\partial_u A} and #{v^*} are #{C^1}, #{D_u A^*} is #{C^1}, so
+  #{A^*} is #{C^2} and differentiating once more yields the stated Hessian.}
+
+  \p{For (2), uniqueness of #{\psi} in the polynomial ring (respectively on
+  #{U_0}) makes #{A^*(u) = A(u, \psi(u))} uniquely defined, and substitution
+  preserves polynomials over #{k} and #{C^1} maps on real Hilbert spaces.}
+
+  \p{For (3), expand
+  #{\partial_V A(u, v) \in k\lbrack\lbrack u, v \rbrack\rbrack^n} by total
+  degree:}
+
+  ##{
+    \partial_V A(u, v)
+    = H_0 v + L u + R(u, v),
+  }
+
+  \p{where #{L = \partial_{V u} A(0, 0)} and every monomial of #{R} has total
+  degree at least #{2}. Writing #{v^*(u) = \sum_{d \ge 1} v^{(d)}(u)} into
+  homogeneous parts, degree #{1} uniquely fixes
+  #{v^{(1)}(u) = -H_0^{-1} L u}. For each #{d \ge 2}, the degree-#{d} part of
+  #{R(u, v^*(u))} depends only on #{v^{(1)}, \dots, v^{(d-1)}}, so}
+
+  ##{
+    H_0 v^{(d)}(u)
+    + \bigl[R\bigl(u, v^{(1)} + \dots + v^{(d-1)}\bigr)\bigr]_d = 0
+  }
+
+  \p{uniquely determines #{v^{(d)}(u)} via #{H_0^{-1}}. Because #{v^*(0) = 0},
+  substitution into #{A} converges formally in
+  #{k\lbrack\lbrack u \rbrack\rbrack}.}
+}

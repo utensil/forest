@@ -1,0 +1,75 @@
+\import{grip-macros}
+\meta{agent-authored}{true}
+\tag{math}
+\tag{grip}
+\taxon{Definition}
+\title{Action boxes, multiplier actions, map boxes, and stationary closing}
+\date{2026-12-04}
+
+\p{Let #{U, V, X, Y} be even Circuits wire spaces, taken in either of two
+semantic bands:}
+
+\ul{
+  \li{\strong{Ring-level polynomial and formal band (Design choice D5):}
+  finite free modules over a commutative unital ring #{k} with #{1_k \neq 0},
+  where actions lie in the polynomial algebra #{\operatorname{Sym}((U \oplus V)^*)}
+  (or, in fixed bases, the formal power series ring
+  #{k\lbrack\lbrack u, v \rbrack\rbrack}), with formal partial differential
+  #{\partial_V A} in #{\operatorname{Sym}((U \oplus V)^*) \otimes_k V^*} (or
+  #{k\lbrack\lbrack u, v \rbrack\rbrack \otimes_k V^*}) and formal Hessian
+  #{\partial^2_V A} in
+  #{\operatorname{Sym}((U \oplus V)^*) \otimes_k \operatorname{Hom}_k(V, V^*)}
+  (or #{k\lbrack\lbrack u, v \rbrack\rbrack \otimes_k \operatorname{Hom}_k(V, V^*)}),
+  whose evaluation at a point or origin is a linear map #{V \to V^*}.}
+  \li{\strong{Real Hilbert and Euclidean smooth band (Design choice D6):}
+  real Hilbert (or finite-dimensional Euclidean) spaces equipped with a
+  continuous inner product and continuous dual #{Y^* = \grip/bh(Y, \mathbb{R})},
+  where actions are real-valued #{C^2} functions on an open domain
+  #{\Omega \subseteq U \oplus V} (or #{C^1} when closing decoupled multiplier
+  systems), with pointwise partial differential
+  #{\partial_V A(u, v) \in V^*} and Hessian
+  #{\partial^2_V A(u, v) : V \to V^*}. Complex Hilbert spaces enter this band
+  through their underlying real Hilbert space with inner product
+  #{\operatorname{Re}\langle \cdot, \cdot \rangle_H}.}
+}
+
+\p{In either band, we define 4 notions:}
+
+\ol{
+  \li{An \newvocab{action box} on even Circuits wires #{U \oplus V} is a
+  polynomial, formal power series, or real-valued function #{A(u, v)} on
+  #{U \oplus V} (or on an open domain #{\Omega \subseteq U \oplus V}), paired
+  with a running scalar (Design choice D4, \ref{grip-003B}). Parallel
+  juxtaposition of action boxes adds their actions on the direct-sum wire
+  space, and joining two wires by a \vocabk{copy spider}{grip-000Y} identifies
+  their variables and sums the incident actions.}
+
+  \li{Given a map #{f : \Omega_X \to Y} (a polynomial map #{X \to Y} in the
+  ring band, or a #{C^1} map on an open domain #{\Omega_X \subseteq X} in the
+  smooth band), its \newvocab{multiplier action} is the action box on
+  #{\Omega_X \times Y \times Y^*} (or #{X \oplus Y \oplus Y^*}) defined via
+  the canonical dual pairing by}
+  ##{
+    A_f(x, y, \eta) := \langle \eta,\, f(x) - y \rangle
+    \qquad (x \in \Omega_X,\; y \in Y,\; \eta \in Y^*).
+  }
+
+  \li{A \newvocab{map box} for #{f : \Omega_X \to Y} is the graphical
+  abbreviation (\ref{grip-00AV}) denoting the action box #{A_f} on the open
+  wires #{X}, #{Y}, and #{Y^*}.}
+
+  \li{Given an action box #{A} on #{U \oplus V} with capped internal wire #{V}
+  and a stationary branch #{v^*} (a #{C^1} map #{v^* : U_0 \to V} with
+  #{(u, v^*(u)) \in \Omega} in the smooth band, a polynomial
+  #{\psi \in \operatorname{Sym}(U^*) \otimes_k V} in the polynomial band, or a
+  formal series #{v^*(u) \in (u)\, k\lbrack\lbrack u \rbrack\rbrack^n} in the
+  formal band) satisfying #{\partial_V A(u, v^*(u)) = 0}, the
+  \newvocab{stationary closing} of #{V} (rule S) is the reduced action box}
+  ##{
+    A^*(u) := A\bigl(u, v^*(u)\bigr),
+  }
+  \p{carrying running scalar #{1} and guarded upfront (Design choice D6) by
+  invertibility of the interior Hessian #{\partial^2_V A(u, v^*(u)) : V \to V^*}
+  (or #{\partial^2_V A(0, 0)} in the formal band, or an explicit unique
+  polynomial or global #{C^1} solution of #{\partial_V A = 0}).}
+}
