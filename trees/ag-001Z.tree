@@ -48,35 +48,52 @@ vec2 intersectBox(vec3 ro, vec3 rd, vec3 b) {
 }
 
 float fCurve(vec3 p) {
-    float x = p.x * 0.95;
-    float y = p.y * 0.95;
+    float x = p.x * 0.78;
+    float y = p.y * 0.78;
     float x2 = x * x, y2 = y * y;
     return x2 * x2 * x + y2 * y2 * y + x2 * y2;
 }
 
 vec3 gradCurve(vec3 p) {
-    float x = p.x * 0.95;
-    float y = p.y * 0.95;
+    float x = p.x * 0.78;
+    float y = p.y * 0.78;
     float x2 = x * x, y2 = y * y;
     return vec3(5.0 * x2 * x2 + 2.0 * x * y2, 5.0 * y2 * y2 + 2.0 * x2 * y, 0.0);
 }
 
+float intersectSpine(vec3 ro, vec3 rd, float r, float tMin, float tMax) {
+    float a = dot(rd.xy, rd.xy);
+    if (a < 1e-7) return -1.0;
+    float b = dot(ro.xy, rd.xy);
+    float c = dot(ro.xy, ro.xy) - r * r;
+    float disc = b * b - a * c;
+    if (disc < 0.0) return -1.0;
+    float sq = sqrt(disc);
+    float t0 = (-b - sq) / a;
+    if (t0 >= tMin && t0 <= tMax) return t0;
+    float t1 = (-b + sq) / a;
+    if (t1 >= tMin && t1 <= tMax) return t1;
+    return -1.0;
+}
+
 void mainImage(out vec4 fragColor, in vec2 fragCoord) {
     vec2 uv = 2.0 * (fragCoord - 0.5 * iResolution.xy) / iResolution.y;
-    float yaw = 0.85 + 0.55 * sin(iTime * 0.5);
-    float pitch = 0.52 + 0.14 * cos(iTime * 0.4);
-    vec3 ro = vec3(3.1 * cos(pitch) * cos(yaw), 3.1 * cos(pitch) * sin(yaw), 3.1 * sin(pitch));
+    float yaw = -2.20 + 0.65 * sin(iTime * 0.45);
+    float pitch = 0.72 + 0.14 * cos(iTime * 0.35);
+    vec3 ro = vec3(3.3 * cos(pitch) * cos(yaw), 3.3 * cos(pitch) * sin(yaw), 3.3 * sin(pitch));
     vec3 fwd = normalize(-ro);
     vec3 right = normalize(cross(fwd, vec3(0.0, 0.0, 1.0)));
     vec3 up = cross(right, fwd);
     vec3 rd = normalize(fwd + 0.50 * (uv.x * right + uv.y * up));
 
-    vec2 hit = intersectBox(ro, rd, vec3(0.92));
+    vec2 hit = intersectBox(ro, rd, vec3(0.92, 0.92, 0.75));
     if (hit.x > hit.y || hit.y < 0.0) { fragColor = vec4(0.0); return; }
     float tStart = max(hit.x, 0.0);
     float tEnd = hit.y;
 
-    const int N = 120;
+    float spineT = intersectSpine(ro, rd, 0.032, tStart, tEnd);
+
+    const int N = 160;
     float dt = (tEnd - tStart) / float(N);
     float prevV = fCurve(ro + rd * tStart);
     float hitT = -1.0;
@@ -96,16 +113,27 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord) {
         prevV = curV;
     }
 
+    bool isSpine = false;
+    if (spineT > 0.0 && (hitT < 0.0 || spineT < hitT)) {
+        hitT = spineT;
+        isSpine = true;
+    }
     if (hitT < 0.0) { fragColor = vec4(0.0); return; }
+
     vec3 hp = ro + rd * hitT;
-    vec3 g = gradCurve(hp);
-    vec3 n = (length(g) > 1e-5) ? normalize(g) : vec3(0.0, 0.0, 1.0);
-    if (dot(n, rd) > 0.0) n = -n;
-    vec3 L = normalize(vec3(0.4, 0.6, 0.7));
-    float diff = 0.50 + 0.50 * max(dot(n, L), 0.0);
-    float singularGlow = smoothstep(0.14, 0.02, length(hp.xy));
-    vec3 baseCol = mix(vec3(0.24, 0.34, 0.72), vec3(0.86, 0.22, 0.22), singularGlow);
-    fragColor = vec4(clamp(baseCol * diff, 0.0, 1.0), 1.0);
+    vec3 n;
+    if (isSpine) {
+        n = normalize(vec3(hp.xy, 0.0));
+    } else {
+        vec3 g = gradCurve(hp);
+        n = (length(g) > 1e-5) ? normalize(g) : vec3(0.0, 0.0, 1.0);
+    }
+    vec3 L = normalize(vec3(-0.4, -0.5, 0.75));
+    float diff = 0.50 + 0.50 * abs(dot(n, L));
+    float rim = pow(max(0.0, 1.0 - abs(dot(n, -rd))), 2.5) * 0.16;
+    float singularGlow = isSpine ? 1.0 : smoothstep(0.14, 0.03, length(hp.xy));
+    vec3 baseCol = mix(vec3(0.24, 0.36, 0.74), vec3(0.88, 0.18, 0.18), singularGlow);
+    fragColor = vec4(clamp(baseCol * diff + rim, 0.0, 1.0), 1.0);
 }
 >>>
 \figcaption{Real-locus 3D extruded singular surface #{x^5 + y^5 + x^2 y^2 = 0} (hover to orbit around the red double-cusp spine at #{x = y = 0}).}
@@ -136,4 +164,4 @@ span #{\OO_{\AA^2,0}/J_0(f)}.}
 \end{aligned}}
 vanish identically on #{J_0(f)} while forming the dual basis on #{x y^2, x^2 y, x^2 y^2}. Consequently #{\mu_0(f) = 11}. Finally, the identity
 ##{5 f - x f_x - y f_y = x^2 y^2}
-shows that adjoining #{f} to #{J_0(f)} kills precisely the one-dimensional span of #{x^2 y^2}, giving #{\tau_0(f) = 10 < 11 = \mu_0(f)}.}
+shows that #{f \equiv \tfrac{1}{5} x^2 y^2 \pmod{J_0(f)}}. Since #{x \cdot x^2 y^2 = x^3 y^2 \in J_0(f)} and #{y \cdot x^2 y^2 = x^2 y^3 \in J_0(f)}, adjoining #{f} to #{J_0(f)} kills precisely the one-dimensional span of #{x^2 y^2}, giving #{\tau_0(f) = 10 < 11 = \mu_0(f)}.}
