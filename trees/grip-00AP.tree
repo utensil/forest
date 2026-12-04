@@ -1,0 +1,135 @@
+\import{grip-macros}
+\meta{agent-authored}{true}
+\tag{math}
+\tag{grip}
+\taxon{Proposition}
+\title{Invariant states of unital positive maps and primitive quantum channels}
+\date{2026-12-04}
+
+\p{\strong{Setting:} Operator-algebraic: in (1), a nonzero unital
+\vocabk{C*-algebra}{grip-009N} #{\mathcal{A}} (including any nonzero
+\vocabk{von Neumann algebra}{grip-009S} or \vocabk{Type III factor}{grip-009S})
+and a unital positive map #{T : \mathcal{A} \to \mathcal{A}}; in (2), a
+#{d}-dimensional complex Hilbert space #{H} (#{d \ge 1}) and a
+\vocabk{CPTP channel}{grip-009I} #{\Phi : \grip/bh(H) \to \grip/bh(H)} with
+\vocabk{trace norm}{grip-009J} #{\|X\|_1 := \grip/tr_H(|X|)}.}
+
+\ol{
+  \li{\strong{General C*-algebra existence (Type III safe).} The convex set
+  #{\mathcal{S}_T(\mathcal{A})} of \vocabk{invariant states}{grip-00AN} of
+  #{T} is nonempty and weak-star compact, and contains at least one
+  \vocabk{ergodic state}{grip-00AN}. When #{\mathcal{A} = \mathcal{M}} is a von
+  Neumann algebra and #{T} is normal, there need not exist a normal invariant
+  state without an extra weak-compactness hypothesis on the predual orbit.}
+
+  \li{\strong{Finite-dimensional primitive contraction.} Suppose #{\Phi} is a
+  \vocabk{primitive channel}{grip-00AN}, with #{\Phi^m(\sigma) > 0} for all
+  #{\sigma \in \mathcal{D}(H)} at some integer #{m \ge 1}, and set}
+  ##{
+    \eta := \min_{\sigma \in \mathcal{D}(H)}
+      \lambda_{\min}\bigl(\Phi^m(\sigma)\bigr) > 0.
+  }
+  \p{Then #{0 \le 1 - d\eta < 1}, and for all density operators
+  #{\rho_1, \rho_2 \in \mathcal{D}(H)},}
+  ##{
+    \bigl\|\Phi^m(\rho_1) - \Phi^m(\rho_2)\bigr\|_1
+    \le (1 - d\eta)\,\|\rho_1 - \rho_2\|_1.
+  }
+  \p{Consequently, #{\Phi} is an \vocabk{ergodic channel}{grip-00AN} with a
+  unique fixed state #{\rho_{\infty} \in \mathcal{D}(H)}; #{\rho_{\infty}} is
+  \vocabk{faithful}{grip-009O} (#{\rho_{\infty} \ge \eta\grip/id_H > 0}), and
+  every initial state #{\rho_0 \in \mathcal{D}(H)} converges exponentially for
+  every integer #{n \ge 0} (with #{0^0 := 1}):}
+  ##{
+    \bigl\|\Phi^n(\rho_0) - \rho_{\infty}\bigr\|_1
+    \le 2(1 - d\eta)^{\lfloor n / m \rfloor}
+    \xrightarrow{n \to \infty} 0.
+  }
+}
+
+\proof{
+  \p{For (1), every state #{\omega \in \mathcal{S}(\mathcal{A})} satisfies
+  #{\omega(1) = 1} and #{|\omega(a)|^2 \le \omega(1)\omega(a^* a) \le \|a\|^2}
+  (since #{\|a\|^2 1 - a^* a \ge 0}), so #{\|\omega\| = 1}. Thus
+  #{\mathcal{S}(\mathcal{A})} is a weak-star closed convex subset of the unit
+  ball of #{\mathcal{A}^*}, hence weak-star compact by Banach-Alaoglu. Because
+  #{\mathcal{A} \neq \{0\}}, Hahn-Banach extends #{\lambda 1 \mapsto \lambda}
+  to a norm-one functional #{\omega_0 \in \mathcal{A}^*}, which is a state
+  (\citet{Proposition 2.3.11}{bratteli1987operator}), so
+  #{\mathcal{S}(\mathcal{A}) \neq \emptyset}.}
+
+  \p{By induction, every #{T^k} is unital and positive, so
+  #{\omega_0 \circ T^k \in \mathcal{S}(\mathcal{A})} with
+  #{\|\omega_0 \circ T^k\| = 1}. Define the Cesàro averages}
+  ##{
+    \omega_N := \frac{1}{N} \sum_{k=0}^{N-1} \omega_0 \circ T^k
+    \in \mathcal{S}(\mathcal{A})
+    \qquad (N \ge 1).
+  }
+  \p{By weak-star compactness of #{\mathcal{S}(\mathcal{A})}, the sequence
+  #{(\omega_N)} has a weak-star convergent subnet
+  #{\omega_{N_{\alpha}} \to \omega \in \mathcal{S}(\mathcal{A})}. For every
+  #{a \in \mathcal{A}}, telescoping gives}
+  ##{
+    \bigl|\omega_N(T(a)) - \omega_N(a)\bigr|
+    = \frac{1}{N}\bigl|\omega_0(T^N(a)) - \omega_0(a)\bigr|
+    \le \frac{2\|a\|}{N}
+    \longrightarrow 0.
+  }
+  \p{Evaluating the subnet limit at #{T(a)} and #{a} yields
+  #{\omega(T(a)) = \omega(a)} for all #{a \in \mathcal{A}}, so
+  #{\omega \in \mathcal{S}_T(\mathcal{A})} (realizing Markov-Kakutani). Since
+  #{\mathcal{S}_T(\mathcal{A})} is nonempty, convex, and weak-star closed in
+  #{\mathcal{S}(\mathcal{A})}, it is weak-star compact and has an extreme point
+  (an ergodic state) by Krein-Milman.}
+
+  \p{For the normality caveat, on #{\mathcal{M} = \ell^{\infty}(\mathbb{Z})}
+  the bilateral shift #{(T f)(n) := f(n + 1)} is a normal #{*}-automorphism
+  (hence unital completely positive), yet no normal state assigns equal mass to every integer
+  #{n \in \mathbb{Z}}.}
+
+  \p{For (2), #{\mathcal{D}(H)} is compact and
+  #{\sigma \mapsto \lambda_{\min}(\Phi^m(\sigma))} is continuous and strictly
+  positive, so #{\eta > 0} is attained. Any #{\sigma \in \mathcal{D}(H)}
+  satisfies #{1 = \grip/tr_H(\Phi^m(\sigma)) \ge d\eta}, giving
+  #{0 \le 1 - d\eta < 1}.}
+
+  \p{Let #{\rho_1, \rho_2 \in \mathcal{D}(H)} be distinct (the case
+  #{\rho_1 = \rho_2} is trivial). Spectral decomposition of the traceless self-adjoint operator #{\rho_1 - \rho_2}
+  writes #{\rho_1 - \rho_2 = \Delta_+ - \Delta_-} with orthogonal
+  #{\Delta_{\pm} \ge 0} satisfying}
+  ##{
+    \grip/tr_H(\Delta_+)
+    = \grip/tr_H(\Delta_-)
+    = t
+    := \frac{1}{2}\|\rho_1 - \rho_2\|_1 > 0.
+  }
+  \p{Set #{\sigma_{\pm} := t^{-1}\Delta_{\pm} \in \mathcal{D}(H)} and
+  #{R_{\pm} := \Phi^m(\sigma_{\pm}) - \eta\grip/id_H \ge 0}. Then
+  #{\|R_{\pm}\|_1 = \grip/tr_H(R_{\pm}) = 1 - d\eta}, and}
+  ##{
+    \begin{aligned}
+      \bigl\|\Phi^m(\rho_1) - \Phi^m(\rho_2)\bigr\|_1
+      &= t\,\bigl\|R_+ - R_-\bigr\|_1 \\
+      &\le t\bigl(\|R_+\|_1 + \|R_-\|_1\bigr)
+      = (1 - d\eta)\,\|\rho_1 - \rho_2\|_1.
+    \end{aligned}
+  }
+  \p{Since #{0 \le 1 - d\eta < 1} and #{(\mathcal{D}(H), \|\cdot\|_1)} is
+  complete, Banach's contraction principle yields a unique fixed state
+  #{\rho_{\infty}} of #{\Phi^m}. Both #{\Phi(\rho_{\infty})} and every fixed
+  state of #{\Phi} are fixed by #{\Phi^m}, so #{\rho_{\infty}} is the unique
+  fixed state of #{\Phi}, and
+  #{\rho_{\infty} = \Phi^m(\rho_{\infty}) \ge \eta\grip/id_H > 0} is faithful.}
+
+  \p{Finally, for any integer #{n \ge 0}, write #{n = q m + r} with
+  #{q = \lfloor n / m \rfloor} and #{0 \le r < m}. Applying the #{m}-step
+  contraction #{q} times to #{\Phi^r(\rho_0)} and #{\rho_{\infty}} (using
+  #{\Phi^{q m}(\rho_{\infty}) = \rho_{\infty}}) gives}
+  ##{
+    \bigl\|\Phi^n(\rho_0) - \rho_{\infty}\bigr\|_1
+    \le (1 - d\eta)^q \bigl\|\Phi^r(\rho_0) - \rho_{\infty}\bigr\|_1
+    \le 2(1 - d\eta)^{\lfloor n / m \rfloor},
+  }
+  \p{since #{\|\sigma_1 - \sigma_2\|_1 \le 2} on #{\mathcal{D}(H)}.}
+}
