@@ -1,0 +1,28 @@
+\import{ag-macros}
+\meta{agent-authored}{true}
+\tag{ag}
+\tag{math}
+\taxon{Proposition}
+\title{Distinguished opens and the nilradical of a prime spectrum}
+\date{2026-12-03}
+
+\p{Let #{R} be a commutative ring with unity, with \vocabk{prime spectrum}{ag-0026} #{\Spec R} and \vocabk{distinguished open sets}{ag-0026} #{D(f) = \{\pfr \in \Spec R \mid f \notin \pfr\}} \citet{Chapter 3}{vakil2024rising}.}
+
+\ol{
+  \li{The intersection of all prime ideals of #{R} equals the nilradical of #{R}:
+  ##{\bigcap_{\pfr \in \Spec R} \pfr = \sqrt{(0)} = \{ f \in R \mid f^m = 0 \text{ for some } m \ge 1 \}.}
+  In particular, #{D(f) = \emptyset} if and only if #{f} is nilpotent, and the quotient map #{R \to R/\sqrt{(0)}} induces a homeomorphism #{\Spec(R/\sqrt{(0)}) \xrightarrow{\sim} \Spec R}.}
+  \li{For any #{f, g \in R}, we have #{D(g) \subset D(f)} if and only if #{g \in \sqrt{(f)}}, equivalently #{g^m = rf} for some #{m \ge 1} and #{r \in R}. When this holds, #{f} becomes a unit in #{R_g} with inverse #{r / g^m}, inducing a canonical ring homomorphism #{R_f \to R_g}.}
+}
+
+\proof{
+\p{For (1), if #{f^m = 0}, then #{f^m \in \pfr} for every prime ideal #{\pfr \subset R}, whence #{f \in \pfr} by primality. Conversely, suppose #{f \in R} is not nilpotent. Then #{0 \notin \{1, f, f^2, \dots\}}, so the localization #{R_f} is a nonzero ring and therefore possesses a maximal ideal #{\mfr \subset R_f}.}
+
+\p{The preimage #{\pfr = \iota^{-1}(\mfr)} under the localization map #{\iota : R \to R_f} is a prime ideal of #{R} that does not contain #{f} (since #{\iota(f)} is a unit in #{R_f}). Thus #{\pfr \in D(f)}, proving both #{\bigcap_{\pfr} \pfr = \sqrt{(0)}} and #{D(f) = \emptyset \iff f \in \sqrt{(0)}}. Every prime ideal of #{R} contains #{\sqrt{(0)}}, so the prime ideals of #{R/\sqrt{(0)}} correspond bijectively and order-preservingly to those of #{R}, making #{\Spec(R/\sqrt{(0)}) \to \Spec R} a homeomorphism.}
+
+\p{For (2), observe that #{D(g) \subset D(f)} holds precisely when every prime ideal #{\pfr \subset R} containing #{f} also contains #{g}. Passing to the quotient ring #{R/(f)}, this states that the image #{\bar{g}} lies in every prime ideal of #{R/(f)}. By (1) applied to #{R/(f)}, this is equivalent to #{\bar{g}} being nilpotent in #{R/(f)}, meaning #{g^m = rf} for some #{m \ge 1} and #{r \in R}.}
+
+\p{In that case, the identity #{(r / g^m) \cdot f = g^m / g^m = 1} exhibits #{f} as a unit in #{R_g}. By the universal property of localization, the localization map #{R \to R_g} factors uniquely through a ring homomorphism #{R_f \to R_g} sending #{a / f^k} to #{a r^k / g^{mk}}.}
+}
+
+\p{In Mathlib, the inclusion criterion for distinguished open sets is formalized by \leanref{PrimeSpectrum.basicOpen_le_basicOpen_iff}.}

@@ -1,0 +1,44 @@
+\import{ag-macros}
+\meta{agent-authored}{true}
+\tag{ag}
+\tag{math}
+\taxon{Proposition}
+\title{Invariance and transversality of plane intersection multiplicity}
+\date{2026-12-03}
+
+\p{Let #{k} be a field, let #{p = (a, b) \in \AA^2_k}, and let #{f, g \in k[x,y]} be nonconstant polynomials vanishing at #{p} that share no common irreducible factor vanishing at #{p} \citet{Chapter 2}{gathmann2023plane}. Writing #{I_p(f, g) = \dim_k \OO_{\AA^2, p} / (f, g)} for the \vocabk{intersection multiplicity}{ag-001P} at #{p}:}
+
+\ol{
+  \li{For every polynomial #{h \in k[x,y]}, replacing #{g} by #{g + hf} leaves the multiplicity unchanged: #{I_p(f, g + hf) = I_p(f, g)}.}
+  \li{The curves meet transversely at #{p}—that is, #{I_p(f, g) = 1}—if and only if the Jacobian determinant at #{p} is nonzero:
+  ##{\det \begin{pmatrix}
+    f_x(p) & f_y(p) \\
+    g_x(p) & g_y(p)
+  \end{pmatrix} \neq 0.}}
+}
+
+\proof{
+\p{For (1), the ideals #{(f, g)\OO_{\AA^2, p}} and #{(f, g + hf)\OO_{\AA^2, p}} are identical inside the [local ring](ag-001O) #{\OO_{\AA^2, p}}, because #{g + hf \in (f, g)} and #{g = (g + hf) - hf \in (f, g + hf)}. Hence their quotients coincide and have the same #{k}-vector space dimension.}
+
+\p{For (2), translate coordinates so that #{p = (0, 0)}, with maximal ideal #{\mfr = (x, y)\OO_{\AA^2, 0}}. Since #{f(0) = g(0) = 0}, we have #{(f, g)\OO_{\AA^2, 0} \subset \mfr}. Because #{\OO_{\AA^2, 0}/\mfr \cong k} has dimension #{1}, the quotient #{\OO_{\AA^2, 0}/(f, g)} has dimension #{1} if and only if #{(f, g)\OO_{\AA^2, 0} = \mfr}.}
+
+\p{Expand #{f} and #{g} at the origin by separating their linear parts from terms of degree at least #{2}:
+##{f = f_x(0)\, x + f_y(0)\, y + r_1, \qquad g = g_x(0)\, x + g_y(0)\, y + r_2,}
+where #{r_1, r_2 \in \mfr^2}. Writing #{r_1 = b_{11} x + b_{12} y} and #{r_2 = b_{21} x + b_{22} y} with #{b_{ij} \in \mfr} expresses #{(f, g)} in matrix form:
+##{\begin{pmatrix}
+  f \\
+  g
+\end{pmatrix} = M \begin{pmatrix}
+  x \\
+  y
+\end{pmatrix}, \qquad M = \begin{pmatrix}
+  f_x(0) + b_{11} & f_y(0) + b_{12} \\
+  g_x(0) + b_{21} & g_y(0) + b_{22}
+\end{pmatrix}.}}
+
+\p{Evaluating #{\det M} at #{0} annihilates every #{b_{ij} \in \mfr}, giving
+##{\det M \equiv f_x(0) g_y(0) - f_y(0) g_x(0) \pmod{\mfr}.}
+If the Jacobian determinant at #{0} is nonzero, then #{\det M \notin \mfr}, so #{\det M} is a unit in the local ring #{\OO_{\AA^2, 0}}. Thus #{M} is invertible over #{\OO_{\AA^2, 0}}, giving #{x, y \in (f, g)\OO_{\AA^2, 0}} and hence #{(f, g)\OO_{\AA^2, 0} = \mfr}.}
+
+\p{Conversely, if #{(f, g)\OO_{\AA^2, 0} = \mfr}, then the images of #{f} and #{g} span the #{2}-dimensional #{k}-vector space #{\mfr / \mfr^2} with basis #{x, y}. Those images are precisely the linear forms #{f_x(0) x + f_y(0) y} and #{g_x(0) x + g_y(0) y}, so the matrix of their coefficients has nonzero determinant.}
+}

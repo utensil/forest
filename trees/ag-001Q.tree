@@ -12,46 +12,124 @@ for every #{t \in k}. When #{t \neq 0}, the Chinese Remainder Theorem splits #{k
 
 \p{At the origin #{0 = (0,0)}, however, #{y - t} is a unit in the [local ring](ag-001O) #{\OO_{\AA^2,0}} whenever #{t \neq 0}, so the local contact count jumps from #{0} to #{2}:
 ##{\dim_k \OO_{\AA^2,0}/(y - x^2, y - t) = \begin{cases} 2 & \text{if } t = 0, \\ 0 & \text{if } t \neq 0. \end{cases}}
-Over #{\RR}, the two crossings disappear into complex conjugate points #{(\pm i\sqrt{|t|}, t) \in \CC^2} for #{t < 0}, while the global dimension over #{\CC} stays equal to #{2}.}
+Over #{\RR}, the two crossings move off the real plane into complex points #{(\pm i\sqrt{|t|}, t) \in \CC^2} for #{t < 0}, while the global dimension over #{\CC} remains #{2}.}
+
+\tikzfig{\startverb
+\begin{tikzpicture}[>=stealth, font=\small, scale=1.15]
+  \draw[->, gray!70] (-1.65,0) -- (1.75,0) node[right, black] {$x$};
+  \draw[->, gray!70] (0,-0.65) -- (0,2.2) node[above, black] {$y$};
+  \draw[very thick, blue!75!black, domain=-1.38:1.38, samples=70] plot (\x, {\x*\x});
+  % t > 0
+  \draw[thick, teal!75!black] (-1.55,1.0) -- (1.55,1.0);
+  \fill[teal!75!black] (-1,1) circle (2.2pt) (1,1) circle (2.2pt);
+  \node[right, teal!75!black, font=\scriptsize] at (1.6,1.0) {$t>0$: two crossings, $I_{p_\pm}=1$};
+  % t = 0
+  \draw[thick, red!75!black] (-1.55,0.0) -- (1.55,0.0);
+  \fill[red!75!black] (0,0) circle (2.7pt);
+  \node[below right, red!75!black, font=\scriptsize] at (0.14,-0.05) {$t=0$: tangency, $I_0=2$};
+  % t < 0
+  \draw[thick, dashed, orange!85!black] (-1.55,-0.52) -- (1.55,-0.52);
+  \node[right, orange!85!black, font=\scriptsize] at (1.6,-0.52) {$t<0$: $(\pm i\sqrt{|t|},t)\in\mathbb{C}^2$};
+  \node[above, font=\footnotesize\bfseries] at (0,2.52) {Parabolic collision $y=x^2 \cap y=t$};
+  \node[below, font=\scriptsize, align=center] at (0,-0.92) {Global $\dim k[x,y]/(y-x^2,y-t)=2$ for every $t$};
+\end{tikzpicture}
+\stopverb}
+
+\webonly{
+\figure{
+\shadertoy{iTime-0}\verb>>>|
+const float PI = 3.14159265359;
+
+vec2 intersectBox(vec3 ro, vec3 rd, vec3 b) {
+    vec3 inv = 1.0 / rd;
+    vec3 t0 = (-b - ro) * inv;
+    vec3 t1 = ( b - ro) * inv;
+    vec3 tmin = min(t0, t1);
+    vec3 tmax = max(t0, t1);
+    return vec2(max(max(tmin.x, tmin.y), tmin.z), min(min(tmax.x, tmax.y), tmax.z));
+}
+
+float fPara(vec3 p) { return p.z - 0.85 * p.x * p.x + 0.35; }
+float fPlane(vec3 p, float level) { return p.z - level; }
+
+vec3 shadeHit(vec3 baseCol, vec3 n, vec3 rd) {
+    vec3 L = normalize(vec3(0.45, 0.55, 0.70));
+    float diff = 0.55 + 0.45 * abs(dot(n, L));
+    float rim = pow(1.0 - abs(dot(n, -rd)), 2.5) * 0.18;
+    return clamp(baseCol * diff + rim, 0.0, 1.0);
+}
+
+void mainImage(out vec4 fragColor, in vec2 fragCoord) {
+    vec2 uv = 2.0 * (fragCoord - 0.5 * iResolution.xy) / iResolution.y;
+    float yaw = 0.62 + 0.25 * sin(iTime * 0.45);
+    float pitch = 0.42 + 0.08 * cos(iTime * 0.35);
+    vec3 ro = vec3(3.2 * cos(pitch) * cos(yaw), 3.2 * cos(pitch) * sin(yaw), 3.2 * sin(pitch));
+    vec3 fwd = normalize(-ro);
+    vec3 right = normalize(cross(fwd, vec3(0.0, 0.0, 1.0)));
+    vec3 up = cross(right, fwd);
+    vec3 rd = normalize(fwd + 0.52 * (uv.x * right + uv.y * up));
+
+    vec2 hit = intersectBox(ro, rd, vec3(0.95));
+    if (hit.x > hit.y || hit.y < 0.0) { fragColor = vec4(0.0); return; }
+    float tStart = max(hit.x, 0.0);
+    float tEnd = hit.y;
+    float level = -0.35 + 0.50 * sin(iTime * 0.85);
+
+    const int N = 96;
+    float dt = (tEnd - tStart) / float(N);
+    float bestT = 1e9;
+    int hitKind = 0;
+
+    float prevP = fPara(ro + rd * tStart);
+    float prevL = fPlane(ro + rd * tStart, level);
+    for (int i = 1; i <= N; i++) {
+        float t1 = tStart + dt * float(i);
+        vec3 p1 = ro + rd * t1;
+        float curP = fPara(p1);
+        float curL = fPlane(p1, level);
+        if (prevP * curP <= 0.0) {
+            float frac = abs(prevP) / (abs(prevP) + abs(curP) + 1e-6);
+            float th = t1 - dt * (1.0 - frac);
+            if (th < bestT) { bestT = th; hitKind = 1; }
+        }
+        if (prevL * curL <= 0.0) {
+            float frac = abs(prevL) / (abs(prevL) + abs(curL) + 1e-6);
+            float th = t1 - dt * (1.0 - frac);
+            if (th < bestT) { bestT = th; hitKind = 2; }
+        }
+        prevP = curP; prevL = curL;
+    }
+
+    if (hitKind == 0) { fragColor = vec4(0.0); return; }
+    vec3 hp = ro + rd * bestT;
+    float nearCurve = smoothstep(0.055, 0.012, abs(fPara(hp)) + abs(fPlane(hp, level)));
+    vec3 n = (hitKind == 1)
+        ? normalize(vec3(-1.7 * hp.x, 0.0, 1.0))
+        : vec3(0.0, 0.0, 1.0);
+    vec3 baseCol = (hitKind == 1) ? vec3(0.16, 0.42, 0.78) : vec3(0.16, 0.62, 0.56);
+    baseCol = mix(baseCol, vec3(0.88, 0.16, 0.16), nearCurve);
+    fragColor = vec4(shadeHit(baseCol, n, rd), 1.0);
+}
+>>>
+\figcaption{Real-locus 3D extrusion of the parabolic cylinder #{y = x^2} (blue) sliced by a sweeping horizontal plane #{y = t} (teal); hover to animate the two red intersection lines colliding into a single tangent line at #{t = 0} and separating for #{t < 0}.}
+}
+}
 
 \p{A one-variable shadow of the same phenomenon appears in the double plane #{V(x^2)} versus the simple plane #{V(x)} in #{\AA^3_k}. Both equations cut out the same point set #{\{x = 0\}}, yet their ideals differ: #{k[x,y,z]/(x^2)} retains a nonzero nilpotent element #{x} with #{x^2 = 0}. Even numerically, multiplicity leaves a visible signature: for #{f(x) = x}, Newton's iteration #{x_{n+1} = x_n - f(x_n)/f'(x_n)} lands on the root in one step, whereas for #{f(x) = x^2} the vanishing derivative #{f'(0) = 0} degrades convergence to linear halving #{x_{n+1} = x_n / 2} while sign-change bracketing detects no sign flip at all.}
 
 \tikzfig{\startverb
-\begin{tikzpicture}[>=stealth, font=\small]
-  % Left group: Parabolic collision (t > 0, t = 0, t < 0)
-  \begin{scope}[shift={(0,0)}]
-    \draw[->, gray!70] (-1.5,0) -- (1.6,0) node[right, black] {$x$};
-    \draw[->, gray!70] (0,-0.5) -- (0,2.15) node[above, black] {$y$};
-    \draw[thick, blue!75!black, domain=-1.35:1.35, samples=60] plot (\x, {\x*\x});
-    % t > 0
-    \draw[thick, teal!75!black] (-1.45,1.0) -- (1.45,1.0);
-    \fill[teal!75!black] (-1,1) circle (2pt) (1,1) circle (2pt);
-    \node[right, teal!75!black, font=\scriptsize] at (1.5,1.0) {$t>0$: $I_{p_\pm}=1$};
-    % t = 0
-    \draw[thick, red!75!black] (-1.45,0.0) -- (1.45,0.0);
-    \fill[red!75!black] (0,0) circle (2.6pt);
-    \node[below right, red!75!black, font=\scriptsize] at (0.12,-0.04) {$t=0$: $I_0=2$};
-    % t < 0
-    \draw[thick, dashed, orange!85!black] (-1.45,-0.52) -- (1.45,-0.52);
-    \node[right, orange!85!black, font=\scriptsize] at (1.5,-0.52) {$t<0$: $(\pm i\sqrt{|t|},t)\in\mathbb{C}^2$};
-    \node[above, font=\footnotesize\bfseries] at (0,2.75) {Parabolic collision $y=x^2 \cap y=t$};
-    \node[below, font=\scriptsize, align=center] at (0,-0.95) {Global $\dim k[x,y]/(y-x^2,y-t)=2$ for all $t$};
-  \end{scope}
-
-  % Right group: f(x)=x vs f(x)=x^2 and Newton halving
-  \begin{scope}[shift={(6.1,0)}]
-    \draw[->, gray!70] (-1.5,0) -- (1.55,0) node[right, black] {$x$};
-    \draw[->, gray!70] (0,-1.0) -- (0,2.15) node[above, black] {$f(x)$};
-    \draw[thick, teal!75!black, domain=-0.95:1.35, samples=2] plot (\x, {\x});
-    \node[right, teal!75!black, font=\scriptsize, align=left] at (1.32,1.52) {$f(x)=x$\\(sign flip)};
-    \draw[thick, red!75!black, domain=-1.35:1.35, samples=60] plot (\x, {\x*\x});
-    \node[left, red!75!black, font=\scriptsize] at (-1.32,1.72) {$f(x)=x^2$};
-    % Newton steps x0=1 -> 0.5 -> 0.25
-    \fill[red!75!black] (1.0,1.0) circle (1.8pt) (0.5,0.25) circle (1.8pt) (0.25,0.0625) circle (1.8pt);
-    \draw[->, red!70!black, densely dotted] (1.0,1.0) -- (0.5,0) -- (0.5,0.25) -- (0.25,0);
-    \node[right, red!75!black, font=\scriptsize, align=left] at (0.88,0.42) {Newton:\\$x_{n+1}=x_n/2$};
-    \node[above, font=\footnotesize\bfseries] at (0,2.75) {Simple vs.\ double root};
-    \node[below, font=\scriptsize, align=center] at (0,-1.1) {$V(x^2)=V(x)$, yet $f'(0)=0$};
-  \end{scope}
+\begin{tikzpicture}[>=stealth, font=\small, scale=1.15]
+  \draw[->, gray!70] (-1.6,0) -- (1.75,0) node[right, black] {$x$};
+  \draw[->, gray!70] (0,-1.05) -- (0,2.2) node[above, black] {$f(x)$};
+  \draw[thick, teal!75!black, domain=-0.95:1.4, samples=2] plot (\x, {\x});
+  \node[right, teal!75!black, font=\scriptsize, align=left] at (1.38,1.52) {$f(x)=x$\\(simple root, sign flip)};
+  \draw[very thick, red!75!black, domain=-1.38:1.38, samples=60] plot (\x, {\x*\x});
+  \node[left, red!75!black, font=\scriptsize] at (-1.35,1.78) {$f(x)=x^2$};
+  % Newton steps x0=1 -> 0.5 -> 0.25
+  \fill[red!75!black] (1.0,1.0) circle (2pt) (0.5,0.25) circle (2pt) (0.25,0.0625) circle (2pt);
+  \draw[->, red!70!black, densely dotted, thick] (1.0,1.0) -- (0.5,0) -- (0.5,0.25) -- (0.25,0);
+  \node[right, red!75!black, font=\scriptsize, align=left] at (0.95,0.42) {Newton halving:\\$x_{n+1}=x_n/2$};
+  \node[above, font=\footnotesize\bfseries] at (0,2.52) {Simple root versus double root};
+  \node[below, font=\scriptsize, align=center] at (0,-1.18) {$V(x^2)=V(x)$, yet $f'(0)=0$ leaves multiplicity visible};
 \end{tikzpicture}
 \stopverb}
