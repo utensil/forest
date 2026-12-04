@@ -138,8 +138,8 @@ vec2 mapGhost(vec3 p, float grow, float lam) {
         vec4 q0 = nodeS3Plus(t0);
         vec3 p1prev = projStereo(q0, lam);
         vec3 p2prev = projStereo(vec4(q0.x, q0.y, -q0.z, -q0.w), lam);
-        for (int i = 1; i <= 20; i++) {
-            float th = t0 + (2.0 * halfSpan) * float(i) / 20.0;
+        for (int i = 1; i <= 24; i++) {
+            float th = t0 + (2.0 * halfSpan) * float(i) / 24.0;
             vec4 q = nodeS3Plus(th);
             vec3 p1cur = projStereo(q, lam);
             vec3 p2cur = projStereo(vec4(q.x, q.y, -q.z, -q.w), lam);
@@ -271,7 +271,7 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord) {
     }
 }
 >>>
-\figcaption{Hover-animated exact stereographic projection of the nodal cubic link #{C_{\mathrm{node}}(\CC) \cap S^3_\varepsilon} (rescaled to #{w_2^2 = w_1^2(1 + \varepsilon w_1)} on #{S^3} with #{\varepsilon = 0.65}). The real curve #{C_{\mathrm{node}}(\RR)} (blue and teal branches meeting at the crimson node), the real equatorial circle #{S^1 = \RR^2 \cap S^3} (gray), and their four exact real intersection points (amber beads) stay fixed in the plane #{z = 0} while a translucent complex ghost emerges from the real points and unfolds under #{\pi_\lambda(x_1, x_2, x_3, x_4) = (x_1, x_3, x_2) / (1 - \lambda x_4)} (#{\lambda : 0 \to 1}) into the exact stereographic Hopf link.}
+\figcaption{Hover-animated exact stereographic projection of the nodal cubic link #{C_{\mathrm{node}}(\CC) \cap S^3_\varepsilon} (rescaled to #{w_2^2 = w_1^2(1 + \varepsilon w_1)} on #{S^3} with #{\varepsilon = 0.65}, writing #{w_1 = x_1 + i x_2} and #{w_2 = x_3 + i x_4}). The real curve #{C_{\mathrm{node}}(\RR)} (blue and teal branches meeting at the crimson node), the real equatorial circle #{S^1 = \RR^2 \cap S^3} (gray), and their 4 exact real intersection points (amber beads) stay fixed in the plane #{z = 0} while a translucent complex ghost emerges from the real points and unfolds under #{\pi_\lambda(x_1, x_2, x_3, x_4) = (x_1, x_3, x_2) / (1 - \lambda x_4)} (#{\lambda : 0 \to 1}) into the exact stereographic Hopf link.}
 }
 }
 
@@ -389,8 +389,8 @@ float mapGhost(vec3 p, float grow, float lam) {
         float ctr = float(base) * PI;
         float t0 = ctr - halfSpan;
         vec3 prev = projStereo(cuspS3(t0), lam);
-        for (int i = 1; i <= 28; i++) {
-            float th = t0 + (2.0 * halfSpan) * float(i) / 28.0;
+        for (int i = 1; i <= 44; i++) {
+            float th = t0 + (2.0 * halfSpan) * float(i) / 44.0;
             vec3 cur = projStereo(cuspS3(th), lam);
             dK = min(dK, sdSeg2(p, prev, cur));
             prev = cur;
@@ -515,6 +515,6 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord) {
     }
 }
 >>>
-\figcaption{Hover-animated exact stereographic projection of the cuspidal cubic link #{C_{\mathrm{cusp}}(\CC) \cap S^3} (#{z_1 = r_0^2 e^{2i\theta}}, #{z_2 = r_0^3 e^{3i\theta}}, #{r_0^4 + r_0^6 = 1}). The real curve #{y^2 = x^3} (blue, pinched at the crimson cusp), the real equatorial circle #{S^1 = \RR^2 \cap S^3} (gray), and their two exact real intersection points #{(r_0^2, \pm r_0^3, 0)} (amber beads) remain fixed in #{z = 0} while a translucent coral-orange complex ghost emerges from the real points and unfolds under #{\pi_\lambda(x_1, x_2, x_3, x_4) = (x_1, x_3, x_2) / (1 - \lambda x_4)} (#{\lambda : 0 \to 1}) into the exact stereographic trefoil knot.}
+\figcaption{Hover-animated exact stereographic projection of the cuspidal cubic link #{C_{\mathrm{cusp}}(\CC) \cap S^3} (#{z_1 = r_0^2 e^{2i\theta}}, #{z_2 = r_0^3 e^{3i\theta}}, #{r_0^4 + r_0^6 = 1}, writing #{z_1 = x_1 + i x_2} and #{z_2 = x_3 + i x_4}). The real curve #{y^2 = x^3} (blue, pinched at the crimson cusp), the real equatorial circle #{S^1 = \RR^2 \cap S^3} (gray), and their 2 exact real intersection points #{(r_0^2, \pm r_0^3, 0)} (amber beads) remain fixed in #{z = 0} while a translucent coral-orange complex ghost emerges from the real points and unfolds under #{\pi_\lambda(x_1, x_2, x_3, x_4) = (x_1, x_3, x_2) / (1 - \lambda x_4)} (#{\lambda : 0 \to 1}) into the exact stereographic trefoil knot.}
 }
 }
