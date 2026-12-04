@@ -14,77 +14,79 @@ so #{m_0(C_{\mathrm{node}}) = 2} and the tangent cone splits into two transverse
 ##{f_x = -x(3x + 2), \qquad f_y = 2y.}
 Globally, #{f_x = f_y = 0} vanishes at both #{(0,0)} and #{(-2/3, 0)}, so the global quotient #{k[x,y]/(f_x, f_y)} has dimension #{2}. Inside the [local ring](ag-001O) #{\OO_{\AA^2,0}}, however, #{3x + 2} is a unit, so #{J_0(f) = (x, y)\OO_{\AA^2,0}} and #{f \in J_0(f)}. Hence #{\mu_0(f) = \tau_0(f) = 1}.}
 
+\tikzfig{\startverb
+\begin{tikzpicture}[>=stealth, font=\small, scale=1.08]
+  % Left: Real nodal cubic + tangent cone
+  \begin{scope}[shift={(0,0)}]
+    \draw[->, gray!60] (-1.45,0) -- (1.45,0) node[right, black] {$x$};
+    \draw[->, gray!60] (0,-1.15) -- (0,1.2) node[above, black] {$y$};
+    \draw[dashed, orange!85!black, thick] (-0.98,-0.98) -- (0.98,0.98);
+    \draw[dashed, orange!85!black, thick] (-0.98,0.98) -- (0.98,-0.98);
+    \draw[very thick, blue!75!black, domain=-1.38:1.38, samples=80] plot ({\x*\x - 1}, {\x*(\x*\x - 1)});
+    \fill[red!75!black] (0,0) circle (2.3pt);
+    \node[above, font=\footnotesize\bfseries] at (0,1.52) {Node $y^2 = x^2(x+1)$};
+    \node[below, font=\scriptsize, align=center] at (0,-1.22) {$C_0: y^2-x^2=0$, $\mu_0=\tau_0=1$};
+  \end{scope}
+
+  % Center transformation arrow
+  \draw[->, thick, black!75] (1.95,0.05) -- (3.55,0.05);
+  \node[above, font=\scriptsize, align=center] at (2.75,0.12) {$\cap\, S^3_\varepsilon$ in $\mathbb{C}^2$};
+  \node[below, font=\scriptsize, gray!75!black] at (2.75,-0.02) {stereographic};
+
+  % Right: Hopf link in R^3
+  \begin{scope}[shift={(5.45,0)}]
+    \draw[very thick, blue!75!black] (-0.42,0) circle (0.68);
+    \draw[white, line width=4.8pt] (-0.42,0) ++(40:0.68) arc[start angle=40, end angle=65, radius=0.68];
+    \draw[very thick, teal!75!black] (0.42,0) circle (0.68);
+    \draw[white, line width=4.8pt] (0.42,0) ++(-140:0.68) arc[start angle=-140, end angle=-115, radius=0.68];
+    \draw[very thick, blue!75!black] (-0.42,0) ++(-70:0.68) arc[start angle=-70, end angle=-35, radius=0.68];
+    \node[above, font=\footnotesize\bfseries] at (0,1.52) {$C_{\mathrm{node}}(\mathbb{C}) \cap S^3_\varepsilon \subset \mathbb{R}^3$};
+    \node[below, font=\scriptsize, align=center] at (0,-1.22) {Hopf link (2 complex branches)};
+  \end{scope}
+\end{tikzpicture}
+\stopverb}
+
 \p{Compare this with the ordinary cusp #{C_{\mathrm{cusp}} = V(g)} where #{g(x,y) = y^2 - x^3}. Its initial form at #{0} is #{g_2 = y^2}, giving #{m_0(C_{\mathrm{cusp}}) = 2} and a single double tangent line #{y = 0}. The partial derivatives #{g_x = -3x^2} and #{g_y = 2y} generate #{J_0(g) = (x^2, y)\OO_{\AA^2,0}}, which already contains #{g}, so
 ##{\OO_{\AA^2,0}/J_0(g) \cong k[x]/(x^2)}
 has basis #{\{1, x\}} and #{\mu_0(g) = \tau_0(g) = 2}. Even though #{C_{\mathrm{cusp}}(\RR)} is homeomorphic to #{\RR}, intersecting the complex curves in #{\CC^2} with a small three-sphere #{S^3_\varepsilon} exposes the algebraic difference topologically \citet{Section 1}{milnor1968singular}: stereographically projected to #{\RR^3}, #{C_{\mathrm{node}}(\CC) \cap S^3_\varepsilon} is the Hopf link (two linked circles matching two local complex branches), whereas #{C_{\mathrm{cusp}}(\CC) \cap S^3_\varepsilon} is a single trefoil knot.}
 
 \tikzfig{\startverb
-\begin{tikzpicture}[>=stealth, font=\small]
-  % Top-left: Node real curve + tangent cone
-  \begin{scope}[shift={(0,3.1)}]
-    \draw[->, gray!60] (-1.4,0) -- (1.4,0) node[right, black] {$x$};
-    \draw[->, gray!60] (0,-1.1) -- (0,1.15) node[above, black] {$y$};
-    % Tangent cone y = +- x
-    \draw[dashed, orange!85!black, thick] (-0.95,-0.95) -- (0.95,0.95);
-    \draw[dashed, orange!85!black, thick] (-0.95,0.95) -- (0.95,-0.95);
-    % Nodal cubic parametric: x = t^2 - 1, y = t(t^2 - 1)
-    \draw[thick, blue!75!black, domain=-1.38:1.38, samples=80] plot ({\x*\x - 1}, {\x*(\x*\x - 1)});
-    \fill[red!75!black] (0,0) circle (2.2pt);
-    \node[above, font=\footnotesize\bfseries] at (0,1.65) {Node $y^2 = x^2(x+1)$};
-    \node[below, font=\scriptsize, align=center] at (0,-1.18) {$C_0: y^2-x^2=0$, $\mu_0=\tau_0=1$};
+\begin{tikzpicture}[>=stealth, font=\small, scale=1.08]
+  % Left: Real cusp + double tangent line
+  \begin{scope}[shift={(0,0)}]
+    \draw[->, gray!60] (-0.65,0) -- (1.75,0) node[right, black] {$x$};
+    \draw[->, gray!60] (0,-1.15) -- (0,1.2) node[above, black] {$y$};
+    \draw[dashed, orange!85!black, thick] (-0.48,0.055) -- (1.48,0.055);
+    \draw[dashed, orange!85!black, thick] (-0.48,-0.055) -- (1.48,-0.055);
+    \draw[very thick, blue!75!black, domain=-1.05:1.05, samples=80] plot ({\x*\x}, {\x*\x*\x});
+    \fill[red!75!black] (0,0) circle (2.3pt);
+    \node[above, font=\footnotesize\bfseries] at (0.55,1.52) {Cusp $y^2 = x^3$};
+    \node[below, font=\scriptsize, align=center] at (0.55,-1.22) {$C_0: y^2=0$ (double), $\mu_0=\tau_0=2$};
   \end{scope}
 
-  % Top-right: Cusp real curve + tangent cone
-  \begin{scope}[shift={(5.4,3.1)}]
-    \draw[->, gray!60] (-0.6,0) -- (1.7,0) node[right, black] {$x$};
-    \draw[->, gray!60] (0,-1.1) -- (0,1.15) node[above, black] {$y$};
-    % Double tangent line y^2 = 0
-    \draw[dashed, orange!85!black, thick] (-0.45,0.055) -- (1.45,0.055);
-    \draw[dashed, orange!85!black, thick] (-0.45,-0.055) -- (1.45,-0.055);
-    % Cusp parametric: x = t^2, y = t^3
-    \draw[thick, blue!75!black, domain=-1.05:1.05, samples=80] plot ({\x*\x}, {\x*\x*\x});
-    \fill[red!75!black] (0,0) circle (2.2pt);
-    \node[above, font=\footnotesize\bfseries] at (0.55,1.65) {Cusp $y^2 = x^3$};
-    \node[below, font=\scriptsize, align=center] at (0.55,-1.18) {$C_0: y^2=0$ (double), $\mu_0=\tau_0=2$};
-  \end{scope}
+  % Center transformation arrow
+  \draw[->, thick, black!75] (2.25,0.05) -- (3.85,0.05);
+  \node[above, font=\scriptsize, align=center] at (3.05,0.12) {$\cap\, S^3_\varepsilon$ in $\mathbb{C}^2$};
+  \node[below, font=\scriptsize, gray!75!black] at (3.05,-0.02) {stereographic};
 
-  % Bottom-left: Stereographic S^3 -> R^3 Hopf link for node
-  % Circle centers (-0.38,0) and (+0.38,0), radius 0.62; exact intersections at (0, +-0.490)
-  % Angle on left circle at (0,+0.490) is +52.2 deg; at (0,-0.490) is -52.2 deg.
-  % Angle on right circle at (0,+0.490) is +127.8 deg; at (0,-0.490) is -127.8 deg.
-  \begin{scope}[shift={(0,-0.4)}]
-    \draw[very thick, blue!75!black] (-0.38,0) circle (0.62);
-    % Teal goes OVER blue at top (0, +0.490): erase blue briefly, draw full teal
-    \draw[white, line width=4.5pt] (-0.38,0) ++(40:0.62) arc[start angle=40, end angle=65, radius=0.62];
-    \draw[very thick, teal!75!black] (0.38,0) circle (0.62);
-    % Blue goes OVER teal at bottom (0, -0.490): erase teal briefly, redraw blue
-    \draw[white, line width=4.5pt] (0.38,0) ++(-140:0.62) arc[start angle=-140, end angle=-115, radius=0.62];
-    \draw[very thick, blue!75!black] (-0.38,0) ++(-70:0.62) arc[start angle=-70, end angle=-35, radius=0.62];
-    \node[above, font=\footnotesize\bfseries] at (0,0.85) {$C_{\mathrm{node}}(\mathbb{C}) \cap S^3_\varepsilon \subset \mathbb{R}^3$};
-    \node[below, font=\scriptsize, align=center] at (0,-0.85) {Hopf link (2 complex branches)};
-  \end{scope}
-
-  % Bottom-right: Stereographic S^3 -> R^3 Trefoil knot for cusp
-  \begin{scope}[shift={(5.4,-0.4)}]
+  % Right: Trefoil knot in R^3 (exact crossings at 15.52/135.52/255.52 under, 224.48/344.48/104.48 over)
+  \begin{scope}[shift={(5.45,0)}]
     \draw[very thick, purple!75!black, domain=0:360, samples=140]
-      plot ({0.28*(sin(\x) + 2*sin(2*\x)) + 0.55}, {0.28*(cos(\x) - 2*cos(2*\x))});
-    % Clean white under-crossing gaps at the three trefoil crossings
-    % Exact crossings: under at 15.52, 135.52, 255.52 deg; over at 224.48, 344.48, 104.48 deg
-    \draw[white, line width=4.0pt, domain=7:24, samples=16]
-      plot ({0.28*(sin(\x) + 2*sin(2*\x)) + 0.55}, {0.28*(cos(\x) - 2*cos(2*\x))});
-    \draw[white, line width=4.0pt, domain=127:144, samples=16]
-      plot ({0.28*(sin(\x) + 2*sin(2*\x)) + 0.55}, {0.28*(cos(\x) - 2*cos(2*\x))});
-    \draw[white, line width=4.0pt, domain=247:264, samples=16]
-      plot ({0.28*(sin(\x) + 2*sin(2*\x)) + 0.55}, {0.28*(cos(\x) - 2*cos(2*\x))});
-    % Redraw over-strands cleanly
+      plot ({0.32*(sin(\x) + 2*sin(2*\x))}, {0.32*(cos(\x) - 2*cos(2*\x))});
+    \draw[white, line width=4.4pt, domain=7:24, samples=16]
+      plot ({0.32*(sin(\x) + 2*sin(2*\x))}, {0.32*(cos(\x) - 2*cos(2*\x))});
+    \draw[white, line width=4.4pt, domain=127:144, samples=16]
+      plot ({0.32*(sin(\x) + 2*sin(2*\x))}, {0.32*(cos(\x) - 2*cos(2*\x))});
+    \draw[white, line width=4.4pt, domain=247:264, samples=16]
+      plot ({0.32*(sin(\x) + 2*sin(2*\x))}, {0.32*(cos(\x) - 2*cos(2*\x))});
     \draw[very thick, purple!75!black, domain=212:237, samples=20]
-      plot ({0.28*(sin(\x) + 2*sin(2*\x)) + 0.55}, {0.28*(cos(\x) - 2*cos(2*\x))});
+      plot ({0.32*(sin(\x) + 2*sin(2*\x))}, {0.32*(cos(\x) - 2*cos(2*\x))});
     \draw[very thick, purple!75!black, domain=332:357, samples=20]
-      plot ({0.28*(sin(\x) + 2*sin(2*\x)) + 0.55}, {0.28*(cos(\x) - 2*cos(2*\x))});
+      plot ({0.32*(sin(\x) + 2*sin(2*\x))}, {0.32*(cos(\x) - 2*cos(2*\x))});
     \draw[very thick, purple!75!black, domain=92:117, samples=20]
-      plot ({0.28*(sin(\x) + 2*sin(2*\x)) + 0.55}, {0.28*(cos(\x) - 2*cos(2*\x))});
-    \node[above, font=\footnotesize\bfseries] at (0.55,0.85) {$C_{\mathrm{cusp}}(\mathbb{C}) \cap S^3_\varepsilon \subset \mathbb{R}^3$};
-    \node[below, font=\scriptsize, align=center] at (0.55,-0.85) {Trefoil knot (1 twisted complex branch)};
+      plot ({0.32*(sin(\x) + 2*sin(2*\x))}, {0.32*(cos(\x) - 2*cos(2*\x))});
+    \node[above, font=\footnotesize\bfseries] at (0,1.52) {$C_{\mathrm{cusp}}(\mathbb{C}) \cap S^3_\varepsilon \subset \mathbb{R}^3$};
+    \node[below, font=\scriptsize, align=center] at (0,-1.22) {Trefoil knot (1 twisted complex branch)};
   \end{scope}
 \end{tikzpicture}
 \stopverb}
@@ -95,7 +97,7 @@ has basis #{\{1, x\}} and #{\mu_0(g) = \tau_0(g) = 2}. Even though #{C_{\mathrm{
 #define AS_LIB 1
 
 int get_shape() {
-    return (int(floor(iTime * 0.25)) % 2 == 0) ? 7 : 6;
+    return (mod(floor(iTime * 0.25), 2.0) < 1.0) ? 7 : 6;
 }
 
 #include "/forest/shader/implicit.glsl"
