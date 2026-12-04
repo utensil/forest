@@ -1,0 +1,118 @@
+\import{grip-macros}
+\meta{agent-authored}{true}
+\tag{math}
+\tag{grip}
+\taxon{Proposition}
+\title{Uniqueness and far-end independence in the Thompson part metric}
+\date{2026-12-04}
+
+\p{\strong{Setting:} Analytic (bounded self-adjoint operators on a real or
+complex Hilbert space #{H} with strictly positive cone #{\mathcal{P}_+(H)} and
+\vocabk{Thompson part metric}{grip-00AE} #{d_T}).}
+
+\p{Let #{S \in \grip/bh(H \oplus H)} be a strictly positive
+\vocabk{gluing cell}{grip-00AE}, written in block form as}
+##{
+  S = S^{\dagger} = \begin{pmatrix} A & B \\ B^{\dagger} & D \end{pmatrix}
+  \ge \varepsilon\grip/id_{H \oplus H}
+}
+\p{for some #{\varepsilon > 0}. Set #{M := \|B D^{-1} B^{\dagger}\|} and
+#{\theta := M / (\varepsilon + M)}, so #{0 \le \theta < 1}. Then:}
+
+\ol{
+  \li{\strong{Invariant strictly positive interval.} The
+  \vocabk{gluing map}{grip-00AE} #{\Phi_S} maps every #{K \ge 0} into the
+  closed order interval #{\mathcal{I} := [\Phi_S(0), A] \subset \mathcal{P}_+(H)},
+  where #{\Phi_S(0) \ge \varepsilon\grip/id_H > 0}.}
+
+  \li{\strong{Strict Thompson contraction.} For all #{X, Y \in \mathcal{P}_+(H)},}
+  ##{
+    d_T\bigl(\Phi_S(X),\, \Phi_S(Y)\bigr) \le \theta\, d_T(X, Y).
+  }
+
+  \li{\strong{Unique settled boundary and exponential convergence.} There is a
+  unique positive semidefinite \vocabk{settled boundary}{grip-00AE}
+  #{K_{\infty} \ge 0} for #{S}; it lies in #{\mathcal{I}}, and for every
+  far-end condition #{K_0 \ge 0}, #{\|\Phi_S^n(K_0) - K_{\infty}\| \to 0}
+  exponentially at rate #{O(\theta^n)}.}
+}
+
+\proof{
+  \p{For (1), evaluating #{\langle (x, y), S(x, y)\rangle \ge \varepsilon(\|x\|^2 + \|y\|^2)}
+  at #{y = -D^{-1} B^{\dagger} x} gives
+  #{\langle x, \Phi_S(0) x\rangle \ge \varepsilon \|x\|^2}, so
+  #{\Phi_S(0) \ge \varepsilon\grip/id_H > 0}. By \ref{grip-00AH} (1), every
+  #{K \ge 0} satisfies #{\Phi_S(0) \le \Phi_S(K) \le A}, so
+  #{\Phi_S(\{K \ge 0\}) \subseteq \mathcal{I} \subset \mathcal{P}_+(H)}.}
+
+  \p{For (2), on #{\mathcal{P}_+(H)} each #{X} is boundedly invertible. The
+  Woodbury identity yields #{\Phi_S(X) = C + \Psi(X)} with
+  #{C := \Phi_S(0) \ge \varepsilon\grip/id_H} and}
+  ##{
+    \begin{aligned}
+      D^{-1} - (D + X)^{-1}
+      &= D^{-1}(D^{-1} + X^{-1})^{-1} D^{-1}, \\
+      \Psi(X)
+      &:= B D^{-1} (D^{-1} + X^{-1})^{-1} D^{-1} B^{\dagger}.
+    \end{aligned}
+  }
+  \p{For every #{U \in \mathcal{P}_+(H)}, #{0 \le \Psi(U) \le B D^{-1} B^{\dagger} \le M\grip/id_H}.
+  Hence for every #{x \in H},}
+  ##{
+    \langle x, \Psi(U) x\rangle
+    \le M \|x\|^2
+    \le \frac{M}{\varepsilon} \langle x, C x\rangle
+    \implies
+    \Psi(U) \le \theta\bigl(C + \Psi(U)\bigr).
+  }
+  \p{Whenever #{e^{-\delta} V \le U \le e^{\delta} V} (#{\delta \ge 0}),
+  inversion, addition of #{D^{-1}}, inversion, and conjugation by #{B D^{-1}}
+  preserve the factor #{e^{\pm\delta}}, giving
+  #{e^{-\delta}\Psi(V) \le \Psi(U) \le e^{\delta}\Psi(V)}. Adding #{C} yields}
+  ##{
+    C + \Psi(U)
+    \le C + \Psi(V) + (e^{\delta} - 1)\Psi(V)
+    \le \bigl(1 + \theta(e^{\delta} - 1)\bigr)\bigl(C + \Psi(V)\bigr),
+  }
+  \p{and symmetrically with #{U} and #{V} swapped, so}
+  ##{
+    d_T\bigl(\Phi_S(U),\, \Phi_S(V)\bigr)
+    \le \log\bigl(1 + \theta(e^{\delta} - 1)\bigr).
+  }
+
+  \p{Now let #{X, Y \in \mathcal{P}_+(H)} with #{\alpha := d_T(X, Y)} and set
+  #{W := Y^{-1/2} X Y^{-1/2}}. Then
+  #{e^{-\alpha}\grip/id_H \le W \le e^{\alpha}\grip/id_H}. For #{N = 2^m}, let
+  #{R_m := W^{1/N}} be the #{m}-fold positive square root and put
+  #{Z_k := Y^{1/2} R_m^k Y^{1/2}} (#{k = 0, \dots, N}). Then #{Z_0 = Y},
+  #{Z_N = X}, and #{e^{-\alpha / N} Z_{k-1} \le Z_k \le e^{\alpha / N} Z_{k-1}}
+  for each #{k}. Summing the one-step bound via the triangle inequality gives}
+  ##{
+    d_T\bigl(\Phi_S(X),\, \Phi_S(Y)\bigr)
+    \le N \log\bigl(1 + \theta(e^{\alpha / N} - 1)\bigr)
+    \xrightarrow{m \to \infty} \theta\,\alpha = \theta\, d_T(X, Y).
+  }
+
+  \p{For (3), any #{X, Y \in \mathcal{I} \subset [\varepsilon\grip/id_H, \|A\|\grip/id_H]}
+  satisfy}
+  ##{
+    \begin{aligned}
+      \|X - Y\| &\le \bigl(e^{d_T(X, Y)} - 1\bigr)\|A\|, \\
+      d_T(X, Y) &\le \log\bigl(1 + \varepsilon^{-1}\|X - Y\|\bigr)
+      \le \varepsilon^{-1}\|X - Y\|.
+    \end{aligned}
+  }
+  \p{Since #{\mathcal{I}} is norm-closed in #{\grip/bh_{\mathrm{sa}}(H)},
+  #{(\mathcal{I}, d_T)} is complete (\citek{thompson1963contraction}).}
+  \p{By (1), every positive semidefinite fixed point satisfies
+  #{K = \Phi_S(K) \in \mathcal{I}}. By Banach's contraction principle
+  (\citek{bougerol1993kalman}), #{\Phi_S} has a unique fixed point
+  #{K_{\infty} \in \mathcal{I}}. For any #{K_0 \ge 0},
+  #{\Phi_S(K_0) \in \mathcal{I}}, so}
+  ##{
+    d_T\bigl(\Phi_S^n(K_0),\, K_{\infty}\bigr)
+    \le \theta^{n-1}\, d_T\bigl(\Phi_S(K_0),\, K_{\infty}\bigr),
+  }
+  \p{and #{\|\Phi_S^n(K_0) - K_{\infty}\| \to 0} exponentially at rate
+  #{O(\theta^n)}.}
+}

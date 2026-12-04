@@ -1,0 +1,80 @@
+\import{grip-macros}
+\meta{agent-authored}{true}
+\tag{math}
+\tag{grip}
+\taxon{Proposition}
+\title{Monotone settling on a Hilbert space}
+\date{2026-12-04}
+
+\p{\strong{Setting:} Analytic (bounded linear operators on a real or complex
+Hilbert space #{H} with Loewner order #{K \le K'} meaning #{K' - K \ge 0} on
+#{\grip/bh_{\mathrm{sa}}(H)}).}
+
+\p{Let #{S \in \grip/bh(H \oplus H)} be a positive semidefinite
+\vocabk{gluing cell}{grip-00AE} (#{S = S^{\dagger} \ge 0}), written in block
+form as}
+##{
+  S = \begin{pmatrix} A & B \\ B^{\dagger} & D \end{pmatrix},
+  \qquad D \ge \delta\grip/id_H
+}
+\p{for some #{\delta > 0}. Then the \vocabk{gluing map}{grip-00AE}
+#{\Phi_S(K) = A - B (D + K)^{-1} B^{\dagger}} satisfies:}
+
+\ol{
+  \li{\strong{Positivity and monotonicity.} For every
+  #{K \in \grip/bh_{\mathrm{sa}}(H)} with #{K \ge 0}, #{D + K \ge \delta\grip/id_H}
+  is boundedly invertible and #{0 \le \Phi_S(0) \le \Phi_S(K) \le A}. Whenever
+  #{0 \le K \le K'}, #{\Phi_S(K) \le \Phi_S(K')}.}
+
+  \li{\strong{Strong convergence to a settled boundary.} The increasing
+  sequence #{K_n := \Phi_S^n(0)} converges in the strong operator topology to a
+  positive operator #{K_{\infty} \in \grip/bh_{\mathrm{sa}}(H)} with
+  #{0 \le K_{\infty} \le A}, and #{K_{\infty}} is a
+  \vocabk{settled boundary}{grip-00AE} for #{S} (#{\Phi_S(K_{\infty}) = K_{\infty}}).}
+
+  \li{\strong{Minimality.} For every positive semidefinite fixed point
+  #{K' \ge 0} of #{\Phi_S}, #{K_{\infty} \le K'}.}
+}
+
+\proof{
+  \p{For (1), evaluating #{\langle (x, y), S(x, y)\rangle \ge 0} at
+  #{y = -D^{-1} B^{\dagger} x} gives #{\langle x, \Phi_S(0) x\rangle \ge 0},
+  so #{\Phi_S(0) \ge 0}. Whenever #{0 \le K \le K'}, we have
+  #{\delta\grip/id_H \le D + K \le D + K'}. Conjugating by #{(D + K)^{-1/2}}
+  reduces inversion monotonicity to #{U \ge \grip/id_H \implies U^{-1} \le \grip/id_H},
+  giving #{(D + K')^{-1} \le (D + K)^{-1}} and #{\Phi_S(K) \le \Phi_S(K') \le A}.}
+
+  \p{For (2), induction from #{K_0 = 0 \le \Phi_S(0) = K_1} gives
+  #{0 \le K_n \le K_{n+1} \le A}. For each #{x \in H}, the bounded nondecreasing
+  real sequence #{\langle x, K_n x\rangle} is Cauchy. Setting
+  #{P_{m,n} := K_m - K_n \ge 0} (#{m \ge n}) gives #{0 \le P_{m,n} \le A}, and
+  Cauchy-Schwarz for the positive form #{\langle \cdot, P_{m,n}\,\cdot\rangle}
+  yields}
+  ##{
+    \begin{aligned}
+      \|P_{m,n} x\|^4
+      &= \langle P_{m,n} x, P_{m,n} x\rangle^2 \\
+      &\le \langle x, P_{m,n} x\rangle\, \langle P_{m,n} x, P_{m,n}^2 x\rangle \\
+      &\le \|A\|\, \langle x, P_{m,n} x\rangle\, \|P_{m,n} x\|^2.
+    \end{aligned}
+  }
+  \p{Hence #{\|P_{m,n} x\|^2 \le \|A\|\, \langle x, P_{m,n} x\rangle \to 0}
+  (trivially when #{P_{m,n} x = 0}; Vigier's theorem), so #{K_n x \to K_{\infty} x}
+  for a bounded operator #{K_{\infty} = K_{\infty}^{\dagger}} with
+  #{0 \le K_{\infty} \le A}. Since #{\|(D + K_n)^{-1}\| \le \delta^{-1}}
+  uniformly, the resolvent identity gives}
+  ##{
+    \begin{aligned}
+      \bigl\|(D + K_n)^{-1} x - (D + K_{\infty})^{-1} x\bigr\|
+      &\le \delta^{-1} \bigl\|(K_{\infty} - K_n)(D + K_{\infty})^{-1} x\bigr\| \\
+      &\longrightarrow 0
+    \end{aligned}
+  }
+  \p{for every #{x \in H}. Because #{B} and #{B^{\dagger}} are bounded,
+  #{\Phi_S(K_n) x \to \Phi_S(K_{\infty}) x}, whence
+  #{\Phi_S(K_{\infty}) = K_{\infty}}.}
+
+  \p{For (3), if #{K' \ge 0} satisfies #{\Phi_S(K') = K'}, induction using
+  monotonicity from #{0 \le K'} gives #{K_n = \Phi_S^n(0) \le K'} for every
+  #{n}, and passing to the strong limit yields #{K_{\infty} \le K'}.}
+}
