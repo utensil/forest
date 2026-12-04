@@ -82,7 +82,7 @@ js SOURCE:
     bun run bun_build.ts {{SOURCE}}
 
 forest:
-    opam exec -- forester build # 2>&1 > build/forester.log # --dev
+    OCAMLRUNPARAM="${OCAMLRUNPARAM:-o=20}" opam exec -- forester build # 2>&1 > build/forester.log # --dev
 
 copy SOURCE:
     -rm output/{{file_name(SOURCE)}} > /dev/null 2>&1
