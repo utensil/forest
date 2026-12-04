@@ -53,17 +53,9 @@ Globally, #{f_x = f_y = 0} vanishes at both #{(0,0)} and #{(-2/3, 0)}, so the gl
 
 \webonly{
 \figure{
-\shadertoy{iTime-0}\verb>>>|
+\shadertoy{iTime-5.2}\verb>>>|
 const float PI = 3.14159265359;
-
-vec3 branchPos(float t, float s, float sgn) {
-    float u = sgn * 0.66 * (1.0 + t / PI);
-    vec3 p0 = vec3(0.85 * (u * u - 1.0) + 0.20, 0.85 * u * (u * u - 1.0), 0.0);
-    vec3 p1 = (sgn > 0.0)
-        ? vec3(-0.45 + 0.74 * cos(t), 0.74 * sin(t), 0.0)
-        : vec3( 0.45 + 0.74 * cos(t), 0.0, 0.74 * sin(t));
-    return mix(p0, p1, s);
-}
+const float EPS_NODE = 0.65;
 
 float sdSeg2(vec3 p, vec3 a, vec3 b) {
     vec3 pa = p - a;
@@ -73,84 +65,213 @@ float sdSeg2(vec3 p, vec3 a, vec3 b) {
     return dot(d, d);
 }
 
-float sdBranch(vec3 p, float s, float sgn) {
-    float bestD2 = 1e9;
-    vec3 prev = branchPos(-PI, s, sgn);
-    for (int i = 1; i <= 40; i++) {
-        float tv = -PI + 2.0 * PI * float(i) / 40.0;
-        vec3 cur = branchPos(tv, s, sgn);
-        bestD2 = min(bestD2, sdSeg2(p, prev, cur));
-        prev = cur;
+vec4 nodeS3Plus(float theta) {
+    float c = cos(theta);
+    float s = sin(theta);
+    float rho = 0.70710678;
+    for (int k = 0; k < 4; k++) {
+        float ar = 1.0 + EPS_NODE * rho * c;
+        float ai = EPS_NODE * rho * s;
+        rho = 1.0 / sqrt(1.0 + sqrt(ar * ar + ai * ai));
     }
-    return sqrt(bestD2) - 0.12;
+    float w1r = rho * c;
+    float w1i = rho * s;
+    float ar = 1.0 + EPS_NODE * w1r;
+    float ai = EPS_NODE * w1i;
+    float mod1 = sqrt(ar * ar + ai * ai);
+    float sr = sqrt(max(0.0, 0.5 * (mod1 + ar)));
+    float siSign = (ai >= 0.0) ? 1.0 : -1.0;
+    float si = sqrt(max(0.0, 0.5 * (mod1 - ar))) * siSign;
+    return vec4(w1r, w1i, w1r * sr - w1i * si, w1r * si + w1i * sr);
 }
 
-vec2 mapScene(vec3 p, float s) {
-    float d1 = sdBranch(p, s,  1.0);
-    float d2 = sdBranch(p, s, -1.0);
-    float d = min(d1, d2);
-    float m = (d1 < d2) ? 1.0 : 2.0;
-    float rNode = 0.165 * (1.0 - smoothstep(0.0, 0.35, s));
-    if (rNode > 0.005) {
-        float ds = length(p - vec3(0.20, 0.0, 0.0)) - rNode;
-        if (ds < d) { d = ds; m = 3.0; }
-    }
-    return vec2(d * 0.95, m);
+vec3 projStereo(vec4 q, float lam) {
+    return vec3(q.x, q.z, q.y) / (1.0 - lam * q.w);
 }
 
-vec3 calcNormal(vec3 p, float s) {
-    vec2 e = vec2(1e-3, 0.0);
-    return normalize(vec3(
-        mapScene(p + e.xyy, s).x - mapScene(p - e.xyy, s).x,
-        mapScene(p + e.yxy, s).x - mapScene(p - e.yxy, s).x,
-        mapScene(p + e.yyx, s).x - mapScene(p - e.yyx, s).x
-    ));
+vec3 realNodePos(float u) {
+    float x = (u * u - 1.0) / EPS_NODE;
+    return vec3(x, u * x, 0.0);
+}
+
+vec2 mapFixed(vec3 p) {
+    float rxy = length(p.xy);
+    float d = length(vec2(rxy - 1.0, p.z)) - 0.032;
+    float m = 4.0;
+
+    float d1 = 1e9;
+    float d2 = 1e9;
+    vec3 prev1 = realNodePos(0.0);
+    vec3 prev2 = prev1;
+    for (int i = 1; i <= 24; i++) {
+        float u = 1.24 * float(i) / 24.0;
+        vec3 c1 = realNodePos(u);
+        vec3 c2 = vec3(c1.x, -c1.y, 0.0);
+        d1 = min(d1, sdSeg2(p, prev1, c1));
+        d2 = min(d2, sdSeg2(p, prev2, c2));
+        prev1 = c1;
+        prev2 = c2;
+    }
+    d1 = sqrt(d1) - 0.062;
+    d2 = sqrt(d2) - 0.062;
+    if (d1 < d) { d = d1; m = 1.0; }
+    if (d2 < d) { d = d2; m = 2.0; }
+
+    float dBead = length(p - vec3(0.643089,  0.765791, 0.0)) - 0.095;
+    dBead = min(dBead, length(p - vec3( 0.643089, -0.765791, 0.0)) - 0.095);
+    dBead = min(dBead, length(p - vec3(-0.826893, -0.562360, 0.0)) - 0.095);
+    dBead = min(dBead, length(p - vec3(-0.826893,  0.562360, 0.0)) - 0.095);
+    if (dBead < d) { d = dBead; m = 5.0; }
+
+    float dSing = length(p) - 0.11;
+    if (dSing < d) { d = dSing; m = 3.0; }
+    return vec2(d, m);
+}
+
+vec2 mapGhost(vec3 p, float grow, float lam) {
+    float halfSpan = 0.5 * PI * grow;
+    float d1 = 1e9;
+    float d2 = 1e9;
+    for (int base = 0; base < 2; base++) {
+        float ctr = float(base) * PI;
+        float t0 = ctr - halfSpan;
+        vec4 q0 = nodeS3Plus(t0);
+        vec3 p1prev = projStereo(q0, lam);
+        vec3 p2prev = projStereo(vec4(q0.x, q0.y, -q0.z, -q0.w), lam);
+        for (int i = 1; i <= 20; i++) {
+            float th = t0 + (2.0 * halfSpan) * float(i) / 20.0;
+            vec4 q = nodeS3Plus(th);
+            vec3 p1cur = projStereo(q, lam);
+            vec3 p2cur = projStereo(vec4(q.x, q.y, -q.z, -q.w), lam);
+            d1 = min(d1, sdSeg2(p, p1prev, p1cur));
+            d2 = min(d2, sdSeg2(p, p2prev, p2cur));
+            p1prev = p1cur;
+            p2prev = p2cur;
+        }
+    }
+    d1 = sqrt(d1) - 0.085;
+    d2 = sqrt(d2) - 0.085;
+    return (d1 < d2) ? vec2(d1, 1.0) : vec2(d2, 2.0);
+}
+
+vec3 calcFixedNormal(vec3 p) {
+    const float e = 1.5e-3;
+    const vec2 k = vec2(1.0, -1.0);
+    return normalize(
+        k.xyy * mapFixed(p + k.xyy * e).x +
+        k.yyx * mapFixed(p + k.yyx * e).x +
+        k.yxy * mapFixed(p + k.yxy * e).x +
+        k.xxx * mapFixed(p + k.xxx * e).x
+    );
+}
+
+vec3 calcGhostNormal(vec3 p, float grow, float lam) {
+    const float e = 1.5e-3;
+    const vec2 k = vec2(1.0, -1.0);
+    return normalize(
+        k.xyy * mapGhost(p + k.xyy * e, grow, lam).x +
+        k.yyx * mapGhost(p + k.yyx * e, grow, lam).x +
+        k.yxy * mapGhost(p + k.yxy * e, grow, lam).x +
+        k.xxx * mapGhost(p + k.xxx * e, grow, lam).x
+    );
 }
 
 void mainImage(out vec4 fragColor, in vec2 fragCoord) {
     vec2 uv = 2.0 * (fragCoord - 0.5 * iResolution.xy) / iResolution.y;
-    float phase = 0.5 - 0.5 * cos(iTime * 0.65);
-    float s = smoothstep(0.12, 0.88, phase);
-    float yaw = 0.18 + 0.42 * s + 0.22 * sin(iTime * 0.45) * s;
-    float pitch = 0.16 + 0.24 * s + 0.08 * cos(iTime * 0.35) * s;
-    vec3 ro = vec3(3.35 * cos(pitch) * sin(yaw), 3.35 * sin(pitch), 3.35 * cos(pitch) * cos(yaw));
-    vec3 fwd = normalize(-ro);
+    float tm = mod(iTime, 8.0);
+    float gIn = clamp(tm / 1.6, 0.0, 1.0);
+    float grow = (tm < 6.8) ? (1.0 - (1.0 - gIn) * (1.0 - gIn)) : (1.0 - smoothstep(6.8, 8.0, tm));
+    float lam = (tm < 6.8) ? smoothstep(1.4, 4.0, tm) : (1.0 - smoothstep(7.0, 8.0, tm));
+
+    float az = 0.08 + 0.38 * sin(iTime * 0.55);
+    float el = 0.78 + 0.14 * cos(iTime * 0.42);
+    float camR = 4.4 + 1.55 * lam;
+    vec3 target = vec3(-0.15, 0.0, 0.0);
+    vec3 ro = target + vec3(camR * cos(el) * cos(az), camR * cos(el) * sin(az), camR * sin(el));
+    vec3 fwd = normalize(target - ro);
     vec3 right = normalize(cross(fwd, vec3(0.0, 1.0, 0.0)));
     vec3 up = cross(right, fwd);
-    vec3 rd = normalize(fwd + 0.52 * (uv.x * right + uv.y * up));
+    vec3 rd = normalize(fwd + 0.54 * (uv.x * right + uv.y * up));
 
-    float b = dot(ro, rd);
-    float c = dot(ro, ro) - 1.55 * 1.55;
-    float disc = b * b - c;
-    if (disc < 0.0) { fragColor = vec4(0.0); return; }
-    float sq = sqrt(disc);
-    float tStart = max(-b - sq, 0.0);
-    float tEnd = -b + sq;
-    if (tEnd <= 0.0) { fragColor = vec4(0.0); return; }
-
-    float t = tStart;
-    float mat = 0.0;
-    for (int i = 0; i < 64; i++) {
-        vec2 h = mapScene(ro + rd * t, s);
-        if (h.x < 1e-3) { mat = h.y; break; }
-        t += h.x;
-        if (t > tEnd) break;
+    float tFix = 1e9;
+    float mFix = 0.0;
+    {
+        float b = dot(ro, rd);
+        float c = dot(ro, ro) - 2.3 * 2.3;
+        float disc = b * b - c;
+        if (disc >= 0.0) {
+            float sq = sqrt(disc);
+            float t = max(-b - sq, 0.0);
+            float tEnd = -b + sq;
+            for (int i = 0; i < 48; i++) {
+                if (t > tEnd) break;
+                vec2 h = mapFixed(ro + rd * t);
+                if (h.x < 1.5e-3) { tFix = t; mFix = h.y; break; }
+                t += h.x * 0.95;
+            }
+        }
     }
-    if (mat < 0.5) { fragColor = vec4(0.0); return; }
 
-    vec3 p = ro + rd * t;
-    vec3 n = calcNormal(p, s);
-    vec3 L = normalize(vec3(0.45, 0.72, 0.55));
-    float diff = 0.42 + 0.58 * max(dot(n, L), 0.0);
-    float spec = pow(max(dot(reflect(-L, n), -rd), 0.0), 28.0) * 0.32;
-    float rim = pow(max(0.0, 1.0 - abs(dot(n, -rd))), 2.5) * 0.16;
-    vec3 baseCol = (mat < 1.5)
-        ? vec3(0.196, 0.533, 0.741)
-        : ((mat < 2.5) ? vec3(0.400, 0.761, 0.647) : vec3(0.835, 0.243, 0.310));
-    fragColor = vec4(clamp(baseCol * diff + spec + rim, 0.0, 1.0), 1.0);
+    float tGh = 1e9;
+    float mGh = 0.0;
+    if (grow > 0.002) {
+        float b = dot(ro, rd);
+        float c = dot(ro, ro) - 3.1 * 3.1;
+        float disc = b * b - c;
+        if (disc >= 0.0) {
+            float sq = sqrt(disc);
+            float t = max(-b - sq, 0.0);
+            float tEnd = -b + sq;
+            for (int i = 0; i < 64; i++) {
+                if (t > tEnd) break;
+                vec2 h = mapGhost(ro + rd * t, grow, lam);
+                if (h.x < 1.5e-3) { tGh = t; mGh = h.y; break; }
+                t += h.x * 0.92;
+            }
+        }
+    }
+
+    if (mFix < 0.5 && mGh < 0.5) { fragColor = vec4(0.0); return; }
+
+    vec3 L = normalize(vec3(0.45, -0.55, 0.70));
+    vec3 cf = vec3(0.0);
+    if (mFix > 0.5) {
+        vec3 p = ro + rd * tFix;
+        vec3 n = calcFixedNormal(p);
+        float diff = 0.45 + 0.55 * max(dot(n, L), 0.0);
+        float spec = pow(max(dot(reflect(-L, n), -rd), 0.0), 24.0) * 0.28;
+        vec3 bc = (mFix < 1.5) ? vec3(0.196, 0.533, 0.741)
+                : (mFix < 2.5) ? vec3(0.400, 0.761, 0.647)
+                : (mFix < 3.5) ? vec3(0.835, 0.243, 0.310)
+                : (mFix < 4.5) ? vec3(0.620, 0.650, 0.700)
+                               : vec3(0.992, 0.682, 0.380);
+        cf = clamp(bc * diff + spec, 0.0, 1.0);
+    }
+
+    vec3 cg = vec3(0.0);
+    float ag = 0.0;
+    if (mGh > 0.5) {
+        vec3 p = ro + rd * tGh;
+        vec3 n = calcGhostNormal(p, grow, lam);
+        float fres = pow(max(0.0, 1.0 - abs(dot(n, -rd))), 1.8);
+        float diff = 0.50 + 0.50 * max(dot(n, L), 0.0);
+        float spec = pow(max(dot(reflect(-L, n), -rd), 0.0), 32.0) * 0.45;
+        vec3 bc = (mGh < 1.5) ? vec3(0.196, 0.533, 0.741) : vec3(0.400, 0.761, 0.647);
+        ag = clamp((0.52 + 0.32 * lam) + 0.22 * fres, 0.0, 0.92);
+        cg = clamp(bc * diff + spec + bc * (0.28 * fres), 0.0, 1.0);
+    }
+
+    if (mFix > 0.5 && mGh > 0.5) {
+        vec3 col = (tGh < tFix) ? mix(cf, cg, ag) : cf;
+        fragColor = vec4(col, 1.0);
+    } else if (mFix > 0.5) {
+        fragColor = vec4(cf, 1.0);
+    } else {
+        fragColor = vec4(cg * ag, ag);
+    }
 }
 >>>
-\figcaption{Hover-animated transition from the real nodal cubic #{y^2 = x^2(x + 1)} (two crossing blue and teal branches meeting at the crimson node) into its three-dimensional stereographic Hopf link #{C_{\mathrm{node}}(\CC) \cap S^3_\varepsilon \subset \RR^3}.}
+\figcaption{Hover-animated exact stereographic projection of the nodal cubic link #{C_{\mathrm{node}}(\CC) \cap S^3_\varepsilon} (rescaled to #{w_2^2 = w_1^2(1 + \varepsilon w_1)} on #{S^3} with #{\varepsilon = 0.65}). The real curve #{C_{\mathrm{node}}(\RR)} (blue and teal branches meeting at the crimson node), the real equatorial circle #{S^1 = \RR^2 \cap S^3} (gray), and their four exact real intersection points (amber beads) stay fixed in the plane #{z = 0} while a translucent complex ghost emerges from the real points and unfolds under #{\pi_\lambda(x_1, x_2, x_3, x_4) = (x_1, x_3, x_2) / (1 - \lambda x_4)} (#{\lambda : 0 \to 1}) into the exact stereographic Hopf link.}
 }
 }
 
@@ -204,16 +325,10 @@ has basis #{\{1, x\}} and #{\mu_0(g) = \tau_0(g) = 2}. Even though #{C_{\mathrm{
 
 \webonly{
 \figure{
-\shadertoy{iTime-0}\verb>>>|
+\shadertoy{iTime-5.2}\verb>>>|
 const float PI = 3.14159265359;
-
-vec3 curvePos(float t, float s) {
-    float u = 1.08 * (t / PI);
-    vec3 p0 = vec3(0.85 * u * u - 0.45, 0.85 * u * u * u, 0.0);
-    float r = 0.76 + 0.28 * cos(3.0 * t);
-    vec3 p1 = vec3(r * cos(2.0 * t), r * sin(2.0 * t), 0.28 * sin(3.0 * t));
-    return mix(p0, p1, s);
-}
+const float R0_2 = 0.75487767;
+const float R0_3 = 0.65586562;
 
 float sdSeg2(vec3 p, vec3 a, vec3 b) {
     vec3 pa = p - a;
@@ -223,88 +338,183 @@ float sdSeg2(vec3 p, vec3 a, vec3 b) {
     return dot(d, d);
 }
 
-float sdCurve(vec3 p, float s) {
-    float bestD2 = 1e9;
-    vec3 prev = curvePos(-PI, s);
-    for (int i = 1; i <= 64; i++) {
-        float tv = -PI + 2.0 * PI * float(i) / 64.0;
-        vec3 cur = curvePos(tv, s);
-        bestD2 = min(bestD2, sdSeg2(p, prev, cur));
+vec4 cuspS3(float theta) {
+    return vec4(
+        R0_2 * cos(2.0 * theta),
+        R0_2 * sin(2.0 * theta),
+        R0_3 * cos(3.0 * theta),
+        R0_3 * sin(3.0 * theta)
+    );
+}
+
+vec3 projStereo(vec4 q, float lam) {
+    return vec3(q.x, q.z, q.y) / (1.0 - lam * q.w);
+}
+
+vec3 realCuspPos(float u) {
+    return vec3(u * u, u * u * u, 0.0);
+}
+
+vec2 mapFixed(vec3 p) {
+    float rxy = length(p.xy);
+    float d = length(vec2(rxy - 1.0, p.z)) - 0.032;
+    float m = 4.0;
+
+    float dC = 1e9;
+    vec3 prev = realCuspPos(-1.08);
+    for (int i = 1; i <= 32; i++) {
+        float u = -1.08 + 2.16 * float(i) / 32.0;
+        vec3 cur = realCuspPos(u);
+        dC = min(dC, sdSeg2(p, prev, cur));
         prev = cur;
     }
-    return sqrt(bestD2) - 0.12;
+    dC = sqrt(dC) - 0.062;
+    if (dC < d) { d = dC; m = 1.0; }
+
+    float dBead = min(
+        length(p - vec3(R0_2,  R0_3, 0.0)) - 0.095,
+        length(p - vec3(R0_2, -R0_3, 0.0)) - 0.095
+    );
+    if (dBead < d) { d = dBead; m = 5.0; }
+
+    float dSing = length(p) - 0.11;
+    if (dSing < d) { d = dSing; m = 3.0; }
+    return vec2(d, m);
 }
 
-vec2 mapScene(vec3 p, float s) {
-    float d = sdCurve(p, s);
-    float m = 1.0;
-    float rCusp = 0.165 * (1.0 - smoothstep(0.0, 0.35, s));
-    if (rCusp > 0.005) {
-        float ds = length(p - vec3(-0.45, 0.0, 0.0)) - rCusp;
-        if (ds < d) { d = ds; m = 2.0; }
+float mapGhost(vec3 p, float grow, float lam) {
+    float halfSpan = 0.5 * PI * grow;
+    float dK = 1e9;
+    for (int base = 0; base < 2; base++) {
+        float ctr = float(base) * PI;
+        float t0 = ctr - halfSpan;
+        vec3 prev = projStereo(cuspS3(t0), lam);
+        for (int i = 1; i <= 28; i++) {
+            float th = t0 + (2.0 * halfSpan) * float(i) / 28.0;
+            vec3 cur = projStereo(cuspS3(th), lam);
+            dK = min(dK, sdSeg2(p, prev, cur));
+            prev = cur;
+        }
     }
-    return vec2(d * 0.95, m);
+    return sqrt(dK) - 0.085;
 }
 
-vec3 calcNormal(vec3 p, float s) {
-    vec2 e = vec2(1e-3, 0.0);
-    return normalize(vec3(
-        mapScene(p + e.xyy, s).x - mapScene(p - e.xyy, s).x,
-        mapScene(p + e.yxy, s).x - mapScene(p - e.yxy, s).x,
-        mapScene(p + e.yyx, s).x - mapScene(p - e.yyx, s).x
-    ));
+vec3 calcFixedNormal(vec3 p) {
+    const float e = 1.5e-3;
+    const vec2 k = vec2(1.0, -1.0);
+    return normalize(
+        k.xyy * mapFixed(p + k.xyy * e).x +
+        k.yyx * mapFixed(p + k.yyx * e).x +
+        k.yxy * mapFixed(p + k.yxy * e).x +
+        k.xxx * mapFixed(p + k.xxx * e).x
+    );
+}
+
+vec3 calcGhostNormal(vec3 p, float grow, float lam) {
+    const float e = 1.5e-3;
+    const vec2 k = vec2(1.0, -1.0);
+    return normalize(
+        k.xyy * mapGhost(p + k.xyy * e, grow, lam) +
+        k.yyx * mapGhost(p + k.yyx * e, grow, lam) +
+        k.yxy * mapGhost(p + k.yxy * e, grow, lam) +
+        k.xxx * mapGhost(p + k.xxx * e, grow, lam)
+    );
 }
 
 void mainImage(out vec4 fragColor, in vec2 fragCoord) {
     vec2 uv = 2.0 * (fragCoord - 0.5 * iResolution.xy) / iResolution.y;
-    float phase = 0.5 - 0.5 * cos(iTime * 0.65);
-    float s = smoothstep(0.12, 0.88, phase);
-    float yaw = -1.57 + 0.85 * s + 0.35 * sin(iTime * 0.45) * s;
-    float pitch = 1.32 - 0.56 * s + 0.10 * cos(iTime * 0.35) * s;
-    vec3 ro = vec3(3.25 * cos(pitch) * cos(yaw), 3.25 * cos(pitch) * sin(yaw), 3.25 * sin(pitch));
-    vec3 fwd = normalize(-ro);
-    vec3 right = normalize(cross(fwd, vec3(0.0, 0.0, 1.0)));
+    float tm = mod(iTime, 8.0);
+    float gIn = clamp(tm / 1.6, 0.0, 1.0);
+    float grow = (tm < 6.8) ? (1.0 - (1.0 - gIn) * (1.0 - gIn)) : (1.0 - smoothstep(6.8, 8.0, tm));
+    float lam = (tm < 6.8) ? smoothstep(1.4, 4.0, tm) : (1.0 - smoothstep(7.0, 8.0, tm));
+
+    float yaw = 0.48 + 0.42 * sin(iTime * 0.52);
+    float pitch = 0.56 + 0.14 * cos(iTime * 0.42);
+    float camR = 4.0 + 1.45 * lam;
+    vec3 target = vec3(0.18, 0.0, 0.12 * lam);
+    vec3 ro = target + vec3(camR * cos(pitch) * sin(yaw), -camR * sin(pitch), camR * cos(pitch) * cos(yaw));
+    vec3 fwd = normalize(target - ro);
+    vec3 right = normalize(cross(fwd, vec3(0.0, 1.0, 0.0)));
     vec3 up = cross(right, fwd);
-    vec3 rd = normalize(fwd + 0.52 * (uv.x * right + uv.y * up));
+    vec3 rd = normalize(fwd + 0.54 * (uv.x * right + uv.y * up));
 
-    float b = dot(ro, rd);
-    float c = dot(ro, ro) - 1.55 * 1.55;
-    float disc = b * b - c;
-    if (disc < 0.0) { fragColor = vec4(0.0); return; }
-    float sq = sqrt(disc);
-    float tStart = max(-b - sq, 0.0);
-    float tEnd = -b + sq;
-    if (tEnd <= 0.0) { fragColor = vec4(0.0); return; }
-
-    float t = tStart;
-    float mat = 0.0;
-    for (int i = 0; i < 64; i++) {
-        vec2 h = mapScene(ro + rd * t, s);
-        if (h.x < 1e-3) { mat = h.y; break; }
-        t += h.x;
-        if (t > tEnd) break;
+    float tFix = 1e9;
+    float mFix = 0.0;
+    {
+        float b = dot(ro, rd);
+        float c = dot(ro, ro) - 2.3 * 2.3;
+        float disc = b * b - c;
+        if (disc >= 0.0) {
+            float sq = sqrt(disc);
+            float t = max(-b - sq, 0.0);
+            float tEnd = -b + sq;
+            for (int i = 0; i < 48; i++) {
+                if (t > tEnd) break;
+                vec2 h = mapFixed(ro + rd * t);
+                if (h.x < 1.5e-3) { tFix = t; mFix = h.y; break; }
+                t += h.x * 0.95;
+            }
+        }
     }
-    if (mat < 0.5) { fragColor = vec4(0.0); return; }
 
-    vec3 p = ro + rd * t;
-    vec3 n = calcNormal(p, s);
-    vec3 L = normalize(vec3(0.45, 0.55, 0.72));
-    float diff = 0.42 + 0.58 * max(dot(n, L), 0.0);
-    float spec = pow(max(dot(reflect(-L, n), -rd), 0.0), 28.0) * 0.34;
-    float rim = pow(max(0.0, 1.0 - abs(dot(n, -rd))), 2.5) * 0.16;
-    vec3 cBlue = vec3(0.196, 0.533, 0.741);
-    vec3 cTeal = vec3(0.400, 0.761, 0.647);
-    vec3 cAmber = vec3(0.992, 0.682, 0.380);
-    vec3 cOrange = vec3(0.957, 0.427, 0.263);
-    vec3 cMain = (s < 0.35)
-        ? mix(cBlue, cTeal, smoothstep(0.0, 0.35, s))
-        : ((s < 0.70)
-            ? mix(cTeal, cAmber, smoothstep(0.35, 0.70, s))
-            : mix(cAmber, cOrange, smoothstep(0.70, 1.0, s)));
-    vec3 baseCol = (mat < 1.5) ? cMain : vec3(0.835, 0.243, 0.310);
-    fragColor = vec4(clamp(baseCol * diff + spec + rim, 0.0, 1.0), 1.0);
+    float tGh = 1e9;
+    bool hitGh = false;
+    if (grow > 0.002) {
+        float b = dot(ro, rd);
+        float c = dot(ro, ro) - 3.1 * 3.1;
+        float disc = b * b - c;
+        if (disc >= 0.0) {
+            float sq = sqrt(disc);
+            float t = max(-b - sq, 0.0);
+            float tEnd = -b + sq;
+            for (int i = 0; i < 64; i++) {
+                if (t > tEnd) break;
+                float d = mapGhost(ro + rd * t, grow, lam);
+                if (d < 1.5e-3) { tGh = t; hitGh = true; break; }
+                t += d * 0.92;
+            }
+        }
+    }
+
+    if (mFix < 0.5 && !hitGh) { fragColor = vec4(0.0); return; }
+
+    vec3 L = normalize(vec3(0.45, -0.55, 0.70));
+    vec3 cf = vec3(0.0);
+    if (mFix > 0.5) {
+        vec3 p = ro + rd * tFix;
+        vec3 n = calcFixedNormal(p);
+        float diff = 0.45 + 0.55 * max(dot(n, L), 0.0);
+        float spec = pow(max(dot(reflect(-L, n), -rd), 0.0), 24.0) * 0.28;
+        vec3 bc = (mFix < 1.5) ? vec3(0.196, 0.533, 0.741)
+                : (mFix < 3.5) ? vec3(0.835, 0.243, 0.310)
+                : (mFix < 4.5) ? vec3(0.620, 0.650, 0.700)
+                               : vec3(0.992, 0.682, 0.380);
+        cf = clamp(bc * diff + spec, 0.0, 1.0);
+    }
+
+    vec3 cg = vec3(0.0);
+    float ag = 0.0;
+    if (hitGh) {
+        vec3 p = ro + rd * tGh;
+        vec3 n = calcGhostNormal(p, grow, lam);
+        float fres = pow(max(0.0, 1.0 - abs(dot(n, -rd))), 1.8);
+        float diff = 0.50 + 0.50 * max(dot(n, L), 0.0);
+        float spec = pow(max(dot(reflect(-L, n), -rd), 0.0), 32.0) * 0.45;
+        vec3 bc = vec3(0.957, 0.427, 0.263);
+        ag = clamp((0.52 + 0.32 * lam) + 0.22 * fres, 0.0, 0.92);
+        cg = clamp(bc * diff + spec + bc * (0.28 * fres), 0.0, 1.0);
+    }
+
+    if (mFix > 0.5 && hitGh) {
+        vec3 col = (tGh < tFix) ? mix(cf, cg, ag) : cf;
+        fragColor = vec4(col, 1.0);
+    } else if (mFix > 0.5) {
+        fragColor = vec4(cf, 1.0);
+    } else {
+        fragColor = vec4(cg * ag, ag);
+    }
 }
 >>>
-\figcaption{Hover-animated transition from the real cuspidal cubic #{y^2 = x^3} (blue curve pinched at the crimson cusp) into its three-dimensional stereographic #{(2, 3)}-torus trefoil knot #{C_{\mathrm{cusp}}(\CC) \cap S^3_\varepsilon \subset \RR^3} (coral orange).}
+\figcaption{Hover-animated exact stereographic projection of the cuspidal cubic link #{C_{\mathrm{cusp}}(\CC) \cap S^3} (#{z_1 = r_0^2 e^{2i\theta}}, #{z_2 = r_0^3 e^{3i\theta}}, #{r_0^4 + r_0^6 = 1}). The real curve #{y^2 = x^3} (blue, pinched at the crimson cusp), the real equatorial circle #{S^1 = \RR^2 \cap S^3} (gray), and their two exact real intersection points #{(r_0^2, \pm r_0^3, 0)} (amber beads) remain fixed in #{z = 0} while a translucent coral-orange complex ghost emerges from the real points and unfolds under #{\pi_\lambda(x_1, x_2, x_3, x_4) = (x_1, x_3, x_2) / (1 - \lambda x_4)} (#{\lambda : 0 \to 1}) into the exact stereographic trefoil knot.}
 }
 }
