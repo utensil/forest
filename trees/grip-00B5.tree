@@ -1,0 +1,112 @@
+\import{grip-macros}
+\meta{agent-authored}{true}
+\tag{math}
+\tag{grip}
+\taxon{Example}
+\title{Discrete classical trajectory, canonical momenta, and the Hamiltonian adjoint}
+\date{2026-12-04}
+
+\p{Variational mechanics provides the flagship physical instantiation of rules
+S and E (\ref{grip-00AZ}, \ref{grip-00B2}), connecting discrete Lagrangian
+trajectories (\citek{marsden2001discrete}) directly to continuous-time
+Hamiltonian adjoint sensitivity.}
+
+\ol{
+  \li{\strong{Discrete trajectory by rule S (Störmer-Verlet).} For a smooth
+  potential #{V : \mathbb{R}^d \to \mathbb{R}} and step size #{h > 0}, glue two
+  discrete Lagrangian action boxes #{L_h(q_0, q_1) + L_h(q_1, q_2)} with}
+  ##{
+    L_h(q, q') := \frac{1}{2 h}\|q' - q\|^2 - h V(q).
+  }
+  \p{The stationarity equation and interior Hessian for closing #{q_1} are}
+  ##{
+    \begin{aligned}
+      \partial_{q_1}\bigl(L_h(q_0, q_1) + L_h(q_1, q_2)\bigr)
+      &= \frac{2 q_1 - q_0 - q_2}{h} - h \nabla V(q_1) = 0, \\
+      \partial^2_{q_1}\bigl(L_h(q_0, q_1) + L_h(q_1, q_2)\bigr)
+      &= \frac{2}{h}\grip/id - h \nabla^2 V(q_1).
+    \end{aligned}
+  }
+  \p{Whenever the interior Hessian is invertible, rule S (\ref{grip-00AZ} (1))
+  yields the Störmer-Verlet relation}
+  ##{
+    q_2 = 2 q_1 - q_0 - h^2 \nabla V(q_1)
+  }
+  \p{and the local #{C^2} reduced action
+  #{S(q_0, q_2) := L_h(q_0, q_1^*) + L_h(q_1^*, q_2)}.}
+
+  \li{\strong{Canonical momenta by rule E.} Applying rule E (\ref{grip-00B2}
+  (2)) to the boundary wires #{(q_0, q_2)} produces the discrete canonical
+  momenta without differentiating #{q_1^*}:}
+  ##{
+    \begin{aligned}
+      p_2 &:= \nabla_{q_2} S(q_0, q_2) = \frac{q_2 - q_1^*}{h}, \\
+      p_0 &:= -\nabla_{q_0} S(q_0, q_2) = \frac{q_1^* - q_0}{h} + h \nabla V(q_0).
+    \end{aligned}
+  }
+
+  \li{\strong{Continuous-time Hamiltonian adjoint ODE.} Let
+  #{\Theta \subseteq \mathbb{R}^p} be open, let #{\ell : \mathbb{R}^d \to \mathbb{R}}
+  be #{C^1}, and let #{v} be #{C^1} on an open neighborhood of
+  #{[0, T] \times \Theta \times \mathbb{R}^d} into #{\mathbb{R}^d}. Assume
+  #{v(t, \theta, \cdot)} is uniformly globally Lipschitz in #{x} (equivalently
+  #{\|D_x v\|} is uniformly bounded) on #{[0, T] \times K \times \mathbb{R}^d}
+  for every compact #{K \subseteq \Theta} (or locally assume a trajectory
+  exists on #{[0, T]} with #{v} of class #{C^1} near its graph).}
+  \p{Then \citet{Chapter 2 (Theorems 2.5, 2.10, and 2.11)}{teschl2012ordinary}
+  guarantees a unique #{C^1} flow #{x(t; x_0, \theta)} of
+  #{\dot{x} = v(t, \theta, x)} with #{x(0) = x_0} on #{[0, T]}. Over #{C^1}
+  paths on #{[0, T]} starting at #{x_0}, consider the multiplier action}
+  ##{
+    \begin{aligned}
+      \mathcal{A}(x_0, \theta;\, x, a)
+      &:= \ell\bigl(x(T)\bigr) \\
+      &\quad + \int_0^T \bigl\langle a(t),\, v\bigl(t, \theta, x(t)\bigr) - \dot{x}(t) \bigr\rangle\, dt.
+    \end{aligned}
+  }
+  \p{Integrating #{\langle a(t), -\dot{x}(t) \rangle} by parts produces
+  boundary terms #{-\langle a(T), x(T) \rangle + \langle a(0), x_0 \rangle} and
+  #{\int_0^T \langle \dot{a}(t), x(t) \rangle\, dt}. Stationarity in #{a}
+  recovers #{\dot{x} = v(t, \theta, x)}, while stationarity in #{x} yields the
+  linear backward Hamiltonian adjoint equation for
+  #{H(t, \theta, x, a) = \langle a, v(t, \theta, x) \rangle}:}
+  ##{
+    \dot{a}(t) = -\bigl(D_x v(t, \theta, x(t))\bigr)^{\dagger} a(t),
+    \qquad
+    a(T) = \nabla \ell\bigl(x(T)\bigr),
+  }
+  \p{which admits a unique global #{C^1} solution #{a(\cdot)} on #{[0, T]} by
+  continuity of #{t \mapsto (D_x v(t, \theta, x(t)))^{\dagger}}. To verify the
+  envelope gradients directly, let #{\delta x(t)} satisfy the variational
+  equation with #{\delta x(0) = \delta x_0}:}
+  ##{
+    \frac{d}{dt}\delta x(t)
+    = D_x v\bigl(t, \theta, x(t)\bigr)\, \delta x(t)
+      + D_\theta v\bigl(t, \theta, x(t)\bigr)\, \delta\theta.
+  }
+  \p{Differentiating the pairing #{\langle a(t), \delta x(t) \rangle} cancels
+  the #{\delta x} term:}
+  ##{
+    \begin{aligned}
+      \frac{d}{dt}\bigl\langle a(t), \delta x(t) \bigr\rangle
+      &= \bigl\langle \dot{a}(t) + (D_x v)^{\dagger} a(t),\, \delta x(t) \bigr\rangle
+         + \bigl\langle a(t),\, D_\theta v\, \delta\theta \bigr\rangle \\
+      &= \bigl\langle (D_\theta v)^{\dagger} a(t),\, \delta\theta \bigr\rangle.
+    \end{aligned}
+  }
+  \p{Integrating from #{0} to #{T} and using #{a(T) = \nabla \ell(x(T))} gives}
+  ##{
+    \begin{aligned}
+      \bigl\langle \nabla \ell(x(T)),\, \delta x(T) \bigr\rangle
+      &= \bigl\langle a(0),\, \delta x_0 \bigr\rangle \\
+      &\quad + \int_0^T \bigl\langle (D_\theta v)^{\dagger} a(t),\, \delta\theta \bigr\rangle\, dt,
+    \end{aligned}
+  }
+  \p{yielding the exact boundary and parameter gradients}
+  ##{
+    \nabla_{x_0} \ell\bigl(x(T)\bigr) = a(0),
+    \qquad
+    \nabla_{\theta} \ell\bigl(x(T)\bigr)
+    = \int_0^T \bigl(D_\theta v(t, \theta, x(t))\bigr)^{\dagger} a(t)\, dt.
+  }
+}
