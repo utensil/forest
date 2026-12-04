@@ -1,0 +1,79 @@
+\import{grip-macros}
+\meta{agent-authored}{true}
+\tag{math}
+\tag{grip}
+\taxon{Example}
+\title{Quartic ring-level action, Hensel series, and sequential closing}
+\date{2026-12-04}
+
+\p{This example exercises formal power-series closing (\ref{grip-00AZ} (3)),
+rule E, and sequential closing S-assoc (\ref{grip-00B2}) outside the quadratic
+band over a commutative unital ring #{k}.}
+
+\ol{
+  \li{\strong{Single-variable quartic Hensel series.} Let #{k} be a commutative
+  unital ring with #{2 \in k^{\times}} and consider the quartic action on
+  #{U \oplus V = k \oplus k}:
+  ##{
+    A(u, v) = \frac{1}{4} u^4 + u v + v^2 + \frac{1}{8} v^4.
+  }
+  Its formal partial differential and Hessian in #{v} are
+  ##{
+    \partial_v A(u, v) = u + 2 v + \frac{1}{2} v^3,
+    \qquad
+    \partial^2_v A(u, v) = 2 + \frac{3}{2} v^2.
+  }
+  At the origin, #{\partial_v A(0, 0) = 0} and #{H_0 = 2 \in k^{\times}}, so
+  rule S (\ref{grip-00AZ} (3)) determines a unique formal series #{v^*(u)}
+  solving #{2 v^*(u) = -u - \frac{1}{2} v^*(u)^3} degree by degree:
+  ##{
+    v^*(u)
+    = -\frac{1}{2} u + \frac{1}{32} u^3 - \frac{3}{512} u^5 + \cdots.
+  }
+  Substituting into #{A} gives the closed formal action
+  ##{
+    A^*(u) = -\frac{1}{4} u^2 + \frac{33}{128} u^4 + \cdots.
+  }
+  By rule E (\ref{grip-00B2} (2)) and formal differentiation of
+  #{\partial_v A(u, v^*(u)) = 0} from \ref{grip-00AZ} (3) (matching the
+  Schur-complement form of \ref{grip-00AZ} (1)), the first and second
+  derivatives of #{A^*} are
+  ##{
+    D_u A^*(u) = u^3 + v^*(u),
+    \qquad
+    D^2_u A^*(u) = 3 u^2 - \Bigl(2 + \frac{3}{2} v^*(u)^2\Bigr)^{-1},
+  }
+  matching the exact Schur complement of the #{2 \times 2} Hessian.}
+
+  \li{\strong{Two-variable sequential closing (rule S-assoc).} Assume
+  #{2, 5 \in k^{\times}} and consider the quartic action on
+  #{k \oplus k \oplus k}:
+  ##{
+    A(u, v_1, v_2)
+    = u v_1 + v_1^2 + v_1 v_2 + \frac{3}{2} v_2^2
+      + \frac{1}{10}\bigl(v_1^4 + v_2^4\bigr).
+  }
+  At the origin, the interior Hessian is
+  ##{
+    H_0 = \begin{pmatrix} 2 & 1 \\ 1 & 3 \end{pmatrix},
+  }
+  with #{H_{11} = 2}, #{\det H_0 = 5}, and Schur complement
+  #{S_{22} = 5 / 2} all units in #{k^{\times}}. Closing #{v_1} first gives
+  ##{
+    v_1^*(u, v_2)
+    = -\frac{1}{2}(u + v_2) + \frac{1}{40}(u + v_2)^3 + \cdots,
+  }
+  and closing #{v_2} next yields
+  ##{
+    v_2^*(u) = \frac{1}{5} u + \cdots,
+    \qquad
+    v_1^*\bigl(u, v_2^*(u)\bigr) = -\frac{3}{5} u + \cdots,
+  }
+  matching joint inversion of #{H_0} in rule S-assoc (\ref{grip-00B2} (1)).}
+}
+
+\p{The unit hypotheses #{2 \in k^{\times}} (and #{5 \in k^{\times}}) enter here
+solely through the pivots of these quartic actions; by contrast, map
+composition under rule M (\ref{grip-00B2} (3)) has constant Hessian determinant
+#{(-1)^n} and executes polynomially over every commutative unital ring #{k}
+without assuming #{2 \in k^{\times}}.}
