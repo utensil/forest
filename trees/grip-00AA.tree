@@ -1,0 +1,56 @@
+\import{grip-macros}
+\meta{agent-authored}{true}
+\tag{math}
+\tag{grip}
+\taxon{Example}
+\title{Infinite-horizon linear-quadratic control and the algebraic Riccati equation}
+\date{2026-12-04}
+
+\p{\strong{Setting:} Finite-dimensional real inner-product spaces #{X} (state)
+and #{U} (control), with linear maps #{F : X \to X} and #{G : U \to X},
+symmetric positive semidefinite state cost #{Q = Q^{\dagger} \ge 0}, and
+strictly positive definite control cost #{R = R^{\dagger} > 0}.}
+
+\p{Consider a discrete-time linear system #{x_{t+1} = F x_t + G u_t} with
+one-step quadratic cost #{\langle x_t, Q x_t\rangle + \langle u_t, R u_t\rangle}.
+If the remaining cost from #{x_{t+1}} onward is #{\langle x_{t+1}, P x_{t+1}\rangle}
+with #{P = P^{\dagger} \ge 0}, minimizing the total quadratic form over the
+control #{u_t \in U} applies \ref{grip-0016} (the minimum power principle) to
+the strictly positive interior block #{R + G^{\dagger} P G > 0}, giving the
+one-step Bellman recursion}
+
+##{
+  \Phi_{\mathrm{LQR}}(P)
+  = Q + F^{\dagger} P F
+  - F^{\dagger} P G (R + G^{\dagger} P G)^{-1} G^{\dagger} P F.
+}
+
+\p{When #{G = \grip/id_X} (full actuation on #{X = U}), the shared variable is
+the next state #{y = x_{t+1}} with #{u_t = y - F x_t}, and the one-step cost
+is the single symmetric cell precision operator on #{X \oplus X}:}
+
+##{
+  S =
+  \begin{pmatrix}
+    Q + F^{\dagger} R F & -F^{\dagger} R \\
+    -R F & R
+  \end{pmatrix}.
+}
+
+\p{Eliminating #{y} from #{(x, y) \mapsto \langle (x, y), S(x, y)\rangle + \langle y, P y\rangle}
+with pivot #{R + P > 0} gives
+#{\Phi_{\mathrm{LQR}}(P) = Q + F^{\dagger} R F - F^{\dagger} R (R + P)^{-1} R F},
+which agrees identically with the general formula via
+#{R - R(R+P)^{-1}R = P - P(R+P)^{-1}P}. For general #{G} and invertible #{P > 0},
+the same Woodbury rewrite yields
+#{\Phi_{\mathrm{LQR}}(P) = Q + F^{\dagger}(P^{-1} + G R^{-1} G^{\dagger})^{-1} F}.}
+
+\p{A stationary infinite-horizon value form #{P_{\infty} = \Phi_{\mathrm{LQR}}(P_{\infty})}
+satisfies the discrete-time algebraic Riccati equation. Whenever #{(F, G)} is
+stabilizable (automatic when #{G = \grip/id_X}, since
+#{\Phi_{\mathrm{LQR}}(P) \le Q + F^{\dagger} R F}), the monotone sequence
+#{\Phi_{\mathrm{LQR}}^n(0)} is bounded above and converges to the least
+positive semidefinite fixed point #{P_{\infty} = \lim_{n\to\infty}\Phi_{\mathrm{LQR}}^n(0)};
+under stabilizability and detectability (in particular controllability and
+observability), #{P_{\infty}} is the unique stabilizing positive semidefinite
+solution (\citek{bougerol1993kalman}).}

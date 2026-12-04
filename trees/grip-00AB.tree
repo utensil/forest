@@ -1,0 +1,51 @@
+\import{grip-macros}
+\meta{agent-authored}{true}
+\tag{math}
+\tag{grip}
+\taxon{Example}
+\title{Gambler's ruin as a least fixed point}
+\date{2026-12-04}
+
+\p{\strong{Setting:} Discrete-time nearest-neighbor Markov chain on
+#{\mathbb{N} = \{0, 1, 2, \dots\}} with absorbing state #{0} and step
+probabilities #{p \in (\tfrac{1}{2}, 1)} (step #{+1}) and
+#{q = 1 - p \in (0, \tfrac{1}{2})} (step #{-1}).}
+
+\p{For each state #{n \ge 1}, let #{h_n := \mathbb{P}_n(\tau_0 < \infty)} be
+the probability of ever hitting #{0} starting from #{n}. Because the walk moves
+by #{\pm 1} and is spatially translation invariant on #{\{1, 2, \dots\}},
+hitting #{0} from #{2} requires first hitting #{1} and then, by the strong
+Markov property and [conditional independence](grip-001B), independently
+hitting #{0} from #{1}, so #{h_2 = h_1^2}.}
+
+\p{Conditioning on the first step from state #{1} therefore yields the scalar
+fixed-point equation for #{h := h_1}:}
+
+##{
+  h = \Psi(h) := q + p h^2.
+}
+
+\p{Because #{p + q = 1}, this quadratic factors as #{(h - 1)(p h - q) = 0} and
+has two strictly positive roots satisfying #{0 < h \le 1}: #{h = 1} and
+#{h = q/p < 1}. Positivity alone does not distinguish the two roots.}
+
+\p{To select #{h_1}, define increasing hitting events #{E_0 := \emptyset} and
+inductively #{E_{n+1}} as the event that either the first step moves down to
+#{0}, or it moves up to #{2} followed by a shifted #{E_n}-path back to #{1} and
+an independent #{E_n}-path to #{0} (equivalently, the corresponding binary
+branching process terminates within #{n + 1} generations).}
+
+\p{Setting #{h^{(n)} := \mathbb{P}_1(E_n)} gives #{h^{(0)} = 0} and the
+recursion}
+
+##{
+  h^{(n+1)} = \Psi(h^{(n)}) = q + p (h^{(n)})^2.
+}
+
+\p{By induction on the number of upward steps #{k}, every first-hitting path of
+length #{2k + 1} belongs to #{E_{k+1}}, so #{E_n \uparrow \{\tau_0 < \infty\}}
+and #{h_1 = \lim_{n\to\infty} h^{(n)}}. Since #{\Psi} is monotone increasing on
+#{[0, 1]} and maps #{[0, q/p]} into itself, the iterates #{h^{(n)}} increase to
+the \em{least} nonnegative fixed point #{h_1 = q/p}. Thus hitting-probability
+settling selects by minimality from the free end, rather than by positivity
+alone.}
