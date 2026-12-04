@@ -15,6 +15,9 @@ Geometrically, #{\Spec S = \AA^1_u \setminus \{0\} \to \AA^1_x} is the two-to-on
 Above the single node #{(x, y) = (0, 0)}, the two components cross transversely at both preimages #{(u, y) = (+1, 0)} and #{(u, y) = (-1, 0)}, with distinct tangent slopes #{dy/du = \pm 2}. Notice the contrast with a blow-up or normalization: blowing up the node pulls the two branches completely apart into disjoint points, whereas the étale neighborhood keeps the local transverse crossing intact while separating the two branches into distinct irreducible components.}
 
 \tikzfig{\startverb
+\definecolor{specBlue}{HTML}{3288BD}
+\definecolor{specTeal}{HTML}{66C2A5}
+\definecolor{specRed}{HTML}{D53E4F}
 \begin{tikzpicture}[>=stealth, font=\small, scale=1.08]
   % Left panel: Zariski-irreducible nodal cubic in (x,y)-plane
   \begin{scope}[shift={(0,0)}]
@@ -24,11 +27,11 @@ Above the single node #{(x, y) = (0, 0)}, the two components cross transversely 
     \draw[dashed, gray!70] (-1.0,-1.18) -- (-1.0,1.18);
     \node[left, gray!80!black, font=\scriptsize] at (-1.04,0.95) {$x=-1$};
     % Nodal cubic parametric: x = t^2 - 1, y = t(t^2 - 1)
-    \draw[very thick, blue!75!black, domain=-1.36:1.36, samples=90]
+    \draw[very thick, specBlue, domain=-1.36:1.36, samples=90]
       plot ({\x*\x - 1}, {\x*(\x*\x - 1)});
-    \fill[red!75!black] (0,0) circle (2.4pt);
-    \draw[thin, red!65!black] (0.40,0.20) -- (0.07,0.04);
-    \node[right, red!75!black, font=\scriptsize] at (0.40,0.22) {$(0,0)$};
+    \fill[specRed] (0,0) circle (2.4pt);
+    \draw[thin, specRed] (0.40,0.20) -- (0.07,0.04);
+    \node[right, specRed, font=\scriptsize] at (0.40,0.22) {$(0,0)$};
     \node[above, font=\footnotesize\bfseries] at (0,1.82) {Base curve $C$: $y^2 = x^2(x+1)$};
     \node[below, font=\scriptsize, align=center] at (0,-1.38) {1 Zariski-irreducible component};
   \end{scope}
@@ -45,27 +48,27 @@ Above the single node #{(x, y) = (0, 0)}, the two components cross transversely 
     % Punctured ramification line u = 0
     \draw[dashed, gray!70] (0,-1.18) -- (0,1.18);
     % B_+: y = +u(u^2 - 1), split around puncture u = 0
-    \draw[very thick, blue!75!black, domain=-1.34:-0.05, samples=50]
+    \draw[very thick, specBlue, domain=-1.34:-0.05, samples=50]
       plot (\x, {\x*(\x*\x - 1)});
-    \draw[very thick, blue!75!black, domain=0.05:1.34, samples=50]
+    \draw[very thick, specBlue, domain=0.05:1.34, samples=50]
       plot (\x, {\x*(\x*\x - 1)});
     % B_-: y = -u(u^2 - 1), split around puncture u = 0
-    \draw[very thick, teal!75!black, domain=-1.34:-0.05, samples=50]
+    \draw[very thick, specTeal, domain=-1.34:-0.05, samples=50]
       plot (\x, {-\x*(\x*\x - 1)});
-    \draw[very thick, teal!75!black, domain=0.05:1.34, samples=50]
+    \draw[very thick, specTeal, domain=0.05:1.34, samples=50]
       plot (\x, {-\x*(\x*\x - 1)});
     % Open circle at punctured origin (u=0)
     \fill[white] (0,0) circle (2.7pt);
     \draw[gray!75!black, thick] (0,0) circle (2.7pt);
     % Transverse crossings at u = +-1
-    \fill[red!75!black] (-1,0) circle (2.4pt) (1,0) circle (2.4pt);
-    \draw[thin, red!65!black] (-1.0,-0.64) -- (-1.0,-0.08);
-    \draw[thin, red!65!black] (1.0,-0.64) -- (1.0,-0.08);
-    \node[below, red!75!black, font=\scriptsize] at (-1.0,-0.64) {$-1$};
-    \node[below, red!75!black, font=\scriptsize] at (1.0,-0.64) {$+1$};
+    \fill[specRed] (-1,0) circle (2.4pt) (1,0) circle (2.4pt);
+    \draw[thin, specRed] (-1.0,-0.64) -- (-1.0,-0.08);
+    \draw[thin, specRed] (1.0,-0.64) -- (1.0,-0.08);
+    \node[below, specRed, font=\scriptsize] at (-1.0,-0.64) {$-1$};
+    \node[below, specRed, font=\scriptsize] at (1.0,-0.64) {$+1$};
     % Component labels
-    \node[right, blue!75!black, font=\scriptsize] at (1.34,1.02) {$B_+$};
-    \node[right, teal!75!black, font=\scriptsize] at (1.34,-1.02) {$B_-$};
+    \node[right, specBlue, font=\scriptsize] at (1.34,1.02) {$B_+$};
+    \node[right, specTeal!75!black, font=\scriptsize] at (1.34,-1.02) {$B_-$};
     \node[above, font=\footnotesize\bfseries] at (0,1.82) {Étale pullback $C' = B_+ \cup B_-$};
     \node[below, font=\scriptsize, align=center] at (0,-1.38) {2 smooth components crossing at $u = \pm 1$};
   \end{scope}
@@ -146,8 +149,8 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord) {
         ? normalize(vec3(-slope, 1.0, 0.0))
         : normalize(vec3( slope, 1.0, 0.0));
     float nearCrossing = smoothstep(0.08, 0.015, abs(fPlus(hp)) + abs(fMinus(hp)));
-    vec3 baseCol = (hitKind == 1) ? vec3(0.16, 0.42, 0.78) : vec3(0.14, 0.62, 0.56);
-    baseCol = mix(baseCol, vec3(0.88, 0.16, 0.16), nearCrossing);
+    vec3 baseCol = (hitKind == 1) ? vec3(0.196, 0.533, 0.741) : vec3(0.400, 0.761, 0.647);
+    baseCol = mix(baseCol, vec3(0.835, 0.243, 0.310), nearCrossing);
     fragColor = vec4(shade(baseCol, n, rd), 1.0);
 }
 >>>
