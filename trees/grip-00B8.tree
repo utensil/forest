@@ -1,0 +1,126 @@
+\import{grip-macros}
+\meta{agent-authored}{true}
+\tag{math}
+\tag{grip}
+\taxon{Example}
+\title{Residual block as a three-step stationary closing}
+\date{2026-12-04}
+
+\p{Let #{X} and #{\Theta} be finite-dimensional Euclidean spaces, let
+#{f : \Theta \times X \to X} be #{C^2} (writing #{f_{\theta}(x) := f(\theta, x)}),
+and let #{\ell : X \to \mathbb{R}} be a #{C^2} terminal loss (direct
+substitution below also holds when #{f} and #{\ell} are #{C^1}). Under the
+uniform sign convention of [multiplier actions](grip-00AX), gluing the residual
+map box #{y = x + f_{\theta}(x)} to the loss box #{\ell(y)} forms the Circuits
+action box on #{(x, \theta; y, \eta)}:}
+
+##{
+  A(x, \theta;\, y, \eta)
+  := \ell(y) + \bigl\langle \eta,\, x + f_{\theta}(x) - y \bigr\rangle
+  \qquad (\eta \in X^* \cong X).
+}
+
+\p{Closing #{\eta} alone violates Design choice D6 because
+#{\partial^2_{\eta\eta} A = 0} is singular. Instead, closing the paired
+internal wires #{(y, \eta) \in X \oplus X^*} jointly yields a three-step
+derivation directly mirroring the Hamiltonian adjoint of \ref{grip-00B5}:}
+
+\grip/fig{\gripfit{\begin{tikzpicture}[baseline=(eqr.base)]
+  % LHS: residual map box y = x + f_theta(x) wired to loss ell(y), paired (y, eta) in blue halo
+  \begin{scope}[xshift=0cm]
+    % Subtle dashed boundary of the residual map y = x + f_theta(x)
+    \draw[draw=black!45, densely dashed, line width=0.65pt, rounded corners=4pt, fill=white]
+      (-1.72, 1.55) rectangle (1.12, -0.45);
+    % Top inputs x and theta
+    \draw[grip even] (-0.95, 2.05) -- (-0.95, 1.25);
+    \draw[grip even] (0.55, 2.05) -- (0.55, 0.72);
+    % Copy spider on x
+    \node[grip copy] (cp) at (-0.95, 1.25) {};
+    % Left branch: residual skip around f_theta
+    \draw[grip even] (cp) .. controls (-1.52, 0.98) and (-1.52, 0.05) .. (-0.95, -0.18);
+    % Right branch into f_theta
+    \draw[grip even] (cp) .. controls (-0.45, 1.02) .. (-0.15, 0.72);
+    % Map box f_theta
+    \node[draw=black, line width=0.9pt, fill=white, rounded corners=2pt,
+          minimum width=1.45cm, minimum height=0.52cm, font=\small] (F) at (0.20, 0.46) {$f_\theta$};
+    \draw[grip even] (-0.15, 0.20) .. controls (-0.35, -0.02) .. (-0.95, -0.18);
+    % Add spider for x + f_theta(x)
+    \node[grip add] (ad) at (-0.95, -0.18) {};
+    % Output pair (y, eta) exiting the residual map box
+    \draw[grip even] (ad) -- (-0.95, -1.20);
+    \draw[grip even] (0.55, -0.45) -- (0.55, -0.95);
+    \node[grip cap] (etacap) at (0.55, -0.95) {};
+    % Loss action box ell(y)
+    \node[draw=black, line width=1.05pt, fill=black!5, rounded corners=3pt,
+          minimum width=1.25cm, minimum height=0.52cm, font=\small] (L) at (-0.95, -1.46) {$\ell(y)$};
+    \coordinate (resTop) at (-1.72, 1.55);
+    \coordinate (resRight) at (1.12, -0.45);
+    \begin{scope}[on background layer]
+      \node[grip halo, fit=(resTop)(resRight)(etacap)(L), inner sep=4pt] {};
+    \end{scope}
+    \node[grip label, anchor=south] at (-0.95, 2.08) {$X$};
+    \node[grip label, anchor=south] at (0.55, 2.08) {$\Theta$};
+    \node[grip label, anchor=east] at (-1.12, -0.82) {$y$};
+    \node[grip label, anchor=west] at (0.72, -0.78) {$\eta$};
+  \end{scope}
+  \node (eqr) at (2.55, 0.15) {$\gripeq{S}{1}$};
+  % RHS: closed scalar action A*(x, theta)
+  \begin{scope}[xshift=4.85cm]
+    \draw[grip even] (-0.55, 1.65) -- (-0.55, 0.50);
+    \draw[grip even] (0.55, 1.65) -- (0.55, 0.50);
+    \node[draw=black, line width=1.05pt, fill=black!5, rounded corners=3pt,
+          minimum width=2.25cm, minimum height=0.68cm, font=\small] (Astar) at (0.0, 0.16) {$\ell(x + f_\theta(x))$};
+    \node[grip label, anchor=south] at (-0.55, 1.68) {$X$};
+    \node[grip label, anchor=south] at (0.55, 1.68) {$\Theta$};
+  \end{scope}
+\end{tikzpicture}}}
+
+\ol{
+  \li{\strong{Joint stationary closing (rule S).} Differentiating #{A} in
+  #{(\eta, y)} yields}
+  ##{
+    \partial_{\eta} A = x + f_{\theta}(x) - y = 0,
+    \qquad
+    \partial_y A = \nabla \ell(y) - \eta = 0,
+  }
+  \p{with joint #{(y, \eta)}-Hessian}
+  ##{
+    H_{(y, \eta)}
+    = \begin{pmatrix} \nabla^2 \ell(y) & -\grip/id_X \\ -\grip/id_X & 0 \end{pmatrix},
+    \qquad
+    \det H_{(y, \eta)} = (-1)^{\dim X}.
+  }
+  \p{Rule S (\ref{grip-00AZ} (2)) solves globally and uniquely to
+  #{y^* = x + f_{\theta}(x)} and #{\eta^* = \nabla \ell(y^*)}, giving the
+  closed action #{A^*(x, \theta) = \ell(x + f_{\theta}(x))} with running scalar
+  #{1}.}
+
+  \li{\strong{Parameter gradient (rule E in #{\theta}).} Applying rule E
+  (\ref{grip-00B2} (2)) in #{\theta} evaluates directly at #{(y^*, \eta^*)}:}
+  ##{
+    \nabla_{\theta} A^*(x, \theta)
+    = \bigl(D_{\theta} f_{\theta}(x)\bigr)^{\dagger} \eta^*
+    = \bigl(D_{\theta} f_{\theta}(x)\bigr)^{\dagger} \nabla \ell(y^*).
+  }
+
+  \li{\strong{Residual gradient highway (rule E in #{x} with rule M).} Because
+  #{x} enters both the identity skip and #{f_{\theta}} through a copy spider,
+  copy-add duality under rule M (\ref{grip-00B2} (3)) sums the two pullbacks:}
+  ##{
+    \nabla_x A^*(x, \theta)
+    = \eta^* + \bigl(D_x f_{\theta}(x)\bigr)^{\dagger} \eta^*
+    = \bigl(\grip/id_X + D_x f_{\theta}(x)\bigr)^{\dagger} \nabla \ell(y^*).
+  }
+}
+
+\p{Stacking #{L} such residual blocks (with #{x_0 = x} and #{x_k = y_k^*}) and
+closing each intermediate pair #{(y_k, \eta_k)} in turn by rule M
+(\ref{grip-00B2} (3)) propagates}
+
+##{
+  \eta_{k-1}
+  = \bigl(\grip/id_X + D_x f_{\theta_k}(x_{k-1})\bigr)^{\dagger} \eta_k,
+}
+
+\p{which is the discrete-time counterpart of the Hamiltonian adjoint flow in
+\ref{grip-00B5}.}

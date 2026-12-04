@@ -1,0 +1,244 @@
+\import{grip-macros}
+\meta{agent-authored}{true}
+\tag{math}
+\tag{grip}
+\taxon{Example}
+\title{Pre-LN Transformer layer: forward graph, multiplier pullback, and permutation symmetry}
+\date{2026-12-04}
+
+\p{Consider a Transformer layer acting on an #{N}-token sequence
+#{X \in \mathbb{R}^{N \times d}} (rows #{x_i \in \mathbb{R}^{1 \times d}},
+with #{h} attention heads of width #{d_h = d / h}), combining the attention
+architecture of \citek{vaswani2017attention} with the Pre-LN placement of
+\citek{xiong2020layer}. To stay inside the smooth Circuits band (Design choice
+D6), fix #{\varepsilon > 0} in tokenwise layer normalization #{N_{\varepsilon}}
+(\citek{ba2016layer}):}
+
+##{
+  N_{\varepsilon}(x_i)
+  := \gamma \odot \frac{x_i - \mu_i}{\sqrt{\sigma_i^2 + \varepsilon}} + \beta
+}
+
+\p{(with row mean #{\mu_i} and variance #{\sigma_i^2}; instances #{N_1, N_2}),
+let #{A} denote multi-head self-attention (with projections
+#{W_Q, W_K, W_V, W_O}), and let #{F} denote the tokenwise feed-forward map
+#{F(u_i) := \phi(u_i W_1 + b_1) W_2 + b_2} with a #{C^2} elementwise
+activation #{\phi} (such as GELU, SiLU, or #{\tanh}; non-smooth ReLU lies
+outside the smooth band). All learnable parameters
+#{\theta = (\theta_1, \theta_A, \theta_2, \theta_F)} enter as ordinary Circuits
+variable wires.}
+
+\p{\strong{1. Forward Circuits diagram.} Under Design choice D1 (top-to-bottom),
+the layer stacks two residual blocks inside one frame: an attention sub-frame
+receiving #{\theta_A = (W_Q, W_K, W_V, W_O)} (splitting #{U_1 = N_1(X)} via a
+three-way copy spider into #{Q = U_1 W_Q}, #{K = U_1 W_K}, #{V = U_1 W_V}
+feeding #{A}) and the feed-forward block #{F}:}
+
+\grip/fig{\gripfit{\begin{tikzpicture}[font=\small,
+  proj/.style={draw=black, line width=0.85pt, fill=white, rounded corners=2pt,
+    minimum width=0.84cm, minimum height=0.50cm, text height=1.5ex, text depth=0.25ex, font=\footnotesize}]
+  % Outer rounded Pre-LN layer frame
+  \draw[draw=black!45, line width=0.7pt, rounded corners=6pt, fill=black!2]
+    (-3.25, 4.65) rectangle (2.70, -4.35);
+  \node[font=\scriptsize\sffamily, text=black!65, anchor=north west] at (-3.12, 4.55) {Pre-LN Transformer Layer};
+
+  % Top input X
+  \draw[grip even] (0.0, 5.20) -- (0.0, 3.80);
+  \node[grip label, anchor=south] at (0.0, 5.23) {$X \in \mathbb{R}^{N \times d}$};
+
+  % Copy spider 1 (attention residual split)
+  \node[grip copy] (cp1) at (0.0, 3.80) {};
+  % Right residual skip 1
+  \draw[grip even] (cp1) -- (2.20, 3.80) -- (2.20, -0.05) -- (0.0, -0.05);
+  % Down to N1 (LayerNorm 1)
+  \draw[grip even] (cp1) -- (0.0, 3.30);
+  \node[draw=black, line width=0.9pt, fill=white, rounded corners=2pt,
+        minimum width=2.45cm, minimum height=0.52cm] (ln1) at (0.0, 3.04) {$\mathrm{LayerNorm}\;N_1$};
+  \draw[grip even] (-3.70, 3.04) -- (ln1.west);
+  \node[font=\scriptsize, anchor=east] at (-3.75, 3.04) {$\theta_1$};
+
+  % Dashed attention sub-frame receiving theta_A = (W_Q, W_K, W_V, W_O)
+  \draw[draw=black!50, densely dashed, line width=0.65pt, rounded corners=4pt, fill=white]
+    (-1.95, 2.60) rectangle (1.95, 0.30);
+  \draw[grip even] (-3.70, 1.45) -- (-1.95, 1.45);
+  \node[font=\scriptsize, anchor=east] at (-3.75, 1.45) {$\theta_A$};
+
+  % 3-way Q, K, V copy spider (strictly symmetric)
+  \draw[grip even] (ln1.south) -- (0.0, 2.34);
+  \node[grip copy] (cpqkv) at (0.0, 2.34) {};
+  \draw[grip even] (cpqkv) -- (-1.20, 2.34) -- (-1.20, 1.93);
+  \draw[grip even] (cpqkv) -- (0.0, 1.93);
+  \draw[grip even] (cpqkv) -- (1.20, 2.34) -- (1.20, 1.93);
+
+  % Q, K, V projection boxes (equalized height)
+  \node[proj] (wq) at (-1.20, 1.68) {$W_Q$};
+  \node[proj] (wk) at (0.0, 1.68) {$W_K$};
+  \node[proj] (wv) at (1.20, 1.68) {$W_V$};
+
+  % Attention box A (W_O) centered at x = 0.0
+  \node[draw=black, line width=0.9pt, fill=white, rounded corners=2pt,
+        minimum width=3.35cm, minimum height=0.56cm] (mhsa) at (0.0, 0.72) {$\mathrm{Attention}\;A\;(W_O)$};
+
+  % Wires Q, K, V anchored cleanly to box edges
+  \draw[grip even] (wq.south) -- (mhsa.north -| wq.south);
+  \draw[grip even] (wk.south) -- (mhsa.north -| wk.south);
+  \draw[grip even] (wv.south) -- (mhsa.north -| wv.south);
+  \node[font=\scriptsize, anchor=east] at (-1.26, 1.22) {$Q$};
+  \node[font=\scriptsize, anchor=east] at (-0.06, 1.22) {$K$};
+  \node[font=\scriptsize, anchor=west] at (1.26, 1.22) {$V$};
+
+  % Add spider 1 (H = X + A(N1(X)))
+  \draw[grip even] (mhsa.south) -- (0.0, -0.05);
+  \node[grip add] (ad1) at (0.0, -0.05) {};
+  \draw[grip even] (ad1.south) -- (0.0, -0.78);
+  \node[font=\scriptsize, anchor=east] at (-0.12, -0.44) {$H$};
+
+  % Copy spider 2 (FFN residual split)
+  \node[grip copy] (cp2) at (0.0, -0.78) {};
+  % Right residual skip 2
+  \draw[grip even] (cp2) -- (2.20, -0.78) -- (2.20, -3.70) -- (0.0, -3.70);
+  % Down to N2 (LayerNorm 2)
+  \draw[grip even] (cp2) -- (0.0, -1.35);
+  \node[draw=black, line width=0.9pt, fill=white, rounded corners=2pt,
+        minimum width=2.45cm, minimum height=0.52cm] (ln2) at (0.0, -1.61) {$\mathrm{LayerNorm}\;N_2$};
+  \draw[grip even] (-3.70, -1.61) -- (ln2.west);
+  \node[font=\scriptsize, anchor=east] at (-3.75, -1.61) {$\theta_2$};
+
+  % Down to F (FFN)
+  \draw[grip even] (ln2.south) -- (0.0, -2.40);
+  \node[draw=black, line width=0.9pt, fill=white, rounded corners=2pt,
+        minimum width=2.70cm, minimum height=0.56cm] (ffn) at (0.0, -2.68) {$F\;(W_1, \phi, W_2)$};
+  \draw[grip even] (-3.70, -2.68) -- (ffn.west);
+  \node[font=\scriptsize, anchor=east] at (-3.75, -2.68) {$\theta_F$};
+
+  % Add spider 2 (Y = H + F(N2(H)))
+  \draw[grip even] (ffn.south) -- (0.0, -3.70);
+  \node[grip add] (ad2) at (0.0, -3.70) {};
+  \draw[grip even] (ad2.south) -- (0.0, -4.95);
+  \node[grip label, anchor=north] at (0.0, -4.98) {$Y \in \mathbb{R}^{N \times d}$};
+\end{tikzpicture}}}
+
+\p{\strong{2. Dual-wire multiplier pullback (rules S, E, and M).} Pairing the
+forward map boxes with a #{C^1} loss #{\ell(Y)} and closing each internal
+state-multiplier pair by rules S and M (\ref{grip-00AZ}, \ref{grip-00B2})
+propagates #{\eta_Y = \nabla \ell(Y)} along the dual wires (drawn top-to-bottom
+as #{\eta_Y \mapsto \eta_X}). Forward add spiders copy the cotangent across
+skip branches, and the three-way #{Q, K, V} copy spider dualizes to an add
+spider feeding #{(D_X N_1)^{\dagger}}:}
+
+\grip/fig{\gripfit{\begin{tikzpicture}[font=\small,
+  pbox/.style={draw=black, line width=0.85pt, fill=white, rounded corners=2pt,
+    minimum width=1.02cm, minimum height=0.50cm, text height=1.5ex, text depth=0.25ex, font=\scriptsize}]
+  % Top terminal cotangent eta_Y (D1 top-to-bottom linear pullback operator)
+  \draw[grip even] (0.0, 3.68) -- (0.0, 3.12);
+  \node[grip label, anchor=south] at (0.0, 3.71) {$\eta_Y = \nabla \ell(Y)$};
+  % Copy spider (dual of forward add2)
+  \node[grip copy] (dcp2) at (0.0, 3.12) {};
+  % Right identity highway (dual of skip 2)
+  \draw[grip even] (dcp2) -- (2.40, 3.12) -- (2.40, 1.55) -- (0.0, 1.55);
+  % Left branch: (D F)^dagger then (D N2)^dagger
+  \draw[grip even] (dcp2) -- (0.0, 2.65);
+  \node[draw=black, line width=0.85pt, fill=white, rounded corners=2pt,
+        minimum width=2.85cm, minimum height=0.52cm, font=\footnotesize] (dffn) at (0.0, 2.38) {$(D N_2)^{\dagger} \circ (D F)^{\dagger}$};
+  \draw[grip even] (dffn.south) -- (0.0, 1.55);
+  % Add spider (dual of forward copy2) -> eta_H
+  \node[grip add] (dad2) at (0.0, 1.55) {};
+  \draw[grip even] (dad2.south) -- (0.0, 0.85);
+  \node[font=\scriptsize, anchor=east] at (-0.14, 1.20) {$\eta_H$};
+
+  % Copy spider (dual of forward add1)
+  \node[grip copy] (dcp1) at (0.0, 0.85) {};
+  % Right identity highway (dual of skip 1)
+  \draw[grip even] (dcp1) -- (2.40, 0.85) -- (2.40, -3.12) -- (0.0, -3.12);
+  % Left branch into (D A)^dagger splitting to eta_Q, eta_K, eta_V
+  \draw[grip even] (dcp1) -- (0.0, 0.36);
+  \node[draw=black, line width=0.85pt, fill=white, rounded corners=2pt,
+        minimum width=3.55cm, minimum height=0.52cm, font=\footnotesize] (dmhsa) at (0.0, 0.09) {$(D A)^{\dagger}$};
+
+  \node[pbox] (wqt) at (-1.30, -0.96) {$(\cdot) W_Q^{\top}$};
+  \node[pbox] (wkt) at (0.0, -0.96) {$(\cdot) W_K^{\top}$};
+  \node[pbox] (wvt) at (1.30, -0.96) {$(\cdot) W_V^{\top}$};
+
+  \draw[grip even] (dmhsa.south -| wqt.north) -- (wqt.north);
+  \draw[grip even] (dmhsa.south -| wkt.north) -- (wkt.north);
+  \draw[grip even] (dmhsa.south -| wvt.north) -- (wvt.north);
+  \node[font=\scriptsize, anchor=east] at (-1.36, -0.44) {$\eta_Q$};
+  \node[font=\scriptsize, anchor=east] at (-0.06, -0.44) {$\eta_K$};
+  \node[font=\scriptsize, anchor=west] at (1.36, -0.44) {$\eta_V$};
+
+  % Add spider (dual of forward 3-way Q,K,V copy spider) -> eta_1
+  \draw[grip even] (wqt.south) -- (-1.30, -1.58) -- (0.0, -1.58);
+  \draw[grip even] (wkt.south) -- (0.0, -1.58);
+  \draw[grip even] (wvt.south) -- (1.30, -1.58) -- (0.0, -1.58);
+  \node[grip add] (dqkv) at (0.0, -1.58) {};
+  \draw[grip even] (dqkv.south) -- (0.0, -2.14);
+  \node[font=\scriptsize, anchor=east] at (-0.16, -1.86) {$\eta_1$};
+
+  \node[draw=black, line width=0.85pt, fill=white, rounded corners=2pt,
+        minimum width=1.85cm, minimum height=0.50cm, font=\footnotesize] (dln1) at (0.0, -2.39) {$(D N_1)^{\dagger}$};
+  \draw[grip even] (dln1.south) -- (0.0, -3.12);
+
+  % Bottom add spider (dual of forward copy1) -> eta_X
+  \node[grip add] (dad1) at (0.0, -3.12) {};
+  \draw[grip even] (dad1.south) -- (0.0, -3.72);
+  \node[grip label, anchor=north] at (0.0, -3.75) {$\eta_X = \nabla_X \ell$};
+\end{tikzpicture}}}
+
+\p{Under the Frobenius inner product on #{\mathbb{R}^{N \times d}}, right
+multiplication #{U \mapsto U W} has adjoint #{\eta \mapsto \eta W^{\top}}.
+Reading the dual diagram gives the Pre-LN highway and #{Q, K, V} sum:}
+
+##{
+  \begin{aligned}
+    \eta_H &= \eta_Y + \bigl(D_H N_2\bigr)^{\dagger} \bigl(D F\bigr)^{\dagger} \eta_Y, \\
+    \eta_1 &= \eta_Q W_Q^{\top} + \eta_K W_K^{\top} + \eta_V W_V^{\top}, \\
+    \eta_X &= \eta_H + \bigl(D_X N_1\bigr)^{\dagger} \eta_1.
+  \end{aligned}
+}
+
+\p{\strong{3. Token permutation equivariance inside Circuits.} For #{\pi \in S_N},
+define the orthogonal row permutation #{P_{\pi} \in \mathrm{O}(N)} by
+#{(P_{\pi} X)_i := X_{\pi(i)}}. As an invertible linear map box in Circuits,
+#{P_{\pi}} slides past every box via \ref{grip-00B4} (1) and rule M
+(\ref{grip-00B2} (3)):}
+
+\ul{
+  \li{copy and add spiders act coordinatewise on rows and commute with
+  #{P_{\pi}};}
+  \li{#{N_{\varepsilon}} and #{F} apply identical maps to every row, so
+  #{N_{\varepsilon}(P_{\pi} X) = P_{\pi} N_{\varepsilon}(X)} and
+  #{F(P_{\pi} U) = P_{\pi} F(U)};}
+  \li{right multiplication by #{W_Q, W_K, W_V, W_O} commutes with left
+  multiplication by #{P_{\pi}};}
+  \li{unmasked attention scores satisfy
+  #{(P_{\pi} Q)(P_{\pi} K)^{\top} = P_{\pi} (Q K^{\top}) P_{\pi}^{\top}}, and
+  row-wise softmax commutes with row and column permutations, giving
+  #{A(P_{\pi} Q, P_{\pi} K, P_{\pi} V) = P_{\pi} A(Q, K, V)}.}
+}
+
+\p{Hence the unmasked Pre-LN layer #{T} is #{S_N}-equivariant
+(#{T(P_{\pi} X) = P_{\pi} T(X)}), and by \ref{grip-00B4} (1) and
+orthogonality of #{P_{\pi}}, the input gradient of any #{S_N}-invariant #{C^1}
+loss #{\ell} is #{S_N}-equivariant as well:}
+
+##{
+  \nabla_X (\ell \circ T)(P_{\pi} X)
+  = P_{\pi}\, \nabla_X (\ell \circ T)(X).
+}
+
+\p{\strong{4. Symmetry-breaking obstructions.} Two standard modifications break
+#{S_N}-equivariance explicitly:}
+
+\ul{
+  \li{\strong{Causal mask (#{N \ge 2}):} adding the lower-triangular mask
+  #{M_{ij} = 0} for #{j \le i} and #{M_{ij} = -\infty} for #{j > i} breaks
+  #{S_N}-equivariance of the masked attention weights (and hence the masked
+  attention operator, and any layer with non-vanishing value-output projection)
+  for every non-identity #{\pi \in S_N}: any such #{\pi} admits an inversion
+  #{i < j} with #{\pi(i) > \pi(j)}, for which
+  #{(P_{\pi} M P_{\pi}^{\top})_{ij} = M_{\pi(i), \pi(j)} = 0 \neq -\infty = M_{ij}}.}
+  \li{\strong{Absolute positional encodings:} adding a fixed matrix
+  #{E \in \mathbb{R}^{N \times d}} breaks equivariance whenever
+  #{P_{\pi} E \neq E} (every non-identity #{\pi} when rows of #{E} are
+  distinct).}
+}
