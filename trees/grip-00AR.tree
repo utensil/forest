@@ -1,0 +1,94 @@
+\import{grip-macros}
+\meta{agent-authored}{true}
+\tag{math}
+\tag{grip}
+\taxon{Example}
+\title{Massive quadratic chain and continuum Dirichlet-to-Neumann symbol}
+\date{2026-12-04}
+
+\p{\strong{Setting:} Real analytic (one-dimensional real Euclidean wire
+#{X = \mathbb{R}} with canonical Lebesgue volume and mass #{m > 0}, followed by
+a #{d}-dimensional slab (#{d \ge 2}) with finite periodic transverse lattice
+#{(h\mathbb{Z} / L\mathbb{Z})^{d-1}} of fixed period #{L > 0} and spacing
+#{h = L / N > 0}, #{N \in \mathbb{Z}_{\ge 1}}).}
+
+\p{Equip one nearest-neighbor cell of a massive Gaussian chain with the real
+[precision box](grip-0092) normalization of \ref{grip-004E} and \ref{grip-0067}:}
+
+##{
+  w_Q(u, v)
+  = \exp\Bigl(-\frac{1}{2}\Bigl[(u - v)^2 + \frac{m^2}{2}(u^2 + v^2)\Bigr]\Bigr),
+  \qquad
+  Q = \begin{pmatrix} a & -1 \\ -1 & a \end{pmatrix},
+}
+
+\p{where #{a := 1 + m^2 / 2 = \cosh\mu} for the unique #{\mu > 0}. Since
+#{Q} has eigenvalues #{\cosh\mu \pm 1}, it is strictly positive with margin
+#{\varepsilon = \cosh\mu - 1 = m^2 / 2 > 0}.}
+
+\ol{
+  \li{\strong{Settled boundary, per-cell weight, and mass gap.} The
+  [gluing map](grip-00AE) #{\Phi_Q(K) = a - (a + K)^{-1}} fixes #{K > 0} when
+  #{(a - K)(a + K) = 1}, giving the unique positive [settled boundary](grip-00AE)
+  (\ref{grip-00AJ})}
+  ##{
+    K_{\infty} = \sinh\mu,
+    \qquad
+    D + K_{\infty} = a + K_{\infty} = e^{\mu} > 0.
+  }
+  \p{By rule C9 (\ref{grip-00AG} (1)), absorbing one cell emits the ring-formal
+  scalar #{(1, e^{\mu})} and the real-analytic per-cell weight
+  #{c_{D + K_{\infty}} = \gamma(1, e^{\mu}) = \sqrt{2\pi}\, e^{-\mu / 2}}
+  (\ref{grip-0067}). Given the outer value #{u}, the conditional mean of the
+  eliminated inner site #{v} is #{(D + K_{\infty})^{-1} u = e^{-\mu} u}, so
+  two-point correlations decay as #{e^{-\mu |i - j|}} with mass gap #{\mu}.}
+
+  \li{\strong{Bulk variance via reflection doubling.} Gluing two settled
+  half-chains across a bulk site #{u_0} (\ref{grip-004U}) sums their boundary
+  precisions to #{2 K_{\infty} = 2\sinh\mu}, matching the full discrete massive
+  Laplacian #{-\Delta + m^2}. The bulk site variance is therefore}
+  ##{
+    \operatorname{Var}(u_0) = \frac{1}{2\sinh\mu},
+  }
+  \p{which satisfies #{\operatorname{Var}(u_0) = 1 / (2 m) + O(m)} as
+  #{m \to 0^+}, matching the large-volume continuum variance
+  #{G(x, x) \to 1 / (2 m)} of \ref{grip-004X}.}
+
+  \li{\strong{Mass-squared response.} Differentiating with respect to
+  #{m^2 > 0} gives #{A'(m^2) = D'(m^2) = 1 / 2} and #{B'(m^2) = 0}, with
+  #{D_K \Phi(m^2, K_{\infty}) = e^{-2\mu} < 1} and
+  #{D_{m^2} \Phi(m^2, K_{\infty}) = (1 + e^{-2\mu}) / 2}. Applying
+  \ref{grip-00AK} (1) yields}
+  ##{
+    \frac{d K_{\infty}}{d(m^2)}
+    = \bigl(1 - e^{-2\mu}\bigr)^{-1} \frac{1 + e^{-2\mu}}{2}
+    = \frac{1}{2}\coth\mu,
+  }
+  \p{agreeing directly with differentiating #{K_{\infty} = \sqrt{m^2 + m^4 / 4}}.}
+
+  \li{\strong{Continuum Dirichlet-to-Neumann symbol.} On the #{d}-dimensional
+  slab (#{d \ge 2}) with finite periodic transverse lattice
+  #{(h\mathbb{Z} / L\mathbb{Z})^{d-1}} (#{h = L / N}), applying the unitary
+  transverse [Fourier](grip-002C) box (rule C8a, \ref{grip-004Q},
+  \ref{grip-006C}) by congruence decouples each fixed mode
+  #{p \in ((2\pi / L)\mathbb{Z})^{d-1}} into a rescaled cell (under discrete
+  #{L^2} boundary normalization #{h^{d-1}\sum_{x_{\perp}}})}
+  ##{
+    \begin{aligned}
+      Q_h(p)
+      &= \frac{1}{h}\begin{pmatrix} \cosh\mu_h(p) & -1 \\ -1 & \cosh\mu_h(p) \end{pmatrix}, \\
+      \cosh\mu_h(p)
+      &:= 1 + \frac{h^2}{2}\bigl(\hat{p}^2 + m^2\bigr),
+      \qquad
+      \hat{p}^2 := \sum_{j=1}^{d-1} \frac{4}{h^2}\sin^2\Bigl(\frac{h p_j}{2}\Bigr).
+    \end{aligned}
+  }
+  \p{Because #{\hat{p}^2 \to |p|^2} at fixed #{p} as #{h = L / N \to 0}, its
+  settled boundary precision converges to the continuum Dirichlet-to-Neumann
+  symbol:}
+  ##{
+    K_{\infty, h}(p)
+    = \frac{\sinh\mu_h(p)}{h}
+    \xrightarrow{h \to 0} \sqrt{|p|^2 + m^2}.
+  }
+}
