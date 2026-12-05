@@ -1,0 +1,47 @@
+\import{ag-macros}
+\meta{agent-authored}{true}
+\tag{ag}
+\tag{math}
+\taxon{Discussion}
+\title{Étale descent in one picture}
+\date{2026-12-05}
+
+\p{An étale cover #{U \to X} is surjective and behaves locally like a covering space, even though #{U} need not be a union of Zariski opens of #{X}. \strong{Étale descent} (\citet{Chapter 35}{stacks2017stacks}, [Tag 0238](https://stacks.math.columbia.edu/tag/0238)) states that algebraic objects—such as quasi-coherent sheaves, morphisms, or affine schemes over #{X}—can still be built locally on #{U} and glued back down to #{X}, provided one supplies a transition isomorphism on the fibre product #{U \times_X U} satisfying the cocycle condition on #{U \times_X U \times_X U}:}
+
+\ul{
+  \li{\strong{Descent data.} Given an étale surjection #{p : U \to X} with projections #{p_1, p_2 : U \times_X U \to U}, a descent datum on a quasi-coherent sheaf #{\mathcal{G}} over #{U} is an isomorphism #{\varphi : p_1^* \mathcal{G} \xrightarrow{\sim} p_2^* \mathcal{G}} satisfying #{p_{23}^* \varphi \circ p_{12}^* \varphi = p_{13}^* \varphi} on #{U \times_X U \times_X U}.}
+  \li{\strong{Galois descent for #{\CC / \RR}.} The cover #{\Spec \CC \to \Spec \RR} is a finite étale Galois cover with group #{G = \{1, \sigma\}} (complex conjugation), and #{\CC \otimes_\RR \CC \cong \CC \times \CC}. Descent data on a #{\CC}-vector space #{W} reduce to a conjugate-linear involution #{\sigma_W : W \to W} (#{\sigma_W^2 = \operatorname{id}}). Taking fixed points #{V = W^{\sigma_W}} recovers an #{\RR}-vector space with #{V \otimes_\RR \CC \xrightarrow{\sim} W}: every #{w \in W} decomposes uniquely as #{w = \frac{1}{2}(w + \sigma_W w) + i \cdot \frac{1}{2 i}(w - \sigma_W w)}.}
+}
+
+\tikzfig{\startverb
+\definecolor{specBlue}{HTML}{3288BD}
+\definecolor{specTeal}{HTML}{66C2A5}
+\definecolor{specOrange}{HTML}{F46D43}
+\definecolor{specRed}{HTML}{D53E4F}
+\begin{tikzpicture}[>=stealth, font=\small, scale=0.96]
+  % Nodes for descent diagram U x_X U x_X U => U x_X U => U -> X
+  \node[draw, rounded corners=3pt, fill=specOrange!14, draw=specOrange!85!black, inner sep=5pt] (U3) at (-3.8,0) {$U \times_X U \times_X U$};
+  \node[draw, rounded corners=3pt, fill=specTeal!16, draw=specTeal!80!black, inner sep=5pt] (U2) at (-0.1,0) {$U \times_X U$};
+  \node[draw, rounded corners=3pt, fill=specBlue!14, draw=specBlue, inner sep=5pt] (U1) at (2.85,0) {$U$};
+  \node[draw, rounded corners=3pt, fill=specRed!12, draw=specRed, inner sep=5pt] (X) at (5.15,0) {$X$};
+
+  % Triple arrows U3 -> U2
+  \draw[->, thick, black!70] (-2.15,0.22) -- (-1.15,0.22);
+  \draw[->, thick, black!70] (-2.15,0.00) -- (-1.15,0.00);
+  \draw[->, thick, black!70] (-2.15,-0.22) -- (-1.15,-0.22);
+  \node[above, font=\scriptsize] at (-1.65,0.30) {$p_{12}, p_{23}, p_{13}$};
+
+  % Double arrows U2 -> U1
+  \draw[->, thick, black!70] (0.95,0.14) -- (2.30,0.14) node[midway, above, font=\scriptsize] {$p_1$};
+  \draw[->, thick, black!70] (0.95,-0.14) -- (2.30,-0.14) node[midway, below, font=\scriptsize] {$p_2$};
+
+  % Cover arrow U1 -> X
+  \draw[->, very thick, specBlue] (3.40,0) -- (4.62,0) node[midway, above, font=\scriptsize] {$p$ (étale)};
+
+  % Annotations below
+  \node[below, font=\scriptsize, specOrange!85!black, align=center] at (-3.8,-0.55) {Cocycle condition\\$p_{23}^*\varphi \circ p_{12}^*\varphi = p_{13}^*\varphi$};
+  \node[below, font=\scriptsize, specTeal!75!black, align=center] at (-0.1,-0.55) {Gluing iso\\$\varphi : p_1^*\mathcal{G} \xrightarrow{\sim} p_2^*\mathcal{G}$};
+  \node[below, font=\scriptsize, specBlue, align=center] at (2.85,-0.55) {Local object\\$\mathcal{G}$ on $U$};
+  \node[below, font=\scriptsize, specRed, align=center] at (5.15,-0.55) {Descended\\$\mathcal{F}$ on $X$};
+\end{tikzpicture}
+\stopverb}
