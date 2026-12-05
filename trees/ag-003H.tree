@@ -1,0 +1,56 @@
+\import{ag-macros}
+\meta{agent-authored}{true}
+\tag{ag}
+\tag{math}
+\taxon{Example}
+\title{All smooth conics become one in projective space}
+\date{2026-12-05}
+
+\p{In affine geometry over #{\RR}, the circle #{x^2 + y^2 = 1}, the parabola #{y = x^2}, and the hyperbola #{xy = 1} are distinct types: the first is bounded, the second has one unbounded branch, and the third has two asymptotes. Passing to the [projective closures](ag-003G) in #{\PP^2_\RR} with homogeneous coordinates #{[X : Y : Z]} reveals that all three are the \em{same} projective conic viewed from different affine charts.}
+
+\p{Specifically, start from the smooth projective conic #{C = V_+(U^2 + V^2 - W^2) \subset \PP^2_k} over any field #{k} of characteristic not #{2}. Explicit invertible linear changes of coordinates in #{\operatorname{PGL}_3(k)} transform #{U^2 + V^2 - W^2} into each affine normal form:}
+
+\ul{
+  \li{\strong{Ellipse (zero real points at infinity).} Setting #{(U, V, W) = (X, Y, Z)} gives #{X^2 + Y^2 - Z^2 = 0}. Intersecting with the line at infinity #{L_\infty = V_+(Z)} yields #{X^2 + Y^2 = 0}, which has zero real points (and two complex points #{[1 : \pm i : 0]}).}
+  \li{\strong{Parabola (one tangent point at infinity).} Setting #{U = X}, #{V = (Y - Z)/2}, and #{W = (Y + Z)/2} gives #{U^2 + V^2 - W^2 = X^2 - YZ}. On #{Z = 1} this is #{y = x^2}; on #{L_\infty = V_+(Z)} we get #{X^2 = 0}, a single point #{[0 : 1 : 0]} of tangency.}
+  \li{\strong{Hyperbola (two real points at infinity).} Setting #{U = (X - Y)/2}, #{V = Z}, and #{W = (X + Y)/2} gives #{U^2 + V^2 - W^2 = Z^2 - XY}. On #{Z = 1} this is #{xy = 1}; on #{L_\infty = V_+(Z)} we get #{XY = 0}, two real points #{[1 : 0 : 0]} and #{[0 : 1 : 0]} corresponding to the two coordinate asymptotes.}
+}
+
+\tikzfig{\startverb
+\definecolor{specBlue}{HTML}{3288BD}
+\definecolor{specTeal}{HTML}{66C2A5}
+\definecolor{specOrange}{HTML}{F46D43}
+\definecolor{specRed}{HTML}{D53E4F}
+\begin{tikzpicture}[>=stealth, font=\small, scale=0.95]
+  % Panel 1: Ellipse (L_infty misses C over R)
+  \begin{scope}[shift={(0,0)}]
+    \draw[very thick, specBlue] (0,0) circle (0.85);
+    \draw[thick, specRed] (-1.25,1.15) -- (1.25,1.15);
+    \node[right, specRed, font=\scriptsize] at (1.25,1.15) {$L_\infty$};
+    \node[above, font=\footnotesize\bfseries] at (0,1.50) {Ellipse};
+    \node[below, font=\scriptsize, align=center] at (0,-1.08) {$L_\infty \cap C = \emptyset$ over $\mathbb{R}$\\($2$ complex points)};
+  \end{scope}
+
+  % Panel 2: Parabola (L_infty tangent to C)
+  \begin{scope}[shift={(4.3,0)}]
+    \draw[very thick, specBlue] (0,0) circle (0.85);
+    \draw[thick, specRed] (-1.25,0.85) -- (1.25,0.85);
+    \fill[specOrange] (0,0.85) circle (2.6pt);
+    \node[right, specRed, font=\scriptsize] at (1.25,0.85) {$L_\infty$};
+    \node[above, font=\footnotesize\bfseries] at (0,1.50) {Parabola};
+    \node[below, font=\scriptsize, align=center] at (0,-1.08) {$L_\infty$ tangent to $C$\\($1$ double point)};
+  \end{scope}
+
+  % Panel 3: Hyperbola (L_infty secant to C)
+  \begin{scope}[shift={(8.6,0)}]
+    \draw[very thick, specBlue] (0,0) circle (0.85);
+    \draw[thick, specRed] (-1.25,0.45) -- (1.25,0.45);
+    \fill[specTeal!85!black] (-0.72,0.45) circle (2.6pt) (0.72,0.45) circle (2.6pt);
+    \node[right, specRed, font=\scriptsize] at (1.25,0.45) {$L_\infty$};
+    \node[above, font=\footnotesize\bfseries] at (0,1.50) {Hyperbola};
+    \node[below, font=\scriptsize, align=center] at (0,-1.08) {$L_\infty$ secant to $C$\\($2$ real asymptotes)};
+  \end{scope}
+\end{tikzpicture}
+\stopverb}
+
+\p{Over an algebraically closed field #{k = \bar{k}} with #{\operatorname{char}(k) \neq 2}, every smooth projective conic in #{\PP^2_k} is projectively equivalent to #{V_+(U^2 + V^2 - W^2)}—indeed, every line meets it in #{2} points counted with multiplicity, foreshadowing Bézout's theorem in the next section.}

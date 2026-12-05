@@ -1,0 +1,23 @@
+\import{ag-macros}
+\meta{agent-authored}{true}
+\tag{ag}
+\tag{math}
+\taxon{Definition}
+\title{Multiplicity of a curve at a point}
+\date{2026-12-05}
+
+\p{Let #{k} be a [field](ag-002T), let #{p = (a, b) \in \AA^2_k}, and let #{f \in k[x, y]} be a nonzero polynomial defining a plane curve #{F}. Translating to local coordinates #{u = x - a} and #{v = y - b}, decompose #{f(a + u, b + v)} into homogeneous components by total degree:
+##{f(a + u, b + v) = f_m(u, v) + f_{m + 1}(u, v) + \dots + f_d(u, v), \qquad f_m \neq 0.}
+The integer #{m = m_p(F)} is the \newvocab{multiplicity} of #{F} at #{p} (\citet{Section 3.1}{fulton1969algebraic}). Equivalently, #{m_p(F)} is the largest integer #{m \ge 0} such that #{f \in \mfr_p^m} inside the [local ring](ag-001O) #{\OO_{\AA^2, p}}. Thus #{m_p(F) = 0} when #{p \notin F}, #{m_p(F) = 1} when #{p} is a \em{simple} (smooth) point of #{F}, and #{m_p(F) \ge 2} when #{p} is a \em{multiple} (singular) point.}
+
+\p{Over #{k = \bar{k}}, the lowest homogeneous form #{f_m(u, v)} factors into #{m} linear forms #{L_1, \dots, L_m} (counted with multiplicity); the lines #{V(L_i)} through #{p} are the \newvocab{tangent lines} to #{F} at #{p}. For every line #{L} through #{p}, one has #{I_p(F, L) \ge m_p(F)}, with strict inequality if and only if #{L} is a tangent line to #{F} at #{p}.}
+
+\proof{
+\p{Translate so that #{p = (0, 0)} and parametrize a line #{L} through #{(0, 0)} by #{(t\alpha, t\beta)} with #{(\alpha, \beta) \neq (0, 0)}. Restricting #{f} to #{L} substitutes #{x = t\alpha} and #{y = t\beta}, giving
+##{f(t\alpha, t\beta) = t^m f_m(\alpha, \beta) + t^{m+1} f_{m+1}(\alpha, \beta) + \dots + t^d f_d(\alpha, \beta).}
+The [intersection multiplicity](ag-001P) #{I_0(F, L) = \dim_k k[t]_{(t)} / (f(t\alpha, t\beta))} equals the order of vanishing in #{t}, which is at least #{m}, and strictly greater than #{m} if and only if #{f_m(\alpha, \beta) = 0}—precisely when #{L} divides #{f_m}.}
+}
+
+\p{\strong{Lower bound for two curves (referenced).} More generally, for any two plane curves #{F} and #{G} sharing no common component through #{p},
+##{I_p(F, G) \ge m_p(F)\, m_p(G),}
+with equality if and only if #{F} and #{G} share no tangent line at #{p} (\citet{Section 3.3}{fulton1969algebraic}). For instance, at #{(0, 0)} the node #{y^2 - x^2 - x^3 = 0} (#{f_2 = y^2 - x^2}, tangents #{y = \pm x}) and the cusp #{y^2 - x^3 = 0} (#{g_2 = y^2}, double tangent #{y = 0}) both have multiplicity #{2} and share no tangent line, so #{I_0 = 2 \cdot 2 = 4}; by contrast, two cusps #{y^2 - x^3 = 0} and #{y^2 - 2 x^3 = 0} share the tangent #{y = 0} and achieve #{I_0 = 6 > 4}. The leading form #{f_m} returns immediately in the next chapter as the tangent cone of a singular point.}
