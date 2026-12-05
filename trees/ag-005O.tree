@@ -1,0 +1,59 @@
+\import{ag-macros}
+\meta{agent-authored}{true}
+\tag{ag}
+\tag{math}
+\taxon{Example}
+\title{Arithmetic fibres of #{\Spec \ZZ[i] \to \Spec \ZZ}}
+\date{2026-12-05}
+
+\p{Consider the morphism #{\pi : \Spec \ZZ[i] \to \Spec \ZZ} induced by the inclusion #{\ZZ \hookrightarrow \ZZ[i] \cong \ZZ[x] / (x^2 + 1)}. By \ref{ag-005N}, the \vocabk{scheme-theoretic fibre}{ag-005N} over a closed point #{(p) \in \Spec \ZZ} (with residue field #{\FF_p = \ZZ / p \ZZ}) is (\citet{Chapter 9, Section 9.3}{vakil2024rising})
+##{\Spec\bigl(\ZZ[i] \otimes_\ZZ \FF_p\bigr) \;\cong\; \Spec\bigl(\FF_p[x] / (x^2 + 1)\bigr).}
+Every prime exhibits one of three arithmetic behaviours, alongside the generic fibre #{\Spec \QQ(i)} over #{(0)}:}
+
+\ul{
+  \li{\strong{Split (#{p \equiv 1 \pmod 4}, e.g. #{p = 5}).} #{x^2 + 1 \equiv (x - 2)(x + 2) \pmod 5}, so #{\FF_5[x] / (x^2 + 1) \cong \FF_5 \times \FF_5}: two reduced #{\FF_5}-points.}
+  \li{\strong{Inert (#{p \equiv 3 \pmod 4}, e.g. #{p = 3}).} #{x^2 + 1} is irreducible over #{\FF_3}, so #{\FF_3[x] / (x^2 + 1) \cong \FF_9}: one reduced point whose residue field has degree #{2} over #{\FF_3}.}
+  \li{\strong{Ramified (#{p = 2}).} #{x^2 + 1 \equiv (x + 1)^2 \pmod 2}, giving #{\Spec \FF_2[x] / ((x + 1)^2)}: a single \em{non-reduced fat point} of length #{2} over #{\FF_2}.}
+}
+
+\p{Notice that the #{\FF_p}-dimension of the fibre ring equals #{2} over \em{every} prime #{p}—including the ramified prime #{p = 2}, where the nilpotent element #{x + 1} preserves the degree of the double cover.}
+
+\tikzfig{\startverb
+\definecolor{specBlue}{HTML}{3288BD}
+\definecolor{specTeal}{HTML}{66C2A5}
+\definecolor{specOrange}{HTML}{F46D43}
+\definecolor{specRed}{HTML}{D53E4F}
+\begin{tikzpicture}[>=stealth, font=\small, scale=0.95]
+  % Base Spec Z
+  \draw[thick, black!65] (-2.8,-0.95) -- (2.9,-0.95);
+  \node[right, font=\scriptsize] at (3.0,-0.95) {$\operatorname{Spec}\mathbb{Z}$};
+  \fill[specRed] (-1.6,-0.95) circle (2.3pt) node[below, font=\scriptsize, specRed] {$(2)$};
+  \fill[specOrange] (0.0,-0.95) circle (2.3pt) node[below, font=\scriptsize, specOrange!90!black] {$(3)$};
+  \fill[specBlue] (1.6,-0.95) circle (2.3pt) node[below, font=\scriptsize, specBlue] {$(5)$};
+
+  % Double cover Spec Z[i] as horizontal parabola opening right with vertex at x = -1.6
+  \draw[very thick, specTeal, domain=-1.05:1.05, samples=80]
+    plot ({-1.6 + 3.2*\x*\x}, {0.65 + 0.85*\x});
+  \node[right, font=\scriptsize, specTeal!75!black] at (2.15,1.45) {$\operatorname{Spec}\mathbb{Z}[i]$};
+
+  % Fibre points
+  % p=2 ramified (fat double dot)
+  \draw[thick, specRed] (-1.6,0.65) circle (4.6pt);
+  \fill[specRed] (-1.6,0.65) circle (2.4pt);
+  \node[left, specRed, font=\scriptsize, align=right] at (-1.85,0.65) {ramified\\(fat pt)};
+
+  % p=3 inert (one degree-2 point)
+  \fill[specOrange] (0.0,0.65) circle (3.2pt);
+  \node[right, specOrange!90!black, font=\scriptsize, align=left] at (0.14,0.65) {inert\\($\mathbb{F}_9$)};
+
+  % p=5 split (two distinct points)
+  \fill[specBlue] (1.6,1.50) circle (2.4pt);
+  \fill[specBlue] (1.6,-0.20) circle (2.4pt);
+  \node[right, specBlue, font=\scriptsize, align=left] at (1.82,0.65) {split\\($\mathbb{F}_5 \times \mathbb{F}_5$)};
+
+  % Vertical dashed fibre projections
+  \draw[dashed, gray!65] (-1.6,0.48) -- (-1.6,-0.95);
+  \draw[dashed, gray!65] (0.0,0.52) -- (0.0,-0.95);
+  \draw[dashed, gray!65] (1.6,-0.20) -- (1.6,-0.95);
+\end{tikzpicture}
+\stopverb}

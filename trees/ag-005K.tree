@@ -1,0 +1,37 @@
+\import{ag-macros}
+\meta{agent-authored}{true}
+\tag{ag}
+\tag{math}
+\taxon{Example}
+\title{The affine line with a doubled origin}
+\date{2026-12-05}
+
+\p{Changing a single exponent in the gluing of \ref{ag-005J} produces a striking non-Hausdorff scheme (\citet{Chapter 4, Section 4.4}{vakil2024rising}). Over a [field](ag-002T) #{k}, glue two copies #{U_0 = \Spec k[x]} and #{U_1 = \Spec k[y]} of #{\AA^1_k} along #{D(x) \cong D(y)} via the \em{identity} isomorphism #{y \mapsto x} (rather than #{y \mapsto x^{-1}}).}
+
+\p{Let #{X} denote the resulting \vocabk{scheme}{ag-005I}. Every nonzero point of #{U_0} is identified with the corresponding point of #{U_1}, while the two origins #{0_0 = (x) \in U_0} and #{0_1 = (y) \in U_1} remain distinct. Yet every open neighbourhood of #{0_0} contains a cofinite subset of #{D(x)}, and every open neighbourhood of #{0_1} contains a cofinite subset of #{D(y)}, so #{0_0} and #{0_1} cannot be separated by disjoint opens.}
+
+\p{Computing global sections on the cover #{X = U_0 \cup U_1} gives
+##{\Gamma(X, \OO_X) = \bigl\{(f(x), g(y)) \in k[x] \times k[y] \;\big|\; f(x) = g(x) \text{ in } k[x, x^{-1}]\bigr\} \cong k[x].}
+The canonical projection #{X \to \AA^1_k} (collapsing #{0_0} and #{0_1} to #{0}) induces the identity #{k[x] \xrightarrow{\sim} \Gamma(X, \OO_X)} on global sections, yet is not injective on points—so by \ref{ag-005I}, #{X} is not an affine scheme.}
+
+\tikzfig{\startverb
+\definecolor{specBlue}{HTML}{3288BD}
+\definecolor{specTeal}{HTML}{66C2A5}
+\definecolor{specOrange}{HTML}{F46D43}
+\definecolor{specRed}{HTML}{D53E4F}
+\begin{tikzpicture}[>=stealth, font=\small, scale=0.95]
+  % Left half and right half of the line, splitting into two origins at x=0
+  \draw[very thick, specBlue] (-2.6,0) -- (-0.35,0);
+  \draw[very thick, specBlue] (0.35,0) -- (2.6,0);
+  % Upper branch through 0_0
+  \draw[very thick, specBlue] (-0.35,0) .. controls (-0.18,0.28) .. (0,0.34) .. controls (0.18,0.28) .. (0.35,0);
+  % Lower branch through 0_1
+  \draw[very thick, specOrange] (-0.35,0) .. controls (-0.18,-0.28) .. (0,-0.34) .. controls (0.18,-0.28) .. (0.35,0);
+  % Two origins
+  \fill[specRed] (0,0.34) circle (2.6pt);
+  \fill[specRed] (0,-0.34) circle (2.6pt);
+  \node[above, specRed, font=\scriptsize] at (0,0.44) {$0_0 \in U_0$};
+  \node[below, specRed, font=\scriptsize] at (0,-0.44) {$0_1 \in U_1$};
+  \node[right, font=\scriptsize] at (2.7,0) {glued via $y = x$ on $D(x)$};
+\end{tikzpicture}
+\stopverb}
