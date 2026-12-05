@@ -1,0 +1,34 @@
+\import{ag-macros}
+\meta{agent-authored}{true}
+\tag{ag}
+\tag{math}
+\taxon{Proposition}
+\title{The Sylvester resultant}
+\date{2026-12-05}
+
+\p{Let #{A} be a commutative ring with unity, and let #{m, n \ge 1} be positive integers. Consider two polynomials
+##{f(x) = a_0 x^m + a_1 x^{m - 1} + \dots + a_m, \qquad g(x) = b_0 x^n + b_1 x^{n - 1} + \dots + b_n}
+in #{A[x]}. The \newvocab{Sylvester matrix} #{S_{m, n}(f, g)} is the #{(m + n) \times (m + n)} matrix whose first #{n} rows list the coefficients of #{x^{n - 1} f, \dots, x f, f} and whose last #{m} rows list the coefficients of #{x^{m - 1} g, \dots, x g, g} in the descending monomial basis #{x^{m + n - 1}, \dots, x, 1}:
+##{S_{m, n}(f, g) = \begin{pmatrix}
+  a_0 & a_1 & \cdots & a_m & 0 & \cdots & 0 \\
+  0 & a_0 & a_1 & \cdots & a_m & \cdots & 0 \\
+  \vdots & & \ddots & & & \ddots & \vdots \\
+  0 & \cdots & 0 & a_0 & a_1 & \cdots & a_m \\
+  b_0 & b_1 & \cdots & b_n & 0 & \cdots & 0 \\
+  \vdots & & \ddots & & & \ddots & \vdots \\
+  0 & \cdots & 0 & b_0 & b_1 & \cdots & b_n
+\end{pmatrix}.}
+Its determinant #{\operatorname{Res}_{m, n}(f, g) = \det S_{m, n}(f, g) \in A} is the \newvocab{Sylvester resultant} of #{f} and #{g} (\citet{Chapter 3, Section 6}{cox1997ideals}).}
+
+\p{There exist polynomials #{u, v \in A[x]} with #{\deg u < n} and #{\deg v < m} such that
+##{u(x)\, f(x) + v(x)\, g(x) = \operatorname{Res}_{m, n}(f, g).}
+In particular, #{\operatorname{Res}_{m, n}(f, g)} lies in the elimination ideal #{(f, g) \cap A}.}
+
+\proof{
+\p{Perform column operations on #{S_{m, n}(f, g)} over the polynomial ring #{A[x]}: for each column index #{1 \le j \le m + n - 1}, add #{x^{m + n - j}} times column #{j} to the last column #{m + n}. Adding multiples of earlier columns to the last column does not change the determinant, and the new last column equals
+##{\bigl(x^{n - 1} f(x),\; \dots,\; x f(x),\; f(x),\; x^{m - 1} g(x),\; \dots,\; x g(x),\; g(x)\bigr)^\top.}}
+
+\p{Expanding along this modified last column expresses #{\operatorname{Res}_{m, n}(f, g)} as
+##{\operatorname{Res}_{m, n}(f, g) = \sum_{i = 1}^{n} c_i\, x^{n - i} f(x) + \sum_{j = 1}^{m} d_j\, x^{m - j} g(x),}
+where each #{c_i, d_j \in A} is the corresponding cofactor (computed purely from entries of #{A}). Setting #{u(x) = \sum_{i = 1}^{n} c_i x^{n - i}} and #{v(x) = \sum_{j = 1}^{m} d_j x^{m - j}} yields #{\deg u < n}, #{\deg v < m}, and #{u f + v g = \operatorname{Res}_{m, n}(f, g) \in (f, g) \cap A}.}
+}

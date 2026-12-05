@@ -1,0 +1,19 @@
+\import{ag-macros}
+\meta{agent-authored}{true}
+\tag{ag}
+\tag{math}
+\taxon{Theorem}
+\title{Gröbner bases and elimination}
+\date{2026-12-05}
+
+\p{Equip the monomials of #{k[x_1, \dots, x_n]} with the \newvocab{lexicographic order} #{x_1 > x_2 > \dots > x_n}, where #{x^\alpha > x^\beta} if the leftmost nonzero entry of #{\alpha - \beta} is positive. Writing #{\operatorname{LT}(f)} for the leading term of a nonzero polynomial #{f}, a finite generating set #{G = \{g_1, \dots, g_s\}} of an ideal #{I \subset k[x_1, \dots, x_n]} is a \newvocab{Gröbner basis} of #{I} if
+##{\bigl(\operatorname{LT}(g_1), \dots, \operatorname{LT}(g_s)\bigr) = \bigl(\operatorname{LT}(f) \mid f \in I \setminus \{0\}\bigr)}
+(\citet{Chapter 2}{cox1997ideals}). Every ideal in #{k[x_1, \dots, x_n]} admits a Gröbner basis, computable by Buchberger's algorithm.}
+
+\p{\strong{Elimination Theorem (referenced).} Suppose #{G} is a Gröbner basis of #{I \subset k[x_1, \dots, x_n]} for the lex order #{x_1 > \dots > x_n}. Then for each #{1 \le \ell < n}, the subset
+##{G_\ell = G \cap k[x_{\ell + 1}, \dots, x_n]}
+is a Gröbner basis of the #{\ell}-th elimination ideal #{I_\ell = I \cap k[x_{\ell + 1}, \dots, x_n]} (\citet{Chapter 3, Section 1, Theorem 2}{cox1997ideals}). The reason is direct: if #{f \in I_\ell} is nonzero, its leading term is divisible by #{\operatorname{LT}(g)} for some #{g \in G}; because the lex order makes every monomial involving #{x_1, \dots, x_\ell} larger than every monomial in #{k[x_{\ell + 1}, \dots, x_n]}, #{\operatorname{LT}(g)} and hence all of #{g} must lie in #{k[x_{\ell + 1}, \dots, x_n]}.}
+
+\p{\strong{Implicitization of the twisted cubic.} To find the defining equations of #{C = \{(t, t^2, t^3) \mid t \in k\}}, form the parametrization ideal #{I = (x - t,\, y - t^2,\, z - t^3) \subset k[t, z, y, x]} (\citet{Chapter 3, Section 3}{cox1997ideals}). Computing a reduced Gröbner basis under the lexicographic order #{t > z > y > x} yields
+##{G = \{t - x,\; z - x^3,\; y - x^2\},}
+whose intersection with #{k[z, y, x]} immediately recovers #{I_1 = (y - x^2,\, z - x^3)}, matching \ref{ag-003B} without guesswork.}

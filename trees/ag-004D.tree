@@ -1,0 +1,145 @@
+\import{ag-macros}
+\meta{agent-authored}{true}
+\tag{ag}
+\tag{math}
+\taxon{Example}
+\title{The swallowtail discriminant of a depressed quartic}
+\date{2026-12-05}
+
+\p{Moving from degree #{3} to a depressed quartic #{f(x) = x^4 + a x^2 + b x + c} raises the parameter space to #{\AA^3_k} with coordinates #{(a, b, c)}. Because #{m = 4} gives #{(-1)^{4 \cdot 3 / 2} = +1} and #{a_0 = 1}, the [discriminant](ag-004C) is the #{7 \times 7} Sylvester resultant #{\Delta(a, b, c) = \operatorname{Res}_{4, 3}(f, f')}:
+##{\Delta(a, b, c) = 256 c^3 - 128 a^2 c^2 + 144 a b^2 c - 27 b^4 + 16 a^4 c - 4 a^3 b^2.}
+Its zero locus #{S = V(\Delta) \subset \AA^3_\RR} is the classical \newvocab{swallowtail surface}, whose geometry stratifies quartic polynomials by root multiplicity:}
+
+\ul{
+  \li{\strong{Smooth double-root sheets.} Requiring a double root #{x = t} solves #{f(t) = f'(t) = 0} linearly for #{b} and #{c}, parametrizing the entire surface by #{(a, t) \mapsto (a,\, -4 t^3 - 2 a t,\, 3 t^4 + a t^2)}.}
+  \li{\strong{Self-intersection ridge (two double roots).} Polynomials #{(x^2 - r^2)^2 = x^4 - 2 r^2 x^2 + r^4} trace the half-parabola #{a = -2 r^2 < 0}, #{b = 0}, #{c = a^2 / 4}, where two sheets of #{S} cross transversely.}
+  \li{\strong{Cuspidal ribs (triple root).} Polynomials #{(x - t)^3 (x + 3 t)} trace the space curve #{(a, b, c) = (-6 t^2,\, 8 t^3,\, -3 t^4)}, forming two sharp cuspidal edges meeting at the quadruple-root origin #{(0, 0, 0)}.}
+}
+
+\tikzfig{\startverb
+\definecolor{specBlue}{HTML}{3288BD}
+\definecolor{specTeal}{HTML}{66C2A5}
+\definecolor{specOrange}{HTML}{F46D43}
+\definecolor{specRed}{HTML}{D53E4F}
+\begin{tikzpicture}[>=stealth, font=\small, scale=0.98]
+  % Left: Slice a = -2 showing swallowtail cross-section (b, c) with self-intersection & two cusps
+  % Parametrization at a = -2: b(t) = 4t - 4t^3, c(t) = 3t^4 - 2t^2
+  \begin{scope}[shift={(0,0)}]
+    \draw[->, gray!65] (-1.65,0) -- (1.65,0) node[right, black] {$b$};
+    \draw[->, gray!65] (0,-0.80) -- (0,1.55) node[above, black] {$c$};
+    % Scale (b*0.72, c*0.85) so loop self-intersection is at (0, 0.85) and ends cleanly below y=1.35
+    \draw[very thick, specBlue, domain=-1.06:1.06, samples=120]
+      plot ({0.72*(4*\x - 4*\x*\x*\x)}, {0.85*(3*\x*\x*\x*\x - 2*\x*\x)});
+    % Self-intersection at t = +-1 -> (b=0, c=1) -> (0, 0.85)
+    \fill[specTeal!85!black] (0,0.85) circle (2.5pt);
+    % Two cusps at t = +- 1/sqrt(3) -> (+-1.108, -0.283)
+    \fill[specRed] (1.108,-0.283) circle (2.5pt) (-1.108,-0.283) circle (2.5pt);
+    \node[right, specTeal!75!black, font=\scriptsize] at (0.28,0.92) {two double roots};
+    \node[below, specRed, font=\scriptsize] at (1.12,-0.36) {triple root};
+    \node[above, font=\footnotesize\bfseries] at (0,1.98) {Slice $a = -2$ (swallowtail loop)};
+  \end{scope}
+
+  % Right: Slice a = +1 showing smooth U-curve (no real triple or two-double-root points)
+  % b(t) = -2t - 4t^3, c(t) = 3t^4 + t^2
+  \begin{scope}[shift={(5.3,0)}]
+    \draw[->, gray!65] (-1.65,0) -- (1.65,0) node[right, black] {$b$};
+    \draw[->, gray!65] (0,-0.45) -- (0,1.55) node[above, black] {$c$};
+    \draw[very thick, specOrange, domain=-0.62:0.62, samples=80]
+      plot ({0.62*(-2*\x - 4*\x*\x*\x)}, {1.15*(3*\x*\x*\x*\x + \x*\x)});
+    \node[above, font=\footnotesize\bfseries] at (0,1.98) {Slice $a = +1$ (no real cusps)};
+    \node[below, font=\scriptsize, align=center] at (0,-0.62) {Single real double-root branch};
+  \end{scope}
+\end{tikzpicture}
+\stopverb}
+
+\webonly{
+\figure{
+\shadertoy{iTime-0}\verb>>>|
+vec2 intersectBox(vec3 ro, vec3 rd, vec3 b) {
+    vec3 inv = 1.0 / rd;
+    vec3 t0 = (-b - ro) * inv;
+    vec3 t1 = ( b - ro) * inv;
+    vec3 tmin = min(t0, t1);
+    vec3 tmax = max(t0, t1);
+    return vec2(max(max(tmin.x, tmin.y), tmin.z), min(min(tmax.x, tmax.y), tmax.z));
+}
+
+// Map box coords p -> (a, b, c) with a along x, b along y, c along vertical z
+vec3 toParams(vec3 p) {
+    return vec3(1.85 * p.x - 0.55, 1.55 * p.y, 0.72 * p.z + 0.10);
+}
+
+float fSwallow(vec3 p) {
+    vec3 q = toParams(p);
+    float a = q.x, b = q.y, c = q.z;
+    float a2 = a * a, b2 = b * b, c2 = c * c;
+    return 256.0 * c2 * c - 128.0 * a2 * c2 + 144.0 * a * b2 * c
+         - 27.0 * b2 * b2 + 16.0 * a2 * a2 * c - 4.0 * a2 * a * b2;
+}
+
+vec3 gradSwallow(vec3 p) {
+    vec3 q = toParams(p);
+    float a = q.x, b = q.y, c = q.z;
+    float a2 = a * a, b2 = b * b, c2 = c * c;
+    float da = -256.0 * a * c2 + 144.0 * b2 * c + 64.0 * a2 * a * c - 12.0 * a2 * b2;
+    float db = 288.0 * a * b * c - 108.0 * b2 * b - 8.0 * a2 * a * b;
+    float dc = 768.0 * c2 - 256.0 * a2 * c + 144.0 * a * b2 + 16.0 * a2 * a2;
+    return vec3(1.85 * da, 1.55 * db, 0.72 * dc);
+}
+
+void mainImage(out vec4 fragColor, in vec2 fragCoord) {
+    vec2 uv = 2.0 * (fragCoord - 0.5 * iResolution.xy) / iResolution.y;
+    float yaw = -2.35 + 0.70 * sin(iTime * 0.50);
+    float pitch = 0.42 + 0.12 * cos(iTime * 0.38);
+    vec3 ro = vec3(3.35 * cos(pitch) * cos(yaw), 3.35 * cos(pitch) * sin(yaw), 3.35 * sin(pitch));
+    vec3 fwd = normalize(-ro);
+    vec3 right = normalize(cross(fwd, vec3(0.0, 0.0, 1.0)));
+    vec3 up = cross(right, fwd);
+    vec3 rd = normalize(fwd + 0.52 * (uv.x * right + uv.y * up));
+
+    vec2 hit = intersectBox(ro, rd, vec3(0.95, 0.95, 0.85));
+    if (hit.x > hit.y || hit.y < 0.0) { fragColor = vec4(0.0); return; }
+    float tStart = max(hit.x, 0.0);
+    float tEnd = hit.y;
+
+    const int N = 180;
+    float dt = (tEnd - tStart) / float(N);
+    float prevV = fSwallow(ro + rd * tStart);
+    float hitT = -1.0;
+    for (int i = 1; i <= N; i++) {
+        float t1 = tStart + dt * float(i);
+        float curV = fSwallow(ro + rd * t1);
+        if (prevV * curV <= 0.0) {
+            float a0 = t1 - dt, b0 = t1, fa = prevV;
+            for (int j = 0; j < 7; j++) {
+                float m = 0.5 * (a0 + b0);
+                float fm = fSwallow(ro + rd * m);
+                if (fa * fm <= 0.0) { b0 = m; } else { a0 = m; fa = fm; }
+            }
+            hitT = 0.5 * (a0 + b0);
+            break;
+        }
+        prevV = curV;
+    }
+    if (hitT < 0.0) { fragColor = vec4(0.0); return; }
+
+    vec3 hp = ro + rd * hitT;
+    vec3 q = toParams(hp);
+    vec3 g = gradSwallow(hp);
+    vec3 n = (length(g) > 1e-5) ? normalize(g) : vec3(0.0, 0.0, 1.0);
+    vec3 L = normalize(vec3(0.42, 0.55, 0.74));
+    float diff = 0.48 + 0.52 * abs(dot(n, L));
+    float rim = pow(max(0.0, 1.0 - abs(dot(n, -rd))), 2.4) * 0.18;
+
+    // Highlight self-intersection ridge (b=0, c=a^2/4, a<0) and cuspidal ribs
+    float distSelf = length(vec2(q.y, q.z - 0.25 * q.x * q.x)) + step(0.0, q.x) * 10.0;
+    float selfGlow = smoothstep(0.16, 0.02, distSelf);
+    float ribGlow = smoothstep(0.32, 0.05, length(g) / (1.0 + 30.0 * dot(q, q)));
+    vec3 baseCol = mix(vec3(0.196, 0.533, 0.741), vec3(0.400, 0.761, 0.647), selfGlow);
+    baseCol = mix(baseCol, vec3(0.835, 0.243, 0.310), ribGlow * 0.80);
+    fragColor = vec4(clamp(baseCol * diff + rim, 0.0, 1.0), 1.0);
+}
+>>>
+\figcaption{Real locus of the quartic swallowtail discriminant #{\Delta(a, b, c) = 0} in #{\RR^3}: smooth double-root wings (blue) cross along the teal two-double-root ridge and fold sharply along the red triple-root cuspidal ribs meeting at #{(0, 0, 0)}; hover to orbit.}
+}
+}
