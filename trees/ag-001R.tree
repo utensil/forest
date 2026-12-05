@@ -3,10 +3,9 @@
 \tag{ag}
 \tag{math}
 \taxon{Theorem}
-\title{Hilbert's Nullstellensatz}
-\date{2026-12-03}
+\title{Weak Nullstellensatz}
+\date{2026-12-05}
 
-\p{Let #{k} be an algebraically closed field and let #{J \subset k[x_1,\dots,x_n]} be an ideal. Writing #{V(J) \subset \AA^n_k} for the [affine variety](ag-000D) cut out by #{J} and #{I(V(J))} for the ideal of all [polynomials](ag-0004) vanishing on #{V(J)}, the vanishing ideal equals the radical of #{J}:
-##{I(V(J)) = \sqrt{J} = \{ f \in k[x_1,\dots,x_n] \mid f^r \in J \text{ for some } r \ge 1 \}.}}
+\p{Let #{k = \bar{k}} be an algebraically closed [field](ag-002T) and let #{J \subsetneq k[x_1, \dots, x_n]} be a proper ideal. Then the [zero locus](ag-002W) #{V(J) \subset \AA^n_k} is nonempty. Equivalently, if #{f_1, \dots, f_r \in k[x_1, \dots, x_n]} have no common zero in #{\AA^n_k}, then there exist polynomials #{g_1, \dots, g_r \in k[x_1, \dots, x_n]} such that #{g_1 f_1 + \dots + g_r f_r = 1}.}
 
-\p{In \citet{Theorem 10.34.1}{stacks2017stacks}, [Tag 00FV](https://stacks.math.columbia.edu/tag/00FV) (see also \citet{Chapter 4, Section 1}{cox1997ideals}), it is shown that every maximal ideal #{\mfr \subset k[x_1,\dots,x_n]} has finite residue field extension #{\kappa(\mfr)/k} and that every radical ideal equals the intersection of the maximal ideals containing it. Since #{k = \bar{k}}, every maximal ideal satisfies #{\kappa(\mfr) = k} and therefore has the form #{\mfr = (x_1 - a_1, \dots, x_n - a_n)} for a unique point #{a \in \AA^n_k}, so the intersection of all maximal ideals containing #{J} is precisely #{I(V(J)) = \sqrt{J}}. In Mathlib, the strong Nullstellensatz is formalized as \leanref{MvPolynomial.vanishingIdeal_zeroLocus_eq_radical}.}
+\p{More generally, over an arbitrary field #{k}, \citet{Theorem 10.34.1}{stacks2017stacks}, [Tag 00FV](https://stacks.math.columbia.edu/tag/00FV) (see also \citet{Chapter 4, Section 1}{cox1997ideals}) proves by induction on #{n} that for every maximal ideal #{\mfr \subset k[x_1, \dots, x_n]}, the residue field #{\kappa(\mfr) = k[x_1, \dots, x_n] / \mfr} is a finite field extension of #{k}. At each step, the induction splits according to whether #{\mfr \cap k[x_n]} is nonzero (reducing to a finite extension #{k' = k[x_n]/(\mfr \cap k[x_n])} in #{n - 1} variables) or zero (ruled out via constructibility of the image in the [prime spectrum](ag-0026) #{\Spec k[x_n]}). When #{k = \bar{k}}, the only finite extension is #{k} itself, so the quotient map #{k[x_1, \dots, x_n] \to \kappa(\mfr) = k} sends each #{x_i} to a scalar #{a_i \in k} and exhibits a point #{a = (a_1, \dots, a_n) \in V(\mfr) \subset V(J)}.}
