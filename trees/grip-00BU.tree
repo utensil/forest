@@ -1,0 +1,115 @@
+\import{grip-macros}
+\import{grip-0002}
+\meta{agent-authored}{true}
+\tag{math}
+\tag{grip}
+\taxon{Example}
+\title{Depth of the residual stream and its Euler limit}
+\date{2026-12-05}
+
+\p{\strong{Setting:} Smooth band on #{X = \mathbb{R}^d}, hidden space
+#{H = \mathbb{R}^m}, and a finite-dimensional control parameter space
+#{\Phi \subseteq \mathbb{R}^q} parameterizing a weight schedule
+#{(t, \phi) \mapsto \theta(t; \phi) \in \Theta} (specializing to shared weights
+#{\theta(t; \phi) = \phi} or a uniform shift #{\theta(t; \phi) = \theta_0(t) + \phi}).
+Scaling each residual branch by a step size #{h := T / L} writes the #{L}-block
+residual stream (\ref{grip-00BR}, \ref{grip-00B8}) with time-indexed grid
+#{t_{k-1} := (k - 1) h} (#{k = 1, \dots, L}) as the explicit Euler
+discretization}
+
+##{
+  x_k = x_{k-1} + h\, v(t_{k-1}, \phi, x_{k-1}),
+  \qquad
+  v(t, \phi, x) := F\bigl(\theta(t; \phi), x\bigr)
+  \quad (k = 1, \dots, L).
+}
+
+\p{We set two scaled residual blocks side by side with the two-cell discrete
+Lagrangian trajectory of \ref{grip-00B5}, and then apply the Euler-limit
+proposition (\ref{grip-00BN}) directly to #{v(t, \phi, x)} without invoking
+stationary closing on infinite-dimensional path space. Conditional flow
+matching (\ref{grip-00BC}) reuses this exact residual depth stream and its
+limit.}
+
+\p{\strong{1. Two scaled residual blocks against two variational cells.} Each
+scaled residual block #{B_{h,k}(x_{k-1}) := x_{k-1} + h\, v(t_{k-1}, \phi, x_{k-1})}
+(#{k = 1, \dots, L}) has the identical diagram shape as the explicit Euler cell
+#{R_k} of \ref{grip-00BO}. Closing the interior pair #{(x_1, \eta_1)} between
+#{B_{h,1}} and #{B_{h,2}} by rule M (\ref{grip-00B2} (2)) composes two steps
+#{X_0 \to X_2}, directly paralleling the rule-S interior elimination of #{q_1}
+between two Störmer-Verlet cells #{L_h(q_0, q_1)} and #{L_h(q_1, q_2)} in
+\ref{grip-00B5}:}
+
+\grip/fig{
+  \let\w/x{\grip/wire/bot{\grip/even{d1x}{X_0}}{X_2}}
+  \let\w/e1{\grip/closed{\grip/wire/span{\grip/even{d1e1}{}}{1.4}{}}{2.1}}
+  \let\w/z{\grip/wire/span{\grip/wire/bot{\grip/even{d1z}{}}{X_2^*}}{3.1}{}}
+  \let\b/1{\grip/mapbox{d1b1}{d1x}{d1e1}{1.4}{B_{h,1}}}
+  \let\b/2{\grip/mapbox{d1b2}{d1x}{d1z}{3.1}{B_{h,2}}}
+  \let\fr/0{\grip/frame/wide{4.0}{0.95}{\w/x#draw\w/e1#draw\w/z#draw\b/1#draw\b/2#draw}}
+  \let\u/x{\grip/wire/bot{\grip/even{d2x}{X_0}}{X_2}}
+  \let\u/z{\grip/wire/span{\grip/wire/bot{\grip/even{d2z}{}}{X_2^*}}{2.3}{}}
+  \let\b/c{\grip/mapbox{d2c}{d2x}{d2z}{2.3}{B_{h,2} \circ B_{h,1}}}
+  \let\st/m{\grip/rewrite{\fr/0}{M}{1}{d1b1,d1b2,d1e1}{\u/x#draw\u/z#draw\b/c#draw}}
+  \let\sp/m{\grip/step/prod{\st/m}{1}}
+  \sp/m#draw
+}
+
+\p{Whereas the Störmer-Verlet cell #{L_h(q_k, q_{k+1})} is second-order and
+symplectic in configuration space, the residual block #{B_{h,k}} is an explicit
+first-order state map paired with its dual multiplier wire #{X^*}; in both
+cases, closing interior wires enforces forward evolution and backward costate
+propagation under the same rules.}
+
+\p{\strong{2. Checking the Euler-limit hypotheses on the unfolded branch
+#{F}.} Consider the depth limit #{L \to \infty} (#{h = T / L \to 0}) for the
+unfolded branch #{v(t, \phi, x) = W_2(t; \phi)\,\sigma(W_1(t; \phi) x + b_1(t; \phi)) + b_2(t; \phi)}
+of \ref{grip-00BT} with terminal loss #{\ell : X \to \mathbb{R}}. We check the
+hypotheses of \ref{grip-00BN} (2) and (3) directly on #{v} (condition (iii) of
+\ref{grip-00BL} (3)):}
+
+\ul{
+  \li{\strong{Uniform global #{x}-Lipschitzness and global existence:} fix a
+  compact parameter set #{\mathcal{K} \subseteq \Phi} and suppose #{\theta} and
+  #{D_{\phi} \theta} are continuous on #{[0, T] \times \Phi} (so
+  #{\|W_1(t; \phi)\|}, #{\|W_2(t; \phi)\|}, #{\|b_1(t; \phi)\|}, and
+  #{\|b_2(t; \phi)\|} are uniformly bounded on a compact neighborhood of
+  #{[0, T] \times \mathcal{K}}), and suppose #{\sigma} is #{C^2} with bounded
+  #{\sigma'} and #{\sigma''} (for example #{\sigma = \tanh} or the Gaussian
+  error linear unit). Then
+  #{D_x v(t, \phi, x) = W_2 \operatorname{diag}(\sigma'(W_1 x + b_1)) W_1} and
+  #{D^2_{xx} v} are uniformly bounded on #{[0, T] \times \mathcal{K} \times X}.
+  Hence #{v} and #{D_x v} are globally Lipschitz in #{x} uniformly in
+  #{(t, \phi)}, guaranteeing global existence of the continuous flow
+  #{\dot{x}(t) = v(t, \phi, x(t))} on #{[0, T]}.}
+  \li{\strong{Uniform convergence of states, costates, and parameter
+  gradients:} if #{\ell \in C^1(X)}, then #{v}, #{D_x v}, and
+  #{D_{\phi} v = D_{\theta} F \circ D_{\phi} \theta} are continuous on every
+  positive-radius compact tube #{\mathcal{T}} around the graph of #{x(\cdot)},
+  so \ref{grip-00BN} (2) applies: the discrete residual states #{(x_k)} and
+  backpropagation multipliers #{(\eta_k^*)} of \ref{grip-00BS} converge
+  uniformly on #{[0, T]} to #{x(t)} and the continuous adjoint solution}
+  ##{
+    \dot{a}(t) = -\bigl(D_x v(t, \phi, x(t))\bigr)^{\dagger} a(t),
+    \qquad
+    a(T) = \nabla \ell\bigl(x(T)\bigr),
+  }
+  \p{and the discrete parameter-gradient sum converges to the continuous
+  sensitivity #{\int_0^T (D_{\phi} v(t, \phi, x(t)))^{\dagger} a(t)\, dt}.}
+  \li{\strong{First-order rate #{O(h)}:} if in addition #{\theta} and
+  #{D_{\phi} \theta} are Lipschitz in #{t} on a compact neighborhood of
+  #{[0, T] \times \mathcal{K}} and #{\nabla \ell} is locally Lipschitz near
+  #{x(T)} (for example #{\ell \in C^2}), then #{v}, #{D_x v}, and
+  #{D_{\phi} v} are Lipschitz in #{t} on #{\mathcal{T}}, and #{D_{\phi} v}
+  (whose #{W_1}-component scales linearly in #{x} and whose #{W_2}-component
+  scales with #{\sigma(W_1 x + b_1)}) is locally Lipschitz in #{x} on the
+  compact tube #{\mathcal{T}}. Hence \ref{grip-00BN} (3) gives rate #{O(h)}
+  for states, costates, and parameter gradients.}
+  \li{\strong{Where the depth limit fails:} standard trained residual networks
+  without weight-smoothness regularization can change weights abruptly from
+  layer to layer (breaking continuity and #{t}-Lipschitzness of
+  #{\theta(t; \phi)}) or let #{\|W_k\|} grow without bound as #{L \to \infty}
+  (breaking uniform #{x}-Lipschitzness). In either case, the finite-depth
+  discrete recurrence of \ref{grip-00BS} remains exact, while the continuum
+  limit of \ref{grip-00BN} does not apply.}
+}

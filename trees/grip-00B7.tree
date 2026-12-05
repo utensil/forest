@@ -3,34 +3,70 @@
 \tag{math}
 \tag{grip}
 \taxon{Discussion}
-\title{Testing the same graphical language on neural architectures}
-\date{2026-12-04}
+\title{Applying the graphical language to neural architectures}
+\date{2026-12-05}
 
-\p{Neural network architecture diagrams resemble Circuits diagrams because both
-compose elementary maps, duplicate intermediate states along skip connections,
-and sum parallel branches. Beyond visual resemblance, three mathematical
-operations recur across physics and machine learning under the exact same
-variational rules of \ref{grip-004B}:}
+\p{Neural architecture diagrams resemble Circuits diagrams because both compose
+elementary maps, duplicate intermediate states along skip connections, and sum
+parallel branches. Beyond visual resemblance, three mathematical operations
+recur across physics and machine learning under the same variational rules of
+\ref{grip-004B}:}
 
 \ul{
-  \li{\strong{Reverse-mode gradients as envelope derivatives:} pairing a
-  composed stack of smooth [map boxes](grip-00AX) with a terminal scalar loss
-  and closing each internal state-multiplier pair by rules S and M
-  (\ref{grip-00AZ}, \ref{grip-00B2}) turns parameter and input gradients into
-  direct boundary evaluations of rule E, identical in form to the discrete and
-  continuous Hamiltonian adjoint of \ref{grip-00B5}.}
-  \li{\strong{Residual highways and multi-branch cotangent sums:} under rule M
-  (\ref{grip-00B2} (3)), duplicating a wire through a copy spider dualizes to
-  summing the incoming multipliers through an add spider, while summing two
-  forward branches copies the downstream multiplier to both inputs.}
+  \li{\strong{Reverse-mode gradients as envelope readouts:} pairing a composed
+  stack of smooth [map boxes](grip-00AX) with a terminal scalar loss and
+  closing each internal state-multiplier pair by rules S and M (\ref{grip-00AZ},
+  \ref{grip-00B2}) turns parameter and input gradients into direct picture
+  readouts under rule E (\ref{grip-00BG}, \ref{grip-00BK}), matching the
+  discrete canonical momenta of \ref{grip-00B5} and the Euler-limit adjoint of
+  \ref{grip-00BN} (drawn in \ref{grip-00BS}, \ref{grip-00BT}, and
+  \ref{grip-00BU}).}
+  \li{\strong{Residual highways and multi-branch cotangent sums:} under copy
+  and add duality (rule M, \ref{grip-00BF}, \ref{grip-00B2} (3)), duplicating a
+  wire through a copy spider dualizes to summing the incoming multipliers, while
+  summing two forward branches copies the downstream multiplier to both inputs
+  (drawn in \ref{grip-00B8} and \ref{grip-00BS}).}
   \li{\strong{Architectural equivariance inside Circuits:} an invertible linear
-  group action slides past smooth map boxes via \ref{grip-00B4} (1) and rule M,
-  yielding both forward equivariance and (for orthogonal actions) gradient
-  equivariance without mixing Strands rules onto spider diagrams.}
+  group action slides past smooth map boxes via \ref{grip-00B4} and rule M,
+  yielding both forward equivariance and contragredient covector transformation
+  (and orthogonal vector equivariance) without mixing Strands rules onto spider
+  diagrams (drawn in \ref{grip-00B9} and \ref{grip-00BA}).}
 }
 
-\p{Crucially, this capability test adds zero new primitives. Where an
-architecture uses non-smooth activations such as ReLU, breaks symmetry via
-causal masking or positional encodings, or relies on stochastic optimization
-noise, the smooth Circuits calculus states the boundary honestly rather than
-stretching its axioms.}
+\p{\strong{How to read levels, correspondence tables, and resemblance checks.}
+Every section follows the same grammar. Named boxes (such as a residual branch,
+an attention head, or a denoiser) are introduced by one definition frame and
+expanded or collapsed by rule Def (\ref{grip-00BH}, \ref{grip-00BL}) so that
+global derivations stay short at the top level while local gradients and
+hypothesis discharges happen inside unfolded boxes. Each architecture opens
+with a correspondence table pairing every literature building block with its
+physics counterpart, its Grip rendering, what agrees, and what differs (with
+practical research impact and route forward). Each build-up ends on a
+resembling figure paired with a feature-by-feature resemblance check against
+the cited reference diagram.}
+
+\p{\strong{Practical boundary by what gets integrated.} Applying Circuits to
+machine learning adds no new graphical family, no new cross-family interface,
+and no new primitive rule, with no negative impact on existing physics rules.
+The practical scope of the calculus is governed by what gets integrated:}
+
+\ul{
+  \li{\strong{Outer integrals over data or noise sit inside:} a finite
+  mini-batch objective is a scaled sum of action boxes sharing #{\theta}
+  through a copy spider (evaluated rule by rule), and a population expectation
+  over a #{\theta}-independent data or noise distribution follows by one stated
+  analytic step (differentiation under the integral with a dominating bound).}
+  \li{\strong{Integrals over the closed variable are a real limit of rule E:}
+  outside the quadratic band, differentiating a non-Gaussian log-integral
+  produces a posterior mean rather than the stationary value read by rule E
+  (\ref{grip-00AY}, \ref{grip-00BK}).}
+  \li{\strong{Parameter-dependent measures are a real limit of Circuits:}
+  objectives whose sampling measure depends on #{\theta} (such as policy
+  gradients) require differentiating the measure itself.}
+  \li{\strong{Non-smooth operations sit outside the smooth band:} rectified
+  linear units, max-pooling, and top-k routing break #{C^1} differentiability
+  at kinks.}
+}
+
+\p{Each of these boundaries is tracked in the correspondence tables of the four
+sections and consolidated in the closing examination (\ref{grip-00BD}).}

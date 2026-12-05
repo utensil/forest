@@ -1,126 +1,160 @@
 \import{grip-macros}
+\import{grip-0002}
 \meta{agent-authored}{true}
 \tag{math}
 \tag{grip}
 \taxon{Example}
-\title{Residual block as a three-step stationary closing}
-\date{2026-12-04}
+\title{Residual block: assembling the branch, the block, and the stack}
+\date{2026-12-05}
 
-\p{Let #{X} and #{\Theta} be finite-dimensional Euclidean spaces, let
-#{f : \Theta \times X \to X} be #{C^2} (writing #{f_{\theta}(x) := f(\theta, x)}),
-and let #{\ell : X \to \mathbb{R}} be a #{C^2} terminal loss (direct
-substitution below also holds when #{f} and #{\ell} are #{C^1}). Under the
-uniform sign convention of [multiplier actions](grip-00AX), gluing the residual
-map box #{y = x + f_{\theta}(x)} to the loss box #{\ell(y)} forms the Circuits
-action box on #{(x, \theta; y, \eta)}:}
+\p{\strong{Setting:} Smooth band on finite-dimensional real Euclidean spaces
+#{X} and #{\Theta} (\ref{grip-00BR}). We first record the three-step stationary
+closing of one residual block #{B_{\theta}(x) = x + F_{\theta}(x)} coupled to a
+#{C^2} terminal loss #{\ell : X \to \mathbb{R}} (direct substitution also holds
+for #{C^1}), and then assemble the branch #{F_{\theta}}, the residual block
+#{B_{\theta}}, and the #{L}-block stack #{S_L} bottom-up by rule Def
+(\ref{grip-00BH}, \ref{grip-00BL}) to obtain the architecture figure of
+\citet{Figure 2}{he2016deep}.}
+
+\p{\strong{1. Three-step stationary closing of one residual block.} Gluing the
+residual map box #{B_{\theta}(x) = x + F_{\theta}(x)} to the loss box
+#{\ell(y)} forms the Circuits action box on #{(x, \theta; y, \eta)}:}
 
 ##{
   A(x, \theta;\, y, \eta)
-  := \ell(y) + \bigl\langle \eta,\, x + f_{\theta}(x) - y \bigr\rangle
+  := \ell(y) + \bigl\langle \eta,\, x + F_{\theta}(x) - y \bigr\rangle
   \qquad (\eta \in X^* \cong X).
 }
 
 \p{Closing #{\eta} alone violates Design choice D6 because
-#{\partial^2_{\eta\eta} A = 0} is singular. Instead, closing the paired
-internal wires #{(y, \eta) \in X \oplus X^*} jointly yields a three-step
-derivation directly mirroring the Hamiltonian adjoint of \ref{grip-00B5}:}
+#{\partial^2_{\eta\eta} A = 0} is singular. Closing the paired internal wires
+#{(y, \eta) \in X \oplus X^*} jointly by rule S (\ref{grip-00BE},
+\ref{grip-00AZ} (2)) yields the closed action #{A^*(x, \theta) = \ell(x + F_{\theta}(x))}
+with running scalar #{1}:}
 
-\grip/fig{\gripfit{\begin{tikzpicture}[baseline=(eqr.base)]
-  % LHS: residual map box y = x + f_theta(x) wired to loss ell(y), paired (y, eta) in blue halo
-  \begin{scope}[xshift=0cm]
-    % Subtle dashed boundary of the residual map y = x + f_theta(x)
-    \draw[draw=black!45, densely dashed, line width=0.65pt, rounded corners=4pt, fill=white]
-      (-1.72, 1.55) rectangle (1.12, -0.45);
-    % Top inputs x and theta
-    \draw[grip even] (-0.95, 2.05) -- (-0.95, 1.25);
-    \draw[grip even] (0.55, 2.05) -- (0.55, 0.72);
-    % Copy spider on x
-    \node[grip copy] (cp) at (-0.95, 1.25) {};
-    % Left branch: residual skip around f_theta
-    \draw[grip even] (cp) .. controls (-1.52, 0.98) and (-1.52, 0.05) .. (-0.95, -0.18);
-    % Right branch into f_theta
-    \draw[grip even] (cp) .. controls (-0.45, 1.02) .. (-0.15, 0.72);
-    % Map box f_theta
-    \node[draw=black, line width=0.9pt, fill=white, rounded corners=2pt,
-          minimum width=1.45cm, minimum height=0.52cm, font=\small] (F) at (0.20, 0.46) {$f_\theta$};
-    \draw[grip even] (-0.15, 0.20) .. controls (-0.35, -0.02) .. (-0.95, -0.18);
-    % Add spider for x + f_theta(x)
-    \node[grip add] (ad) at (-0.95, -0.18) {};
-    % Output pair (y, eta) exiting the residual map box
-    \draw[grip even] (ad) -- (-0.95, -1.20);
-    \draw[grip even] (0.55, -0.45) -- (0.55, -0.95);
-    \node[grip cap] (etacap) at (0.55, -0.95) {};
-    % Loss action box ell(y)
-    \node[draw=black, line width=1.05pt, fill=black!5, rounded corners=3pt,
-          minimum width=1.25cm, minimum height=0.52cm, font=\small] (L) at (-0.95, -1.46) {$\ell(y)$};
-    \coordinate (resTop) at (-1.72, 1.55);
-    \coordinate (resRight) at (1.12, -0.45);
-    \begin{scope}[on background layer]
-      \node[grip halo, fit=(resTop)(resRight)(etacap)(L), inner sep=4pt] {};
-    \end{scope}
-    \node[grip label, anchor=south] at (-0.95, 2.08) {$X$};
-    \node[grip label, anchor=south] at (0.55, 2.08) {$\Theta$};
-    \node[grip label, anchor=east] at (-1.12, -0.82) {$y$};
-    \node[grip label, anchor=west] at (0.72, -0.78) {$\eta$};
-  \end{scope}
-  \node (eqr) at (2.55, 0.15) {$\gripeq{S}{1}$};
-  % RHS: closed scalar action A*(x, theta)
-  \begin{scope}[xshift=4.85cm]
-    \draw[grip even] (-0.55, 1.65) -- (-0.55, 0.50);
-    \draw[grip even] (0.55, 1.65) -- (0.55, 0.50);
-    \node[draw=black, line width=1.05pt, fill=black!5, rounded corners=3pt,
-          minimum width=2.25cm, minimum height=0.68cm, font=\small] (Astar) at (0.0, 0.16) {$\ell(x + f_\theta(x))$};
-    \node[grip label, anchor=south] at (-0.55, 1.68) {$X$};
-    \node[grip label, anchor=south] at (0.55, 1.68) {$\Theta$};
-  \end{scope}
-\end{tikzpicture}}}
+\grip/fig{
+  \let\w/x{\grip/closed{\grip/even{c1x}{X}}{3.6}}
+  \let\w/t{\grip/wire/span{\grip/even{c1t}{\Theta}}{}{1.3}}
+  \let\w/e{\grip/closed{\grip/wire/span{\grip/even{c1e}{}}{1.3}{}}{2.1}}
+  \let\b/b{\grip/mapbox{c1b}{c1x}{c1e}{1.3}{B}}
+  \let\b/l{\grip/actionbox{c1l}{c1x}{c1x}{2.9}{\ell}}
+  \let\fr/0{\grip/frame/wide{3.8}{0.90}{\w/x#draw\w/t#draw\w/e#draw\b/b#draw\b/l#draw}}
+  \let\u/x{\grip/wire/span{\grip/even{c2x}{X}}{}{2.0}}
+  \let\u/t{\grip/wire/span{\grip/even{c2t}{\Theta}}{}{2.0}}
+  \let\b/a{\grip/actionbox{c2a}{c2x}{c2t}{2.0}{\ell(x + F(\theta, x))}}
+  \let\st/s{\grip/rewrite{\fr/0}{S}{1}{c1b,c1e,c1l,c1x}{\u/x#draw\u/t#draw\b/a#draw}}
+  \let\sp/s{\grip/step/prod{\st/s}{1}}
+  \sp/s#draw
+}
 
 \ol{
   \li{\strong{Joint stationary closing (rule S).} Differentiating #{A} in
-  #{(\eta, y)} yields}
+  #{(\eta, y)} gives #{\partial_{\eta} A = x + F_{\theta}(x) - y = 0} and
+  #{\partial_y A = \nabla \ell(y) - \eta = 0}, with invertible joint Hessian}
   ##{
-    \partial_{\eta} A = x + f_{\theta}(x) - y = 0,
-    \qquad
-    \partial_y A = \nabla \ell(y) - \eta = 0,
-  }
-  \p{with joint #{(y, \eta)}-Hessian}
-  ##{
-    H_{(y, \eta)}
+    \partial^2_{(y, \eta)} A
     = \begin{pmatrix} \nabla^2 \ell(y) & -\grip/id_X \\ -\grip/id_X & 0 \end{pmatrix},
     \qquad
-    \det H_{(y, \eta)} = (-1)^{\dim X}.
+    \det \partial^2_{(y, \eta)} A = (-1)^{\dim X}.
   }
   \p{Rule S (\ref{grip-00AZ} (2)) solves globally and uniquely to
-  #{y^* = x + f_{\theta}(x)} and #{\eta^* = \nabla \ell(y^*)}, giving the
-  closed action #{A^*(x, \theta) = \ell(x + f_{\theta}(x))} with running scalar
-  #{1}.}
+  #{y^* = x + F_{\theta}(x)} and #{\eta^* = \nabla \ell(y^*)}, yielding
+  #{A^*(x, \theta) = \ell(x + F_{\theta}(x))}.}
 
   \li{\strong{Parameter gradient (rule E in #{\theta}).} Applying rule E
-  (\ref{grip-00B2} (2)) in #{\theta} evaluates directly at #{(y^*, \eta^*)}:}
+  (\ref{grip-00BK}) on #{\Theta} evaluates directly at #{(y^*, \eta^*)}:}
   ##{
     \nabla_{\theta} A^*(x, \theta)
-    = \bigl(D_{\theta} f_{\theta}(x)\bigr)^{\dagger} \eta^*
-    = \bigl(D_{\theta} f_{\theta}(x)\bigr)^{\dagger} \nabla \ell(y^*).
+    = \bigl(D_{\theta} F_{\theta}(x)\bigr)^{\dagger} \eta^*
+    = \bigl(D_{\theta} F_{\theta}(x)\bigr)^{\dagger} \nabla \ell(y^*).
   }
 
   \li{\strong{Residual gradient highway (rule E in #{x} with rule M).} Because
-  #{x} enters both the identity skip and #{f_{\theta}} through a copy spider,
-  copy-add duality under rule M (\ref{grip-00B2} (3)) sums the two pullbacks:}
+  #{x} enters both the identity skip and #{F_{\theta}} through a copy spider,
+  copy and add duality (\ref{grip-00B2} (3)) sums the two pullbacks:}
   ##{
     \nabla_x A^*(x, \theta)
-    = \eta^* + \bigl(D_x f_{\theta}(x)\bigr)^{\dagger} \eta^*
-    = \bigl(\grip/id_X + D_x f_{\theta}(x)\bigr)^{\dagger} \nabla \ell(y^*).
+    = \eta^* + \bigl(D_x F_{\theta}(x)\bigr)^{\dagger} \eta^*
+    = \bigl(\grip/id_X + D_x F_{\theta}(x)\bigr)^{\dagger} \nabla \ell(y^*).
   }
 }
 
-\p{Stacking #{L} such residual blocks (with #{x_0 = x} and #{x_k = y_k^*}) and
-closing each intermediate pair #{(y_k, \eta_k)} in turn by rule M
-(\ref{grip-00B2} (3)) propagates}
+\p{\strong{2. Building up the branch #{F_{\theta}} and the residual block
+#{B_{\theta}}.} Starting from the two affine layers #{W_1} (with bias #{b_1}),
+smooth activation #{\sigma}, and #{W_2} (with bias #{b_2}), two folds under
+rule Def (\ref{grip-00BH}, \ref{grip-00BL}) first package the stack into the
+branch box #{F_{\theta}} and then package copy, #{F_{\theta}}, and addition
+#{+} into the residual block #{B_{\theta}} (with parameter subscript #{\theta}
+held fixed as a box label, \ref{grip-00AV}):}
 
-##{
-  \eta_{k-1}
-  = \bigl(\grip/id_X + D_x f_{\theta_k}(x_{k-1})\bigr)^{\dagger} \eta_k,
+\grip/fig{
+  \let\w/s{\grip/wire/span{\grip/even{f1s}{}}{1.4}{5.8}}
+  \let\w/x{\grip/even{f1x}{X}}
+  \let\w/e1{\grip/closed{\grip/wire/span{\grip/even{f1e1}{}}{2.0}{}}{2.6}}
+  \let\w/e2{\grip/closed{\grip/wire/span{\grip/even{f1e2}{}}{3.3}{}}{3.9}}
+  \let\w/e3{\grip/closed{\grip/wire/span{\grip/even{f1e3}{}}{4.6}{}}{5.2}}
+  \let\w/z{\grip/wire/span{\grip/wire/bot{\grip/even{f1z}{}}{X^*}}{5.8}{}}
+  \let\s/cp{\grip/copy{f1cp}{f1x}{f1s}{0.9}{split}}
+  \let\b/w1{\grip/mapbox{f1w1}{f1x}{f1e1}{2.0}{W_1}}
+  \let\b/sg{\grip/mapbox{f1sg}{f1x}{f1e2}{3.3}{\sigma}}
+  \let\b/w2{\grip/mapbox{f1w2}{f1x}{f1e3}{4.6}{W_2}}
+  \let\g/f{\grip/group{f1gf}{f1w1,f1sg,f1w2,f1e1,f1e2}{$F_{\theta}$}{}}
+  \let\b/ad{\grip/mapbox{f1ad}{f1s}{f1z}{5.8}{+}}
+  \let\fr/0{\grip/frame/wide{6.2}{0.76}{\w/s#draw\w/x#draw\w/e1#draw\w/e2#draw\w/e3#draw\w/z#draw\s/cp#draw\b/w1#draw\b/sg#draw\b/w2#draw\g/f#draw\b/ad#draw}}
+  \let\u/s{\grip/wire/span{\grip/even{f2s}{}}{2.0}{4.4}}
+  \let\u/x{\grip/even{f2x}{X}}
+  \let\u/e{\grip/closed{\grip/wire/span{\grip/even{f2e}{}}{3.0}{}}{3.6}}
+  \let\u/z{\grip/wire/span{\grip/wire/bot{\grip/even{f2z}{}}{X^*}}{4.4}{}}
+  \let\s/cp2{\grip/copy{f2cp}{f2x}{f2s}{1.5}{split}}
+  \let\b/f{\grip/mapbox{f2f}{f2x}{f2e}{3.0}{F_{\theta}}}
+  \let\b/ad2{\grip/mapbox{f2ad}{f2s}{f2z}{4.4}{+}}
+  \let\g/b{\grip/group{f2gb}{f2cp,f2f,f2ad,f2e}{$B_{\theta}$}{}}
+  \let\st/1{\grip/rewrite{\fr/0}{fold}{1}{f1w1,f1sg,f1w2,f1e1,f1e2}{\u/s#draw\u/x#draw\u/e#draw\u/z#draw\s/cp2#draw\b/f#draw\b/ad2#draw\g/b#draw}}
+  \let\v/x{\grip/even{f3x}{X}}
+  \let\v/z{\grip/wire/span{\grip/wire/bot{\grip/even{f3z}{}}{X^*}}{3.0}{}}
+  \let\b/bk{\grip/mapbox{f3b}{f3x}{f3z}{3.0}{B_{\theta}}}
+  \let\st/2{\grip/rewrite{\st/1#target}{fold}{1}{f2cp,f2f,f2ad,f2e}{\v/x#draw\v/z#draw\b/bk#draw}}
+  \let\ch/b{\grip/chain/prod{\st/1}{\st/2}{1}}
+  \ch/b#draw
 }
 
-\p{which is the discrete-time counterpart of the Hamiltonian adjoint flow in
-\ref{grip-00B5}.}
+\p{\strong{3. Assembling the #{L}-block residual stream.} Stacking blocks
+#{B_{\theta_1}, \dots, B_{\theta_L}} vertically (with internal multiplier
+stubs capped, and drawn inside a repeated group outline with badge
+#{L \times}) folds by rule Def into the residual stack #{S_L}. The left frame
+below (with each block expanded as in the middle frame above) is the resembling
+residual-stream figure matching \citet{Figure 2}{he2016deep}, and serves as the
+starting frame of the top-level backpropagation derivation in \ref{grip-00BS}:}
+
+\grip/fig{
+  \let\w/x{\grip/wire/bot{\grip/even{s1x}{X_0}}{X_L}}
+  \let\w/z{\grip/wire/span{\grip/wire/bot{\grip/even{s1z}{}}{X_L^*}}{3.1}{}}
+  \let\w/e1{\grip/closed{\grip/wire/span{\grip/even{s1e1}{}}{1.4}{}}{2.1}}
+  \let\b/1{\grip/mapbox{s1b1}{s1x}{s1e1}{1.4}{B_{\theta_1}}}
+  \let\b/2{\grip/mapbox{s1b2}{s1x}{s1z}{3.1}{B_{\theta_L}}}
+  \let\g/s{\grip/group{s1gs}{s1b1,s1b2,s1e1}{$S_L$}{L\times}}
+  \let\fr/0{\grip/frame/wide{4.0}{0.95}{\w/x#draw\w/z#draw\w/e1#draw\b/1#draw\b/2#draw\g/s#draw}}
+  \let\u/x{\grip/wire/bot{\grip/even{s2x}{X_0}}{X_L}}
+  \let\u/z{\grip/wire/span{\grip/wire/bot{\grip/even{s2z}{}}{X_L^*}}{2.3}{}}
+  \let\b/sl{\grip/mapbox{s2sl}{s2x}{s2z}{2.3}{S_L}}
+  \let\st/s{\grip/rewrite{\fr/0}{fold}{1}{s1b1,s1b2,s1e1}{\u/x#draw\u/z#draw\b/sl#draw}}
+  \let\sp/s{\grip/step/prod{\st/s}{1}}
+  \sp/s#draw
+}
+
+\p{\strong{Resemblance check against \citet{Figure 2}{he2016deep}.} The table
+below verifies each visual feature of the reference figure against the Grip
+frames above:}
+
+\table{
+  \thead{\tr{\th{Reference feature (\citet{Figure 2}{he2016deep})}\th{Status}\th{Notes}}}
+  \tbody{
+    \tr{\td{Vertical stack of two weight layers (#{W_1, W_2})}\td{Matched}\td{Drawn top to bottom inside the dashed #{F_{\theta}} group (Design choice D1 matches He et al.'s top-to-bottom flow).}}
+    \tr{\td{Nonlinearity between weight layers}\td{Matched in layout; label differs}\td{He et al. place a rectified linear unit; Grip places a smooth activation #{\sigma} because rectified linear units sit outside the smooth band (\ref{grip-00BR}).}}
+    \tr{\td{Identity skip arc beside the branch}\td{Matched}\td{Copy spider (black dot) splits a parallel bypass wire around #{F_{\theta}}.}}
+    \tr{\td{Elementwise addition at block bottom}\td{Matched}\td{Addition map box #{+} combines the skip wire and branch output (dualizes to copying multipliers by rule M).}}
+    \tr{\td{Repetition of blocks (#{L \times})}\td{Matched}\td{Dashed group outline with #{L \times} badge wraps the stacked blocks.}}
+    \tr{\td{Single tensor arrows (no dual wires)}\td{Partial match}\td{Short capped multiplier stubs stay visible below internal map boxes so every diagram retains exact Circuits semantics (\ref{grip-00BH}).}}
+    \tr{\td{Implicit weights (no parameter wires)}\td{Matched up to convention}\td{Parameters appear as box subscripts #{\theta} in forward and state-gradient views and as explicit wires #{\Theta} when differentiated (\ref{grip-00AV}, \ref{grip-00BT}).}}
+  }
+}
