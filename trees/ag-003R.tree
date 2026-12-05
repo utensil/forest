@@ -1,0 +1,32 @@
+\import{ag-macros}
+\meta{agent-authored}{true}
+\tag{ag}
+\tag{math}
+\taxon{Proposition}
+\title{The Zariski tangent space three ways}
+\date{2026-12-05}
+
+\p{Let #{k = \bar{k}} be an algebraically closed [field](ag-002T) and let #{X \subset \AA^n_k} be an \vocabk{affine algebraic set}{ag-002W} with vanishing ideal #{I(X) = (f_1, \dots, f_r) \subset k[x_1, \dots, x_n]} and coordinate ring #{A = k[X] = k[x_1, \dots, x_n]/I(X)}. Fix a point #{p = (a_1, \dots, a_n) \in X}, let #{\mfr_p = \ker(\operatorname{ev}_p) \subset A} be its maximal ideal, and let #{\mfr_{X, p} = \mfr_p \OO_{X, p}} be the maximal ideal of the \vocabk{local ring}{ag-001O} #{\OO_{X, p} = A_{\mfr_p}}. Write #{\operatorname{Hom}_{k\text{-alg}, p}\bigl(A, k[\epsilon]/(\epsilon^2)\bigr)} for the set of #{k}-algebra homomorphisms #{\varphi : A \to k[\epsilon]/(\epsilon^2)} reducing to #{\operatorname{ev}_p} modulo #{(\epsilon)}. Then there are canonical #{k}-linear isomorphisms
+##{\begin{aligned}
+\ker J(f_1, \dots, f_r)(p) &\cong \operatorname{Hom}_{k\text{-alg}, p}\bigl(A,\, k[\epsilon]/(\epsilon^2)\bigr) \\
+&\cong (\mfr_p / \mfr_p^2)^\vee \cong (\mfr_{X, p} / \mfr_{X, p}^2)^\vee.
+\end{aligned}}
+In particular, the \vocabk{Zariski tangent space}{ag-001V} #{T_p X} depends only on the local ring #{\OO_{X, p}}, not on the embedding #{X \subset \AA^n_k} or the generators of #{I(X)} (\citet{Chapter 10, Lemma 10.4 and Corollary 10.5}{gathmann2022algebraic}; \citet{Section 10.106 and Section 10.131}{stacks2017stacks}, [Tag 00NN](https://stacks.math.columbia.edu/tag/00NN) and [Tag 00RM](https://stacks.math.columbia.edu/tag/00RM)).}
+
+\proof{
+\p{\strong{Step 1: Jacobian kernel to dual-number maps.} A #{k}-algebra homomorphism #{\widetilde{\varphi} : k[x_1, \dots, x_n] \to k[\epsilon]/(\epsilon^2)} reducing to #{\operatorname{ev}_p} modulo #{(\epsilon)} is uniquely determined by the images #{\widetilde{\varphi}(x_j) = a_j + v_j \epsilon} for a vector #{v = (v_1, \dots, v_n) \in k^n}. Extending the dual-number expansion of \ref{ag-003D} to #{n} variables by expanding each polynomial #{g \in k[x_1, \dots, x_n]} around #{p} gives
+##{\widetilde{\varphi}(g) = g(a_1 + v_1\epsilon, \dots, a_n + v_n\epsilon) = g(p) + \left(\sum_{j = 1}^n \frac{\partial g}{\partial x_j}(p)\, v_j\right) \epsilon.}
+Thus #{\widetilde{\varphi}} factors through #{A = k[x_1, \dots, x_n]/(f_1, \dots, f_r)} if and only if #{\widetilde{\varphi}(f_i) = 0} for every #{i}. Since #{f_i(p) = 0}, this holds if and only if #{\sum_{j=1}^n \frac{\partial f_i}{\partial x_j}(p)\, v_j = 0} for all #{i}, i.e., #{v \in \ker J(f_1, \dots, f_r)(p)}.}
+
+\p{\strong{Step 2: Dual-number maps to cotangent dual.} Write any map #{\varphi : A \to k[\epsilon]/(\epsilon^2)} reducing to #{\operatorname{ev}_p} as #{\varphi(g) = g(p) + \delta(g)\,\epsilon}, where #{\delta : A \to k} is #{k}-linear. Multiplying #{\varphi(g)\varphi(h)} in #{k[\epsilon]/(\epsilon^2)} shows that #{\varphi} is a ring homomorphism if and only if #{\delta} satisfies the Leibniz rule
+##{\delta(g h) = g(p)\,\delta(h) + h(p)\,\delta(g) \qquad \text{for all } g, h \in A.}
+In particular, #{\delta(1) = 0} and #{\delta(g h) = 0} whenever #{g, h \in \mfr_p}, so #{\delta} restricts to a well-defined linear functional #{\bar{\delta} \in (\mfr_p / \mfr_p^2)^\vee}. Conversely, because #{A = k \oplus \mfr_p} via #{g = g(p) + (g - g(p))}, any #{\bar{\delta} \in (\mfr_p / \mfr_p^2)^\vee} extends uniquely to a #{k}-derivation #{\delta(g) = \bar{\delta}(g - g(p) \bmod \mfr_p^2)} obeying the Leibniz rule, yielding a bijection that respects the #{k}-vector space structure.}
+
+\p{\strong{Step 3: Localization invariance.} For any #{s \in A \setminus \mfr_p} and #{g \in \mfr_p}, the scalar #{s(p)} is nonzero in #{k}, so #{s - s(p) \in \mfr_p} implies
+##{\frac{g}{s} - \frac{g}{s(p)} = -\frac{g\,(s - s(p))}{s\, s(p)} \in \mfr_{X, p}^2.}
+Thus the natural map #{\mfr_p / \mfr_p^2 \to \mfr_{X, p} / \mfr_{X, p}^2} is surjective; it is also injective because if #{g \in \mfr_p} lies in #{\mfr_{X, p}^2}, then #{u g \in \mfr_p^2} for some #{u \in A \setminus \mfr_p}, and writing #{u = u(p) + m} with #{m \in \mfr_p} gives #{u(p) g = u g - m g \in \mfr_p^2}, hence #{g \in \mfr_p^2}. Dualizing yields #{(\mfr_p / \mfr_p^2)^\vee \cong (\mfr_{X, p} / \mfr_{X, p}^2)^\vee}.}
+}
+
+\p{\strong{Worked examples.} On the twisted cubic #{C = V(y - x^2, z - x^3) \subset \AA^3_k} (\ref{ag-003B}), the Jacobian matrix at #{p = (t, t^2, t^3)} is
+##{J(p) = \begin{pmatrix} -2 t & 1 & 0 \\ -3 t^2 & 0 & 1 \end{pmatrix},}
+which has rank #{2} for every #{t \in k}. Thus #{\dim_k T_p C = 3 - 2 = 1 = \dim C}, so #{C} is smooth everywhere; its tangent line is spanned by #{(1, 2t, 3t^2)}, corresponding to the dual-number point #{(t + \epsilon,\, (t + \epsilon)^2,\, (t + \epsilon)^3) \bmod \epsilon^2}. By contrast, on the nodal cubic #{N = V(y^2 - x^2 - x^3) \subset \AA^2_k}, the Jacobian is #{(0, 0)} at the origin (rank #{0}, so #{\dim_k T_0 N = 2 > 1 = \dim N}, singular), whereas at #{p = (1, \sqrt{2})} (when #{\operatorname{char}(k) \neq 2}) the gradient is #{(-5, 2\sqrt{2}) \neq (0, 0)} (rank #{1}, so #{\dim_k T_p N = 1}, smooth).}
