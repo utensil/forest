@@ -1,0 +1,54 @@
+\import{ag-macros}
+\meta{agent-authored}{true}
+\tag{ag}
+\tag{math}
+\taxon{Example}
+\title{Failure of the ideal–variety dictionary over non-algebraically closed fields}
+\date{2026-12-05}
+
+\p{Over #{k = \RR}, the inclusion #{\sqrt{J} \subset I(V(J))} of \ref{ag-0030} can be strict even for radical—and even prime—ideals:}
+
+\ul{
+  \li{\strong{Real collapse of a pair of lines.} In #{\RR[x, y]}, the polynomial #{f(x, y) = x^2 + y^2} is irreducible, so #{J = (x^2 + y^2)} is prime and hence radical. Yet its real zero locus is the single point #{V_\RR(x^2 + y^2) = \{(0, 0)\}}, whose vanishing ideal is #{I(V_\RR(J)) = (x, y) \supsetneq (x^2 + y^2)}. Over #{\CC}, the polynomial factors as #{x^2 + y^2 = (x + iy)(x - iy)}, revealing two complex lines #{y = \pm ix} intersecting at the origin.}
+  \li{\strong{Empty real zero locus.} The proper prime ideal #{J' = (x^2 + y^2 + 1) \subset \RR[x, y]} has #{V_\RR(J') = \emptyset}, forcing #{I(V_\RR(J')) = \RR[x, y] \supsetneq J'}. Over #{\CC}, #{V_\CC(x^2 + y^2 + 1)} is a smooth non-empty complex curve containing, for instance, #{(i, 0)} and #{(\sinh t,\, i\cosh t)} for all #{t \in \RR}.}
+}
+
+\tikzfig{\startverb
+\definecolor{specBlue}{HTML}{3288BD}
+\definecolor{specTeal}{HTML}{66C2A5}
+\definecolor{specOrange}{HTML}{F46D43}
+\definecolor{specRed}{HTML}{D53E4F}
+\begin{tikzpicture}[>=stealth, font=\small, scale=1.08]
+  % Left: Real plane R^2 showing V_R(x^2+y^2) = {(0,0)} and empty V_R(x^2+y^2+1)
+  \begin{scope}[shift={(0,0)}]
+    \draw[->, gray!65] (-1.35,0) -- (1.45,0) node[right, black] {$x$};
+    \draw[->, gray!65] (0,-1.15) -- (0,1.25) node[above, black] {$y$};
+    \fill[specRed] (0,0) circle (2.8pt);
+    \node[above right, specRed, font=\scriptsize, align=left] at (0.10,0.12) {$V_{\mathbb{R}}(x^2+y^2)=\{(0,0)\}$\\$I=(x,y)\supsetneq(x^2+y^2)$};
+    \node[below, specOrange!85!black, font=\scriptsize, align=center] at (0.05,-0.55) {$V_{\mathbb{R}}(x^2+y^2+1)=\emptyset$};
+    \node[above, font=\footnotesize\bfseries] at (0,1.48) {Real slice in $\mathbb{R}^2$};
+  \end{scope}
+
+  % Center arrow
+  \draw[->, thick, black!75] (1.95,0.05) -- (3.35,0.05);
+  \node[above, font=\scriptsize, align=center] at (2.65,0.12) {$\mathbb{R} \hookrightarrow \mathbb{C}$};
+  \node[below, font=\scriptsize, gray!75!black] at (2.65,-0.02) {3D slice of $\mathbb{C}^2$};
+
+  % Right: 3D projection (Re x, Re y, Im y) with Im x = 0 showing two complex lines y = +- i x
+  \begin{scope}[shift={(5.45,0)}]
+    \draw[->, gray!65] (-1.25,-0.25) -- (1.35,0.25) node[right, black, font=\scriptsize] {$\operatorname{Re} x$};
+    \draw[->, gray!65] (0,-1.15) -- (0,1.25) node[above, black, font=\scriptsize] {$\operatorname{Im} y$};
+    \draw[->, gray!45, dashed] (-0.75,0.65) -- (0.75,-0.65) node[below right, gray!70!black, font=\scriptsize] {$\operatorname{Re} y$};
+    % Line y = +ix -> (t, 0, t) projected
+    \draw[very thick, specBlue] (-1.05,-0.98) -- (1.05,0.98);
+    % Line y = -ix -> (t, 0, -t) projected
+    \draw[very thick, specTeal] (-1.05,0.98) -- (1.05,-0.98);
+    \fill[specRed] (0,0) circle (2.6pt);
+    \node[right, specBlue, font=\scriptsize] at (0.98,0.92) {$y = ix$};
+    \node[right, specTeal!75!black, font=\scriptsize] at (0.98,-0.92) {$y = -ix$};
+    \node[above, font=\footnotesize\bfseries] at (0,1.48) {$V_{\mathbb{C}}(x^2+y^2)$ in $\{\operatorname{Im} x = 0\} \subset \mathbb{C}^2$};
+  \end{scope}
+\end{tikzpicture}
+\stopverb}
+
+\p{To obtain the exact equality #{I(V(J)) = \sqrt{J}}, the ground field must be algebraically closed—the content of Hilbert's Nullstellensatz in the next section.}

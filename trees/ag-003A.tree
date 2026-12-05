@@ -1,0 +1,25 @@
+\import{ag-macros}
+\meta{agent-authored}{true}
+\tag{ag}
+\tag{math}
+\taxon{Proposition}
+\title{Coordinate rings and regular maps}
+\date{2026-12-05}
+
+\p{Let #{k} be a [field](ag-002T) and let #{X \subset \AA^n_k} be an [affine algebraic set](ag-002W). Its \newvocab{coordinate ring} is the reduced finitely generated #{k}-algebra
+##{k[X] = k[x_1, \dots, x_n] / I(X),}
+identified with the ring of polynomial functions #{X \to k} \citet{Chapter 5, Section 2}{cox1997ideals}. Given a second affine algebraic set #{Y \subset \AA^m_k}, a \newvocab{regular map} (or polynomial morphism) #{\varphi : X \to Y} is a map of the form #{\varphi(a) = (f_1(a), \dots, f_m(a))} for some polynomials #{f_1, \dots, f_m \in k[x_1, \dots, x_n]} with #{\varphi(X) \subset Y}. Every regular map #{\varphi : X \to Y} induces a pullback #{k}-algebra homomorphism #{\varphi^* : k[Y] \to k[X]} by #{\varphi^*(\bar{h}) = \overline{h \circ \varphi}}.}
+
+\p{The assignment #{\varphi \mapsto \varphi^*} defines a bijection between regular maps #{X \to Y} and #{k}-algebra homomorphisms #{k[Y] \to k[X]}:
+##{\operatorname{Mor}_{\mathsf{AffVar}}(X, Y) \xrightarrow{\;\sim\;} \operatorname{Hom}_{k}(k[Y], k[X]),}
+compatible with composition (#{(\psi \circ \varphi)^* = \varphi^* \circ \psi^*}) and identities (#{\mathrm{id}_X^* = \mathrm{id}_{k[X]}}). In particular, #{X} and #{Y} are isomorphic as affine algebraic sets if and only if #{k[X] \cong k[Y]} as #{k}-algebras.}
+
+\proof{
+\p{First check well-definedness of #{\varphi^*}. If #{h \in I(Y)}, then for every #{a \in X} we have #{\varphi(a) \in Y} and hence #{h(\varphi(a)) = 0}, so #{h \circ \varphi \in I(X)}. Thus #{\varphi^*} descends from #{k[y_1, \dots, y_m] \to k[x_1, \dots, x_n]} (#{y_j \mapsto f_j}) to a #{k}-algebra homomorphism #{k[Y] \to k[X]} depending only on the function #{\varphi : X \to Y}.}
+
+\p{To construct the inverse, let #{\Phi : k[Y] \to k[X]} be any #{k}-algebra homomorphism. For each coordinate class #{\bar{y}_j \in k[Y]} (#{1 \le j \le m}), choose a polynomial representative #{f_j \in k[x_1, \dots, x_n]} of #{\Phi(\bar{y}_j) \in k[X]} and define #{\varphi_\Phi(a) = (f_1(a), \dots, f_m(a))} for #{a \in X}. Because any two representatives of #{\Phi(\bar{y}_j)} differ by an element of #{I(X)}, #{\varphi_\Phi(a)} is independent of choices. For every #{h \in I(Y)}, we have
+##{\overline{h(f_1, \dots, f_m)} = \Phi\bigl(\overline{h(y_1, \dots, y_m)}\bigr) = \Phi(0) = 0 \in k[X],}
+so #{h(\varphi_\Phi(a)) = 0} for all #{a \in X}. Hence #{\varphi_\Phi(X) \subset V(I(Y)) = Y} (by \ref{ag-0030}), making #{\varphi_\Phi : X \to Y} a regular map.}
+
+\p{Finally, #{\varphi_\Phi^*(\bar{y}_j) = \bar{f}_j = \Phi(\bar{y}_j)} for every #{j}, so #{\varphi_\Phi^* = \Phi} because the #{\bar{y}_j} generate #{k[Y]} as a #{k}-algebra. Conversely, for any regular map #{\varphi = (f_1, \dots, f_m)}, the map #{\varphi_{\varphi^*}} evaluates #{\varphi^*(\bar{y}_j) = \bar{f}_j} at each #{a \in X} and therefore equals #{\varphi}. Functoriality #{(\psi \circ \varphi)^* = \varphi^* \circ \psi^*} follows immediately from associativity of function composition.}
+}

@@ -3,63 +3,86 @@
 \tag{ag}
 \tag{math}
 \title{How to read these notes}
-\date{2026-12-03}
+\date{2026-12-05}
 
-\p{The notes are arranged into three chapters that move from concrete polynomial equations to local rings, singularities, affine schemes, and étale neighborhoods. The overview diagram below traces the motivating questions connecting each chapter and section.}
+\p{The notes are arranged into chapters that move from polynomial equations and the ideal–variety dictionary to intersection multiplicity, singularities, prime spectra, and étale neighborhoods. The overview diagram below traces the motivating questions connecting each chapter.}
 
 \tikzfig{\startverb
+\definecolor{specBlue}{HTML}{3288BD}
+\definecolor{specTeal}{HTML}{66C2A5}
 \begin{tikzpicture}[
   >=stealth,
   font=\small,
   box/.style={
-    draw=blue!55!black,
-    fill=blue!4,
+    draw=specBlue!80!black,
+    fill=specBlue!6,
     rounded corners=3pt,
     thick,
     align=center,
-    text width=10.2cm,
-    inner sep=7pt
+    text width=10.4cm,
+    inner sep=6pt
   },
   purpose/.style={
-    draw=teal!60!black,
-    fill=teal!6,
+    draw=specTeal!75!black,
+    fill=specTeal!10,
     rounded corners=3pt,
     thick,
     align=center,
-    text width=10.2cm,
-    inner sep=7pt
+    text width=10.4cm,
+    inner sep=6pt
   },
   arr/.style={->, thick, black!75},
-  q/.style={font=\scriptsize\itshape, align=left, text width=8.2cm, text=black!80}
+  q/.style={font=\scriptsize\itshape, align=left, text width=8.4cm, text=black!80}
 ]
   \node[purpose] (P) at (0,0) {
     \textbf{Guiding question}\\[2pt]
     {\footnotesize How do polynomial ideals capture geometry where smooth manifolds break down—tangencies with multiplicity, singularities, and local branching?}
   };
 
-  \node[box] (C1) at (0,-2.35) {
+  \node[box] (C1) at (0,-2.0) {
     \textbf{Chapter 1: Introduction}\\
     {\footnotesize Motivation and aim · prerequisites and conventions · reading guide · limitations}
   };
 
-  \node[box] (C2) at (0,-5.35) {
-    \textbf{Chapter 2: Polynomial zero sets, multiplicity, and singularities}\\
-    {\footnotesize Polynomials and affine varieties · local rings, intersection multiplicity, and Nullstellensatz · Jacobian criterion, tangent cones, Milnor/Tjurina invariants, and $S^3$ singularity links}
+  \node[box] (C2) at (0,-4.4) {
+    \textbf{Chapter 2: Polynomial equations and the algebra–geometry dictionary}\\
+    {\footnotesize Zero loci and radicals · Strong Nullstellensatz (Rabinowitsch) · Zariski topology, irreducibility, dimension · coordinate rings and local rings}
   };
 
-  \node[box] (C3) at (0,-8.55) {
-    \textbf{Chapter 3: Affine schemes and étale neighborhoods}\\
-    {\footnotesize Prime spectra $\operatorname{Spec} R$, nilpotent thickenings, and scheme-theoretic intersection · standard étale covers and branch splitting for nodal curves}
+  \node[box] (C3) at (0,-6.9) {
+    \textbf{Chapter 3: Intersection multiplicity and projective space}\\
+    {\footnotesize Local plane intersection multiplicity · invariance and transversality · parabolic tangency and the double plane}
   };
 
-  \draw[arr] ([xshift=-3.9cm]P.south) -- node[q, right=3mm, pos=0.48] {What background, conventions, and visual tools frame the study?} ([xshift=-3.9cm]C1.north);
-  \draw[arr] ([xshift=-3.9cm]C1.south) -- node[q, right=3mm, pos=0.48] {Starting from polynomials and affine zero sets, how do we measure tangency contact and distinguish a crossing from a pinch?} ([xshift=-3.9cm]C2.north);
-  \draw[arr] ([xshift=-3.9cm]C2.south) -- node[q, right=3mm, pos=0.48] {Radicals erase nilpotent multiplicity and Zariski opens cannot split a node: what algebraic spaces repair both obstructions?} ([xshift=-3.9cm]C3.north);
+  \node[box] (C4) at (0,-9.3) {
+    \textbf{Chapter 4: Singular points and tangent spaces}\\
+    {\footnotesize Zariski tangent space and smooth points · tangent cones · Euler's weighted identity, Milnor/Tjurina invariants, and $S^3$ links}
+  };
+
+  \node[box] (C5) at (0,-11.7) {
+    \textbf{Chapter 5: Prime spectra and the structure sheaf}\\
+    {\footnotesize $\operatorname{Spec} R$, distinguished opens $D(f)$, nilradical · affine structure sheaf $\mathcal{O}_{\operatorname{Spec} R}$ · fat points and scheme-theoretic intersection}
+  };
+
+  \node[box] (C6) at (0,-14.1) {
+    \textbf{Chapter 6: Étale neighborhoods}\\
+    {\footnotesize Étale morphisms and local structure · base-change branch splitting for nodal curves}
+  };
+
+  \draw[arr] ([xshift=-4.0cm]P.south) -- node[q, right=3mm, pos=0.48] {What background, conventions, and visual tools frame the study?} ([xshift=-4.0cm]C1.north);
+  \draw[arr] ([xshift=-4.0cm]C1.south) -- node[q, right=3mm, pos=0.48] {How faithfully do polynomial ideals record zero sets, dimension, and maps?} ([xshift=-4.0cm]C2.north);
+  \draw[arr] ([xshift=-4.0cm]C2.south) -- node[q, right=3mm, pos=0.48] {Radicals erase multiplicity: how do we count local tangency contact?} ([xshift=-4.0cm]C3.north);
+  \draw[arr] ([xshift=-4.0cm]C3.south) -- node[q, right=3mm, pos=0.48] {Where does a variety fail to be smooth, and how do we tell a node from a cusp?} ([xshift=-4.0cm]C4.north);
+  \draw[arr] ([xshift=-4.0cm]C4.south) -- node[q, right=3mm, pos=0.48] {How do prime spectra and structure sheaves keep nilpotent multiplicity alive?} ([xshift=-4.0cm]C5.north);
+  \draw[arr] ([xshift=-4.0cm]C5.south) -- node[q, right=3mm, pos=0.48] {Zariski opens cannot split a node: what finer covers separate local branches?} ([xshift=-4.0cm]C6.north);
 \end{tikzpicture}
 \stopverb}
 
 \ul{
   \li{\strong{Chapter 1: Introduction (\ref{ag-002G}).} Sets out the motivation and guiding purpose (\ref{ag-002H}), the prerequisites together with notational and visual conventions (\ref{ag-002J}), this overview diagram, and the centralized record of current limitations (\ref{ag-002Q}).}
-  \li{\strong{Chapter 2: Polynomial zero sets, multiplicity, and singularities (\ref{ag-001L}).} Starts from rings, polynomials, and affine varieties (\ref{ag-002K}), develops local rings and plane intersection multiplicity with a self-contained transversality criterion (\ref{ag-001M}), and classifies local curve singularities through tangent cones, Euler's weighted identity, Milnor and Tjurina numbers, and singularity links (\ref{ag-001T}).}
-  \li{\strong{Chapter 3: Affine schemes and étale neighborhoods (\ref{ag-0023}).} Resolves the radical-collapse obstruction via prime spectra, distinguished opens, the nilradical, and scheme-theoretic intersections (\ref{ag-0024}), and resolves the Zariski-irreducibility obstruction via standard étale covers and a complete branch-splitting proposition for nodal curves (\ref{ag-002A}).}
+  \li{\strong{Chapter 2: Polynomial equations and the algebra–geometry dictionary (\ref{ag-002S}).} Builds the algebraic foundations from rings, polynomials, and affine space (\ref{ag-002K}), proves the properties of zero sets and radicals (\ref{ag-002X}), derives the Strong Nullstellensatz via the Rabinowitsch trick and identifies points with maximal ideals (\ref{ag-0032}), develops the Zariski topology, irreducibility, Noetherian decomposition, and Krull dimension (\ref{ag-0034}), and establishes coordinate rings, regular maps, the twisted cubic, and local rings (\ref{ag-0039}).}
+  \li{\strong{Chapter 3: Intersection multiplicity and projective space (\ref{ag-001M}).} Develops local plane intersection multiplicity, proves invariance and transversality (\ref{ag-002N}), and examines parabolic tangency and the double plane (\ref{ag-001Q}).}
+  \li{\strong{Chapter 4: Singular points and tangent spaces (\ref{ag-001T}).} Introduces Zariski tangent spaces, tangent cones, Milnor and Tjurina numbers, Euler's weighted identity (\ref{ag-002O}), and the stereographic Hopf link and trefoil knot of the node and cusp (\ref{ag-001Y}).}
+  \li{\strong{Chapter 5: Prime spectra and the structure sheaf (\ref{ag-0024}).} Repairs radical collapse through #{\Spec R}, distinguished opens and the nilradical (\ref{ag-002P}), [the affine structure sheaf](ag-0027), and nilpotent scheme-theoretic intersections (\ref{ag-0029}).}
+  \li{\strong{Chapter 6: Étale neighborhoods (\ref{ag-002A}).} Repairs Zariski-local irreducibility at a crossing through étale morphisms, local structure, and a complete branch-splitting proof for nodal curves (\ref{ag-002E}, \ref{ag-002F}).}
 }
