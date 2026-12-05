@@ -1,0 +1,28 @@
+\import{ag-macros}
+\meta{agent-authored}{true}
+\tag{ag}
+\tag{math}
+\taxon{Proposition}
+\title{Stalks of #{\OO_{\Spec R}} and locally ringed spaces}
+\date{2026-12-05}
+
+\p{A \newvocab{locally ringed space} is a pair #{(X, \OO_X)} consisting of a topological space #{X} and a \vocabk{sheaf}{ag-005B} of rings #{\OO_X} all of whose \vocabk{stalks}{ag-005C} #{\OO_{X, x}} are local rings. A \newvocab{morphism of locally ringed spaces} #{(f, f^\sharp) : (X, \OO_X) \to (Y, \OO_Y)} consists of a continuous map #{f : X \to Y} and compatible ring homomorphisms #{f^\sharp_U : \OO_Y(U) \to \OO_X(f^{-1}(U))} whose induced stalk maps #{f^\sharp_x : \OO_{Y, f(x)} \to \OO_{X, x}} are local homomorphisms, meaning #{(f^\sharp_x)^{-1}(\mfr_{X, x}) = \mfr_{Y, f(x)}} (\citet{Definition 26.2.1}{stacks2017stacks}, [Tag 01HA](https://stacks.math.columbia.edu/tag/01HA)).}
+
+\ol{
+  \li{For any commutative ring #{R} and any prime ideal #{\pfr \in \Spec R}, the stalk of the \vocabk{structure sheaf}{ag-0027} at #{\pfr} is canonically isomorphic to the localization #{R_\pfr} (inverting the multiplicative subset #{R \setminus \pfr}; \citet{Definition 10.9.1}{stacks2017stacks}, [Tag 00CM](https://stacks.math.columbia.edu/tag/00CM)):
+  ##{\OO_{\Spec R, \pfr} \cong R_\pfr.}
+  In particular, every \vocabk{affine scheme}{ag-0027} #{(\Spec R, \OO_{\Spec R})} is a locally ringed space.}
+  \li{For any locally ringed space #{X} and any affine scheme #{\Spec A}, taking global sections induces a natural bijection (\citet{Lemma 26.6.4}{stacks2017stacks}, [Tag 01I1](https://stacks.math.columbia.edu/tag/01I1))
+  ##{\operatorname{Mor}_{\mathsf{LRS}}(X, \Spec A) \xrightarrow{\;\sim\;} \operatorname{Hom}_{\mathsf{Ring}}\bigl(A,\, \Gamma(X, \OO_X)\bigr).}
+  In particular, a \newvocab{morphism of affine schemes} #{\Spec B \to \Spec A} corresponds bijectively to a ring homomorphism #{A \to B}.}
+}
+
+\proof{
+\p{For (1), because the distinguished open sets #{D(f)} containing #{\pfr} (equivalently #{f \in R \setminus \pfr}) form a cofinal system of open neighbourhoods of #{\pfr}, the stalk is #{\OO_{\Spec R, \pfr} = \varinjlim_{f \notin \pfr} R_f}. Each #{f \notin \pfr} is invertible in #{R_\pfr}, yielding compatible ring homomorphisms #{R_f \to R_\pfr} and hence a map #{\Phi : \varinjlim_{f \notin \pfr} R_f \to R_\pfr}.}
+
+\p{Every element #{a / s \in R_\pfr} (#{s \notin \pfr}) already lives in #{R_s = \OO_{\Spec R}(D(s))}, so #{\Phi} is surjective. If #{a / f^m \in R_f} maps to #{0} in #{R_\pfr}, then #{t a = 0} in #{R} for some #{t \notin \pfr}; passing to the smaller neighbourhood #{D(f t) \ni \pfr} kills #{a / f^m} in #{R_{f t}}, so #{\Phi} is injective. Thus #{\OO_{\Spec R, \pfr} \cong R_\pfr}, which is a local ring with unique maximal ideal #{\pfr R_\pfr}.}
+
+\p{For (2) (referenced to [Tag 01I1](https://stacks.math.columbia.edu/tag/01I1)), given #{\varphi : A \to \Gamma(X, \OO_X)}, the continuous map #{f : X \to \Spec A} sends #{x \in X} to the prime ideal #{\varphi_x^{-1}(\mfr_{X, x}) \subset A} pulled back along the composite #{A \xrightarrow{\varphi} \Gamma(X, \OO_X) \to \OO_{X, x}}, and locality of stalk maps forces this choice to be unique.}
+}
+
+\p{In Mathlib, the locally ringed space structure on #{\Spec R} is formalized by \leanref{AlgebraicGeometry.Spec.toLocallyRingedSpace}.}
