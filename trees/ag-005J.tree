@@ -1,0 +1,53 @@
+\import{ag-macros}
+\meta{agent-authored}{true}
+\tag{ag}
+\tag{math}
+\taxon{Proposition}
+\title{Gluing schemes and the projective line}
+\date{2026-12-05}
+
+\p{Given a family of \vocabk{schemes}{ag-005I} #{\{X_i\}_{i \in I}}, open subschemes #{U_{ij} \subset X_i} with #{U_{ii} = X_i}, and isomorphisms #{\varphi_{ij} : U_{ij} \xrightarrow{\sim} U_{ji}} satisfying #{\varphi_{ii} = \operatorname{id}_{X_i}}, #{\varphi_{ij}(U_{ij} \cap U_{ik}) = U_{ji} \cap U_{jk}}, and the cocycle condition #{\varphi_{jk} \circ \varphi_{ij} = \varphi_{ik}} on triple overlaps, there exists a scheme #{X}—unique up to unique isomorphism compatible with the open embeddings—covered by open subschemes #{U_i \cong X_i} glued along #{\varphi_{ij}} (\citet{Lemmas 26.14.1 and 26.14.2}{stacks2017stacks}, [Tag 01JB](https://stacks.math.columbia.edu/tag/01JB) and [Tag 01JC](https://stacks.math.columbia.edu/tag/01JC)).}
+
+\p{Over any [field](ag-002T) #{k}, gluing two affine lines #{U_0 = \Spec k[x]} and #{U_1 = \Spec k[y]} along #{U_{01} = D(x) = \Spec k[x, x^{-1}]} and #{U_{10} = D(y) = \Spec k[y, y^{-1}]} via the ring isomorphism
+##{\varphi^\sharp : k[y, y^{-1}] \xrightarrow{\;\sim\;} k[x, x^{-1}], \qquad y \longmapsto x^{-1}}
+produces the \newvocab{projective line} #{\PP^1_k}. Its ring of global regular functions consists solely of constants:
+##{\Gamma(\PP^1_k,\, \OO_{\PP^1_k}) = k.}
+In particular, #{\PP^1_k} is not an \vocabk{affine scheme}{ag-0027}.}
+
+\proof{
+\p{With two charts, the cocycle condition reduces to #{\varphi_{10} = \varphi_{01}^{-1}}, which holds because #{(x^{-1})^{-1} = x}. Hence gluing (\citet{Section 26.14}{stacks2017stacks}, [Tag 01JA](https://stacks.math.columbia.edu/tag/01JA)) constructs a scheme #{\PP^1_k = U_0 \cup U_1} with #{U_0 \cap U_1 = D(x) = D(y)}.}
+
+\p{By the sheaf axioms (\ref{ag-005B}) on the open cover #{\PP^1_k = U_0 \cup U_1}, a global section #{s \in \Gamma(\PP^1_k, \OO_{\PP^1_k})} is uniquely given by a pair #{(f(x), g(y)) \in k[x] \times k[y]} whose restrictions to #{U_0 \cap U_1} agree under #{y = x^{-1}}:
+##{f(x) = g(x^{-1}) \qquad \text{in } k[x, x^{-1}].}}
+
+\p{Write #{f(x) = \sum_{i = 0}^m a_i x^i} and #{g(x^{-1}) = \sum_{j = 0}^n b_j x^{-j}} inside the Laurent polynomial ring #{k[x, x^{-1}]}. Comparing coefficients of each power #{x^r} (#{r \in \ZZ}) forces #{a_i = 0} for all #{i \ge 1}, #{b_j = 0} for all #{j \ge 1}, and #{a_0 = b_0 \in k}. Thus #{\Gamma(\PP^1_k, \OO_{\PP^1_k}) = k}.}
+
+\p{If #{\PP^1_k} were affine, then #{\PP^1_k \cong \Spec \Gamma(\PP^1_k, \OO_{\PP^1_k}) = \Spec k} would have a single point, contradicting that #{U_0 = \Spec k[x]} already contains infinitely many prime ideals (or at least #{(0)} and #{(x)} over any field #{k}).}
+}
+
+\tikzfig{\startverb
+\definecolor{specBlue}{HTML}{3288BD}
+\definecolor{specTeal}{HTML}{66C2A5}
+\definecolor{specOrange}{HTML}{F46D43}
+\definecolor{specRed}{HTML}{D53E4F}
+\begin{tikzpicture}[>=stealth, font=\small, scale=0.95]
+  % Top chart U0 = Spec k[x]
+  \draw[very thick, specTeal] (-2.2,1.15) -- (2.2,1.15);
+  \fill[white] (-1.4,1.15) circle (3.2pt);
+  \draw[thick, specRed] (-1.4,1.15) circle (2.6pt);
+  \fill[specRed] (-1.4,1.15) circle (1.3pt);
+  \node[above, specRed, font=\scriptsize] at (-1.4,1.28) {$x = 0$};
+  \node[left, specBlue, font=\scriptsize] at (-2.3,1.15) {$U_0 = \operatorname{Spec} k[x]$};
+
+  % Bottom chart U1 = Spec k[y]
+  \draw[very thick, specTeal] (-2.2,-0.55) -- (2.2,-0.55);
+  \fill[white] (1.4,-0.55) circle (3.2pt);
+  \draw[thick, specRed] (1.4,-0.55) circle (2.6pt);
+  \fill[specRed] (1.4,-0.55) circle (1.3pt);
+  \node[below, specRed, font=\scriptsize] at (1.4,-0.68) {$y = 0$ ($\infty$)};
+  \node[left, specOrange!90!black, font=\scriptsize] at (-2.3,-0.55) {$U_1 = \operatorname{Spec} k[y]$};
+
+  % Gluing arrows on D(x) <-> D(y) via y = 1/x
+  \draw[<->, thick, specTeal!80!black] (0.0,0.95) -- (0.0,-0.35) node[midway, right, font=\scriptsize] {glue $D(x) \cong D(y)$ via $y = x^{-1}$};
+\end{tikzpicture}
+\stopverb}
