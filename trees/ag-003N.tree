@@ -6,12 +6,12 @@
 \title{The chord–tangent group law on a smooth cubic}
 \date{2026-12-05}
 
-\p{Let #{E \subset \PP^2_k} be a smooth projective plane cubic over #{k = \bar{k}} (#{\operatorname{char}(k) \neq 2, 3}) with a chosen [inflection point](ag-003M) #{O \in E}—for instance, #{O = [0 : 1 : 0]} on a cubic in Weierstrass form #{Y^2 Z = X^3 + a X Z^2 + b Z^3}. Given any two points #{P, Q \in E}, let #{L_{P, Q}} be the unique line through #{P} and #{Q} (or the tangent line to #{E} at #{P} if #{P = Q}). By [Bézout's theorem](ag-003K), #{L_{P, Q}} meets #{E} in #{3} points counted with multiplicity, determining a unique third intersection point #{P * Q \in E}. Define the \newvocab{chord–tangent addition} by
+\p{Let #{E \subset \PP^2_k} be a smooth projective plane cubic over #{k = \bar{k}} (#{\operatorname{char}(k) \neq 2, 3}) with a chosen inflection point #{O \in E} (\ref{ag-003M})—for instance, #{O = [0 : 1 : 0]} on a cubic in Weierstrass form #{Y^2 Z = X^3 + a X Z^2 + b Z^3}. Given any two points #{P, Q \in E}, let #{L_{P, Q}} be the unique line through #{P} and #{Q} (or the tangent line to #{E} at #{P} if #{P = Q}). By \ref{ag-003K}, #{L_{P, Q}} meets #{E} in #{3} points counted with multiplicity, determining a unique third intersection point #{P * Q \in E}. Define the \newvocab{chord–tangent addition} by
 ##{P + Q = O * (P * Q).}}
 
-\p{With this operation and neutral element #{O}, #{(E, +, O)} is an abelian group (\citet{Chapter 7, Proposition 7.4}{gathmann2023plane}; \citet{Section 5.6}{fulton1969algebraic}). Commutativity #{P + Q = Q + P} is immediate because #{L_{P, Q} = L_{Q, P}}. Since #{O} is a flex, its tangent line meets #{E} with multiplicity #{3} at #{O}, so #{O * O = O}, and #{L_{O, P}} meets #{E} in #{O, P, O * P}, giving #{O + P = O * (O * P) = P}.}
+\p{With this operation and neutral element #{O}, #{(E, +, O)} is an abelian group; see \citet{Section 5.6, Proposition 4}{fulton1969algebraic} and \citet{Chapter 7, Proposition 7.4 and Construction 7.6}{gathmann2023plane}. Commutativity #{P + Q = Q + P} is immediate because #{L_{P, Q} = L_{Q, P}}. Since #{O} is a flex, its tangent line meets #{E} with multiplicity #{3} at #{O}, so #{O * O = O}, and #{L_{O, P}} meets #{E} in #{O, P, O * P}, giving #{O + P = O * (O * P) = P}.}
 
-\p{The inverse of #{P} is #{-P = O * P}, because #{L_{P, O * P}} meets #{E} in #{O} and yields #{P + (-P) = O * O = O}; in Weierstrass coordinates on #{Z = 1}, vertical lines pass through #{O = [0 : 1 : 0]}, so #{-(x, y) = (x, -y)}. Associativity is deduced from the \em{Cayley–Bacharach theorem} for plane cubics: any cubic passing through #{8} of the #{9} intersection points of two cubics (counted with multiplicity) passes through the ninth (\citet{Chapter 4, Exercise 4.13; Chapter 7, Lemma 7.3}{gathmann2023plane}; \citet{Section 5.6, Proposition 3}{fulton1969algebraic}).}
+\p{The inverse of #{P} is #{-P = O * P}, because #{L_{P, O * P}} meets #{E} in #{O} and yields #{P + (-P) = O * O = O}; in Weierstrass coordinates on #{Z = 1}, vertical lines pass through #{O = [0 : 1 : 0]}, so #{-(x, y) = (x, -y)}. Associativity is deduced from the \em{Cayley–Bacharach theorem} for cubics: if a cubic #{C'} sharing no component with #{E} meets the smooth (hence irreducible) cubic #{E} in #{9} points #{P_1, \dots, P_9} counted with multiplicity, and a cubic #{C''} not containing #{E} meets #{E} in #{P_1, \dots, P_8} counted with multiplicity, then #{C''} also passes through #{P_9} (\citet{Section 5.6, Proposition 3}{fulton1969algebraic}; for the nine-distinct-points case, \citet{Chapter 4, Exercise 4.13}{gathmann2023plane}).}
 
 \tikzfig{\startverb
 \definecolor{specBlue}{HTML}{3288BD}
@@ -21,11 +21,13 @@
 \begin{tikzpicture}[>=stealth, font=\small, scale=1.08]
   \draw[->, gray!65] (-1.85,0) -- (2.15,0) node[right, black] {$x$};
   \draw[->, gray!65] (0,-2.05) -- (0,2.15) node[above, black] {$y$};
-  % y^2 = x^3 - x + 1, real component for x >= -1.3247
-  \draw[very thick, specBlue, domain=-1.324:1.68, samples=120]
-    plot (\x, {sqrt(max(0, \x*\x*\x - \x + 1))});
-  \draw[very thick, specBlue, domain=-1.324:1.68, samples=120]
-    plot (\x, {-sqrt(max(0, \x*\x*\x - \x + 1))});
+  % y^2 = x^3 - x + 1, real root x0 = -1.324717957; connect smoothly through (x0, 0)
+  \draw[very thick, specBlue]
+    plot[domain=-1.324718:-1.20, samples=40] (\x, {sqrt(max(0, \x*\x*\x - \x + 1))})
+    -- plot[domain=-1.20:1.68, samples=100] (\x, {sqrt(max(0, \x*\x*\x - \x + 1))});
+  \draw[very thick, specBlue]
+    plot[domain=-1.324718:-1.20, samples=40] (\x, {-sqrt(max(0, \x*\x*\x - \x + 1))})
+    -- plot[domain=-1.20:1.68, samples=100] (\x, {-sqrt(max(0, \x*\x*\x - \x + 1))});
   % Chord through P=(0,1) and Q=(1,1): y = 1, meets third point P*Q=(-1,1)
   \draw[thick, specTeal] (-1.65,1.0) -- (1.75,1.0);
   % Vertical reflection from P*Q=(-1,1) to P+Q=(-1,-1) (line through O=[0:1:0])
@@ -34,12 +36,12 @@
   \fill[specRed] (0,1) circle (2.5pt) (1,1) circle (2.5pt);
   \fill[specTeal!80!black] (-1,1) circle (2.5pt);
   \fill[specOrange!90!black] (-1,-1) circle (2.6pt);
-  \draw[thin, specRed] (0.04,0.95) -- (0.28,0.62);
-  \node[below, specRed, font=\scriptsize] at (0.36,0.62) {$P=(0,1)$};
+  \draw[thin, specRed] (0.04,0.94) -- (0.20,0.58);
+  \node[below right, specRed, font=\scriptsize] at (0.10,0.58) {$P=(0,1)$};
   \node[below right, specRed, font=\scriptsize] at (1.06,0.94) {$Q=(1,1)$};
   \node[above left, specTeal!75!black, font=\scriptsize] at (-1.05,1.06) {$P*Q=(-1,1)$};
   \node[below left, specOrange!85!black, font=\scriptsize] at (-1.05,-1.06) {$P+Q=(-1,-1)$};
-  \node[above, font=\footnotesize\bfseries] at (0.15,2.56) {Chord–tangent law on $y^2 = x^3 - x + 1$};
+  \node[above, font=\footnotesize\bfseries] at (0.15,2.56) {Chord–tangent law on $E(\mathbb{R}):\; y^2 = x^3 - x + 1$};
 \end{tikzpicture}
 \stopverb}
 
