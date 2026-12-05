@@ -1,0 +1,65 @@
+\import{grip-macros}
+\import{grip-0002}
+\meta{agent-authored}{true}
+\tag{math}
+\tag{grip}
+\taxon{Notation}
+\title{Closing rules: stationary closing and constraint closing}
+\date{2026-12-05}
+
+\p{Building on the action boxes, map boxes, and multiplier wires of
+\ref{grip-00AV}, eliminating internal wires in the extended Circuits band is
+governed by one primitive rule (rule S, proved in \ref{grip-00AZ} and matched
+to rules C2 and C4 on precision boxes in \ref{grip-00B0}) and its standard
+paired form on map boxes:}
+
+\ol{
+  \li{\strong{Rule S (stationary closing).} Capping an internal wire #{V} of an
+  [action box](grip-00AX) #{A(u, v)} replaces #{A} by the reduced action
+  ##{
+    A^*(u) := A\bigl(u, v^*(u)\bigr)
+  }
+  with running scalar #{1}, guarded upfront (Design choice D6, \ref{grip-003B})
+  by #{\partial_V A(u, v^*) = 0} and invertibility of the interior Hessian
+  #{\partial^2_V A(u, v^*)} (or a unique polynomial or global #{C^1} solution):
+  \grip/fig{
+    \let\w/u{\grip/even{su}{U}}
+    \let\w/v{\grip/closed{\grip/even{sv}{V}}{2}}
+    \let\b/a{\grip/actionbox{sa}{su}{sv}{1}{A(u,v)}}
+    \let\fr/lhs{\grip/frame/wide{2}{0.95}{\w/u#draw\w/v#draw\b/a#draw}}
+    \let\u/u{\grip/even{ru}{U}}
+    \let\b/r{\grip/actionbox{sr}{ru}{ru}{1.5}{A^*(u)}}
+    \let\st/s{\grip/rewrite{\fr/lhs}{S}{1}{sa,sv}{\u/u#draw\b/r#draw}}
+    \let\sp/s{\grip/step/prod{\st/s}{1}}
+    \sp/s#draw
+  }}
+
+  \li{\strong{Constraint (pair) closing.} When a [map box](grip-00AX)
+  #{f : X \to Y} feeds a downstream action box #{B(y)} (such as a terminal
+  potential #{\ell(y)}), closing #{Y} and its multiplier wire #{Y^*} together
+  in one halo labelled S enforces #{y^* = f(x)} and fixes
+  #{\eta^* = \partial_y B(f(x))}. Closing #{Y^*} alone is unguarded because
+  #{\partial^2_{\eta\eta} A = 0}, whereas the paired #{(y, \eta)}-Hessian block
+  ##{
+    \begin{pmatrix} \partial^2_{yy} B & -\grip/id_{Y^*} \\ -\grip/id_Y & 0 \end{pmatrix}
+  }
+  has determinant #{(-1)^{\operatorname{rank} Y}} and is invertible over any
+  commutative unital ring, so constraint closing is always guarded (proved in
+  \ref{grip-00B2}):
+  \grip/fig{
+    \let\w/x{\grip/closed{\grip/even{px}{X}}{3.1}}
+    \let\w/e{\grip/closed{\grip/wire/span{\grip/even{pe}{}}{1}{}}{2.1}}
+    \let\b/f{\grip/mapbox{pf}{px}{pe}{1}{f}}
+    \let\b/l{\grip/actionbox{pl}{px}{px}{2.3}{\ell}}
+    \let\fr/lhs{\grip/frame/wide{3}{0.95}{\w/x#draw\w/e#draw\b/f#draw\b/l#draw}}
+    \let\u/x{\grip/wire/span{\grip/even{rx}{X}}{}{1.8}}
+    \let\b/r{\grip/actionbox{pr}{rx}{rx}{1.8}{\ell \circ f}}
+    \let\st/p{\grip/rewrite{\fr/lhs}{S}{1}{pf,pl,pe,px}{\u/x#draw\b/r#draw}}
+    \let\sp/p{\grip/step/prod{\st/p}{1}}
+    \sp/p#draw
+  }}
+}
+
+\p{Every gradient and composition rule in \ref{grip-00BF} and \ref{grip-00BG}
+reduces to repeated applications of rule S and constraint closing, preserving
+running scalar #{1} throughout the extended band.}

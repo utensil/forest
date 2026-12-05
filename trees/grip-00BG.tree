@@ -1,0 +1,54 @@
+\import{grip-macros}
+\import{grip-0002}
+\meta{agent-authored}{true}
+\tag{math}
+\tag{grip}
+\taxon{Notation}
+\title{The envelope rule as a picture readout}
+\date{2026-12-05}
+
+\p{To read the gradient of a closed action #{A^*(u)} with respect to a boundary
+wire #{u \in U} directly from the diagram, insert an identity map box
+#{\langle \lambda, u - u' \rangle} on #{u} and close #{(u', v, \lambda)}
+together. This expresses rule E (the envelope theorem, proved in \ref{grip-004B})
+as a single graphical readout with running scalar #{1}:}
+
+\grip/fig{
+  \let\w/l{\grip/closed{\grip/wire/span{\grip/even{el}{}}{1}{}}{2.6}}
+  \let\w/u{\grip/closed{\grip/even{eu}{U}}{2.8}}
+  \let\w/v{\grip/closed{\grip/even{ev}{V}}{2.8}}
+  \let\b/i{\grip/mapbox{eid}{el}{eu}{1}{\grip/id_U}}
+  \let\b/a{\grip/actionbox{ea}{eu}{ev}{2}{A(u',v)}}
+  \let\fr/lhs{\grip/frame/wide{3}{0.95}{\w/l#draw\w/u#draw\w/v#draw\b/i#draw\b/a#draw}}
+  \let\u/l{\grip/closed/lbl{\grip/wire/span{\grip/even{rl}{}}{1.5}{}}{2.5}{\lambda^*=\partial_u A^*}}
+  \let\u/u{\grip/wire/span{\grip/even{ru}{U}}{}{1.5}}
+  \let\b/r{\grip/actionbox{er}{rl}{ru}{1.5}{A^*(u)}}
+  \let\st/e{\grip/rewrite{\fr/lhs}{E}{1}{eid,ea,el,eu,ev}{\u/l#draw\u/u#draw\b/r#draw}}
+  \let\sp/e{\grip/step/prod{\st/e}{1}}
+  \sp/e#draw
+}
+
+\p{\strong{Exact picture semantics.} The multiplier wire #{\lambda \in U^*}
+remains \strong{capped}: it is closed together with #{u'} and #{v}, and the
+readout is a value tag #{\lambda^* = \partial_u A^*(u)} written on the capped
+wire attached to #{A^*(u)}. It is never drawn as an open boundary wire. Leaving
+#{\lambda} open while closing #{(u', v)} alone would compute a Legendre-type
+transform in #{u'}, requiring the strictly stronger guard that
+#{\partial^2_{(u', v)} A} is invertible. When #{(u', v, \lambda)} are closed
+together, the #{(u', \lambda)} Hessian block has inverse
+##{
+  \begin{pmatrix} \partial^2_{u'u'} A & -\grip/id \\ -\grip/id & 0 \end{pmatrix}^{-1}
+  = \begin{pmatrix} 0 & -\grip/id \\ -\grip/id & -\partial^2_{u'u'} A \end{pmatrix}
+}
+and its Schur complement on #{v} is #{\partial^2_{vv} A}, so the readout guard
+is identical to the guard of closing #{v} alone.}
+
+\p{\strong{What rule E reads, and what it does not.} Rule E differentiates a
+classical stationary closing. In the quadratic band, Gaussian integration (rule
+C2, \ref{grip-004E}) and stationary closing agree up to a determinant factor
+independent of the boundary (\ref{grip-00B0}), so rule E also differentiates
+Gaussian log-integrals. Outside the quadratic band they differ: differentiating
+a log-integral against a non-Gaussian measure produces a posterior mean,
+whereas rule E returns a stationary value (\ref{grip-00AY}). Steps that
+differentiate non-Gaussian integrals are stated as analytic steps beside the
+rules and are never labelled E.}

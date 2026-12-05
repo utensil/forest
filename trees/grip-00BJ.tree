@@ -1,0 +1,106 @@
+\import{grip-macros}
+\import{grip-0002}
+\meta{agent-authored}{true}
+\tag{math}
+\tag{grip}
+\taxon{Example}
+\title{A skip composite stacked twice}
+\date{2026-12-05}
+
+\p{\strong{Setting:} Smooth band on a real Hilbert space #{X} (or polynomial
+band over a commutative unital ring #{k}). Let #{f_1, f_2 : X \to X} be smooth
+(or polynomial) maps and let #{\ell : X \to \mathbb{R}} (or #{X \to k}) be a
+terminal potential with differential #{\partial_x \ell}. Using rules Def, S, M,
+and E (\ref{grip-00BE}, \ref{grip-00BF}, \ref{grip-00BG}, \ref{grip-00BH}), we
+assemble a skip composite #{R_k(x) := x + f_k(x)}, stack two composites above
+#{\ell}, and unfold the first composite to read the split pullback one rule at
+a time.}
+
+\p{\strong{1. Folding one skip composite.} The definition frame of #{R_k}
+copies #{x} along a parallel bypass wire, applies #{f_k} (with its internal
+multiplier capped), and sums the two branches at an addition map box #{+} whose
+output pair #{(X, X^*)} matches the boundary ports of #{R_k}:}
+
+\grip/fig{
+  \let\w/s{\grip/wire/span{\grip/even{rs}{}}{1.5}{3.6}}
+  \let\w/x{\grip/even{rx}{X}}
+  \let\w/e{\grip/closed{\grip/wire/span{\grip/even{re}{}}{2.1}{}}{2.7}}
+  \let\w/z{\grip/wire/span{\grip/wire/bot{\grip/even{rz}{}}{X^*}}{3.6}{}}
+  \let\s/cp{\grip/copy{rcp}{rx}{rs}{1}{split}}
+  \let\b/f{\grip/mapbox{rf}{rx}{re}{2.1}{f_k}}
+  \let\b/ad{\grip/mapbox{rad}{rs}{rz}{3.6}{+}}
+  \let\g/r{\grip/group{rgrp}{rcp,rf,rad,re}{$R_k$}{}}
+  \let\fr/0{\grip/frame/wide{4}{0.82}{\w/s#draw\w/x#draw\w/e#draw\w/z#draw\s/cp#draw\b/f#draw\b/ad#draw\g/r#draw}}
+  \let\u/x{\grip/even{ux}{X}}
+  \let\u/z{\grip/wire/span{\grip/wire/bot{\grip/even{uz}{}}{X^*}}{2.3}{}}
+  \let\b/r{\grip/mapbox{ur}{ux}{uz}{2.3}{R_k}}
+  \let\st/f{\grip/rewrite{\fr/0}{fold}{1}{rcp,rf,rad,re}{\u/x#draw\u/z#draw\b/r#draw}}
+  \let\sp/f{\grip/step/prod{\st/f}{1}}
+  \sp/f#draw
+}
+
+\p{\strong{2. Stacking two skip composites and splitting the gradient.} Place
+the identity readout box #{\grip/id_X} (with capped #{\lambda}) above #{R_1},
+#{R_2}, and #{\ell}. Four single-rule steps recover the split pullback:
+constraint closing (rule S) eliminates #{(x_2, \eta_2)} between #{R_2} and
+#{\ell} (fixing #{\eta_1^* = (D_{x_1} R_2)^* \partial_x \ell(x_2)}); rule Def
+unfolds #{R_1}; copy and add duality (rule M, \ref{grip-00BF}) collapses the
+unfolded skip branch into #{\grip/id_X + f_1}; and rule E closes the composite
+closed action of #{\grip/id_X + f_1} and #{\ell \circ R_2} over the internal
+variables #{(x_0', x_1, \eta_1, \lambda)} to read}
+
+##{
+  \lambda^*
+  = \bigl(\grip/id_X + D_{x_0} f_1\bigr)^* \eta_1^*
+  = \bigl(\grip/id_X + D_{x_0} f_1\bigr)^* \bigl(\grip/id_X + D_{x_1} f_2\bigr)^* \partial_x \ell(x_2).
+}
+
+\grip/fig{
+  \let\w/l{\grip/closed{\grip/wire/span{\grip/even{s1l}{}}{1}{}}{1.9}}
+  \let\w/x{\grip/closed{\grip/even{s1x}{X}}{5.4}}
+  \let\w/e1{\grip/closed{\grip/wire/span{\grip/even{s1e1}{}}{2.1}{}}{2.7}}
+  \let\w/e2{\grip/closed{\grip/wire/span{\grip/even{s1e2}{}}{3.4}{}}{4.05}}
+  \let\b/id1{\grip/mapbox{s1id}{s1l}{s1x}{1}{\grip/id_X}}
+  \let\b/1{\grip/mapbox{s1r1}{s1x}{s1e1}{2.1}{R_1}}
+  \let\b/2{\grip/mapbox{s1r2}{s1x}{s1e2}{3.4}{R_2}}
+  \let\b/el1{\grip/actionbox{s1el}{s1x}{s1x}{4.7}{\ell}}
+  \let\fr/0{\grip/frame/wide{5}{0.80}{\w/l#draw\w/x#draw\w/e1#draw\w/e2#draw\b/id1#draw\b/1#draw\b/2#draw\b/el1#draw}}
+  \let\u/l{\grip/closed{\grip/wire/span{\grip/even{s2l}{}}{1}{}}{1.9}}
+  \let\u/x{\grip/closed{\grip/even{s2x}{X}}{4.7}}
+  \let\u/e1{\grip/closed/lbl{\grip/wire/span{\grip/even{s2e1}{}}{2.3}{}}{3.1}{\eta_1^*}}
+  \let\b/id2{\grip/mapbox{s2id}{s2l}{s2x}{1}{\grip/id_X}}
+  \let\b/1b{\grip/mapbox{s2r1}{s2x}{s2e1}{2.3}{R_1}}
+  \let\b/el2{\grip/actionbox{s2el}{s2x}{s2x}{4.0}{\ell \circ R_2}}
+  \let\st/1{\grip/rewrite{\fr/0}{S}{1}{s1r2,s1e2,s1el,s1x}{\u/l#draw\u/x#draw\u/e1#draw\b/id2#draw\b/1b#draw\b/el2#draw}}
+  \let\v/l{\grip/closed{\grip/wire/span{\grip/even{s3l}{}}{0.8}{}}{1.7}}
+  \let\v/s{\grip/wire/span{\grip/even{s3s}{}}{2.8}{4.6}}
+  \let\v/x{\grip/closed{\grip/even{s3x}{X}}{6.2}}
+  \let\v/e1{\grip/closed{\grip/wire/span{\grip/even{s3e1}{}}{3.4}{}}{3.95}}
+  \let\v/z{\grip/closed/lbl{\grip/wire/span{\grip/even{s3z}{}}{4.6}{}}{5.3}{\eta_1^*}}
+  \let\b/id3{\grip/mapbox{s3id}{s3l}{s3x}{0.8}{\grip/id_X}}
+  \let\s/cp{\grip/copy{s3cp}{s3x}{s3s}{2.3}{split}}
+  \let\b/f1{\grip/mapbox{s3f1}{s3x}{s3e1}{3.4}{f_1}}
+  \let\b/ad{\grip/mapbox{s3ad}{s3s}{s3z}{4.6}{+}}
+  \let\g/r1{\grip/group{s3g}{s3cp,s3f1,s3ad,s3e1}{$R_1$}{}}
+  \let\b/el3{\grip/actionbox{s3el}{s3x}{s3x}{5.6}{\ell \circ R_2}}
+  \let\st/2{\grip/rewrite{\st/1#target}{unfold}{1}{s2r1}{\v/l#draw\v/s#draw\v/x#draw\v/e1#draw\v/z#draw\b/id3#draw\s/cp#draw\b/f1#draw\b/ad#draw\g/r1#draw\b/el3#draw}}
+  \let\q/l{\grip/closed{\grip/wire/span{\grip/even{s4l}{}}{1}{}}{1.9}}
+  \let\q/x{\grip/closed{\grip/even{s4x}{X}}{4.7}}
+  \let\q/e{\grip/closed/lbl{\grip/wire/span{\grip/even{s4e}{}}{2.3}{}}{3.1}{\eta_1^*}}
+  \let\b/id4{\grip/mapbox{s4id}{s4l}{s4x}{1}{\grip/id_X}}
+  \let\b/sum{\grip/mapbox{s4sum}{s4x}{s4e}{2.3}{\grip/id_X + f_1}}
+  \let\b/el4{\grip/actionbox{s4el}{s4x}{s4x}{4.0}{\ell \circ R_2}}
+  \let\st/3{\grip/rewrite{\st/2#target}{M}{1}{s3cp,s3f1,s3e1,s3ad}{\q/l#draw\q/x#draw\q/e#draw\b/id4#draw\b/sum#draw\b/el4#draw}}
+  \let\z/l{\grip/closed/lbl{\grip/wire/span{\grip/even{s5l}{}}{2.0}{}}{3.1}{\lambda^*=(\grip/id_X+D_{x_0}f_1)^*\eta_1^*}}
+  \let\z/x{\grip/wire/span{\grip/even{s5x}{X}}{}{2.0}}
+  \let\b/fin{\grip/actionbox{s5a}{s5l}{s5x}{2.0}{A^*}}
+  \let\st/4{\grip/rewrite{\st/3#target}{E}{1}{s4id,s4l,s4sum,s4e,s4el,s4x}{\z/l#draw\z/x#draw\b/fin#draw}}
+  \let\ch/all{\grip/chain4/prod{\st/1}{\st/2}{\st/3}{\st/4}{1}}
+  \ch/all#draw
+}
+
+\p{\strong{Physics reading.} Each skip composite #{R_k(x) = x + f_k(x)} is one
+discrete evolution cell (for example an explicit Euler step with
+#{f_k = h v_k}), and the multiplier recurrence
+#{\eta_0^* = (\grip/id_X + D_{x_0} f_1)^* \eta_1^*} is the finite-horizon
+counterpart of the settled-boundary response sensitivity in \ref{grip-00AK}.}

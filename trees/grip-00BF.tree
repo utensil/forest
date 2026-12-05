@@ -1,0 +1,87 @@
+\import{grip-macros}
+\import{grip-0002}
+\meta{agent-authored}{true}
+\tag{math}
+\tag{grip}
+\taxon{Notation}
+\title{Composition rules: associativity, map composition, and copy and add duality}
+\date{2026-12-05}
+
+\p{From rule S (\ref{grip-00BE}), three derived composition rules follow with
+running scalar #{1} (proved in \ref{grip-00B2}). They let multi-stage Circuits
+diagrams be closed in any order, compose map boxes, and dualize branching
+spiders:}
+
+\ol{
+  \li{\strong{Rule S-assoc (associativity of closing).} Closing two internal
+  wires #{V_2} then #{V_1} of an action box #{A(u, v_1, v_2)} sequentially
+  agrees with closing #{V_1 \oplus V_2} at once whenever both the partial
+  Hessian on #{V_2} and the joint Hessian on #{V_1 \oplus V_2} are invertible;
+  the remaining #{V_1}-Hessian on #{A_2^*} is the Schur complement (matching
+  rule C4 of \ref{grip-004I} in the quadratic band):
+  \grip/fig{
+    \let\w/u{\grip/even{au}{U}}
+    \let\w/1{\grip/closed{\grip/even{a1}{V_1}}{2}}
+    \let\w/2{\grip/closed{\grip/even{a2}{V_2}}{2}}
+    \let\b/0{\grip/actionbox{ba0}{au}{a2}{1}{A}}
+    \let\fr/0{\grip/frame/wide{2}{0.88}{\w/u#draw\w/1#draw\w/2#draw\b/0#draw}}
+    \let\u/u{\grip/even{bu}{U}}
+    \let\u/1{\grip/closed{\grip/even{b1}{V_1}}{2}}
+    \let\b/1{\grip/actionbox{ba1}{bu}{b1}{1}{A_2^*}}
+    \let\st/1{\grip/rewrite{\fr/0}{S}{1}{ba0,a2}{\u/u#draw\u/1#draw\b/1#draw}}
+    \let\v/u{\grip/even{cu}{U}}
+    \let\b/2{\grip/actionbox{ba2}{cu}{cu}{1.5}{A^*}}
+    \let\st/2{\grip/rewrite{\st/1#target}{S}{1}{ba1,b1}{\v/u#draw\b/2#draw}}
+    \let\ch/a{\grip/chain/prod{\st/1}{\st/2}{1}}
+    \ch/a#draw
+  }}
+
+  \li{\strong{Rule M (map composition).} Closing the intermediate pair
+  #{(Y, Y^*)} between two [map boxes](grip-00AX) #{f : X \to Y} and
+  #{g : Y \to Z} (with #{Y^*} capped below #{f} and #{Y} feeding #{g}) solves
+  globally to #{y^* = f(x)} and #{\eta^* = (D_{f(x)} g)^* \zeta}, yielding the
+  composite map box #{g \circ f}:
+  \grip/fig{
+    \let\w/x{\grip/wire/bot{\grip/even{mx}{X}}{Z}}
+    \let\w/e{\grip/closed{\grip/wire/span{\grip/even{me}{}}{1}{}}{1.65}}
+    \let\w/z{\grip/wire/span{\grip/wire/bot{\grip/even{mz}{}}{Z^*}}{2.5}{}}
+    \let\b/f{\grip/mapbox{mf}{mx}{me}{1}{f}}
+    \let\b/g{\grip/mapbox{mg}{mx}{mz}{2.5}{g}}
+    \let\fr/lhs{\grip/frame/wide{3}{0.85}{\w/x#draw\w/e#draw\w/z#draw\b/f#draw\b/g#draw}}
+    \let\u/x{\grip/wire/bot{\grip/even{rx}{X}}{Z}}
+    \let\u/z{\grip/wire/span{\grip/wire/bot{\grip/even{rz}{}}{Z^*}}{1.8}{}}
+    \let\b/c{\grip/mapbox{mc}{rx}{rz}{1.8}{g \circ f}}
+    \let\st/m{\grip/rewrite{\fr/lhs}{M}{1}{mf,mg,me}{\u/x#draw\u/z#draw\b/c#draw}}
+    \let\sp/m{\grip/step/prod{\st/m}{1}}
+    \sp/m#draw
+  }}
+
+  \li{\strong{Copy and add duality.} Under rule M, copying an input wire #{X}
+  into two map boxes #{f_1, f_2} (whose internal output-multiplier pairs are
+  closed against the addition map box #{+ : Y \oplus Y \to Y} carrying open
+  boundary wires #{Y} and #{Y^*}) sums their dual pullbacks on #{X^*}, while
+  merging the two outputs copies the downstream multiplier #{\zeta \in Y^*} to
+  both branches (#{\eta_1^* = \eta_2^* = \zeta}):
+  \grip/fig{
+    \let\w/x{\grip/wire/bot{\grip/even{dx}{X}}{Y}}
+    \let\w/e1{\grip/closed{\grip/wire/span{\grip/even{de1}{}}{2.2}{}}{2.85}}
+    \let\w/s{\grip/wire/span{\grip/even{ds}{}}{1.5}{3.7}}
+    \let\w/e2{\grip/closed{\grip/wire/span{\grip/even{de2}{}}{2.2}{}}{2.85}}
+    \let\w/z{\grip/wire/span{\grip/wire/bot{\grip/even{dz}{}}{Y^*}}{3.7}{}}
+    \let\s/cp{\grip/copy{dcp}{dx}{ds}{1}{split}}
+    \let\b/1{\grip/mapbox{df1}{dx}{de1}{2.2}{f_1}}
+    \let\b/2{\grip/mapbox{df2}{ds}{de2}{2.2}{f_2}}
+    \let\b/ad{\grip/mapbox{dad}{dx}{dz}{3.7}{+}}
+    \let\fr/lhs{\grip/frame/wide{4}{0.78}{\w/x#draw\w/e1#draw\w/s#draw\w/e2#draw\w/z#draw\s/cp#draw\b/1#draw\b/2#draw\b/ad#draw}}
+    \let\u/x{\grip/wire/bot{\grip/even{ux}{X}}{Y}}
+    \let\u/e{\grip/wire/span{\grip/wire/bot{\grip/even{ue}{}}{Y^*}}{2.5}{}}
+    \let\b/sum{\grip/mapbox{dsum}{ux}{ue}{2.5}{f_1 + f_2}}
+    \let\st/d{\grip/rewrite{\fr/lhs}{M}{1}{dcp,df1,df2,de1,de2,dad}{\u/x#draw\u/e#draw\b/sum#draw}}
+    \let\sp/d{\grip/step/prod{\st/d}{1}}
+    \sp/d#draw
+  }}
+}
+
+\p{Together, rules S-assoc, M, and copy and add duality make Circuits
+composition associative, compositional on maps, and closed under parallel
+branching.}
