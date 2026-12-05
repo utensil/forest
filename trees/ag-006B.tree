@@ -1,0 +1,65 @@
+\import{ag-macros}
+\meta{agent-authored}{true}
+\tag{ag}
+\tag{math}
+\taxon{Proposition}
+\title{Flatness separates the cone smoothing from the jumping fibre}
+\date{2026-12-05}
+
+\p{Let #{k} be a [field](ag-002T) and work over the base line #{\AA^1_k = \Spec k[t]}.}
+
+\ol{
+  \li{\strong{Cone smoothing.} The family #{\pi : X \to \AA^1_k} of \ref{ag-004Z}, with #{X = \Spec B} and #{B = k[t, x, y, z] / (x^2 + y^2 - z^2 - t)}, is \vocabk{flat}{ag-0069} over #{\AA^1_k}.}
+  \li{\strong{Jumping fibre.} The family #{\pi' : X' \to \AA^1_k} of \ref{ag-0050}, with #{X' = \Spec B'} and #{B' = k[t, x, y] / (t x, t y)}, is \em{not} flat over #{\AA^1_k}.}
+}
+
+\proof{
+\p{Because #{A = k[t]} is a principal ideal domain, \ref{ag-006A} reduces flatness of an affine family #{\Spec B \to \AA^1_k} to checking whether #{B} is torsion-free as a #{k[t]}-module.}
+
+\p{For (1), substituting #{t = x^2 + y^2 - z^2} defines a #{k}-algebra isomorphism
+##{B = k[t, x, y, z] / (x^2 + y^2 - z^2 - t) \;\xrightarrow{\;\sim\;}\; k[x, y, z],}
+under which #{k[t]} acts via #{p(t) \mapsto p(x^2 + y^2 - z^2)}. For any nonzero polynomial #{p(t) \in k[t]}, setting #{y = z = 0} sends #{p(x^2 + y^2 - z^2)} to #{p(x^2) \neq 0} in #{k[x]}, so #{p(x^2 + y^2 - z^2) \neq 0} in the integral domain #{k[x, y, z]}. Thus multiplication by #{p(t)} is injective on #{B}, making #{B} torsion-free and therefore flat over #{k[t]}.}
+
+\p{For (2), let #{B' = k[t, x, y] / (t x, t y)}. Every element of the ideal #{(t x, t y)} is divisible by #{t} in #{k[t, x, y]}, so #{x \notin (t x, t y)} and the class #{\bar{x} \in B'} is nonzero. Yet #{t \cdot \bar{x} = \overline{t x} = 0} in #{B'}, exhibiting nonzero #{t}-torsion. By \ref{ag-006A}, #{B'} is not flat over #{k[t]} (specifically, flatness fails at the origin #{(t, x, y)}).}
+}
+
+\tikzfig{\startverb
+\definecolor{specBlue}{HTML}{3288BD}
+\definecolor{specTeal}{HTML}{66C2A5}
+\definecolor{specOrange}{HTML}{F46D43}
+\definecolor{specRed}{HTML}{D53E4F}
+\begin{tikzpicture}[>=stealth, font=\small, scale=0.92]
+  % Left: Flat cone smoothing (constant dim = 2)
+  \begin{scope}[shift={(0,0)}]
+    \draw[->, thick, black!65] (-2.1,-1.25) -- (2.1,-1.25) node[right, font=\scriptsize] {$t$};
+    \fill[specOrange] (-1.25,-1.25) circle (2.2pt);
+    \fill[specRed] (0,-1.25) circle (2.4pt) node[below, font=\scriptsize, specRed] {$0$};
+    \fill[specBlue] (1.25,-1.25) circle (2.2pt);
+    % Three constant-height fibres
+    \draw[very thick, specOrange] (-1.5,-0.55) .. controls (-1.25,-0.25) .. (-1.0,-0.55);
+    \draw[very thick, specOrange] (-1.5,0.65) .. controls (-1.25,0.35) .. (-1.0,0.65);
+    \draw[very thick, specRed] (-0.38,-0.55) -- (0.38,0.65);
+    \draw[very thick, specRed] (-0.38,0.65) -- (0.38,-0.55);
+    \draw[very thick, specBlue] (0.95,-0.55) .. controls (1.15,0.05) .. (0.95,0.65);
+    \draw[very thick, specBlue] (1.55,-0.55) .. controls (1.35,0.05) .. (1.55,0.65);
+    \node[above, font=\footnotesize\bfseries, specBlue!80!black] at (0,1.05) {Flat: cone smoothing};
+    \node[below, font=\scriptsize, align=center] at (0,-1.65) {Torsion-free over $k[t]$\\constant $\dim X_t = 2$};
+  \end{scope}
+
+  % Right: Non-flat jumping fibre (dim jumps 0 -> 2)
+  \begin{scope}[shift={(5.7,0)}]
+    \draw[->, thick, black!65] (-2.1,-1.25) -- (2.1,-1.25) node[right, font=\scriptsize] {$t$};
+    \fill[specBlue] (-1.25,-1.25) circle (2.2pt);
+    \fill[specRed] (0,-1.25) circle (2.4pt) node[below, font=\scriptsize, specRed] {$0$};
+    \fill[specBlue] (1.25,-1.25) circle (2.2pt);
+    % Plane over 0 + line of points
+    \fill[specRed!16] (-0.42,-0.55) -- (0.42,-0.20) -- (0.42,0.75) -- (-0.42,0.40) -- cycle;
+    \draw[very thick, specRed] (-0.42,-0.55) -- (0.42,-0.20) -- (0.42,0.75) -- (-0.42,0.40) -- cycle;
+    \draw[very thick, specBlue] (-1.75,0.10) -- (1.75,0.10);
+    \fill[specRed] (0,0.10) circle (2.3pt);
+    \fill[specBlue] (-1.25,0.10) circle (2.2pt) (1.25,0.10) circle (2.2pt);
+    \node[above, font=\footnotesize\bfseries, specRed] at (0,1.05) {Not flat: $V(tx, ty)$};
+    \node[below, font=\scriptsize, align=center] at (0,-1.65) {$t$-torsion ($t\bar{x}=0$)\\$\dim X_t$ jumps $0 \to 2$};
+  \end{scope}
+\end{tikzpicture}
+\stopverb}
