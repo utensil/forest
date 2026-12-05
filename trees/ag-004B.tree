@@ -1,0 +1,29 @@
+\import{ag-macros}
+\meta{agent-authored}{true}
+\tag{ag}
+\tag{math}
+\taxon{Theorem}
+\title{Resultants detect common roots}
+\date{2026-12-05}
+
+\p{Let #{A} be an integral domain with algebraically closed fraction-field closure #{K = \overline{\operatorname{Frac}(A)}}, and let #{m, n \ge 1}. Given
+##{f(x) = a_0 x^m + a_1 x^{m - 1} + \dots + a_m, \qquad g(x) = b_0 x^n + b_1 x^{n - 1} + \dots + b_n}
+in #{A[x]}, the Sylvester resultant #{\operatorname{Res}_{m, n}(f, g)} (\ref{ag-004A}) vanishes if and only if either #{a_0 = b_0 = 0} or #{f} and #{g} share a common root in #{K} (\citet{Chapter 3, Section 6}{cox1997ideals}).}
+
+\proof{
+\p{Let #{K[x]_{< r}} denote the #{r}-dimensional #{K}-vector space of polynomials of degree strictly less than #{r}. Consider the #{K}-linear map
+##{\Phi : K[x]_{< n} \oplus K[x]_{< m} \longrightarrow K[x]_{< m + n}, \qquad (u, v) \longmapsto u f + v g.}
+With respect to the descending power bases #{(x^{n - 1}, \dots, 1; x^{m - 1}, \dots, 1)} and #{(x^{m + n - 1}, \dots, 1)}, the columns of #{\Phi} are the rows of #{S_{m, n}(f, g)}, so the matrix of #{\Phi} is the transpose #{S_{m, n}(f, g)^\top}. Therefore #{\operatorname{Res}_{m, n}(f, g) = \det \Phi = 0} holds if and only if #{\ker \Phi \neq 0}, i.e., there exists a nonzero pair #{(u, v) \in K[x]_{< n} \oplus K[x]_{< m}} satisfying #{u f + v g = 0}.}
+
+\p{\strong{Sufficiency.} If #{a_0 = b_0 = 0}, the first column of #{S_{m, n}(f, g)} is zero, so #{\operatorname{Res}_{m, n}(f, g) = 0}. Suppose instead that #{f(\alpha) = g(\alpha) = 0} for some #{\alpha \in K}, and write #{f = (x - \alpha)\tilde{f}}, #{g = (x - \alpha)\tilde{g}} with #{\deg \tilde{f} < m} and #{\deg \tilde{g} < n}. If #{\tilde{f} = \tilde{g} = 0} then #{a_0 = b_0 = 0}; otherwise #{(u, v) = (\tilde{g}, -\tilde{f})} is a nonzero element of #{\ker \Phi}, giving #{\det \Phi = 0}.}
+
+\p{\strong{Necessity.} Assume #{\operatorname{Res}_{m, n}(f, g) = 0} and that #{a_0, b_0} do not both vanish; by symmetry take #{a_0 \neq 0}, so #{\deg f = m \ge 1}. Pick a nonzero pair #{(u, v) \in \ker \Phi}, giving #{u f = -v g} with #{\deg u < n} and #{\deg v < m}. Because #{K[x]} is a domain and #{f \neq 0}, #{v = 0} would force #{u = 0}; hence #{v \neq 0}.}
+
+\p{If #{g = 0}, then since #{K} is algebraically closed and #{\deg f = m \ge 1}, any root of #{f} in #{K} is a common root of #{f} and #{g}. If #{g \neq 0}, let #{d = \gcd(f, g)} in the unique factorization domain #{K[x]}. Were #{d = 1}, divisibility #{f \mid v g} would force #{f \mid v}, contradicting #{v \neq 0} and #{\deg v < m = \deg f}. Hence #{\deg d \ge 1}, and any root #{\alpha \in K} of #{d} is a common root of #{f} and #{g}.}
+}
+
+\p{\strong{Worked examples (generic and degenerate).} For #{f(x) = x^2 + p x + q} (#{m = 2}) and #{g(x) = x + r} (#{n = 1}) over #{A = k[p, q, r]}, expanding the #{3 \times 3} Sylvester determinant gives
+##{\operatorname{Res}_{2, 1}(f, g) = \det \begin{pmatrix} 1 & p & q \\ 1 & r & 0 \\ 0 & 1 & r \end{pmatrix} = r^2 - p r + q = f(-r),}
+which vanishes precisely when the unique root #{-r} of #{g} is a root of #{f}.}
+
+\p{By contrast, for #{f(x) = a x^2 + x + 1} (#{m = 2}) and #{g(x) = b x + 1} (#{n = 1}) over #{k[a, b]}, one obtains #{\operatorname{Res}_{2, 1}(f, g) = a - b + b^2}. At #{(a, b) = (0, 0)}, the resultant vanishes even though #{f = x + 1} and #{g = 1} share no finite root—exhibiting the degenerate condition #{a_0 = b_0 = 0}, where the homogenized forms #{a X^2 + X Z + Z^2} and #{b X + Z} meet at infinity #{[1 : 0] \in \PP^1_k}.}

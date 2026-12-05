@@ -1,0 +1,54 @@
+\import{ag-macros}
+\meta{agent-authored}{true}
+\tag{ag}
+\tag{math}
+\taxon{Example}
+\title{Shadows of the twisted cubic}
+\date{2026-12-05}
+
+\p{Even when a projection of a smooth space curve \em{is} closed, the shadow depends dramatically on the direction of projection (\citet{Chapter 3}{cox1997ideals}). Take the smooth [twisted cubic](ag-003B) #{C = \{(t, t^2, t^3) \mid t \in k\} \subset \AA^3_k} over an algebraically closed field #{k = \bar{k}} with #{\operatorname{char}(k) \neq 2}. Three linear projections #{\AA^3_k \to \AA^2_k} produce all three basic plane-curve types:}
+
+\ul{
+  \li{\strong{Smooth conic.} Projecting onto #{(x, y)} sends #{(t, t^2, t^3) \mapsto (t, t^2)}, cutting out the smooth parabola #{y - x^2 = 0}.}
+  \li{\strong{Nodal cubic.} Projecting via #{(x, y, z) \mapsto (u, v) = (z - x,\, y)} sends #{t \mapsto (t^3 - t,\, t^2)}. Since #{u^2 = t^2(t^2 - 1)^2 = v(v - 1)^2}, eliminating #{t} yields the nodal cubic #{u^2 - v(v - 1)^2 = 0}: the distinct parameters #{t = 1} and #{t = -1} collapse onto the node #{(0, 1)}.}
+  \li{\strong{Cuspidal cubic.} Projecting onto #{(y, z)} sends #{t \mapsto (t^2, t^3)}, cutting out the cuspidal cubic #{z^2 - y^3 = 0} with a cusp at #{(0, 0)}, where the projection direction #{(1, 0, 0)} is tangent to #{C} at the origin.}
+}
+
+\tikzfig{\startverb
+\definecolor{specBlue}{HTML}{3288BD}
+\definecolor{specTeal}{HTML}{66C2A5}
+\definecolor{specOrange}{HTML}{F46D43}
+\definecolor{specRed}{HTML}{D53E4F}
+\begin{tikzpicture}[>=stealth, font=\small, scale=0.92]
+  % Left: Parabola y = x^2
+  \begin{scope}[shift={(0,0)}]
+    \draw[->, gray!65] (-1.2,0) -- (1.2,0) node[right, black] {$x$};
+    \draw[->, gray!65] (0,-0.35) -- (0,1.25) node[above, black] {$y$};
+    \draw[very thick, specBlue, domain=-1.0:1.0, samples=50] plot (\x, {\x*\x});
+    \node[above, font=\footnotesize\bfseries] at (0,1.65) {Smooth conic};
+    \node[below, font=\scriptsize, align=center] at (0,-0.52) {$y = x^2$\\(injective shadow)};
+  \end{scope}
+
+  % Middle: Nodal cubic u^2 = v(v-1)^2, plotted with v on horizontal axis, u vertical (scaled)
+  \begin{scope}[shift={(4.35,0)}]
+    \draw[->, gray!65] (-0.35,0) -- (1.85,0) node[right, black] {$v$};
+    \draw[->, gray!65] (0,-1.05) -- (0,1.15) node[above, black] {$u$};
+    \draw[very thick, specTeal, domain=-1.30:1.30, samples=80]
+      plot ({\x*\x}, {0.75*(\x*\x*\x - \x)});
+    \fill[specRed] (1.0,0) circle (2.4pt);
+    \node[above, font=\footnotesize\bfseries] at (0.75,1.65) {Nodal cubic};
+    \node[below, font=\scriptsize, align=center] at (0.75,-1.18) {$u^2 = v(v-1)^2$\\(node at $(u,v)=(0,1)$)};
+  \end{scope}
+
+  % Right: Cuspidal cubic z^2 = y^3
+  \begin{scope}[shift={(8.8,0)}]
+    \draw[->, gray!65] (-0.35,0) -- (1.45,0) node[right, black] {$y$};
+    \draw[->, gray!65] (0,-1.05) -- (0,1.15) node[above, black] {$z$};
+    \draw[very thick, specOrange, domain=-1.02:1.02, samples=70]
+      plot ({\x*\x}, {\x*\x*\x});
+    \fill[specRed] (0,0) circle (2.4pt);
+    \node[above, font=\footnotesize\bfseries] at (0.55,1.65) {Cuspidal cubic};
+    \node[below, font=\scriptsize, align=center] at (0.55,-1.18) {$z^2 = y^3$\\(cusp at $(0,0)$)};
+  \end{scope}
+\end{tikzpicture}
+\stopverb}
