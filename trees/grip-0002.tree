@@ -5,9 +5,12 @@
 \title{Core graphical objects for Grip}
 \date{2026-12-01}
 
-% Macro-only drawing tree grip-0002.
+% Macro-only drawing tree grip-0002 (grip-version: 22).
 % Every draw method emits only named keyed pics or macros from tex/grip.tex.
 % \patch is used for variants and rewrite targets; hooks replace super.
+% v22 (Plan Unfold U1): added cbox roles action and map, \grip/group,
+% capped-wire value labels (\grip/closed/lbl), wide frames (\grip/frame/wide),
+% and 3-/4-step chain constructors; all defaults leave v21 output unchanged.
 
 \def\grip/item/new{
   \object[self]{
@@ -142,6 +145,15 @@
     [row]{1}
     [role]{prec}
     [more]{, from=\self#from, to=\self#to, row=\self#row, role=\self#role}
+  }
+}
+
+\def\grip/group/new{
+  \patch{\grip/item/new}[self]{
+    [kind]{group}
+    [fit]{}
+    [badge]{}
+    [more]{, fit={\self#fit}, badge={\self#badge}}
   }
 }
 
@@ -290,6 +302,7 @@
 \def\grip/wire/span[wire][start][end]{\patch{\wire}{[start]{\start}[end]{\end}}}
 \def\grip/wire/skip[wire][skip]{\patch{\wire}{[skip]{\skip}}}
 \def\grip/closed[wire][row]{\patch{\wire}{[close]{\row}}}
+\def\grip/closed/lbl[wire][row][botlabel]{\patch{\wire}{[close]{\row}[botlabel]{\botlabel}}}
 \def\grip/closedproj[wire][row]{\patch{\wire}{[closeproj]{\row}}}
 \def\grip/box[id][from][to][row][label]{
   \patch{\grip/box/new}{[id]{\id}[from]{\from}[to]{\to}[row]{\row}[label]{\label}}
@@ -344,6 +357,15 @@
 }
 \def\grip/fourierbox[id][from][to][row][label]{
   \patch{\grip/cbox/new}{[id]{\id}[from]{\from}[to]{\to}[row]{\row}[label]{\label}[role]{fourier}}
+}
+\def\grip/actionbox[id][from][to][row][label]{
+  \patch{\grip/cbox/new}{[id]{\id}[from]{\from}[to]{\to}[row]{\row}[label]{\label}[role]{action}}
+}
+\def\grip/mapbox[id][from][to][row][label]{
+  \patch{\grip/cbox/new}{[id]{\id}[from]{\from}[to]{\to}[row]{\row}[label]{\label}[role]{map}}
+}
+\def\grip/group[id][fit][label][badge]{
+  \patch{\grip/group/new}{[id]{\id}[fit]{\fit}[label]{\label}[badge]{\badge}}
 }
 \def\grip/parambox[id][from][to][row][param][label]{
   \patch{\grip/cbox/new}[self]{
@@ -412,6 +434,14 @@
 }
 \def\grip/frame[items]{\patch{\grip/frame/new}{[items]{\items}}}
 \def\grip/frame/rows[rows][items]{\patch{\grip/frame/new}{[rows]{\rows}[items]{\items}}}
+\def\grip/frame/wide[rows][dx][items]{
+  \patch{\grip/frame/new}[self]{
+    [rows]{\rows}
+    [dx]{\dx}
+    [items]{\items}
+    [draw]{\begin{gripframe}{rows=\self#rows, halo={\self#halo}, dx=\self#dx}\self#items\end{gripframe}}
+  }
+}
 \def\grip/frame/halo[rows][halo][items]{\patch{\grip/frame/new}{[rows]{\rows}[halo]{\halo}[items]{\items}}}
 \def\grip/rewrite[source][rule][scalar][halo][items]{
   \patch{\grip/step/new}{
@@ -428,6 +458,44 @@
     [first]{\first}
     [second]{\second}
     [draw]{\begin{gripstep}\self#first#lhs#draw \self#first#eq \self#second#lhs#draw \self#second#eq \self#second#target#draw\gripprod{\prod}\end{gripstep}}
+  }
+}
+\def\grip/chain3[first][second][third]{
+  \object[self]{
+    [first]{\first}
+    [second]{\second}
+    [third]{\third}
+    [draw]{\begin{gripstep}\self#first#lhs#draw \self#first#eq \self#second#lhs#draw \self#second#eq \self#third#lhs#draw \self#third#eq \self#third#target#draw\end{gripstep}}
+    [product]{\self#third#target#scalars}
+  }
+}
+\def\grip/chain3/prod[first][second][third][prod]{
+  \object[self]{
+    [first]{\first}
+    [second]{\second}
+    [third]{\third}
+    [draw]{\begin{gripstep}\self#first#lhs#draw \self#first#eq \self#second#lhs#draw \self#second#eq \self#third#lhs#draw \self#third#eq \self#third#target#draw\gripprod{\prod}\end{gripstep}}
+    [product]{\self#third#target#scalars}
+  }
+}
+\def\grip/chain4[first][second][third][fourth]{
+  \object[self]{
+    [first]{\first}
+    [second]{\second}
+    [third]{\third}
+    [fourth]{\fourth}
+    [draw]{\begin{gripstep}\self#first#lhs#draw \self#first#eq \self#second#lhs#draw \self#second#eq \self#third#lhs#draw \self#third#eq \self#fourth#lhs#draw \self#fourth#eq \self#fourth#target#draw\end{gripstep}}
+    [product]{\self#fourth#target#scalars}
+  }
+}
+\def\grip/chain4/prod[first][second][third][fourth][prod]{
+  \object[self]{
+    [first]{\first}
+    [second]{\second}
+    [third]{\third}
+    [fourth]{\fourth}
+    [draw]{\begin{gripstep}\self#first#lhs#draw \self#first#eq \self#second#lhs#draw \self#second#eq \self#third#lhs#draw \self#third#eq \self#fourth#lhs#draw \self#fourth#eq \self#fourth#target#draw\gripprod{\prod}\end{gripstep}}
+    [product]{\self#fourth#target#scalars}
   }
 }
 \def\grip/step/prod[step][prod]{

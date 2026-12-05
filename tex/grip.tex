@@ -1,7 +1,7 @@
 % grip.tex: core geometry, style and arithmetic for Grip figures.
 % Engine-agnostic TikZ only (renders under both latex+dvisvgm and lualatex).
 % Public API, called only by draw methods in the grip-0002 object tree:
-%   \begin{gripframe}{rows=<n>, halo={<id>,...}} ... \end{gripframe}
+%   \begin{gripframe}{rows=<n>, halo={<id>,...}, dx=<num>} ... \end{gripframe}
 %   \pic{grip wire={id=<id>, parity=even|odd, botparity=even|odd, splitrow=<n>,
 %                   label=<math>, botlabel=<math>, close=<row>, closeproj=<row>,
 %                   start=<row>, end=<row>, skip={<r1>,...}}};
@@ -21,7 +21,8 @@
 %                   parity=even|odd, label=<math>}};
 %   \pic{grip empty={id=<id>, row=<n>}};
 %   \pic{grip cbox={id=<id>, from=<wire id>, to=<wire id>, row=<n>,
-%                   role=prec|kern|block|fourier, param=<wire id>, label=<math>}};
+%                   role=prec|kern|block|fourier|action|map, param=<wire id>, label=<math>}};
+%   \pic{grip group={id=<id>, fit={<id>,...}, label=<text>, badge=<math>}};
 %   \pic{grip cliff={id=<id>, from=<wire id>, row=<n>,
 %                    role=gen|grade|refl, label=<math>}};
 %   \pic{grip tick={id=<id>, label=<math>}};
@@ -84,6 +85,10 @@
       \pgfextra{\draw[line width=0.7pt, ->, >=stealth] (\tikzlastnode.south) -- ++(0,-1.8mm);}}},
   grip block/.style={draw, fill=black!8, rounded corners=1pt, minimum height=5.8mm, inner sep=2pt},
   grip fourier/.style={draw, line width=1.1pt, fill=white, rounded corners=2pt, minimum height=5.8mm, inner sep=2pt},
+  grip action/.style={draw=black, line width=1.0pt, fill=black!5, rounded corners=2.5pt, minimum height=5.8mm, inner sep=2pt},
+  grip map/.style={draw=black, line width=0.85pt, fill=white, rounded corners=2pt, minimum height=5.8mm, inner sep=2pt},
+  grip group/.style={draw=black!50, densely dashed, line width=0.65pt, rounded corners=4pt, fill=none, inner sep=5pt},
+  grip grouplabel/.style={font=\scriptsize\sffamily, text=black!70, fill=white, inner sep=1.5pt},
   grip param/.style={line width=0.7pt, double, double distance=1.0pt},
   grip parampin/.style={draw=black, fill=white, inner sep=0pt, minimum size=1.8mm},
   grip cliff gen/.style={circle, draw=black, fill=white, line width=0.7pt, minimum size=5.0mm, inner sep=0.8pt, font=\scriptsize},
@@ -112,7 +117,7 @@
 % ---- keys: the contract. Unknown keys are errors, so no raw TikZ can enter ----
 \pgfkeys{
   /grip/frame/.is family, /grip/frame/.cd,
-    rows/.initial=2, halo/.initial=,
+    rows/.initial=2, halo/.initial=, dx/.initial=,
     .unknown/.code={\PackageError{grip}{unknown frame key \pgfkeyscurrentname}{}},
   /grip/item/.is family, /grip/item/.cd,
     id/.initial=, label/.initial=, botlabel/.initial=,
@@ -124,6 +129,7 @@
     fscup/.initial=none, param/.initial=,
     height/.initial=0.7, arrow/.initial=none,
     level/.initial=0, col/.initial=1, parent/.initial=,
+    fit/.initial=, badge/.initial=,
     .unknown/.code={\PackageError{grip}{unknown item key \pgfkeyscurrentname}{}},
 }
 \def\grip@k#1{\pgfkeysvalueof{/grip/item/#1}}
@@ -248,6 +254,10 @@
       \fi
     \else
       \node[grip cap] (\grip@id/cap) at (\grip@id/bot) {};
+      \pgfkeysgetvalue{/grip/item/botlabel}{\grip@bl}%
+      \ifx\grip@bl\@empty\else
+        \grip@label{\grip@id/cap.south}{north}{0,-\grip@g{gap}}{\grip@k{botlabel}}%
+      \fi
       \coordinate (\grip@id/seg) at (\grip@x,{-(\grip@close-0.55)*\grip@g{row}});
       \expandafter\grip@mark@closed\expandafter{\grip@id}%
     \fi
@@ -459,10 +469,13 @@
     \edef\grip@role{\grip@k{role}}%
     \edef\grip@param{\grip@k{param}}%
     \def\grip@r@kern{kern}\def\grip@r@block{block}\def\grip@r@fourier{fourier}%
+    \def\grip@r@action{action}\def\grip@r@map{map}%
     \ifx\grip@role\grip@r@kern\def\grip@bstyle{grip kern}%
     \else\ifx\grip@role\grip@r@block\def\grip@bstyle{grip block}%
     \else\ifx\grip@role\grip@r@fourier\def\grip@bstyle{grip fourier}%
-    \else\def\grip@bstyle{grip box}\fi\fi\fi
+    \else\ifx\grip@role\grip@r@action\def\grip@bstyle{grip action}%
+    \else\ifx\grip@role\grip@r@map\def\grip@bstyle{grip map}%
+    \else\def\grip@bstyle{grip box}\fi\fi\fi\fi\fi
     \path let \p1=(\grip@k{from}/top), \p2=(\grip@k{to}/top) in
       node[\grip@bstyle, minimum width={\x2-\x1+0.56cm}] (\grip@k{id})
         at ({(\x1+\x2)/2},{-\grip@k{row}*\grip@g{row} cm}) {$\grip@k{label}$};
@@ -477,6 +490,30 @@
             \draw[grip param] (\grip@k{id}.east) -- (grip@ptap);
           \fi};
       \node[grip parampin] (\grip@k{id}/pin) at (grip@ptap) {};
+    \fi
+  }},
+  pics/grip group/.style={code={%
+    \pgfkeys{/grip/item/.cd, id=, label=, fit=, badge=, #1}%
+    \edef\grip@flist{\grip@k{fit}}%
+    \ifx\grip@flist\@empty\else
+      \gdef\grip@gfit{}%
+      \foreach \i in \grip@flist {%
+        \expandafter\ifx\csname grip@closed@\i\endcsname\relax
+          \xdef\grip@gfit{\grip@gfit(\i)}%
+        \else
+          \xdef\grip@gfit{\grip@gfit(\i/seg)(\i/cap)}%
+        \fi}%
+      \begin{scope}[on background layer]
+        \node[grip group, fit=\grip@gfit] (\grip@k{id}) {};
+      \end{scope}
+      \pgfkeysgetvalue{/grip/item/label}{\grip@glbl}%
+      \ifx\grip@glbl\@empty\else
+        \node[grip grouplabel, anchor=south west] at ([xshift=2pt, yshift=-1pt]\grip@k{id}.north west) {\grip@glbl};
+      \fi
+      \pgfkeysgetvalue{/grip/item/badge}{\grip@gbdg}%
+      \ifx\grip@gbdg\@empty\else
+        \node[grip grouplabel, anchor=north east] at ([xshift=-2pt, yshift=1pt]\grip@k{id}.south east) {$\grip@gbdg$};
+      \fi
     \fi
   }},
   pics/grip cliff/.style={code={%
@@ -710,7 +747,9 @@
   \fi}
 
 \newenvironment{gripframe}[1]{%
-  \pgfkeys{/grip/frame/.cd, rows=2, halo=, #1}%
+  \pgfkeys{/grip/frame/.cd, rows=2, halo=, dx=, #1}%
+  \edef\grip@fdx{\pgfkeysvalueof{/grip/frame/dx}}%
+  \ifx\grip@fdx\@empty\else\pgfkeys{/grip/geom/dx/.expanded=\grip@fdx}\fi
   \global\grip@ncols=0 \global\grip@nwirepaths=0 \global\grip@nlabels=0
   \grip@reset@closed
   \begin{tikzpicture}[baseline=(current bounding box.center)]}%
