@@ -1,0 +1,97 @@
+\import{ag-macros}
+\meta{agent-authored}{true}
+\tag{ag}
+\tag{math}
+\taxon{Example}
+\title{The Clebsch diagonal cubic and the twenty-seven lines}
+\date{2026-12-05}
+
+\p{Every smooth cubic surface #{S \subset \PP^3_k} over an algebraically closed field #{k = \bar{k}} contains exactly #{27} straight lines and is isomorphic to #{\PP^2_k} blown up at #{6} points in general position (\citet{Chapter 11, Corollary 11.5 and Proposition 11.9}{gathmann2022algebraic}). The #{27} lines arise concretely from the blow-up: #{6} exceptional divisors #{E_i}, #{\binom{6}{2} = 15} strict transforms of lines joining pairs of blown-up points, and #{6} strict transforms of conics passing through #{5} of the #{6} points.}
+
+\p{The \em{Clebsch diagonal cubic surface} is cut out inside #{\PP^4_\RR} by the symmetric pair of equations
+##{X_0 + X_1 + X_2 + X_3 + X_4 = 0, \qquad X_0^3 + X_1^3 + X_2^3 + X_3^3 + X_4^3 = 0.}
+Eliminating #{X_4 = -(X_0 + X_1 + X_2 + X_3)} embeds it smoothly into #{\PP^3_\RR}, where all #{27} lines are real—for instance, the #{15} coordinate-pair lines such as #{X_0 + X_1 = X_2 + X_3 = X_4 = 0} together with #{12} additional golden-ratio lines.}
+
+\webonly{
+\figure{
+\shadertoy{iTime-0}\verb>>>|
+vec2 intersectBox(vec3 ro, vec3 rd, vec3 b) {
+    vec3 inv = 1.0 / rd;
+    vec3 t0 = (-b - ro) * inv;
+    vec3 t1 = ( b - ro) * inv;
+    vec3 tmin = min(t0, t1);
+    vec3 tmax = max(t0, t1);
+    return vec2(max(max(tmin.x, tmin.y), tmin.z), min(min(tmax.x, tmax.y), tmax.z));
+}
+
+// Affine chart X3 = 1 of Clebsch diagonal cubic in symmetric coordinates
+float fClebsch(vec3 p) {
+    vec3 q = p * 1.75;
+    float x0 = q.x, x1 = q.y, x2 = q.z, x3 = 1.0;
+    float x4 = -(x0 + x1 + x2 + x3);
+    return x0*x0*x0 + x1*x1*x1 + x2*x2*x2 + x3*x3*x3 + x4*x4*x4;
+}
+
+vec3 gradClebsch(vec3 p) {
+    vec3 q = p * 1.75;
+    float x0 = q.x, x1 = q.y, x2 = q.z, x3 = 1.0;
+    float x4 = -(x0 + x1 + x2 + x3);
+    float g4 = 3.0 * x4 * x4;
+    return vec3(3.0*x0*x0 - g4, 3.0*x1*x1 - g4, 3.0*x2*x2 - g4);
+}
+
+void mainImage(out vec4 fragColor, in vec2 fragCoord) {
+    vec2 uv = 2.0 * (fragCoord - 0.5 * iResolution.xy) / iResolution.y;
+    float yaw = 0.85 + 0.65 * sin(iTime * 0.45);
+    float pitch = 0.40 + 0.14 * cos(iTime * 0.35);
+    vec3 ro = vec3(3.15 * cos(pitch) * cos(yaw), 3.15 * cos(pitch) * sin(yaw), 3.15 * sin(pitch));
+    vec3 fwd = normalize(-ro);
+    vec3 right = normalize(cross(fwd, vec3(0.0, 0.0, 1.0)));
+    vec3 up = cross(right, fwd);
+    vec3 rd = normalize(fwd + 0.52 * (uv.x * right + uv.y * up));
+
+    vec2 hit = intersectBox(ro, rd, vec3(0.95));
+    if (hit.x > hit.y || hit.y < 0.0) { fragColor = vec4(0.0); return; }
+    float tStart = max(hit.x, 0.0);
+    float tEnd = hit.y;
+
+    const int N = 160;
+    float dt = (tEnd - tStart) / float(N);
+    float prevV = fClebsch(ro + rd * tStart);
+    float hitT = -1.0;
+    for (int i = 1; i <= N; i++) {
+        float t1 = tStart + dt * float(i);
+        float curV = fClebsch(ro + rd * t1);
+        if (prevV * curV <= 0.0) {
+            float a = t1 - dt, b = t1, fa = prevV;
+            for (int j = 0; j < 6; j++) {
+                float m = 0.5 * (a + b);
+                float fm = fClebsch(ro + rd * m);
+                if (fa * fm <= 0.0) { b = m; } else { a = m; fa = fm; }
+            }
+            hitT = 0.5 * (a + b);
+            break;
+        }
+        prevV = curV;
+    }
+    if (hitT < 0.0) { fragColor = vec4(0.0); return; }
+
+    vec3 hp = ro + rd * hitT;
+    vec3 g = gradClebsch(hp);
+    vec3 n = (length(g) > 1e-5) ? normalize(g) : vec3(0.0, 0.0, 1.0);
+    vec3 L = normalize(vec3(0.45, 0.55, 0.72));
+    float diff = 0.48 + 0.52 * abs(dot(n, L));
+    float rim = pow(max(0.0, 1.0 - abs(dot(n, -rd))), 2.4) * 0.18;
+    // Highlight three visible coordinate-pair lines (e.g. x0+x1=0, x2+1=0)
+    vec3 q = hp * 1.75;
+    float dL1 = length(vec2(q.x + q.y, q.z + 1.0));
+    float dL2 = length(vec2(q.y + q.z, q.x + 1.0));
+    float dL3 = length(vec2(q.z + q.x, q.y + 1.0));
+    float lineGlow = smoothstep(0.10, 0.02, min(min(dL1, dL2), dL3));
+    vec3 baseCol = mix(vec3(0.196, 0.533, 0.741), vec3(0.957, 0.427, 0.263), lineGlow);
+    fragColor = vec4(clamp(baseCol * diff + rim, 0.0, 1.0), 1.0);
+}
+>>>
+\figcaption{Real affine slice of the smooth Clebsch diagonal cubic #{\sum_{i=0}^4 X_i = \sum_{i=0}^4 X_i^3 = 0} highlighting three of its twenty-seven real straight lines in orange; hover to orbit.}
+}
+}

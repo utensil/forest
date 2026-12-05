@@ -1,0 +1,125 @@
+\import{ag-macros}
+\meta{agent-authored}{true}
+\tag{ag}
+\tag{math}
+\taxon{Example}
+\title{Blowing up the #{A_1} quadric cone}
+\date{2026-12-05}
+
+\p{Over #{k = \bar{k}} with #{\operatorname{char}(k) \neq 2}, take the #{A_1} quadric cone #{X = V(x^2 + y^2 - z^2) \subset \AA^3_k} of \ref{ag-003W} and blow up the origin #{0 \in \AA^3_k}. Inside #{\AA^3_k \times \PP^2_k} with homogeneous coordinates #{[u : v : w] \in \PP^2_k}, the blow-up #{\operatorname{Bl}_0 \AA^3_k} is covered by three affine charts (\citet{Lecture IV}{hauser2014blowups}):}
+
+\ul{
+  \li{\strong{Chart #{U_3 = \{w \neq 0\}} (#{x = z u,\, y = z v}):} pulling back gives #{z^2(u^2 + v^2 - 1) = 0}. Factoring out #{z^2} yields the strict transform #{\widetilde{X} \cap U_3 = V(u^2 + v^2 - 1) \subset \AA^3_{u, v, z}}—a smooth cylinder whose gradient #{(2 u, 2 v, 0)} never vanishes on #{u^2 + v^2 = 1}.}
+  \li{\strong{Charts #{U_1} (#{y = x v, z = x w}) and #{U_2} (#{x = y u, z = y w}):} the strict transforms are #{1 + v^2 - w^2 = 0} and #{u^2 + 1 - w^2 = 0}, both smooth everywhere.}
+}
+
+\p{The exceptional locus #{E = \widetilde{X} \cap \pi^{-1}(0)} is cut out inside #{\{0\} \times \PP^2_k} by #{u^2 + v^2 - w^2 = 0}—a smooth projective conic isomorphic to #{\PP^1_k} (\ref{ag-004J}). Thus a single point blow-up resolves the #{A_1} cone completely, replacing its singular vertex by a smooth rational curve #{E \cong \PP^1_k} (the single vertex of the #{A_1} Dynkin diagram in \ref{ag-003X}).}
+
+\tikzfig{\startverb
+\definecolor{specBlue}{HTML}{3288BD}
+\definecolor{specTeal}{HTML}{66C2A5}
+\definecolor{specRed}{HTML}{D53E4F}
+\begin{tikzpicture}[>=stealth, font=\small, scale=0.95]
+  % Left: Pinched A_1 cone
+  \begin{scope}[shift={(0,0)}]
+    \draw[very thick, specBlue] (0,0) -- (-0.88,1.05) (0,0) -- (0.88,1.05);
+    \draw[thick, specBlue!80] (0,1.05) ellipse (0.88 and 0.22);
+    \draw[very thick, specBlue] (0,0) -- (-0.88,-1.05) (0,0) -- (0.88,-1.05);
+    \draw[thick, specBlue!80] (0,-1.05) ellipse (0.88 and 0.22);
+    \fill[specRed] (0,0) circle (2.8pt);
+    \node[above, font=\footnotesize\bfseries] at (0,1.48) {$A_1$ cone $x^2+y^2=z^2$};
+    \node[below, font=\scriptsize] at (0,-1.35) {Singular vertex $0$};
+  \end{scope}
+
+  % Arrow <-
+  \draw[<-, thick, black!75] (1.45,0) -- node[above, font=\scriptsize] {$\pi$} (3.15,0);
+
+  % Right: Smooth resolved cylinder u^2 + v^2 = 1 with exceptional circle E at z = 0
+  \begin{scope}[shift={(4.75,0)}]
+    \draw[very thick, specTeal] (-0.75,-1.05) -- (-0.75,1.05) (0.75,-1.05) -- (0.75,1.05);
+    \draw[thick, specTeal] (0,1.05) ellipse (0.75 and 0.20);
+    \draw[thick, specTeal] (0,-1.05) ellipse (0.75 and 0.20);
+    \draw[line width=2.0pt, specRed] (0,0) ellipse (0.75 and 0.20);
+    \node[right, specRed, font=\scriptsize] at (0.82,0) {$E \cong \mathbb{P}^1$};
+    \node[above, font=\footnotesize\bfseries] at (0,1.48) {Chart $U_3$: $u^2 + v^2 = 1$};
+    \node[below, font=\scriptsize] at (0,-1.35) {Smooth; vertex replaced by $E$};
+  \end{scope}
+\end{tikzpicture}
+\stopverb}
+
+\webonly{
+\figure{
+\shadertoy{iTime-0}\verb>>>|
+vec2 intersectBox(vec3 ro, vec3 rd, vec3 b) {
+    vec3 inv = 1.0 / rd;
+    vec3 t0 = (-b - ro) * inv;
+    vec3 t1 = ( b - ro) * inv;
+    vec3 tmin = min(t0, t1);
+    vec3 tmax = max(t0, t1);
+    return vec2(max(max(tmin.x, tmin.y), tmin.z), min(min(tmax.x, tmax.y), tmax.z));
+}
+
+// Interpolate smoothly between singular cone (s=0) and resolved U3 cylinder (s=1)
+float fBlow(vec3 p, float s) {
+    float r = mix(abs(p.z), 0.62, s);
+    return p.x * p.x + p.y * p.y - r * r;
+}
+
+vec3 gradBlow(vec3 p, float s) {
+    float r = mix(abs(p.z), 0.62, s);
+    float drdz = (1.0 - s) * sign(p.z);
+    return vec3(2.0 * p.x, 2.0 * p.y, -2.0 * r * drdz);
+}
+
+void mainImage(out vec4 fragColor, in vec2 fragCoord) {
+    vec2 uv = 2.0 * (fragCoord - 0.5 * iResolution.xy) / iResolution.y;
+    float s = 0.5 + 0.5 * cos(iTime * 0.95);
+    float yaw = 0.65 + 0.40 * sin(iTime * 0.45);
+    float pitch = 0.36;
+    vec3 ro = vec3(3.1 * cos(pitch) * cos(yaw), 3.1 * cos(pitch) * sin(yaw), 3.1 * sin(pitch));
+    vec3 fwd = normalize(-ro);
+    vec3 right = normalize(cross(fwd, vec3(0.0, 0.0, 1.0)));
+    vec3 up = cross(right, fwd);
+    vec3 rd = normalize(fwd + 0.52 * (uv.x * right + uv.y * up));
+
+    vec2 hit = intersectBox(ro, rd, vec3(0.95, 0.95, 0.88));
+    if (hit.x > hit.y || hit.y < 0.0) { fragColor = vec4(0.0); return; }
+    float tStart = max(hit.x, 0.0);
+    float tEnd = hit.y;
+
+    const int N = 140;
+    float dt = (tEnd - tStart) / float(N);
+    float prevV = fBlow(ro + rd * tStart, s);
+    float hitT = -1.0;
+    for (int i = 1; i <= N; i++) {
+        float t1 = tStart + dt * float(i);
+        float curV = fBlow(ro + rd * t1, s);
+        if (prevV * curV <= 0.0) {
+            float a = t1 - dt, b = t1, fa = prevV;
+            for (int j = 0; j < 6; j++) {
+                float m = 0.5 * (a + b);
+                float fm = fBlow(ro + rd * m, s);
+                if (fa * fm <= 0.0) { b = m; } else { a = m; fa = fm; }
+            }
+            hitT = 0.5 * (a + b);
+            break;
+        }
+        prevV = curV;
+    }
+    if (hitT < 0.0) { fragColor = vec4(0.0); return; }
+
+    vec3 hp = ro + rd * hitT;
+    vec3 g = gradBlow(hp, s);
+    vec3 n = (length(g) > 1e-5) ? normalize(g) : vec3(1.0, 0.0, 0.0);
+    vec3 L = normalize(vec3(0.45, 0.55, 0.72));
+    float diff = 0.50 + 0.50 * abs(dot(n, L));
+    float rim = pow(max(0.0, 1.0 - abs(dot(n, -rd))), 2.5) * 0.16;
+    float excBand = smoothstep(0.08, 0.015, abs(hp.z));
+    vec3 surfCol = mix(vec3(0.196, 0.533, 0.741), vec3(0.320, 0.690, 0.610), s);
+    vec3 baseCol = mix(surfCol, vec3(0.835, 0.243, 0.310), excBand);
+    fragColor = vec4(clamp(baseCol * diff + rim, 0.0, 1.0), 1.0);
+}
+>>>
+\figcaption{Real-locus resolution of the #{A_1} quadric cone: resting at the smooth blown-up chart #{U_3} (#{u^2 + v^2 = 1}) with its red exceptional circle #{E} at #{z = 0}; hover to contract #{E} back to the singular cone vertex and open it again.}
+}
+}
