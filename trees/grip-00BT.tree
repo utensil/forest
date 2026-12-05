@@ -1,0 +1,172 @@
+\import{grip-macros}
+\import{grip-0002}
+\meta{agent-authored}{true}
+\tag{math}
+\tag{grip}
+\taxon{Example}
+\title{Zooming into one residual block: the parameter gradient}
+\date{2026-12-05}
+
+\p{\strong{Setting:} Smooth band on finite-dimensional Euclidean spaces
+#{X = \mathbb{R}^d}, hidden space #{H = \mathbb{R}^m}, and parameter space
+#{\Theta = \mathbb{R}^p} (\ref{grip-00BR}). Having established the top-level
+costate recurrence with opaque blocks in \ref{grip-00BS}, we now zoom down
+twice by rule Def (\ref{grip-00BH}, \ref{grip-00BL}): first unfolding one
+residual block #{B} to expose its skip wire and branch #{F}, and then
+unfolding #{F} to expose #{W_1, \sigma, W_2}. Following \ref{grip-00AV} (3),
+the parameter wire #{\Theta} is drawn explicitly (omitting the subscript on
+#{B} and #{F}), carries the identity readout box #{\grip/id_{\Theta}}, and
+shares #{\theta'} across #{W_1} and #{W_2} through a copy spider. With
+downstream reduced potential #{\tilde{\ell}}, rules S and E read out all four
+layer parameter gradients and discharge the box-level hypotheses of
+\ref{grip-00BS}.}
+
+\p{\strong{1. Two level-changing unfolds (rule Def).} Unfolding #{B} and then
+unfolding #{F} exposes the interior layers #{W_1}, #{\sigma}, and #{W_2}
+inside nested dashed group outlines #{B} and #{F}, with a copy spider routing
+#{\theta'} as separate input branches into #{W_1} and #{W_2} (never passing
+#{\theta'} sequentially through #{W_1}):}
+
+\grip/fig{
+  \let\w/x{\grip/closed{\grip/even{z1x}{X}}{4.7}}
+  \let\w/t{\grip/closed{\grip/even{z1t}{\Theta}}{2.9}}
+  \let\w/l{\grip/closed{\grip/wire/span{\grip/even{z1l}{}}{0.8}{}}{1.7}}
+  \let\w/e{\grip/closed{\grip/wire/span{\grip/even{z1e}{}}{2.3}{}}{3.0}}
+  \let\b/id{\grip/mapbox{z1id}{z1t}{z1l}{0.8}{\grip/id_{\Theta}}}
+  \let\b/bk{\grip/mapbox{z1b}{z1x}{z1e}{2.3}{B}}
+  \let\b/el{\grip/actionbox{z1el}{z1x}{z1x}{4.0}{\tilde{\ell}}}
+  \let\fr/0{\grip/frame/wide{5.5}{0.76}{\w/x#draw\w/t#draw\w/l#draw\w/e#draw\b/id#draw\b/bk#draw\b/el#draw}}
+  \let\u/s{\grip/wire/span{\grip/even{z2s}{}}{2.7}{4.5}}
+  \let\u/x{\grip/closed{\grip/even{z2x}{X}}{6.1}}
+  \let\u/t{\grip/closed{\grip/even{z2t}{\Theta}}{3.9}}
+  \let\u/l{\grip/closed{\grip/wire/span{\grip/even{z2l}{}}{0.8}{}}{1.7}}
+  \let\u/e1{\grip/closed{\grip/wire/span{\grip/even{z2e1}{}}{3.3}{}}{3.9}}
+  \let\u/e2{\grip/closed{\grip/wire/span{\grip/even{z2e2}{}}{4.5}{}}{5.1}}
+  \let\b/id2{\grip/mapbox{z2id}{z2t}{z2l}{0.8}{\grip/id_{\Theta}}}
+  \let\s/cp{\grip/copy{z2cp}{z2x}{z2s}{2.2}{split}}
+  \let\b/f{\grip/mapbox{z2f}{z2x}{z2e1}{3.3}{F}}
+  \let\b/ad{\grip/mapbox{z2ad}{z2s}{z2e2}{4.5}{+}}
+  \let\g/b{\grip/group{z2gb}{z2cp,z2f,z2ad,z2e1}{$B$}{}}
+  \let\b/el2{\grip/actionbox{z2el}{z2x}{z2x}{5.5}{\tilde{\ell}}}
+  \let\st/1{\grip/rewrite{\fr/0}{unfold}{1}{z1b}{\u/s#draw\u/x#draw\u/t#draw\u/l#draw\u/e1#draw\u/e2#draw\b/id2#draw\s/cp#draw\b/f#draw\b/ad#draw\g/b#draw\b/el2#draw}}
+  \let\v/s{\grip/wire/span{\grip/even{z3s}{}}{2.5}{7.1}}
+  \let\v/x{\grip/closed{\grip/even{z3x}{X}}{8.6}}
+  \let\v/e2{\grip/closed{\grip/wire/span{\grip/even{z3e2}{}}{4.9}{}}{5.45}}
+  \let\v/t1{\grip/closed{\grip/even{z3t1}{\Theta}}{4.2}}
+  \let\v/e1{\grip/closed{\grip/wire/span{\grip/even{z3e1}{}}{3.6}{}}{4.15}}
+  \let\v/l{\grip/closed{\grip/wire/span{\grip/even{z3l}{}}{0.8}{}}{1.7}}
+  \let\v/t2{\grip/closed{\grip/wire/span{\grip/even{z3t2}{}}{2.6}{}}{6.55}}
+  \let\v/e3{\grip/closed{\grip/wire/span{\grip/even{z3e3}{}}{6.0}{}}{6.55}}
+  \let\v/e4{\grip/closed{\grip/wire/span{\grip/even{z3e4}{}}{7.1}{}}{7.7}}
+  \let\b/id3{\grip/mapbox{z3id}{z3t1}{z3l}{0.8}{\grip/id_{\Theta}}}
+  \let\s/cp3{\grip/copy{z3cp}{z3x}{z3s}{2.0}{split}}
+  \let\s/ct3{\grip/copy{z3ct}{z3t1}{z3t2}{2.2}{split}}
+  \let\b/w1{\grip/mapbox{z3w1}{z3x}{z3e1}{3.6}{W_1}}
+  \let\b/sg{\grip/mapbox{z3sg}{z3x}{z3e2}{4.9}{\sigma}}
+  \let\b/w2{\grip/mapbox{z3w2}{z3x}{z3e3}{6.0}{W_2}}
+  \let\g/f{\grip/group{z3gf}{z3ct,z3w1,z3sg,z3w2,z3e1,z3e2}{$F$}{}}
+  \let\b/ad3{\grip/mapbox{z3ad}{z3s}{z3e4}{7.1}{+}}
+  \let\g/b3{\grip/group{z3gb}{z3cp,z3gf,z3ad,z3e3}{$B$}{}}
+  \let\b/el3{\grip/actionbox{z3el}{z3x}{z3x}{8.0}{\tilde{\ell}}}
+  \let\st/2{\grip/rewrite{\st/1#target}{unfold}{1}{z2f}{\v/s#draw\v/x#draw\v/e2#draw\v/t1#draw\v/e1#draw\v/l#draw\v/t2#draw\v/e3#draw\v/e4#draw\b/id3#draw\s/cp3#draw\s/ct3#draw\b/w1#draw\b/sg#draw\b/w2#draw\g/f#draw\b/ad3#draw\g/b3#draw\b/el3#draw}}
+  \let\ch/u{\grip/chain/prod{\st/1}{\st/2}{1}}
+  \ch/u#draw
+}
+
+\p{\strong{2. Parameter gradient readout from the unfolded diagram (rules S
+and E).} Continuing directly from the right frame above, rule S first closes
+#{(y, \eta)} between the addition map box #{+} and #{\tilde{\ell}}, leaving
+the two-wire closed action box #{\tilde{\ell}(x + u)} attached explicitly to
+both the left skip wire #{x} and the branch output #{u} (fixing the branch
+output multiplier at #{\eta_F^* = \eta^* = \nabla \tilde{\ell}(y^*)}). Writing
+#{h^* := W_1 x + b_1 \in H} and #{a^* := \sigma(h^*) \in H}, closing the
+remaining internal pairs #{(u, \eta_F)}, #{(a, \zeta_{\sigma})},
+#{(h, \zeta_1)}, and #{(\theta', \lambda_{\theta})} by rule E (\ref{grip-00BK})
+fixes all three internal multipliers:}
+
+##{
+  \eta_F^* = \eta^* = \nabla \tilde{\ell}(y^*),
+  \qquad
+  \zeta_{\sigma}^* = W_2^{\top} \eta^*,
+  \qquad
+  \zeta_1^* = \bigl(W_2^{\top} \eta^*\bigr) \odot \sigma'(h^*),
+}
+
+\p{where #{\odot} denotes coordinatewise multiplication, and reads out all four
+layer parameter gradients directly on the capped #{\Theta^*} readout wire:}
+
+##{
+  \begin{aligned}
+    \nabla_{W_2} A^* &= \eta^* (a^*)^{\top},
+    &\qquad
+    \nabla_{b_2} A^* &= \eta^*, \\
+    \nabla_{W_1} A^* &= \zeta_1^* x^{\top},
+    &\qquad
+    \nabla_{b_1} A^* &= \zeta_1^*.
+  \end{aligned}
+}
+
+\grip/fig{
+  \let\w/s{\grip/wire/span{\grip/even{r1s}{}}{2.5}{7.1}}
+  \let\w/x{\grip/closed{\grip/even{r1x}{X}}{8.6}}
+  \let\w/e2{\grip/closed{\grip/wire/span{\grip/even{r1e2}{}}{4.9}{}}{5.45}}
+  \let\w/t1{\grip/closed{\grip/even{r1t1}{\Theta}}{4.2}}
+  \let\w/e1{\grip/closed{\grip/wire/span{\grip/even{r1e1}{}}{3.6}{}}{4.15}}
+  \let\w/l{\grip/closed{\grip/wire/span{\grip/even{r1l}{}}{0.8}{}}{1.7}}
+  \let\w/t2{\grip/closed{\grip/wire/span{\grip/even{r1t2}{}}{2.6}{}}{6.55}}
+  \let\w/e3{\grip/closed{\grip/wire/span{\grip/even{r1e3}{}}{6.0}{}}{6.55}}
+  \let\w/e4{\grip/closed{\grip/wire/span{\grip/even{r1e4}{}}{7.1}{}}{7.7}}
+  \let\b/id1{\grip/mapbox{r1id}{r1t1}{r1l}{0.8}{\grip/id_{\Theta}}}
+  \let\s/cp1{\grip/copy{r1cp}{r1x}{r1s}{2.0}{split}}
+  \let\s/ct1{\grip/copy{r1ct}{r1t1}{r1t2}{2.2}{split}}
+  \let\b/w1{\grip/mapbox{r1w1}{r1x}{r1e1}{3.6}{W_1}}
+  \let\b/sg1{\grip/mapbox{r1sg}{r1x}{r1e2}{4.9}{\sigma}}
+  \let\b/w2{\grip/mapbox{r1w2}{r1x}{r1e3}{6.0}{W_2}}
+  \let\b/ad1{\grip/mapbox{r1ad}{r1s}{r1e4}{7.1}{+}}
+  \let\b/el1{\grip/actionbox{r1el}{r1x}{r1x}{8.0}{\tilde{\ell}}}
+  \let\fr/0{\grip/frame/wide{8.8}{0.68}{\w/s#draw\w/x#draw\w/e2#draw\w/t1#draw\w/e1#draw\w/l#draw\w/t2#draw\w/e3#draw\w/e4#draw\b/id1#draw\s/cp1#draw\s/ct1#draw\b/w1#draw\b/sg1#draw\b/w2#draw\b/ad1#draw\b/el1#draw}}
+  \let\u/s{\grip/wire/span{\grip/even{r2s}{}}{2.5}{7.3}}
+  \let\u/x{\grip/closed{\grip/even{r2x}{X}}{8.0}}
+  \let\u/e2{\grip/closed{\grip/wire/span{\grip/even{r2e2}{}}{4.9}{}}{5.45}}
+  \let\u/t1{\grip/closed{\grip/even{r2t1}{\Theta}}{4.2}}
+  \let\u/e1{\grip/closed{\grip/wire/span{\grip/even{r2e1}{}}{3.6}{}}{4.15}}
+  \let\u/l{\grip/closed{\grip/wire/span{\grip/even{r2l}{}}{0.8}{}}{1.7}}
+  \let\u/t2{\grip/closed{\grip/wire/span{\grip/even{r2t2}{}}{2.6}{}}{6.55}}
+  \let\u/e3{\grip/closed/lbl{\grip/wire/span{\grip/even{r2e3}{}}{6.0}{}}{6.7}{\eta^*}}
+  \let\b/id2{\grip/mapbox{r2id}{r2t1}{r2l}{0.8}{\grip/id_{\Theta}}}
+  \let\s/cp2{\grip/copy{r2cp}{r2x}{r2s}{2.0}{split}}
+  \let\s/ct2{\grip/copy{r2ct}{r2t1}{r2t2}{2.2}{split}}
+  \let\b/w1b{\grip/mapbox{r2w1}{r2x}{r2e1}{3.6}{W_1}}
+  \let\b/sg2{\grip/mapbox{r2sg}{r2x}{r2e2}{4.9}{\sigma}}
+  \let\b/w2b{\grip/mapbox{r2w2}{r2x}{r2e3}{6.0}{W_2}}
+  \let\b/el2{\grip/actionbox{r2el}{r2s}{r2x}{7.3}{\tilde{\ell}(x + u)}}
+  \let\st/1{\grip/rewrite{\fr/0}{S}{1}{r1ad,r1e4,r1el,r1x}{\u/s#draw\u/x#draw\u/e2#draw\u/t1#draw\u/e1#draw\u/l#draw\u/t2#draw\u/e3#draw\b/id2#draw\s/cp2#draw\s/ct2#draw\b/w1b#draw\b/sg2#draw\b/w2b#draw\b/el2#draw}}
+  \let\v/x{\grip/wire/span{\grip/even{r3x}{X}}{}{2.4}}
+  \let\v/t{\grip/wire/span{\grip/even{r3t}{\Theta}}{}{2.4}}
+  \let\v/l{\grip/closed/lbl{\grip/wire/span{\grip/even{r3l}{}}{2.4}{}}{3.6}{\lambda_{\theta}^*=(\nabla_{W_1},\nabla_{b_1},\nabla_{W_2},\nabla_{b_2})}}
+  \let\b/r{\grip/actionbox{r3r}{r3x}{r3l}{2.4}{A^*(x,\theta)}}
+  \let\st/2{\grip/rewrite{\st/1#target}{E}{1}{r2id,r2l,r2cp,r2ct,r2w1,r2sg,r2w2,r2el,r2t1,r2t2,r2e1,r2e2,r2e3,r2x}{\v/x#draw\v/t#draw\v/l#draw\b/r#draw}}
+  \let\ch/p{\grip/chain/prod{\st/1}{\st/2}{1}}
+  \ch/p#draw
+}
+
+\p{\strong{3. Hypothesis discharge (\ref{grip-00BL} (3)).} We verify the
+survival conditions of \ref{grip-00BL} (3) so that the top-level costate
+theorem of \ref{grip-00BS} holds identically after unfolding #{B} and #{F}:}
+
+\ul{
+  \li{\strong{(i) Regularity and structure:} because #{W_1}, #{W_2} are affine
+  and #{\sigma} is smooth (for example #{\tanh} or Gaussian error linear unit),
+  the unfolded composite #{F(\theta, x) = W_2 \sigma(W_1 x + b_1) + b_2} is
+  #{C^{\infty}}, discharging the #{C^1} skip-map hypothesis #{H(B)}.}
+  \li{\strong{(ii) Internal guards and branch matching:} every internal closing
+  inside #{F} and #{B} is a decoupled pair closing (rule M, \ref{grip-00B2}
+  (2)) with constant invertible Hessian determinant #{(-1)^m} on the hidden
+  wire pairs #{(h, \zeta_1)} and #{(a, \zeta_{\sigma})} and #{(-1)^d} on the
+  residual-stream pairs #{(u, \eta_F)} and #{(y, \eta)}, and globally unique
+  stationary point at every #{(x, \theta)}, so every internal guard and
+  branch-matching condition holds unconditionally.}
+  \li{\strong{Where discharge fails:} replacing #{\sigma} by a rectified linear
+  unit violates (i) and (ii) on the hyperplanes #{(W_1 x + b_1)_i = 0}, where
+  #{\sigma'} fails to exist and the smooth band stops (\ref{grip-00BR}).}
+}

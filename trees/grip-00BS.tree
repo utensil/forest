@@ -1,0 +1,129 @@
+\import{grip-macros}
+\import{grip-0002}
+\meta{agent-authored}{true}
+\tag{math}
+\tag{grip}
+\taxon{Proposition}
+\title{Backpropagation through the residual stream as the discrete costate recurrence}
+\date{2026-12-05}
+
+\p{\strong{Setting:} Smooth band on a real Hilbert (or finite-dimensional
+Euclidean) space #{X}. Let #{B_{\theta_1}, \dots, B_{\theta_L}} be #{L} opaque
+residual block boxes (\ref{grip-00BR}, \ref{grip-00B8}) satisfying the
+box-level hypothesis #{H(B_{\theta_k})}: each #{B_{\theta_k} : X \to X} is a
+#{C^1} skip map box #{B_{\theta_k}(x) = x + F_{\theta_k}(x)} with #{F_{\theta_k}}
+of class #{C^1}, coupled to a #{C^1} terminal loss #{\ell : X \to \mathbb{R}}.
+(All blocks remain opaque except for the single-block unfold that exposes the
+skip branch; internal branch structure is discharged separately in
+\ref{grip-00BT}.)}
+
+\p{Closing the intermediate state-multiplier pairs #{(x_k, \eta_k)} for
+#{k = 1, \dots, L} across the stacked residual stream #{S_L} and terminal loss
+#{\ell(x_L)} by rules S and M (\ref{grip-00AZ}, \ref{grip-00B2}) solves
+globally and uniquely to #{x_k^* = B_{\theta_k}(x_{k-1}^*)} and the backward
+discrete costate recurrence}
+
+##{
+  \eta_L^* = \nabla \ell(x_L^*),
+  \qquad
+  \eta_{k-1}^*
+  = \bigl(\grip/id_X + D_{x_{k-1}^*} F_{\theta_k}\bigr)^{\dagger} \eta_k^*
+  \qquad (k = L, \dots, 1).
+}
+
+\p{Reading out the boundary wire #{X_0} by rule E (\ref{grip-00BK}) yields the
+input gradient with the explicit identity highway term:}
+
+##{
+  \nabla_{x_0}\bigl(\ell \circ S_L\bigr)(x_0)
+  = \eta_0^*
+  = \bigl(\grip/id_X + D_{x_0^*} F_{\theta_1}\bigr)^{\dagger}
+    \cdots
+    \bigl(\grip/id_X + D_{x_{L-1}^*} F_{\theta_L}\bigr)^{\dagger}
+    \nabla \ell(x_L^*).
+}
+
+\p{\strong{Top-level derivation chain (#{L = 2}).} Starting from the stacked
+residual stream of \ref{grip-00B8} with the identity readout box
+#{\grip/id_X} on #{X_0}, four single-rule steps recover the highway factor:
+rule S closes #{B_{\theta_2}} against #{\ell} (fixing #{\eta_1^*}), rule Def
+unfolds #{B_{\theta_1}}, copy and add duality (rule M) collapses the unfolded
+skip block into #{\grip/id_X + F_{\theta_1}}, and rule E reads #{\lambda^*}:}
+
+\grip/fig{
+  \let\w/l{\grip/closed{\grip/wire/span{\grip/even{p1l}{}}{0.8}{}}{1.7}}
+  \let\w/x{\grip/closed{\grip/even{p1x}{X_0}}{5.4}}
+  \let\w/e1{\grip/closed{\grip/wire/span{\grip/even{p1e1}{}}{2.1}{}}{2.7}}
+  \let\w/e2{\grip/closed{\grip/wire/span{\grip/even{p1e2}{}}{3.4}{}}{4.05}}
+  \let\b/id1{\grip/mapbox{p1id}{p1l}{p1x}{0.8}{\grip/id_X}}
+  \let\b/1{\grip/mapbox{p1b1}{p1x}{p1e1}{2.1}{B_{\theta_1}}}
+  \let\b/2{\grip/mapbox{p1b2}{p1x}{p1e2}{3.4}{B_{\theta_2}}}
+  \let\b/el1{\grip/actionbox{p1el}{p1x}{p1x}{4.7}{\ell}}
+  \let\fr/0{\grip/frame/wide{5.5}{0.82}{\w/l#draw\w/x#draw\w/e1#draw\w/e2#draw\b/id1#draw\b/1#draw\b/2#draw\b/el1#draw}}
+  \let\u/l{\grip/closed{\grip/wire/span{\grip/even{p2l}{}}{0.8}{}}{1.7}}
+  \let\u/x{\grip/closed{\grip/even{p2x}{X_0}}{4.7}}
+  \let\u/e1{\grip/closed/lbl{\grip/wire/span{\grip/even{p2e1}{}}{2.3}{}}{3.1}{\eta_1^*}}
+  \let\b/id2{\grip/mapbox{p2id}{p2l}{p2x}{0.8}{\grip/id_X}}
+  \let\b/1b{\grip/mapbox{p2b1}{p2x}{p2e1}{2.3}{B_{\theta_1}}}
+  \let\b/el2{\grip/actionbox{p2el}{p2x}{p2x}{4.0}{\ell \circ B_{\theta_2}}}
+  \let\st/1{\grip/rewrite{\fr/0}{S}{1}{p1b2,p1e2,p1el,p1x}{\u/l#draw\u/x#draw\u/e1#draw\b/id2#draw\b/1b#draw\b/el2#draw}}
+  \let\v/l{\grip/closed{\grip/wire/span{\grip/even{p3l}{}}{0.8}{}}{1.7}}
+  \let\v/s{\grip/wire/span{\grip/even{p3s}{}}{2.8}{4.6}}
+  \let\v/x{\grip/closed{\grip/even{p3x}{X_0}}{6.2}}
+  \let\v/e1{\grip/closed{\grip/wire/span{\grip/even{p3e1}{}}{3.4}{}}{3.95}}
+  \let\v/z{\grip/closed/lbl{\grip/wire/span{\grip/even{p3z}{}}{4.6}{}}{5.3}{\eta_1^*}}
+  \let\b/id3{\grip/mapbox{p3id}{p3l}{p3x}{0.8}{\grip/id_X}}
+  \let\s/cp{\grip/copy{p3cp}{p3x}{p3s}{2.3}{split}}
+  \let\b/f1{\grip/mapbox{p3f1}{p3x}{p3e1}{3.4}{F_{\theta_1}}}
+  \let\b/ad{\grip/mapbox{p3ad}{p3s}{p3z}{4.6}{+}}
+  \let\g/b1{\grip/group{p3g}{p3cp,p3f1,p3ad,p3e1}{$B_{\theta_1}$}{}}
+  \let\b/el3{\grip/actionbox{p3el}{p3x}{p3x}{5.6}{\ell \circ B_{\theta_2}}}
+  \let\st/2{\grip/rewrite{\st/1#target}{unfold}{1}{p2b1}{\v/l#draw\v/s#draw\v/x#draw\v/e1#draw\v/z#draw\b/id3#draw\s/cp#draw\b/f1#draw\b/ad#draw\g/b1#draw\b/el3#draw}}
+  \let\q/l{\grip/closed{\grip/wire/span{\grip/even{p4l}{}}{0.8}{}}{1.7}}
+  \let\q/x{\grip/closed{\grip/even{p4x}{X_0}}{4.7}}
+  \let\q/e{\grip/closed/lbl{\grip/wire/span{\grip/even{p4e}{}}{2.3}{}}{3.1}{\eta_1^*}}
+  \let\b/id4{\grip/mapbox{p4id}{p4l}{p4x}{0.8}{\grip/id_X}}
+  \let\b/sum{\grip/mapbox{p4sum}{p4x}{p4e}{2.3}{\grip/id_X + F_{\theta_1}}}
+  \let\b/el4{\grip/actionbox{p4el}{p4x}{p4x}{4.0}{\ell \circ B_{\theta_2}}}
+  \let\st/3{\grip/rewrite{\st/2#target}{M}{1}{p3cp,p3f1,p3e1,p3ad}{\q/l#draw\q/x#draw\q/e#draw\b/id4#draw\b/sum#draw\b/el4#draw}}
+  \let\z/l{\grip/closed/lbl{\grip/wire/span{\grip/even{p5l}{}}{2.0}{}}{3.1}{\lambda^*=(\grip/id_X+D_{x_0}F_{\theta_1})^{\dagger}\eta_1^*}}
+  \let\z/x{\grip/wire/span{\grip/even{p5x}{X_0}}{}{2.0}}
+  \let\b/fin{\grip/actionbox{p5a}{p5l}{p5x}{2.0}{A^*}}
+  \let\st/4{\grip/rewrite{\st/3#target}{E}{1}{p4id,p4l,p4sum,p4e,p4el,p4x}{\z/l#draw\z/x#draw\b/fin#draw}}
+  \let\ch/all{\grip/chain4/prod{\st/1}{\st/2}{\st/3}{\st/4}{1}}
+  \ch/all#draw
+}
+
+\proof{
+  \p{Proceed by backward induction on #{k = L, L - 1, \dots, 1}. Set the empty
+  suffix potential #{\ell_{L+1} := \ell}, so that
+  #{\eta_L^* := \nabla \ell_{L+1}(x_L^*) = \nabla \ell(x_L^*)}.}
+
+  \p{For the inductive step at any #{k \in \{1, \dots, L\}}, suppose blocks
+  #{k + 1, \dots, L} have been closed into the #{C^1} reduced potential
+  #{\ell_{k+1}(x_k) := \ell(B_{\theta_L} \circ \cdots \circ B_{\theta_{k+1}}(x_k))}
+  with gradient #{\eta_k^* = \nabla \ell_{k+1}(x_k^*)} (where the empty
+  composition at #{k = L} is #{\grip/id_X}). Closing #{(x_k, \eta_k)} between
+  #{B_{\theta_k}} and #{\ell_{k+1}} by rule S (via direct substitution for
+  #{C^1} maps, or Hessian-guarded via \ref{grip-00AZ} (2) when #{C^2},
+  matching \ref{grip-00B2} (2)) gives #{x_k^* = B_{\theta_k}(x_{k-1}^*)} and
+  #{\eta_k^* = \nabla \ell_{k+1}(x_k^*)}, producing the reduced potential
+  #{\ell_k := \ell_{k+1} \circ B_{\theta_k}}. Unfolding #{B_{\theta_k}} by
+  rule Def (\ref{grip-00BL}) exposes the parallel skip wire and branch
+  #{F_{\theta_k}}; because internal closing of #{B_{\theta_k}} is a decoupled
+  rule-M composition, branch matching holds automatically (\ref{grip-00BL}
+  (2)). Applying copy and add duality (rule M, \ref{grip-00B2} (3)) and rule E
+  (\ref{grip-00BK}) on #{x_{k-1}} gives}
+
+  ##{
+    \eta_{k-1}^*
+    = \nabla_{x_{k-1}} \ell_k(x_{k-1}^*)
+    = \bigl(\grip/id_X + D_{x_{k-1}^*} F_{\theta_k}\bigr)^{\dagger} \eta_k^*.
+  }
+
+  \p{Because closing order is associative by rule S-assoc (\ref{grip-00B2} (1))
+  and every intermediate closing is globally unique, iterating uniformly from
+  #{k = L} down to #{k = 1} yields the ordered operator product above, with the
+  identity highway term #{\grip/id_X} contributed at every block by the skip
+  wire.}
+}
