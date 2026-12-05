@@ -1,0 +1,94 @@
+\import{ag-macros}
+\meta{agent-authored}{true}
+\tag{ag}
+\tag{math}
+\taxon{Example}
+\title{Kummer's sixteen-nodal quartic surface}
+\date{2026-12-05}
+
+\p{For degree-#{4} surfaces in #{\PP^3_\CC}, the sharp upper bound on isolated ordinary double points is #{16}—realized by \em{Kummer's quartic surfaces}. A tetrahedral real model with all #{16} #{A_1} nodes real is cut out by
+##{(x^2 + y^2 + z^2 - 2)^2 - 5\, p\, q\, r\, s = 0,}
+where #{p = 1 - z - \sqrt{2}\, x}, #{q = 1 - z + \sqrt{2}\, x}, #{r = 1 + z + \sqrt{2}\, y}, and #{s = 1 + z - \sqrt{2}\, y} are the four faces of a regular tetrahedron. Twelve nodes sit in pairs along the six tetrahedral edges (such as #{(0, \pm 1, 1)}), and four more sit along the four vertex rays (such as #{(0, -\tfrac{\sqrt{2}}{2}, \tfrac{1}{2})}), making every node visible in #{\RR^3}.}
+
+\webonly{
+\figure{
+\shadertoy{iTime-0}\verb>>>|
+vec2 intersectBox(vec3 ro, vec3 rd, vec3 b) {
+    vec3 inv = 1.0 / rd;
+    vec3 t0 = (-b - ro) * inv;
+    vec3 t1 = ( b - ro) * inv;
+    vec3 tmin = min(t0, t1);
+    vec3 tmax = max(t0, t1);
+    return vec2(max(max(tmin.x, tmin.y), tmin.z), min(min(tmax.x, tmax.y), tmax.z));
+}
+
+float fKummer(vec3 p) {
+    vec3 q = p * 2.05;
+    float s2 = 1.41421356;
+    float P = 1.0 - q.z - s2 * q.x;
+    float Q = 1.0 - q.z + s2 * q.x;
+    float R = 1.0 + q.z + s2 * q.y;
+    float S = 1.0 + q.z - s2 * q.y;
+    float sph = dot(q, q) - 2.0;
+    return sph * sph - 5.0 * P * Q * R * S;
+}
+
+vec3 gradKummer(vec3 p) {
+    float e = 0.002;
+    return vec3(
+        fKummer(p + vec3(e,0,0)) - fKummer(p - vec3(e,0,0)),
+        fKummer(p + vec3(0,e,0)) - fKummer(p - vec3(0,e,0)),
+        fKummer(p + vec3(0,0,e)) - fKummer(p - vec3(0,0,e))
+    ) / (2.0 * e);
+}
+
+void mainImage(out vec4 fragColor, in vec2 fragCoord) {
+    vec2 uv = 2.0 * (fragCoord - 0.5 * iResolution.xy) / iResolution.y;
+    float yaw = 0.78 + 0.65 * sin(iTime * 0.46);
+    float pitch = 0.38 + 0.14 * cos(iTime * 0.34);
+    vec3 ro = vec3(3.2 * cos(pitch) * cos(yaw), 3.2 * cos(pitch) * sin(yaw), 3.2 * sin(pitch));
+    vec3 fwd = normalize(-ro);
+    vec3 right = normalize(cross(fwd, vec3(0.0, 0.0, 1.0)));
+    vec3 up = cross(right, fwd);
+    vec3 rd = normalize(fwd + 0.50 * (uv.x * right + uv.y * up));
+
+    vec2 hit = intersectBox(ro, rd, vec3(0.95));
+    if (hit.x > hit.y || hit.y < 0.0) { fragColor = vec4(0.0); return; }
+    float tStart = max(hit.x, 0.0);
+    float tEnd = hit.y;
+
+    const int N = 180;
+    float dt = (tEnd - tStart) / float(N);
+    float prevV = fKummer(ro + rd * tStart);
+    float hitT = -1.0;
+    for (int i = 1; i <= N; i++) {
+        float t1 = tStart + dt * float(i);
+        float curV = fKummer(ro + rd * t1);
+        if (prevV * curV <= 0.0) {
+            float a = t1 - dt, b = t1, fa = prevV;
+            for (int j = 0; j < 6; j++) {
+                float m = 0.5 * (a + b);
+                float fm = fKummer(ro + rd * m);
+                if (fa * fm <= 0.0) { b = m; } else { a = m; fa = fm; }
+            }
+            hitT = 0.5 * (a + b);
+            break;
+        }
+        prevV = curV;
+    }
+    if (hitT < 0.0) { fragColor = vec4(0.0); return; }
+
+    vec3 hp = ro + rd * hitT;
+    vec3 g = gradKummer(hp);
+    vec3 n = (length(g) > 1e-5) ? normalize(g) : vec3(0.0, 0.0, 1.0);
+    vec3 L = normalize(vec3(0.45, 0.55, 0.72));
+    float diff = 0.48 + 0.52 * abs(dot(n, L));
+    float rim = pow(max(0.0, 1.0 - abs(dot(n, -rd))), 2.4) * 0.18;
+    float nodeGlow = smoothstep(3.5, 0.4, length(g));
+    vec3 baseCol = mix(vec3(0.196, 0.533, 0.741), vec3(0.957, 0.427, 0.263), nodeGlow);
+    fragColor = vec4(clamp(baseCol * diff + rim, 0.0, 1.0), 1.0);
+}
+>>>
+\figcaption{Real Kummer quartic surface #{(x^2 + y^2 + z^2 - 2)^2 = 5 p q r s} highlighting its sixteen real #{A_1} nodes in orange; hover to orbit.}
+}
+}

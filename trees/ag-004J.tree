@@ -1,0 +1,35 @@
+\import{ag-macros}
+\meta{agent-authored}{true}
+\tag{ag}
+\tag{math}
+\taxon{Example}
+\title{The conic is rational: stereographic projection and Pythagorean triples}
+\date{2026-12-05}
+
+\p{Over a field #{k} of characteristic not #{2}, consider the smooth affine circle #{C = V(x^2 + y^2 - 1) \subset \AA^2_k} and fix the base point #{p_0 = (-1, 0) \in C}. Every non-vertical line #{L_t : y = t(x + 1)} through #{p_0} meets #{C} in one residual point: substituting into #{x^2 + y^2 = 1} gives #{(x + 1)\bigl((1 + t^2) x + (t^2 - 1)\bigr) = 0}, yielding mutually inverse [rational maps](ag-004H) between #{\AA^1_k} and #{C}:
+##{\phi(t) = \left(\frac{1 - t^2}{1 + t^2},\; \frac{2 t}{1 + t^2}\right), \qquad \psi(x, y) = \frac{y}{1 + x}.}}
+
+\p{Because #{\phi} is regular on #{\AA^1_k \setminus \{t^2 = -1\}} and #{\psi} is regular on #{C \setminus \{p_0\}}, the circle #{C} is birationally equivalent to #{\AA^1_k} and has function field #{k(C) \cong k(t)} (\ref{ag-004I}). Over #{k = \QQ}, setting #{t = n / m} in lowest terms recovers all rational points on the unit circle—and clearing denominators yields Euclid's parametrization of primitive Pythagorean triples #{(m^2 - n^2,\, 2 m n,\, m^2 + n^2)}.}
+
+\tikzfig{\startverb
+\definecolor{specBlue}{HTML}{3288BD}
+\definecolor{specTeal}{HTML}{66C2A5}
+\definecolor{specOrange}{HTML}{F46D43}
+\definecolor{specRed}{HTML}{D53E4F}
+\begin{tikzpicture}[>=stealth, font=\small, scale=1.12]
+  \draw[->, gray!65] (-1.55,0) -- (1.65,0) node[right, black] {$x$};
+  \draw[->, gray!65] (0,-1.40) -- (0,1.45) node[above, black] {$y$};
+  % Unit circle
+  \draw[very thick, specBlue] (0,0) circle (1.0);
+  % Line from (-1, 0) through (0, 0.5) to (3/5, 4/5)
+  \draw[thick, specTeal] (-1.25,-0.125) -- (0.95,0.975);
+  % Points
+  \fill[specRed] (-1,0) circle (2.5pt);
+  \fill[specOrange] (0,0.5) circle (2.4pt);
+  \fill[specTeal!80!black] (0.6,0.8) circle (2.5pt);
+  \node[below left, specRed, font=\scriptsize] at (-1.0,-0.06) {$p_0=(-1,0)$};
+  \node[below right, specOrange!90!black, font=\scriptsize] at (0.04,0.46) {$(0, t)$};
+  \node[above right, specTeal!75!black, font=\scriptsize] at (0.64,0.80) {$\phi(t)=\left(\tfrac{1-t^2}{1+t^2},\,\tfrac{2t}{1+t^2}\right)$};
+  \node[above, font=\footnotesize\bfseries] at (0.05,1.82) {Rational parametrization of $x^2 + y^2 = 1$};
+\end{tikzpicture}
+\stopverb}
