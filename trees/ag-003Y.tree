@@ -1,0 +1,171 @@
+\import{ag-macros}
+\meta{agent-authored}{true}
+\tag{ag}
+\tag{math}
+\taxon{Example}
+\title{The Whitney umbrella: a non-isolated singular locus}
+\date{2026-12-05}
+
+\p{Not every singular point of a surface is isolated. Over a field #{k = \bar{k}} with #{\operatorname{char}(k) \neq 2}, consider the \newvocab{Whitney umbrella}
+##{W = V(f) \subset \AA^3_k, \qquad f(x, y, z) = x^2 - y^2 z}
+(\citet{Lecture III, Example 3.31, and Example 4.57}{hauser2014blowups}). Its formal gradient is #{\nabla f = (2 x,\, -2 y z,\, -y^2)}. Setting all three partial derivatives to zero forces #{x = 0} and #{y = 0} while leaving #{z} completely free. Since #{f(0, 0, z) = 0} for every #{z \in k}, the [singular locus](ag-001V) is the entire #{z}-axis:
+##{\Sing(W) = V(x, y) \subset W,}
+a one-dimensional singular curve rather than a finite set of points. Because #{0} is not an isolated singularity, the Jacobian quotient #{\OO_{\AA^3, 0}/J_0(f)} is infinite-dimensional, so the [Milnor number](ag-001X) #{\mu_0(f)} is undefined.}
+
+\p{Translating to an arbitrary singular point #{p = (0, 0, z_0)} via #{z = z_0 + w} rewrites the equation as #{f = x^2 - z_0 y^2 - y^2 w}. The [tangent cone](ag-001W) #{C_p W} therefore jumps in character along the #{z}-axis:}
+
+\ul{
+  \li{\strong{Self-crossing seam (#{z_0 \neq 0}).} The initial form is #{x^2 - z_0 y^2 = (x - \sqrt{z_0}\, y)(x + \sqrt{z_0}\, y)}, a pair of distinct planes meeting along the #{z}-axis. Over #{\RR}, when #{z_0 > 0} two real sheets cross transversely along the #{z}-axis; when #{z_0 < 0} the two planes are complex conjugates #{x = \pm i\sqrt{|z_0|}\, y}, so only their real intersection—the one-dimensional real \em{handle} #{\{(0, 0, z) \mid z < 0\}}—survives in #{\RR^3}.}
+  \li{\strong{Pinch point (#{z_0 = 0}).} At the origin, the initial form degenerates to #{x^2}, a single double plane of multiplicity #{2} where the two crossing sheets pinch together.}
+}
+
+\tikzfig{\startverb
+\definecolor{specBlue}{HTML}{3288BD}
+\definecolor{specTeal}{HTML}{66C2A5}
+\definecolor{specOrange}{HTML}{F46D43}
+\definecolor{specRed}{HTML}{D53E4F}
+\begin{tikzpicture}[>=stealth, font=\small, scale=0.95]
+  % Left: Slice z = z0 > 0 (two real lines x = +- sqrt(z0) y)
+  \begin{scope}[shift={(0,0)}]
+    \draw[->, gray!65] (-1.2,0) -- (1.2,0) node[right, black] {$y$};
+    \draw[->, gray!65] (0,-1.05) -- (0,1.05) node[above, black] {$x$};
+    \draw[very thick, specBlue] (-0.95,-0.95) -- (0.95,0.95);
+    \draw[very thick, specTeal] (-0.95,0.95) -- (0.95,-0.95);
+    \fill[specRed] (0,0) circle (2.5pt);
+    \node[above, font=\footnotesize\bfseries] at (0,1.45) {Slice $z_0 > 0$};
+    \node[below, font=\scriptsize, align=center] at (0,-1.20) {$x = \pm\sqrt{z_0}\,y$\\(two real sheets cross)};
+  \end{scope}
+
+  % Middle: Pinch point z0 = 0 (double line x^2 = 0)
+  \begin{scope}[shift={(4.1,0)}]
+    \draw[->, gray!65] (-1.2,0) -- (1.2,0) node[right, black] {$y$};
+    \draw[->, gray!65] (0,-1.05) -- (0,1.05) node[above, black] {$x$};
+    \draw[line width=2.2pt, specBlue] (-1.0,0) -- (1.0,0);
+    \fill[specRed] (0,0) circle (2.7pt);
+    \node[above, font=\footnotesize\bfseries] at (0,1.45) {Pinch point $z_0 = 0$};
+    \node[below, font=\scriptsize, align=center] at (0,-1.20) {Initial form $x^2 = 0$\\(double plane)};
+  \end{scope}
+
+  % Right: Slice z0 < 0 (isolated real point -> real handle)
+  \begin{scope}[shift={(8.2,0)}]
+    \draw[->, gray!65] (-1.2,0) -- (1.2,0) node[right, black] {$y$};
+    \draw[->, gray!65] (0,-1.05) -- (0,1.05) node[above, black] {$x$};
+    \fill[specOrange] (0,0) circle (2.8pt);
+    \node[above, font=\footnotesize\bfseries] at (0,1.45) {Slice $z_0 < 0$};
+    \node[below, font=\scriptsize, align=center] at (0,-1.20) {$x^2 + |z_0|y^2 = 0$\\(real handle only)};
+  \end{scope}
+\end{tikzpicture}
+\stopverb}
+
+\webonly{
+\figure{
+\shadertoy{iTime-0}\verb>>>|
+vec2 intersectBox(vec3 ro, vec3 rd, vec3 b) {
+    vec3 inv = 1.0 / rd;
+    vec3 t0 = (-b - ro) * inv;
+    vec3 t1 = ( b - ro) * inv;
+    vec3 tmin = min(t0, t1);
+    vec3 tmax = max(t0, t1);
+    return vec2(max(max(tmin.x, tmin.y), tmin.z), min(min(tmax.x, tmax.y), tmax.z));
+}
+
+float fUmbrella(vec3 p) {
+    // x^2 - y^2 * z = 0 with z along vertical axis
+    return p.x * p.x - p.y * p.y * p.z;
+}
+
+vec3 gradUmbrella(vec3 p) {
+    return vec3(2.0 * p.x, -2.0 * p.y * p.z, -p.y * p.y);
+}
+
+float intersectAxis(vec3 ro, vec3 rd, float r, float tMin, float tMax) {
+    float a = dot(rd.xy, rd.xy);
+    if (a < 1e-7) return -1.0;
+    float b = dot(ro.xy, rd.xy);
+    float c = dot(ro.xy, ro.xy) - r * r;
+    float disc = b * b - a * c;
+    if (disc < 0.0) return -1.0;
+    float sq = sqrt(disc);
+    float t0 = (-b - sq) / a;
+    if (t0 >= tMin && t0 <= tMax) return t0;
+    float t1 = (-b + sq) / a;
+    if (t1 >= tMin && t1 <= tMax) return t1;
+    return -1.0;
+}
+
+void mainImage(out vec4 fragColor, in vec2 fragCoord) {
+    vec2 uv = 2.0 * (fragCoord - 0.5 * iResolution.xy) / iResolution.y;
+    float yaw = 0.72 + 0.65 * sin(iTime * 0.55);
+    float pitch = 0.34 + 0.10 * cos(iTime * 0.40);
+    vec3 ro = vec3(3.3 * cos(pitch) * cos(yaw), 3.3 * cos(pitch) * sin(yaw), 3.3 * sin(pitch));
+    vec3 fwd = normalize(-ro);
+    vec3 right = normalize(cross(fwd, vec3(0.0, 0.0, 1.0)));
+    vec3 up = cross(right, fwd);
+    vec3 rd = normalize(fwd + 0.52 * (uv.x * right + uv.y * up));
+
+    vec3 box = vec3(0.92, 0.92, 0.88);
+    vec2 hit = intersectBox(ro, rd, box);
+    if (hit.x > hit.y || hit.y < 0.0) { fragColor = vec4(0.0); return; }
+    float tStart = max(hit.x, 0.0);
+    float tEnd = hit.y;
+
+    float axisT = intersectAxis(ro, rd, 0.028, tStart, tEnd);
+
+    const int N = 160;
+    float dt = (tEnd - tStart) / float(N);
+    float prevV = fUmbrella(ro + rd * tStart);
+    float surfT = -1.0;
+    for (int i = 1; i <= N; i++) {
+        float t1 = tStart + dt * float(i);
+        vec3 p1 = ro + rd * t1;
+        float curV = fUmbrella(p1);
+        if (prevV * curV <= 0.0 && p1.z >= -0.02) {
+            float a = t1 - dt, b = t1, fa = prevV;
+            for (int j = 0; j < 6; j++) {
+                float m = 0.5 * (a + b);
+                float fm = fUmbrella(ro + rd * m);
+                if (fa * fm <= 0.0) { b = m; } else { a = m; fa = fm; }
+            }
+            float cand = 0.5 * (a + b);
+            if ((ro + rd * cand).z >= -0.01) {
+                surfT = cand;
+                break;
+            }
+        }
+        prevV = curV;
+    }
+
+    bool isAxis = false;
+    float bestT = surfT;
+    if (axisT > 0.0 && (bestT < 0.0 || axisT < bestT)) {
+        bestT = axisT;
+        isAxis = true;
+    }
+    if (bestT < 0.0) { fragColor = vec4(0.0); return; }
+
+    vec3 hp = ro + rd * bestT;
+    vec3 L = normalize(vec3(0.45, 0.55, 0.72));
+    vec3 n;
+    vec3 baseCol;
+    if (isAxis) {
+        n = normalize(vec3(hp.xy, 0.0));
+        float isPinch = smoothstep(0.08, 0.01, abs(hp.z));
+        vec3 seamCol = (hp.z >= 0.0) ? vec3(0.835, 0.243, 0.310) : vec3(0.957, 0.427, 0.263);
+        baseCol = mix(seamCol, vec3(1.0, 0.85, 0.25), isPinch);
+    } else {
+        vec3 g = gradUmbrella(hp);
+        n = (length(g) > 1e-5) ? normalize(g) : vec3(1.0, 0.0, 0.0);
+        // Color the two crossing sheets x = +y sqrt(z) and x = -y sqrt(z) in subtle blue/teal
+        float sheet = smoothstep(-0.08, 0.08, hp.x * hp.y);
+        baseCol = mix(vec3(0.196, 0.533, 0.741), vec3(0.320, 0.690, 0.610), sheet);
+        float nearSeam = smoothstep(0.09, 0.015, length(hp.xy));
+        baseCol = mix(baseCol, vec3(0.835, 0.243, 0.310), nearSeam * 0.75);
+    }
+    float diff = 0.52 + 0.48 * abs(dot(n, L));
+    float rim = pow(max(0.0, 1.0 - abs(dot(n, -rd))), 2.4) * 0.16;
+    fragColor = vec4(clamp(baseCol * diff + rim, 0.0, 1.0), 1.0);
+}
+>>>
+\figcaption{Real locus of the Whitney umbrella #{x^2 = y^2 z} in #{\RR^3}: two sheets (blue/teal) cross along the red singular seam #{z > 0}, pinch together at the golden origin #{(0, 0, 0)}, and leave the isolated one-dimensional real handle (orange) along #{z < 0}; hover to orbit.}
+}
+}

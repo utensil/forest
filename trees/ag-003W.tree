@@ -1,0 +1,53 @@
+\import{ag-macros}
+\meta{agent-authored}{true}
+\tag{ag}
+\tag{math}
+\taxon{Example}
+\title{Surface singularities #{A_n} and the #{A_1} quadric cone}
+\date{2026-12-05}
+
+\p{For each integer #{n \ge 1}, let #{k = \bar{k}} with #{\operatorname{char}(k) \neq 2} and #{\operatorname{char}(k) \nmid (n + 1)}, and consider the hypersurface
+##{X_n = V(f_n) \subset \AA^3_k, \qquad f_n(x, y, z) = x^2 + y^2 - z^{n + 1}.}
+Its formal partial derivatives are #{\partial_x f_n = 2 x}, #{\partial_y f_n = 2 y}, and #{\partial_z f_n = -(n + 1) z^n}. These vanish simultaneously only at the origin #{0 = (0, 0, 0)}, so #{X_n} has a unique isolated [singular point](ag-001V) at #{0}, known as the \em{#{A_n} surface singularity}.}
+
+\p{Over #{k = \CC}, the [Jacobian ideal](ag-001X) in #{\OO_{\AA^3, 0}} is #{J_0(f_n) = (x, y, z^n)}, so #{\OO_{\AA^3, 0}/J_0(f_n) \cong \CC[z]/(z^n)} has [Milnor number](ag-001X) #{\mu_0(f_n) = n}. Because #{f_n} is weighted homogeneous with positive weights #{(n + 1,\, n + 1,\, 2)} and weighted degree #{2(n + 1)}, \ref{ag-002O} gives #{\tau_0(f_n) = \mu_0(f_n) = n}.}
+
+\p{The base case #{n = 1} is the \em{#{A_1} quadric cone} #{X_1 = V(x^2 + y^2 - z^2) \subset \AA^3_k} (equivalently #{V(u v - z^2)} after setting #{u = x + iy}, #{v = x - iy}). It has multiplicity #{m_0(X_1) = 2} and coincides with its own [tangent cone](ag-001W) #{C_0 X_1 = X_1}; its real slices #{z = c \neq 0} are circles of radius #{|c|} shrinking to the pinch at #{z = 0}, while the vertical section #{y = 0} is the pair of lines #{x = \pm z}. The #{A_1} cone serves as a recurring test case throughout this suite: blowing up its vertex resolves the singularity, deforming #{x^2 + y^2 - z^2 = t} smooths it into a family of hyperboloids, and its Weil divisor class group is #{\ZZ / 2\ZZ}.}
+
+\tikzfig{\startverb
+\definecolor{specBlue}{HTML}{3288BD}
+\definecolor{specTeal}{HTML}{66C2A5}
+\definecolor{specRed}{HTML}{D53E4F}
+\begin{tikzpicture}[>=stealth, font=\small, scale=0.98]
+  % Left: Vertical slice y = 0 -> x^2 = z^2 (two crossing lines)
+  \begin{scope}[shift={(0,0)}]
+    \draw[->, gray!65] (-1.45,0) -- (1.45,0) node[right, black] {$x$};
+    \draw[->, gray!65] (0,-1.25) -- (0,1.25) node[above, black] {$z$};
+    \draw[very thick, specBlue] (-1.05,-1.05) -- (1.05,1.05);
+    \draw[very thick, specBlue] (-1.05,1.05) -- (1.05,-1.05);
+    \fill[specRed] (0,0) circle (2.6pt);
+    \draw[thin, specRed] (0.06,0.02) -- (0.72,0.22);
+    \node[right, specRed, font=\scriptsize] at (0.72,0.22) {$A_1$ vertex};
+    \node[above, font=\footnotesize\bfseries] at (0,1.72) {Vertical slice $y = 0$};
+    \node[below, font=\scriptsize, align=center] at (0,-1.40) {$x^2 - z^2 = 0$: two lines};
+  \end{scope}
+
+  % Right: 3D schematic of real cone x^2 + y^2 = z^2 with horizontal slices z = c
+  \begin{scope}[shift={(5.4,0)}]
+    \draw[->, gray!65] (0,-1.25) -- (0,1.32) node[above, black] {$z$};
+    % Upper cone
+    \draw[very thick, specBlue] (0,0) -- (-0.95,1.05) (0,0) -- (0.95,1.05);
+    \draw[thick, specTeal] (0,1.05) ellipse (0.95 and 0.24);
+    \draw[thick, specTeal!80, dashed] (0,0.55) ellipse (0.50 and 0.13);
+    % Lower cone
+    \draw[very thick, specBlue] (0,0) -- (-0.95,-1.05) (0,0) -- (0.95,-1.05);
+    \draw[thick, specTeal] (0,-1.05) ellipse (0.95 and 0.24);
+    \draw[thick, specTeal!80, dashed] (0,-0.55) ellipse (0.50 and 0.13);
+    \fill[specRed] (0,0) circle (2.6pt);
+    \node[right, specTeal!75!black, font=\scriptsize] at (1.02,1.05) {$z = c > 0$};
+    \node[right, specTeal!75!black, font=\scriptsize] at (1.02,-1.05) {$z = -c < 0$};
+    \node[above, font=\footnotesize\bfseries] at (0,1.72) {Quadric cone $x^2 + y^2 = z^2$};
+    \node[below, font=\scriptsize, align=center] at (0,-1.40) {$\mu_0 = \tau_0 = 1,\; m_0 = 2$};
+  \end{scope}
+\end{tikzpicture}
+\stopverb}
