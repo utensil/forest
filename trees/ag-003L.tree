@@ -1,0 +1,62 @@
+\import{ag-macros}
+\meta{agent-authored}{true}
+\tag{ag}
+\tag{math}
+\taxon{Example}
+\title{Why Bézout's theorem needs all four hypotheses}
+\date{2026-12-05}
+
+\p{Dropping any single hypothesis from \ref{ag-003K} breaks the equality #{\sum_p I_p(F, G) = d e}:}
+
+\ol{
+  \li{\strong{Projective plane required.} In #{\AA^2_\CC}, the parallel lines #{y = 0} and #{y = 1} have degrees #{1} and #{1} yet zero affine intersections; their missing crossing sits at #{[1 : 0 : 0]} on the line at infinity.}
+  \li{\strong{Algebraically closed field required.} Over #{\RR}, the projective circle #{X^2 + Y^2 - Z^2 = 0} (#{d = 2}) and the line #{Y - 2Z = 0} (#{e = 1}) have zero real intersections; over #{\CC} they meet at #{[\pm i\sqrt{3} : 2 : 1]}.}
+  \li{\strong{Multiplicities required.} The parabola #{YZ - X^2 = 0} (#{d = 2}) and its tangent line #{Y = 0} (#{e = 1}) share only one set-theoretic point #{[0 : 0 : 1]}, where #{I_{[0:0:1]} = 2} restores #{2 = 2 \cdot 1}.}
+  \li{\strong{No common component required.} The reducible conics #{X(Y - Z) = 0} and #{X(Y + Z) = 0} share the entire line #{V_+(X)}, producing infinitely many intersection points rather than #{2 \cdot 2 = 4}.}
+}
+
+\tikzfig{\startverb
+\definecolor{specBlue}{HTML}{3288BD}
+\definecolor{specTeal}{HTML}{66C2A5}
+\definecolor{specOrange}{HTML}{F46D43}
+\definecolor{specRed}{HTML}{D53E4F}
+\begin{tikzpicture}[>=stealth, font=\small, scale=0.92]
+  % (1) Top-left: Affine only (parallel lines)
+  \begin{scope}[shift={(0,2.85)}]
+    \draw[rounded corners=3pt, gray!40] (-1.90,-1.35) rectangle (1.90,1.25);
+    \draw[very thick, specBlue] (-1.35,0.32) -- (1.35,0.32);
+    \draw[very thick, specTeal] (-1.35,-0.22) -- (1.35,-0.22);
+    \node[above, font=\scriptsize\bfseries] at (0,0.82) {(1) Affine only};
+    \node[below, font=\scriptsize, align=center] at (0,-0.46) {Parallel lines: $0 < 1 \cdot 1$\\(meet at $[1:0:0]$)};
+  \end{scope}
+
+  % (2) Top-right: Non-closed field R
+  \begin{scope}[shift={(4.50,2.85)}]
+    \draw[rounded corners=3pt, gray!40] (-1.90,-1.35) rectangle (1.90,1.25);
+    \draw[very thick, specBlue] (0,-0.08) circle (0.45);
+    \draw[very thick, specOrange] (-1.35,0.58) -- (1.35,0.58);
+    \node[above, font=\scriptsize\bfseries] at (0,0.82) {(2) $k = \mathbb{R}$ not closed};
+    \node[below, font=\scriptsize, align=center] at (0,-0.58) {Circle $\cap$ line: $0$ real\\($2$ complex points)};
+  \end{scope}
+
+  % (3) Bottom-left: No multiplicity
+  \begin{scope}[shift={(0,-0.15)}]
+    \draw[rounded corners=3pt, gray!40] (-1.90,-1.35) rectangle (1.90,1.25);
+    \draw[very thick, specBlue, domain=-0.88:0.88, samples=40] plot (\x, {0.85*\x*\x - 0.15});
+    \draw[very thick, specRed] (-1.35,-0.15) -- (1.35,-0.15);
+    \fill[specRed] (0,-0.15) circle (2.5pt);
+    \node[above, font=\scriptsize\bfseries] at (0,0.82) {(3) Ignoring multiplicity};
+    \node[below, font=\scriptsize, align=center] at (0,-0.46) {Tangency: $1$ set point,\\but $I_0 = 2 = 2 \cdot 1$};
+  \end{scope}
+
+  % (4) Bottom-right: Common component (X(Y-Z)=0 and X(Y+Z)=0 on Z=1: y=+-1 crossing x=0)
+  \begin{scope}[shift={(4.50,-0.15)}]
+    \draw[rounded corners=3pt, gray!40] (-1.90,-1.35) rectangle (1.90,1.25);
+    \draw[very thick, specBlue] (-1.10,0.40) -- (1.10,0.40);
+    \draw[very thick, specTeal] (-1.10,-0.14) -- (1.10,-0.14);
+    \draw[line width=2.2pt, specRed] (0,-0.38) -- (0,0.65);
+    \node[above, font=\scriptsize\bfseries] at (0,0.82) {(4) Common component};
+    \node[below, font=\scriptsize, align=center] at (0,-0.46) {Shared line $V_+(X)$:\\$\infty$ points instead of $4$};
+  \end{scope}
+\end{tikzpicture}
+\stopverb}
