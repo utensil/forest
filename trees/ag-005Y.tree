@@ -1,0 +1,28 @@
+\import{ag-macros}
+\meta{agent-authored}{true}
+\tag{ag}
+\tag{math}
+\taxon{Proposition}
+\title{Kähler differentials of a finitely presented algebra}
+\date{2026-12-05}
+
+\p{Let #{A} be a commutative ring and let #{B = A[x_1, \dots, x_n] / (f_1, \dots, f_m)} be a finitely presented #{A}-algebra. Then the \vocabk{module of Kähler differentials}{ag-005X} #{\Omega_{B/A}} admits the explicit finite presentation (\citet{Section 10.131}{stacks2017stacks}, [Tag 00RM](https://stacks.math.columbia.edu/tag/00RM); \citet{Chapter 21, Section 21.2}{vakil2024rising})
+##{\Omega_{B/A} \;\cong\; \left(\bigoplus_{j = 1}^n B\, d x_j\right) \;/\; \left(\sum_{j = 1}^n \frac{\partial f_i}{\partial x_j}\, d x_j \;\middle|\; i = 1, \dots, m\right).}
+In particular, the presentation matrix of #{\Omega_{B/A}} as a #{B}-module is the exact Jacobian matrix #{(\partial f_i / \partial x_j)_{1 \le i \le m,\, 1 \le j \le n}} evaluated in #{B}.}
+
+\proof{
+\p{Let #{Q} denote the right-hand quotient #{B}-module, with basis classes #{\overline{d x_j}} (#{j = 1, \dots, n}). We verify that #{Q} satisfies the universal property of \ref{ag-005X} for #{A}-derivations out of #{B}.}
+
+\p{First, for any polynomial #{g \in A[x_1, \dots, x_n]}, define the map #{\delta : A[x_1, \dots, x_n] \to Q} by
+##{\delta(g) = \sum_{j = 1}^n \overline{\left(\frac{\partial g}{\partial x_j}\right)}\, \overline{d x_j} \in Q.}
+By linearity and the product rule for formal partial derivatives, #{\delta} is an #{A}-derivation. For every element #{h = \sum_{i = 1}^m p_i f_i} of the ideal #{I = (f_1, \dots, f_m)}, the Leibniz rule gives
+##{\delta(h) = \sum_{i = 1}^m \bar{p}_i\, \delta(f_i) + \sum_{i = 1}^m \bar{f}_i\, \delta(p_i) = 0 \qquad \text{in } Q,}
+because #{\bar{f}_i = 0} in #{B} and #{\delta(f_i) = 0} in #{Q}. Hence #{\delta} descends to an #{A}-derivation #{\bar{\delta} : B \to Q}.}
+
+\p{Now let #{M} be any #{B}-module and let #{D : B \to M} be an #{A}-derivation. Precomposing with the quotient map #{\pi : A[x_1, \dots, x_n] \to B} gives an #{A}-derivation #{\widetilde{D} = D \circ \pi} on #{A[x_1, \dots, x_n]}. Repeated application of the Leibniz rule shows that for every polynomial #{g},
+##{\widetilde{D}(g) = \sum_{j = 1}^n \frac{\partial g}{\partial x_j}\, \widetilde{D}(x_j) \qquad \text{in } M.}}
+
+\p{Because #{f_i \in \ker(\pi)}, applying this identity to each generator #{f_i} gives
+##{\sum_{j = 1}^n \frac{\partial f_i}{\partial x_j}\, D(\bar{x}_j) = \widetilde{D}(f_i) = 0 \qquad (i = 1, \dots, m).}
+Therefore the #{B}-linear map #{\bigoplus_{j = 1}^n B\, d x_j \to M} sending #{d x_j \mapsto D(\bar{x}_j)} kills every defining relation of #{Q} and descends to a unique #{B}-linear map #{\varphi : Q \to M} satisfying #{\varphi \circ \bar{\delta} = D}. By uniqueness of representing objects, #{\Omega_{B/A} \cong Q}.}
+}
