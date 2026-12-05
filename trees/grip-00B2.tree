@@ -3,13 +3,14 @@
 \tag{math}
 \tag{grip}
 \taxon{Proposition}
-\title{Derived rules of stationary closing: associativity, envelope, and map composition}
-\date{2026-12-04}
+\title{Derived rules of stationary closing: associativity, map composition, and copy and add duality}
+\date{2026-12-05}
 
 \p{\strong{Setting:} Real Hilbert spaces (smooth band) or finite free modules
 over a commutative unital ring #{k} with #{1_k \neq 0} (polynomial and formal
-power-series bands). Every rule below derives from \ref{grip-00AZ} with running
-scalar #{1}.}
+power-series bands). This proposition proves the composition family drawn in
+\ref{grip-00BF} (every rule derives from \ref{grip-00AZ} with running scalar
+#{1}); the envelope readout rule E stands in \ref{grip-00BK}.}
 
 \ol{
   \li{\strong{Rule S-assoc (order of closing).} Let #{A} be a #{C^2}
@@ -22,6 +23,7 @@ scalar #{1}.}
   whose #{V_2}-Hessian at #{(u_0, v_{2,0})} is the invertible Schur complement}
   ##{
     \partial^2_{V_2} A_1^*
+    = \bigl(\partial^2_{V_1 \oplus V_2} A\bigr) / \bigl(\partial^2_{V_1} A\bigr)
     = \partial^2_{V_2} A
       - (\partial_{V_2 V_1} A)\,(\partial^2_{V_1} A)^{-1}\,(\partial_{V_1 V_2} A),
   }
@@ -31,14 +33,7 @@ scalar #{1}.}
   #{\partial_{V_1 \oplus V_2} A(0) = 0} when #{\partial^2_{V_1} A(0)} and
   #{\partial^2_{V_1 \oplus V_2} A(0)} are invertible over #{k}.}
 
-  \li{\strong{Rule E (envelope theorem).} For any
-  \vocabk{stationary closing}{grip-00AX} #{A^*(u) := A(u, v^*(u))} produced in
-  \ref{grip-00AZ},}
-  ##{
-    D_u A^*(u) = \partial_u A\bigl(u, v^*(u)\bigr).
-  }
-
-  \li{\strong{Rule M (maps behave as maps).} Let #{f : \Omega_X \to Y} and
+  \li{\strong{Rule M (map-box composition).} Let #{f : \Omega_X \to Y} and
   #{g : \Omega_Y \to Z} with #{f(\Omega_X) \subseteq \Omega_Y} be #{C^1} maps
   on open sets of real Hilbert spaces (or polynomial maps of finite free
   #{k}-modules). Closing #{(Y, Y^*)} in the sum of
@@ -58,57 +53,52 @@ scalar #{1}.}
   #{A^* = A_{g \circ f}} (via \ref{grip-00AZ} (2) in the polynomial band or
   when #{g} is #{C^2}, and by direct substitution when #{g} is #{C^1}). When
   #{g} is #{C^2} (or polynomial on finite free #{Y}), with
-  #{P := \partial^2_y \langle \zeta, g(y) \rangle : Y \to Y^*}, the joint
+  #{P_g := \partial^2_y \langle \zeta, g(y) \rangle : Y \to Y^*}, the joint
   #{(y, \eta)}-Hessian and its inverse are}
   ##{
-    H_{(y, \eta)}
-    = \begin{pmatrix} P & -\grip/id_{Y^*} \\ -\grip/id_Y & 0 \end{pmatrix},
+    \partial^2_{(y, \eta)} A
+    = \begin{pmatrix} P_g & -\grip/id_{Y^*} \\ -\grip/id_Y & 0 \end{pmatrix},
     \qquad
-    H_{(y, \eta)}^{-1}
-    = \begin{pmatrix} 0 & -\grip/id_Y \\ -\grip/id_{Y^*} & -P \end{pmatrix},
+    \bigl(\partial^2_{(y, \eta)} A\bigr)^{-1}
+    = \begin{pmatrix} 0 & -\grip/id_Y \\ -\grip/id_{Y^*} & -P_g \end{pmatrix},
   }
-  \p{with #{\det H_{(y, \eta)} = (-1)^n \in k^{\times}} for
-  #{n = \operatorname{rank}_k Y}. Moreover, \vocabk{copy spiders}{grip-000Y}
-  slide past map boxes (\citek{fox1976coalgebras}), sharing #{x} across two map
-  boxes #{f_1, f_2} sums their dual pullbacks (an
-  \vocabk{add spider}{grip-000Y} on #{X^*}), and adding two outputs copies the
-  dual multiplier #{\zeta \in Y^*} to both summands.}
+  \p{with #{\det \partial^2_{(y, \eta)} A = (-1)^n \in k^{\times}} for
+  #{n = \operatorname{rank}_k Y}.}
+
+  \li{\strong{Copy and add duality.} In the same setting,
+  \vocabk{copy spiders}{grip-000Y} slide past map boxes
+  (\citek{fox1976coalgebras}); sharing an input #{x} across two map boxes
+  #{f_1, f_2} sums their dual pullbacks (an \vocabk{add spider}{grip-000Y} on
+  #{X^*}); and adding two outputs #{y_1 + y_2 = y} through an addition map box
+  copies the dual multiplier #{\zeta \in Y^*} to both summands, collapsing the
+  copied-input parallel sum of #{f_1} and #{f_2} to the single map box
+  #{A_{f_1 + f_2}}.}
 }
 
 \proof{
-  \p{For (1), block-triangular factorization of the full Hessian #{H} at #{p_0}
-  gives}
+  \p{For (1), let #{B_{ij} := \partial_{V_i V_j} A(p_0)} denote the blocks of
+  the full interior Hessian #{\partial^2_{V_1 \oplus V_2} A(p_0)}.
+  Block-triangular factorization gives}
 
   ##{
-    \begin{pmatrix} \grip/id & 0 \\ -H_{21} H_{11}^{-1} & \grip/id \end{pmatrix}
-    H
-    \begin{pmatrix} \grip/id & -H_{11}^{-1} H_{12} \\ 0 & \grip/id \end{pmatrix}
-    = \begin{pmatrix} H_{11} & 0 \\ 0 & S_{22} \end{pmatrix},
+    \begin{pmatrix} \grip/id & 0 \\ -B_{21} B_{11}^{-1} & \grip/id \end{pmatrix}
+    \begin{pmatrix} B_{11} & B_{12} \\ B_{21} & B_{22} \end{pmatrix}
+    \begin{pmatrix} \grip/id & -B_{11}^{-1} B_{12} \\ 0 & \grip/id \end{pmatrix}
+    = \begin{pmatrix} B_{11} & 0 \\ 0 & B_{22} - B_{21} B_{11}^{-1} B_{12} \end{pmatrix}.
   }
 
-  \p{with #{S_{22} = H_{22} - H_{21} H_{11}^{-1} H_{12}}. Because #{H} and
-  #{H_{11}} are invertible, #{S_{22} : V_2 \to V_2^*} is invertible.}
+  \p{Because #{\partial^2_{V_1 \oplus V_2} A(p_0)} and #{B_{11}} are
+  invertible, the Schur complement
+  #{(\partial^2_{V_1 \oplus V_2} A)/(\partial^2_{V_1} A) = B_{22} - B_{21} B_{11}^{-1} B_{12} : V_2 \to V_2^*}
+  is invertible. Applying \ref{grip-00AZ} (1) with external wire
+  #{U \oplus V_2} closes #{V_1} to a local #{C^2} action #{A_1^*(u, v_2)} whose
+  #{V_2}-differential vanishes at #{(u_0, v_{2,0})} with #{V_2}-Hessian equal
+  to that Schur complement. Closing #{V_2} next yields #{v_2^*(u)}; the pair
+  #{(v_1^*(u, v_2^*(u)), v_2^*(u))} solves #{\partial_{V_1 \oplus V_2} A = 0}
+  near #{p_0} and agrees with joint closing by uniqueness in \ref{grip-00AZ}
+  (1). The same factorization and \ref{grip-00AZ} (3) prove the formal case.}
 
-  \p{Applying \ref{grip-00AZ} (1) with external wire #{U \oplus V_2} closes
-  #{V_1} to a local #{C^2} action #{A_1^*(u, v_2)} whose #{V_2}-differential
-  vanishes at #{(u_0, v_{2,0})} with #{V_2}-Hessian #{S_{22}}. Closing #{V_2}
-  next yields #{v_2^*(u)}; #{(v_1^*(u, v_2^*(u)), v_2^*(u))} solves
-  #{\partial_{V_1 \oplus V_2} A = 0} near #{p_0} and agrees with joint closing
-  by uniqueness in \ref{grip-00AZ} (1). The same factorization and \ref{grip-00AZ}
-  (3) prove the formal case.}
-
-  \p{For (2), differentiating #{A^*(u) = A(u, v^*(u))} gives}
-
-  ##{
-    D_u A^*(u)
-    = \partial_u A\bigl(u, v^*(u)\bigr)
-      + \partial_V A\bigl(u, v^*(u)\bigr) \circ D_u v^*(u)
-    = \partial_u A\bigl(u, v^*(u)\bigr),
-  }
-
-  \p{since #{\partial_V A(u, v^*(u)) = 0} identically.}
-
-  \p{For (3), the partial differentials of #{A(x, z, \zeta; y, \eta)} are}
+  \p{For (2), the partial differentials of #{A(x, z, \zeta; y, \eta)} are}
 
   ##{
     \partial_\eta A = f(x) - y,
@@ -120,15 +110,14 @@ scalar #{1}.}
   #{\partial_y A = 0} forces #{\eta^* = (D_{f(x)} g)^* \zeta}. When #{f, g} are
   polynomial or #{g \in C^2}, \ref{grip-00AZ} (2) applies directly; when #{g}
   is only #{C^1}, direct substitution still gives #{A_{g \circ f}} since
-  #{\langle \eta^*, f(x) - y^* \rangle = 0}.}
+  #{\langle \eta^*, f(x) - y^* \rangle = 0}. Direct block multiplication gives
+  #{(\partial^2_{(y, \eta)} A) (\partial^2_{(y, \eta)} A)^{-1} = \grip/id}.
+  Swapping the bottom #{n} rows past the top #{n} rows multiplies the
+  determinant by #{(-1)^{n^2} = (-1)^n} and leaves diagonal blocks
+  #{-\grip/id_Y} and #{-\grip/id_{Y^*}}, giving
+  #{\det \partial^2_{(y, \eta)} A = (-1)^n}.}
 
-  \p{Direct block multiplication gives
-  #{H_{(y, \eta)} H_{(y, \eta)}^{-1} = \grip/id}. Swapping the bottom #{n} rows
-  past the top #{n} rows multiplies the determinant by #{(-1)^{n^2} = (-1)^n}
-  and leaves diagonal blocks #{-\grip/id_Y} and #{-\grip/id_{Y^*}}, giving
-  #{\det H_{(y, \eta)} = (-1)^n}.}
-
-  \p{Copying the output of #{f} closes #{(y, \eta_0)} in}
+  \p{For (3), copying the output of #{f} closes #{(y, \eta_0)} in}
 
   ##{
     \langle \eta_0, f(x) - y \rangle
@@ -143,8 +132,8 @@ scalar #{1}.}
     = (D_x f_1)^* \eta_1 + (D_x f_2)^* \eta_2,
   }
 
-  \p{giving the #{x}-differential by rule E (or upstream multiplier on closing).
-  For output addition, closing #{(y_1, y_2, \eta_1, \eta_2)} in}
+  \p{giving the summed #{x}-differential under rule E (\ref{grip-00BK}). For
+  output addition, closing #{(y_1, y_2, \eta_1, \eta_2)} in}
 
   ##{
     A_{f_1}(x_1, y_1, \eta_1)
@@ -152,7 +141,9 @@ scalar #{1}.}
     + \langle \zeta,\, y_1 + y_2 - y \rangle
   }
 
-  \p{leaves #{(y, \zeta)} open with #{y_i^* = f_i(x_i)} and
-  #{\eta_1^* = \eta_2^* = \zeta} (\citek{cockett2020reverse},
-  \citek{cruttwell2022categorical}).}
+  \p{solves globally and uniquely to #{y_i^* = f_i(x_i)} and
+  #{\eta_1^* = \eta_2^* = \zeta}, leaving #{(y, \zeta)} open with action
+  #{\langle \zeta, f_1(x_1) + f_2(x_2) - y \rangle}; identifying #{x_1 = x_2 = x}
+  through a copy spider yields #{A_{f_1 + f_2}(x, y, \zeta)}
+  (\citek{cockett2020reverse}, \citek{cruttwell2022categorical}).}
 }

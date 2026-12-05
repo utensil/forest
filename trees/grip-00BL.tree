@@ -1,0 +1,125 @@
+\import{grip-macros}
+\meta{agent-authored}{true}
+\tag{math}
+\tag{grip}
+\taxon{Proposition}
+\title{Congruence of Circuits and unfolding of named boxes}
+\date{2026-12-05}
+
+\p{\strong{Setting:} Ring-level polynomial band, formal power-series band, or
+real Hilbert smooth band (\ref{grip-00AX}). This proposition establishes the
+soundness of rule Def (folding and unfolding named composite boxes,
+\ref{grip-00BH}) and states the exact conditions under which a result proved
+at the box level survives unfolding.}
+
+\p{Let #{B} be a named box on boundary wire space #{W} introduced by a single
+definition frame #{D_B}: a Circuits diagram on #{W \oplus I} whose internal
+wires #{I} are all capped, with guarded stationary closing
+#{A_B(w) := A_{D_B}(w, i^*(w))} over #{I} and running scalar #{s_B} (equal to
+#{1} in the extended band, or the determinant prefactor of rules C2 and C4 in
+the quadratic band). Then:}
+
+\ol{
+  \li{\strong{Congruence of Circuits.} Every Circuits construction
+  (parallel juxtaposition, copy and add spiders, and guarded stationary closing
+  of further wires) depends on a subdiagram only through its boundary wire
+  space #{W}, its action #{A(w)} (as a polynomial, formal series, or local
+  #{C^2}/#{C^1} function), and its running scalar #{s}. Consequently, two
+  subdiagrams with the same boundary space, action, and running scalar may be
+  exchanged inside any halo in any surrounding Circuits diagram.}
+
+  \li{\strong{Soundness of rule Def (fold and unfold).} Inside any Circuits
+  diagram with surrounding action #{A_0(u, w)} and running scalar
+  #{s_0} (where #{W} may be open or coupled to context wires #{C}
+  that are subsequently closed), replacing #{B} by its capped definition frame
+  #{D_B} (unfold) or replacing #{D_B} by #{B} (fold) preserves the denotation
+  and running scalar:}
+  ##{
+    \bigl(A_0 + A_B,\; s_0 s_B\bigr)
+    = \bigl((A_0 + A_{D_B})^*_I,\; s_0 s_B\bigr).
+  }
+  \p{When a context wire #{C} is closed after unfolding #{B}, closing #{I} and
+  #{C} jointly agrees with closing #{C} on the folded box #{B} by rule S-assoc
+  (\ref{grip-00B2} (1)). Given invertible internal Hessian
+  #{\partial^2_{II} A_{D_B}}, the total Hessian guard on #{I \oplus C} holds if
+  and only if the box-level Hessian guard on #{C} holds (by the block-triangular
+  Schur factorization of \ref{grip-00B2} (1), reducing to the Schur determinant
+  identity in finite rank). \strong{Branch matching (smooth band):} because
+  rule S in the smooth band is local around a chosen nondegenerate stationary
+  branch #{i^*(w)}, the unfolded diagram agrees with #{B} at joint stationary
+  points #{(w^*, i^*)} satisfying #{i^* = i^*(w^*)} on the branch defining
+  #{A_B}. Branch matching holds automatically in the formal power-series band
+  (within the maximal ideal #{(u)}), for linear, quadratic, and decoupled
+  algebraic closings (quadratic precision boxes with invertible #{C}, pair
+  closing, and rule M, \ref{grip-00B2} (2), where the stationary solution is
+  unique under every substitution), and locally near the base point in the
+  smooth band by the implicit function theorem; otherwise (including for
+  higher-degree polynomial actions with multiple roots upon specialization) it
+  is a stated hypothesis.}
+
+  \li{\strong{Survival of box-level results under unfolding.} Suppose a
+  top-level theorem is proved for an opaque box #{B} using only stated
+  hypotheses #{H(B)} (boundary wire types, regularity such as #{C^1} or #{C^2},
+  a structural property such as being a map box or #{G}-equivariant, and the
+  guards of closings touching #{B}'s ports). The top-level hypotheses #{H(B)}
+  and guards (and hence the box-level derivation) survive unfolding #{B} to
+  #{D_B} if and only if:}
+  \ul{
+    \li{\strong{(i) Hypothesis discharge:} the closed action of #{D_B}
+    satisfies #{H(B)} (checked once on the unfolded diagram);}
+    \li{\strong{(ii) Internal guards and branch matching:} every internal
+    closing of #{D_B} is guarded on the domain used and lies on the stationary
+    branch defining #{A_B};}
+    \li{\strong{(iii) Limit hypotheses:} for asymptotic statements (such as
+    \ref{grip-00BN}), any uniform regularity or Lipschitz bounds assumed for
+    #{B} hold for the unfolded data of #{D_B}.}
+  }
+}
+
+\proof{
+  \p{For (1), parallel juxtaposition adds actions on the direct-sum wire space
+  and multiplies running scalars; copy and add spiders restrict variables along
+  diagonals or add linear multiplier pairings and multiply running scalars; and
+  stationary closing (rule S, \ref{grip-00AZ}) forms the reduced action
+  #{A^*(u) = A(u, v^*(u))} from the partial differential #{\partial_V A = 0}
+  and multiplies the running scalar by #{1} (or by the quadratic-band
+  determinant factor of \ref{grip-004E} on the quadratic band). Each operation
+  depends on a subdiagram solely through #{(W, A, s)}, establishing congruence.}
+
+  \p{For (2), by definition of #{B}, closing #{I} in #{D_B} produces #{A_B} and
+  scalar #{s_B}, so congruence (1) justifies exchanging #{B} and #{D_B} inside
+  any context halo when no further wires are closed. Because the internal wires
+  #{I} are capped inside #{D_B} and do not appear in #{A_0},}
+
+  ##{
+    \partial_I\bigl(A_0(u, w) + A_{D_B}(w, i)\bigr)
+    = \partial_I A_{D_B}(w, i),
+    \qquad
+    \partial^2_{II}\bigl(A_0 + A_{D_B}\bigr)
+    = \partial^2_{II} A_{D_B}.
+  }
+
+  \p{When a context wire #{C} (which may include part of #{W}) is closed after
+  unfolding, the total interior Hessian on #{I \oplus C} has invertible
+  #{II}-block #{\partial^2_{II} A_{D_B}} and Schur complement on #{C} equal to
+  the box-level Hessian #{\partial^2_{CC}(A_0 + A_B)}. By the
+  block-triangular factorization of \ref{grip-00B2} (1), the total Hessian on
+  #{I \oplus C} is invertible if and only if the box-level Hessian on #{C} is
+  invertible. Rule S-assoc (\ref{grip-00B2} (1)) then gives equality of the
+  jointly closed action on #{I \oplus C} with the box-level closing on #{C},
+  provided the joint stationary point #{(w^*, i^*)} lies on the defining branch
+  #{i^* = i^*(w^*)}. In the formal band (within the maximal ideal), or for
+  linear, quadratic (invertible #{C}), and decoupled multiplier closings under
+  rule M (\ref{grip-00B2} (2)), the stationary point #{i^*(w)} is unique under
+  every substitution, so branch matching is automatic.}
+
+  \p{For (3), under (i) and (ii), part (2) identifies the unfolded subdiagram
+  with a box #{B} satisfying #{H(B)} on the same domain, so every top-level
+  hypothesis, guard, and rewriting step survives identically; adding (iii)
+  preserves any asymptotic bound proved from #{H(B)}. Conversely, if (i), (ii),
+  or (iii) fails (for example, an internal term breaks equivariance, an
+  internal closing hits an unguarded kink or rank-deficient Hessian or jumps to
+  another stationary branch, or a constant hidden inside #{B} is not uniform
+  across steps), the corresponding top-level hypothesis or guard fails after
+  unfolding.}
+}

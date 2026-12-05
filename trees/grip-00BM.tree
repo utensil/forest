@@ -1,0 +1,101 @@
+\import{grip-macros}
+\import{grip-0002}
+\meta{agent-authored}{true}
+\tag{math}
+\tag{grip}
+\taxon{Corollary}
+\title{The settled-boundary adjoint}
+\date{2026-12-05}
+
+\p{\strong{Setting:} Let #{\mathcal{P}} be a real Hilbert parameter space and
+#{\mathcal{H}} a finite-dimensional real or complex Hilbert space, with
+#{\grip/bh(\mathcal{H})} equipped with the real Hilbert-Schmidt inner product}
+
+##{
+  \langle X, Y \rangle_{\grip/hs, \mathbb{R}}
+  := \operatorname{Re}\grip/tr_{\mathcal{H}}(X^{\dagger} Y).
+}
+
+\p{Under the hypotheses of \ref{grip-00AK} (1) for a #{C^1} family
+#{u \mapsto S(u)} of \vocabk{gluing cells}{grip-00AE} (rule C9,
+\ref{grip-00AC}) parameterized by #{u \in \mathcal{P}} near #{(u_0, K_0)} with
+#{D(u_0) + K_0} invertible and #{\grip/id - D_K \Phi(u_0, K_0)} invertible on
+#{\grip/bh(\mathcal{H})}, fix an external readout
+#{\bar{K} \in \grip/bh(\mathcal{H})} (held fixed as a box label) and form the
+\vocabk{action box}{grip-00AX} on #{\mathcal{P}} with internal pair
+#{(K, \Lambda)}:}
+
+##{
+  A(u, \bar{K};\, K, \Lambda)
+  := \langle \bar{K}, K \rangle_{\grip/hs, \mathbb{R}}
+     + \bigl\langle \Lambda,\, \Phi(u, K) - K \bigr\rangle_{\grip/hs, \mathbb{R}}.
+}
+
+\p{Then closing #{(K, \Lambda)} jointly by rule S (\ref{grip-00AZ} (2)) near
+#{u_0} gives #{K^*(u) = K_{\infty}(u)} and the unique adjoint multiplier}
+
+##{
+  \Lambda^*(u_0)
+  = \bigl(\grip/id - (D_K \Phi(u_0, K_0))^{\dagger}\bigr)^{-1} \bar{K},
+}
+
+\p{where, with #{J_1 := B(u_0)(D(u_0) + K_0)^{-1}} and
+#{J_2 := (D(u_0) + K_0)^{-1} C(u_0)}, the Hilbert-Schmidt adjoint acts by}
+
+##{
+  \bigl(D_K \Phi(u_0, K_0)\bigr)^{\dagger}[\Lambda]
+  = J_1^{\dagger} \Lambda J_2^{\dagger}.
+}
+
+\p{Inserting the identity readout box on #{\mathcal{P}} and applying rule E
+(\ref{grip-00BK}) in #{u} yields the parameter gradient of the settled-boundary
+scalar readout:}
+
+##{
+  \nabla_u \bigl\langle \bar{K}, K_{\infty}(u) \bigr\rangle_{\grip/hs, \mathbb{R}}\Big|_{u = u_0}
+  = \bigl(D_u \Phi(u_0, K_0)\bigr)^{\dagger}
+    \bigl(\grip/id - (D_K \Phi(u_0, K_0))^{\dagger}\bigr)^{-1} \bar{K}.
+}
+
+\grip/fig{
+  \let\w/l{\grip/closed{\grip/wire/span{\grip/even{m1l}{}}{0.9}{}}{1.9}}
+  \let\w/u{\grip/closed{\grip/even{m1u}{\mathcal{P}}}{3.1}}
+  \let\w/k{\grip/closed{\grip/wire/span{\grip/even{m1k}{}}{2.2}{}}{4.4}}
+  \let\w/la{\grip/closed{\grip/wire/span{\grip/even{m1la}{}}{2.2}{}}{3.1}}
+  \let\b/id{\grip/mapbox{m1id}{m1l}{m1u}{0.9}{\grip/id_{\mathcal{P}}}}
+  \let\b/fp{\grip/actionbox{m1fp}{m1u}{m1la}{2.2}{\langle\Lambda,\Phi(u',K)-K\rangle}}
+  \let\b/rd{\grip/actionbox{m1rd}{m1k}{m1k}{3.6}{\langle\bar{K},K\rangle}}
+  \let\fr/0{\grip/frame/wide{4.6}{1.15}{\w/l#draw\w/u#draw\w/k#draw\w/la#draw\b/id#draw\b/fp#draw\b/rd#draw}}
+  \let\v/l{\grip/closed/lbl{\grip/wire/span{\grip/even{m2l}{}}{2.0}{}}{3.2}{\lambda^* = (D_u\Phi)^{\dagger}\Lambda^*}}
+  \let\v/u{\grip/wire/span{\grip/even{m2u}{\mathcal{P}}}{}{2.0}}
+  \let\b/r{\grip/actionbox{m2r}{m2l}{m2u}{2.0}{\langle\bar{K},K_{\infty}(u)\rangle}}
+  \let\st/e{\grip/rewrite{\fr/0}{E}{1}{m1id,m1l,m1fp,m1rd,m1u,m1k,m1la}{\v/l#draw\v/u#draw\b/r#draw}}
+  \let\sp/e{\grip/step/prod{\st/e}{1}}
+  \sp/e#draw
+}
+
+\proof{
+  \p{Stationarity of #{A} in #{\Lambda} gives #{\Phi(u, K) = K}, solved
+  uniquely near #{(u_0, K_0)} by #{K^*(u) = K_{\infty}(u)} (\ref{grip-00AK}
+  (1)). Stationarity in #{K} reads}
+
+  ##{
+    \bar{K} + \bigl(D_K \Phi(u, K) - \grip/id\bigr)^{\dagger} \Lambda = 0.
+  }
+
+  \p{By \ref{grip-00AK} (1), #{D_K \Phi(u_0, K_0)[W] = J_1 W J_2}. Trace
+  cyclicity gives}
+
+  ##{
+    \operatorname{Re}\grip/tr_{\mathcal{H}}\bigl(\Lambda^{\dagger} J_1 W J_2\bigr)
+    = \operatorname{Re}\grip/tr_{\mathcal{H}}\bigl((J_1^{\dagger} \Lambda J_2^{\dagger})^{\dagger} W\bigr),
+  }
+
+  \p{so #{(D_K \Phi(u_0, K_0))^{\dagger}[\Lambda] = J_1^{\dagger} \Lambda J_2^{\dagger}}.
+  Invertibility of #{\grip/id - D_K \Phi(u_0, K_0)} implies invertibility of
+  its real Hilbert-Schmidt adjoint, uniquely fixing #{\Lambda^*(u)}.
+  Substituting into #{A} gives
+  #{A^*(u, \bar{K}) = \langle \bar{K}, K_{\infty}(u) \rangle_{\grip/hs, \mathbb{R}}},
+  and rule E (\ref{grip-00BK}, or taking the adjoint of \ref{grip-00AK} (1)
+  directly at #{C^1} regularity) yields the stated gradient.}
+}

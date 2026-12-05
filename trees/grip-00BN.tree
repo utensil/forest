@@ -1,0 +1,247 @@
+\import{grip-macros}
+\meta{agent-authored}{true}
+\tag{math}
+\tag{grip}
+\taxon{Proposition}
+\title{The Euler limit of the discrete adjoint}
+\date{2026-12-05}
+
+\p{\strong{Setting:} Smooth band on #{\mathbb{R}^d} with parameter space
+#{\Theta \subseteq \mathbb{R}^p} open, terminal time #{T > 0}, and terminal
+potential #{\ell : \mathbb{R}^d \to \mathbb{R}}. This proposition connects the
+finite-step skip-composite pullback of \ref{grip-00BJ} (proved by rules S, M,
+and E in \ref{grip-00B2} and \ref{grip-00BK}) to the continuous-time
+Hamiltonian adjoint ordinary differential equation via an explicit Euler limit
+as step size #{h = T / N \to 0}.}
+
+\p{Let #{v : [0, T] \times \Theta \times \mathbb{R}^d \to \mathbb{R}^d} be a
+time- and parameter-dependent vector field, and for #{N \ge 1}, #{h := T / N},
+and #{t_k := k h} (#{k = 0, \dots, N}), define the #{N}-step explicit Euler
+recurrence starting at #{x_0 \in \mathbb{R}^d}:}
+
+##{
+  x_{k+1} := x_k + h\, v(t_k, \theta, x_k)
+  \qquad (k = 0, \dots, N - 1).
+}
+
+\ol{
+  \li{\strong{Discrete adjoint (exact for every step size #{h}).} Whenever
+  #{v(t_k, \cdot, \cdot)} and #{\ell} are #{C^1} near the discrete trajectory,
+  closing the #{N} skip map boxes #{R_k(\theta, x_k) := x_k + h\, v(t_k, \theta, x_k)}
+  coupled to #{\ell(x_N)} by rules S and M (\ref{grip-00B2}) determines the
+  exact discrete multipliers}
+  ##{
+    \eta_N = \nabla \ell(x_N),
+    \qquad
+    \eta_k = \bigl(\grip/id + h\, D_x v(t_k, \theta, x_k)\bigr)^{\dagger} \eta_{k+1}
+    \quad (k = N - 1, \dots, 0),
+  }
+  \p{and rule E (\ref{grip-00BK}) reads the exact initial-state and parameter
+  gradients of the discrete terminal value #{\ell(x_N)}:}
+  ##{
+    \nabla_{x_0} \ell(x_N) = \eta_0,
+    \qquad
+    \nabla_{\theta} \ell(x_N)
+    = \sum_{k=0}^{N-1} h\, \bigl(D_{\theta} v(t_k, \theta, x_k)\bigr)^{\dagger} \eta_{k+1}.
+  }
+
+  \li{\strong{Uniform convergence as #{h \to 0}.} Fix a compact parameter set
+  #{\mathcal{K} \subseteq \Theta} and assume that for #{\theta \in \mathcal{K}}
+  the continuous initial-value problem}
+  ##{
+    \dot{x}(t) = v\bigl(t, \theta, x(t)\bigr),
+    \qquad
+    x(0) = x_0,
+  }
+  \p{admits a solution #{x(\cdot)} on the whole interval #{[0, T]} (assumed,
+  not derived: for instance #{v(x) = x^2} is #{C^1} with locally Lipschitz
+  derivative yet blows up in finite time). Assume that there exists a radius
+  #{r > 0} and a compact tube
+  #{\mathcal{T} \subseteq [0, T] \times \Theta \times \mathbb{R}^d}
+  containing the positive-radius neighborhood
+  #{\{(t, \theta', y) : t \in [0, T],\, \|\theta' - \theta\| \le r,\, \|y - x(t)\| \le r\}}
+  around the graph of #{x(\cdot)} (for each #{\theta \in \mathcal{K}}), such
+  that on #{\mathcal{T}} the maps #{v}, #{D_x v}, and #{D_{\theta} v} are
+  continuous, #{v} and #{D_x v} are Lipschitz in #{x} uniformly in #{t}, and
+  #{\ell} is #{C^1} in a neighborhood of #{x(T)}. (A sufficient global
+  alternative is that #{v}, #{D_x v}, and #{D_{\theta} v} are continuous on
+  #{[0, T] \times \Theta \times \mathbb{R}^d}, #{v} and #{D_x v} are globally
+  Lipschitz in #{x} uniformly in #{(t, \theta) \in [0, T] \times \mathcal{K}},
+  and #{\ell \in C^1(\mathbb{R}^d)}.)}
+
+  \p{Then the linear backward Hamiltonian adjoint equation}
+  ##{
+    \dot{a}(t) = -\bigl(D_x v(t, \theta, x(t))\bigr)^{\dagger} a(t),
+    \qquad
+    a(T) = \nabla \ell\bigl(x(T)\bigr),
+  }
+  \p{has a unique global #{C^1} solution #{a(\cdot)} on #{[0, T]}, satisfying
+  the exact continuous sensitivities}
+  ##{
+    \nabla_{x_0} \ell\bigl(x(T)\bigr) = a(0),
+    \qquad
+    \nabla_{\theta} \ell\bigl(x(T)\bigr)
+    = \int_0^T \bigl(D_{\theta} v(t, \theta, x(t))\bigr)^{\dagger} a(t)\, dt.
+  }
+  \p{As #{h = T / N \to 0}, the piecewise-linear (or piecewise-constant)
+  interpolants of #{(x_k)} and #{(\eta_k)} converge uniformly on #{[0, T]} to
+  #{x(\cdot)} and #{a(\cdot)}, and the discrete parameter sum converges to
+  #{\nabla_{\theta} \ell(x(T))}:}
+  ##{
+    \begin{aligned}
+      \max_{0 \le k \le N} \|x_k - x(t_k)\| &\to 0,
+      \qquad
+      \max_{0 \le k \le N} \|\eta_k - a(t_k)\| \to 0, \\
+      \nabla_{\theta} \ell(x_N) &\to \nabla_{\theta} \ell\bigl(x(T)\bigr).
+    \end{aligned}
+  }
+
+  \li{\strong{First-order rate #{O(h)}.} If, in addition to the hypotheses of
+  (2), #{\nabla \ell} is locally Lipschitz near #{x(T)} (for example
+  #{\ell \in C^2}), #{v}, #{D_x v}, and #{D_{\theta} v} are Lipschitz in #{t}
+  on #{\mathcal{T}}, and #{D_{\theta} v} is Lipschitz in #{x} on #{\mathcal{T}},
+  then all three errors satisfy the first-order bound}
+  ##{
+    \begin{aligned}
+      \max_{0 \le k \le N} \|x_k - x(t_k)\| &= O(h),
+      \qquad
+      \max_{0 \le k \le N} \|\eta_k - a(t_k)\| = O(h), \\
+      \bigl\|\nabla_{\theta} \ell(x_N) - \nabla_{\theta} \ell(x(T))\bigr\| &= O(h).
+    \end{aligned}
+  }
+}
+
+\proof{
+  \p{For (1), each step is the map box
+  #{\langle \eta_{k+1}, x_k + h\, v(t_k, \theta, x_k) - x_{k+1} \rangle} with
+  #{\theta} shared across all #{N} steps by a copy spider. Applying rule M
+  (\ref{grip-00B2} (2), (3)) recursively from #{k = N - 1} down to #{k = 0}
+  closes #{(x_N, \dots, x_1)} and #{\eta_N, \dots, \eta_1}, yielding
+  #{\eta_N = \nabla \ell(x_N)} and
+  #{\eta_k = (\grip/id + h\, D_x v(t_k, \theta, x_k))^{\dagger} \eta_{k+1}}.
+  On the shared parameter wire #{\theta}, copy-and-add duality
+  (\ref{grip-00B2} (3)) sums the pullbacks
+  #{h (D_{\theta} v(t_k, \theta, x_k))^{\dagger} \eta_{k+1}} across
+  #{k = 0, \dots, N - 1}, and rule E (\ref{grip-00BK}) reads #{\eta_0} on
+  #{x_0} and this sum on #{\theta}.}
+
+  \p{For the continuous sensitivities in (2), continuity of #{v}, #{D_x v}, and
+  #{D_{\theta} v} and uniform #{x}-Lipschitzness of #{v} on the positive-radius
+  neighborhood contained in #{\mathcal{T}} give #{C^1} dependence of the flow
+  #{x(t; x_0, \theta)} on #{(x_0, \theta)}
+  (\citet{Chapter 2 (Theorems 2.5, 2.10, and 2.11)}{teschl2012ordinary}). The
+  linear adjoint equation is non-autonomous with continuous matrix coefficient
+  #{t \mapsto -(D_x v(t, \theta, x(t)))^{\dagger}}, hence admits a unique
+  global #{C^1} solution #{a(\cdot)} on #{[0, T]}. For any perturbation
+  #{(\delta x_0, \delta\theta)}, the variational equation}
+
+  ##{
+    \frac{d}{dt}\delta x(t)
+    = D_x v\bigl(t, \theta, x(t)\bigr)\, \delta x(t)
+      + D_{\theta} v\bigl(t, \theta, x(t)\bigr)\, \delta\theta,
+    \qquad
+    \delta x(0) = \delta x_0,
+  }
+
+  \p{pairs with #{a(t)} to cancel the #{\delta x} term:}
+
+  ##{
+    \begin{aligned}
+      \frac{d}{dt}\bigl\langle a(t),\, \delta x(t) \bigr\rangle
+      &= \bigl\langle \dot{a}(t) + (D_x v)^{\dagger} a(t),\, \delta x(t) \bigr\rangle
+         + \bigl\langle a(t),\, D_{\theta} v\, \delta\theta \bigr\rangle \\
+      &= \bigl\langle (D_{\theta} v)^{\dagger} a(t),\, \delta\theta \bigr\rangle.
+    \end{aligned}
+  }
+
+  \p{Integrating from #{0} to #{T} and substituting
+  #{a(T) = \nabla \ell(x(T))} yields}
+
+  ##{
+    \bigl\langle \nabla \ell(x(T)),\, \delta x(T) \bigr\rangle
+    = \bigl\langle a(0),\, \delta x_0 \bigr\rangle
+      + \int_0^T \bigl\langle (D_{\theta} v(t, \theta, x(t)))^{\dagger} a(t),\, \delta\theta \bigr\rangle\, dt,
+  }
+
+  \p{giving #{\nabla_{x_0} \ell(x(T)) = a(0)} and
+  #{\nabla_{\theta} \ell(x(T)) = \int_0^T (D_{\theta} v)^{\dagger} a\, dt}.}
+
+  \p{For forward Euler convergence in (2), let #{L_v} be the uniform
+  #{x}-Lipschitz constant of #{v} on #{\mathcal{T}}, let #{M_v} bound #{\|v\|}
+  on #{\mathcal{T}}, and let #{\omega_v(h)} be the uniform modulus of
+  continuity of #{t \mapsto v(t, \theta, x(t))} on #{[0, T]}. As long as
+  #{(t_k, \theta, x_k) \in \mathcal{T}}, writing #{e_k := \|x_k - x(t_k)\|}
+  gives}
+
+  ##{
+    x(t_{k+1}) - x(t_k) - h\, v\bigl(t_k, \theta, x(t_k)\bigr)
+    = \int_{t_k}^{t_{k+1}} \bigl(v(s, \theta, x(s)) - v(t_k, \theta, x(t_k))\bigr)\, ds,
+  }
+
+  \p{whose norm is bounded by #{h\, \omega_v(h)}. Hence}
+
+  ##{
+    e_{k+1} \le (1 + h L_v)\, e_k + h\, \omega_v(h),
+    \qquad
+    e_0 = 0.
+  }
+
+  \p{By discrete Grönwall's inequality,}
+
+  ##{
+    e_k \le T e^{L_v T}\, \omega_v(h)
+    \qquad (0 \le k \le N).
+  }
+
+  \p{Since #{T e^{L_v T} \omega_v(h) \le r} for all sufficiently small #{h},
+  induction on #{k} keeps #{(t_k, \theta, x_k)} inside the positive-radius
+  neighborhood in #{\mathcal{T}} for all #{0 \le k \le N} and gives
+  #{\max_k e_k \to 0} as #{h \to 0}.}
+
+  \p{For backward adjoint convergence, let #{A_k := (D_x v(t_k, \theta, x_k))^{\dagger}}
+  and #{A(t) := (D_x v(t, \theta, x(t)))^{\dagger}}, with uniform bound
+  #{\|A_k\| \le M_J}, uniform #{x}-Lipschitz constant #{L_J} of #{D_x v} on
+  #{\mathcal{T}}, and uniform bound #{\|a(t)\| \le M_a} on #{[0, T]}. Since
+  #{a(t_k) = a(t_{k+1}) + \int_{t_k}^{t_{k+1}} A(s) a(s)\, ds}, the backward
+  error #{d_k := \|\eta_k - a(t_k)\|} satisfies}
+
+  ##{
+    \begin{aligned}
+      d_k
+      &\le \|(\grip/id + h A_k)(\eta_{k+1} - a(t_{k+1}))\|
+           + h\, \|A_k - A(t_k)\|\, \|a(t_{k+1})\| \\
+      &\quad + \int_{t_k}^{t_{k+1}} \|A(t_k) a(t_{k+1}) - A(s) a(s)\|\, ds \\
+      &\le (1 + h M_J)\, d_{k+1} + h\bigl(L_J M_a\, e_k + \widetilde{\omega}(h)\bigr),
+    \end{aligned}
+  }
+
+  \p{where, by the triangle inequality
+  #{\|A(t_k) a(t_{k+1}) - A(s) a(s)\| \le M_J \|a(t_{k+1}) - a(s)\| + M_a \|A(t_k) - A(s)\|},
+  we have #{\widetilde{\omega}(h) \to 0} as #{h \to 0} by uniform continuity
+  of #{A} and #{a} on #{[0, T]}. Discrete Grönwall backward from #{k = N} gives}
+
+  ##{
+    \max_{0 \le k \le N} d_k
+    \le e^{M_J T}\Bigl(\|\nabla \ell(x_N) - \nabla \ell(x(T))\|
+        + T\bigl(L_J M_a \max_k e_k + \widetilde{\omega}(h)\bigr)\Bigr)
+    \to 0,
+  }
+
+  \p{since #{\ell \in C^1} near #{x(T)} implies
+  #{\|\nabla \ell(x_N) - \nabla \ell(x(T))\| \to 0}. Because #{D_{\theta} v} is
+  uniformly continuous on #{\mathcal{T}},
+  #{\max_k \|(D_{\theta} v(t_k, \theta, x_k))^{\dagger} \eta_{k+1} - (D_{\theta} v(t_k, \theta, x(t_k)))^{\dagger} a(t_k)\| \to 0},
+  and the left Riemann sum converges to
+  #{\int_0^T (D_{\theta} v(t, \theta, x(t)))^{\dagger} a(t)\, dt = \nabla_{\theta} \ell(x(T))}.}
+
+  \p{For (3), under the added Lipschitz assumptions in #{t} and #{x}:
+  #{\omega_v(h) = O(h)} (since #{s \mapsto x(s)} is #{M_v}-Lipschitz), so
+  #{\max_k e_k = O(h)}; local Lipschitzness of #{\nabla \ell} near #{x(T)}
+  gives #{d_N = \|\nabla \ell(x_N) - \nabla \ell(x(T))\| = O(e_N) = O(h)};
+  Lipschitzness of #{D_x v} in #{t} and #{x} and of #{a} in #{t} yields
+  #{\widetilde{\omega}(h) = O(h)}, so #{\max_k d_k = O(h)}; finally,
+  Lipschitzness of #{D_{\theta} v} in #{(t, x)} and of #{(x, a)} in #{t} gives
+  both the pointwise integrand discrepancy #{O(h)} and the left Riemann-sum
+  quadrature error #{O(h)}, establishing
+  #{\|\nabla_{\theta} \ell(x_N) - \nabla_{\theta} \ell(x(T))\| = O(h)}.}
+}
