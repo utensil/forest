@@ -8,11 +8,11 @@
 
 \p{Moving from degree #{3} to a depressed quartic #{f(x) = x^4 + a x^2 + b x + c} raises the parameter space to #{\AA^3_k} with coordinates #{(a, b, c)}. Because #{m = 4} gives #{(-1)^{4 \cdot 3 / 2} = +1} and #{a_0 = 1}, the [discriminant](ag-004C) is the #{7 \times 7} Sylvester resultant #{\Delta(a, b, c) = \operatorname{Res}_{4, 3}(f, f')}:
 ##{\Delta(a, b, c) = 256 c^3 - 128 a^2 c^2 + 144 a b^2 c - 27 b^4 + 16 a^4 c - 4 a^3 b^2.}
-Its zero locus #{S = V(\Delta) \subset \AA^3_\RR} is the classical \newvocab{swallowtail surface}, whose geometry stratifies quartic polynomials by root multiplicity:}
+Its zero locus #{S = V(\Delta)} is the classical \newvocab{swallowtail surface}, whose geometry stratifies quartic polynomials by root multiplicity:}
 
 \ul{
-  \li{\strong{Smooth double-root sheets.} Requiring a double root #{x = t} solves #{f(t) = f'(t) = 0} linearly for #{b} and #{c}, parametrizing the entire surface by #{(a, t) \mapsto (a,\, -4 t^3 - 2 a t,\, 3 t^4 + a t^2)}.}
-  \li{\strong{Self-intersection ridge (two double roots).} Polynomials #{(x^2 - r^2)^2 = x^4 - 2 r^2 x^2 + r^4} trace the half-parabola #{a = -2 r^2 < 0}, #{b = 0}, #{c = a^2 / 4}, where two sheets of #{S} cross transversely.}
+  \li{\strong{Double-root parametrization.} Requiring a double root #{x = t} solves #{f(t) = f'(t) = 0} linearly for #{b} and #{c}, giving #{(a, t) \mapsto (a,\, -4 t^3 - 2 a t,\, 3 t^4 + a t^2)}. Over #{\CC} (or any #{k = \bar{k}}), this map parametrizes the entire surface #{V(\Delta) \subset \AA^3_\CC}. Over #{\RR}, real parameters #{(a, t) \in \RR^2} sweep out the two-dimensional real-double-root sheets, while #{V_\RR(\Delta) \subset \AA^3_\RR} additionally contains the isolated real half-parabola #{a = 2 r^2 > 0}, #{b = 0}, #{c = a^2 / 4} corresponding to conjugate complex double roots #{(x^2 + r^2)^2} (visible as the isolated point #{(b, c) = (0, 1/4)} in the #{a = +1} slice).}
+  \li{\strong{Self-intersection ridge (two real double roots).} Polynomials #{(x^2 - r^2)^2 = x^4 - 2 r^2 x^2 + r^4} trace the half-parabola #{a = -2 r^2 < 0}, #{b = 0}, #{c = a^2 / 4}, where two real sheets of #{S} cross transversely.}
   \li{\strong{Cuspidal ribs (triple root).} Polynomials #{(x - t)^3 (x + 3 t)} trace the space curve #{(a, b, c) = (-6 t^2,\, 8 t^3,\, -3 t^4)}, forming two sharp cuspidal edges meeting at the quadruple-root origin #{(0, 0, 0)}.}
 }
 
@@ -46,8 +46,12 @@ Its zero locus #{S = V(\Delta) \subset \AA^3_\RR} is the classical \newvocab{swa
     \draw[->, gray!65] (0,-0.45) -- (0,1.55) node[above, black] {$c$};
     \draw[very thick, specOrange, domain=-0.62:0.62, samples=80]
       plot ({0.62*(-2*\x - 4*\x*\x*\x)}, {1.15*(3*\x*\x*\x*\x + \x*\x)});
+    % Isolated real point (b=0, c=1/4) from conjugate double roots (x^2 + 1/2)^2
+    \fill[specBlue] (0,0.2875) circle (2.3pt);
+    \draw[thin, specBlue] (0.05,0.34) -- (0.28,0.88);
+    \node[above, specBlue, font=\scriptsize] at (0.42,0.86) {$(0,\tfrac{1}{4})$};
     \node[above, font=\footnotesize\bfseries] at (0,1.98) {Slice $a = +1$ (no real cusps)};
-    \node[below, font=\scriptsize, align=center] at (0,-0.62) {Single real double-root branch};
+    \node[below, font=\scriptsize, align=center] at (0,-0.62) {Real-double-root branch\\plus isolated point $(0,\tfrac{1}{4})$};
   \end{scope}
 \end{tikzpicture}
 \stopverb}
