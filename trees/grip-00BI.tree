@@ -1,0 +1,103 @@
+\import{grip-macros}
+\import{grip-0002}
+\meta{agent-authored}{true}
+\tag{math}
+\tag{grip}
+\taxon{Example}
+\title{A stacked composite}
+\date{2026-12-05}
+
+\p{\strong{Setting:} Smooth band (real Hilbert spaces #{X, Y, Z}) or polynomial
+band over a commutative unital ring #{k}. Let #{f : X \to Y} and #{g : Y \to Z}
+be smooth (or polynomial) maps and let #{\ell : Z \to \mathbb{R}} (or
+#{\ell : Z \to k} in the polynomial band) be a terminal potential, writing
+#{\partial_z \ell} for its differential (identified with #{\nabla \ell} in a
+real Hilbert inner product). Using rules S, E, and Def (\ref{grip-00BE},
+\ref{grip-00BG}, \ref{grip-00BH}), we fold #{f} and #{g} into the named
+composite box #{h := g \circ f} (defined by the diagram of #{f} stacked above
+#{g} with internal #{(Y, Y^*)} closed), read the boundary gradient on #{X} at
+the top level, and then unfold #{h} to recover the chain rule step by step.}
+
+\p{\strong{1. Assembly and top-level readout.} With the identity readout box
+#{\grip/id_X} (and its capped multiplier #{\lambda}) placed on the boundary
+wire #{X}, folding the definition frame of #{h} (rule Def) replaces #{f} and
+#{g} by the single box #{h}; applying rule E then closes #{(x', z, \zeta, \lambda)}
+in one step to read #{\lambda^* = (D_x h)^* \partial_z \ell} on the capped
+readout wire attached to #{\ell \circ h}:}
+
+\grip/fig{
+  \let\w/l{\grip/closed{\grip/wire/span{\grip/even{a1l}{}}{0.8}{}}{1.7}}
+  \let\w/x{\grip/closed{\grip/even{a1x}{X}}{5.5}}
+  \let\w/e1{\grip/closed{\grip/wire/span{\grip/even{a1e1}{}}{2.4}{}}{2.95}}
+  \let\w/e2{\grip/closed{\grip/wire/span{\grip/even{a1e2}{}}{3.7}{}}{4.35}}
+  \let\b/id{\grip/mapbox{a1id}{a1l}{a1x}{0.8}{\grip/id_X}}
+  \let\b/f{\grip/mapbox{a1f}{a1x}{a1e1}{2.4}{f}}
+  \let\b/g{\grip/mapbox{a1g}{a1x}{a1e2}{3.7}{g}}
+  \let\g/h{\grip/group{a1gh}{a1f,a1g,a1e1}{$h$}{}}
+  \let\b/el{\grip/actionbox{a1el}{a1x}{a1x}{4.8}{\ell}}
+  \let\fr/0{\grip/frame/wide{5.5}{0.82}{\w/l#draw\w/x#draw\w/e1#draw\w/e2#draw\b/id#draw\b/f#draw\b/g#draw\g/h#draw\b/el#draw}}
+  \let\u/l{\grip/closed{\grip/wire/span{\grip/even{a2l}{}}{1}{}}{2.0}}
+  \let\u/x{\grip/closed{\grip/even{a2x}{X}}{4.4}}
+  \let\u/e{\grip/closed{\grip/wire/span{\grip/even{a2e}{}}{2.3}{}}{3.0}}
+  \let\b/id2{\grip/mapbox{a2id}{a2l}{a2x}{1}{\grip/id_X}}
+  \let\b/h{\grip/mapbox{a2h}{a2x}{a2e}{2.3}{h}}
+  \let\b/el2{\grip/actionbox{a2el}{a2x}{a2x}{3.7}{\ell}}
+  \let\st/1{\grip/rewrite{\fr/0}{fold}{1}{a1f,a1g,a1e1}{\u/l#draw\u/x#draw\u/e#draw\b/id2#draw\b/h#draw\b/el2#draw}}
+  \let\v/l{\grip/closed/lbl{\grip/wire/span{\grip/even{a3l}{}}{2.0}{}}{3.0}{\lambda^*=(D_x h)^*\partial_z\ell}}
+  \let\v/x{\grip/wire/span{\grip/even{a3x}{X}}{}{2.0}}
+  \let\b/r{\grip/actionbox{a3r}{a3l}{a3x}{2.0}{\ell \circ h}}
+  \let\st/2{\grip/rewrite{\st/1#target}{E}{1}{a2id,a2l,a2h,a2e,a2el,a2x}{\v/l#draw\v/x#draw\b/r#draw}}
+  \let\ch/1{\grip/chain/prod{\st/1}{\st/2}{1}}
+  \ch/1#draw
+}
+
+\p{\strong{2. Unfolding one level to read the interior multiplier.} Starting
+from the top-level readout diagram (the middle frame above), unfolding #{h}
+(rule Def) restores the definition frame of #{h}. Next, constraint closing
+(rule S) eliminates #{(z, \zeta)} between #{g} and #{\ell}, forming
+#{\ell \circ g} whose pullback fixes the intermediate multiplier
+#{\eta^* = (D_{f(x)} g)^* \partial_z \ell(g(f(x)))} on the capped stub below
+#{f}. Finally, rule E closes #{(x', y, \eta, \lambda)} to read}
+
+##{
+  \lambda^* = (D_x f)^* \eta^* = (D_x f)^* (D_{f(x)} g)^* \partial_z \ell\bigl(g(f(x))\bigr).
+}
+
+\grip/fig{
+  \let\w/l{\grip/closed{\grip/wire/span{\grip/even{b1l}{}}{1}{}}{2.0}}
+  \let\w/x{\grip/closed{\grip/even{b1x}{X}}{4.4}}
+  \let\w/e{\grip/closed{\grip/wire/span{\grip/even{b1e}{}}{2.3}{}}{3.0}}
+  \let\b/id1{\grip/mapbox{b1id}{b1l}{b1x}{1}{\grip/id_X}}
+  \let\b/h{\grip/mapbox{b1h}{b1x}{b1e}{2.3}{h}}
+  \let\b/el1{\grip/actionbox{b1el}{b1x}{b1x}{3.7}{\ell}}
+  \let\fr/0{\grip/frame/wide{5}{0.82}{\w/l#draw\w/x#draw\w/e#draw\b/id1#draw\b/h#draw\b/el1#draw}}
+  \let\u/l{\grip/closed{\grip/wire/span{\grip/even{b2l}{}}{0.8}{}}{1.7}}
+  \let\u/x{\grip/closed{\grip/even{b2x}{X}}{5.5}}
+  \let\u/e1{\grip/closed{\grip/wire/span{\grip/even{b2e1}{}}{2.4}{}}{2.95}}
+  \let\u/e2{\grip/closed{\grip/wire/span{\grip/even{b2e2}{}}{3.7}{}}{4.35}}
+  \let\b/id2{\grip/mapbox{b2id}{b2l}{b2x}{0.8}{\grip/id_X}}
+  \let\b/f{\grip/mapbox{b2f}{b2x}{b2e1}{2.4}{f}}
+  \let\b/g{\grip/mapbox{b2g}{b2x}{b2e2}{3.7}{g}}
+  \let\g/h{\grip/group{b2gh}{b2f,b2g,b2e1}{$h$}{}}
+  \let\b/el2{\grip/actionbox{b2el}{b2x}{b2x}{4.8}{\ell}}
+  \let\st/1{\grip/rewrite{\fr/0}{unfold}{1}{b1h}{\u/l#draw\u/x#draw\u/e1#draw\u/e2#draw\b/id2#draw\b/f#draw\b/g#draw\g/h#draw\b/el2#draw}}
+  \let\v/l{\grip/closed{\grip/wire/span{\grip/even{b3l}{}}{1}{}}{2.0}}
+  \let\v/x{\grip/closed{\grip/even{b3x}{X}}{4.4}}
+  \let\v/e1{\grip/closed/lbl{\grip/wire/span{\grip/even{b3e1}{}}{2.3}{}}{3.1}{\eta^*}}
+  \let\b/id3{\grip/mapbox{b3id}{b3l}{b3x}{1}{\grip/id_X}}
+  \let\b/f3{\grip/mapbox{b3f}{b3x}{b3e1}{2.3}{f}}
+  \let\b/lg{\grip/actionbox{b3lg}{b3x}{b3x}{3.7}{\ell \circ g}}
+  \let\st/2{\grip/rewrite{\st/1#target}{S}{1}{b2g,b2e2,b2el,b2x}{\v/l#draw\v/x#draw\v/e1#draw\b/id3#draw\b/f3#draw\b/lg#draw}}
+  \let\z/l{\grip/closed/lbl{\grip/wire/span{\grip/even{b4l}{}}{2.0}{}}{3.0}{\lambda^*=(D_x f)^*\eta^*}}
+  \let\z/x{\grip/wire/span{\grip/even{b4x}{X}}{}{2.0}}
+  \let\b/r{\grip/actionbox{b4r}{b4l}{b4x}{2.0}{\ell \circ g \circ f}}
+  \let\st/3{\grip/rewrite{\st/2#target}{E}{1}{b3id,b3l,b3f,b3e1,b3lg,b3x}{\z/l#draw\z/x#draw\b/r#draw}}
+  \let\ch/2{\grip/chain3/prod{\st/1}{\st/2}{\st/3}{1}}
+  \ch/2#draw
+}
+
+\p{\strong{Physics reading.} Reading #{f} and #{g} as successive changes of
+generalized coordinates and #{\ell} as a potential energy, the top-level
+readout computes the generalized force #{\lambda^* = \partial_x (\ell \circ h)}
+directly, while unfolding exposes the intermediate covector #{\eta^*} pulled
+back across the coordinate map #{f}.}

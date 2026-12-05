@@ -1,0 +1,72 @@
+\import{grip-macros}
+\import{grip-0002}
+\meta{agent-authored}{true}
+\tag{math}
+\tag{grip}
+\taxon{Notation}
+\title{Named boxes: folding and unfolding a definition}
+\date{2026-12-05}
+
+\p{Large Circuits diagrams are reasoned about across levels by introducing
+named boxes and changing level by a derived rule rather than prose (proved by
+congruence of Circuits in \ref{grip-004B}):}
+
+\ol{
+  \li{\strong{Named box and definition frame.} A \newvocab{named box} #{B} on
+  boundary wires #{W} is introduced by a single definition frame: a Circuits
+  diagram #{D_B} on #{W} together with internal wires #{I}, all internal wires
+  capped. The action of #{B} is the stationary closing of #{D_B} over #{I}
+  (rule S, \ref{grip-00BE}, with its guard), and its running scalar is the
+  scalar emitted by that closing (#{1} in the extended band; the determinant
+  factors of C2 and C4 in the quadratic band).}
+
+  \li{\strong{Rule Def (unfold and fold).} Inside any diagram, a halo around
+  #{B} equals the same diagram with #{B} replaced by #{D_B}, internal wires
+  capped, enclosed in a dashed group outline that carries no semantic meaning.
+  Read left to right, the step is \strong{unfold} (zooming down into local
+  structure); read right to left, it is \strong{fold} (assembling components
+  into a named box). The first instance is the [map box](grip-00AX) itself,
+  which unfolds to its multiplier action box #{A_f}:
+  \grip/fig{
+    \let\w/x{\grip/wire/bot{\grip/even{dx}{X}}{Y}}
+    \let\w/e{\grip/wire/span{\grip/wire/bot{\grip/even{de}{}}{Y^*}}{1.5}{}}
+    \let\b/f{\grip/mapbox{df}{dx}{de}{1.5}{f}}
+    \let\fr/lhs{\grip/frame/wide{2}{0.95}{\w/x#draw\w/e#draw\b/f#draw}}
+    \let\u/x{\grip/wire/bot{\grip/even{ux}{X}}{Y}}
+    \let\u/e{\grip/wire/span{\grip/wire/bot{\grip/even{ue}{}}{Y^*}}{1.5}{}}
+    \let\b/a{\grip/actionbox{da}{ux}{ue}{1.5}{\langle \eta, f(x)-y \rangle}}
+    \let\g/a{\grip/group{ga}{da}{$f$}{}}
+    \let\st/u{\grip/rewrite{\fr/lhs}{unfold}{1}{df}{\u/x#draw\u/e#draw\b/a#draw\g/a#draw}}
+    \let\sp/u{\grip/step/prod{\st/u}{1}}
+    \sp/u#draw
+  }}
+
+  \li{\strong{Internal multiplier stubs versus open boundary multipliers.}
+  Inside an assembled composite #{B} with open boundary ports
+  #{X \to (Z, Z^*)}, the external output #{Z} and its multiplier #{Z^*} remain
+  open, while each \emph{internal} multiplier wire #{Y^*} attaches only to its
+  own map box and is closed together with the internal state wire #{Y}
+  (constraint closing, \ref{grip-00BE}). Its literal picture is a short capped
+  stub below the internal box; when the composite is closed against a terminal
+  potential to read a gradient (\ref{grip-00BG}), those capped internal
+  multipliers carry the costate tags (\ref{grip-00BI}, \ref{grip-00BJ}):
+  \grip/fig{
+    \let\w/x{\grip/wire/bot{\grip/even{sx}{X}}{Z}}
+    \let\w/z{\grip/wire/span{\grip/wire/bot{\grip/even{sz}{}}{Z^*}}{1.8}{}}
+    \let\b/b{\grip/mapbox{sb}{sx}{sz}{1.8}{B}}
+    \let\fr/top{\grip/frame/wide{3}{0.92}{\w/x#draw\w/z#draw\b/b#draw}}
+    \let\u/x{\grip/wire/bot{\grip/even{tx}{X}}{Z}}
+    \let\u/e1{\grip/closed{\grip/wire/span{\grip/even{te1}{}}{1}{}}{1.6}}
+    \let\u/z{\grip/wire/span{\grip/wire/bot{\grip/even{tz}{}}{Z^*}}{2.5}{}}
+    \let\b/f{\grip/mapbox{tf}{tx}{te1}{1}{f}}
+    \let\b/g{\grip/mapbox{tg}{tx}{tz}{2.5}{g}}
+    \let\g/b{\grip/group{gb}{tf,tg,te1}{$B$}{}}
+    \let\st/d{\grip/rewrite{\fr/top}{unfold}{1}{sb}{\u/x#draw\u/e1#draw\u/z#draw\b/f#draw\b/g#draw\g/b#draw}}
+    \let\sp/d{\grip/step/prod{\st/d}{1}}
+    \sp/d#draw
+  }}
+}
+
+\p{In the quadratic band, unfolding reproduces sequential precision closing
+(\ref{grip-00B0}) and folding matches the effective-action or Kron reduction
+step of settled boundaries (rule C9, \ref{grip-00AK}).}

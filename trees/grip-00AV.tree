@@ -1,158 +1,74 @@
 \import{grip-macros}
+\import{grip-0002}
 \meta{agent-authored}{true}
 \tag{math}
 \tag{grip}
 \taxon{Notation}
-\title{Circuits action boxes, map-box notation, and stationary closing}
-\date{2026-12-04}
+\title{Circuits action boxes, map boxes, and the multiplier wire}
+\date{2026-12-05}
 
 \p{Beyond the quadratic band of \ref{grip-004D}, Circuits admits general
-[action boxes](grip-00AX), [map boxes](grip-00AX) abbreviating
-[multiplier actions](grip-00AX) on Grip's existing dual wires
-(\ref{grip-003D}), and one additional primitive closing rule (rule S, proved in
-\ref{grip-00AZ} and matched to the quadratic band in \ref{grip-00B0}), from
-which three derived rules (S-assoc, E, and M) follow in \ref{grip-00B2}:}
+[action boxes](grip-00AX), [map boxes](grip-00AX), and a dual multiplier wire
+on Grip's existing syntax (\ref{grip-003D}). Its local rewrite rules follow in
+\ref{grip-00BE}, \ref{grip-00BF}, \ref{grip-00BG}, and \ref{grip-00BH}, with
+worked chains in \ref{grip-00BI} and \ref{grip-00BJ} and proofs in
+\ref{grip-004B}:}
 
 \ol{
-  \li{\strong{Action box and map-box notation.} An [action box](grip-00AX)
-  #{A} on even Circuits wires #{U \oplus V} denotes a polynomial, formal
-  power series, or real-valued variational action #{A(u, v)}. A
-  [map box](grip-00AX) #{f : X \to Y} with dual wire #{Y^*} abbreviates the
-  [multiplier action](grip-00AX)
+  \li{\strong{Action box.} An [action box](grip-00AX) #{A} on even Circuits
+  wires #{U \oplus V} denotes a polynomial, formal power series, or real-valued
+  variational action #{A(u, v)}, drawn as a shaded Circuits box paired with a
+  running scalar (Design choice D4, \ref{grip-003B}):
+  \grip/fig{
+    \let\w/u{\grip/even{au}{U}}
+    \let\w/v{\grip/even{av}{V}}
+    \let\b/a{\grip/actionbox{ba}{au}{av}{1.5}{A(u,v)}}
+    \let\fr/a{\grip/frame/wide{2}{0.95}{\w/u#draw\w/v#draw\b/a#draw}}
+    \fr/a#draw
+  }}
+
+  \li{\strong{Map box and multiplier wire convention.} A [map box](grip-00AX)
+  #{f : X \to Y} is drawn as a white Circuits box with input wire #{X} above
+  and two wires below: the output wire #{Y} and the multiplier wire #{Y^*}. It
+  abbreviates the [multiplier action](grip-00AX)
   ##{
     A_f(x, y, \eta) := \langle \eta,\, f(x) - y \rangle
-    \qquad (x \in X,\; y \in Y,\; \eta \in Y^*),
+    \qquad (x \in X,\; y \in Y,\; \eta \in Y^*).
   }
-  with matching boundary ports #{X} at the top and #{(Y, Y^*)} at the bottom:
-  \grip/fig{\gripfit{\begin{tikzpicture}[baseline=(mid.base)]
-    \coordinate (mid) at (0,0);
-    \begin{scope}[xshift=0cm]
-      \draw[grip even] (-0.48, 0.95) -- (-0.48, 0.34);
-      \draw[grip even] (0.48, 0.95) -- (0.48, 0.34);
-      \draw[grip even] (-0.48, -0.34) -- (-0.48, -0.95);
-      \draw[grip even] (0.48, -0.34) -- (0.48, -0.95);
-      \node[draw=black, line width=1.05pt, fill=black!5, rounded corners=3pt,
-            minimum width=1.65cm, minimum height=0.68cm, font=\small] (A) at (0,0) {$A(u,v)$};
-      \node[grip label, anchor=south] at (-0.48, 0.98) {$U$};
-      \node[grip label, anchor=south] at (0.48, 0.98) {$V$};
-      \node[grip label, anchor=north] at (-0.48, -0.98) {$U$};
-      \node[grip label, anchor=north] at (0.48, -0.98) {$V$};
-    \end{scope}
-    \begin{scope}[xshift=3.8cm]
-      \draw[grip even] (-0.52, 0.95) -- (-0.52, 0.34);
-      \draw[grip even] (-0.52, -0.34) -- (-0.52, -0.95);
-      \draw[grip even] (0.52, -0.34) -- (0.52, -0.95);
-      \node[draw=black, line width=0.9pt, fill=white, rounded corners=2pt,
-            minimum width=1.65cm, minimum height=0.68cm, font=\small] (F) at (0,0) {$y = f(x)$};
-      \node[grip label, anchor=south] at (-0.52, 0.98) {$X$};
-      \node[grip label, anchor=north] at (-0.52, -0.98) {$Y$};
-      \node[grip label, anchor=north] at (0.52, -0.98) {$Y^*$};
-    \end{scope}
-    \node[font=\small] at (5.55, 0) {$:=$};
-    \begin{scope}[xshift=7.75cm]
-      \draw[grip even] (-0.58, 0.95) -- (-0.58, 0.34);
-      \draw[grip even] (-0.58, -0.34) -- (-0.58, -0.95);
-      \draw[grip even] (0.58, -0.34) -- (0.58, -0.95);
-      \node[draw=black, line width=1.05pt, fill=black!5, rounded corners=3pt,
-            minimum width=2.45cm, minimum height=0.68cm, font=\small] (Af) at (0,0) {$\langle \eta, f(x)-y \rangle$};
-      \node[grip label, anchor=south] at (-0.58, 0.98) {$X$};
-      \node[grip label, anchor=north] at (-0.58, -0.98) {$Y$};
-      \node[grip label, anchor=north] at (0.58, -0.98) {$Y^*$};
-    \end{scope}
-  \end{tikzpicture}}}}
+  Here #{Y^*} is an ordinary Circuits variable wire whose type is the dual
+  module; it is drawn like every other even wire and distinguished only by its
+  label, not by a new wire glyph, and it is not the turn-back partner #{V^*} of
+  \ref{grip-003J} (whose dual arises from bending #{V}):
+  \grip/fig{
+    \let\w/x{\grip/wire/bot{\grip/even{mx}{X}}{Y}}
+    \let\w/e{\grip/wire/span{\grip/wire/bot{\grip/even{me}{}}{Y^*}}{1.5}{}}
+    \let\b/f{\grip/mapbox{bf}{mx}{me}{1.5}{f}}
+    \let\fr/m{\grip/frame/wide{2}{0.95}{\w/x#draw\w/e#draw\b/f#draw}}
+    \fr/m#draw
+  }}
 
-  \li{\strong{Rule S (stationary closing).} Capping an internal wire #{V} of an
-  action box #{A} replaces #{A} by the stationary reduced action
-  ##{
-    A^*(u) := A\bigl(u, v^*(u)\bigr)
-  }
-  with running scalar #{1}, guarded upfront by stationarity
-  #{\partial_V A = 0} and invertibility of the interior Hessian
-  #{\partial^2_V A} (or a unique polynomial or global #{C^1} solution; proved
-  in \ref{grip-00AZ}, and shown to reproduce the Schur complement of C2 and the
-  action-level associativity of C4 on precision boxes in \ref{grip-00B0}):
-  \grip/fig{\gripfit{\begin{tikzpicture}[baseline=(eq.base)]
-    \begin{scope}[xshift=0cm]
-      \draw[grip even] (-0.48, 0.95) -- (-0.48, -0.95);
-      \draw[grip even] (0.48, 0.95) -- (0.48, -0.68);
-      \node[draw=black, line width=1.05pt, fill=black!5, rounded corners=3pt,
-            minimum width=1.65cm, minimum height=0.66cm, font=\small] (Al) at (0,0.05) {$A(u,v)$};
-      \node[grip cap] (cap) at (0.48, -0.68) {};
-      \begin{scope}[on background layer]
-        \node[grip halo, fit=(Al)(cap)] {};
-      \end{scope}
-      \node[grip label, anchor=south] at (-0.48, 0.98) {$U$};
-      \node[grip label, anchor=south] at (0.48, 0.98) {$V$};
-      \node[grip label, anchor=north] at (-0.48, -0.98) {$U$};
-    \end{scope}
-    \node (eq) at (2.25, 0.05) {$\gripeq{S}{1}$};
-    \begin{scope}[xshift=4.1cm]
-      \draw[grip even] (0, 0.95) -- (0, -0.95);
-      \node[draw=black, line width=1.05pt, fill=black!5, rounded corners=3pt,
-            minimum width=1.45cm, minimum height=0.66cm, font=\small] (Ar) at (0,0.05) {$A^*(u)$};
-      \node[grip label, anchor=south] at (0, 0.98) {$U$};
-      \node[grip label, anchor=north] at (0, -0.98) {$U$};
-    \end{scope}
-    \node[font=\footnotesize, align=left, anchor=west] at (5.35, 0.05)
-      {guard: $\partial_V A(u, v^*) = 0$,\\ $\partial^2_V A(u, v^*)$ invertible};
-  \end{tikzpicture}}}}
+  \li{\strong{Parameters as labels versus wires.} Writing #{f_{\theta}} on a
+  map box with no #{\theta} wire means #{\theta} is held fixed as a label; an
+  open parameter wire #{\Theta} enters from above whenever #{\theta} is varied
+  or differentiated. Both readings denote the same family of actions
+  #{\langle \eta, f(\theta, x) - y \rangle}:
+  \grip/fig{
+    \let\w/t{\grip/wire/span{\grip/even{pt}{\Theta}}{}{1.5}}
+    \let\w/x{\grip/wire/bot{\grip/even{px}{X}}{Y}}
+    \let\w/e{\grip/wire/span{\grip/wire/bot{\grip/even{pe}{}}{Y^*}}{1.5}{}}
+    \let\b/f{\grip/mapbox{pf}{pt}{pe}{1.5}{f}}
+    \let\fr/p{\grip/frame/wide{2}{0.95}{\w/t#draw\w/x#draw\w/e#draw\b/f#draw}}
+    \fr/p#draw
+  }}
 
-  \li{\strong{Derived rules S-assoc, E, and M.} Three consequences follow from
-  rule S in \ref{grip-00B2} with running scalar #{1}:
-  \ul{
-    \li{\strong{S-assoc (order of closing):} closing two internal wires
-    sequentially agrees with closing their direct sum at once whenever both
-    interior Hessians are invertible, with the intermediate Hessian equal to
-    the Schur complement of the full Hessian.}
-    \li{\strong{E (envelope theorem):} differentiating a closed action with
-    respect to an external wire evaluates directly at the stationary branch,
-    ##{
-      D_u A^*(u) = \partial_u A\bigl(u, v^*(u)\bigr).
-    }}
-    \li{\strong{M (maps behave as maps):} closing the internal pair between two
-    [map boxes](grip-00AX) (with the multiplier wire capped below #{f} and the
-    output wire feeding #{g}) solves globally over any commutative unital ring
-    or smooth Hilbert space to
-    ##{
-      y^* = f(x),
-      \qquad
-      \eta^* = \bigl(D_{f(x)} g\bigr)^* \zeta,
-    }
-    yielding the composite map box #{g \circ f}, sliding copy spiders past
-    maps, and dualizing copy spiders on variables to add spiders on
-    multipliers:}
-  }
-  \grip/fig{\gripfit{\begin{tikzpicture}[baseline=(eqm.base)]
-    \begin{scope}[xshift=0cm]
-      \draw[grip even] (-0.48, 1.42) -- (-0.48, 0.80);
-      \draw[grip even] (-0.48, 0.28) -- (-0.48, -0.32);
-      \draw[grip even] (-0.48, -0.84) -- (-0.48, -1.45);
-      \draw[grip even] (0.52, 0.28) -- (0.52, -0.04);
-      \draw[grip even] (0.52, -0.84) -- (0.52, -1.45);
-      \node[draw=black, line width=0.9pt, fill=white, rounded corners=2pt,
-            minimum width=1.65cm, minimum height=0.52cm, font=\small] (Bf) at (0.02, 0.54) {$f$};
-      \node[draw=black, line width=0.9pt, fill=white, rounded corners=2pt,
-            minimum width=1.65cm, minimum height=0.52cm, font=\small] (Bg) at (0.02, -0.58) {$g$};
-      \node[grip cap] (etacap) at (0.52, -0.04) {};
-      \begin{scope}[on background layer]
-        \node[grip halo, fit=(Bf)(Bg)(etacap), inner sep=4pt] {};
-      \end{scope}
-      \node[grip label, anchor=south] at (-0.48, 1.45) {$X$};
-      \node[grip label, anchor=east] at (-1.18, -0.02) {$Y$};
-      \node[grip label, anchor=west] at (1.22, -0.02) {$Y^*$};
-      \node[grip label, anchor=north] at (-0.48, -1.48) {$Z$};
-      \node[grip label, anchor=north] at (0.52, -1.48) {$Z^*$};
-    \end{scope}
-    \node (eqm) at (2.85, -0.02) {$\gripeq{M}{1}$};
-    \begin{scope}[xshift=4.85cm]
-      \draw[grip even] (-0.48, 1.42) -- (-0.48, 0.28);
-      \draw[grip even] (-0.48, -0.32) -- (-0.48, -1.45);
-      \draw[grip even] (0.52, -0.32) -- (0.52, -1.45);
-      \node[draw=black, line width=0.9pt, fill=white, rounded corners=2pt,
-            minimum width=1.75cm, minimum height=0.60cm, font=\small] (Bgf) at (0.02, -0.02) {$g \circ f$};
-      \node[grip label, anchor=south] at (-0.48, 1.45) {$X$};
-      \node[grip label, anchor=north] at (-0.48, -1.48) {$Z$};
-      \node[grip label, anchor=north] at (0.52, -1.48) {$Z^*$};
-    \end{scope}
-  \end{tikzpicture}}}}
+  \li{\strong{Capped internal wire.} As in \ref{grip-004D}, a solid terminal
+  dot on an internal wire #{V} marks #{V} to be eliminated at a stationary
+  point by rule S (\ref{grip-00BE}):
+  \grip/fig{
+    \let\w/u{\grip/even{cu}{U}}
+    \let\w/v{\grip/closed{\grip/even{cv}{V}}{2}}
+    \let\b/a{\grip/actionbox{ca}{cu}{cv}{1}{A(u,v)}}
+    \let\fr/c{\grip/frame/wide{2}{0.95}{\w/u#draw\w/v#draw\b/a#draw}}
+    \fr/c#draw
+  }}
 }
