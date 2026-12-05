@@ -1,0 +1,73 @@
+\import{ag-macros}
+\meta{agent-authored}{true}
+\tag{ag}
+\tag{math}
+\taxon{Example}
+\title{Pictures of prime spectra}
+\date{2026-12-05}
+
+\p{Combining \ref{ag-0057} and \ref{ag-0058} turns familiar rings into vivid geometric spaces (\citet{Chapter 3, Section 3.2}{vakil2024rising}):}
+
+\ul{
+  \li{\strong{The arithmetic line #{\Spec \ZZ}.} Its closed points are the prime numbers #{(2), (3), (5), (7), \dots}, with finite residue fields #{\FF_p = \ZZ / p \ZZ}, together with one fuzzy \vocabk{generic point}{ag-0058} #{(0)} whose closure is all of #{\Spec \ZZ} and whose residue field is #{\QQ}.}
+  \li{\strong{The affine line #{\Spec k[x]} (#{k = \bar{k}}).} Every nonzero prime ideal is maximal of the form #{(x - a)} (#{a \in k}), plus the single generic point #{(0)} with residue field #{k(x)}.}
+  \li{\strong{The real line #{\Spec \RR[x]}.} Alongside real closed points #{(x - a)} (residue field #{\RR}) and the generic point #{(0)}, every conjugate pair #{a \pm i b} (#{b > 0}) gives a single closed point #{(x^2 - 2 a x + a^2 + b^2)} with residue field #{\CC}—geometrically folding the complex plane along the real axis into the closed upper half-plane.}
+  \li{\strong{The affine plane #{\Spec k[x, y]} (#{k = \bar{k}}).} Its points come in three kinds: closed points #{(x - a, y - b)}, generic points #{(f)} of irreducible plane curves #{V(f)}, and the single generic point #{(0)} of the whole plane.}
+}
+
+\tikzfig{\startverb
+\definecolor{specBlue}{HTML}{3288BD}
+\definecolor{specTeal}{HTML}{66C2A5}
+\definecolor{specOrange}{HTML}{F46D43}
+\definecolor{specRed}{HTML}{D53E4F}
+\begin{tikzpicture}[>=stealth, font=\small, scale=0.92]
+  % Top-left: Spec Z
+  \begin{scope}[shift={(0,2.55)}]
+    \draw[thick, specBlue!75] (-1.8,0) -- (1.8,0);
+    \foreach \x/\lbl in {-1.3/{(2)}, -0.55/{(3)}, 0.2/{(5)}, 0.95/{(7)}} {
+      \fill[specBlue] (\x,0) circle (2.3pt);
+      \node[below, font=\scriptsize] at (\x,-0.10) {$\lbl$};
+    }
+    \node[right, font=\scriptsize] at (1.35,-0.25) {$\cdots$};
+    \fill[specOrange!30] (0,0.48) ellipse (0.55 and 0.16);
+    \node[specOrange!85!black, font=\scriptsize] at (0,0.48) {$(0)$};
+    \node[above, font=\footnotesize\bfseries] at (0,0.88) {$\operatorname{Spec}\mathbb{Z}$};
+  \end{scope}
+
+  % Top-right: Spec R[x]
+  \begin{scope}[shift={(5.4,2.55)}]
+    \fill[specTeal!12] (-1.75,0) rectangle (1.75,0.82);
+    \draw[thick, specBlue] (-1.75,0) -- (1.75,0);
+    \fill[specBlue] (-0.9,0) circle (2.2pt) node[below, font=\scriptsize] {$(x)$};
+    \fill[specBlue] (0.5,0) circle (2.2pt) node[below, font=\scriptsize] {$(x-1)$};
+    \fill[specRed] (0.0,0.52) circle (2.3pt);
+    \node[right, specRed, font=\scriptsize] at (0.10,0.52) {$(x^2+1)$};
+    \fill[specOrange!30] (-1.05,0.55) ellipse (0.42 and 0.15);
+    \node[specOrange!85!black, font=\scriptsize] at (-1.05,0.55) {$(0)$};
+    \node[above, font=\footnotesize\bfseries] at (0,0.88) {$\operatorname{Spec}\mathbb{R}[x]$ (folded $\mathbb{C}$)};
+  \end{scope}
+
+  % Bottom-left: Spec k[x]
+  \begin{scope}[shift={(0,-0.45)}]
+    \draw[thick, specBlue] (-1.8,0) -- (1.8,0);
+    \fill[specBlue] (-1.0,0) circle (2.2pt) node[below, font=\scriptsize] {$(x-a)$};
+    \fill[specBlue] (0.65,0) circle (2.2pt) node[below, font=\scriptsize] {$(x-b)$};
+    \fill[specOrange!30] (0,0.48) ellipse (0.55 and 0.16);
+    \node[specOrange!85!black, font=\scriptsize] at (0,0.48) {$(0)$};
+    \node[above, font=\footnotesize\bfseries] at (0,0.88) {$\operatorname{Spec} k[x]$ ($k = \bar{k}$)};
+  \end{scope}
+
+  % Bottom-right: Spec k[x,y]
+  \begin{scope}[shift={(5.4,-0.45)}]
+    \fill[specBlue!8] (-1.85,-0.58) rectangle (1.85,0.84);
+    \draw[gray!60] (-1.85,-0.58) rectangle (1.85,0.84);
+    \draw[very thick, specTeal, domain=-1.15:1.15, samples=50] plot (\x, {0.42*\x*\x - 0.14});
+    \fill[specRed] (0.62,0.02) circle (2.3pt);
+    \node[below, specRed, font=\scriptsize] at (0.88,-0.16) {$(x-a,y-b)$};
+    \node[below, specTeal!75!black, font=\scriptsize] at (-0.98,-0.16) {$(y-x^2)$};
+    \fill[specOrange!30] (0,0.58) ellipse (0.45 and 0.14);
+    \node[specOrange!85!black, font=\scriptsize] at (0,0.58) {$(0)$};
+    \node[above, font=\footnotesize\bfseries] at (0,0.90) {$\operatorname{Spec} k[x,y]$ ($k = \bar{k}$)};
+  \end{scope}
+\end{tikzpicture}
+\stopverb}
