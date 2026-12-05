@@ -1,0 +1,152 @@
+\import{grip-macros}
+\meta{agent-authored}{true}
+\tag{math}
+\tag{grip}
+\taxon{Proposition}
+\title{The envelope rule in readout form}
+\date{2026-12-05}
+
+\p{\strong{Setting:} Real Hilbert spaces (smooth band) or finite free modules
+over a commutative unital ring #{k} with #{1_k \neq 0} (polynomial and formal
+power-series bands). This proposition proves the picture readout rule E drawn
+in \ref{grip-00BG} directly from rules S and M (\ref{grip-00AZ},
+\ref{grip-00B2}).}
+
+\p{Let #{A} be an \vocabk{action box}{grip-00AX} on #{U \oplus V} admitting a
+guarded \vocabk{stationary closing}{grip-00AX} #{A^*(u) := A(u, v^*(u))} over
+#{V} (via \ref{grip-00AZ} (1), (2), or (3)). Then:}
+
+\ol{
+  \li{\strong{Differential envelope identity.} On the domain of the branch
+  #{v^*}, the differential of the reduced action is obtained without
+  differentiating #{v^*}:}
+  ##{
+    D_u A^*(u) = \partial_u A\bigl(u, v^*(u)\bigr).
+  }
+
+  \li{\strong{Readout form (rule E).} Inserting the identity map box
+  #{\grip/id_U} on the boundary wire #{U} forms the augmented action box on
+  #{U \oplus (U \oplus U^* \oplus V)}:}
+  ##{
+    \widetilde{A}(u;\, u', \lambda, v)
+    := A(u', v) + \langle \lambda,\, u - u' \rangle.
+  }
+  \p{Closing #{(u', \lambda, v)} jointly by rule S (\ref{grip-00AZ}) with
+  running scalar #{1} has the exact same invertibility guard as closing #{v}
+  alone in #{A(u, v)}, produces the same reduced action
+  #{\widetilde{A}^*(u) = A^*(u)}, and uniquely fixes the capped multiplier at}
+  ##{
+    u'^* = u,
+    \qquad
+    v^* = v^*(u),
+    \qquad
+    \lambda^* = \partial_u A\bigl(u, v^*(u)\bigr) = D_u A^*(u).
+  }
+  \p{In particular, when #{A} is #{C^2} (or polynomial or formal on finite free
+  modules), the #{(u', \lambda)}-block of the interior Hessian
+  #{\partial^2_{(u', \lambda, v)} \widetilde{A}} and its exact inverse are}
+  ##{
+    \partial^2_{(u', \lambda)} \widetilde{A}
+    = \begin{pmatrix}
+        \partial^2_{u'u'} A & -\grip/id_{U^*} \\
+        -\grip/id_U & 0
+      \end{pmatrix},
+    \qquad
+    \bigl(\partial^2_{(u', \lambda)} \widetilde{A}\bigr)^{-1}
+    = \begin{pmatrix}
+        0 & -\grip/id_U \\
+        -\grip/id_{U^*} & -\partial^2_{u'u'} A
+      \end{pmatrix},
+  }
+  \p{with determinant #{(-1)^m \in k^{\times}} (#{m = \operatorname{rank}_k U}),
+  and the Schur complement on #{V} is identically #{\partial^2_{VV} A}.}
+
+  \li{\strong{Picture semantics and scope.} In the readout diagram
+  (\ref{grip-00BG}), the wire #{\lambda} stays capped (closed with #{u'} and
+  #{v}), carrying #{\lambda^* = \partial_u A^*(u)} as a value tag; leaving
+  #{\lambda} open would instead close #{(u', v)} alone to a Legendre-type
+  transform requiring the strictly stronger guard that #{\partial^2_{(u', v)} A}
+  be invertible. Moreover, rule E differentiates a classical stationary
+  closing: it agrees with differentiating a Gaussian log-integral on the
+  quadratic band (\ref{grip-00B0}) because the determinant prefactor is
+  independent of #{u}, whereas outside the quadratic band differentiating a
+  non-Gaussian log-integral produces a posterior mean rather than the
+  stationary value read by rule E (\ref{grip-00AY}).}
+}
+
+\proof{
+  \p{For (1), applying the chain rule to #{A^*(u) = A(u, v^*(u))} gives}
+
+  ##{
+    D_u A^*(u)
+    = \partial_u A\bigl(u, v^*(u)\bigr)
+      + \partial_V A\bigl(u, v^*(u)\bigr) \circ D_u v^*(u)
+    = \partial_u A\bigl(u, v^*(u)\bigr),
+  }
+
+  \p{because #{\partial_V A(u, v^*(u)) = 0} identically on the stationary
+  branch.}
+
+  \p{For (2), the partial differentials of #{\widetilde{A}(u; u', \lambda, v)}
+  in the closed variables #{(u', \lambda, v)} are}
+
+  ##{
+    \partial_\lambda \widetilde{A} = u - u',
+    \qquad
+    \partial_v \widetilde{A} = \partial_v A(u', v),
+    \qquad
+    \partial_{u'} \widetilde{A} = \partial_{u'} A(u', v) - \lambda.
+  }
+
+  \p{Setting #{\partial_\lambda \widetilde{A} = 0} forces #{u'^* = u};
+  substituting into #{\partial_v \widetilde{A} = 0} reproduces
+  #{\partial_v A(u, v) = 0}, solved uniquely on the given branch by
+  #{v^* = v^*(u)}; and setting #{\partial_{u'} \widetilde{A} = 0} then fixes
+  #{\lambda^* = \partial_u A(u, v^*(u)) = D_u A^*(u)} by (1). Substituting
+  #{(u'^*, \lambda^*, v^*)} into #{\widetilde{A}} eliminates the pairing term
+  #{\langle \lambda^*, u - u \rangle = 0} and gives #{\widetilde{A}^*(u) = A^*(u)}.}
+
+  \p{For the Hessian guard, ordering the internal coordinates as
+  #{(u', \lambda, v)} gives the block Hessian}
+
+  ##{
+    \partial^2_{(u', \lambda, v)} \widetilde{A}
+    = \begin{pmatrix}
+        \partial^2_{u'u'} A & -\grip/id_{U^*} & \partial_{u'v} A \\
+        -\grip/id_U & 0 & 0 \\
+        \partial_{vu'} A & 0 & \partial^2_{vv} A
+      \end{pmatrix}.
+  }
+
+  \p{Direct multiplication confirms that the stated #{2 \times 2} inverse
+  inverts #{\partial^2_{(u', \lambda)} \widetilde{A}} over every commutative
+  unital ring #{k} (and as a bounded operator on real Hilbert spaces), with
+  determinant #{(-1)^m} by the same block swap as in \ref{grip-00B2} (2).
+  Because its top-left #{(u', u')}-entry is #{0} and the off-diagonal coupling
+  to #{V} lives solely in the #{u'}-row and #{u'}-column, the Schur complement
+  on #{V} simplifies identically:}
+
+  ##{
+    \partial^2_{vv} A
+    - \begin{pmatrix} \partial_{vu'} A & 0 \end{pmatrix}
+      \begin{pmatrix} 0 & -\grip/id_U \\ -\grip/id_{U^*} & -\partial^2_{u'u'} A \end{pmatrix}
+      \begin{pmatrix} \partial_{u'v} A \\ 0 \end{pmatrix}
+    = \partial^2_{vv} A.
+  }
+
+  \p{Hence #{\partial^2_{(u', \lambda, v)} \widetilde{A}} is invertible if and
+  only if #{\partial^2_{vv} A} is invertible, so the readout closing is guarded
+  whenever closing #{V} alone is guarded (and sequential closing in
+  #{(u', \lambda)} then #{v} agrees with joint closing by rule S-assoc,
+  \ref{grip-00B2} (1)).}
+
+  \p{For (3), if #{\lambda} were left open, the remaining closed Hessian in
+  #{(u', v)} would be #{\partial^2_{(u', v)} A}, whose invertibility is not
+  implied by invertibility of #{\partial^2_{vv} A} (for instance, on a linear
+  action #{A(u, v) = \langle c, u \rangle + \frac{1}{2}\|v\|^2}, or on a map
+  box #{A_f} at #{\eta^* = 0}, the #{u'}-Hessian vanishes). The quadratic-band
+  agreement with Gaussian
+  log-integrals follows from \ref{grip-00B0} (since #{\det C} does not depend
+  on #{u}), while the general non-Gaussian contrast follows from
+  \ref{grip-00AY}.}
+}

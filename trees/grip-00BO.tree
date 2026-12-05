@@ -1,0 +1,129 @@
+\import{grip-macros}
+\import{grip-0002}
+\meta{agent-authored}{true}
+\tag{math}
+\tag{grip}
+\taxon{Example}
+\title{Euler-limit checks for a linear-quadratic problem and a pendulum}
+\date{2026-12-05}
+
+\p{\strong{Setting:} Smooth band on #{\mathbb{R}^d} with scalar parameter
+#{\theta \in \mathbb{R}}. This example checks \ref{grip-00BN} in closed form on
+linear and time-dependent linear-quadratic problems and numerically on the
+nonlinear pendulum. At every finite step size #{h = T / N}, each explicit Euler cell
+#{R_k(\theta, x_k) := x_k + h\, v(t_k, \theta, x_k)} is the skip composite of
+\ref{grip-00BJ} with parameter wire #{\theta} copied into the branch:}
+
+\grip/fig{
+  \let\w/s{\grip/wire/span{\grip/even{e1s}{}}{1.5}{3.6}}
+  \let\w/x{\grip/even{e1x}{X}}
+  \let\w/t{\grip/wire/span{\grip/even{e1t}{\Theta}}{}{2.1}}
+  \let\w/e{\grip/closed{\grip/wire/span{\grip/even{e1e}{}}{2.1}{}}{2.75}}
+  \let\w/z{\grip/wire/span{\grip/wire/bot{\grip/even{e1z}{}}{X^*}}{3.6}{}}
+  \let\s/cp{\grip/copy{e1cp}{e1x}{e1s}{1}{split}}
+  \let\b/v{\grip/mapbox{e1v}{e1x}{e1e}{2.1}{h v_k}}
+  \let\b/ad{\grip/mapbox{e1ad}{e1s}{e1z}{3.6}{+}}
+  \let\g/e{\grip/group{e1g}{e1cp,e1v,e1ad,e1e}{$R_k$}{}}
+  \let\fr/0{\grip/frame/wide{4}{0.82}{\w/s#draw\w/x#draw\w/t#draw\w/e#draw\w/z#draw\s/cp#draw\b/v#draw\b/ad#draw\g/e#draw}}
+  \let\u/x{\grip/even{e2x}{X}}
+  \let\u/t{\grip/wire/span{\grip/even{e2t}{\Theta}}{}{2.3}}
+  \let\u/z{\grip/wire/span{\grip/wire/bot{\grip/even{e2z}{}}{X^*}}{2.3}{}}
+  \let\b/ek{\grip/mapbox{e2ek}{e2x}{e2z}{2.3}{R_k}}
+  \let\st/f{\grip/rewrite{\fr/0}{fold}{1}{e1cp,e1v,e1ad,e1e}{\u/x#draw\u/t#draw\u/z#draw\b/ek#draw}}
+  \let\sp/f{\grip/step/prod{\st/f}{1}}
+  \sp/f#draw
+}
+
+\p{\strong{1. Closed-form scalar linear and time-dependent linear-quadratic
+checks.} First consider the autonomous linear field #{v(t, \theta, x) = \theta x}
+on #{[0, T]} with #{\ell(x) = \frac{1}{2} x^2}. For every #{N \ge 1} and
+#{h = T / N}, the explicit Euler trajectory and discrete multipliers
+(\ref{grip-00BN} (1)) are exact in closed form:}
+
+##{
+  x_k = (1 + h\theta)^k x_0,
+  \qquad
+  \eta_k = (1 + h\theta)^{N - k} x_N = (1 + h\theta)^{2N - k} x_0,
+}
+
+\p{and the discrete parameter-gradient sum equals the exact derivative of
+#{\ell(x_N)} at every #{h}:}
+
+##{
+  \nabla_{\theta} \ell(x_N)
+  = \sum_{k=0}^{N-1} h\, x_k \eta_{k+1}
+  = N h\, x_0^2 (1 + h\theta)^{2N - 1}
+  \xrightarrow{h \to 0}
+  T x_0^2 e^{2\theta T}
+  = \nabla_{\theta} \ell\bigl(x(T)\bigr).
+}
+
+\p{Next take the time-dependent linear-quadratic problem
+#{\dot{x} = (-\alpha + \theta t) x}, #{\ell(x) = \frac{1}{2} q x^2} with
+#{\alpha = 0.3}, #{\theta = 0.8}, #{q = 2}, #{T = 1}, and #{x_0 = 1.5}. The
+exact continuous solution and parameter gradient are}
+
+##{
+  x(T) = x_0 \exp\Bigl(-\alpha T + \frac{1}{2}\theta T^2\Bigr),
+  \qquad
+  \nabla_{\theta} \ell\bigl(x(T)\bigr)
+  = \frac{1}{2} q T^2 x(T)^2 \approx 2.74815621.
+}
+
+\p{All hypotheses of \ref{grip-00BN} (3) hold globally on #{[0, 1]} (the vector
+field is affine in #{t} and linear in #{x}, and #{\ell} is quadratic). For each
+#{N}, the discrete adjoint sum agrees with central finite differences of
+#{\ell(x_N)} to #{10^{-8}} and converges to #{2.74815621} at the exact
+first-order rate #{O(h)} (error drops by a factor of #{3.99} per #{4\times}
+refinement):}
+
+\table{
+  \thead{\tr{\th{#{N}}\th{#{h = 1 / N}}\th{Discrete #{\nabla_{\theta} \ell(x_N)}}\th{#{\bigl|\nabla_{\theta}\ell(x_N) - \nabla_{\theta}\ell(x(1))\bigr|}}}}
+  \tbody{
+    \tr{\td{#{20}}\td{#{0.05000}}\td{#{2.47396293}}\td{#{2.742 \times 10^{-1}}}}
+    \tr{\td{#{80}}\td{#{0.01250}}\td{#{2.67703090}}\td{#{7.113 \times 10^{-2}}}}
+    \tr{\td{#{320}}\td{#{0.00313}}\td{#{2.73020675}}\td{#{1.795 \times 10^{-2}}}}
+    \tr{\td{#{1280}}\td{#{0.00078}}\td{#{2.74365822}}\td{#{4.498 \times 10^{-3}}}}
+  }
+}
+
+\p{\strong{2. Nonlinear pendulum check.} Now take the planar pendulum on
+#{\mathbb{R}^2} with state #{x = (q, p)}, parameter #{\theta = 1.5},}
+
+##{
+  \dot{q} = p,
+  \qquad
+  \dot{p} = -\theta \sin q,
+  \qquad
+  \ell(q, p) = \frac{1}{2}\bigl(q^2 + p^2\bigr),
+}
+
+\p{initial state #{(q_0, p_0) = (0.7, 0.2)}, and horizon #{T = 1}. The vector
+field is smooth and independent of #{t}, and its Jacobians #{D_x v} and
+#{D_{\theta} v} and their derivatives are globally bounded on
+#{[0, 1] \times \mathcal{K} \times \mathbb{R}^2}; hence #{v}, #{D_x v}, and
+#{D_{\theta} v} are globally Lipschitz in #{x} uniformly on
+#{[0, 1] \times \mathcal{K}}, so \ref{grip-00BN} (3) applies with rate
+#{O(h)}. Each backward step updates
+#{\eta_k = (\eta_{k+1,q} - h\theta \cos(q_k)\,\eta_{k+1,p},\; h\,\eta_{k+1,q} + \eta_{k+1,p})}
+and accumulates #{-h \sin(q_k)\,\eta_{k+1,p}} into #{\nabla_{\theta}\ell(x_N)}.
+Against a fourth-order Runge-Kutta reference (#{N = 10000},
+#{\nabla_{\theta}\ell(x(1)) \approx 0.20099822}), the discrete adjoint sum
+matches finite differences at every #{N} and converges at rate #{O(h)} (error
+ratio #{4.00} from #{N = 400} to #{N = 1600}):}
+
+\table{
+  \thead{\tr{\th{#{N}}\th{Discrete #{\nabla_{\theta} \ell(x_N)}}\th{Error vs. reference}\th{#{\eta_0 = \nabla_{(q_0, p_0)} \ell(x_N)}}}}
+  \tbody{
+    \tr{\td{#{25}}\td{#{0.22344183}}\td{#{2.244 \times 10^{-2}}}\td{#{(0.914365,\; 0.042384)}}}
+    \tr{\td{#{100}}\td{#{0.20652947}}\td{#{5.531 \times 10^{-3}}}\td{#{(0.884152,\; 0.042377)}}}
+    \tr{\td{#{400}}\td{#{0.20237555}}\td{#{1.377 \times 10^{-3}}}\td{#{(0.876659,\; 0.042352)}}}
+    \tr{\td{#{1600}}\td{#{0.20134220}}\td{#{3.440 \times 10^{-4}}}\td{#{(0.874791,\; 0.042344)}}}
+  }
+}
+
+\p{\strong{Physics reading.} In both examples, the finite-horizon discrete
+adjoint is computed purely by rules S, M, and E on a finite chain of skip
+boxes, and the continuum Hamiltonian adjoint equation emerges as the rigorous
+#{h \to 0} limit without invoking stationary closing on infinite-dimensional
+path space.}

@@ -1,112 +1,129 @@
 \import{grip-macros}
+\import{grip-0002}
 \meta{agent-authored}{true}
 \tag{math}
 \tag{grip}
 \taxon{Example}
-\title{Discrete classical trajectory, canonical momenta, and the Hamiltonian adjoint}
-\date{2026-12-04}
+\title{Discrete classical trajectory and canonical momenta}
+\date{2026-12-05}
 
-\p{Variational mechanics provides the flagship physical instantiation of rules
-S and E (\ref{grip-00AZ}, \ref{grip-00B2}), connecting discrete Lagrangian
-trajectories (\citek{marsden2001discrete}) directly to continuous-time
-Hamiltonian adjoint sensitivity.}
+\p{\strong{Setting:} Smooth band on #{\mathbb{R}^d}. Let
+#{V : \mathbb{R}^d \to \mathbb{R}} be a smooth potential and #{h > 0} a step
+size. Variational mechanics provides a direct physical instantiation of rules
+S, S-assoc, and E (\ref{grip-00AZ}, \ref{grip-00B2}, \ref{grip-00BK}):
+iterated stationary closing of discrete Lagrangian cells produces the
+Störmer-Verlet trajectory (\citek{marsden2001discrete}), and rule E reads the
+discrete canonical momenta at the boundary wires. The continuous-time adjoint
+limit stands in \ref{grip-00BN}.}
 
-\ol{
-  \li{\strong{Discrete trajectory by rule S (Störmer-Verlet).} For a smooth
-  potential #{V : \mathbb{R}^d \to \mathbb{R}} and step size #{h > 0}, glue two
-  discrete Lagrangian action boxes #{L_h(q_0, q_1) + L_h(q_1, q_2)} with}
-  ##{
-    L_h(q, q') := \frac{1}{2 h}\|q' - q\|^2 - h V(q).
-  }
-  \p{The stationarity equation and interior Hessian for closing #{q_1} are}
-  ##{
-    \begin{aligned}
-      \partial_{q_1}\bigl(L_h(q_0, q_1) + L_h(q_1, q_2)\bigr)
-      &= \frac{2 q_1 - q_0 - q_2}{h} - h \nabla V(q_1) = 0, \\
-      \partial^2_{q_1}\bigl(L_h(q_0, q_1) + L_h(q_1, q_2)\bigr)
-      &= \frac{2}{h}\grip/id - h \nabla^2 V(q_1).
-    \end{aligned}
-  }
-  \p{Whenever the interior Hessian is invertible, rule S (\ref{grip-00AZ} (1))
-  yields the Störmer-Verlet relation}
-  ##{
-    q_2 = 2 q_1 - q_0 - h^2 \nabla V(q_1)
-  }
-  \p{and the local #{C^2} reduced action
-  #{S(q_0, q_2) := L_h(q_0, q_1^*) + L_h(q_1^*, q_2)}.}
+\p{\strong{1. Two-cell Störmer-Verlet closing and canonical momenta.} Form two
+discrete Lagrangian action boxes #{L_h(q_0, q_1)} and #{L_h(q_1, q_2)} with}
 
-  \li{\strong{Canonical momenta by rule E.} Applying rule E (\ref{grip-00B2}
-  (2)) to the boundary wires #{(q_0, q_2)} produces the discrete canonical
-  momenta without differentiating #{q_1^*}:}
-  ##{
-    \begin{aligned}
-      p_2 &:= \nabla_{q_2} S(q_0, q_2) = \frac{q_2 - q_1^*}{h}, \\
-      p_0 &:= -\nabla_{q_0} S(q_0, q_2) = \frac{q_1^* - q_0}{h} + h \nabla V(q_0).
-    \end{aligned}
-  }
-
-  \li{\strong{Continuous-time Hamiltonian adjoint ODE.} Let
-  #{\Theta \subseteq \mathbb{R}^p} be open, let #{\ell : \mathbb{R}^d \to \mathbb{R}}
-  be #{C^1}, and let #{v} be #{C^1} on an open neighborhood of
-  #{[0, T] \times \Theta \times \mathbb{R}^d} into #{\mathbb{R}^d}. Assume
-  #{v(t, \theta, \cdot)} is uniformly globally Lipschitz in #{x} (equivalently
-  #{\|D_x v\|} is uniformly bounded) on #{[0, T] \times K \times \mathbb{R}^d}
-  for every compact #{K \subseteq \Theta} (or locally assume a trajectory
-  exists on #{[0, T]} with #{v} of class #{C^1} near its graph).}
-  \p{Then \citet{Chapter 2 (Theorems 2.5, 2.10, and 2.11)}{teschl2012ordinary}
-  guarantees a unique #{C^1} flow #{x(t; x_0, \theta)} of
-  #{\dot{x} = v(t, \theta, x)} with #{x(0) = x_0} on #{[0, T]}. Over #{C^1}
-  paths on #{[0, T]} starting at #{x_0}, consider the multiplier action}
-  ##{
-    \begin{aligned}
-      \mathcal{A}(x_0, \theta;\, x, a)
-      &:= \ell\bigl(x(T)\bigr) \\
-      &\quad + \int_0^T \bigl\langle a(t),\, v\bigl(t, \theta, x(t)\bigr) - \dot{x}(t) \bigr\rangle\, dt.
-    \end{aligned}
-  }
-  \p{Integrating #{\langle a(t), -\dot{x}(t) \rangle} by parts produces
-  boundary terms #{-\langle a(T), x(T) \rangle + \langle a(0), x_0 \rangle} and
-  #{\int_0^T \langle \dot{a}(t), x(t) \rangle\, dt}. Stationarity in #{a}
-  recovers #{\dot{x} = v(t, \theta, x)}, while stationarity in #{x} yields the
-  linear backward Hamiltonian adjoint equation for
-  #{H(t, \theta, x, a) = \langle a, v(t, \theta, x) \rangle}:}
-  ##{
-    \dot{a}(t) = -\bigl(D_x v(t, \theta, x(t))\bigr)^{\dagger} a(t),
-    \qquad
-    a(T) = \nabla \ell\bigl(x(T)\bigr),
-  }
-  \p{which admits a unique global #{C^1} solution #{a(\cdot)} on #{[0, T]} by
-  continuity of #{t \mapsto (D_x v(t, \theta, x(t)))^{\dagger}}. To verify the
-  envelope gradients directly, let #{\delta x(t)} satisfy the variational
-  equation with #{\delta x(0) = \delta x_0}:}
-  ##{
-    \frac{d}{dt}\delta x(t)
-    = D_x v\bigl(t, \theta, x(t)\bigr)\, \delta x(t)
-      + D_\theta v\bigl(t, \theta, x(t)\bigr)\, \delta\theta.
-  }
-  \p{Differentiating the pairing #{\langle a(t), \delta x(t) \rangle} cancels
-  the #{\delta x} term:}
-  ##{
-    \begin{aligned}
-      \frac{d}{dt}\bigl\langle a(t), \delta x(t) \bigr\rangle
-      &= \bigl\langle \dot{a}(t) + (D_x v)^{\dagger} a(t),\, \delta x(t) \bigr\rangle
-         + \bigl\langle a(t),\, D_\theta v\, \delta\theta \bigr\rangle \\
-      &= \bigl\langle (D_\theta v)^{\dagger} a(t),\, \delta\theta \bigr\rangle.
-    \end{aligned}
-  }
-  \p{Integrating from #{0} to #{T} and using #{a(T) = \nabla \ell(x(T))} gives}
-  ##{
-    \begin{aligned}
-      \bigl\langle \nabla \ell(x(T)),\, \delta x(T) \bigr\rangle
-      &= \bigl\langle a(0),\, \delta x_0 \bigr\rangle \\
-      &\quad + \int_0^T \bigl\langle (D_\theta v)^{\dagger} a(t),\, \delta\theta \bigr\rangle\, dt,
-    \end{aligned}
-  }
-  \p{yielding the exact boundary and parameter gradients}
-  ##{
-    \nabla_{x_0} \ell\bigl(x(T)\bigr) = a(0),
-    \qquad
-    \nabla_{\theta} \ell\bigl(x(T)\bigr)
-    = \int_0^T \bigl(D_\theta v(t, \theta, x(t))\bigr)^{\dagger} a(t)\, dt.
-  }
+##{
+  L_h(q, q') := \frac{1}{2 h}\|q' - q\|^2 - h V(q),
 }
+
+\p{joined along the interior coordinate #{q_1}. The stationarity equation and
+interior Hessian for closing #{q_1} are}
+
+##{
+  \begin{aligned}
+    \partial_{q_1}\bigl(L_h(q_0, q_1) + L_h(q_1, q_2)\bigr)
+    &= \frac{2 q_1 - q_0 - q_2}{h} - h \nabla V(q_1) = 0, \\
+    \partial^2_{q_1}\bigl(L_h(q_0, q_1) + L_h(q_1, q_2)\bigr)
+    &= \frac{2}{h}\grip/id - h \nabla^2 V(q_1).
+  \end{aligned}
+}
+
+\p{Whenever the interior Hessian is invertible, rule S (\ref{grip-00AZ} (1))
+yields the Störmer-Verlet relation}
+
+##{
+  q_2 = 2 q_1 - q_0 - h^2 \nabla V(q_1)
+}
+
+\p{and the local #{C^2} reduced action
+#{\mathcal{S}_h(q_0, q_2) := L_h(q_0, q_1^*) + L_h(q_1^*, q_2)}. Placing the
+identity readout box on the terminal boundary wire #{q_2} and applying rule E
+(\ref{grip-00BK}) reads the terminal canonical momentum directly without
+differentiating #{q_1^*}:}
+
+\grip/fig{
+  \let\w/q0{\grip/even{a1q0}{q_0}}
+  \let\w/q1{\grip/closed{\grip/wire/span{\grip/even{a1q1}{}}{1.1}{}}{3.4}}
+  \let\w/q2{\grip/even{a1q2}{q_2}}
+  \let\b/l1{\grip/actionbox{a1l1}{a1q0}{a1q1}{1.3}{L_h}}
+  \let\b/l2{\grip/actionbox{a1l2}{a1q1}{a1q2}{2.6}{L_h}}
+  \let\fr/0{\grip/frame/wide{3.6}{0.90}{\w/q0#draw\w/q1#draw\w/q2#draw\b/l1#draw\b/l2#draw}}
+  \let\u/q0{\grip/even{a2q0}{q_0}}
+  \let\u/q2{\grip/even{a2q2}{q_2}}
+  \let\b/s{\grip/actionbox{a2s}{a2q0}{a2q2}{2.0}{\mathcal{S}_h}}
+  \let\st/1{\grip/rewrite{\fr/0}{S}{1}{a1l1,a1l2,a1q1}{\u/q0#draw\u/q2#draw\b/s#draw}}
+  \let\sp/1{\grip/step/prod{\st/1}{1}}
+  \sp/1#draw
+}
+
+\grip/fig{
+  \let\w/q0{\grip/wire/span{\grip/even{b1q0}{q_0}}{}{2.7}}
+  \let\w/q2{\grip/closed{\grip/even{b1q2}{q_2}}{3.5}}
+  \let\w/l{\grip/closed{\grip/wire/span{\grip/even{b1l}{}}{1.1}{}}{2.1}}
+  \let\b/id{\grip/mapbox{b1id}{b1q2}{b1l}{1.1}{\grip/id}}
+  \let\b/s{\grip/actionbox{b1s}{b1q0}{b1q2}{2.7}{\mathcal{S}_h}}
+  \let\fr/0{\grip/frame/wide{3.6}{0.95}{\w/q0#draw\w/q2#draw\w/l#draw\b/id#draw\b/s#draw}}
+  \let\v/q0{\grip/wire/span{\grip/even{b2q0}{q_0}}{}{2.0}}
+  \let\v/q2{\grip/wire/span{\grip/even{b2q2}{q_2}}{}{2.0}}
+  \let\v/l{\grip/closed/lbl{\grip/wire/span{\grip/even{b2l}{}}{2.0}{}}{3.1}{p_2 = \nabla_{q_2}\mathcal{S}_h}}
+  \let\b/sr{\grip/actionbox{b2sr}{b2q0}{b2l}{2.0}{\mathcal{S}_h(q_0, q_2)}}
+  \let\st/e{\grip/rewrite{\fr/0}{E}{1}{b1id,b1l,b1s,b1q2}{\v/q0#draw\v/q2#draw\v/l#draw\b/sr#draw}}
+  \let\sp/e{\grip/step/prod{\st/e}{1}}
+  \sp/e#draw
+}
+
+\p{Evaluating the readout on #{q_2} and symmetrically on #{q_0} produces the
+pair of discrete canonical momenta:}
+
+##{
+  \begin{aligned}
+    p_2 &:= \nabla_{q_2} \mathcal{S}_h(q_0, q_2) = \frac{q_2 - q_1^*}{h}, \\
+    p_0 &:= -\nabla_{q_0} \mathcal{S}_h(q_0, q_2) = \frac{q_1^* - q_0}{h} + h \nabla V(q_0).
+  \end{aligned}
+}
+
+\p{\strong{2. Multi-cell Störmer-Verlet chain by iterated closing.} For #{N}
+cells #{L_h(q_0, q_1) + \cdots + L_h(q_{N-1}, q_N)}, closing the interior
+coordinates #{q_1, \dots, q_{N-1}} one wire at a time by rule S (order
+independent by rule S-assoc, \ref{grip-00B2} (1), whenever the intermediate
+block Hessians are invertible) enforces the Störmer-Verlet recurrence
+#{q_{k+1} = 2 q_k - q_{k-1} - h^2 \nabla V(q_k)} for #{k = 1, \dots, N - 1}
+and produces the #{N}-cell reduced action #{\mathcal{S}_h^{(N)}(q_0, q_N)}.
+The case #{N = 3} closes #{q_1} and then #{q_2} in two rule-S steps:}
+
+\grip/fig{
+  \let\w/q0{\grip/even{c1q0}{q_0}}
+  \let\w/q1{\grip/closed{\grip/wire/span{\grip/even{c1q1}{}}{1.0}{}}{3.0}}
+  \let\w/q2{\grip/closed{\grip/wire/span{\grip/even{c1q2}{}}{2.2}{}}{4.2}}
+  \let\w/q3{\grip/even{c1q3}{q_3}}
+  \let\b/1{\grip/actionbox{c1l1}{c1q0}{c1q1}{1.1}{L_h}}
+  \let\b/2{\grip/actionbox{c1l2}{c1q1}{c1q2}{2.3}{L_h}}
+  \let\b/3{\grip/actionbox{c1l3}{c1q2}{c1q3}{3.5}{L_h}}
+  \let\fr/0{\grip/frame/wide{4.3}{0.85}{\w/q0#draw\w/q1#draw\w/q2#draw\w/q3#draw\b/1#draw\b/2#draw\b/3#draw}}
+  \let\u/q0{\grip/even{c2q0}{q_0}}
+  \let\u/q2{\grip/closed{\grip/wire/span{\grip/even{c2q2}{}}{1.5}{}}{3.6}}
+  \let\u/q3{\grip/even{c2q3}{q_3}}
+  \let\b/s2{\grip/actionbox{c2s}{c2q0}{c2q2}{1.6}{\mathcal{S}_h}}
+  \let\b/3b{\grip/actionbox{c2l3}{c2q2}{c2q3}{2.9}{L_h}}
+  \let\st/1{\grip/rewrite{\fr/0}{S}{1}{c1l1,c1l2,c1q1}{\u/q0#draw\u/q2#draw\u/q3#draw\b/s2#draw\b/3b#draw}}
+  \let\v/q0{\grip/even{c3q0}{q_0}}
+  \let\v/q3{\grip/even{c3q3}{q_3}}
+  \let\b/s3{\grip/actionbox{c3s}{c3q0}{c3q3}{2.2}{\mathcal{S}_h^{(3)}}}
+  \let\st/2{\grip/rewrite{\st/1#target}{S}{1}{c2s,c2l3,c2q2}{\v/q0#draw\v/q3#draw\b/s3#draw}}
+  \let\ch/sv{\grip/chain/prod{\st/1}{\st/2}{1}}
+  \ch/sv#draw
+}
+
+\p{\strong{Physics reading.} Each rule-S step eliminates one intermediate
+configuration at the discrete Euler-Lagrange stationarity condition while
+preserving the symplectic momentum matching #{p_k^- = p_k^+} across cell
+boundaries; applying rule E to the final reduced action
+#{\mathcal{S}_h^{(N)}(q_0, q_N)} yields #{p_N = \nabla_{q_N}\mathcal{S}_h^{(N)}}
+and #{p_0 = -\nabla_{q_0}\mathcal{S}_h^{(N)}}.}
