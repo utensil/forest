@@ -1,0 +1,126 @@
+\import{ag-macros}
+\meta{agent-authored}{true}
+\tag{ag}
+\tag{math}
+\taxon{Example}
+\title{Smoothing the quadric cone}
+\date{2026-12-05}
+
+\p{Let #{k} be a [field](ag-002T) with #{\operatorname{char}(k) \neq 2}, and consider the [family](ag-004Y) #{\pi : X \to \AA^1_k} defined by
+##{X = V(x^2 + y^2 - z^2 - t) \subset \AA^3_k \times \AA^1_k, \quad \pi(x, y, z, t) = t.}
+The total space #{X} is smooth everywhere: its defining polynomial #{f = x^2 + y^2 - z^2 - t} has #{\partial_t f = -1 \neq 0}, so the Jacobian criterion (\ref{ag-003S}) never fails on #{X} (indeed #{X \cong \AA^3_k} via #{(x, y, z) \mapsto (x, y, z, x^2 + y^2 - z^2)}).}
+
+\p{For each fibre #{X_t = V(x^2 + y^2 - z^2 - t) \subset \AA^3_k}, the spatial gradient #{(2 x,\, 2 y,\, -2 z)} vanishes only at #{(0, 0, 0)}, which lies on #{X_t} if and only if #{t = 0}. Over #{k = \bar{k}}, every fibre #{X_t} with #{t \neq 0} is a smooth quadric surface of dimension #{2}, whereas the special fibre #{X_0 = V(x^2 + y^2 - z^2)} is the singular #{A_1} quadric cone (\ref{ag-003W}). Over #{\RR}, varying #{t} continuously transitions from a one-sheeted hyperboloid (#{t > 0}) through the pinched cone (#{t = 0}) to a two-sheeted hyperboloid (#{t < 0}), while every fibre retains dimension #{2}.}
+
+\tikzfig{\startverb
+\definecolor{specBlue}{HTML}{3288BD}
+\definecolor{specTeal}{HTML}{66C2A5}
+\definecolor{specOrange}{HTML}{F46D43}
+\definecolor{specRed}{HTML}{D53E4F}
+\begin{tikzpicture}[>=stealth, font=\small, scale=0.92]
+  % Left: t < 0 (two-sheeted hyperboloid, vertical cross-section z^2 - x^2 = |t|)
+  \begin{scope}[shift={(0,0)}]
+    \draw[->, gray!65] (-1.2,0) -- (1.2,0) node[right, black] {$x$};
+    \draw[->, gray!65] (0,-1.25) -- (0,1.25) node[above, black] {$z$};
+    \draw[very thick, specOrange, domain=-0.92:0.92, samples=60] plot (\x, {sqrt(\x*\x + 0.25)});
+    \draw[very thick, specOrange, domain=-0.92:0.92, samples=60] plot (\x, {-sqrt(\x*\x + 0.25)});
+    \node[above, font=\footnotesize\bfseries] at (0,1.68) {$t < 0$};
+    \node[below, font=\scriptsize] at (0,-1.35) {Two sheets (smooth)};
+  \end{scope}
+
+  % Middle: t = 0 (singular cone)
+  \begin{scope}[shift={(4.2,0)}]
+    \draw[->, gray!65] (-1.2,0) -- (1.2,0) node[right, black] {$x$};
+    \draw[->, gray!65] (0,-1.25) -- (0,1.25) node[above, black] {$z$};
+    \draw[very thick, specRed] (-0.98,-0.98) -- (0.98,0.98);
+    \draw[very thick, specRed] (-0.98,0.98) -- (0.98,-0.98);
+    \fill[specRed] (0,0) circle (2.5pt);
+    \node[above, font=\footnotesize\bfseries] at (0,1.68) {$t = 0$};
+    \node[below, font=\scriptsize] at (0,-1.35) {$A_1$ cone (singular)};
+  \end{scope}
+
+  % Right: t > 0 (one-sheeted hyperboloid, x^2 - z^2 = t)
+  \begin{scope}[shift={(8.4,0)}]
+    \draw[->, gray!65] (-1.2,0) -- (1.2,0) node[right, black] {$x$};
+    \draw[->, gray!65] (0,-1.25) -- (0,1.25) node[above, black] {$z$};
+    \draw[very thick, specBlue, domain=-0.92:0.92, samples=60] plot ({sqrt(\x*\x + 0.25)}, \x);
+    \draw[very thick, specBlue, domain=-0.92:0.92, samples=60] plot ({-sqrt(\x*\x + 0.25)}, \x);
+    \node[above, font=\footnotesize\bfseries] at (0,1.68) {$t > 0$};
+    \node[below, font=\scriptsize] at (0,-1.35) {One sheet (smooth)};
+  \end{scope}
+\end{tikzpicture}
+\stopverb}
+
+\webonly{
+\figure{
+\shadertoy{iTime-0}\verb>>>|
+vec2 intersectBox(vec3 ro, vec3 rd, vec3 b) {
+    vec3 inv = 1.0 / rd;
+    vec3 t0 = (-b - ro) * inv;
+    vec3 t1 = ( b - ro) * inv;
+    vec3 tmin = min(t0, t1);
+    vec3 tmax = max(t0, t1);
+    return vec2(max(max(tmin.x, tmin.y), tmin.z), min(min(tmax.x, tmax.y), tmax.z));
+}
+
+float fQuadric(vec3 p, float tParam) {
+    return p.x * p.x + p.y * p.y - p.z * p.z - tParam;
+}
+
+void mainImage(out vec4 fragColor, in vec2 fragCoord) {
+    vec2 uv = 2.0 * (fragCoord - 0.5 * iResolution.xy) / iResolution.y;
+    // Sweep t continuously from +0.52 (one-sheeted) through 0 (cone) to -0.52 (two-sheeted)
+    float tParam = 0.52 * cos(iTime * 0.85);
+    float yaw = 0.65 + 0.45 * iTime;
+    float pitch = 0.34;
+    vec3 ro = vec3(4.1 * cos(pitch) * cos(yaw), 4.1 * cos(pitch) * sin(yaw), 4.1 * sin(pitch));
+    vec3 fwd = normalize(-ro);
+    vec3 right = normalize(cross(fwd, vec3(0.0, 0.0, 1.0)));
+    vec3 up = cross(right, fwd);
+    vec3 rd = normalize(fwd + 0.55 * (uv.x * right + uv.y * up));
+
+    vec2 hit = intersectBox(ro, rd, vec3(1.35, 1.35, 1.25));
+    if (hit.x > hit.y || hit.y < 0.0) { fragColor = vec4(0.0); return; }
+    float tStart = max(hit.x, 0.0);
+    float tEnd = hit.y;
+
+    const int N = 140;
+    float dt = (tEnd - tStart) / float(N);
+    float prevV = fQuadric(ro + rd * tStart, tParam);
+    float hitT = -1.0;
+    for (int i = 1; i <= N; i++) {
+        float t1 = tStart + dt * float(i);
+        float curV = fQuadric(ro + rd * t1, tParam);
+        if (prevV * curV <= 0.0) {
+            float a0 = t1 - dt, b0 = t1, fa = prevV;
+            for (int j = 0; j < 6; j++) {
+                float m = 0.5 * (a0 + b0);
+                float fm = fQuadric(ro + rd * m, tParam);
+                if (fa * fm <= 0.0) { b0 = m; } else { a0 = m; fa = fm; }
+            }
+            hitT = 0.5 * (a0 + b0);
+            break;
+        }
+        prevV = curV;
+    }
+    if (hitT < 0.0) { fragColor = vec4(0.0); return; }
+
+    vec3 hp = ro + rd * hitT;
+    vec3 g = vec3(2.0 * hp.x, 2.0 * hp.y, -2.0 * hp.z);
+    vec3 n = (length(g) > 1e-5) ? normalize(g) : vec3(0.0, 0.0, 1.0);
+    vec3 L = normalize(vec3(0.45, 0.55, 0.70));
+    float diff = 0.45 + 0.55 * abs(dot(n, L));
+    float rim = pow(max(0.0, 1.0 - abs(dot(n, -rd))), 2.2) * 0.18;
+
+    vec3 colPos = vec3(0.196, 0.533, 0.741);
+    vec3 colNeg = vec3(0.957, 0.427, 0.263);
+    vec3 colZero = vec3(0.835, 0.243, 0.310);
+    float u = clamp(tParam / 0.52, -1.0, 1.0);
+    vec3 baseCol = (u >= 0.0) ? mix(colZero, colPos, smoothstep(0.0, 0.45, u))
+                              : mix(colZero, colNeg, smoothstep(0.0, 0.45, -u));
+    fragColor = vec4(clamp(baseCol * diff + rim, 0.0, 1.0), 1.0);
+}
+>>>
+\figcaption{Real fibres of the smoothing family #{x^2 + y^2 - z^2 = t}: hover to sweep #{t} continuously from a smooth one-sheeted hyperboloid (blue, #{t > 0}) through the singular #{A_1} cone (red, #{t = 0}) to a two-sheeted hyperboloid (orange, #{t < 0}).}
+}
+}

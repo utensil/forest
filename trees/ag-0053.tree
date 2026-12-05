@@ -1,0 +1,60 @@
+\import{ag-macros}
+\meta{agent-authored}{true}
+\tag{ag}
+\tag{math}
+\taxon{Example}
+\title{The Legendre family of elliptic curves}
+\date{2026-12-05}
+
+\p{Let #{k = \bar{k}} be an algebraically closed [field](ag-002T) with #{\operatorname{char}(k) \neq 2}. The \newvocab{Legendre family} is the family of projective plane cubics #{\pi : \mathcal{E} \to \AA^1_k} whose fibre #{E_\lambda} over #{\lambda \in \AA^1_k} has projective equation #{Y^2 Z = X (X - Z) (X - \lambda Z)} and affine equation (\citet{Chapter IV, Section 4}{hartshorne1977graduate})
+##{E_\lambda : y^2 = x (x - 1) (x - \lambda).}}
+
+\p{The cubic polynomial #{p_\lambda(x) = x(x - 1)(x - \lambda)} has [discriminant](ag-004C) #{\Delta(p_\lambda) = \lambda^2 (\lambda - 1)^2}. By the Jacobian criterion (\ref{ag-003S}) and #{\operatorname{char}(k) \neq 2}, the affine chart #{Z = 1} is singular precisely where #{y = 0} and #{p_\lambda(x) = p_\lambda'(x) = 0} (while at #{O = [0 : 1 : 0]} in chart #{Y = 1}, #{\partial_z\bigl(z - x(x - z)(x - \lambda z)\bigr)(0, 0) = 1 \neq 0}). Hence #{E_\lambda} is smooth if and only if #{p_\lambda} has #{3} distinct roots—equivalently #{\lambda \neq 0, 1}. Thus:}
+
+\ul{
+  \li{\strong{General fibre (#{\lambda \in \AA^1_k \setminus \{0, 1\}}).} #{E_\lambda} is a smooth projective cubic (an elliptic curve with inflection point #{O = [0 : 1 : 0]} satisfying #{I_O(E_\lambda, V_+(Z)) = 3}; cf. \ref{ag-003N} for #{\operatorname{char}(k) \neq 2, 3}).}
+  \li{\strong{Special fibres (#{\lambda = 0} and #{\lambda = 1}).} At #{\lambda = 0}, #{y^2 = x^2 (x - 1)} acquires an ordinary double point (node) at #{(0, 0)}; at #{\lambda = 1}, #{y^2 = x (x - 1)^2} acquires a node at #{(1, 0)}. Over #{\RR}, as #{\lambda} increases from #{0} to #{1}, a compact oval grows out of the isolated real node at #{(0, 0)} and pinches into the unbounded branch at #{(1, 0)}.}
+}
+
+\tikzfig{\startverb
+\definecolor{specBlue}{HTML}{3288BD}
+\definecolor{specTeal}{HTML}{66C2A5}
+\definecolor{specOrange}{HTML}{F46D43}
+\definecolor{specRed}{HTML}{D53E4F}
+\begin{tikzpicture}[>=stealth, font=\small, scale=0.92]
+  % Left: lambda = 0: y^2 = x^2(x - 1) -> isolated real point at (0,0) + open branch for x >= 1
+  \begin{scope}[shift={(0,0)}]
+    \draw[->, gray!65] (-0.35,0) -- (2.15,0) node[right, black] {$x$};
+    \draw[->, gray!65] (0,-1.15) -- (0,1.15) node[above, black] {$y$};
+    \draw[very thick, specRed, domain=1.0:1.62, samples=60] plot (\x, {\x*sqrt(\x - 1.0)});
+    \draw[very thick, specRed, domain=1.0:1.62, samples=60] plot (\x, {-\x*sqrt(\x - 1.0)});
+    \fill[specRed] (0,0) circle (2.6pt);
+    \node[above, font=\footnotesize\bfseries] at (0.95,1.62) {$\lambda = 0$ (nodal)};
+    \node[below, font=\scriptsize, align=center] at (0.95,-1.45) {Node at $(0,0)$};
+  \end{scope}
+
+  % Middle: lambda = 1/2: y^2 = x(x - 1)(x - 0.5) -> smooth oval on [0, 0.5] + open branch on [1, inf)
+  \begin{scope}[shift={(4.25,0)}]
+    \draw[->, gray!65] (-0.35,0) -- (2.15,0) node[right, black] {$x$};
+    \draw[->, gray!65] (0,-1.15) -- (0,1.15) node[above, black] {$y$};
+    % Oval scaled vertically by 1.35 for clear visibility
+    \draw[very thick, specBlue, domain=0.0:0.50, samples=70] plot (\x, {1.35*sqrt(\x*(1.0 - \x)*(0.5 - \x))});
+    \draw[very thick, specBlue, domain=0.0:0.50, samples=70] plot (\x, {-1.35*sqrt(\x*(1.0 - \x)*(0.5 - \x))});
+    \draw[very thick, specBlue, domain=1.0:1.62, samples=60] plot (\x, {1.0*sqrt(\x*(\x - 1.0)*(\x - 0.5))});
+    \draw[very thick, specBlue, domain=1.0:1.62, samples=60] plot (\x, {-1.0*sqrt(\x*(\x - 1.0)*(\x - 0.5))});
+    \node[above, font=\footnotesize\bfseries] at (0.95,1.62) {$\lambda = \tfrac{1}{2}$ (smooth)};
+    \node[below, font=\scriptsize, align=center] at (0.95,-1.45) {Elliptic curve};
+  \end{scope}
+
+  % Right: lambda = 1: y^2 = x(x - 1)^2 -> loop on [0,1] pinching at node (1,0)
+  \begin{scope}[shift={(8.50,0)}]
+    \draw[->, gray!65] (-0.35,0) -- (2.15,0) node[right, black] {$x$};
+    \draw[->, gray!65] (0,-1.15) -- (0,1.15) node[above, black] {$y$};
+    \draw[very thick, specOrange, domain=0.0:1.72, samples=90] plot (\x, {0.95*sqrt(\x)*(\x - 1.0)});
+    \draw[very thick, specOrange, domain=0.0:1.72, samples=90] plot (\x, {-0.95*sqrt(\x)*(\x - 1.0)});
+    \fill[specRed] (1.0,0) circle (2.6pt);
+    \node[above, font=\footnotesize\bfseries] at (0.95,1.62) {$\lambda = 1$ (nodal)};
+    \node[below, font=\scriptsize, align=center] at (0.95,-1.45) {Node at $(1,0)$};
+  \end{scope}
+\end{tikzpicture}
+\stopverb}

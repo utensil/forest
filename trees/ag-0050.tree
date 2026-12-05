@@ -1,0 +1,60 @@
+\import{ag-macros}
+\meta{agent-authored}{true}
+\tag{ag}
+\tag{math}
+\taxon{Example}
+\title{A jumping fibre}
+\date{2026-12-05}
+
+\p{Not every algebraic family behaves as cleanly as the cone smoothing of \ref{ag-004Z}. Over an algebraically closed [field](ag-002T) #{k = \bar{k}}, consider the [family](ag-004Y) #{\pi : X \to \AA^1_k} defined by
+##{X = V(t x,\, t y) \subset \AA^2_k \times \AA^1_k, \qquad \pi(x, y, t) = t.}}
+
+\p{A point #{(x, y, t)} satisfies #{t x = t y = 0} if and only if either #{t = 0} or #{x = y = 0}. Hence #{X} is reducible and decomposes into two irreducible components (\ref{ag-0037}):
+##{X = V(t) \cup V(x, y) \subset \AA^2_k \times \AA^1_k,}
+namely the fibre plane #{\AA^2_k \times \{0\}} over #{t = 0} and the cross-section line #{\{(0, 0)\} \times \AA^1_k}. The fibres of #{\pi} therefore exhibit an abrupt jump in dimension:}
+
+\ul{
+  \li{\strong{General fibre (#{t \neq 0}).} #{X_t = \{(0, 0)\}} is a single point (dimension #{0}).}
+  \li{\strong{Special fibre (#{t = 0}).} #{X_0 = \AA^2_k} is an entire affine plane (dimension #{2}).}
+}
+
+\p{Geometrically, the extra two-dimensional component #{V(t)} sits entirely over #{t = 0}, causing the fibre dimension to leap upward by #{2}. Algebraically, the coordinate ring #{k[x, y, t] / (t x, t y)} carries nonzero #{t}-torsion elements #{x} and #{y}—precisely the obstruction detected by flatness in Chapter 10.}
+
+\tikzfig{\startverb
+\definecolor{specBlue}{HTML}{3288BD}
+\definecolor{specTeal}{HTML}{66C2A5}
+\definecolor{specOrange}{HTML}{F46D43}
+\definecolor{specRed}{HTML}{D53E4F}
+\begin{tikzpicture}[>=stealth, font=\small, scale=0.98]
+  % Base line A^1_t at bottom
+  \draw[->, thick, black!70] (-2.8,-1.55) -- (2.9,-1.55) node[right] {$t \in \mathbb{A}^1$};
+  \fill[specRed] (0,-1.55) circle (2.4pt) node[below, font=\scriptsize, specRed] {$t = 0$};
+  \fill[specBlue] (1.65,-1.55) circle (2.2pt) node[below, font=\scriptsize, specBlue] {$t \neq 0$};
+  \fill[specBlue] (-1.65,-1.55) circle (2.2pt);
+
+  % Projection arrow
+  \draw[->, thick, black!65] (2.45,0.45) -- (2.45,-1.15) node[midway, right, font=\scriptsize] {$\pi$};
+
+  % Total space X = V(t) U V(x,y)
+  % Plane V(t) over t = 0 (vertical parallelogram in perspective)
+  \fill[specRed!16] (-0.75,-0.55) -- (0.75,0.05) -- (0.75,1.55) -- (-0.75,0.95) -- cycle;
+  \draw[very thick, specRed] (-0.75,-0.55) -- (0.75,0.05) -- (0.75,1.55) -- (-0.75,0.95) -- cycle;
+
+  % Horizontal line V(x,y) = {(0,0)} x A^1_t piercing the plane at (0, 0.5)
+  \draw[very thick, specBlue] (-2.6,0.50) -- (0,0.50);
+  \draw[very thick, specBlue] (0,0.50) -- (2.6,0.50);
+  \fill[specRed] (0,0.50) circle (2.5pt);
+  \fill[specBlue] (1.65,0.50) circle (2.3pt);
+  \fill[specBlue] (-1.65,0.50) circle (2.3pt);
+
+  % Dashed vertical projection guides
+  \draw[dashed, gray!65] (0,-0.25) -- (0,-1.55);
+  \draw[dashed, gray!65] (1.65,0.50) -- (1.65,-1.55);
+  \draw[dashed, gray!65] (-1.65,0.50) -- (-1.65,-1.55);
+
+  % Labels
+  \node[above, specRed, font=\scriptsize, align=center] at (0,1.62) {Special fibre $X_0 = \mathbb{A}^2$\\($\dim = 2$)};
+  \node[above, specBlue, font=\scriptsize, align=center] at (1.72,0.68) {$X_t = \{(0,0)\}$\\($\dim = 0$)};
+  \node[left, specBlue, font=\scriptsize] at (-2.6,0.50) {$V(x,y)$};
+\end{tikzpicture}
+\stopverb}
