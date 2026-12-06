@@ -1,0 +1,61 @@
+\import{ag-macros}
+\meta{agent-authored}{true}
+\tag{ag}
+\tag{math}
+\taxon{Example}
+\title{Spectra of finite and non-reduced rings}
+\date{2026-12-06}
+
+\p{Already for zero-dimensional rings, the \vocabk{affine scheme}{ag-0027} #{(\Spec R, \OO_{\Spec R})} distinguishes phenomena that collapse to the same underlying point set (\citet{Chapter 3, Section 3.2}{vakil2024rising}):}
+
+\ul{
+  \li{\strong{A single reduced point.} For a [field](ag-002T) #{k}, #{\Spec k} has one prime ideal #{(0)} with stalk #{k}.}
+  \li{\strong{Two disjoint points.} For #{R = k \times k}, the prime ideals are #{\pfr_1 = \{0\} \times k} and #{\pfr_2 = k \times \{0\}}. Localizing kills the complementary factor, giving #{R_{\pfr_i} \cong k}, so #{\Spec(k \times k) \cong \Spec k \sqcup \Spec k}.}
+  \li{\strong{A non-reduced fat point.} For #{R = k[x] / (x^2)}, the unique prime ideal is #{\mfr = (x)}, because #{x} is nilpotent and therefore lies in every prime. The topological space is a single point, yet the stalk #{R_\mfr = k[x] / (x^2)} retains the first-order nilpotent #{x} (distinguishing it from #{\Spec k}).}
+  \li{\strong{Arithmetic points with multiplicity.} For #{R = \ZZ / 12\ZZ \cong \ZZ / 4\ZZ \times \ZZ / 3\ZZ}, the Chinese remainder theorem splits #{\Spec(\ZZ / 12\ZZ)} into two points: a non-reduced point at #{(2)} with stalk #{\ZZ / 4\ZZ} (where #{2} is nilpotent of index #{2}) and a reduced point at #{(3)} with residue field #{\mathbb{F}_3}.}
+}
+
+\tikzfig{\startverb
+\definecolor{specBlue}{HTML}{3288BD}
+\definecolor{specTeal}{HTML}{66C2A5}
+\definecolor{specOrange}{HTML}{F46D43}
+\definecolor{specRed}{HTML}{D53E4F}
+\begin{tikzpicture}[>=stealth, font=\small]
+  % Panel 1: Spec k
+  \begin{scope}[shift={(0,0)}]
+    \node[font=\footnotesize\bfseries] at (0,0.88) {$\operatorname{Spec} k$};
+    \fill[specBlue] (0,0.12) circle (2.8pt);
+    \node[below, font=\scriptsize, align=center] at (0,-0.20) {1 reduced point\\stalk $k$};
+  \end{scope}
+  % Panel 2: Spec (k x k)
+  \begin{scope}[shift={(3.0,0)}]
+    \node[font=\footnotesize\bfseries] at (0,0.88) {$\operatorname{Spec}(k \times k)$};
+    \fill[specBlue] (-0.52,0.12) circle (2.8pt);
+    \fill[specTeal] (0.52,0.12) circle (2.8pt);
+    \node[above, font=\scriptsize, specBlue] at (-0.52,0.22) {$\mathfrak{p}_1$};
+    \node[above, font=\scriptsize, specTeal!75!black] at (0.52,0.22) {$\mathfrak{p}_2$};
+    \node[below, font=\scriptsize, align=center] at (0,-0.20) {2 disjoint points\\stalks $k,\, k$};
+  \end{scope}
+  % Panel 3: Spec k[x]/(x^2)
+  \begin{scope}[shift={(6.15,0)}]
+    \node[font=\footnotesize\bfseries] at (0,0.88) {$\operatorname{Spec} k[x]/(x^2)$};
+    \fill[specOrange!20] (0,0.12) circle (7.5pt);
+    \draw[specOrange, thick, dashed] (0,0.12) circle (7.5pt);
+    \fill[specRed] (0,0.12) circle (2.8pt);
+    \draw[->, thick, specOrange] (0.08,0.12) -- (0.72,0.12);
+    \node[above, font=\scriptsize, specOrange!85!black] at (0.52,0.16) {$x$};
+    \node[below, font=\scriptsize, align=center] at (0,-0.20) {1 fat point\\stalk $k[x]/(x^2)$};
+  \end{scope}
+  % Panel 4: Spec Z/12Z
+  \begin{scope}[shift={(9.65,0)}]
+    \node[font=\footnotesize\bfseries] at (0,0.88) {$\operatorname{Spec} \mathbb{Z}/12\mathbb{Z}$};
+    \fill[specOrange!20] (-0.62,0.12) circle (7.5pt);
+    \draw[specOrange, thick, dashed] (-0.62,0.12) circle (7.5pt);
+    \fill[specRed] (-0.62,0.12) circle (2.8pt);
+    \fill[specBlue] (0.62,0.12) circle (2.8pt);
+    \node[above, font=\scriptsize, specRed] at (-0.62,0.34) {$(2)$};
+    \node[above, font=\scriptsize, specBlue] at (0.62,0.22) {$(3)$};
+    \node[below, font=\scriptsize, align=center] at (0,-0.20) {stalks $\mathbb{Z}/4\mathbb{Z}$\\and $\mathbb{F}_3$};
+  \end{scope}
+\end{tikzpicture}
+\stopverb}

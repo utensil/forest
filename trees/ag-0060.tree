@@ -22,3 +22,46 @@
 }
 
 \p{In both curves, the torsion submodule of #{\Omega_{B/k}} is supported precisely at the singular point #{(0, 0)}, foreshadowing why smooth morphisms are characterized by local freeness of #{\Omega} in the next section.}
+
+\tikzfig{\startverb
+\definecolor{specBlue}{HTML}{3288BD}
+\definecolor{specOrange}{HTML}{F46D43}
+\definecolor{specRed}{HTML}{D53E4F}
+\begin{tikzpicture}[>=stealth, font=\small]
+  % Left: Cuspidal cubic y^2 = x^3 with fibre rank jump at (0,0)
+  \begin{scope}[shift={(0,0)}]
+    \node[font=\footnotesize\bfseries] at (0.85,1.58) {Cusp $y^2 = x^3$};
+    \draw[->, gray!65] (-0.35,0) -- (2.15,0) node[right, black, font=\scriptsize] {$x$};
+    \draw[->, gray!65] (0,-1.05) -- (0,1.15) node[left, black, font=\scriptsize] {$y$};
+    \draw[very thick, specBlue, domain=-0.98:0.98, samples=70]
+      plot ({\x*\x*1.55}, {\x*\x*\x*0.95});
+    % Smooth point rank 1 fibre
+    \fill[specBlue] (1.10,0.58) circle (2.2pt);
+    \draw[->, thick, specOrange] (1.10,0.58) -- (1.65,0.92);
+    \node[right, font=\scriptsize, specOrange!85!black] at (1.62,0.92) {rank $1$};
+    % Cusp skyscraper torsion spike
+    \fill[specRed] (0,0) circle (2.7pt);
+    \draw[ultra thick, specRed, ->] (0,0.08) -- (0,0.88);
+    \node[left, font=\scriptsize, specRed, align=right] at (-0.10,0.56) {rank $2$\\torsion $\omega$};
+    \node[below, font=\scriptsize, align=center] at (0.85,-1.15) {$y\omega = x^2\omega = 0$};
+  \end{scope}
+
+  % Right: Nodal cubic y^2 = x^2(x+1) with fibre rank jump at (0,0)
+  \begin{scope}[shift={(5.7,0)}]
+    \node[font=\footnotesize\bfseries] at (0,1.58) {Node $y^2 = x^2(x+1)$};
+    \draw[->, gray!65] (-1.45,0) -- (1.45,0) node[right, black, font=\scriptsize] {$x$};
+    \draw[->, gray!65] (0,-1.05) -- (0,1.15) node[left, black, font=\scriptsize] {$y$};
+    \draw[very thick, specBlue, domain=-1.26:1.26, samples=80]
+      plot ({\x*\x - 1}, {\x*(\x*\x - 1)*0.75});
+    % Smooth point rank 1 fibre
+    \fill[specBlue] (-1.0,0) circle (2.2pt);
+    \draw[->, thick, specOrange] (-1.0,0) -- (-1.0,0.62);
+    \node[left, font=\scriptsize, specOrange!85!black] at (-1.04,0.52) {rank $1$};
+    % Node skyscraper torsion spike
+    \fill[specRed] (0,0) circle (2.7pt);
+    \draw[ultra thick, specRed, ->] (0,0.08) -- (0,0.88);
+    \node[right, font=\scriptsize, specRed, align=left] at (0.10,0.96) {rank $2$, torsion $\omega$};
+    \node[below, font=\scriptsize, align=center] at (0,-1.15) {$x\omega = y\omega = 0$};
+  \end{scope}
+\end{tikzpicture}
+\stopverb}

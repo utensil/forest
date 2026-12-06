@@ -1,0 +1,49 @@
+\import{ag-macros}
+\meta{agent-authored}{true}
+\tag{ag}
+\tag{math}
+\taxon{Example}
+\title{Transition cocycles and sections of #{\OO(1)} and #{\OO(-1)}}
+\date{2026-12-06}
+
+\p{Specializing \ref{ag-006J} to #{n = 1} and #{n = -1} illustrates how a single sign in the transition function controls whether a \vocabk{line bundle}{ag-006I} admits global sections (\citet{Chapter 14, Section 14.1}{vakil2024rising}):}
+
+\ul{
+  \li{\strong{The hyperplane bundle #{\OO_{\PP^1_k}(1)}.} On #{U_{01} = \Spec k[t, t^{-1}]}, the gluing equation #{f(t) = t\, g(t^{-1})} forces #{f(t) = a_0 + a_1 t} and #{g(t^{-1}) = a_1 + a_0 t^{-1}}. The two basis sections are
+  ##{s_0 = (1,\, t^{-1}), \qquad s_1 = (t,\, 1),}
+  corresponding to the homogeneous coordinates #{x_0} and #{x_1}. Notice that #{s_0} vanishes to order #{1} at #{\infty} (#{t^{-1} = 0}) and is nonvanishing on #{U_0}, while #{s_1} vanishes to order #{1} at #{0} (#{t = 0}) and is nonvanishing on #{U_1}.}
+  \li{\strong{The tautological bundle #{\OO_{\PP^1_k}(-1)}.} Here the gluing equation #{f(t) = t^{-1}\, g(t^{-1})} compares non-negative powers of #{t} on the left with strictly negative powers #{t^{-1}, t^{-2}, \dots} on the right. The only common solution is #{f = g = 0}, so #{\Gamma(\PP^1_k, \OO(-1)) = 0}. Geometrically, #{\OO(-1)} attaches to each line #{\ell \in \PP^1_k} the line #{\ell \subset k^2} itself; any global section defines a morphism #{\PP^1_k \to \AA^2_k} landing in #{\ell} over each #{\ell}, which must be constant by \ref{ag-005J} and hence identically #{0} since #{\bigcap_\ell \ell = \{0\}}.}
+}
+
+\tikzfig{\startverb
+\definecolor{specBlue}{HTML}{3288BD}
+\definecolor{specTeal}{HTML}{66C2A5}
+\definecolor{specOrange}{HTML}{F46D43}
+\definecolor{specRed}{HTML}{D53E4F}
+\begin{tikzpicture}[>=stealth, font=\small]
+  % Chart U_0 and U_1 overlapping on U_01
+  \draw[thick, specBlue, fill=specBlue!8, rounded corners=4pt] (0,0) rectangle (4.0,1.45);
+  \draw[thick, specTeal, fill=specTeal!10, rounded corners=4pt] (3.0,0) rectangle (7.0,1.45);
+  % Overlap highlight
+  \fill[specOrange!14] (3.0,0.03) rectangle (4.0,1.42);
+  \draw[dashed, specOrange!80!black] (3.0,0) -- (3.0,1.45) (4.0,0) -- (4.0,1.45);
+
+  \node[above, font=\footnotesize\bfseries, specBlue] at (1.5,1.50) {$U_0 = \operatorname{Spec} k[t]$};
+  \node[above, font=\footnotesize\bfseries, specTeal!75!black] at (5.5,1.50) {$U_1 = \operatorname{Spec} k[t^{-1}]$};
+  \node[above, font=\scriptsize, specOrange!85!black] at (3.5,1.50) {$U_{01}$};
+
+  % Points 0 and infinity
+  \fill[specRed] (0.85,0.72) circle (2.3pt);
+  \node[below, font=\scriptsize, specRed] at (0.85,0.62) {$0$};
+  \fill[specRed] (6.15,0.72) circle (2.3pt);
+  \node[below, font=\scriptsize, specRed] at (6.15,0.62) {$\infty$};
+
+  % Labels inside charts
+  \node[font=\scriptsize, align=center] at (1.55,1.02) {$f(t) \in k[t]$};
+  \node[font=\scriptsize, align=center] at (5.45,1.02) {$g(t^{-1}) \in k[t^{-1}]$};
+
+  % Gluing arrows below
+  \node[font=\scriptsize, align=center, specBlue!90!black] at (3.5,-0.52) {$\mathcal{O}(1)$:\; $f(t) = t\,g(t^{-1})$ $\;\Longrightarrow\;$ $s_0 = (1, t^{-1})$ vanishes at $\infty$,\; $s_1 = (t, 1)$ vanishes at $0$};
+  \node[font=\scriptsize, align=center, specRed] at (3.5,-1.05) {$\mathcal{O}(-1)$:\; $f(t) = t^{-1}\,g(t^{-1})$ $\;\Longrightarrow\;$ disjoint powers $t^{\ge 0} \cap t^{\le -1} = \{0\}$, so $\Gamma = 0$};
+\end{tikzpicture}
+\stopverb}

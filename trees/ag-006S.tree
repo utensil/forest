@@ -6,7 +6,7 @@
 \title{Čech cohomology of #{\OO(n)} on #{\PP^1_k}}
 \date{2026-12-05}
 
-\p{Let #{k} be a [field](ag-002T) and equip #{\PP^1_k} with the standard two-chart affine cover #{\mathcal{U} = \{U_0, U_1\}} of \ref{ag-005J}. For every integer #{n \in \ZZ}, the \vocabk{Čech cohomology}{ag-006R} of the twisting \vocabk{line bundle}{ag-006J} #{\OO_{\PP^1_k}(n)} is given by (\citet{Lemma 30.8.1}{stacks2017stacks}, [Tag 01XT](https://stacks.math.columbia.edu/tag/01XT); \citet{Chapter III, Section 5, Theorem 5.1}{hartshorne1977graduate}):}
+\p{Let #{k} be a [field](ag-002T) and equip #{\PP^1_k} with the standard two-chart affine cover #{\mathcal{U} = \{U_0, U_1\}} of \ref{ag-005J}. For every integer #{n \in \ZZ}, the \vocabk{Čech cohomology}{ag-006R} of the twisting \vocabk{line bundle}{ag-006I} #{\OO_{\PP^1_k}(n)} is given by (\citet{Lemma 30.8.1}{stacks2017stacks}, [Tag 01XT](https://stacks.math.columbia.edu/tag/01XT); \citet{Chapter III, Section 5, Theorem 5.1}{hartshorne1977graduate}):}
 
 \ol{
   \li{Global sections have dimension #{\max(0,\, n + 1)}:
@@ -67,3 +67,53 @@
     }
   }
 }
+
+\tikzfig{\startverb
+\definecolor{specBlue}{HTML}{3288BD}
+\definecolor{specTeal}{HTML}{66C2A5}
+\definecolor{specOrange}{HTML}{F46D43}
+\definecolor{specRed}{HTML}{D53E4F}
+\begin{tikzpicture}[>=stealth, font=\small, x=0.84cm, y=0.90cm]
+  % Row 1: n = 2 (overlap 0 <= r <= 2 gives H^0, dim 3)
+  \begin{scope}[shift={(0,1.95)}]
+    \node[left, font=\footnotesize\bfseries] at (-3.55,0) {$n = 2$:};
+    \draw[gray!55] (-3.3,0) -- (3.5,0);
+    % Overlap highlight 0..2
+    \fill[specOrange!18, rounded corners=2pt] (-0.36,-0.46) rectangle (2.36,0.24);
+    \draw[specOrange!85!black, thick, rounded corners=2pt] (-0.36,-0.46) rectangle (2.36,0.24);
+    % Ray r >= 0 (k[t]) above
+    \draw[->, very thick, specBlue] (0,0.42) -- (3.45,0.42);
+    \node[above, font=\scriptsize, specBlue] at (2.25,0.46) {$k[t]\;(r \ge 0)$};
+    % Ray r <= 2 (t^2 k[t^{-1}]) below
+    \draw[->, very thick, specTeal!85!black] (2,-0.68) -- (-3.25,-0.68);
+    \node[below, font=\scriptsize, specTeal!75!black] at (-0.85,-0.72) {$t^2 k[t^{-1}]\;(r \le 2)$};
+    \foreach \r in {-3,-2,-1,0,1,2,3} {
+      \fill[black!70] (\r,0) circle (2.1pt);
+      \node[below, font=\tiny, black!75] at (\r,-0.06) {$t^{\r}$};
+    }
+    \node[right, font=\scriptsize, specOrange!85!black, align=left] at (3.65,0) {$\check{H}^0 = \langle 1, t, t^2 \rangle$\\$\check{H}^1 = 0$};
+  \end{scope}
+
+  % Row 2: n = -2 (gap r = -1 gives H^1 = k * t^{-1}, dim 1)
+  \begin{scope}[shift={(0,-0.45)}]
+    \node[left, font=\footnotesize\bfseries] at (-3.55,0) {$n = -2$:};
+    \draw[gray!55] (-3.3,0) -- (3.5,0);
+    % Gap highlight at r = -1
+    \fill[specRed!16, rounded corners=2pt] (-1.38,-0.46) rectangle (-0.62,0.24);
+    \draw[specRed, thick, rounded corners=2pt] (-1.38,-0.46) rectangle (-0.62,0.24);
+    % Ray r >= 0 (k[t]) above
+    \draw[->, very thick, specBlue] (0,0.42) -- (3.45,0.42);
+    \node[above, font=\scriptsize, specBlue] at (2.25,0.46) {$k[t]\;(r \ge 0)$};
+    % Ray r <= -2 (t^{-2} k[t^{-1}]) below
+    \draw[->, very thick, specTeal!85!black] (-2,-0.68) -- (-3.25,-0.68);
+    \node[below, font=\scriptsize, specTeal!75!black] at (-2.55,-0.72) {$r \le -2$};
+    \foreach \r in {-3,-2,0,1,2,3} {
+      \fill[black!70] (\r,0) circle (2.1pt);
+      \node[below, font=\tiny, black!75] at (\r,-0.06) {$t^{\r}$};
+    }
+    \fill[specRed] (-1,0) circle (2.6pt);
+    \node[below, font=\tiny, specRed] at (-1,-0.06) {$t^{-1}$};
+    \node[right, font=\scriptsize, specRed, align=left] at (3.65,0) {$\check{H}^0 = 0$\\$\check{H}^1 = k \cdot t^{-1}$};
+  \end{scope}
+\end{tikzpicture}
+\stopverb}
