@@ -1,0 +1,56 @@
+\import{ag-macros}
+\meta{agent-authored}{true}
+\tag{ag}
+\tag{math}
+\taxon{Example}
+\title{Dual-number tangent spaces of the quadric cone and a planar fat point}
+\date{2026-12-06}
+
+\p{Computing morphisms from #{\Spec k[\epsilon]/(\epsilon^2)} via \ref{ag-005U} makes the difference between ambient tangent dimension and topological dimension completely explicit:}
+
+\ul{
+  \li{\strong{Vertex of the quadric cone.} Let #{X = \Spec k[x, y, z] / (x y - z^2)} and let #{0 = (x, y, z)} be the vertex. A local #{k}-algebra map #{\varphi : k[x, y, z] / (x y - z^2) \to k[\epsilon] / (\epsilon^2)} sending #{(x, y, z)} into #{(\epsilon)} has the form
+  ##{\varphi(x) = a \epsilon, \qquad \varphi(y) = b \epsilon, \qquad \varphi(z) = c \epsilon \qquad (a, b, c \in k).}
+  Because #{\epsilon^2 = 0}, the quadratic relation #{\varphi(x y - z^2) = (a b - c^2) \epsilon^2 = 0} imposes \em{no} constraint on #{(a, b, c)}. Hence #{T_0 X \cong k^3} has dimension #{3} even though #{\dim X = 2}, immediately witnessing the singularity at the vertex.}
+  \li{\strong{Planar fat point.} Let #{Z = \Spec k[x, y] / (x, y)^2}. Its underlying topological space is the single point #{0 = (x, y)}, yet every choice #{(x, y) \mapsto (a \epsilon, b \epsilon)} automatically sends #{(x, y)^2} to #{(\epsilon^2) = 0}. Thus #{T_0 Z \cong k^2}: quotienting by #{\mfr^2} leaves the entire first-order tangent plane #{\mfr / \mfr^2} intact inside a zero-dimensional scheme.}
+}
+
+\tikzfig{\startverb
+\definecolor{specBlue}{HTML}{3288BD}
+\definecolor{specTeal}{HTML}{66C2A5}
+\definecolor{specOrange}{HTML}{F46D43}
+\definecolor{specRed}{HTML}{D53E4F}
+\begin{tikzpicture}[>=stealth, font=\small]
+  % Left: Quadric cone xy = z^2 and 3D tangent space at 0
+  \begin{scope}[shift={(0,0)}]
+    \node[font=\footnotesize\bfseries] at (0,1.62) {Quadric cone $xy = z^2$ at $0$};
+    % Translucent 3D box hinting T_0 X = k^3
+    \fill[specOrange!10] (-1.25,-0.95) rectangle (1.25,0.95);
+    \draw[specOrange!65, dashed] (-1.25,-0.95) rectangle (1.25,0.95);
+    % Cone silhouette
+    \draw[thick, specBlue] (-0.95,1.08) -- (0.95,-1.08);
+    \draw[thick, specBlue] (0.95,1.08) -- (-0.95,-1.08);
+    \draw[thick, specBlue] (0,1.08) ellipse (0.95 and 0.22);
+    \draw[thick, specBlue] (0,-1.08) ellipse (0.95 and 0.22);
+    % 3 tangent vectors at vertex
+    \draw[->, thick, specRed] (0,0) -- (0.78,0.16);
+    \draw[->, thick, specRed] (0,0) -- (0.0,0.82);
+    \draw[->, thick, specRed] (0,0) -- (-0.52,-0.34);
+    \fill[specRed] (0,0) circle (2.5pt);
+    \node[below, font=\scriptsize, align=center] at (0,-1.40) {$\dim X = 2$,\; $\dim_k T_0 X = 3$\\$(ab - c^2)\epsilon^2 = 0$ imposes no linear bound};
+  \end{scope}
+
+  % Right: Planar fat point Spec k[x,y]/(x,y)^2
+  \begin{scope}[shift={(5.8,0)}]
+    \node[font=\footnotesize\bfseries] at (0,1.62) {Planar fat point $\operatorname{Spec} k[x,y]/(x,y)^2$};
+    % Shaded infinitesimal disk
+    \fill[specTeal!18] (0,0) circle (0.78);
+    \draw[specTeal!85!black, thick, dashed] (0,0) circle (0.78);
+    % Two basis tangent arrows
+    \draw[->, thick, specRed] (0,0) -- (0.95,0) node[right, font=\scriptsize] {$a\epsilon$};
+    \draw[->, thick, specRed] (0,0) -- (0,0.95) node[above, font=\scriptsize] {$b\epsilon$};
+    \fill[specRed] (0,0) circle (2.5pt);
+    \node[below, font=\scriptsize, align=center] at (0,-1.40) {$\dim Z = 0$,\; $\dim_k T_0 Z = 2$\\all $(x,y) \mapsto (a\epsilon, b\epsilon)$ vanish on $(x,y)^2$};
+  \end{scope}
+\end{tikzpicture}
+\stopverb}

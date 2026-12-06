@@ -16,3 +16,37 @@
 }
 
 \p{Applying the empty cover of #{U = \emptyset} forces #{\mathcal{F}(\emptyset)} to be a singleton (the zero ring for a sheaf of rings). On any classical algebraic variety #{X}, assigning to each Zariski-open #{U \subset X} the ring #{\OO_X(U)} of functions locally expressible as quotients #{f / g} of polynomials with #{g} nonvanishing gives a sheaf of rings: equality and compatibility of functions are checked pointwise on open covers.}
+
+\tikzfig{\startverb
+\definecolor{specBlue}{HTML}{3288BD}
+\definecolor{specTeal}{HTML}{66C2A5}
+\definecolor{specOrange}{HTML}{F46D43}
+\begin{tikzpicture}[>=stealth, font=\small]
+  % Left: overlapping open sets U_1, U_2 covering U
+  \begin{scope}[shift={(0,0)}]
+    \draw[thick, specBlue, fill=specBlue!10] (-0.65,0) ellipse (1.35 and 0.85);
+    \draw[thick, specTeal, fill=specTeal!12] (0.65,0) ellipse (1.35 and 0.85);
+    \begin{scope}
+      \clip (-0.65,0) ellipse (1.35 and 0.85);
+      \fill[specOrange!22] (0.65,0) ellipse (1.35 and 0.85);
+    \end{scope}
+    \draw[thick, specBlue] (-0.65,0) ellipse (1.35 and 0.85);
+    \draw[thick, specTeal] (0.65,0) ellipse (1.35 and 0.85);
+    \node[font=\footnotesize\bfseries, specBlue] at (-1.25,0.20) {$U_1$};
+    \node[font=\footnotesize\bfseries, specTeal!75!black] at (1.25,0.20) {$U_2$};
+    \node[font=\scriptsize, specOrange!85!black] at (0,0) {$U_1 \cap U_2$};
+    \node[below, font=\scriptsize] at (0,-1.05) {Open cover $U = U_1 \cup U_2$};
+  \end{scope}
+
+  % Right: Equalizer diagram for sheaf gluing
+  \begin{scope}[shift={(5.3,0)}]
+    \node[draw=specBlue, rounded corners=3pt, fill=specBlue!8, thick, text=black, font=\scriptsize, inner sep=4pt] (FU) at (-2.0,0) {$\mathcal{F}(U)$};
+    \node[draw=specTeal!80!black, rounded corners=3pt, fill=specTeal!10, thick, text=black, font=\scriptsize, inner sep=4pt] (F12) at (0.85,0) {$\mathcal{F}(U_1) \times \mathcal{F}(U_2)$};
+    \node[draw=specOrange!85!black, rounded corners=3pt, fill=specOrange!10, thick, text=black, font=\scriptsize, inner sep=4pt] (Fcap) at (4.15,0) {$\mathcal{F}(U_1 \cap U_2)$};
+    \draw[->, thick] (FU) -- (F12) node[midway, above=2pt, font=\scriptsize] {$s \mapsto (s|_{U_1}, s|_{U_2})$};
+    \draw[->, thick, transform canvas={yshift=3.5pt}] (F12) -- (Fcap) node[midway, above=2pt, font=\scriptsize] {$s_1|_{U_1 \cap U_2}$};
+    \draw[->, thick, transform canvas={yshift=-3.5pt}] (F12) -- (Fcap) node[midway, below=2pt, font=\scriptsize] {$s_2|_{U_1 \cap U_2}$};
+    \node[below, font=\scriptsize, align=center] at (1.05,-0.92) {Unique $s \in \mathcal{F}(U)$ whenever $s_1|_{U_1 \cap U_2} = s_2|_{U_1 \cap U_2}$};
+  \end{scope}
+\end{tikzpicture}
+\stopverb}

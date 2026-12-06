@@ -1,0 +1,59 @@
+\import{ag-macros}
+\meta{agent-authored}{true}
+\tag{ag}
+\tag{math}
+\taxon{Example}
+\title{An étale morphism that is not finite}
+\date{2026-12-06}
+
+\p{Every \vocabk{étale}{ag-0065} morphism has finite fibres (\ref{ag-0064}), yet an étale morphism need not be \vocabk{finite}{ag-005S}: open immersions can remove points from individual fibres without breaking the Jacobian condition (\citet{Chapter 24, Section 24.9}{vakil2024rising}).}
+
+\p{Let #{k} be a [field](ag-002T) with #{\operatorname{char}(k) \neq 2}, set #{A = k[t, t^{-1}]}, and puncture the squaring cover of \ref{ag-0065} at the point #{x = 1}:
+##{B = \bigl(A[x] / (x^2 - t)\bigr)_{x - 1} \;\cong\; k\bigl[x,\, x^{-1},\, (x - 1)^{-1}\bigr], \qquad t \longmapsto x^2.}
+Because #{x^2 = t} is a unit in #{A}, the derivative #{\partial_x (x^2 - t) = 2 x} is invertible in #{B}, so #{f : \Spec B \to \Spec A = \mathbb{G}_{m, k}} is étale (it is the open immersion #{D(x - 1) \hookrightarrow \mathbb{G}_{m, k}} followed by squaring).}
+
+\p{However, #{f} is \em{not} finite. If #{B} were a finite #{A}-module, then #{(x - 1)^{-1} \in B} would be integral over #{A = k[x^2, x^{-2}]} and hence also integral over the larger ring #{k[x, x^{-1}]}. That is impossible: #{k[x, x^{-1}]} is a unique factorization domain and therefore integrally closed in #{k(x)}, yet #{(x - 1)^{-1} \notin k[x, x^{-1}]}. Geometrically, over #{t = 1} the fibre drops from two points to the single point #{x = -1}, violating the constancy of fibre degree for finite étale covers.}
+
+\tikzfig{\startverb
+\definecolor{specBlue}{HTML}{3288BD}
+\definecolor{specOrange}{HTML}{F46D43}
+\definecolor{specRed}{HTML}{D53E4F}
+\begin{tikzpicture}[>=stealth, font=\small, scale=0.98]
+  % Base G_m = Spec k[t, t^{-1}] cleanly below curve
+  \draw[->, gray!70] (-0.3,-1.75) -- (4.2,-1.75) node[right, black] {$t$};
+  \draw[very thick, specBlue] (0.08,-1.75) -- (3.85,-1.75);
+  \fill[white] (0,-1.75) circle (2.6pt);
+  \draw[specBlue, thick] (0,-1.75) circle (2.6pt);
+  \node[below, font=\scriptsize, gray!75!black] at (0,-1.85) {$0$};
+  \fill[specRed] (1.35,-1.75) circle (2.3pt);
+  \node[below, font=\scriptsize, specRed] at (1.35,-1.85) {$t = 1$};
+  \node[below, font=\scriptsize, specBlue] at (3.05,-1.85) {$\mathbb{G}_{m,k} = \operatorname{Spec} k[t,t^{-1}]$};
+
+  % Upper curve x^2 = t (split into upper and lower branches for t > 0)
+  \draw[->, gray!70] (0,-1.25) -- (0,1.50) node[above, black] {$x$};
+  % Upper branch x = +sqrt(t), punctured at (1.35, 0.85)
+  \draw[very thick, specBlue, domain=0.06:1.25, samples=40]
+    plot (\x, {0.73*sqrt(\x)});
+  \draw[very thick, specBlue, domain=1.45:3.75, samples=50]
+    plot (\x, {0.73*sqrt(\x)});
+  % Lower branch x = -sqrt(t)
+  \draw[very thick, specBlue, domain=0.06:3.75, samples=60]
+    plot (\x, {-0.73*sqrt(\x)});
+  % Open circles at (0,0) and puncture (1.35, 0.85)
+  \fill[white] (0,0) circle (2.6pt);
+  \draw[specBlue, thick] (0,0) circle (2.6pt);
+  \fill[white] (1.35,0.85) circle (2.9pt);
+  \draw[specRed, thick] (1.35,0.85) circle (2.9pt);
+  % Remaining point at (1.35, -0.85)
+  \fill[specRed] (1.35,-0.85) circle (2.3pt);
+  % Vertical dashed fibre over t = 1 and over generic t = 2.8
+  \draw[dashed, specRed!75] (1.35,0.75) -- (1.35,-1.70);
+  \draw[dashed, gray!65] (2.8,1.22) -- (2.8,-1.70);
+  \fill[specOrange] (2.8,1.22) circle (2.2pt) (2.8,-1.22) circle (2.2pt) (2.8,-1.75) circle (2.2pt);
+  % Labels
+  \node[above, font=\scriptsize, specRed] at (1.35,0.96) {missing $(1,1)$};
+  \node[right, font=\scriptsize, specRed] at (1.42,-0.88) {1-pt fibre};
+  \node[right, font=\scriptsize, specOrange!85!black] at (2.88,0.12) {2-pt fibre};
+  \node[above, font=\scriptsize, specBlue] at (3.35,1.46) {$U = D(x - 1)$};
+\end{tikzpicture}
+\stopverb}
