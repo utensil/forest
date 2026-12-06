@@ -3,9 +3,9 @@
 \tag{ag}
 \tag{math}
 \title{How to read these notes}
-\date{2026-12-05}
+\date{2026-12-06}
 
-\p{The notes are arranged into twelve chapters moving from classical polynomial geometry—zero sets, projective curves, singularities, projections, blowups, and degenerating families—to Grothendieck's language of schemes, differentials, étale neighborhoods, divisors, and sheaf cohomology. The overview diagram below groups the chapters by the geometric questions that drive them.}
+\p{The notes are arranged into twelve chapters moving from classical polynomial geometry—zero sets, projective curves, singularities, projections, blowups, and degenerating families—to Grothendieck's local-to-global language of schemes, differentials, flatness, étale neighborhoods, divisors, and sheaf cohomology. The overview diagram below groups the chapters by the geometric questions that drive them.}
 
 \tikzfig{\startverb
 \definecolor{specBlue}{HTML}{3288BD}
@@ -36,35 +36,35 @@
 ]
   \node[purpose] (P) at (0,0) {
     \textbf{Guiding question}\\[2pt]
-    {\footnotesize How do polynomial ideals capture geometry where smooth manifolds break down—tangencies with multiplicity, singularities, degenerating families, and local branching?}
+    {\footnotesize Starting from polynomial zero loci where smooth manifolds break down—multiplicity, singularities, degenerating families, local branching, and local-to-global obstructions—what algebraic machinery repairs each failure?}
   };
 
-  \node[box] (C1) at (0,-2.05) {
+  \node[box] (C1) at (0,-2.15) {
     \textbf{Chapter 1: Introduction}\\
     {\footnotesize Motivation and aim · prerequisites and conventions · reading guide · limitations}
   };
 
-  \node[box] (C2) at (0,-4.3) {
+  \node[box] (C2) at (0,-4.4) {
     \textbf{Chapters 2--4: Affine varieties, projective space, and singularities}\\
     {\footnotesize Nullstellensatz, Zariski topology, dimension · $\mathbb{P}^n$, Bézout, elliptic cubics · tangent cones, Milnor/Tjurina invariants, ADE surfaces, $S^3$ links}
   };
 
-  \node[box] (C3) at (0,-6.7) {
+  \node[box] (C3) at (0,-6.8) {
     \textbf{Chapters 5--7: Projections, blowups, and families}\\
     {\footnotesize Elimination, resultants, discriminants · rational maps, blowups, surface gallery · flat vs.\ jumping families, Legendre cubics, $j$-invariant}
   };
 
-  \node[box] (C4) at (0,-9.1) {
+  \node[box] (C4) at (0,-9.2) {
     \textbf{Chapters 8--9: Prime spectra, sheaves, and schemes}\\
     {\footnotesize $\operatorname{Spec} R$, structure sheaf $\mathcal{O}_{\operatorname{Spec} R}$, fat points · gluing ($\mathbb{P}^1_k$, doubled origin), fibre products, $\operatorname{Proj}$, separatedness}
   };
 
-  \node[box] (C5) at (0,-11.5) {
-    \textbf{Chapters 10--11: Differentials, smoothness, flatness, and étale neighborhoods}\\
+  \node[box] (C5) at (0,-11.6) {
+    \textbf{Chapters 10--11: Infinitesimals, differentials, flatness, and étale neighborhoods}\\
     {\footnotesize Dual-number tangent spaces, Kähler differentials $\Omega_{B/A}$ · smooth, unramified, étale, flat · Henselization, Galois descent, nodal branch splitting}
   };
 
-  \node[box] (C6) at (0,-13.9) {
+  \node[box] (C6) at (0,-14.0) {
     \textbf{Chapter 12: Coherent sheaves, divisors, and cohomology}\\
     {\footnotesize Quasi-coherent sheaves, $\mathcal{O}(n)$, Euler sequence · Weil vs.\ Cartier divisors, $\operatorname{Cl}(V(xy-z^2)) \cong \mathbb{Z}/2\mathbb{Z}$ · Čech cohomology, Riemann--Roch, Serre duality, GAGA}
   };
@@ -78,17 +78,68 @@
 \end{tikzpicture}
 \stopverb}
 
+\p{Each motivating obstruction introduced in \ref{ag-002H} is resolved by specific algebraic tools across the suite. The thread map below pairs the four guiding obstructions with the results that resolve them:}
+
+\tikzfig{\startverb
+\definecolor{specBlue}{HTML}{3288BD}
+\definecolor{specTeal}{HTML}{66C2A5}
+\definecolor{specOrange}{HTML}{F46D43}
+\definecolor{specRed}{HTML}{D53E4F}
+\begin{tikzpicture}[
+  >=stealth,
+  font=\small,
+  obs/.style={
+    draw=specRed!80!black,
+    fill=specRed!6,
+    rounded corners=3pt,
+    thick,
+    align=left,
+    text width=4.6cm,
+    inner sep=4.5pt,
+    font=\scriptsize
+  },
+  res/.style={
+    draw=specTeal!80!black,
+    fill=specTeal!8,
+    rounded corners=3pt,
+    thick,
+    align=left,
+    text width=5.6cm,
+    inner sep=4.5pt,
+    font=\scriptsize
+  },
+  arr/.style={->, thick, specBlue!85!black}
+]
+  \node[obs] (W1) at (0,0) {\textbf{Radical collapse \& tangency}\\$V(x^2)=V(x)$; parabolic tangency};
+  \node[res] (R1) at (6.0,0) {\textbf{Nilpotents \& fibre products (Ch.\ 3, 8, 9)}\\Local $I_p$, fat points $\operatorname{Spec} k[x]/(x^2)$, $C_d \times_{\mathbb{A}^2} L$};
+
+  \node[obs] (W2) at (0,-1.55) {\textbf{Singularities \& branching}\\Cusp trefoil; Zariski-irreducible node};
+  \node[res] (R2) at (6.0,-1.55) {\textbf{Blowups, $\Omega$, \& étale covers (Ch.\ 4, 6, 10, 11)}\\$\mu/\tau$ \& $S^3$ links, blowup resolution, $\Omega$-torsion, étale splitting \& $R^h$};
+
+  \node[obs] (W3) at (0,-3.10) {\textbf{Degenerating families}\\Jumping fibre $V(tx,ty)$ vs.\ cone};
+  \node[res] (R3) at (6.0,-3.10) {\textbf{Flatness (Ch.\ 7, 10)}\\Upper semicontinuity, flat $\Leftrightarrow$ torsion-free over $k[t]$, constant fibre dimension};
+
+  \node[obs] (W4) at (0,-4.65) {\textbf{Local-to-global obstructions}\\$\mathbb{A}^2\setminus\{0\}$, $\mathbb{P}^1$, non-Cartier cone ruling};
+  \node[res] (R4) at (6.0,-4.65) {\textbf{Sheaves, divisors, \& cohomology (Ch.\ 8, 9, 12)}\\Hartogs, $\Gamma(\mathbb{P}^1,\mathcal{O})=k$, $\operatorname{Cl}(V(xy-z^2))\cong\mathbb{Z}/2\mathbb{Z}$, $\check{H}^1(\mathbb{P}^1,\mathcal{O}(-2))\cong k$};
+
+  \draw[arr] (W1.east) -- (R1.west);
+  \draw[arr] (W2.east) -- (R2.west);
+  \draw[arr] (W3.east) -- (R3.west);
+  \draw[arr] (W4.east) -- (R4.west);
+\end{tikzpicture}
+\stopverb}
+
 \ul{
   \li{\strong{Chapter 1: Introduction (\ref{ag-002G}).} Motivation (\ref{ag-002H}), conventions (\ref{ag-002J}), this reading guide, and centralized limitations (\ref{ag-002Q}).}
-  \li{\strong{Chapter 2: Polynomial equations and the algebra–geometry dictionary (\ref{ag-002S}).} Zero loci, radicals, Hilbert's Strong Nullstellensatz via Rabinowitsch (\ref{ag-001S}), Zariski topology, Krull dimension, coordinate rings, and local rings.}
-  \li{\strong{Chapter 3: Intersection multiplicity and projective space (\ref{ag-001M}).} Local intersection multiplicity (\ref{ag-002N}), projective space #{\PP^n}, homogeneous ideals, Bézout's theorem (\ref{ag-003J}), and smooth plane cubics (\ref{ag-003M}).}
-  \li{\strong{Chapter 4: Singular points and tangent spaces (\ref{ag-001T}).} Zariski tangent spaces, tangent cones, Milnor and Tjurina invariants (\ref{ag-002O}), #{S^3} links (\ref{ag-001Y}), and ADE surface singularities (\ref{ag-003W}, \ref{ag-003X}).}
-  \li{\strong{Chapter 5: Projections, elimination, and discriminants (\ref{ag-003Z}).} The Closure Theorem (\ref{ag-0046}), Chevalley's constructibility theorem, Sylvester resultants (\ref{ag-0049}), and discriminants (\ref{ag-004D}).}
+  \li{\strong{Chapter 2: Polynomial equations and the algebra–geometry dictionary (\ref{ag-002S}).} Zero loci, radicals, Hilbert's Strong Nullstellensatz via Rabinowitsch (\ref{ag-001S}), Zariski topology, Krull dimension (\ref{ag-0038}, \ref{ag-006X}), coordinate rings, and local rings.}
+  \li{\strong{Chapter 3: Intersection multiplicity and projective space (\ref{ag-001M}).} Local intersection multiplicity (\ref{ag-002N}), projective space #{\PP^n}, homogeneous ideals, Bézout's theorem (\ref{ag-003J}), smooth plane cubics (\ref{ag-003M}), and curve multiplicity (\ref{ag-003O}, \ref{ag-006Y}).}
+  \li{\strong{Chapter 4: Singular points and tangent spaces (\ref{ag-001T}).} Zariski tangent spaces (\ref{ag-003R}), tangent cones and hypersurface smoothness (\ref{ag-001W}, \ref{ag-006W}), Milnor and Tjurina invariants (\ref{ag-002O}), #{S^3} links (\ref{ag-001Y}), and ADE surface singularities (\ref{ag-003W}, \ref{ag-003X}).}
+  \li{\strong{Chapter 5: Projections, elimination, and discriminants (\ref{ag-003Z}).} The Closure Theorem (\ref{ag-0046}), Chevalley's constructibility theorem, Sylvester resultants (\ref{ag-0049}, \ref{ag-004B}), and discriminants (\ref{ag-004D}).}
   \li{\strong{Chapter 6: Blowing up and birational geometry (\ref{ag-004F}).} Rational maps and birationality, affine blowup of the origin, resolving plane curve singularities and the #{A_1} cone (\ref{ag-004O}, \ref{ag-004P}, \ref{ag-004Q}), and a gallery of classical algebraic surfaces (\ref{ag-004S}).}
   \li{\strong{Chapter 7: Families and degenerations (\ref{ag-004X}).} Cone smoothing, jumping fibres, colliding roots, the Legendre family of elliptic curves (\ref{ag-0053}), and the #{j}-invariant (\ref{ag-0054}).}
   \li{\strong{Chapter 8: Prime spectra and the structure sheaf (\ref{ag-0024}).} Prime spectra #{\Spec R}, sheaves, the full partition-of-unity proof of #{\Gamma(D(f), \OO_{\Spec R}) \cong R_f} (\ref{ag-0027}), and nilpotent scheme-theoretic intersections (\ref{ag-0029}).}
   \li{\strong{Chapter 9: Schemes and fibre products (\ref{ag-005H}).} General schemes, gluing #{\PP^1_k} and the doubled origin (\ref{ag-005J}, \ref{ag-005K}), fibre products and arithmetic fibres (\ref{ag-005N}, \ref{ag-005O}), #{\operatorname{Proj}}, and separatedness (\ref{ag-005R}).}
-  \li{\strong{Chapter 10: Infinitesimals, differentials, and morphisms (\ref{ag-005S}).} Dual-number tangent spaces, Kähler differentials #{\Omega_{B/A}} (\ref{ag-005Y}), smooth, unramified, étale, and flat morphisms (\ref{ag-0065}, \ref{ag-006B}).}
+  \li{\strong{Chapter 10: Infinitesimals, differentials, and morphisms (\ref{ag-005S}).} Dual-number tangent spaces (\ref{ag-005U}), Kähler differentials #{\Omega_{B/A}} (\ref{ag-005Y}, \ref{ag-0060}), and smooth, unramified, étale, and flat morphisms (\ref{ag-0065}, \ref{ag-006B}).}
   \li{\strong{Chapter 11: Étale neighborhoods (\ref{ag-002A}).} Étale branch splitting for nodal curves (\ref{ag-002E}, \ref{ag-002F}), Henselization (\ref{ag-006E}), and étale/Galois descent (\ref{ag-006F}).}
   \li{\strong{Chapter 12: Coherent sheaves, divisors, and cohomology (\ref{ag-006G}).} Quasi-coherent sheaves, #{\OO(n)}, Euler's sequence, Weil versus Cartier divisors (\ref{ag-006O}), Čech cohomology of #{\OO(n)} on #{\PP^1_k} (\ref{ag-006S}), Riemann–Roch, Serre duality, and GAGA (\ref{ag-006V}).}
 }
