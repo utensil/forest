@@ -3,31 +3,125 @@
 \tag{math}
 \tag{grip}
 \taxon{Remark}
-\title{What did not unify in the machine learning capability test}
-\date{2026-12-04}
+\title{Practical scope and research boundaries when applying Circuits to machine learning}
+\date{2026-12-06}
 
-\p{The 4 worked examples of this chapter show how far Grip's existing
-5-family language reaches with zero ML-specific primitives, and equally
-where it stops:}
+\p{The 4 sections of this chapter (\ref{grip-00BQ}, \ref{grip-00C0},
+\ref{grip-00CA}, and \ref{grip-00CH}) apply Grip's existing 5-family
+graphical language, with no new family, interface, or primitive rule, to 4
+modern machine learning architectures while keeping physics graphical reasoning
+unchanged. Across all 4 models, every derivation rewrites the same
+architecture figure that resembles the literature diagram, one local rule per
+equals sign, moving between abstraction levels strictly by rule Def
+(\ref{grip-00BH}, \ref{grip-00BL}).}
 
-\ol{
-  \li{\strong{Non-smooth activations.} Piecewise-linear activations such as
-  ReLU, hard thresholding, and argmax fall outside Design choice D6
-  ([action boxes](grip-00AX), \ref{grip-00AZ}). Extending stationary closing
-  beyond smooth #{C^1}/#{C^2} layers would require subdifferential or
-  Clarke-calculus semantics rather than smooth [multiplier actions](grip-00AX).}
-  \li{\strong{Stochastic optimization dynamics.} Rules S and E compute exact
-  deterministic parameter gradients of a fixed loss action. Mini-batch noise,
-  adaptive preconditioners, learning-rate dynamics, and implicit regularization
-  of stochastic gradient descent are not captured by stationary closing.}
-  \li{\strong{Non-Gaussian integration beyond stationary phase.} Rule S records
-  classical stationary values with running scalar #{1} (\ref{grip-00AY}). Exact
-  non-Gaussian marginalization, partition functions, and loop corrections
-  require Gaussian integration (C2), Feynman expansions (Pairings), or
-  numerical sampling rather than stationary closing.}
-  \li{\strong{Multiple stationary branches.} When #{\partial_V A = 0} admits
-  multiple solutions (non-convex training objectives, multimodal posteriors, or
-  caustics where #{\partial^2_V A} degenerates), rule S closes only locally
-  along a chosen nondegenerate branch (\ref{grip-00AZ} (1)) and supplies no
-  global branch-selection principle (\ref{grip-00AU}).}
+\p{\strong{Summary across the 4 architecture sections.} The table below
+records the resemblance result, top-level derivations, zoom points, hypothesis
+outcomes, and remaining tensions for each section.}
+
+\table{
+  \thead{\tr{\th{Section}\th{Resemblance per feature}\th{Top-level results}\th{Zoom points}\th{Discharged and failed hypotheses}\th{Tensions}}}
+  \tbody{
+    \tr{
+      \td{9.1 Transformers and their residual stream (\ref{grip-00BQ})}
+      \td{Residual stack matches \citet{Figure 2}{he2016deep} (\ref{grip-00B8}); post-layer-normalization encoder and attention match \citet{Figures 1 and 2}{vaswani2017attention} up to vertical orientation (\ref{grip-00B9}); pre-layer-normalization matches \citet{Figure 1(b)}{xiong2020layer} (\ref{grip-00BW}); smooth activations replace rectified linear unit (ReLU).}
+      \td{Highway backpropagation as discrete costate recurrence (\ref{grip-00BS}); depth Euler limit (\ref{grip-00BU}); pre- versus post-layer-normalization highway (\ref{grip-00BW}); permutation equivariance and breaking by masks and positional encodings (\ref{grip-00BX}); encoder-decoder gradient split (\ref{grip-00BY}).}
+      \td{Residual branch parameter gradient (\ref{grip-00BT}); attention scores and softmax backpropagation (\ref{grip-00BZ}).}
+      \td{Discharged: smooth #{C^2} layers, #{\varepsilon > 0} layer normalization, compact tube and Lipschitz bounds for the Euler limit (\ref{grip-00BT}, \ref{grip-00BU}, \ref{grip-00BN}). Failed: non-smooth ReLU; permutation equivariance fails when causal masks or positional encodings are inserted (\ref{grip-00BX}); post-layer-normalization loses the clean identity highway (\ref{grip-00BW}).}
+      \td{Softmax normalization has no physics counterpart; causal masking breaks symmetry by design; multi-head projections add bookkeeping density when unfolded.}
+    }
+    \tr{
+      \td{9.2 Geometric Clifford algebra networks (\ref{grip-00C0})}
+      \td{Multivector group-action layer, sandwich conjugation, grade-wise nonlinearity, and stack match \citek{ruhe2023gcan} (\ref{grip-00BA}); fixed-weight Clifford group equivariant core matches \citek{ruhe2024clifford} in Strands (\ref{grip-00C9}).}
+      \td{Joint equivariance of one layer (\ref{grip-00C5}) and the stack (\ref{grip-00C6}); contragredient covector gradients (\ref{grip-00C7}); fixed-weight Strands correspondence (\ref{grip-00C9}).}
+      \td{Layer unfolding (\ref{grip-00C5}); backpropagation through the sandwich product inside one group-action box (\ref{grip-00C8}).}
+      \td{Discharged: invertible versors in #{\mathrm{Pin}(3,0,1)} and unit motors in #{\mathrm{Spin}(3,0,1)} (\ref{grip-00C3}, \ref{grip-00C4}); algebra automorphism for geometric product (\ref{grip-00C9}). Failed: fixing non-central motors breaks input-only equivariance (\ref{grip-00C5}); Euclidean gradient-vector equivariance fails under projective translations (shears), holding only for #{\mathrm{Pin}(3,0)} (\ref{grip-00C7}); Schur reduction does not apply to the bilinear geometric product (\ref{grip-00C9}).}
+      \td{Circuits captures joint motor-and-input equivariance while Strands captures fixed-weight input equivariance via one cross-family interface (Design choice F-1); projective degenerate metric breaks Euclidean inner-product identification of covectors.}
+    }
+    \tr{
+      \td{9.3 Denoising diffusion probabilistic models (\ref{grip-00CA})}
+      \td{Vertical forward and reverse chains match \citet{Figure 2}{ho2020denoising} up to a 90-degree rotation (\ref{grip-00CC}, \ref{grip-00CE}); denoiser network stays an opaque map box.}
+      \td{Gaussian chain collapse and closed-form posterior (\ref{grip-00BB}); reverse disintegration of tractable conditional versus non-Gaussian true reverse marginal (\ref{grip-00CD}); weighted noise-prediction training and score-matching reduction (\ref{grip-00CF}).}
+      \td{Exact Gaussian Tweedie formula via rule C2 and rule E versus integral counterpart for general data laws (\ref{grip-00CG}).}
+      \td{Discharged: positive variances #{\beta_t \in (0, 1)} for Gaussian precision boxes; locally integrable gradient envelope for outer training expectations (\ref{grip-00CF}); uniform Gaussian gradient bound for general-law Tweedie differentiation (\ref{grip-00CG}). Failed: degenerate step #{t = 1} lies outside rule C6 (\ref{grip-00BB}, \ref{grip-00CD}); true reverse marginal is non-Gaussian and disintegration is not functorial (\ref{grip-005P}, \ref{grip-00CD}); rule E gives a stationary value rather than the non-Gaussian posterior mean (\ref{grip-00CG}).}
+      \td{Outer expectation over data and noise sits beside the graphical rules as one analytic step; non-Gaussian posterior averaging separates log-integrals from stationary closing (\ref{grip-00AY}); denoiser internals are left opaque.}
+    }
+    \tr{
+      \td{9.4 Conditional flow matching (\ref{grip-00CH})}
+      \td{Weakest architectural resemblance target because \citek{lipman2023flow} draw density trajectories rather than block diagrams; the Euler sampler inherits the residual stream of Section 9.1 (\ref{grip-00CJ}).}
+      \td{Simulation-free training chain and parameter gradient (\ref{grip-00CL}); trained-sampler costate recurrence, Euler limit, and two-component Gaussian mixture check (\ref{grip-00BC}).}
+      \td{Unfolding the conditional velocity box on a Gaussian probability path (\ref{grip-00CK}).}
+      \td{Discharged: [dominated-convergence majorants](grip-00CI) for equivalence of conditional and marginal objectives; compact tube and Lipschitz bounds on #{v_\theta} and #{D_x v_\theta} for the sampler Euler limit (\ref{grip-00BN}, \ref{grip-00BC}). Failed: non-smooth velocity networks or trajectories that blow up in finite time leave the smooth Euler-limit hypotheses (\ref{grip-00BN}, \ref{grip-00BC}).}
+      \td{Training is simulation-free (no costate needed) while differentiating through a trained sampler uses the costate; objective equivalence is off-target analysis cited rather than proved graphically.}
+    }
+  }
 }
+
+\p{\strong{Practical boundary drawn by what gets integrated.} Separating what
+stays inside Circuits from where genuine mathematical boundaries begin turns on
+which variable is integrated and whether closing stays smooth:}
+
+\ul{
+  \li{\strong{Inside the current Circuits calculus.} Deterministic smooth
+  architectures, single-sample and finite mini-batch backpropagation (a sum of
+  [residual-stream action boxes](grip-00BR) with a copy spider on #{\theta},
+  scaled by #{1/B} when #{B} is invertible in the ground ring), exact group
+  equivariance and contragredient covector laws (\ref{grip-00B4}, \ref{grip-00BX},
+  \ref{grip-00C5} to \ref{grip-00C7}), continuous-time ordinary differential
+  equation (ODE) adjoints via the discrete Euler limit (\ref{grip-00BN},
+  \ref{grip-00BU}, \ref{grip-00BC}), Gaussian chain collapse and conditioning
+  (\ref{grip-00BB}, \ref{grip-00CD}), and training objectives written as an
+  outer expectation over a parameter-independent data or noise distribution
+  (including variational-autoencoder objectives with a reparameterized Gaussian
+  encoder, dropout masks, denoising diffusion losses in \ref{grip-00CF}, and
+  conditional flow matching losses in \ref{grip-00CL}). In each outer-integral
+  objective, the integrand is a closed Circuits action differentiated rule by
+  rule, and passing the parameter derivative through the outer integral is one
+  stated analytic step under a dominating integrable bound.}
+
+  \li{\strong{Real limits, with routes forward.} Three boundaries are genuine
+  mathematical limits of the smooth stationary-closing band, not omissions of
+  notation. Each has a concrete route forward discussed in the Chapter 8
+  Outlook remark (\ref{grip-00CN}):
+  \ol{
+    \li{\em{Integrals over the closed variable (limit of rule E).} When an
+    internal variable is integrated against a non-Gaussian measure, as in
+    general Tweedie posterior means (\ref{grip-00CG}), partition functions, and
+    marginal likelihoods, the derivative of the log-integral is a posterior
+    mean rather than the stationary value read by rule E (\ref{grip-00AY}).
+    \em{Route forward:} Channels, via a channel followed by discard or a
+    cumulant-expansion Proposition with stated hypotheses, leaving rule E
+    unchanged as a stationary-value rule (\ref{grip-00CN}).}
+    \li{\em{Parameter-dependent measures (limit of Circuits).} Policy
+    gradients differentiate a measure that depends on #{\theta} itself, so the
+    expectation cannot be treated as an outer parameter-independent integral.
+    \em{Route forward:} the score-function identity stated as a Channels
+    Proposition under a differentiation-under-the-integral hypothesis
+    (\ref{grip-00CN}).}
+    \li{\em{Non-smooth closing (limit of the smooth band).} Piecewise-linear
+    or discontinuous operations such as ReLU, max-pooling, argmax, and top-#{k}
+    routing fall outside Design choice D6 (\ref{grip-003B}, \ref{grip-00AZ}),
+    and non-convex closing with multiple stationary branches admits only local
+    nondegenerate closing (\ref{grip-00AU}). \em{Route forward:} a separate
+    convex subgradient band of rule S alongside nonlinear settling, leaving the
+    smooth rule S band unchanged (\ref{grip-00AU}, \ref{grip-00CN}).}
+  }}
+
+  \li{\strong{Deliberate exclusions.} Two concerns of deep learning engineering
+  are excluded by design rather than by mathematical obstruction. First,
+  evaluation schedules such as activation checkpointing, recomputation,
+  key-value caching, and distributed sharding change computational cost and
+  memory footprint, not the mathematical value of a diagram; Grip proves by
+  associativity and congruence (rule C4 in \ref{grip-004H}, rule S-assoc in
+  \ref{grip-00B2}, and \ref{grip-00BL}) that the alternative orderings agree as
+  values and makes no cost claim. Second, executable semantics and
+  finite-precision floating-point rounding concern how a machine evaluates a
+  program rather than which mathematical relation holds over a commutative ring
+  (\ref{grip-00CN}).}
+}
+
+\p{For a detailed discussion of how settling (rule C9), Channels Propositions,
+and these exclusions organize future extensions without affecting the physics
+rules, see the Chapter 8 Outlook remark (\ref{grip-00CN}). For a comparison
+with a categorical account of deep learning data flows and a Lean formalization
+of neural networks, see \ref{grip-00CM}.}

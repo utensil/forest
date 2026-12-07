@@ -1,0 +1,110 @@
+\import{grip-macros}
+\meta{agent-authored}{true}
+\tag{math}
+\tag{grip}
+\taxon{Remark}
+\title{Addressing the limitations met in machine learning: settling, channels, and deliberate exclusions}
+\date{2026-12-06}
+
+\p{When Grip's 5-family graphical language is applied to machine learning
+architectures in \ref{grip-00B6} (summarized in \ref{grip-00BD}),
+the practical boundaries encountered are iterative limits (training to a
+stationary point, sampling chains, and rollouts), stochastic expectations
+beyond outer parameter-independent integrals (non-Gaussian posterior means and
+policy gradients), non-smooth operations such as the rectified linear unit
+(ReLU), and engineering concerns such as evaluation schedules and
+finite-precision arithmetic. This remark records how each limitation fits into
+Grip's decided design without adding any new family, tier, symbol, or primitive
+rule, and without changing the physics rules.}
+
+\p{Grip does not add a family for staged or stochastic processes. A loop, a
+rollout, or an iteration is a chain of identical cells glued along a shared
+wire, and its long-run behavior is the settled boundary of that chain. This is
+one application of the family's own closing rule, live as the settled-boundary
+rule C9 (\ref{grip-00AC}, soundness in \ref{grip-00AG}), under a named
+invertibility hypothesis. Settling is an ordinary rule distributed across
+chapters by role rather than a separate family, with existence and selection
+proved separately in each setting: by positivity when the shared variable is
+integrated (\ref{grip-00AH}, \ref{grip-00AJ}), by a least or stabilizing fixed
+point when it is extremized (\ref{grip-00AI}), and by an invariant state when
+channels are composed (\ref{grip-00AP}), alongside parameter response
+(\ref{grip-00AK}) and scope limits (\ref{grip-00AL}). Training to a stationary
+point, sampling by a Markov chain, renormalization-group fixed points, and
+Schwinger-Dyson self-consistency are instances. Expectations over a
+parameter-dependent measure and non-Gaussian posterior means are met in
+Channels by Propositions with stated hypotheses, not by extending rule E.
+Checkpointing and caching change cost, not value: Grip proves that the
+alternatives agree as values and makes no claim about which is cheaper. What
+remains open is chains whose cells change from step to step, and nonlinear
+closing beyond the convex case. Each would be a Proposition or a separate band
+of an existing rule, not new syntax.}
+
+\p{The table below classifies each limitation met in \ref{grip-00BD} under this
+design rule (a band of an existing rule or family, a Proposition with stated
+hypotheses, or an exclusion with a reason):}
+
+\table{
+  \thead{\tr{\th{Limitation (where met)}\th{Kind}\th{Route}\th{Effect on physics rules}}}
+  \tbody{
+    \tr{
+      \td{Training to a stationary point (\ref{grip-00BD})}
+      \td{Proposition}
+      \td{Settling, extremize flavor; selection by a least or stabilizing fixed point (\ref{grip-00AI}).}
+      \td{None; rule C9 unchanged.}
+    }
+    \tr{
+      \td{Markov chain sampling, reinforcement-learning rollouts}
+      \td{Proposition}
+      \td{Settling, evolve flavor; invariant state (\ref{grip-00AP}).}
+      \td{None.}
+    }
+    \tr{
+      \td{Renormalization-group fixed points, Schwinger-Dyson self-consistency}
+      \td{Proposition}
+      \td{Settling, integrate flavor; selection by positivity (\ref{grip-00AH}, \ref{grip-00AJ}).}
+      \td{None.}
+    }
+    \tr{
+      \td{Chains whose cells change from step to step (learning-rate and noise schedules)}
+      \td{Open; one Proposition each}
+      \td{Rule C9 covers identical cells only (\ref{grip-00AL}).}
+      \td{None.}
+    }
+    \tr{
+      \td{Non-Gaussian posterior means, partition functions (\ref{grip-00CG})}
+      \td{Proposition}
+      \td{Channels: a channel followed by discard, or a cumulant expansion with stated hypotheses; rule E stays a stationary-value rule.}
+      \td{None; rule E unchanged.}
+    }
+    \tr{
+      \td{Policy gradients (parameter-dependent measure)}
+      \td{Proposition}
+      \td{Channels: the score-function identity, under the hypothesis that differentiation under the integral is allowed.}
+      \td{None.}
+    }
+    \tr{
+      \td{General stochastic expectations}
+      \td{Band of an existing family}
+      \td{Channels already works on #{C^*}- and von Neumann algebras (\ref{grip-00AP}); only interface IP9 is finite (\ref{grip-008Q}); no new family (Design choice D3, \ref{grip-0035}).}
+      \td{None.}
+    }
+    \tr{
+      \td{Non-smooth closing (ReLU, max-pooling, top-#{k} routing)}
+      \td{Research item; a new band of rule S}
+      \td{A convex subgradient version of rule S, beside nonlinear settling (\ref{grip-00AU}).}
+      \td{Smooth rule S unchanged; the band is separate.}
+    }
+    \tr{
+      \td{Checkpointing, recomputation, key-value caching, distribution schedules}
+      \td{Exclusion}
+      \td{They change cost, not value; Grip proves that the alternatives agree as values (rule C4, \ref{grip-004H}; \ref{grip-00BL}) and makes no cost claim.}
+      \td{None.}
+    }
+    \tr{
+      \td{Executable and finite-precision semantics}
+      \td{Exclusion}
+      \td{They concern how a value is computed, not which value; Grip is general mathematics over commutative rings; TorchLean is noted in the comparison remark (\ref{grip-00CM}).}
+      \td{None.}
+    }
+  }
+}

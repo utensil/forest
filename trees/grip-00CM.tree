@@ -1,0 +1,93 @@
+\import{grip-macros}
+\meta{agent-authored}{true}
+\tag{math}
+\tag{grip}
+\taxon{Remark}
+\title{Comparison with a categorical account of deep learning data flows and a Lean formalization of neural networks}
+\date{2026-12-06}
+
+\p{This remark compares Grip's extended Circuits calculus (Chapters 5 and 6) and
+its neural-architecture applications (Chapter 9) with two contemporary
+formalizations: a categorical account of deep learning data flows
+(\citek{abbott2026grab}) and a Lean 4 formalization of neural networks
+(\citek{george2026torchlean}). The comparison stays within what bears directly
+on Grip's rewrite rules and records each work strictly by what it states, with
+section references.}
+
+\p{\strong{Categorical data flows (\citek{abbott2026grab}).} Abbott and Zardini
+introduce heterogeneous taped categories built over symmetric monoidal
+categories and hypergraphs (\citet{Section 3, in particular Section
+3.4}{abbott2026grab}), accompanied by a Lean library (\code{mit-zardini-lab/leanncd})
+that the authors describe as agent-generated (\citet{Section 1}{abbott2026grab}).
+In their framework, random seeds live as Markov kernels in the category of
+Borel spaces and Markov kernels, glued to a core chain of piecewise analytic
+functions chosen so that operations such as the rectified linear unit (ReLU)
+and max belong to the core (\citet{Section 4.1}{abbott2026grab}).
+Backpropagation is formulated as a reverse-derivative chain (\citet{Section
+4.3}{abbott2026grab}). Congruence under gluing is used to justify
+storage-recomputation trade-offs, such as recomputing attention scores during
+the backward pass (\citet{Sections 3.4.3 and 4.4}{abbott2026grab}). Their
+case studies further model long-range data reuse such as encoder outputs read
+by multiple decoder layers (\citet{Section 5.2}{abbott2026grab}), gated
+top-#{k} sparsity (\citet{Section 5.3}{abbott2026grab}), and the
+last-in-first-out tape structure of U-Nets (\citet{Section 5.4}{abbott2026grab}).}
+
+\p{There are 5 concrete points of contact between the two formalisms:}
+
+\ul{
+  \li{\em{Reverse chain versus rule E readout.} Their reverse-derivative
+  chain plays the same role as Grip's costate read off by rule E
+  (\ref{grip-00BG}, \ref{grip-00BK}). Because Grip derives rule E from
+  stationary closing (rule S), the same Circuits picture also yields canonical
+  momenta in discrete mechanics (\ref{grip-00B5}) and backpropagation in neural
+  stacks (\ref{grip-00BS}).}
+  \li{\em{Congruence under gluing.} Their congruence theorem for alternative
+  evaluation schedules corresponds to Grip's order-independence and congruence
+  results (rule C4 in \ref{grip-004H}, rule S-assoc in \ref{grip-00B2}, and
+  \ref{grip-00BL}), with the distinction that Grip establishes equality of
+  values only and makes no claim about storage or runtime cost (\ref{grip-00BD}).}
+  \li{\em{Long-range reuse.} Their partial-hypergraph representation of an
+  encoder output read across decoder layers corresponds to Grip's copy spider
+  on Circuits wires together with copy and add duality, which splits and sums
+  the returning gradients (\ref{grip-00BF}, \ref{grip-00BY}).}
+  \li{\em{Piecewise analytic core versus smooth band.} Their piecewise
+  analytic category admits ReLU and max directly, whereas Grip keeps rule S in
+  the smooth #{C^1}/#{C^2} band and places non-smooth closing in a separate
+  research direction (\ref{grip-00BD}, \ref{grip-00CN}).}
+  \li{\em{Markov kernels versus Channels.} Their separation of randomness in
+  a Markov category beside the deterministic core mirrors Grip's separation of
+  probabilistic and stochastic reasoning into the Channels family rather than
+  enlarging Circuits (\ref{grip-0035}, \ref{grip-00CN}).}
+}
+
+\p{\strong{Formalizing neural networks in Lean (\citek{george2026torchlean}).}
+George, Cruden, Adkisson, Zhong, Zhang, and Anandkumar present TorchLean
+(\code{lean-dojo/TorchLean}), a Lean 4 framework with a PyTorch-style interface
+that lowers neural programs to a static single assignment (SSA) and directed
+acyclic graph (DAG) intermediate representation equipped with a denotation
+(\citet{Section 2}{george2026torchlean}). Reverse-mode automatic
+differentiation is proved once at graph level, establishing that
+backpropagation computes the adjoint of the Fréchet derivative of the graph's
+denotation (\citet{Section 2.2}{george2026torchlean}). The framework also
+provides typed specifications for diffusion and sampling steps as well as
+reinforcement-learning returns and Bellman operators (\citet{Section 2 and
+Appendix C}{george2026torchlean}). Finite-precision floating-point semantics
+and bound-propagation certificate checking (\citet{Sections 2.3 and
+2.4}{george2026torchlean}) belong to executable verification and are outside
+Grip's scope (\ref{grip-00BD}).}
+
+\p{Two points of contact stand out. First, TorchLean's graph-level adjoint
+theorem states in denotational graph semantics the same mathematical identity
+that Grip proves from stationary closing via rule M and rule E
+(\ref{grip-00B2}, \ref{grip-00BK}). Second, TorchLean's typed specifications
+for diffusion sampling and reinforcement learning sit directly at the real
+limits identified in \ref{grip-00BD}: they express in Lean specifications what
+Grip reaches only through the Channels Propositions and settled-boundary
+routes outlined in \ref{grip-00CN}.}
+
+\p{\strong{Design difference.} Grip is a human-facing, coordinate-free rewrite
+calculus governed by one local rule per equals sign and shared directly with
+physics across its 5 families. Neither \citek{abbott2026grab} nor
+\citek{george2026torchlean} aims at local picture-equation reasoning about
+physical systems, and Grip does not aim at executable semantics or
+machine-checked floating-point compilation.}
