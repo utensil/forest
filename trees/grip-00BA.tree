@@ -116,7 +116,39 @@ and stacking #{L} layers #{\Gamma_1, \dots, \Gamma_L} gives the network
   \sp/s#draw
 }
 
-\p{\strong{3. Two equivariance regimes anchored here.} Because
+\p{\strong{3. Overall GCAN architecture.} Placing the repeated #{L \times}
+GCAN residual layer with parameters #{\theta_{1:L} = (w_{1:L}, B_{1:L})}
+between a projective geometric algebra embedding
+#{\iota : \xi_0 \mapsto x_0 \in (\mathbb{G}_{3, 0, 1})^C} (lifting raw
+geometric primitives #{\xi_0} such as points, lines, and planes into
+#{C}-channel multivectors) and a grade-projection readout
+#{\pi : x_L \mapsto y} yields the end-to-end architecture diagram of
+\citet{Figure 1 and Section 3}{ruhe2023gcan} (drawn top to bottom under Design
+choice D1, with the #{L \times} dashed box expanding one representative layer
+#{\Gamma} of the folded stack #{\Gamma_{1:L}}):}
+
+\grip/fig{
+  \let\w/eg{\grip/closed{\grip/wire/span{\grip/even{oa1eg}{}}{3.4}{}}{3.95}}
+  \let\w/w{\grip/wire/span{\grip/even{oa1w}{w_{1:L}}}{}{3.4}}
+  \let\w/b{\grip/wire/span{\grip/even{oa1b}{B_{1:L}}}{}{3.4}}
+  \let\w/x{\grip/wire/bot{\grip/even{oa1x}{\xi_0}}{y}}
+  \let\w/ys{\grip/wire/span{\grip/wire/bot{\grip/even{oa1ys}{}}{y^*}}{7.6}{}}
+  \let\w/ei{\grip/closed{\grip/wire/span{\grip/even{oa1ei}{}}{1.2}{}}{1.75}}
+  \let\w/ep{\grip/closed{\grip/wire/span{\grip/even{oa1ep}{}}{4.7}{}}{5.25}}
+  \let\w/s{\grip/wire/span{\grip/even{oa1s}{}}{2.7}{6.0}}
+  \let\w/ea{\grip/closed{\grip/wire/span{\grip/even{oa1ea}{}}{6.0}{}}{6.55}}
+  \let\b/io{\grip/mapbox{oa1io}{oa1x}{oa1ei}{1.2}{\iota}}
+  \let\s/cp{\grip/copy{oa1cp}{oa1x}{oa1s}{2.3}{split}}
+  \let\b/g{\grip/mapbox{oa1gb}{oa1eg}{oa1x}{3.4}{G}}
+  \let\b/ps{\grip/mapbox{oa1ps}{oa1x}{oa1ep}{4.7}{\Psi}}
+  \let\b/ad{\grip/mapbox{oa1ad}{oa1x}{oa1ea}{6.0}{+}}
+  \let\b/pi{\grip/mapbox{oa1pi}{oa1x}{oa1ys}{7.6}{\pi}}
+  \let\g/l{\grip/group{oa1gl}{oa1cp,oa1gb,oa1ps,oa1ad,oa1eg,oa1ep,oa1ea}{GCAN}{L\times}}
+  \let\fr/0{\grip/frame/wide{8.6}{0.76}{\w/eg#draw\w/w#draw\w/b#draw\w/x#draw\w/ys#draw\w/ei#draw\w/ep#draw\w/s#draw\w/ea#draw\b/io#draw\s/cp#draw\b/g#draw\b/ps#draw\b/ad#draw\b/pi#draw\g/l#draw}}
+  \fr/0#draw
+}
+
+\p{\strong{4. Two equivariance regimes anchored here.} Because
 #{\mathrm{Pin}(3, 0, 1)} is non-abelian, two distinct equivariance structures
 split across the remainder of this section: \strong{(a)} learned motors
 #{u_{ij} = \exp(B_{ij})} yield joint #{(u, x)}-equivariance inside Circuits
@@ -137,6 +169,6 @@ Design choice D1 orientation and capped multiplier stubs:}
     \tr{\td{Multivector channel stream #{x \in (\mathbb{G}_{3,0,1})^C}}\td{Exact match}\td{Even wire #{x} carried across the residual skip and stack.}}
     \tr{\td{Learned motor exponential #{\exp(B_{ij})} + sandwich action #{\rho(u_{ij})(x_j)} + channel sum}\td{Exact match}\td{Folded into #{G} by rule Def with explicit parameter wires #{(w, B)}.}}
     \tr{\td{Grade-wise normalization and gating #{\Psi} using #{q_k}}\td{Matched with smooth #{\varepsilon > 0}}\td{Uses #{\sqrt{q_k + \varepsilon}} per Design choice D6; degenerate #{e_0} blades remain smooth.}}
-    \tr{\td{Residual skip connection and #{L\times} layer stack}\td{Matched up to convention}\td{Drawn top to bottom (D1) with capped multiplier stubs and explicit #{\theta_{1:L} = (w_{1:L}, B_{1:L})} wires.}}
+    \tr{\td{Residual skip connection, embedding, readout, and #{L\times} layer stack}\td{Matched up to convention}\td{Drawn top to bottom (D1) as #{\iota \to [L\times\,\Gamma] \to \pi} with capped multiplier stubs and explicit #{\theta_{1:L} = (w_{1:L}, B_{1:L})} wires.}}
   }
 }
