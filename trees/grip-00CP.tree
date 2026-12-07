@@ -1,0 +1,94 @@
+\import{grip-macros}
+\import{grip-0002}
+\meta{agent-authored}{true}
+\tag{math}
+\tag{grip}
+\taxon{Example}
+\title{Overall architecture of a denoising diffusion probabilistic model}
+\date{2026-12-07}
+
+\p{Having built both halves of the [denoising diffusion probabilistic
+model](grip-00CB) (DDPM) of \citet{Figure 2}{ho2020denoising} separately, namely
+the fixed
+Gaussian forward noise chain #{Q_{1:T}} (\ref{grip-00CC}, collapsed in
+\ref{grip-00BB}) and the learned reverse chain #{P_{\theta, T:1}} around the
+opaque denoiser #{\varepsilon_{\theta}} (\ref{grip-00CE}), we now zoom out to
+the complete paired architecture.}
+
+\p{\strong{1. Unfolding one representative reverse step inside #{P_{\theta, T:1}}
+(rule Def).} Applying rule Def (\ref{grip-00BH}, \ref{grip-00BL}) to the
+unique definition frame of #{P_{\theta, t}} (\ref{grip-00CE}) inside the
+#{T \times} reverse column exposes the shared parameter wire #{\theta}, the
+copied state skip, the opaque denoiser #{\varepsilon_{\theta}}, the affine mean
+#{\mu_t}, and the reverse Gaussian kernel #{p_{\theta, t}}:}
+
+\grip/fig{
+  \let\w/th{\grip/wire/span{\grip/even{ru1th}{\theta}}{}{2.5}}
+  \let\w/out{\grip/wire/span{\grip/wire/bot{\grip/even{ru1out}{}}{x_0}}{2.5}{}}
+  \let\w/xt{\grip/wire/span{\grip/even{ru1xt}{x_T}}{}{2.5}}
+  \let\b/pt{\grip/kernbox{ru1pt}{ru1th}{ru1xt}{2.5}{P_{\theta,t}}}
+  \let\g/l{\grip/group{ru1gl}{ru1pt}{}{T\times}}
+  \let\fr/0{\grip/frame/wide{5.2}{0.84}{\w/th#draw\w/out#draw\w/xt#draw\b/pt#draw\g/l#draw}}
+  \let\u/e1{\grip/closed{\grip/wire/span{\grip/even{ru2e1}{}}{1.6}{}}{2.15}}
+  \let\u/th{\grip/wire/span{\grip/even{ru2th}{\theta}}{}{1.6}}
+  \let\u/xr{\grip/wire/bot{\grip/even{ru2xr}{x_T}}{x_0}}
+  \let\u/e2{\grip/closed{\grip/wire/span{\grip/even{ru2e2}{}}{2.9}{}}{3.45}}
+  \let\u/s{\grip/wire/span{\grip/even{ru2s}{}}{1.2}{2.9}}
+  \let\s/cp{\grip/copy{ru2cp}{ru2xr}{ru2s}{0.8}{split}}
+  \let\b/ep{\grip/mapbox{ru2ep}{ru2e1}{ru2xr}{1.6}{\varepsilon_{\theta}}}
+  \let\b/mu{\grip/mapbox{ru2mu}{ru2xr}{ru2s}{2.9}{\mu_t}}
+  \let\b/kt{\grip/kernbox{ru2kt}{ru2xr}{ru2xr}{4.2}{p_{\theta,t}}}
+  \let\g/r{\grip/group{ru2gr}{ru2cp,ru2ep,ru2mu,ru2kt,ru2e1,ru2e2}{}{T\times}}
+  \let\st/u{\grip/rewrite{\fr/0}{unfold}{1}{ru1pt}{\u/e1#draw\u/th#draw\u/xr#draw\u/e2#draw\u/s#draw\s/cp#draw\b/ep#draw\b/mu#draw\b/kt#draw\g/r#draw}}
+  \let\sp/u{\grip/step/prod{\st/u}{1}}
+  \sp/u#draw
+}
+
+\p{\strong{2. Paired forward-and-reverse DDPM architecture.} Placing the fixed
+forward noise chain #{Q_{1:T}} (\ref{grip-00CC}) beside the unfolded reverse
+column #{P_{\theta, T:1}} above gives the full two-way graphical model of
+\citet{Figure 2}{ho2020denoising} drawn vertically under Design choice D1. The
+left column corrupts data #{x_0} into isotropic noise #{x_T} through normalized
+Gaussian kernels #{q_1, \dots, q_T}, while the right #{T \times} column samples
+#{x_T \sim \mathcal{N}(0, I_d)} back to #{x_0} through reverse steps sharing
+#{\theta}:}
+
+\grip/fig{
+  \let\w/xf{\grip/wire/bot{\grip/even{dd1xf}{x_0}}{x_T}}
+  \let\b/q1{\grip/kernbox{dd1q1}{dd1xf}{dd1xf}{1.3}{q_1(x_1\mid x_0)}}
+  \let\b/qt{\grip/kernbox{dd1qt}{dd1xf}{dd1xf}{2.7}{q_t(x_t\mid x_{t-1})}}
+  \let\b/qT{\grip/kernbox{dd1qT}{dd1xf}{dd1xf}{4.1}{q_T(x_T\mid x_{T-1})}}
+  \let\g/f{\grip/group{dd1gf}{dd1q1,dd1qt,dd1qT}{$Q_{1:T}$}{T\times}}
+  \let\fr/f{\grip/frame/wide{5.2}{1.15}{\w/xf#draw\b/q1#draw\b/qt#draw\b/qT#draw\g/f#draw}}
+  \let\w/e1{\grip/closed{\grip/wire/span{\grip/even{dd1e1}{}}{1.6}{}}{2.15}}
+  \let\w/th{\grip/wire/span{\grip/even{dd1th}{\theta}}{}{1.6}}
+  \let\w/xr{\grip/wire/bot{\grip/even{dd1xr}{x_T}}{x_0}}
+  \let\w/e2{\grip/closed{\grip/wire/span{\grip/even{dd1e2}{}}{2.9}{}}{3.45}}
+  \let\w/s{\grip/wire/span{\grip/even{dd1s}{}}{1.2}{2.9}}
+  \let\s/cp{\grip/copy{dd1cp}{dd1xr}{dd1s}{0.8}{split}}
+  \let\b/ep{\grip/mapbox{dd1ep}{dd1e1}{dd1xr}{1.6}{\varepsilon_{\theta}}}
+  \let\b/mu{\grip/mapbox{dd1mu}{dd1xr}{dd1s}{2.9}{\mu_t}}
+  \let\b/kt{\grip/kernbox{dd1kt}{dd1xr}{dd1xr}{4.2}{p_{\theta,t}}}
+  \let\g/r{\grip/group{dd1gr}{dd1cp,dd1ep,dd1mu,dd1kt,dd1e1,dd1e2}{$P_{\theta,T:1}$}{T\times}}
+  \let\fr/r{\grip/frame/wide{5.2}{0.84}{\w/e1#draw\w/th#draw\w/xr#draw\w/e2#draw\w/s#draw\s/cp#draw\b/ep#draw\b/mu#draw\b/kt#draw\g/r#draw}}
+  \fr/f#draw\startverb\qquad\stopverb\fr/r#draw
+}
+
+\p{\strong{Resemblance check against \citet{Figure 2}{ho2020denoising}.}
+Ho et al. Fig. 2 draws the forward Markov chain #{x_0 \to \dots \to x_T} and
+reverse chain #{x_T \to \dots \to x_0} horizontally along one latent axis.
+Pairing both chains vertically under Design choice D1 matches every feature:}
+
+\table{
+  \thead{\tr{\th{Reference feature (\citet{Figure 2}{ho2020denoising})}\th{Status}\th{Notes}}}
+  \tbody{
+    \tr{\td{Sequential latent states #{x_0, x_1, \dots, x_T}}\td{Matched up to convention}\td{Drawn top to bottom per Design choice D1 (90-degree rotation from horizontal).}}
+    \tr{\td{Fixed forward Gaussian transitions #{q(x_t \mid x_{t-1})}}\td{Exact match}\td{Rendered as normalized quadratic-band kernel boxes #{q_1, \dots, q_T} inside #{T\times} group #{Q_{1:T}} (\ref{grip-00CC}).}}
+    \tr{\td{Learned reverse transitions #{p_{\theta}(x_{t-1} \mid x_t)} and opaque denoiser #{\varepsilon_{\theta}}}\td{Exact match}\td{Rendered in the paired #{T\times} reverse column #{P_{\theta, T:1}} with deterministic map boxes #{\varepsilon_{\theta}}, #{\mu_t} feeding kernel #{p_{\theta, t}} (\ref{grip-00CE}); U-Net internals remain opaque.}}
+  }
+}
+
+\p{With the fixed forward chain #{Q_{1:T}} and the parameterized reverse chain
+#{P_{\theta, T:1}} placed side by side, \ref{grip-00CF} next shows how matching
+their distributions via the variational bound reduces to single-step denoising
+score matching on #{\varepsilon_{\theta}}.}
