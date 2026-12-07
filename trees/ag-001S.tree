@@ -4,12 +4,12 @@
 \tag{math}
 \taxon{Theorem}
 \title{Strong Nullstellensatz and the radical–variety correspondence}
-\date{2026-12-05}
+\date{2026-12-07}
 
-\p{Let #{k = \bar{k}} be an algebraically closed [field](ag-002T) and let #{R = k[x_1, \dots, x_n]}.}
+\p{Let #{k = \bar{k}} be an algebraically closed [field](ag-002T) and let #{R = k[x_1, \dots, x_n]}. In Mathlib, the Strong Nullstellensatz is formalized as \leanref{MvPolynomial.vanishingIdeal_zeroLocus_eq_radical}.}
 
 \ol{
-  \li{\strong{Strong Nullstellensatz.} For every ideal #{J \subset R}, the [vanishing ideal](ag-0030) of #{V(J)} equals the [radical](ag-0030) of #{J}:
+  \li{\strong{Strong Nullstellensatz.} For every ideal #{J \subset R}, the [vanishing ideal](ag-0078) of #{V(J)} equals the [radical](ag-0078) of #{J}:
   ##{I(V(J)) = \sqrt{J}.}}
   \li{\strong{Order-reversing bijection.} The maps #{J \mapsto V(J)} and #{X \mapsto I(X)} are mutually inverse inclusion-reversing bijections between the radical ideals of #{R} and the [affine algebraic sets](ag-002W) in #{\AA^n_k}.}
 }
@@ -27,37 +27,7 @@ Working in the field of rational functions #{k(x_1, \dots, x_n)} and substitutin
 ##{1 = \sum_{i=1}^r g_i\bigl(x, 1/f(x)\bigr)\, f_i(x).}
 Choose an integer #{m \ge 1} at least as large as the #{y}-degree of every #{g_i(x, y)}. Multiplying both sides by #{f(x)^m} clears every denominator and produces polynomials #{q_i(x) = f(x)^m g_i(x, 1/f(x)) \in R} such that
 ##{f(x)^m = \sum_{i=1}^r q_i(x)\, f_i(x) \in J.}
-Thus #{f \in \sqrt{J}}, completing the proof of #{I(V(J)) = \sqrt{J}} (\citet{Section 10.34}{stacks2017stacks}, [Tag 00FS](https://stacks.math.columbia.edu/tag/00FS); \citet{Chapter 4, Section 1}{cox1997ideals}).}
+Thus #{f \in \sqrt{J}}, completing the proof of (1) (\citet{Section 10.34}{stacks2017stacks}, [Tag 00FS](https://stacks.math.columbia.edu/tag/00FS); \citet{Chapter 4, Section 1}{cox1997ideals}).}
 
 \p{For (2), if #{X \subset \AA^n_k} is an affine algebraic set, then #{V(I(X)) = X} by \ref{ag-0030}. Conversely, if #{J \subset R} is a radical ideal, then #{I(V(J)) = \sqrt{J} = J} by (1). Both maps reverse inclusions by \ref{ag-002Y} and \ref{ag-0030}, establishing the bijection.}
 }
-
-\tikzfig{\startverb
-\definecolor{specBlue}{HTML}{3288BD}
-\definecolor{specTeal}{HTML}{66C2A5}
-\definecolor{specOrange}{HTML}{F46D43}
-\definecolor{specRed}{HTML}{D53E4F}
-\begin{tikzpicture}[>=stealth, font=\small, scale=1.05]
-  % Left box: Ideals in k[x_1,...,x_n]
-  \draw[rounded corners=5pt, thick, specBlue, fill=specBlue!6] (-4.4,-1.35) rectangle (-0.7,1.45);
-  \node[above, font=\footnotesize\bfseries, specBlue!80!black] at (-2.55,1.48) {Ideals in $k[x_1,\dots,x_n]$};
-  \draw[rounded corners=4pt, thick, specTeal, fill=specTeal!12] (-4.1,-1.10) rectangle (-1.0,0.45);
-  \node[font=\scriptsize\bfseries, specTeal!75!black] at (-2.55,0.20) {Radical ideals};
-  \node[font=\scriptsize] at (-2.55,-0.28) {$(x)$};
-  \node[font=\scriptsize] at (-2.55,-0.78) {$(x,y)$ ($n=2$)};
-  \node[font=\scriptsize, specRed] at (-2.55,1.02) {$(x^2),\; (y-x^2, y)$};
-  \draw[->, thick, specRed, densely dashed] (-2.55,0.78) -- node[right, font=\scriptsize, specRed] {$\sqrt{\cdot}$} (-2.55,0.45);
-
-  % Right box: Affine algebraic sets in A^n_k
-  \draw[rounded corners=5pt, thick, specOrange, fill=specOrange!8] (1.1,-1.10) rectangle (4.5,0.45);
-  \node[above, font=\footnotesize\bfseries, specOrange!85!black] at (2.8,0.48) {Affine algebraic sets in $\mathbb{A}^n_k$};
-  \node[font=\scriptsize] at (2.8,-0.28) {$V(x)$ (coordinate hyperplane)};
-  \node[font=\scriptsize] at (2.8,-0.78) {$\{(0,0)\}$ (origin)};
-
-  % Bijection arrows
-  \draw[->, thick, black!80] (-0.95,-0.10) to[bend left=16] node[above, font=\scriptsize] {$V(\cdot)$} (1.05,-0.10);
-  \draw[->, thick, black!80] (1.05,-0.55) to[bend left=16] node[below, font=\scriptsize] {$I(\cdot)$} (-0.95,-0.55);
-\end{tikzpicture}
-\stopverb}
-
-\p{Two concrete cases exhibit both sides of the correspondence. For the radical ideal #{J = (y - x^2, y - 1) \subset \CC[x, y]}, eliminating #{y = 1} gives #{x^2 - 1 = (x - 1)(x + 1)}, so #{V(J) = \{(1, 1), (-1, 1)\}} and #{I(V(J)) = J} faithfully recovers the ideal. By contrast, for the non-radical ideals #{(x^2) \subset k[x, y, z]} (the double plane of \ref{ag-002M}) and #{(y - x^2, y) = (x^2, y) \subset k[x, y]} (a parabola tangent to the #{x}-axis), we have #{\sqrt{(x^2)} = (x)} and #{\sqrt{(x^2, y)} = (x, y)}, so passing to zero loci systematically erases nilpotent multiplicity. In Mathlib, the Strong Nullstellensatz is formalized as \leanref{MvPolynomial.vanishingIdeal_zeroLocus_eq_radical}.}

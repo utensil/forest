@@ -6,6 +6,32 @@
 \title{Chevalley's theorem on constructible images}
 \date{2026-12-05}
 
-\p{Let #{k = \bar{k}} be an algebraically closed [field](ag-002T) and let #{f : X \to Y} be a [regular map](ag-003A) between \vocabk{affine algebraic sets}{ag-002W} (more generally, for schemes—see Chapter 9—any quasi-compact morphism locally of finite presentation maps locally constructible subsets to locally constructible subsets; in particular, finite-type morphisms of Noetherian schemes preserve constructible subsets). Then for every [constructible](ag-0041) subset #{S \subset X}, its image #{f(S) \subset Y} is constructible (\citet{Theorem 29.23.3}{stacks2017stacks}, [Tag 054K](https://stacks.math.columbia.edu/tag/054K)).}
+\p{Let #{k = \bar{k}} be an algebraically closed [field](ag-002T) and let #{f : X \to Y} be a \vocabk{regular map}{ag-003A} between \vocabk{affine algebraic sets}{ag-002W}. Then for every \vocabk{constructible}{ag-0084} subset #{S \subset X}, its image #{f(S) \subset Y} is constructible (\citet{Theorem 29.23.3}{stacks2017stacks}, [Tag 054K](https://stacks.math.columbia.edu/tag/054K)).}
 
-\p{By decomposing #{S} into finitely many locally closed pieces and decomposing closed subsets into irreducible components (\ref{ag-0037}), the proof reduces to showing that the image of a dominant morphism #{f : X \to Y} between irreducible affine varieties contains a nonempty Zariski-open subset of #{Y}—at which point Noetherian induction handles the proper closed complement #{Y \setminus U}. On coordinate rings, dominance gives an injection of integral domains #{A \hookrightarrow B} where #{B} is a finitely generated #{A}-algebra. By generic freeness (or Noether normalization over #{\operatorname{Frac}(A)}), inverting a single nonzero element #{s \in A} makes #{B_s} a free #{A_s}-module (or finite over a polynomial #{A_s}-algebra). Every maximal ideal of #{A_s} then lifts to a maximal ideal of #{B_s}, showing that the nonempty open subset #{D(s) \subset Y} lies inside #{f(X)}.}
+\proof{
+\p{\strong{Step 1: Reduction to a dominant map of irreducible varieties.} Write #{S = \bigcup_{i = 1}^r (U_i \cap Z_i)} with #{U_i} open and #{Z_i} closed in #{X}. Because finite unions of constructible sets are constructible, we may assume #{S = U \cap Z}. Covering #{U} by finitely many principal open subsets #{D(g_j)} reduces further to #{S = D(g) \cap Z}.}
+
+\p{Embedding #{Z \subset \AA^n_k}, the Rabinowitsch trick identifies #{D(g) \cap Z} with the closed affine algebraic set #{Z' = V(I(Z), g t - 1) \subset \AA^{n + 1}_k} via #{x \mapsto (x, 1 / g(x))}, with inverse #{(x, t) \mapsto x}. Composing #{f} with this projection replaces #{X} by #{Z'} and reduces to #{S = X}.}
+
+\p{Decomposing #{X} into finitely many irreducible components (\ref{ag-0037}), we may assume #{X} is irreducible. Replacing #{Y} by the Zariski closure #{\overline{f(X)}} (which is irreducible because #{X} is irreducible and #{f} is continuous), we reduce to a dominant regular map #{f : X \to Y} between irreducible affine algebraic sets.}
+
+\p{\strong{Step 2: Noetherian induction.} Suppose every dominant regular map #{f : X \to Y} between irreducible affine algebraic sets has image #{f(X)} containing a nonempty Zariski-open subset #{U \subset Y}. Because #{k[Y]} is Noetherian (\ref{ag-002Z}), descending chains of closed subsets of #{Y} stabilize, so we argue by Noetherian induction on #{Y}.}
+
+\p{Let #{W = Y \setminus U \subsetneq Y} be the proper closed complement, and decompose #{f^{-1}(W) = X_1 \cup \dots \cup X_m} into irreducible components (\ref{ag-0037}). Each closure #{Y_i = \overline{f(X_i)} \subset W} is a proper closed irreducible subset of #{Y}, so by induction #{f(X_i)} is constructible in #{Y_i} and hence in #{Y}. Therefore
+##{f(X) = U \;\cup\; \bigcup_{i = 1}^m f(X_i)}
+is constructible in #{Y}.}
+
+\p{\strong{Step 3: Finding a dense open subset in #{f(X)}.} Let #{f : X \to Y} be dominant between irreducible affine algebraic sets, with coordinate rings #{A = k[Y]} and #{B = k[X]}. Both are finitely generated integral domains over #{k}, and dominance makes #{f^* : A \to B} injective. View #{A \subset B}, write #{B = A[b_1, \dots, b_m]}, and set #{K = \operatorname{Frac}(A)}.}
+
+\p{Since #{B \otimes_A K = K[b_1, \dots, b_m]} is a finitely generated #{K}-algebra, Noether normalization (\citet{Lemma 10.115.4}{stacks2017stacks}, [Tag 00OY](https://stacks.math.columbia.edu/tag/00OY)) produces elements #{y_1, \dots, y_d \in K[b_1, \dots, b_m]}, algebraically independent over #{K}, such that #{K[b_1, \dots, b_m]} is integral over #{K[y_1, \dots, y_d]}.}
+
+\p{Choose a nonzero #{s_0 \in A} clearing the denominators of #{y_1, \dots, y_d} so that #{y_1, \dots, y_d \in B_{s_0}}, and a nonzero #{s_1 \in A} clearing the denominators in monic integral relations for #{b_1, \dots, b_m} over #{K[y_1, \dots, y_d]}. Setting #{s = s_0 s_1 \in A \setminus \{0\}}, the localization #{B_s} is integral over the polynomial ring #{A_s[y_1, \dots, y_d]}.}
+
+\p{We claim that #{D(s) = \{q \in Y \mid s(q) \neq 0\} \subset f(X)}. Take any #{q \in D(s)}, corresponding by \ref{ag-0033} to a maximal ideal #{\mfr_q \subset A} with #{s \notin \mfr_q}. Then #{\mfr_q A_s} is maximal in #{A_s} with residue field #{k}, so
+##{\mathfrak{n} = (\mfr_q A_s, y_1, \dots, y_d) \subset A_s[y_1, \dots, y_d]}
+is a maximal ideal lying over #{\mfr_q A_s}.}
+
+\p{Since #{B_s} is integral over #{A_s[y_1, \dots, y_d]}, the lying-over theorem yields a prime ideal #{\mathfrak{Q} \subset B_s} contracting to #{\mathfrak{n}}, and incomparability makes #{\mathfrak{Q}} maximal in #{B_s} (\citet{Lemma 10.36.22}{stacks2017stacks}, [Tag 00GT](https://stacks.math.columbia.edu/tag/00GT)).}
+
+\p{Set #{\pfr = \mathfrak{Q} \cap B}. Because #{B_s \cong B[t]/(s t - 1)} is a finitely generated #{k}-algebra, the Weak Nullstellensatz (\ref{ag-001R}) gives #{B_s / \mathfrak{Q} = k}, so the injection #{B / \pfr \hookrightarrow B_s / \mathfrak{Q} = k} forces #{B / \pfr = k} and #{\pfr} is maximal in #{B}. By \ref{ag-0033}, #{\pfr = \mfr_p} for some #{p \in X} with #{(f^*)^{-1}(\mfr_p) = \mathfrak{Q} \cap A = \mfr_q}, hence #{f(p) = q}. Thus #{D(s) \subset f(X)}.}
+}

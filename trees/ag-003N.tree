@@ -6,47 +6,24 @@
 \title{The chord–tangent group law on a smooth cubic}
 \date{2026-12-05}
 
-\p{Let #{E \subset \PP^2_k} be a smooth projective plane cubic over #{k = \bar{k}} (#{\operatorname{char}(k) \neq 2, 3}) with a chosen inflection point #{O \in E} (\ref{ag-003M})—for instance, #{O = [0 : 1 : 0]} on a cubic in Weierstrass form #{Y^2 Z = X^3 + a X Z^2 + b Z^3}. Given any two points #{P, Q \in E}, let #{L_{P, Q}} be the unique line through #{P} and #{Q} (or the tangent line to #{E} at #{P} if #{P = Q}). By \ref{ag-003K}, #{L_{P, Q}} meets #{E} in #{3} points counted with multiplicity, determining a unique third intersection point #{P * Q \in E}. Define the \newvocab{chord–tangent addition} by
-##{P + Q = O * (P * Q).}}
+\p{Let #{E = V_+(F) \subset \PP^2_k} be a smooth projective plane cubic over #{k = \bar{k}} (#{\operatorname{char}(k) \neq 2, 3}) with a chosen \vocabk{inflection point}{ag-007O} #{O \in E}. Then #{E} is irreducible, so the \vocabk{chord–tangent addition}{ag-007Q} is well-defined. Assume the Cayley–Bacharach property for plane cubics: if cubics #{C'} and #{C''} not containing #{E} agree on #{8} of the #{9} intersection points of #{C'} with #{E} (counted with multiplicity), then they agree on all #{9} (\citet{Section 5.6, Proposition 3}{fulton1969algebraic}; \citet{Chapter 7, Proposition 7.4}{gathmann2023plane}).}
 
-\p{With this operation and neutral element #{O}, #{(E, +, O)} is an abelian group; see \citet{Section 5.6, Proposition 4}{fulton1969algebraic} and \citet{Chapter 7, Proposition 7.4 and Construction 7.6}{gathmann2023plane}. Commutativity #{P + Q = Q + P} is immediate because #{L_{P, Q} = L_{Q, P}}. Since #{O} is a flex, its tangent line meets #{E} with multiplicity #{3} at #{O}, so #{O * O = O}, and #{L_{O, P}} meets #{E} in #{O, P, O * P}, giving #{O + P = O * (O * P) = P}.}
+\p{Then #{(E, +, O)} is an abelian group with neutral element #{O} and inverse #{-P = O * P}. When #{E} is in \vocabk{Weierstrass normal form}{ag-007O} with #{O = [0 : 1 : 0]}, negation on the affine chart #{Z = 1} is given by #{-(x, y) = (x, -y)} (\citet{Section 5.6, Proposition 4}{fulton1969algebraic}).}
 
-\p{The inverse of #{P} is #{-P = O * P}, because #{L_{P, O * P}} meets #{E} in #{O} and yields #{P + (-P) = O * O = O}; in Weierstrass coordinates on #{Z = 1}, vertical lines pass through #{O = [0 : 1 : 0]}, so #{-(x, y) = (x, -y)}. Associativity is deduced from the \em{Cayley–Bacharach theorem} for cubics: if a cubic #{C'} sharing no component with #{E} meets the smooth (hence irreducible) cubic #{E} in #{9} points #{P_1, \dots, P_9} counted with multiplicity, and a cubic #{C''} not containing #{E} meets #{E} in #{P_1, \dots, P_8} counted with multiplicity, then #{C''} also meets #{E} at #{P_9} with the remaining multiplicity, so #{E \cdot C'' = E \cdot C'} (\citet{Section 5.6, Proposition 3}{fulton1969algebraic}; for the nine-distinct-points case, \citet{Chapter 4, Exercise 4.13}{gathmann2023plane}).}
+\proof{
+\p{\strong{Irreducibility.} Suppose #{F = G H} with nonconstant homogeneous factors #{G} and #{H}. If #{G} and #{H} share a factor #{K}, then #{K^2 \mid F}, so every point of #{V_+(K)} annihilates #{F_X, F_Y, F_Z}. Otherwise \ref{ag-003K} gives a point #{q \in V_+(G) \cap V_+(H)}, where the product rule #{F_X = G_X H + G H_X} (and similarly for #{F_Y, F_Z}) forces #{F_X(q) = F_Y(q) = F_Z(q) = 0}. Both cases contradict smoothness, so #{E} is irreducible and contains no line.}
 
-\tikzfig{\startverb
-\definecolor{specBlue}{HTML}{3288BD}
-\definecolor{specTeal}{HTML}{66C2A5}
-\definecolor{specOrange}{HTML}{F46D43}
-\definecolor{specRed}{HTML}{D53E4F}
-\begin{tikzpicture}[>=stealth, font=\small, scale=1.08]
-  \draw[->, gray!65] (-1.85,0) -- (2.15,0) node[right, black] {$x$};
-  \draw[->, gray!65] (0,-2.05) -- (0,2.15) node[above, black] {$y$};
-  % y^2 = x^3 - x + 1, real root x0 = -1.324717957; connect smoothly through (x0, 0)
-  \draw[very thick, specBlue]
-    plot[domain=-1.324718:-1.20, samples=40] (\x, {sqrt(max(0, \x*\x*\x - \x + 1))})
-    -- plot[domain=-1.20:1.68, samples=100] (\x, {sqrt(max(0, \x*\x*\x - \x + 1))});
-  \draw[very thick, specBlue]
-    plot[domain=-1.324718:-1.20, samples=40] (\x, {-sqrt(max(0, \x*\x*\x - \x + 1))})
-    -- plot[domain=-1.20:1.68, samples=100] (\x, {-sqrt(max(0, \x*\x*\x - \x + 1))});
-  % Chord through P=(0,1) and Q=(1,1): y = 1, meets third point P*Q=(-1,1)
-  \draw[thick, specTeal] (-1.65,1.0) -- (1.75,1.0);
-  % Vertical reflection from P*Q=(-1,1) to P+Q=(-1,-1) (line through O=[0:1:0])
-  \draw[thick, dashed, specOrange] (-1.0,1.55) -- (-1.0,-1.55);
-  % Points
-  \fill[specRed] (0,1) circle (2.5pt) (1,1) circle (2.5pt);
-  \fill[specTeal!80!black] (-1,1) circle (2.5pt);
-  \fill[specOrange!90!black] (-1,-1) circle (2.6pt);
-  \draw[thin, specRed] (0.04,0.94) -- (0.20,0.58);
-  \node[below right, specRed, font=\scriptsize] at (0.10,0.58) {$P=(0,1)$};
-  \node[below right, specRed, font=\scriptsize] at (1.06,0.94) {$Q=(1,1)$};
-  \node[above left, specTeal!75!black, font=\scriptsize] at (-1.05,1.06) {$P*Q=(-1,1)$};
-  \node[below left, specOrange!85!black, font=\scriptsize] at (-1.05,-1.06) {$P+Q=(-1,-1)$};
-  \node[above, font=\footnotesize\bfseries] at (0.15,2.56) {Chord–tangent law on $E(\mathbb{R}):\; y^2 = x^3 - x + 1$};
-\end{tikzpicture}
-\stopverb}
+\p{\strong{Commutativity, identity, and inverses.} Commutativity #{P + Q = Q + P} is immediate because #{L_{P, Q} = L_{Q, P}}. Because #{O} is an inflection point, #{L_{O, O}} meets #{E} at #{O} with multiplicity #{3}, so #{O * O = O}. For any #{P \in E}, the line #{L_{O, P}} meets #{E} in #{O, P, O * P} (counted with multiplicity), so #{L_{O, O * P} = L_{O, P}} has third intersection #{P}; hence #{O * (O * P) = P}, giving #{O + P = P}.}
 
-\p{\strong{Worked example on #{y^2 = x^3 - x + 1}.} Here #{a = -1}, #{b = 1}, and #{4 a^3 + 27 b^2 = 23 \neq 0}, so the curve is smooth. Take #{P = (0, 1)} and #{Q = (1, 1)}. The chord #{L_{P, Q}} is the line #{y = 1}; substituting gives #{x^3 - x = x(x - 1)(x + 1) = 0}, so #{P * Q = (-1, 1)} and reflecting gives #{P + Q = (-1, -1)}.}
+\p{Similarly, since #{O, P, O * P} are collinear on #{L_{O, P}}, we have #{P * (O * P) = O}, so setting #{-P = O * P} gives #{P + (-P) = O * O = O}. On a Weierstrass cubic #{Y^2 Z = X^3 + a X Z^2 + b Z^3} with #{O = [0 : 1 : 0]}, the line through #{O} and #{P = [x_0 : y_0 : 1]} is #{X - x_0 Z = 0}. Substituting #{x = x_0} gives #{y^2 = y_0^2}, whose remaining root is #{(x_0, -y_0)} (with multiplicity #{2} when #{y_0 = 0}); thus #{-(x_0, y_0) = (x_0, -y_0)}.}
 
-\p{To double #{P = (0, 1)}, implicit differentiation gives tangent slope #{(3 x^2 - 1)/(2 y) = -1/2}, hence tangent line #{y = 1 - x/2}. Substituting yields
-##{x^3 - x + 1 - \left(1 - \frac{x}{2}\right)^2 = x^2\left(x - \frac{1}{4}\right) = 0,}
-giving third intersection #{P * P = (1/4, 7/8)} and therefore #{2 P = (1/4, -7/8)}.}
+\p{\strong{Associativity.} Let #{P, Q, R \in E}. Because #{S \mapsto O * S} is an involution, #{(P + Q) + R = P + (Q + R)} is equivalent to #{(P + Q) * R = P * (Q + R)}. Set #{S_1 = P * Q}, #{T_1 = P + Q = O * S_1}, #{S_2 = Q * R}, and #{T_2 = Q + R = O * S_2}, and form two reducible cubics as unions of three lines:
+##{C' = L_{P, Q} \cup L_{O, S_2} \cup L_{T_1, R}, \qquad C'' = L_{Q, R} \cup L_{O, S_1} \cup L_{P, T_2}.}}
+
+\p{Neither #{C'} nor #{C''} contains the irreducible cubic #{E}. Summing the intersection points of their three constituent lines with #{E} (counted with multiplicity) yields
+##{\begin{aligned}
+E \cdot C'  &= P + Q + R + O + S_1 + S_2 + T_1 + T_2 + (T_1 * R), \\
+E \cdot C'' &= P + Q + R + O + S_1 + S_2 + T_1 + T_2 + (P * T_2).
+\end{aligned}}
+Since #{C'} and #{C''} agree on the #{8} points #{P, Q, R, O, S_1, S_2, T_1, T_2} counted with multiplicity, the Cayley–Bacharach property forces their #{9}th intersection points to coincide: #{T_1 * R = P * T_2}. Therefore #{(P + Q) + R = P + (Q + R)}.}
+}

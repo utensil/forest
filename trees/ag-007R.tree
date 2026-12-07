@@ -1,0 +1,47 @@
+\import{ag-macros}
+\meta{agent-authored}{true}
+\tag{ag}
+\tag{math}
+\taxon{Example}
+\title{Chord–tangent addition on a concrete Weierstrass cubic}
+\date{2026-12-07}
+
+\p{Consider the \vocabk{Weierstrass normal form}{ag-007O} curve #{E : y^2 = x^3 - x + 1} with #{O = [0 : 1 : 0]}. Here #{a = -1}, #{b = 1}, and #{4 a^3 + 27 b^2 = 23 \neq 0}, so #{E} is smooth by \ref{ag-003M} and carries the \vocabk{chord–tangent addition}{ag-007Q} of \ref{ag-003N}.}
+
+\tikzfig{\startverb
+\definecolor{specBlue}{HTML}{3288BD}
+\definecolor{specTeal}{HTML}{66C2A5}
+\definecolor{specOrange}{HTML}{F46D43}
+\definecolor{specRed}{HTML}{D53E4F}
+\begin{tikzpicture}[>=stealth, font=\small, scale=1.08]
+  \draw[->, gray!65] (-1.85,0) -- (2.15,0) node[right, black] {$x$};
+  \draw[->, gray!65] (0,-2.05) -- (0,2.15) node[above, black] {$y$};
+  % y^2 = x^3 - x + 1, real root x0 = -1.324717957; connect smoothly through (x0, 0)
+  \draw[very thick, specBlue]
+    plot[domain=-1.324718:-1.20, samples=40] (\x, {sqrt(max(0, \x*\x*\x - \x + 1))})
+    -- plot[domain=-1.20:1.68, samples=100] (\x, {sqrt(max(0, \x*\x*\x - \x + 1))});
+  \draw[very thick, specBlue]
+    plot[domain=-1.324718:-1.20, samples=40] (\x, {-sqrt(max(0, \x*\x*\x - \x + 1))})
+    -- plot[domain=-1.20:1.68, samples=100] (\x, {-sqrt(max(0, \x*\x*\x - \x + 1))});
+  % Chord through P=(0,1) and Q=(1,1): y = 1, meets third point P*Q=(-1,1)
+  \draw[thick, specTeal] (-1.65,1.0) -- (1.75,1.0);
+  % Vertical reflection from P*Q=(-1,1) to P+Q=(-1,-1) (line through O=[0:1:0])
+  \draw[thick, dashed, specOrange] (-1.0,1.55) -- (-1.0,-1.55);
+  % Points
+  \fill[specRed] (0,1) circle (2.5pt) (1,1) circle (2.5pt);
+  \fill[specTeal!80!black] (-1,1) circle (2.5pt);
+  \fill[specOrange!90!black] (-1,-1) circle (2.6pt);
+  \draw[thin, specRed] (0.04,0.94) -- (0.20,0.58);
+  \node[below right, specRed, font=\scriptsize] at (0.10,0.58) {$P=(0,1)$};
+  \node[below right, specRed, font=\scriptsize] at (1.06,0.94) {$Q=(1,1)$};
+  \node[above left, specTeal!75!black, font=\scriptsize] at (-1.05,1.06) {$P*Q=(-1,1)$};
+  \node[below left, specOrange!85!black, font=\scriptsize] at (-1.05,-1.06) {$P+Q=(-1,-1)$};
+  \node[above, font=\footnotesize\bfseries] at (0.15,2.56) {Chord–tangent law on $E(\mathbb{R}):\; y^2 = x^3 - x + 1$};
+\end{tikzpicture}
+\stopverb}
+
+\p{Take #{P = (0, 1)} and #{Q = (1, 1)}. The chord #{L_{P, Q}} is the horizontal line #{y = 1}. Substituting into #{E} gives #{x^3 - x = x(x - 1)(x + 1) = 0}, so #{P * Q = (-1, 1)} and vertical reflection gives #{P + Q = (-1, -1)}.}
+
+\p{To double #{P = (0, 1)}, implicit differentiation gives tangent slope #{(3 x^2 - 1)/(2 y) = -1/2}, hence tangent line #{y = 1 - x/2}. Substituting yields
+##{x^3 - x + 1 - \left(1 - \frac{x}{2}\right)^2 = x^2\left(x - \frac{1}{4}\right) = 0,}
+giving third intersection #{P * P = (1/4, 7/8)} and therefore #{2 P = (1/4, -7/8)}.}

@@ -3,51 +3,23 @@
 \tag{ag}
 \tag{math}
 \taxon{Proposition}
-\title{Gluing schemes and the projective line}
-\date{2026-12-05}
+\title{Gluing schemes along open subschemes}
+\date{2026-12-07}
 
-\p{Given a family of \vocabk{schemes}{ag-005I} #{\{X_i\}_{i \in I}}, open subschemes #{U_{ij} \subset X_i} with #{U_{ii} = X_i}, and isomorphisms #{\varphi_{ij} : U_{ij} \xrightarrow{\sim} U_{ji}} satisfying #{\varphi_{ii} = \operatorname{id}_{X_i}}, #{\varphi_{ij}(U_{ij} \cap U_{ik}) = U_{ji} \cap U_{jk}}, and the cocycle condition #{\varphi_{jk} \circ \varphi_{ij} = \varphi_{ik}} on triple overlaps, there exists a scheme #{X}—unique up to unique isomorphism compatible with the open embeddings—covered by open subschemes #{U_i \cong X_i} glued along #{\varphi_{ij}} (\citet{Lemmas 26.14.1 and 26.14.2}{stacks2017stacks}, [Tag 01JB](https://stacks.math.columbia.edu/tag/01JB) and [Tag 01JC](https://stacks.math.columbia.edu/tag/01JC)).}
-
-\p{Over any [field](ag-002T) #{k}, gluing two affine lines #{U_0 = \Spec k[x]} and #{U_1 = \Spec k[y]} along #{U_{01} = D(x) = \Spec k[x, x^{-1}]} and #{U_{10} = D(y) = \Spec k[y, y^{-1}]} via the ring isomorphism
-##{\varphi^\sharp : k[y, y^{-1}] \xrightarrow{\;\sim\;} k[x, x^{-1}], \qquad y \longmapsto x^{-1}}
-produces the \newvocab{projective line} #{\PP^1_k}. Its ring of global regular functions consists solely of constants:
-##{\Gamma(\PP^1_k,\, \OO_{\PP^1_k}) = k.}
-In particular, #{\PP^1_k} is not an \vocabk{affine scheme}{ag-0027}.}
+\p{Given a family of \vocabk{schemes}{ag-005I} #{\{X_i\}_{i \in I}}, \vocabk{open subschemes}{ag-005I} #{U_{ij} \subset X_i} with #{U_{ii} = X_i}, and isomorphisms #{\varphi_{ij} : U_{ij} \xrightarrow{\sim} U_{ji}} satisfying #{\varphi_{ii} = \operatorname{id}_{X_i}}, #{\varphi_{ij}(U_{ij} \cap U_{ik}) = U_{ji} \cap U_{jk}}, and the cocycle condition #{\varphi_{jk} \circ \varphi_{ij} = \varphi_{ik}} on #{U_{ij} \cap U_{ik}} for all #{i, j, k \in I}, there exists a scheme #{X}—unique up to unique isomorphism compatible with the open embeddings—covered by open subschemes #{U_i \cong X_i} glued along #{\varphi_{ij}} (\citet{Lemmas 26.14.1 and 26.14.2}{stacks2017stacks}, [Tag 01JB](https://stacks.math.columbia.edu/tag/01JB) and [Tag 01JC](https://stacks.math.columbia.edu/tag/01JC)).}
 
 \proof{
-\p{With two charts, the cocycle condition reduces to #{\varphi_{10} = \varphi_{01}^{-1}}, which holds because #{(x^{-1})^{-1} = x}. Hence gluing (\citet{Section 26.14}{stacks2017stacks}, [Tag 01JA](https://stacks.math.columbia.edu/tag/01JA)) constructs a scheme #{\PP^1_k = U_0 \cup U_1} with #{U_0 \cap U_1 = D(x) = D(y)}.}
+\p{\strong{Equivalence relation on the disjoint union.} On the disjoint union #{\bigsqcup_{i \in I} X_i}, declare #{(i, x) \sim (j, y)} if #{x \in U_{ij}} and #{\varphi_{ij}(x) = y}. Reflexivity holds since #{U_{ii} = X_i} and #{\varphi_{ii} = \operatorname{id}_{X_i}}. Setting #{k = i} in the cocycle condition gives #{\varphi_{ji} \circ \varphi_{ij} = \operatorname{id}_{U_{ij}}}, yielding symmetry, and the triple-overlap hypotheses give transitivity directly.}
 
-\p{By the sheaf axioms (\ref{ag-005B}) on the open cover #{\PP^1_k = U_0 \cup U_1}, a global section #{s \in \Gamma(\PP^1_k, \OO_{\PP^1_k})} is uniquely given by a pair #{(f(x), g(y)) \in k[x] \times k[y]} whose restrictions to #{U_0 \cap U_1} agree under #{y = x^{-1}}:
-##{f(x) = g(x^{-1}) \qquad \text{in } k[x, x^{-1}].}}
+\p{\strong{Quotient space and open embeddings.} Let #{X = \bigl(\bigsqcup_{i \in I} X_i\bigr) / {\sim}} with the quotient topology, write #{q_i : X_i \to X} for the canonical map, and set #{U_i = q_i(X_i)}. Each #{q_i} is injective because #{(i, x) \sim (i, x')} implies #{x = \varphi_{ii}(x) = x'}. For any open #{V \subset X_i} and any #{j \in I}, we have
+##{q_j^{-1}\bigl(q_i(V)\bigr) = \varphi_{ji}^{-1}(V \cap U_{ij}) \subset U_{ji},}
+which is open in #{X_j}. Thus #{q_i(V)} is open in #{X}, so each #{q_i : X_i \to U_i} is a homeomorphism onto an open subset #{U_i \subset X}, with #{U_i \cap U_j = q_i(U_{ij}) = q_j(U_{ji})} and #{q_j^{-1} \circ q_i = \varphi_{ij}} on #{U_{ij}}.}
 
-\p{Write #{f(x) = \sum_{i = 0}^m a_i x^i} and #{g(x^{-1}) = \sum_{j = 0}^n b_j x^{-j}} inside the Laurent polynomial ring #{k[x, x^{-1}]}. Comparing coefficients of each power #{x^r} (#{r \in \ZZ}) forces #{a_i = 0} for all #{i \ge 1}, #{b_j = 0} for all #{j \ge 1}, and #{a_0 = b_0 \in k}. Thus #{\Gamma(\PP^1_k, \OO_{\PP^1_k}) = k}.}
+\p{\strong{Glued structure sheaf.} For any open #{W \subset X}, write #{W_i = q_i^{-1}(W) \subset X_i}, and define #{\OO_X(W)} as the subring of #{\prod_{i \in I} \OO_{X_i}(W_i)} consisting of tuples #{(s_i)_{i \in I}} such that
+##{\varphi_{ij}^\sharp\bigl(s_j|_{W_j \cap U_{ji}}\bigr) = s_i|_{W_i \cap U_{ij}} \qquad \text{for all } i, j \in I.}
+Restriction maps act componentwise. Because every open cover #{W = \bigcup_\alpha W^{(\alpha)}} pulls back to an open cover #{W_i = \bigcup_\alpha q_i^{-1}(W^{(\alpha)})} on each #{X_i}, the sheaf axioms (\ref{ag-005B}) for each #{\OO_{X_i}} immediately imply locality and gluing for #{\OO_X}.}
 
-\p{If #{\PP^1_k} were affine, then #{\PP^1_k \cong \Spec \Gamma(\PP^1_k, \OO_{\PP^1_k}) = \Spec k} would have a single point, contradicting that #{U_0 = \Spec k[x]} already contains infinitely many prime ideals (or at least #{(0)} and #{(x)} over any field #{k}).}
+\p{\strong{Scheme structure.} Fix #{i \in I} and let #{W \subset U_i} be open. Projecting onto the #{i}-th factor defines a ring homomorphism #{\psi_i : \OO_X(W) \to \OO_{X_i}(W_i)}. Conversely, for any #{s \in \OO_{X_i}(W_i)}, note that #{W_j = \varphi_{ij}(W_i \cap U_{ij}) \subset U_{ji}}, and set #{s_j = \varphi_{ji}^\sharp(s|_{W_i \cap U_{ij}}) \in \OO_{X_j}(W_j)}. The cocycle condition on #{\varphi^\sharp} shows that #{(s_j)_{j \in I} \in \OO_X(W)} and furnishes a two-sided inverse to #{\psi_i}. Hence #{(U_i, \OO_X|_{U_i}) \cong (X_i, \OO_{X_i})} as locally ringed spaces. Since #{\{U_i\}_{i \in I}} covers #{X} and each #{X_i} is a scheme, #{(X, \OO_X)} is a scheme.}
+
+\p{\strong{Uniqueness via universal property.} For any scheme #{Y}, giving a morphism #{f : X \to Y} is equivalent to giving morphisms #{f_i : X_i \to Y} with #{f_j \circ \varphi_{ij} = f_i} on #{U_{ij}}: the continuous map #{f} is unique by the quotient topology, and for open #{V \subset Y} the compatible maps #{f_i^\sharp : \OO_Y(V) \to \OO_{X_i}(f_i^{-1}(V))} land uniquely in the equalizer #{\OO_X(f^{-1}(V))} (locality on stalks holds because each #{U_i \subset X} is open). Applying this to any other glued scheme #{X'} yields a unique isomorphism #{X \xrightarrow{\sim} X'} commuting with the embeddings #{q_i}.}
 }
-
-\tikzfig{\startverb
-\definecolor{specBlue}{HTML}{3288BD}
-\definecolor{specTeal}{HTML}{66C2A5}
-\definecolor{specOrange}{HTML}{F46D43}
-\definecolor{specRed}{HTML}{D53E4F}
-\begin{tikzpicture}[>=stealth, font=\small, scale=0.95]
-  % Top chart U0 = Spec k[x]
-  \draw[very thick, specTeal] (-2.2,1.15) -- (2.2,1.15);
-  \fill[white] (-1.4,1.15) circle (3.2pt);
-  \draw[thick, specRed] (-1.4,1.15) circle (2.6pt);
-  \fill[specRed] (-1.4,1.15) circle (1.3pt);
-  \node[above, specRed, font=\scriptsize] at (-1.4,1.28) {$x = 0$};
-  \node[left, specBlue, font=\scriptsize] at (-2.3,1.15) {$U_0 = \operatorname{Spec} k[x]$};
-
-  % Bottom chart U1 = Spec k[y]
-  \draw[very thick, specTeal] (-2.2,-0.55) -- (2.2,-0.55);
-  \fill[white] (1.4,-0.55) circle (3.2pt);
-  \draw[thick, specRed] (1.4,-0.55) circle (2.6pt);
-  \fill[specRed] (1.4,-0.55) circle (1.3pt);
-  \node[below, specRed, font=\scriptsize] at (1.4,-0.68) {$y = 0$ ($\infty$)};
-  \node[left, specOrange!90!black, font=\scriptsize] at (-2.3,-0.55) {$U_1 = \operatorname{Spec} k[y]$};
-
-  % Gluing arrows on D(x) <-> D(y) via y = 1/x
-  \draw[<->, thick, specTeal!80!black] (0.0,0.95) -- (0.0,-0.35) node[midway, right, font=\scriptsize] {glue $D(x) \cong D(y)$ via $y = x^{-1}$};
-\end{tikzpicture}
-\stopverb}
