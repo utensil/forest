@@ -1,0 +1,173 @@
+\import{grip-macros}
+\import{grip-0002}
+\meta{agent-authored}{true}
+\tag{math}
+\tag{grip}
+\taxon{Example}
+\title{Encoder and decoder: cross-attention and the split of the gradient}
+\date{2026-12-06}
+
+\p{\strong{Setting:} Smooth band on source sequence
+#{X_0 \in \mathbb{R}^{n_s \times d}} and target sequence
+#{Z_0 \in \mathbb{R}^{n_t \times d}} (\ref{grip-00BV}). Having assembled the
+encoder column #{T_{1:N}} in \ref{grip-00B9} (producing encoder memory
+#{H_E := T_{1:N}(X_0) \in \mathbb{R}^{n_s \times d}}), we first fold one
+decoder layer #{D_r : (H_E, Z) \to (Z', Z'^*)} by rule Def (\ref{grip-00BH},
+\ref{grip-00BL}), then assemble the full two-column encoder-decoder layout of
+\citet{Figure 1}{vaswani2017attention}, and finally derive both sides of the
+asymmetric cross-attention gradient split.}
+
+\p{\strong{1. Folding one decoder layer #{D_r} (rule Def).} A decoder layer
+stacks three Add-and-Norm sublayers on the decoder stream #{Z}: masked
+self-attention #{M_{h,\mathcal{M}}} (producing intermediate stream #{U_r}),
+asymmetric cross-attention #{M_h^{\times}} (receiving #{H_E} into its key and
+value projections and #{U_r} into its query projection), and feed-forward #{F}:}
+
+\grip/fig{
+  \let\w/he{\grip/wire/span{\grip/even{df1h}{H_E}}{}{6.8}}
+  \let\w/z{\grip/wire/bot{\grip/even{df1z}{Z}}{Z'}}
+  \let\w/e1{\grip/closed{\grip/wire/span{\grip/even{df1e1}{}}{2.2}{}}{2.8}}
+  \let\w/s1{\grip/wire/span{\grip/even{df1s1}{}}{1.4}{3.5}}
+  \let\w/e2{\grip/closed{\grip/wire/span{\grip/even{df1e2}{}}{3.5}{}}{4.1}}
+  \let\w/e3{\grip/closed{\grip/wire/span{\grip/even{df1e3}{}}{4.8}{}}{5.4}}
+  \let\w/e4{\grip/closed{\grip/wire/span{\grip/even{df1e4}{}}{6.8}{}}{7.4}}
+  \let\w/s2{\grip/wire/span{\grip/even{df1s2}{}}{6.1}{8.1}}
+  \let\w/e5{\grip/closed{\grip/wire/span{\grip/even{df1e5}{}}{8.1}{}}{8.7}}
+  \let\w/e6{\grip/closed{\grip/wire/span{\grip/even{df1e6}{}}{9.4}{}}{10.0}}
+  \let\w/e7{\grip/closed{\grip/wire/span{\grip/even{df1e7}{}}{11.4}{}}{12.0}}
+  \let\w/s3{\grip/wire/span{\grip/even{df1s3}{}}{10.7}{12.7}}
+  \let\w/e8{\grip/closed{\grip/wire/span{\grip/even{df1e8}{}}{12.7}{}}{13.3}}
+  \let\w/zs{\grip/wire/span{\grip/wire/bot{\grip/even{df1zs}{}}{Z'^*}}{14.0}{}}
+  \let\s/c1{\grip/copy{df1c1}{df1z}{df1s1}{1.0}{split}}
+  \let\b/ms{\grip/mapbox{df1ms}{df1z}{df1e1}{2.2}{M_{h,\mathcal{M}}}}
+  \let\b/a1{\grip/mapbox{df1a1}{df1z}{df1e2}{3.5}{+}}
+  \let\b/n1{\grip/mapbox{df1n1}{df1z}{df1e3}{4.8}{\nu_{\varepsilon,1}}}
+  \let\s/c2{\grip/copy{df1c2}{df1z}{df1s2}{5.7}{split}}
+  \let\b/xa{\grip/mapbox{df1xa}{df1h}{df1e4}{6.8}{M_h^{\times}}}
+  \let\b/a2{\grip/mapbox{df1a2}{df1z}{df1e5}{8.1}{+}}
+  \let\b/n2{\grip/mapbox{df1n2}{df1z}{df1e6}{9.4}{\nu_{\varepsilon,2}}}
+  \let\s/c3{\grip/copy{df1c3}{df1z}{df1s3}{10.3}{split}}
+  \let\b/ff{\grip/mapbox{df1ff}{df1z}{df1e7}{11.4}{F}}
+  \let\b/a3{\grip/mapbox{df1a3}{df1z}{df1e8}{12.7}{+}}
+  \let\b/n3{\grip/mapbox{df1n3}{df1z}{df1zs}{14.0}{\nu_{\varepsilon,3}}}
+  \let\g/d{\grip/group{df1gd}{df1c1,df1ms,df1a1,df1n1,df1c2,df1xa,df1a2,df1n2,df1c3,df1ff,df1a3,df1n3,df1e1,df1e2,df1e3,df1e4,df1e5,df1e6,df1e7,df1e8}{$D_r$}{}}
+  \let\fr/0{\grip/frame/wide{14.8}{0.44}{\w/he#draw\w/z#draw\w/e1#draw\w/s1#draw\w/e2#draw\w/e3#draw\w/e4#draw\w/s2#draw\w/e5#draw\w/e6#draw\w/e7#draw\w/s3#draw\w/e8#draw\w/zs#draw\s/c1#draw\b/ms#draw\b/a1#draw\b/n1#draw\s/c2#draw\b/xa#draw\b/a2#draw\b/n2#draw\s/c3#draw\b/ff#draw\b/a3#draw\b/n3#draw\g/d#draw}}
+  \let\u/he{\grip/wire/span{\grip/even{df2h}{H_E}}{}{7.2}}
+  \let\u/z{\grip/wire/bot{\grip/even{df2z}{Z}}{Z'}}
+  \let\u/zs{\grip/wire/span{\grip/wire/bot{\grip/even{df2zs}{}}{Z'^*}}{7.2}{}}
+  \let\b/dr{\grip/mapbox{df2dr}{df2h}{df2zs}{7.2}{D_r}}
+  \let\st/f{\grip/rewrite{\fr/0}{fold}{1}{df1c1,df1ms,df1a1,df1n1,df1c2,df1xa,df1a2,df1n2,df1c3,df1ff,df1a3,df1n3,df1e1,df1e2,df1e3,df1e4,df1e5,df1e6,df1e7,df1e8}{\u/he#draw\u/z#draw\u/zs#draw\b/dr#draw}}
+  \let\sp/f{\grip/step/prod{\st/f}{1}}
+  \sp/f#draw
+}
+
+\p{\strong{2. Asymmetric cross-attention in the two-column architecture.}
+Across the #{N}-layer decoder stack (drawn for #{N = 2}), the encoder output
+#{H_E} is duplicated by a copy spider into the key and value projections
+#{\mathsf{K}^{(r)} = H_E W_K^{(r)}} and #{\mathsf{V}^{(r)} = H_E W_V^{(r)}} of
+every decoder layer #{D_r}, while the queries #{\mathsf{Q}^{(r)} = U_r W_Q^{(r)}}
+come solely from the decoder stream:}
+
+\grip/fig{
+  \let\w/h2{\grip/wire/span{\grip/even{ed1x}{X_0}}{}{5.1}}
+  \let\w/et{\grip/closed{\grip/wire/span{\grip/even{ed1et}{}}{1.5}{}}{2.1}}
+  \let\w/h1{\grip/wire/span{\grip/even{ed1h1}{}}{2.9}{3.8}}
+  \let\w/z{\grip/wire/bot{\grip/even{ed1z}{Z_0}}{Z_2}}
+  \let\w/zs{\grip/wire/span{\grip/wire/bot{\grip/even{ed1zs}{}}{Z_2^*}}{5.1}{}}
+  \let\w/ed1{\grip/closed{\grip/wire/span{\grip/even{ed1d1}{}}{3.8}{}}{4.4}}
+  \let\b/enc{\grip/mapbox{ed1enc}{ed1x}{ed1et}{1.5}{T_{1:N}}}
+  \let\s/cp{\grip/copy{ed1cp}{ed1x}{ed1h1}{2.5}{split}}
+  \let\b/d1{\grip/mapbox{ed1d1b}{ed1h1}{ed1d1}{3.8}{D_1}}
+  \let\b/d2{\grip/mapbox{ed1d2b}{ed1x}{ed1zs}{5.1}{D_2}}
+  \let\g/e{\grip/group{ed1ge}{ed1enc,ed1et}{Enc}{}}
+  \let\g/d{\grip/group{ed1gd}{ed1d1b,ed1d2b,ed1d1}{}{N\times}}
+  \let\fr/0{\grip/frame/wide{5.9}{0.84}{\w/h2#draw\w/et#draw\w/h1#draw\w/z#draw\w/zs#draw\w/ed1#draw\b/enc#draw\s/cp#draw\b/d1#draw\b/d2#draw\g/e#draw\g/d#draw}}
+  \fr/0#draw
+}
+
+\p{\strong{3. Gradient split by copy and add duality (rules S, M, and E).}
+Coupling #{Z_2} to a #{C^1} terminal loss #{\ell(Z_2)} with #{\grip/id_{H_E}}
+on #{H_E}, two single-rule steps expose both sides of the split: rule S closes
+#{D_2} against #{\ell} (leaving #{\ell \circ D_2} with the decoder-stream
+multiplier #{\eta_{Z_1}^*} carrying only the query cross-attention contribution
+#{\eta_{U_2}^{\times} = \eta_{\mathsf{Q}}^{(2)} (W_Q^{(2)})^{\top}} plus its
+local skip/norm pullback), and rule E (\ref{grip-00BK}) dualizes the copy
+spider on #{H_E} into the sum over all #{N} decoder layers by copy and add
+duality (\ref{grip-00B2} (3)):}
+
+##{
+  \begin{aligned}
+    \eta_{H_E}
+    &= \sum_{r=1}^{N}
+       \Bigl(\eta_{\mathsf{K}}^{(r)} \bigl(W_K^{(r)}\bigr)^{\top}
+             + \eta_{\mathsf{V}}^{(r)} \bigl(W_V^{(r)}\bigr)^{\top}\Bigr), \\
+    \eta_{U_r}^{\times}
+    &= \eta_{\mathsf{Q}}^{(r)} \bigl(W_Q^{(r)}\bigr)^{\top}
+       \qquad (r = 1, \dots, N).
+  \end{aligned}
+}
+
+\grip/fig{
+  \let\w/l{\grip/closed{\grip/wire/span{\grip/even{g1l}{}}{0.8}{}}{1.7}}
+  \let\w/h2{\grip/wire/span{\grip/even{g1h2}{H_E}}{}{4.2}}
+  \let\w/h1{\grip/wire/span{\grip/even{g1h1}{}}{2.4}{3.0}}
+  \let\w/z{\grip/closed{\grip/even{g1z}{Z_0}}{6.2}}
+  \let\w/e1{\grip/closed{\grip/wire/span{\grip/even{g1e1}{}}{3.0}{}}{3.6}}
+  \let\w/e2{\grip/closed{\grip/wire/span{\grip/even{g1e2}{}}{4.2}{}}{4.8}}
+  \let\b/id{\grip/mapbox{g1id}{g1l}{g1h2}{0.8}{\grip/id_{H_E}}}
+  \let\s/cp{\grip/copy{g1cp}{g1h2}{g1h1}{1.9}{split}}
+  \let\b/d1{\grip/mapbox{g1d1}{g1h1}{g1e1}{3.0}{D_1}}
+  \let\b/d2{\grip/mapbox{g1d2}{g1h2}{g1e2}{4.2}{D_2}}
+  \let\b/el{\grip/actionbox{g1el}{g1z}{g1z}{5.5}{\ell}}
+  \let\fr/0{\grip/frame/wide{6.4}{0.74}{\w/l#draw\w/h2#draw\w/h1#draw\w/z#draw\w/e1#draw\w/e2#draw\b/id#draw\s/cp#draw\b/d1#draw\b/d2#draw\b/el#draw}}
+  \let\u/l{\grip/closed{\grip/wire/span{\grip/even{g2l}{}}{0.8}{}}{1.7}}
+  \let\u/h2{\grip/wire/span{\grip/even{g2h2}{H_E}}{}{4.7}}
+  \let\u/h1{\grip/wire/span{\grip/even{g2h1}{}}{2.4}{3.0}}
+  \let\u/z{\grip/closed{\grip/even{g2z}{Z_0}}{5.4}}
+  \let\u/e1{\grip/closed/lbl{\grip/wire/span{\grip/even{g2e1}{}}{3.0}{}}{3.7}{\eta_{Z_1}^*}}
+  \let\b/id2{\grip/mapbox{g2id}{g2l}{g2h2}{0.8}{\grip/id_{H_E}}}
+  \let\s/cp2{\grip/copy{g2cp}{g2h2}{g2h1}{1.9}{split}}
+  \let\b/d1b{\grip/mapbox{g2d1}{g2h1}{g2e1}{3.0}{D_1}}
+  \let\b/el2{\grip/actionbox{g2el}{g2h2}{g2z}{4.7}{\ell\circ D_2}}
+  \let\st/1{\grip/rewrite{\fr/0}{S}{1}{g1d2,g1e2,g1el,g1z}{\u/l#draw\u/h2#draw\u/h1#draw\u/z#draw\u/e1#draw\b/id2#draw\s/cp2#draw\b/d1b#draw\b/el2#draw}}
+  \let\v/l{\grip/closed/lbl{\grip/wire/span{\grip/even{g3l}{}}{2.0}{}}{3.2}{\lambda_{H_E}^*=\sum_r(\eta_{\mathsf{K}}^{(r)}W_K^{(r)\top}+\eta_{\mathsf{V}}^{(r)}W_V^{(r)\top})}}
+  \let\v/h{\grip/wire/span{\grip/even{g3h}{H_E}}{}{2.0}}
+  \let\v/z{\grip/wire/span{\grip/even{g3z}{Z_0}}{}{2.0}}
+  \let\b/r{\grip/actionbox{g3r}{g3l}{g3z}{2.0}{A^*(H_E, Z_0)}}
+  \let\st/2{\grip/rewrite{\st/1#target}{E}{1}{g2id,g2l,g2cp,g2d1,g2el,g2e1,g2z}{\v/l#draw\v/h#draw\v/z#draw\b/r#draw}}
+  \let\ch/ed{\grip/chain/prod{\st/1}{\st/2}{1}}
+  \ch/ed#draw
+}
+
+\p{Reading the decoder query wire #{U_r} entering one cross-attention box
+#{M_h^{\times}} against downstream potential #{\tilde{\ell}} by rule E confirms
+that the decoder stream receives only the query pullback
+#{\lambda_{U_r}^{\times} = \eta_{\mathsf{Q}}^{(r)} (W_Q^{(r)})^{\top}}:}
+
+\grip/fig{
+  \let\w/he{\grip/wire/span{\grip/even{q1h}{H_E}}{}{2.5}}
+  \let\w/u{\grip/closed{\grip/even{q1u}{U_r}}{4.8}}
+  \let\w/l{\grip/closed{\grip/wire/span{\grip/even{q1l}{}}{0.8}{}}{1.45}}
+  \let\w/e{\grip/closed{\grip/wire/span{\grip/even{q1e}{}}{2.5}{}}{3.2}}
+  \let\b/id{\grip/mapbox{q1id}{q1u}{q1l}{0.8}{\grip/id_{U_r}}}
+  \let\b/xa{\grip/mapbox{q1xa}{q1h}{q1e}{2.5}{M_h^{\times}}}
+  \let\b/el{\grip/actionbox{q1el}{q1u}{q1u}{4.1}{\tilde{\ell}}}
+  \let\fr/0{\grip/frame/wide{5.0}{0.86}{\w/he#draw\w/u#draw\w/l#draw\w/e#draw\b/id#draw\b/xa#draw\b/el#draw}}
+  \let\v/he{\grip/wire/span{\grip/even{q2h}{H_E}}{}{2.0}}
+  \let\v/u{\grip/wire/span{\grip/even{q2u}{U_r}}{}{2.0}}
+  \let\v/l{\grip/closed/lbl{\grip/wire/span{\grip/even{q2l}{}}{2.0}{}}{3.1}{\lambda_{U_r}^{\times}=\eta_{\mathsf{Q}}^{(r)}W_Q^{(r)\top}}}
+  \let\b/r{\grip/actionbox{q2r}{q2h}{q2l}{2.0}{A^{\times}(H_E, U_r)}}
+  \let\st/q{\grip/rewrite{\fr/0}{E}{1}{q1id,q1l,q1xa,q1e,q1el,q1u}{\v/he#draw\v/u#draw\v/l#draw\b/r#draw}}
+  \let\sp/q{\grip/step/prod{\st/q}{1}}
+  \sp/q#draw
+}
+
+\p{\strong{Resemblance check against \citet{Figure 1}{vaswani2017attention}.}
+The folded decoder layer #{D_r} and two-column encoder-decoder figure match
+Vaswani et al. Fig. 1 up to the Design choice D1 top-to-bottom flip and capped
+internal multiplier stubs: the encoder column fans out into the key and value
+ports of all #{N} decoder layers while the decoder column carries the query
+stream through masked self-attention, cross-attention, and feed-forward
+sublayers. Column order avoids wire crossings in the #{N = 2} layout; for
+#{N > 2} layers, any crossing of an encoder copy branch past an intermediate
+decoder wire is an even symmetric swap carrying sign #{+1} (\ref{grip-003D}).}

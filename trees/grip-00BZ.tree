@@ -1,0 +1,144 @@
+\import{grip-macros}
+\import{grip-0002}
+\meta{agent-authored}{true}
+\tag{math}
+\tag{grip}
+\taxon{Example}
+\title{Zooming into attention: backpropagation through scores and softmax}
+\date{2026-12-06}
+
+\p{\strong{Setting:} Smooth band on #{\mathsf{Q} \in \mathbb{R}^{n_q \times d_h}}
+and #{\mathsf{K}, \mathsf{V} \in \mathbb{R}^{n_k \times d_h}} with the
+Frobenius inner product (\ref{grip-00BV}). Starting from the folded
+scaled-dot-product attention box #{A_r} of \ref{grip-00B9} coupled to a #{C^1}
+downstream potential #{\tilde{\ell}(O)} (fixing #{\eta_O^* = \nabla \tilde{\ell}(O^*)}),
+we zoom into #{A_r} by rule Def (\ref{grip-00BL}) and propagate the multipliers
+backward rule by rule across the weighted value product, row-wise softmax, and
+scaled bilinear score map.}
+
+\p{\strong{1. Unfolding #{A_r} and closing the value product (rules Def and
+S).} With the identity readout box #{\grip/id_{\mathsf{Q}}} placed on the query
+wire #{\mathsf{Q}}, unfolding #{A_r} (rule Def) exposes the three map boxes
+#{S = \mathsf{Q}\mathsf{K}^{\top} / \sqrt{d_h}}, #{P = \operatorname{softmax}(S)},
+and #{O = P \mathsf{V}}. Closing #{(O, \eta_O)} against #{\tilde{\ell}} by
+rule S produces the closed potential #{\tilde{\ell}(P \mathsf{V})}, fixing the
+weight-matrix multiplier #{\eta_P^*} and value multiplier #{\eta_{\mathsf{V}}^*}:}
+
+##{
+  \eta_P^* = \eta_O^* \mathsf{V}^{\top},
+  \qquad
+  \eta_{\mathsf{V}}^* = (P^*)^{\top} \eta_O^*.
+}
+
+\grip/fig{
+  \let\w/l{\grip/closed{\grip/wire/span{\grip/even{z1l}{}}{0.8}{}}{1.7}}
+  \let\w/q{\grip/closed{\grip/even{z1q}{\mathsf{Q}}}{2.9}}
+  \let\w/k{\grip/wire/span{\grip/even{z1k}{\mathsf{K}}}{}{2.3}}
+  \let\w/v{\grip/wire/span{\grip/even{z1v}{\mathsf{V}}}{}{2.3}}
+  \let\w/o{\grip/closed{\grip/wire/span{\grip/even{z1o}{}}{2.3}{}}{4.5}}
+  \let\w/e{\grip/closed{\grip/wire/span{\grip/even{z1e}{}}{2.3}{}}{3.0}}
+  \let\b/id1{\grip/mapbox{z1id}{z1l}{z1q}{0.8}{\grip/id_{\mathsf{Q}}}}
+  \let\b/a1{\grip/mapbox{z1a}{z1q}{z1e}{2.3}{A_r}}
+  \let\b/el1{\grip/actionbox{z1el}{z1o}{z1o}{3.8}{\tilde{\ell}}}
+  \let\fr/0{\grip/frame/wide{4.8}{0.74}{\w/l#draw\w/q#draw\w/k#draw\w/v#draw\w/o#draw\w/e#draw\b/id1#draw\b/a1#draw\b/el1#draw}}
+  \let\u/l{\grip/closed{\grip/wire/span{\grip/even{z2l}{}}{0.8}{}}{1.7}}
+  \let\u/q{\grip/closed{\grip/even{z2q}{\mathsf{Q}}}{2.9}}
+  \let\u/k{\grip/wire/span{\grip/even{z2k}{\mathsf{K}}}{}{2.3}}
+  \let\u/s{\grip/wire/span{\grip/even{z2s}{}}{2.3}{4.7}}
+  \let\u/e1{\grip/closed{\grip/wire/span{\grip/even{z2e1}{}}{2.3}{}}{2.85}}
+  \let\u/e2{\grip/closed{\grip/wire/span{\grip/even{z2e2}{}}{3.5}{}}{4.05}}
+  \let\u/v{\grip/wire/span{\grip/even{z2v}{\mathsf{V}}}{}{4.7}}
+  \let\u/o{\grip/closed{\grip/wire/span{\grip/even{z2o}{}}{4.7}{}}{6.6}}
+  \let\u/e3{\grip/closed{\grip/wire/span{\grip/even{z2e3}{}}{4.7}{}}{5.3}}
+  \let\b/id2{\grip/mapbox{z2id}{z2l}{z2q}{0.8}{\grip/id_{\mathsf{Q}}}}
+  \let\b/sc{\grip/mapbox{z2sc}{z2q}{z2e1}{2.3}{\mathsf{Q}\mathsf{K}^{\top}/\sqrt{d_h}}}
+  \let\b/sm{\grip/mapbox{z2sm}{z2s}{z2e2}{3.5}{\operatorname{softmax}}}
+  \let\b/pv{\grip/mapbox{z2pv}{z2s}{z2e3}{4.7}{P\mathsf{V}}}
+  \let\g/a{\grip/group{z2ga}{z2sc,z2sm,z2pv,z2e1,z2e2}{$A_r$}{}}
+  \let\b/el2{\grip/actionbox{z2el}{z2o}{z2o}{5.9}{\tilde{\ell}}}
+  \let\st/1{\grip/rewrite{\fr/0}{unfold}{1}{z1a}{\u/l#draw\u/q#draw\u/k#draw\u/s#draw\u/e1#draw\u/e2#draw\u/v#draw\u/o#draw\u/e3#draw\b/id2#draw\b/sc#draw\b/sm#draw\b/pv#draw\g/a#draw\b/el2#draw}}
+  \let\v/l{\grip/closed{\grip/wire/span{\grip/even{z3l}{}}{0.8}{}}{1.7}}
+  \let\v/q{\grip/closed{\grip/even{z3q}{\mathsf{Q}}}{2.9}}
+  \let\v/k{\grip/wire/span{\grip/even{z3k}{\mathsf{K}}}{}{2.3}}
+  \let\v/s{\grip/closed{\grip/wire/span{\grip/even{z3s}{}}{2.3}{}}{6.2}}
+  \let\v/e1{\grip/closed{\grip/wire/span{\grip/even{z3e1}{}}{2.3}{}}{2.85}}
+  \let\v/e2{\grip/closed/lbl{\grip/wire/span{\grip/even{z3e2}{}}{3.5}{}}{4.2}{\eta_P^*}}
+  \let\v/v{\grip/wire/span{\grip/even{z3v}{\mathsf{V}}}{}{5.5}}
+  \let\b/id3{\grip/mapbox{z3id}{z3l}{z3q}{0.8}{\grip/id_{\mathsf{Q}}}}
+  \let\b/sc3{\grip/mapbox{z3sc}{z3q}{z3e1}{2.3}{\mathsf{Q}\mathsf{K}^{\top}/\sqrt{d_h}}}
+  \let\b/sm3{\grip/mapbox{z3sm}{z3s}{z3e2}{3.5}{\operatorname{softmax}}}
+  \let\b/el3{\grip/actionbox{z3el}{z3s}{z3v}{5.5}{\tilde{\ell}(P\mathsf{V})}}
+  \let\st/2{\grip/rewrite{\st/1#target}{S}{1}{z2pv,z2e3,z2el,z2o}{\v/l#draw\v/q#draw\v/k#draw\v/s#draw\v/e1#draw\v/e2#draw\v/v#draw\b/id3#draw\b/sc3#draw\b/sm3#draw\b/el3#draw}}
+  \let\ch/1{\grip/chain/prod{\st/1}{\st/2}{1}}
+  \ch/1#draw
+}
+
+\p{\strong{2. Closing softmax and reading the query, key, and value gradients
+(rules S and E).} Continuing directly from the right frame above, closing
+#{(P, \eta_P)} between #{\operatorname{softmax}} and #{\tilde{\ell}(P\mathsf{V})}
+by rule S pulls #{\eta_P^*} back through the row-wise softmax Jacobian
+#{\partial P_{ij} / \partial S_{il} = P_{ij}(\delta_{jl} - P_{il})}, fixing
+the score multiplier #{\eta_S^*}:}
+
+##{
+  \bigl(\eta_S^*\bigr)_{ij}
+  = P_{ij}^* \Bigl(\bigl(\eta_P^*\bigr)_{ij} - \sum_{l=1}^{n_k} P_{il}^* \bigl(\eta_P^*\bigr)_{il}\Bigr)
+  \qquad \Bigl(\sum_{j=1}^{n_k} (\eta_S^*)_{ij} = 0\Bigr),
+}
+
+\p{where the vanishing row sum reflects invariance of softmax under adding a
+constant to each score row. Applying rule E (\ref{grip-00BK}) on #{\mathsf{Q}}
+then closes #{(S, \eta_S, \mathsf{Q}', \lambda_{\mathsf{Q}})} in one step to
+read #{\lambda_{\mathsf{Q}}^* = \frac{1}{\sqrt{d_h}} \eta_S^* \mathsf{K}}:}
+
+\grip/fig{
+  \let\w/l{\grip/closed{\grip/wire/span{\grip/even{y1l}{}}{0.8}{}}{1.7}}
+  \let\w/q{\grip/closed{\grip/even{y1q}{\mathsf{Q}}}{2.9}}
+  \let\w/k{\grip/wire/span{\grip/even{y1k}{\mathsf{K}}}{}{2.3}}
+  \let\w/s{\grip/closed{\grip/wire/span{\grip/even{y1s}{}}{2.3}{}}{6.2}}
+  \let\w/e1{\grip/closed{\grip/wire/span{\grip/even{y1e1}{}}{2.3}{}}{2.85}}
+  \let\w/e2{\grip/closed/lbl{\grip/wire/span{\grip/even{y1e2}{}}{3.5}{}}{4.2}{\eta_P^*}}
+  \let\w/v{\grip/wire/span{\grip/even{y1v}{\mathsf{V}}}{}{5.5}}
+  \let\b/id1{\grip/mapbox{y1id}{y1l}{y1q}{0.8}{\grip/id_{\mathsf{Q}}}}
+  \let\b/sc1{\grip/mapbox{y1sc}{y1q}{y1e1}{2.3}{\mathsf{Q}\mathsf{K}^{\top}/\sqrt{d_h}}}
+  \let\b/sm1{\grip/mapbox{y1sm}{y1s}{y1e2}{3.5}{\operatorname{softmax}}}
+  \let\b/el1{\grip/actionbox{y1el}{y1s}{y1v}{5.5}{\tilde{\ell}(P\mathsf{V})}}
+  \let\fr/0{\grip/frame/wide{6.4}{0.74}{\w/l#draw\w/q#draw\w/k#draw\w/s#draw\w/e1#draw\w/e2#draw\w/v#draw\b/id1#draw\b/sc1#draw\b/sm1#draw\b/el1#draw}}
+  \let\u/l{\grip/closed{\grip/wire/span{\grip/even{y2l}{}}{0.8}{}}{1.7}}
+  \let\u/q{\grip/closed{\grip/even{y2q}{\mathsf{Q}}}{2.9}}
+  \let\u/k{\grip/wire/span{\grip/even{y2k}{\mathsf{K}}}{}{2.3}}
+  \let\u/s{\grip/closed{\grip/wire/span{\grip/even{y2s}{}}{2.3}{}}{5.4}}
+  \let\u/e1{\grip/closed/lbl{\grip/wire/span{\grip/even{y2e1}{}}{2.3}{}}{3.1}{\eta_S^*}}
+  \let\u/v{\grip/wire/span{\grip/even{y2v}{\mathsf{V}}}{}{4.7}}
+  \let\b/id2{\grip/mapbox{y2id}{y2l}{y2q}{0.8}{\grip/id_{\mathsf{Q}}}}
+  \let\b/sc2{\grip/mapbox{y2sc}{y2q}{y2e1}{2.3}{\mathsf{Q}\mathsf{K}^{\top}/\sqrt{d_h}}}
+  \let\b/el2{\grip/actionbox{y2el}{y2s}{y2v}{4.7}{\tilde{\ell}(\operatorname{softmax}(S)\mathsf{V})}}
+  \let\st/1{\grip/rewrite{\fr/0}{S}{1}{y1sm,y1e2,y1el,y1s}{\u/l#draw\u/q#draw\u/k#draw\u/s#draw\u/e1#draw\u/v#draw\b/id2#draw\b/sc2#draw\b/el2#draw}}
+  \let\v/l{\grip/closed/lbl{\grip/wire/span{\grip/even{y3l}{}}{2.0}{}}{3.1}{\lambda_{\mathsf{Q}}^*=\tfrac{1}{\sqrt{d_h}}\eta_S^*\mathsf{K}}}
+  \let\v/q{\grip/wire/span{\grip/even{y3q}{\mathsf{Q}}}{}{2.0}}
+  \let\v/k{\grip/wire/span{\grip/even{y3k}{\mathsf{K}}}{}{2.0}}
+  \let\v/v{\grip/wire/span{\grip/even{y3v}{\mathsf{V}}}{}{2.0}}
+  \let\b/r{\grip/actionbox{y3r}{y3l}{y3v}{2.0}{A^*(\mathsf{Q},\mathsf{K},\mathsf{V})}}
+  \let\st/2{\grip/rewrite{\st/1#target}{E}{1}{y2id,y2l,y2q,y2sc,y2e1,y2el,y2s}{\v/l#draw\v/q#draw\v/k#draw\v/v#draw\b/r#draw}}
+  \let\ch/2{\grip/chain/prod{\st/1}{\st/2}{1}}
+  \ch/2#draw
+}
+
+\p{Placing the identity readout symmetrically on #{\mathsf{K}} and
+#{\mathsf{V}} yields the complete attention pullback triple:}
+
+##{
+  \eta_{\mathsf{Q}}^* = \frac{1}{\sqrt{d_h}} \eta_S^* \mathsf{K},
+  \qquad
+  \eta_{\mathsf{K}}^* = \frac{1}{\sqrt{d_h}} (\eta_S^*)^{\top} \mathsf{Q},
+  \qquad
+  \eta_{\mathsf{V}}^* = (P^*)^{\top} \eta_O^*.
+}
+
+\p{When #{\mathsf{Q} = U W_Q}, #{\mathsf{K} = U W_K}, and #{\mathsf{V} = U W_V}
+share one input #{U} through the three-way copy spider of \ref{grip-00BV}, copy
+and add duality (\ref{grip-00B2} (3)) sums their pullbacks into
+#{\eta_U^* = \eta_{\mathsf{Q}}^* W_Q^{\top} + \eta_{\mathsf{K}}^* W_K^{\top} + \eta_{\mathsf{V}}^* W_V^{\top}},
+and every internal closing inside #{A_r} is a decoupled rule-M pair closing
+with invertible Hessian determinant #{(-1)^{n_q n_k}} or #{(-1)^{n_q d_h}},
+discharging \ref{grip-00BL} (3) unconditionally on the smooth band.}
