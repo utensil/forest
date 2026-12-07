@@ -1,0 +1,113 @@
+\import{grip-macros}
+\import{grip-0002}
+\meta{agent-authored}{true}
+\tag{math}
+\tag{grip}
+\taxon{Example}
+\title{Training by denoising score matching}
+\date{2026-12-06}
+
+\p{Reducing the variational diffusion objective of
+\citet{Section 3.2}{ho2020denoising} to a Circuits parameter gradient proceeds
+in two clearly separated stages: an analytic reduction beside the graphical
+rules, followed by a rule-by-rule Circuits derivation.}
+
+\p{\strong{Stage 1 (analytic steps beside the rules).} In the variational
+bound, each step #{t \ge 2} compares the exact Gaussian reverse posterior
+#{q(x_{t-1} \mid x_t, x_0) = \mathcal{N}(\tilde{\mu}_t, \tilde{\beta}_t I_d)}
+from rule C6 (\ref{grip-00BB}) against
+#{p_{\theta}(x_{t-1} \mid x_t) = \mathcal{N}(\mu_{\theta}, \sigma_t^2 I_d)}.
+Because the Kullback-Leibler divergence #{\operatorname{KL}} between two
+isotropic Gaussians of fixed variances is quadratic in their means,
+substituting #{x_0 = \bar{\alpha}_t^{-1/2}(x_t - \sqrt{1 - \bar{\alpha}_t}\,\varepsilon)}
+(with #{\varepsilon \sim \mathcal{N}(0, I_d)}) collapses each term up to a
+#{\theta}-independent constant #{c_t} into the weighted noise-prediction loss:}
+
+##{
+  \begin{aligned}
+    \operatorname{KL}\bigl(q(x_{t-1} \mid x_t, x_0) \,\|\, p_{\theta}(x_{t-1} \mid x_t)\bigr)
+    &= \frac{1}{2\sigma_t^2}\bigl\|\tilde{\mu}_t(x_t, x_0) - \mu_{\theta}(x_t, t)\bigr\|^2 + c_t \\
+    &= \frac{\beta_t^2}{2\sigma_t^2 \alpha_t (1 - \bar{\alpha}_t)}
+       \bigl\|\varepsilon - \varepsilon_{\theta}(x_t, t)\bigr\|^2 + c_t.
+  \end{aligned}
+}
+
+\p{\strong{Stage 2 (rule-by-rule parameter gradient in Circuits).} Dropping the
+positive time-dependent weight gives the per-sample quadratic loss
+#{\ell(y, \varepsilon) := \frac{1}{2}\|y - \varepsilon\|^2} coupled to the
+opaque smooth denoiser box #{y = \varepsilon_{\theta}(x_t, t)} via the
+multiplier action}
+
+##{
+  A(\theta, x_t, t, \varepsilon;\, y, \eta)
+  := \tfrac{1}{2}\|y - \varepsilon\|^2
+     + \bigl\langle \eta,\, \varepsilon_{\theta}(x_t, t) - y \bigr\rangle.
+}
+
+\p{Rule S (\ref{grip-00AZ}) closes the pair #{(y, \eta)} to
+#{\eta^* = \varepsilon_{\theta}(x_t, t) - \varepsilon} and
+#{A^* = \frac{1}{2}\|\varepsilon_{\theta}(x_t, t) - \varepsilon\|^2}, and
+rule E (\ref{grip-00BK}) reads out the exact per-sample parameter gradient
+#{\lambda_{\theta}^* = (D_{\theta} \varepsilon_{\theta})^{\dagger} \eta^*}:}
+
+\grip/fig{
+  \let\w/l{\grip/closed{\grip/wire/span{\grip/even{m1l}{}}{0.8}{}}{1.45}}
+  \let\w/th{\grip/wire/span{\grip/even{m1th}{\theta}}{}{2.5}}
+  \let\w/xt{\grip/closed{\grip/even{m1xt}{(x_t,t)}}{4.9}}
+  \let\w/e{\grip/closed{\grip/wire/span{\grip/even{m1e}{}}{2.5}{}}{3.15}}
+  \let\w/ep{\grip/wire/span{\grip/even{m1ep}{\varepsilon}}{}{4.2}}
+  \let\b/id{\grip/mapbox{m1id}{m1l}{m1th}{0.8}{\grip/id_{\theta}}}
+  \let\b/dn{\grip/mapbox{m1dn}{m1th}{m1e}{2.5}{\varepsilon_{\theta}}}
+  \let\b/ls{\grip/actionbox{m1ls}{m1xt}{m1ep}{4.2}{\tfrac{1}{2}\|y-\varepsilon\|^2}}
+  \let\fr/0{\grip/frame/wide{5.3}{0.88}{\w/l#draw\w/th#draw\w/xt#draw\w/e#draw\w/ep#draw\b/id#draw\b/dn#draw\b/ls#draw}}
+  \let\u/l{\grip/closed{\grip/wire/span{\grip/even{m2l}{}}{0.8}{}}{1.45}}
+  \let\u/th{\grip/closed{\grip/even{m2th}{\theta}}{3.8}}
+  \let\u/xt{\grip/wire/span{\grip/even{m2xt}{(x_t,t)}}{}{3.0}}
+  \let\u/ep{\grip/wire/span{\grip/even{m2ep}{\varepsilon}}{}{3.0}}
+  \let\b/id2{\grip/mapbox{m2id}{m2l}{m2th}{0.8}{\grip/id_{\theta}}}
+  \let\b/a2{\grip/actionbox{m2a}{m2th}{m2ep}{3.0}{\tfrac{1}{2}\|\varepsilon_{\theta}-\varepsilon\|^2}}
+  \let\st/1{\grip/rewrite{\fr/0}{S}{1}{m1dn,m1e,m1ls,m1xt}{\u/l#draw\u/th#draw\u/xt#draw\u/ep#draw\b/id2#draw\b/a2#draw}}
+  \let\v/l{\grip/closed/lbl{\grip/wire/span{\grip/even{m3l}{}}{2.2}{}}{3.4}{\lambda_{\theta}^*=(D_{\theta}\varepsilon_{\theta})^{\dagger}\eta^*}}
+  \let\v/th{\grip/wire/span{\grip/even{m3th}{\theta}}{}{2.2}}
+  \let\v/xt{\grip/wire/span{\grip/even{m3xt}{(x_t,t)}}{}{2.2}}
+  \let\v/ep{\grip/wire/span{\grip/even{m3ep}{\varepsilon}}{}{2.2}}
+  \let\b/r{\grip/actionbox{m3r}{m3l}{m3ep}{2.2}{A^*(\theta,x_t,t,\varepsilon)}}
+  \let\st/2{\grip/rewrite{\st/1#target}{E}{1}{m2id,m2l,m2a,m2th}{\v/l#draw\v/th#draw\v/xt#draw\v/ep#draw\b/r#draw}}
+  \let\ch/d{\grip/chain/prod{\st/1}{\st/2}{1}}
+  \ch/d#draw
+}
+
+\p{\strong{Equivalence with denoising score matching (\citek{vincent2011connection},
+\citek{efron2011tweedie}).} Write #{s_{\theta} := -\varepsilon_{\theta} / \sqrt{1 - \bar{\alpha}_t}}
+and suppose #{s_{\theta}(\cdot, t)} is measurable with
+#{\mathbb{E}[\|s_{\theta}(X_t, t)\|^2] < \infty}. Because the conditional score
+#{-\varepsilon / \sqrt{1 - \bar{\alpha}_t}} has finite squared #{L^2} norm
+#{d / (1 - \bar{\alpha}_t)}, Tweedie's identity
+#{\nabla_x \log p_t(X_t) = \mathbb{E}[\nabla_x \log q(X_t \mid X_0) \mid X_t]}
+(\ref{grip-00CG}) identifies the marginal score as its conditional expectation
+and hence its orthogonal #{L^2}-projection onto #{\sigma(X_t)}-measurable
+fields, so Pythagoras yields}
+
+##{
+  \begin{aligned}
+    &\mathbb{E}\bigl[\|s_{\theta}(X_t, t) - \nabla_x \log q(X_t \mid X_0)\|^2\bigr] \\
+    &\qquad = \mathbb{E}\bigl[\|s_{\theta}(X_t, t) - \nabla_x \log p_t(X_t)\|^2\bigr] + C_t, \\
+    &C_t := \mathbb{E}\bigl[\|\nabla_x \log q(X_t \mid X_0) - \nabla_x \log p_t(X_t)\|^2\bigr]
+    \le \frac{d}{1 - \bar{\alpha}_t} < \infty,
+  \end{aligned}
+}
+
+\p{with #{C_t} independent of #{\theta}.}
+
+\p{\strong{Practical boundary: outer integral versus closed-variable integral.}
+The training expectation #{\mathcal{L}(\theta) := \mathbb{E}_{X_0, \varepsilon}[A^*]}
+averages over the open sample wires #{(X_0, \varepsilon)} \em{outside} the
+Circuits diagram. Under a locally integrable envelope on
+#{\|(D_{\theta} \varepsilon_{\theta'})^{\dagger} \eta^*\|}, one stated
+dominated-convergence step gives
+#{\nabla_{\theta} \mathcal{L}(\theta) = \mathbb{E}[\lambda_{\theta}^*]}, so
+both the population gradient and single-sample or mini-batch estimators lie
+inside Circuits. What stays outside rule E is an integral over a \em{closed}
+internal variable such as #{X_0} in #{p_t(x) = \int q(x \mid x_0)\, q_0(dx_0)}
+(\ref{grip-00CG}), whose route forward is the Channels framework discussed in
+\ref{grip-006U}.}

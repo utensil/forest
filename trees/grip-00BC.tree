@@ -1,201 +1,73 @@
 \import{grip-macros}
+\import{grip-0002}
 \meta{agent-authored}{true}
 \tag{math}
 \tag{grip}
 \taxon{Example}
-\title{Diffusion chains, flow matching, and a two-component Gaussian mixture}
-\date{2026-12-04}
+\title{Conditional flow matching: the sampler, its costate, and a two-component Gaussian mixture}
+\date{2026-12-06}
 
-\p{We illustrate \ref{grip-00BB} across three top-to-bottom Circuits diagrams
-obeying Design choices D1, D2, and D7 (zero new primitives): quadratic-band
-Gaussian closing for DDPM, #{L^2} conditional-projection training via rules S
-and E, and continuous-time ODE sampling paired with the Hamiltonian adjoint of
-\ref{grip-00B5}.}
+\p{While training conditional flow matching is simulation-free
+(\ref{grip-00CL}), differentiating through a \em{trained} sampler (for
+guidance, reward optimization, or inverse problems on a terminal scalar
+potential #{\ell(x_1)}) applies the residual-stream costate of
+\ref{grip-00BS} and its continuous-time Euler limit (\ref{grip-00BN}) directly
+to the sampler stack #{S_{N, h}} of \ref{grip-00CJ}.}
 
-\p{\strong{1. DDPM forward closing and reverse disintegration.} In the
-quadratic band of Circuits (interface IP6, \ref{grip-005P}), rules C2 and C4
-(\ref{grip-004E}, \ref{grip-004H}) collapse the forward chain into
-#{q(x_t \mid x_0)}; for #{t \ge 2}, rule C6 (\ref{grip-004L} (1)) disintegrates
-the joint Gaussian into #{q(x_t \mid x_0)} and the exact reverse posterior
-#{q(x_{t-1} \mid x_t, x_0)} (with running scalar #{1}, because both sides
-consist of normalized Gaussian Markov kernels via IP6 and #{c_C} cancels):}
+\p{\strong{1. Top-level sampler costate by \ref{grip-00BS} and \ref{grip-00BN}.}
+Let #{\ell \in C^1(\mathbb{R}^d)} and assume #{v_{\theta}} is #{C^1} with
+both #{v_{\theta}} and #{D_x v_{\theta}} uniformly globally Lipschitz in #{x}
+on #{[0, 1]} (or locally Lipschitz on a compact tube around an existing
+trajectory on #{[0, 1]}, matching \ref{grip-00BN} (2) with #{T = 1}).}
 
-\grip/fig{\gripfit{\begin{tikzpicture}[baseline=(eqd.base), font=\small]
-  % LHS: Two-step joint chain x0 -> x_{t-1} -> x_t
-  \begin{scope}[xshift=0cm]
-    \node[draw=black, line width=0.9pt, fill=white, rounded corners=2pt,
-          minimum width=2.05cm, minimum height=0.52cm, font=\scriptsize] (q1) at (0.0, 0.72) {$q(x_{t-1} \mid x_0)$};
-    \node[grip copy] (cp) at (0.0, 0.02) {};
-    \node[draw=black, line width=0.9pt, fill=white, rounded corners=2pt,
-          minimum width=2.05cm, minimum height=0.52cm, font=\scriptsize] (q2) at (0.0, -0.78) {$q(x_t \mid x_{t-1})$};
-    \draw[grip even] (0.0, 1.48) -- (q1.north);
-    \draw[grip even] (q1.south) -- (cp.north);
-    \draw[grip even] (cp.south) -- (q2.north);
-    \draw[grip even] (cp.east) -- (1.42, 0.02) -- (1.42, -1.55);
-    \draw[grip even] (q2.south) -- (0.0, -1.55);
-    \begin{scope}[on background layer]
-      \node[grip halo, fit=(q1)(cp)(q2), inner sep=3.5pt] {};
-    \end{scope}
-    \node[grip label, anchor=south] at (0.0, 1.51) {$x_0$};
-    \node[grip label, anchor=north] at (0.0, -1.58) {$x_t$};
-    \node[grip label, anchor=north] at (1.42, -1.58) {$x_{t-1}$};
-  \end{scope}
-
-  \node (eqd) at (2.55, 0.0) {$\gripeq{C6}{1}$};
-
-  % RHS: Disintegrated marginal q(x_t | x_0) and reverse posterior q(x_{t-1} | x_t, x_0)
-  \begin{scope}[xshift=5.15cm]
-    \node[grip copy] (c0) at (0.0, 1.15) {};
-    \node[draw=black, line width=0.9pt, fill=white, rounded corners=2pt,
-          minimum width=1.95cm, minimum height=0.52cm, font=\scriptsize] (qt) at (-0.85, 0.36) {$q(x_t \mid x_0)$};
-    \node[grip copy] (ct) at (-0.85, -0.26) {};
-    \node[draw=black, line width=0.9pt, fill=white, rounded corners=2pt,
-          minimum width=2.35cm, minimum height=0.52cm, font=\scriptsize] (qr) at (0.72, -0.92) {$q(x_{t-1} \mid x_t, x_0)$};
-    \draw[grip even] (0.0, 1.58) -- (c0.north);
-    \draw[grip even] (c0.west) -- (-0.85, 1.15) -- (qt.north);
-    \draw[grip even] (c0.east) -- (1.15, 1.15) -- (qr.north -| 1.15, 0);
-    \draw[grip even] (qt.south) -- (ct.north);
-    \draw[grip even] (ct.south) -- (-0.85, -1.55);
-    \draw[grip even] (ct.east) -- (0.30, -0.26) -- (qr.north -| 0.30, 0);
-    \draw[grip even] (qr.south) -- (0.72, -1.55);
-    \node[grip label, anchor=south] at (0.0, 1.61) {$x_0$};
-    \node[grip label, anchor=north] at (-0.85, -1.58) {$x_t$};
-    \node[grip label, anchor=north] at (0.72, -1.58) {$x_{t-1}$};
-  \end{scope}
-\end{tikzpicture}}}
-
-\p{\strong{2. Conditional-projection training by rules S and E.} Both DDPM score
-prediction #{s_{\theta}(x_t, t)} (target #{u = -\varepsilon / \sqrt{1 - \bar{\alpha}_t}},
-equivalently noise prediction #{\varepsilon_{\theta} = -\sqrt{1 - \bar{\alpha}_t}\, s_{\theta}}
-with target #{\varepsilon}) and CFM velocity regression #{v_{\theta}(t, x_t)}
-(target #{u = u_t(x_t \mid x_1)}) glue #{y = v_{\theta}(t, x_t)} to
-#{\ell(y, u) = \frac{1}{2}\|y - u\|^2} via the multiplier action}
-
-##{
-  A(\theta, t, x_t, u;\, y, \eta)
-  := \tfrac{1}{2}\|y - u\|^2 + \bigl\langle \eta,\, v_{\theta}(t, x_t) - y \bigr\rangle.
-}
-
-\p{Applying rule S (\ref{grip-00AZ} (2)) jointly to #{(y, \eta)} gives
-#{\eta^* = v_{\theta}(t, x_t) - u} and
-#{A^* = \frac{1}{2}\|v_{\theta}(t, x_t) - u\|^2}:}
-
-\grip/fig{\gripfit{\begin{tikzpicture}[baseline=(eqs.base), font=\small]
-  % LHS: Glued map box v_theta (solid capped dual wire eta) and loss box ell(y, u)
-  \begin{scope}[xshift=0cm]
-    \node[draw=black, line width=0.9pt, fill=white, rounded corners=2pt,
-          minimum width=2.20cm, minimum height=0.54cm, font=\scriptsize] (v1) at (-0.35, 0.56) {$y = v_{\theta}(t, x_t)$};
-    \node[grip cap] (etacap) at (0.30, -0.18) {};
-    \node[draw=black, line width=1.05pt, fill=black!5, rounded corners=3pt,
-          minimum width=2.35cm, minimum height=0.54cm, font=\scriptsize] (l1) at (0.15, -0.88) {$\tfrac{1}{2}\|y - u\|^2$};
-    % Top boundary ports: theta, (t, x_t), u (matching RHS)
-    \draw[grip even] (-0.95, 1.44) -- (v1.north -| -0.95, 0);
-    \draw[grip even] (0.20, 1.44) -- (v1.north -| 0.20, 0);
-    \draw[grip even] (1.05, 1.44) -- (l1.north -| 1.05, 0);
-    % Internal paired wires (y solid into l1, eta solid capped on v1)
-    \draw[grip even] (v1.south -| -0.55, 0) -- (l1.north -| -0.55, 0);
-    \draw[grip even] (v1.south -| 0.30, 0) -- (etacap.north);
-    \begin{scope}[on background layer]
-      \node[grip halo, fit=(v1)(etacap)(l1), inner sep=4pt] {};
-    \end{scope}
-    \node[grip label, anchor=south] at (-0.95, 1.47) {$\theta$};
-    \node[grip label, anchor=south] at (0.20, 1.47) {$(t, x_t)$};
-    \node[grip label, anchor=south] at (1.05, 1.47) {$u$};
-    \node[font=\scriptsize, anchor=east] at (-0.62, -0.14) {$y$};
-    \node[font=\scriptsize, anchor=west] at (0.40, -0.02) {$\eta$};
-  \end{scope}
-
-  \node (eqs) at (2.45, -0.12) {$\gripeq{S}{1}$};
-
-  % RHS: Closed scalar action A*(theta, t, x_t, u) with matching top ports
-  \begin{scope}[xshift=5.25cm]
-    \node[draw=black, line width=1.05pt, fill=black!5, rounded corners=3pt,
-          minimum width=3.15cm, minimum height=0.68cm, font=\scriptsize] (astar) at (0.0, -0.12) {$\tfrac{1}{2}\|v_{\theta}(t, x_t) - u\|^2$};
-    \draw[grip even] (-0.95, 1.44) -- (astar.north -| -0.95, 0);
-    \draw[grip even] (0.00, 1.44) -- (astar.north -| 0.00, 0);
-    \draw[grip even] (0.95, 1.44) -- (astar.north -| 0.95, 0);
-    \node[grip label, anchor=south] at (-0.95, 1.47) {$\theta$};
-    \node[grip label, anchor=south] at (0.00, 1.47) {$(t, x_t)$};
-    \node[grip label, anchor=south] at (0.95, 1.47) {$u$};
-  \end{scope}
-\end{tikzpicture}}}
-
-\p{Set #{\mathcal{L}_c(\theta) := \mathbb{E}[A^*]} and let #{\mathcal{L}(\theta)}
-be the corresponding marginal #{L^2} objective. Whenever
-#{\theta \mapsto v_{\theta}(t, x)} is #{C^1} with a locally integrable envelope
-of #{\|(D_{\theta} v_{\theta'})^{\dagger}(v_{\theta'} - u)\|} near #{\theta}
-permitting differentiation under #{\mathbb{E}}, rule E (\ref{grip-00B2} (2))
-and \ref{grip-00BB} (2)-(3) give}
-
-##{
-  \begin{aligned}
-    \mathcal{L}(\theta) &:= \tfrac{1}{2}\mathbb{E}\bigl[\|v_{\theta}(t, X_t) - u_t(X_t)\|^2\bigr],
-    \qquad
-    \nabla_{\theta} A^* = (D_{\theta} v_{\theta})^{\dagger}\eta^*, \\
-    \nabla_{\theta}\mathcal{L}(\theta)
-    &= \nabla_{\theta}\mathcal{L}_c(\theta)
-    = \mathbb{E}\bigl[(D_{\theta} v_{\theta})^{\dagger}\eta^*\bigr].
-  \end{aligned}
-}
-
-\p{\strong{3. CFM ODE sampling and Hamiltonian adjoint.} At sampling time, let
-#{\ell \in C^1(\mathbb{R}^d)} and assume #{v_{\theta}} is #{C^1} and uniformly
-globally Lipschitz in #{x} on #{[0, 1]} (or #{C^1} near the trajectory graph,
-as in \ref{grip-00B5} with #{T = 1}). Closing the forward flow
-#{\dot{x}_t = v_{\theta}(t, x_t)} from #{x_0 \sim \mathcal{N}(0, I_d)} to
-#{x_1} together with its solid dual costate wire #{a(\cdot)} by rule S recovers
-the backward Hamiltonian adjoint and boundary gradients:}
+\p{Applying the residual-stream costate (\ref{grip-00BS}) to the #{N}-step
+Euler sampler #{S_{N, h}} (\ref{grip-00CJ}) and taking the time- and
+parameter-dependent Euler limit #{h = 1 / N \to 0} (\ref{grip-00BN}) closes
+the flow map #{\psi_{\theta} : (\theta, x_0) \mapsto x_1} against
+#{\ell(x_1)} by rule S and reads out the initial-state and parameter gradients
+by rule E:}
 
 ##{
   \begin{aligned}
     \dot{a} &= -(D_x v_{\theta})^{\dagger} a,
     \qquad
-    a(1) = \nabla\ell(x_1), \\
-    \nabla_{x_0}\ell &= a(0),
+    a(1) = d\ell(x_1), \\
+    \lambda_{x_0}^* &= a(0),
     \qquad
-    \nabla_{\theta}\ell = \int_0^1 (D_{\theta} v_{\theta})^{\dagger} a(t)\, dt.
+    \lambda_{\theta}^* = \int_0^1 (D_{\theta} v_{\theta})^{\dagger} a(t)\, dt.
   \end{aligned}
 }
 
-\grip/fig{\gripfit{\begin{tikzpicture}[baseline=(eqf.base), font=\small]
-  % LHS: Top-to-bottom Flow ODE box with capped solid costate wire a(t) and terminal loss ell(x_1)
-  \begin{scope}[xshift=0cm]
-    \node[draw=black, line width=0.9pt, fill=white, rounded corners=2pt,
-          minimum width=3.10cm, minimum height=0.60cm, font=\scriptsize] (ode) at (0.0, 0.56) {Flow ODE: $\dot{x}_t = v_{\theta}(t, x_t)$};
-    \node[grip cap] (acap) at (0.72, -0.20) {};
-    \node[draw=black, line width=1.05pt, fill=black!5, rounded corners=3pt,
-          minimum width=1.45cm, minimum height=0.52cm, font=\scriptsize] (L) at (-0.65, -0.92) {$\ell(x_1)$};
-    \draw[grip even] (-0.65, 1.44) -- (ode.north -| -0.65, 0);
-    \draw[grip even] (0.65, 1.44) -- (ode.north -| 0.65, 0);
-    \draw[grip even] (ode.south -| -0.65, 0) -- (L.north);
-    \draw[grip even] (ode.south -| 0.72, 0) -- (acap.north);
-    \begin{scope}[on background layer]
-      \node[grip halo, fit=(ode)(acap)(L), inner sep=4pt] {};
-    \end{scope}
-    \node[grip label, anchor=south] at (-0.65, 1.47) {$x_0$};
-    \node[grip label, anchor=south] at (0.65, 1.47) {$\theta$};
-    \node[font=\scriptsize, anchor=east] at (-0.72, -0.18) {$x_1$};
-    \node[font=\scriptsize, anchor=west] at (0.82, -0.04) {$a(\cdot)$};
-  \end{scope}
+\grip/fig{
+  \let\w/l{\grip/closed{\grip/wire/span{\grip/even{f1l}{}}{0.8}{}}{1.45}}
+  \let\w/th{\grip/wire/span{\grip/even{f1th}{\theta}}{}{2.5}}
+  \let\w/x0{\grip/closed{\grip/even{f1x0}{x_0}}{4.9}}
+  \let\w/e{\grip/closed{\grip/wire/span{\grip/even{f1e}{}}{2.5}{}}{3.15}}
+  \let\b/id{\grip/mapbox{f1id}{f1l}{f1x0}{0.8}{\grip/id_{\theta,x_0}}}
+  \let\b/fl{\grip/mapbox{f1fl}{f1th}{f1e}{2.5}{\psi_{\theta}}}
+  \let\b/el{\grip/actionbox{f1el}{f1x0}{f1x0}{4.2}{\ell}}
+  \let\fr/0{\grip/frame/wide{5.3}{0.88}{\w/l#draw\w/th#draw\w/x0#draw\w/e#draw\b/id#draw\b/fl#draw\b/el#draw}}
+  \let\u/l{\grip/closed{\grip/wire/span{\grip/even{f2l}{}}{0.8}{}}{1.45}}
+  \let\u/th{\grip/closed{\grip/even{f2th}{\theta}}{3.8}}
+  \let\u/x0{\grip/closed{\grip/even{f2x0}{x_0}}{3.8}}
+  \let\b/id2{\grip/mapbox{f2id}{f2l}{f2x0}{0.8}{\grip/id_{\theta,x_0}}}
+  \let\b/a2{\grip/actionbox{f2a}{f2th}{f2x0}{3.0}{\ell\circ\psi_{\theta}}}
+  \let\st/1{\grip/rewrite{\fr/0}{S}{1}{f1fl,f1e,f1el,f1x0}{\u/l#draw\u/th#draw\u/x0#draw\b/id2#draw\b/a2#draw}}
+  \let\v/l{\grip/closed/lbl{\grip/wire/span{\grip/even{f3l}{}}{2.2}{}}{3.4}{(\lambda_{\theta}^*,\,a(0))}}
+  \let\v/th{\grip/wire/span{\grip/even{f3th}{\theta}}{}{2.2}}
+  \let\v/x0{\grip/wire/span{\grip/even{f3x0}{x_0}}{}{2.2}}
+  \let\b/r{\grip/actionbox{f3r}{f3l}{f3x0}{2.2}{A^*(\theta,x_0)}}
+  \let\st/2{\grip/rewrite{\st/1#target}{E}{1}{f2id,f2l,f2a,f2th,f2x0}{\v/l#draw\v/th#draw\v/x0#draw\b/r#draw}}
+  \let\ch/f{\grip/chain/prod{\st/1}{\st/2}{1}}
+  \ch/f#draw
+}
 
-  \node (eqf) at (2.55, -0.12) {$\gripeq{S}{1}$};
-
-  % RHS: Closed terminal action ell(x_1(x_0, theta)) with matching top ports
-  \begin{scope}[xshift=5.10cm]
-    \node[draw=black, line width=1.05pt, fill=black!5, rounded corners=3pt,
-          minimum width=2.55cm, minimum height=0.66cm, font=\scriptsize] (acl) at (0.0, -0.12) {$\ell\bigl(x_1(x_0, \theta)\bigr)$};
-    \draw[grip even] (-0.65, 1.44) -- (acl.north -| -0.65, 0);
-    \draw[grip even] (0.65, 1.44) -- (acl.north -| 0.65, 0);
-    \node[grip label, anchor=south] at (-0.65, 1.47) {$x_0$};
-    \node[grip label, anchor=south] at (0.65, 1.47) {$\theta$};
-  \end{scope}
-\end{tikzpicture}}}
-
-\p{\strong{4. Closed-form two-component Gaussian mixture velocity.} Take the
-symmetric mixture #{q_1} with mean #{\pm\mu \in \mathbb{R}^d}, variance
-#{\tau^2 > 0}, and the Gaussian path #{\sigma_t = 1 - (1 - \sigma_0) t} of
-\ref{grip-00BB} (3). Setting #{v_t := \sigma_t^2 + t^2 \tau^2}, the data and
-marginal laws are}
+\p{\strong{2. Closed-form two-component Gaussian mixture velocity.} To check
+the marginal velocity #{u_t(x) = \mathbb{E}[u_t(X_t \mid X_1) \mid X_t = x]}
+explicitly, take the symmetric mixture #{q_1} with means #{\pm\mu \in \mathbb{R}^d},
+component variance #{\tau^2 > 0}, and the Gaussian path
+#{\sigma_t = 1 - (1 - \sigma_0) t} of \ref{grip-00CK}. Setting
+#{v_t := \sigma_t^2 + t^2 \tau^2}, the data and marginal laws are}
 
 ##{
   \begin{aligned}
@@ -204,14 +76,14 @@ marginal laws are}
   \end{aligned}
 }
 
-\p{Let #{w_{\pm}(x) := \mathbb{P}(S = \pm 1 \mid X_t = x)} denote the posterior
-component weights. By rule C6 (\ref{grip-004L} (1)) conditioned on component
-#{s \in \{+1, -1\}} and #{X_t = x}, the posterior mean and weight difference
-are}
+\p{Let #{w_{\pm}(x) := \mathbb{P}(Z = \pm 1 \mid X_t = x)} denote the posterior
+component weights for component label #{Z \in \{+1, -1\}}. By rule C6
+(\ref{grip-004L} (1)) conditioned on #{Z = s} and #{X_t = x}, the posterior
+mean and weight difference are}
 
 ##{
   \begin{aligned}
-    \mathbb{E}[X_1 \mid X_t = x,\, S = s] &= \frac{\sigma_t^2 s\mu + t\tau^2 x}{v_t}, \\
+    \mathbb{E}[X_1 \mid X_t = x,\, Z = s] &= \frac{\sigma_t^2 s\mu + t\tau^2 x}{v_t}, \\
     w_+(x) - w_-(x) &= \tanh\left(\frac{t\langle x, \mu \rangle}{v_t}\right).
   \end{aligned}
 }

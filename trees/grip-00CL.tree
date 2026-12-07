@@ -1,0 +1,73 @@
+\import{grip-macros}
+\import{grip-0002}
+\meta{agent-authored}{true}
+\tag{math}
+\tag{grip}
+\taxon{Example}
+\title{Training conditional flow matching: the objective and its gradient}
+\date{2026-12-06}
+
+\p{Conditional flow matching trains the [velocity field](grip-00CI)
+#{v_{\theta}(t, x_t)} without ever integrating the flow ODE or its adjoint.
+Given a single drawn triple #{(t, x_1, x_t)} with target conditional velocity
+#{u := u_t(x_t \mid x_1)} (\ref{grip-00CK}), couple the opaque smooth map box
+#{y = v_{\theta}(t, x_t)} to the quadratic regression loss
+#{\ell(y, u) := \frac{1}{2}\|y - u\|^2} via the multiplier action}
+
+##{
+  A(\theta, t, x_t, u;\, y, \eta)
+  := \tfrac{1}{2}\|y - u\|^2
+     + \bigl\langle \eta,\, v_{\theta}(t, x_t) - y \bigr\rangle.
+}
+
+\p{Rule S (\ref{grip-00AZ}) closes #{(y, \eta)} to
+#{\eta^* = v_{\theta}(t, x_t) - u} and
+#{A^* = \frac{1}{2}\|v_{\theta}(t, x_t) - u\|^2}, and rule E (\ref{grip-00BK})
+reads out the exact single-sample parameter gradient
+#{\lambda_{\theta}^* = (D_{\theta} v_{\theta})^{\dagger} \eta^*}:}
+
+\grip/fig{
+  \let\w/l{\grip/closed{\grip/wire/span{\grip/even{c1l}{}}{0.8}{}}{1.45}}
+  \let\w/th{\grip/wire/span{\grip/even{c1th}{\theta}}{}{2.5}}
+  \let\w/tx{\grip/closed{\grip/even{c1tx}{(t,x_t)}}{4.9}}
+  \let\w/e{\grip/closed{\grip/wire/span{\grip/even{c1e}{}}{2.5}{}}{3.15}}
+  \let\w/u{\grip/wire/span{\grip/even{c1u}{u}}{}{4.2}}
+  \let\b/id{\grip/mapbox{c1id}{c1l}{c1th}{0.8}{\grip/id_{\theta}}}
+  \let\b/vt{\grip/mapbox{c1vt}{c1th}{c1e}{2.5}{v_{\theta}}}
+  \let\b/ls{\grip/actionbox{c1ls}{c1tx}{c1u}{4.2}{\tfrac{1}{2}\|y-u\|^2}}
+  \let\fr/0{\grip/frame/wide{5.3}{0.88}{\w/l#draw\w/th#draw\w/tx#draw\w/e#draw\w/u#draw\b/id#draw\b/vt#draw\b/ls#draw}}
+  \let\u/l{\grip/closed{\grip/wire/span{\grip/even{c2l}{}}{0.8}{}}{1.45}}
+  \let\u/th{\grip/closed{\grip/even{c2th}{\theta}}{3.8}}
+  \let\u/tx{\grip/wire/span{\grip/even{c2tx}{(t,x_t)}}{}{3.0}}
+  \let\u/u{\grip/wire/span{\grip/even{c2u}{u}}{}{3.0}}
+  \let\b/id2{\grip/mapbox{c2id}{c2l}{c2th}{0.8}{\grip/id_{\theta}}}
+  \let\b/a2{\grip/actionbox{c2a}{c2th}{c2u}{3.0}{\tfrac{1}{2}\|v_{\theta}-u\|^2}}
+  \let\st/1{\grip/rewrite{\fr/0}{S}{1}{c1vt,c1e,c1ls,c1tx}{\u/l#draw\u/th#draw\u/tx#draw\u/u#draw\b/id2#draw\b/a2#draw}}
+  \let\v/l{\grip/closed/lbl{\grip/wire/span{\grip/even{c3l}{}}{2.2}{}}{3.4}{\lambda_{\theta}^*=(D_{\theta}v_{\theta})^{\dagger}\eta^*}}
+  \let\v/th{\grip/wire/span{\grip/even{c3th}{\theta}}{}{2.2}}
+  \let\v/tx{\grip/wire/span{\grip/even{c3tx}{(t,x_t)}}{}{2.2}}
+  \let\v/u{\grip/wire/span{\grip/even{c3u}{u}}{}{2.2}}
+  \let\b/r{\grip/actionbox{c3r}{c3l}{c3u}{2.2}{A^*(\theta,t,x_t,u)}}
+  \let\st/2{\grip/rewrite{\st/1#target}{E}{1}{c2id,c2l,c2a,c2th}{\v/l#draw\v/th#draw\v/tx#draw\v/u#draw\b/r#draw}}
+  \let\ch/c{\grip/chain/prod{\st/1}{\st/2}{1}}
+  \ch/c#draw
+}
+
+\p{\strong{Simulation-free population gradient.} Setting
+#{\mathcal{L}_c(\theta) := \mathbb{E}[A^*]} and
+#{\mathcal{L}(\theta) := \frac{1}{2}\mathbb{E}[\|v_{\theta}(t, X_t) - u_t(X_t)\|^2]},
+whenever #{\theta \mapsto v_{\theta}(t, x)} is #{C^1} with a locally
+integrable envelope of #{\|(D_{\theta} v_{\theta'})^{\dagger}(v_{\theta'} - u)\|}
+near #{\theta}, one stated dominated-convergence step over the open sample
+wires #{(t, X_1, \varepsilon)} combined with [conditional flow matching](grip-00CI)
+yields}
+
+##{
+  \nabla_{\theta} \mathcal{L}(\theta)
+  = \nabla_{\theta} \mathcal{L}_c(\theta)
+  = \mathbb{E}\bigl[(D_{\theta} v_{\theta})^{\dagger} \eta^*\bigr].
+}
+
+\p{Each gradient evaluation uses one sampled time #{t} and one conditional
+velocity #{u_t(x_t \mid x_1)}: neither the forward flow ODE nor the backward
+costate equation of \ref{grip-00BC} enters training.}

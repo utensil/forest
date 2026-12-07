@@ -1,0 +1,80 @@
+\import{grip-macros}
+\import{grip-0002}
+\meta{agent-authored}{true}
+\tag{math}
+\tag{grip}
+\taxon{Example}
+\title{Building the reverse chain around the denoiser}
+\date{2026-12-06}
+
+\p{At sampling time, each step of the learned reverse chain
+(\citet{Section 2}{ho2020denoising}) keeps the denoiser network
+#{\varepsilon_{\theta}(x_t, t)} as one opaque smooth map box (the internal
+U-Net architecture of Ho et al. is deliberately kept opaque because no
+diffusion-level identity depends on its internal wiring). Copying #{x_t} into
+#{\varepsilon_{\theta}} and into the mean formula}
+
+##{
+  \mu_{\theta}(x_t, t)
+  := \frac{1}{\sqrt{\alpha_t}}
+     \left(x_t - \frac{\beta_t}{\sqrt{1 - \bar{\alpha}_t}}\, \varepsilon_{\theta}(x_t, t)\right)
+}
+
+\p{feeds the reverse Gaussian transition
+#{p_{\theta, t}(x_{t-1} \mid x_t) = \mathcal{N}(\mu_{\theta}(x_t, t), \sigma_t^2 I_d)}.
+Folding #{\varepsilon_{\theta}}, the affine mean box #{\mu_t}, and the reverse
+Gaussian kernel #{p_{\theta, t}} by rule Def (\ref{grip-00BH}, \ref{grip-00BL})
+defines one reverse step #{P_{\theta, t} : (\theta, x_t) \to x_{t-1}}:}
+
+\grip/fig{
+  \let\w/e1{\grip/closed{\grip/wire/span{\grip/even{r1e1}{}}{1.5}{}}{2.05}}
+  \let\w/th{\grip/wire/span{\grip/even{r1th}{\theta}}{}{1.5}}
+  \let\w/xt{\grip/wire/span{\grip/even{r1xt}{x_t}}{}{2.8}}
+  \let\w/s{\grip/wire/span{\grip/even{r1s}{}}{1.2}{2.8}}
+  \let\w/x0{\grip/wire/span{\grip/wire/bot{\grip/even{r1x0}{}}{x_{t-1}}}{2.8}{}}
+  \let\w/e2{\grip/closed{\grip/wire/span{\grip/even{r1e2}{}}{2.8}{}}{3.35}}
+  \let\s/cp{\grip/copy{r1cp}{r1xt}{r1s}{0.7}{split}}
+  \let\b/ep{\grip/mapbox{r1ep}{r1e1}{r1xt}{1.5}{\varepsilon_{\theta}}}
+  \let\b/mu{\grip/mapbox{r1mu}{r1xt}{r1e2}{2.8}{\mu_t}}
+  \let\b/kr{\grip/kernbox{r1kr}{r1x0}{r1x0}{4.1}{p_{\theta,t}}}
+  \let\g/p{\grip/group{r1gp}{r1cp,r1ep,r1mu,r1kr,r1e1,r1e2}{$P_{\theta,t}$}{}}
+  \let\fr/0{\grip/frame/wide{5.2}{0.82}{\w/e1#draw\w/th#draw\w/xt#draw\w/s#draw\w/x0#draw\w/e2#draw\s/cp#draw\b/ep#draw\b/mu#draw\b/kr#draw\g/p#draw}}
+  \let\u/th{\grip/wire/span{\grip/even{r2th}{\theta}}{}{2.5}}
+  \let\u/out{\grip/wire/span{\grip/wire/bot{\grip/even{r2out}{}}{x_{t-1}}}{2.5}{}}
+  \let\u/xt{\grip/wire/span{\grip/even{r2xt}{x_t}}{}{2.5}}
+  \let\b/pt{\grip/kernbox{r2pt}{r2th}{r2xt}{2.5}{P_{\theta,t}}}
+  \let\st/r{\grip/rewrite{\fr/0}{fold}{1}{r1cp,r1ep,r1mu,r1kr,r1e1,r1e2}{\u/th#draw\u/out#draw\u/xt#draw\b/pt#draw}}
+  \let\sp/r{\grip/step/prod{\st/r}{1}}
+  \sp/r#draw
+}
+
+\p{Holding the trained parameters #{\theta} fixed on each step label (as in
+\ref{grip-00AV} (3)) and composing #{T} reverse steps from
+#{x_T \sim \mathcal{N}(0, I_d)} down to #{x_0} yields the reverse chain
+#{P_{\theta, T:1}} (the solid reverse arrows of
+\citet{Figure 2}{ho2020denoising}, drawn vertically):}
+
+\grip/fig{
+  \let\w/x{\grip/wire/bot{\grip/even{c1x}{x_T}}{x_0}}
+  \let\b/p1{\grip/kernbox{c1p1}{c1x}{c1x}{1.2}{P_{\theta,T}(x_{T-1}\mid x_T)}}
+  \let\b/p2{\grip/kernbox{c1p2}{c1x}{c1x}{2.6}{P_{\theta,2}(x_1\mid x_2)}}
+  \let\b/p3{\grip/kernbox{c1p3}{c1x}{c1x}{4.0}{P_{\theta,1}(x_0\mid x_1)}}
+  \let\g/c{\grip/group{c1gc}{c1p1,c1p2,c1p3}{$P_{\theta,T:1}$}{T\times}}
+  \let\fr/0{\grip/frame/wide{5.4}{1.15}{\w/x#draw\b/p1#draw\b/p2#draw\b/p3#draw\g/c#draw}}
+  \let\u/x{\grip/wire/bot{\grip/even{c2x}{x_T}}{x_0}}
+  \let\b/pc{\grip/kernbox{c2pc}{c2x}{c2x}{2.6}{P_{\theta,T:1}}}
+  \let\st/c{\grip/rewrite{\fr/0}{fold}{1}{c1p1,c1p2,c1p3}{\u/x#draw\b/pc#draw}}
+  \let\sp/c{\grip/step/prod{\st/c}{1}}
+  \sp/c#draw
+}
+
+\p{\strong{Nonlinear composition boundary.} Inside a single reverse step
+#{P_{\theta, t}}, rule S pair-closing substitutes the deterministic outputs of
+#{\varepsilon_{\theta}} and #{\mu_t} into the Gaussian kernel
+#{p_{\theta, t}(x_{t-1} \mid \mu)}. Because #{\mu_{\theta}(x_t, t)} depends
+nonlinearly on #{x_t}, however, #{P_{\theta, t}} does not lie in the
+nondegenerate Gaussian Markov category of \ref{grip-005P}: marginalizing the intermediate
+stochastic states #{x_{T-1}, \dots, x_1} in #{P_{\theta, T:1}} is a
+non-Gaussian integral outside rules C2 and S. Unlike the linear forward chain
+#{Q_{1:T}} (\ref{grip-00BB}), the reverse chain does not collapse in closed
+form and is evaluated by ancestral sampling.}

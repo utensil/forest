@@ -1,228 +1,92 @@
 \import{grip-macros}
+\import{grip-0002}
 \meta{agent-authored}{true}
 \tag{math}
 \tag{grip}
 \taxon{Proposition}
-\title{Gaussian diffusion chains, denoising score matching, and conditional flow matching}
-\date{2026-12-04}
+\title{Gaussian diffusion chains: collapse of the noise chain and the posterior}
+\date{2026-12-06}
 
 \p{\strong{Setting:} Analytic (Euclidean #{\mathbb{R}^d}, normalized
 \vocabk{Gaussian Markov kernels}{grip-0093} in the quadratic band of Circuits
-via IP6, \ref{grip-005P}, and #{L^2} orthogonal projection).}
+via interface IP6, \ref{grip-005P}, with \vocabk{noise schedule}{grip-00CB}
+#{\beta_1, \dots, \beta_T \in (0, 1)}, #{\alpha_t := 1 - \beta_t}, and
+#{\bar{\alpha}_t := \prod_{s=1}^t \alpha_s}).}
 
 \ol{
-  \li{\strong{DDPM forward closing, reverse posterior, and mixing
-  (\citet{Section 2}{ho2020denoising}).} Let #{q_0} be a probability law on
-  #{\mathbb{R}^d} with #{M_2 := \mathbb{E}_{q_0}[\|X_0\|^2] < \infty},
-  #{\beta_1, \dots, \beta_T \in (0, 1)}, #{\alpha_t := 1 - \beta_t}, and
-  #{\bar{\alpha}_t := \prod_{s=1}^t \alpha_s}. For #{1 \le t \le T}, rules C2
-  and C4 (\ref{grip-004E}, \ref{grip-004H}) close the Markov chain to:}
+  \li{\strong{Forward chain collapse (\citet{Section 2}{ho2020denoising}).} For
+  every #{1 \le t \le T}, sequentially closing the intermediate latent wires
+  #{x_1, \dots, x_{t-1}} of the forward chain (\ref{grip-00CC}) by rules C2 and
+  C4 (\ref{grip-004E}, \ref{grip-004H}) collapses the #{t}-step marginal kernel
+  with running scalar #{1} to}
   ##{
-    \begin{aligned}
-      q(x_t \mid x_{t-1}) &= \mathcal{N}\bigl(\sqrt{\alpha_t}\, x_{t-1},\; \beta_t I_d\bigr), \\
-      q(x_t \mid x_0) &= \mathcal{N}\bigl(\sqrt{\bar{\alpha}_t}\, x_0,\; (1 - \bar{\alpha}_t) I_d\bigr).
-    \end{aligned}
+    q(x_t \mid x_0) = \mathcal{N}\bigl(\sqrt{\bar{\alpha}_t}\, x_0,\; (1 - \bar{\alpha}_t) I_d\bigr).
   }
-  \p{For #{t \ge 2}, disintegrating #{q(x_{t-1}, x_t \mid x_0)} by rule C6
-  (\ref{grip-004L} (1)) yields the reverse posterior
-  #{\mathcal{N}(\tilde{\mu}_t(x_t, x_0),\, \tilde{\beta}_t I_d)} with}
+
+  \li{\strong{Reverse posterior for #{t \ge 2}.} For every #{2 \le t \le T},
+  disintegrating the joint Gaussian #{q(x_{t-1}, x_t \mid x_0) = q(x_{t-1} \mid x_0)\, q(x_t \mid x_{t-1})}
+  by rule C6 (\ref{grip-004L} (1)) yields the tractable Gaussian reverse
+  posterior #{\mathcal{N}(\tilde{\mu}_t(x_t, x_0),\, \tilde{\beta}_t I_d)} with}
   ##{
     \begin{aligned}
       \tilde{\beta}_t &= \frac{1 - \bar{\alpha}_{t-1}}{1 - \bar{\alpha}_t}\,\beta_t, \\
       \tilde{\mu}_t(x_t, x_0) &= \frac{\sqrt{\bar{\alpha}_{t-1}}\,\beta_t}{1 - \bar{\alpha}_t}\, x_0
-        + \frac{\sqrt{\alpha_t}\,(1 - \bar{\alpha}_{t-1})}{1 - \bar{\alpha}_t}\, x_t
+        + \frac{\sqrt{\alpha_t}\,(1 - \bar{\alpha}_{t-1})}{1 - \bar{\alpha}_t}\, x_t.
     \end{aligned}
   }
-  \p{(at #{t = 1}, #{q(x_0 \mid x_1, x_0) = \delta_{x_0}} is degenerate and
-  outside C6). The marginal law #{q_t} of #{X_t} satisfies}
-  ##{
-    W_2^2\bigl(q_t,\, \mathcal{N}(0, I_d)\bigr)
-    \le \bar{\alpha}_t M_2 + d\bigl(1 - \sqrt{1 - \bar{\alpha}_t}\bigr)^2
-    \xrightarrow{\;\bar{\alpha}_t \to 0\;} 0.
-  }
-
-  \li{\strong{Tweedie identity and denoising score matching.} For #{t \ge 1},
-  let #{p_t(x) := \int q(x \mid x_0)\, q_0(dx_0)} be the smooth marginal density
-  of #{X_t} (\citek{efron2011tweedie}, \citet{Section 4.2}{vincent2011connection}),
-  with #{\varepsilon \sim \mathcal{N}(0, I_d)} independent of #{X_0}:}
-  ##{
-    \begin{aligned}
-      X_t &= \sqrt{\bar{\alpha}_t}\, X_0 + \sqrt{1 - \bar{\alpha}_t}\,\varepsilon, \\
-      \nabla_x \log p_t(x)
-      &= \mathbb{E}\bigl[\nabla_x \log q(X_t \mid X_0) \mid X_t = x\bigr] \\
-      &= -\frac{1}{\sqrt{1 - \bar{\alpha}_t}}\,\mathbb{E}[\varepsilon \mid X_t = x].
-    \end{aligned}
-  }
-  \p{For any measurable #{s_{\theta} : \mathbb{R}^d \to \mathbb{R}^d} with
-  #{\mathbb{E}[\|s_{\theta}(X_t)\|^2] < \infty},}
-  ##{
-    \begin{aligned}
-      &\mathbb{E}\bigl[\|s_{\theta}(X_t) - \nabla_x \log q(X_t \mid X_0)\|^2\bigr] \\
-      &\qquad = \mathbb{E}\bigl[\|s_{\theta}(X_t) - \nabla_x \log p_t(X_t)\|^2\bigr] + C_t, \\
-      C_t &:= \mathbb{E}\bigl[\|\nabla_x \log q(X_t \mid X_0) - \nabla_x \log p_t(X_t)\|^2\bigr],
-    \end{aligned}
-  }
-  \p{where #{C_t < \infty} is independent of #{\theta}.}
-
-  \li{\strong{Conditional flow matching (\citet{Theorems 1 and 2}{lipman2023flow},
-  \citek{lipman2024flow}).} Let #{q_1} on #{\mathbb{R}^d} have
-  #{\int \|x_1\|^2 q_1(dx_1) < \infty}. Suppose #{p_t(x \mid x_1) > 0} is a
-  jointly measurable probability density on #{\mathbb{R}^d}, #{p_t(\cdot \mid x_1)}
-  and #{u_t(\cdot \mid x_1)} are #{C^1} on #{[0, 1] \times \mathbb{R}^d} solving}
-  ##{
-    \partial_t p_t(x \mid x_1) + \nabla_x \cdot \bigl(p_t(x \mid x_1)\, u_t(x \mid x_1)\bigr) = 0,
-  }
-  \p{and admit on each compact #{K \subset [0, 1] \times \mathbb{R}^d} a
-  majorant #{g_K \in L^1(q_1)} (operator norm on #{D_x u_t}) with}
-  ##{
-    \begin{aligned}
-      p_t(x \mid x_1) &+ |\partial_t p_t(x \mid x_1)|
-        + \|\nabla_x p_t(x \mid x_1)\|\,\|u_t(x \mid x_1)\| \\
-      &\quad + p_t(x \mid x_1)\bigl(\|u_t(x \mid x_1)\| + \|D_x u_t(x \mid x_1)\|\bigr)
-      \le g_K(x_1).
-    \end{aligned}
-  }
-  \p{Then the marginal density and velocity}
-  ##{
-    p_t(x) := \int p_t(x \mid x_1)\, q_1(dx_1),
-    \qquad
-    u_t(x) := \mathbb{E}\bigl[u_t(X_t \mid X_1) \mid X_t = x\bigr]
-  }
-  \p{solve #{\partial_t p_t + \nabla_x \cdot (p_t u_t) = 0} on
-  #{(0, 1) \times \mathbb{R}^d}. For uniform #{t \in [0, 1]} independent of
-  #{X_1 \sim q_1}, #{X_t \mid (t, X_1) \sim p_t(\cdot \mid X_1)}, and measurable
-  #{v_{\theta}} with #{\mathbb{E}[\|v_{\theta}(t, X_t)\|^2] < \infty} and
-  #{\mathbb{E}[\|u_t(X_t \mid X_1)\|^2] < \infty},}
-  ##{
-    \begin{aligned}
-      \mathbb{E}\bigl[\|v_{\theta}(t, X_t) - u_t(X_t \mid X_1)\|^2\bigr]
-      &= \mathbb{E}\bigl[\|v_{\theta}(t, X_t) - u_t(X_t)\|^2\bigr] + C, \\
-      C &:= \mathbb{E}\bigl[\|u_t(X_t \mid X_1) - u_t(X_t)\|^2\bigr] < \infty,
-    \end{aligned}
-  }
-  \p{where #{C} is independent of #{\theta}. In particular, the Gaussian path}
-  ##{
-    p_t(x \mid x_1) = \mathcal{N}(t x_1,\, \sigma_t^2 I_d),
-    \qquad
-    u_t(x \mid x_1) = \frac{x_1 - (1 - \sigma_0) x}{\sigma_t},
-  }
-  \p{with #{\sigma_t := 1 - (1 - \sigma_0) t} and #{\sigma_0 \in (0, 1)},
-  satisfies all hypotheses.}
+  \p{At #{t = 1}, the conditional #{q(x_0 \mid x_1, x_0) = \delta_{x_0}} is
+  degenerate and lies outside rule C6.}
 }
 
 \proof{
-  \p{\strong{Part (1).} Induction on #{t} using rules C2 and C4 (\ref{grip-004E},
-  \ref{grip-004H}) composes the one-step affine kernels into #{q(x_t \mid x_0)},
-  since #{\alpha_t(1 - \bar{\alpha}_{t-1}) + \beta_t = 1 - \bar{\alpha}_t}. For
-  #{t \ge 2}, the joint quadratic exponent of #{(x_{t-1}, x_t)} given #{x_0} has
-  #{x_{t-1}}-precision and linear term}
+  \p{\strong{Part (1).} We proceed by induction on #{t \ge 1}. The base case
+  #{t = 1} is the defining kernel #{q_1 = \mathcal{N}(\sqrt{\alpha_1} x_0, \beta_1 I_d)}
+  since #{\bar{\alpha}_1 = \alpha_1 = 1 - \beta_1}. Assuming the claim at
+  #{t - 1}, composing #{q(x_{t-1} \mid x_0)} with #{q(x_t \mid x_{t-1})} closes
+  the internal wire #{x_{t-1}} by Gaussian integration (rule C2,
+  \ref{grip-004E}) with running scalar #{1} because both factors are normalized
+  Gaussian Markov kernels (IP6, \ref{grip-005P}):}
+
+  \grip/fig{
+    \let\w/x{\grip/wire/bot{\grip/even{c1x}{x_0}}{x_t}}
+    \let\b/q1{\grip/kernbox{c1q1}{c1x}{c1x}{1.2}{q(x_{t-1}\mid x_0)}}
+    \let\b/q2{\grip/kernbox{c1q2}{c1x}{c1x}{2.7}{q(x_t\mid x_{t-1})}}
+    \let\fr/0{\grip/frame/wide{3.9}{1.0}{\w/x#draw\b/q1#draw\b/q2#draw}}
+    \let\u/x{\grip/wire/bot{\grip/even{c2x}{x_0}}{x_t}}
+    \let\b/qt{\grip/kernbox{c2qt}{c2x}{c2x}{2.0}{q(x_t\mid x_0)}}
+    \let\st/c{\grip/rewrite{\fr/0}{C2}{1}{c1q1,c1q2}{\u/x#draw\b/qt#draw}}
+    \let\sp/c{\grip/step/prod{\st/c}{1}}
+    \sp/c#draw
+  }
+
+  \p{By rule C4 (\ref{grip-004H}), the closing order is immaterial. The
+  resulting affine Gaussian has mean #{\sqrt{\alpha_t}\sqrt{\bar{\alpha}_{t-1}} x_0 = \sqrt{\bar{\alpha}_t} x_0}
+  and variance}
+
+  ##{
+    \alpha_t(1 - \bar{\alpha}_{t-1}) + \beta_t
+    = \alpha_t - \bar{\alpha}_t + (1 - \alpha_t)
+    = 1 - \bar{\alpha}_t.
+  }
+
+  \p{\strong{Part (2).} For #{t \ge 2}, both #{1 - \bar{\alpha}_{t-1} > 0} and
+  #{\beta_t > 0}. Collecting the quadratic and linear terms in #{x_{t-1}} in
+  the joint exponent of #{q(x_{t-1} \mid x_0)\, q(x_t \mid x_{t-1})} gives the
+  #{x_{t-1}}-precision and linear vector}
 
   ##{
     \begin{aligned}
       \tilde{\beta}_t^{-1}
       &= \frac{1}{1 - \bar{\alpha}_{t-1}} + \frac{\alpha_t}{\beta_t}
-      = \frac{1 - \bar{\alpha}_t}{(1 - \bar{\alpha}_{t-1})\,\beta_t} > 0, \\
-      b_t &= \frac{\sqrt{\bar{\alpha}_{t-1}}}{1 - \bar{\alpha}_{t-1}}\, x_0
-        + \frac{\sqrt{\alpha_t}}{\beta_t}\, x_t,
+       = \frac{1 - \bar{\alpha}_t}{(1 - \bar{\alpha}_{t-1})\,\beta_t} > 0, \\
+      b_t
+      &= \frac{\sqrt{\bar{\alpha}_{t-1}}}{1 - \bar{\alpha}_{t-1}}\, x_0
+         + \frac{\sqrt{\alpha_t}}{\beta_t}\, x_t.
     \end{aligned}
   }
 
-  \p{so #{\tilde{\mu}_t(x_t, x_0) = \tilde{\beta}_t b_t} by \ref{grip-004L} (1).
-  With #{X_t = \sqrt{\bar{\alpha}_t}\, X_0 + \sqrt{1 - \bar{\alpha}_t}\,\varepsilon}
-  (#{\varepsilon \sim \mathcal{N}(0, I_d)} independent of #{X_0}),
-  #{\mathbb{E}[\langle X_0, \varepsilon \rangle] = 0} and
-  #{\mathbb{E}[\|\varepsilon\|^2] = d} yield}
-
-  ##{
-    W_2^2\bigl(q_t,\, \mathcal{N}(0, I_d)\bigr)
-    \le \mathbb{E}\bigl[\|X_t - \varepsilon\|^2\bigr]
-    = \bar{\alpha}_t M_2 + d\bigl(1 - \sqrt{1 - \bar{\alpha}_t}\bigr)^2.
-  }
-
-  \p{\strong{Part (2).} Because #{q(x \mid x_0) > 0}, #{p_t(x) > 0} on
-  #{\mathbb{R}^d}. Setting #{\sigma := \sqrt{1 - \bar{\alpha}_t}} and
-  #{r := \|x - \sqrt{\bar{\alpha}_t}\, x_0\| / \sigma}, #{r e^{-r^2 / 2} \le e^{-1 / 2}}
-  bounds}
-
-  ##{
-    \|\nabla_x q(x \mid x_0)\|
-    = \frac{r}{\sigma}\, q(x \mid x_0)
-  }
-
-  \p{uniformly on #{\mathbb{R}^d \times \mathbb{R}^d}. Dominated convergence
-  differentiates #{p_t} under the integral:}
-
-  ##{
-    \begin{aligned}
-      \nabla_x \log p_t(x)
-      &= \int \nabla_x \log q(x \mid x_0)\,\frac{q(x \mid x_0)\, q_0(dx_0)}{p_t(x)} \\
-      &= \mathbb{E}\bigl[\nabla_x \log q(X_t \mid X_0) \mid X_t = x\bigr].
-    \end{aligned}
-  }
-
-  \p{The conditional score #{-\varepsilon / \sigma} has finite squared #{L^2}
-  norm #{d / \sigma^2}, so #{\nabla_x \log p_t(X_t)} is its orthogonal
-  #{L^2}-projection onto #{\sigma(X_t)}-measurable fields (as in
-  \ref{grip-0034}); Pythagoras yields #{C_t \le d / \sigma^2 < \infty}
-  independent of #{\theta}.}
-
-  \p{\strong{Part (3).} Since #{p_t(x \mid x_1) > 0} and #{p_t\|u_t\| \le g_K \in L^1(q_1)},
-  we have #{p_t(x) > 0} everywhere and}
-
-  ##{
-    p_t(x)\, u_t(x) = \int p_t(x \mid x_1)\, u_t(x \mid x_1)\, q_1(dx_1).
-  }
-
-  \p{On any compact #{K}, the product rule bounds each divergence summand by}
-
-  ##{
-    |\partial_{x_j}(p_t u_{t,j})|
-    \le |\partial_{x_j} p_t|\,|u_{t,j}| + p_t |\partial_{x_j} u_{t,j}|
-    \le g_K(x_1) \in L^1(q_1),
-  }
-
-  \p{using #{|\partial_{x_j} u_{t,j}| \le \|D_x u_t\|}. Because
-  #{|\partial_t p_t| \le g_K \in L^1(q_1)} as well, dominated convergence
-  commutes both #{\partial_t} and #{\nabla_x \cdot} with #{\int q_1(dx_1)}:}
-
-  ##{
-    \begin{aligned}
-      \partial_t p_t(x) + \nabla_x \cdot \bigl(p_t(x)\, u_t(x)\bigr)
-      &= \int \partial_t p_t(x \mid x_1)\, q_1(dx_1) \\
-      &\quad + \int \nabla_x \cdot \bigl(p_t(x \mid x_1)\, u_t(x \mid x_1)\bigr)\, q_1(dx_1)
-      = 0.
-    \end{aligned}
-  }
-
-  \p{The #{L^2} splitting follows by orthogonal projection onto fields
-  measurable with respect to #{\sigma(t, X_t)}. For the Gaussian path,
-  #{\sigma_t \ge \sigma_0 > 0} and #{\dot{\sigma}_t = -(1 - \sigma_0)} give
-  #{\sigma_t - t\dot{\sigma}_t = 1}. With #{\varepsilon \sim \mathcal{N}(0, I_d)}
-  independent of #{(t, X_1)}, #{X_t = t X_1 + \sigma_t \varepsilon} has velocity
-  #{u_t(x \mid x_1)}, solving the conditional continuity equation with}
-
-  ##{
-    \mathbb{E}\bigl[\|u_t(X_t \mid X_1)\|^2\bigr]
-    = \mathbb{E}\bigl[\|X_1 - (1 - \sigma_0)\varepsilon\|^2\bigr]
-    = \mathbb{E}\bigl[\|X_1\|^2\bigr] + (1 - \sigma_0)^2 d < \infty.
-  }
-
-  \p{Writing #{r := \|x - t x_1\| / \sigma_t} and using #{r e^{-r^2 / 2} \le e^{-1 / 2}}
-  and #{r^2 e^{-r^2 / 2} \le 2 e^{-1}}, we obtain on #{\|x\| \le R} (with
-  operator norm #{\|D_x u_t\| = (1 - \sigma_0) / \sigma_t}):}
-
-  ##{
-    \begin{aligned}
-      p_t(x \mid x_1) &\le (2\pi \sigma_0^2)^{-d / 2},
-      \qquad
-      \|u_t(x \mid x_1)\| \le \frac{\|x_1\| + R}{\sigma_0}, \\
-      \|D_x u_t\| &\le \frac{1}{\sigma_0},
-      \qquad
-      \|\nabla_x p_t\| \le \frac{e^{-1 / 2}}{\sigma_0 (2\pi \sigma_0^2)^{d / 2}}, \\
-      |\partial_t p_t| &\le \frac{d + 2 e^{-1} + e^{-1 / 2}\|x_1\|}{\sigma_0 (2\pi \sigma_0^2)^{d / 2}},
-    \end{aligned}
-  }
-
-  \p{so all #{5} majorant terms are bounded by #{c_R(1 + \|x_1\|) \in L^1(q_1)}
-  (by Cauchy-Schwarz, since #{\int \|x_1\|^2 q_1(dx_1) < \infty}).}
+  \p{Since #{\tilde{\beta}_t^{-1} I_d \succ 0}, rule C6 (\ref{grip-004L} (1))
+  applies and yields #{\tilde{\mu}_t(x_t, x_0) = \tilde{\beta}_t b_t}. At
+  #{t = 1}, #{1 - \bar{\alpha}_0 = 0}, so the #{x_0}-precision diverges and
+  #{q(x_0 \mid x_1, x_0) = \delta_{x_0}} lies outside C6.}
 }

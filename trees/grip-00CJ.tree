@@ -1,0 +1,86 @@
+\import{grip-macros}
+\import{grip-0002}
+\meta{agent-authored}{true}
+\tag{math}
+\tag{grip}
+\taxon{Example}
+\title{Building the sampler from Euler steps}
+\date{2026-12-06}
+
+\p{Discretizing the [flow ODE](grip-00CI) #{\dot{x}_t = v_{\theta}(t, x_t)} on
+the uniform grid #{t_k := k h} with step size #{h := 1 / N} gives the explicit
+Euler sampler update}
+
+##{
+  x_{k+1} = E_h(\theta, t_k, x_k) := x_k + h\, v_{\theta}(t_k, x_k),
+  \qquad
+  k = 0, \dots, N - 1.
+}
+
+\p{This update is literally the residual block of \ref{grip-00BQ}
+(\ref{grip-00B8}, \ref{grip-00BU}) with branch map
+#{F_{\theta}(t_k, x_k) = h\, v_{\theta}(t_k, x_k)}. Folding the copy skip,
+opaque velocity box #{v_{\theta}}, step-size scaling #{h}, and addition #{+}
+by rule Def (\ref{grip-00BH}, \ref{grip-00BL}) yields one Euler step #{E_h}:}
+
+\grip/fig{
+  \let\w/e1{\grip/closed{\grip/wire/span{\grip/even{e1e1}{}}{2.2}{}}{2.8}}
+  \let\w/th{\grip/wire/span{\grip/even{e1th}{\theta}}{}{2.2}}
+  \let\w/t{\grip/wire/span{\grip/even{e1t}{t_k}}{}{2.2}}
+  \let\w/x{\grip/wire/bot{\grip/even{e1x}{x_k}}{x_{k+1}}}
+  \let\w/e2{\grip/closed{\grip/wire/span{\grip/even{e1e2}{}}{3.5}{}}{4.1}}
+  \let\w/s{\grip/wire/span{\grip/even{e1s}{}}{1.5}{4.8}}
+  \let\w/xs{\grip/wire/span{\grip/wire/bot{\grip/even{e1xs}{}}{x_{k+1}^*}}{4.8}{}}
+  \let\s/cp{\grip/copy{e1cp}{e1x}{e1s}{1.0}{split}}
+  \let\b/v{\grip/mapbox{e1v}{e1e1}{e1x}{2.2}{v_{\theta}}}
+  \let\b/h{\grip/mapbox{e1h}{e1x}{e1e2}{3.5}{h\cdot}}
+  \let\b/ad{\grip/mapbox{e1ad}{e1x}{e1xs}{4.8}{+}}
+  \let\g/e{\grip/group{e1ge}{e1cp,e1v,e1h,e1ad,e1e1,e1e2}{$E_h$}{}}
+  \let\fr/0{\grip/frame/wide{5.6}{0.76}{\w/e1#draw\w/th#draw\w/t#draw\w/x#draw\w/e2#draw\w/s#draw\w/xs#draw\s/cp#draw\b/v#draw\b/h#draw\b/ad#draw\g/e#draw}}
+  \let\u/th{\grip/wire/span{\grip/even{e2th}{\theta}}{}{2.8}}
+  \let\u/t{\grip/wire/span{\grip/even{e2t}{t_k}}{}{2.8}}
+  \let\u/x{\grip/wire/bot{\grip/even{e2x}{x_k}}{x_{k+1}}}
+  \let\u/xs{\grip/wire/span{\grip/wire/bot{\grip/even{e2xs}{}}{x_{k+1}^*}}{2.8}{}}
+  \let\b/eh{\grip/mapbox{e2eh}{e2th}{e2xs}{2.8}{E_h}}
+  \let\st/e{\grip/rewrite{\fr/0}{fold}{1}{e1cp,e1v,e1h,e1ad,e1e1,e1e2}{\u/th#draw\u/t#draw\u/x#draw\u/xs#draw\b/eh#draw}}
+  \let\sp/e{\grip/step/prod{\st/e}{1}}
+  \sp/e#draw
+}
+
+\p{Writing #{E_{h, k}(\theta, x_k) := E_h(\theta, t_k, x_k)} for step #{k}'s
+update at fixed time #{t_k}, copying #{\theta} into all #{N} steps and folding
+the stack by rule Def defines the sampler #{S_{N, h} : (\theta, x_0) \to (x_N, x_N^*)}:}
+
+\grip/fig{
+  \let\w/tb{\grip/wire/span{\grip/even{s1tb}{}}{1.2}{3.3}}
+  \let\w/th{\grip/wire/span{\grip/even{s1th}{\theta}}{}{1.7}}
+  \let\w/x{\grip/wire/bot{\grip/even{s1x}{x_0}}{x_N}}
+  \let\w/xs{\grip/wire/span{\grip/wire/bot{\grip/even{s1xs}{}}{x_N^*}}{3.3}{}}
+  \let\w/e1{\grip/closed{\grip/wire/span{\grip/even{s1e1}{}}{1.7}{}}{2.35}}
+  \let\s/cp{\grip/copy{s1cp}{s1th}{s1tb}{0.7}{split}}
+  \let\b/1{\grip/mapbox{s1b1}{s1th}{s1e1}{1.7}{E_{h,0}}}
+  \let\b/2{\grip/mapbox{s1b2}{s1tb}{s1xs}{3.3}{E_{h,N-1}}}
+  \let\g/s{\grip/group{s1gs}{s1cp,s1b1,s1b2,s1e1}{$S_{N,h}$}{N\times}}
+  \let\fr/0{\grip/frame/wide{4.4}{0.88}{\w/tb#draw\w/th#draw\w/x#draw\w/xs#draw\w/e1#draw\s/cp#draw\b/1#draw\b/2#draw\g/s#draw}}
+  \let\u/th{\grip/wire/span{\grip/even{s2th}{\theta}}{}{2.3}}
+  \let\u/x{\grip/wire/bot{\grip/even{s2x}{x_0}}{x_N}}
+  \let\u/xs{\grip/wire/span{\grip/wire/bot{\grip/even{s2xs}{}}{x_N^*}}{2.3}{}}
+  \let\b/sh{\grip/mapbox{s2sh}{s2th}{s2xs}{2.3}{S_{N,h}}}
+  \let\st/s{\grip/rewrite{\fr/0}{fold}{1}{s1cp,s1b1,s1b2,s1e1}{\u/th#draw\u/x#draw\u/xs#draw\b/sh#draw}}
+  \let\sp/s{\grip/step/prod{\st/s}{1}}
+  \sp/s#draw
+}
+
+\p{\strong{Resemblance check against \citet{Figures 2 and 3}{lipman2023flow}.}
+Across Chapter 9, conditional flow matching is the weakest architectural
+resemblance target because Lipman et al. plot density contours and trajectories
+rather than box-and-wire diagrams; each feature is marked below:}
+
+\table{
+  \thead{\tr{\th{Reference feature (\citet{Figures 2 and 3}{lipman2023flow})}\th{Status}\th{Notes}}}
+  \tbody{
+    \tr{\td{Continuous density contours and probability-path trajectories}\td{Not matched}\td{Weakest resemblance target in Chapter 9: Lipman et al. plot density trajectories rather than a block diagram, whereas Grip draws the discrete solver stack #{S_{N,h}}.}}
+    \tr{\td{Learned velocity field #{v_{\theta}} inside an ODE integrator loop}\td{Exact match}\td{Rendered as opaque #{v_{\theta}} inside the #{N\times} residual Euler stack #{S_{N,h}} (matching \ref{grip-00B8}, \ref{grip-00BU}).}}
+    \tr{\td{Noise-to-data transport orientation #{x_0 \to x_N}}\td{Matched up to convention}\td{Drawn top to bottom per Design choice D1 with explicit parameter wire #{\theta} and multiplier wire #{x_N^*}.}}
+  }
+}
