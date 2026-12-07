@@ -71,6 +71,47 @@ the stack by rule Def defines the sampler #{S_{N, h} : (\theta, x_0) \to (x_N, x
   \sp/s#draw
 }
 
+\p{\strong{Overall CFM architecture: simulation-free training beside the Euler
+sampler.} Placing the single-sample conditional regression objective (analyzed
+in \ref{grip-00CK} and differentiated in \ref{grip-00CL}) beside the #{N}-step
+Euler sampler #{S_{N, h}} (whose trained-sampler adjoint is derived in
+\ref{grip-00BC}) displays the full conditional flow matching workflow in one
+Circuits diagram. Training evaluates the velocity network
+#{y = v_{\theta}(t, x_t)} once against the closed-form target velocity
+#{u_t := u_t(x_t \mid x_1)} inside the quadratic loss
+#{\frac{1}{2}\|y - u_t\|^2} with no ODE loop, while sampling applies the
+trained #{v_{\theta, t_k}(x_k) := v_{\theta}(t_k, x_k)} across #{N} residual
+Euler steps (shown with step #{k = 0} unfolded ahead of #{E_{h, N-1}}) from
+noise #{x_0 \sim p_0} to generated sample #{x_N}:}
+
+\grip/fig{
+  \let\w/et{\grip/closed{\grip/wire/span{\grip/even{fm1et}{}}{2.0}{}}{2.65}}
+  \let\w/th{\grip/wire/span{\grip/even{fm1th}{\theta}}{}{2.0}}
+  \let\w/tx{\grip/closed{\grip/even{fm1tx}{(t,x_t)}}{4.9}}
+  \let\w/u{\grip/wire/span{\grip/even{fm1u}{u_t}}{}{4.0}}
+  \let\b/v1{\grip/mapbox{fm1v1}{fm1et}{fm1tx}{2.0}{v_{\theta}}}
+  \let\b/ls{\grip/actionbox{fm1ls}{fm1tx}{fm1u}{4.0}{\tfrac{1}{2}\|y-u_t\|^2}}
+  \let\g/tr{\grip/group{fm1gt}{fm1v1,fm1et,fm1ls,fm1tx}{Train}{1\times}}
+  \let\fr/t{\grip/frame/wide{6.4}{0.86}{\w/et#draw\w/th#draw\w/tx#draw\w/u#draw\b/v1#draw\b/ls#draw\g/tr#draw}}
+  \let\w/ts{\grip/wire/span{\grip/even{fm1ts}{}}{1.2}{5.4}}
+  \let\w/es1{\grip/closed{\grip/wire/span{\grip/even{fm1es1}{}}{2.0}{}}{2.55}}
+  \let\w/t2{\grip/wire/span{\grip/even{fm1t2}{\theta}}{}{2.0}}
+  \let\w/x{\grip/wire/bot{\grip/even{fm1x}{x_0}}{x_N}}
+  \let\w/es2{\grip/closed{\grip/wire/span{\grip/even{fm1es2}{}}{3.1}{}}{3.65}}
+  \let\w/sk{\grip/wire/span{\grip/even{fm1sk}{}}{1.2}{4.2}}
+  \let\w/xs{\grip/wire/span{\grip/wire/bot{\grip/even{fm1xs}{}}{x_N^*}}{5.4}{}}
+  \let\w/es3{\grip/closed{\grip/wire/span{\grip/even{fm1es3}{}}{4.2}{}}{4.75}}
+  \let\s/ct{\grip/copy{fm1ct}{fm1t2}{fm1ts}{0.8}{split}}
+  \let\s/cx{\grip/copy{fm1cx}{fm1x}{fm1sk}{0.8}{split}}
+  \let\b/v2{\grip/mapbox{fm1v2}{fm1es1}{fm1x}{2.0}{v_{\theta,t_0}}}
+  \let\b/h{\grip/mapbox{fm1h}{fm1x}{fm1es2}{3.1}{h\cdot}}
+  \let\b/ad{\grip/mapbox{fm1ad}{fm1x}{fm1es3}{4.2}{+}}
+  \let\b/en{\grip/mapbox{fm1en}{fm1ts}{fm1xs}{5.4}{E_{h,N-1}}}
+  \let\g/sp{\grip/group{fm1gs}{fm1ct,fm1cx,fm1v2,fm1h,fm1ad,fm1en,fm1es1,fm1es2,fm1es3}{$S_{N,h}$}{N\times}}
+  \let\fr/s{\grip/frame/wide{6.4}{0.68}{\w/ts#draw\w/es1#draw\w/t2#draw\w/x#draw\w/es2#draw\w/sk#draw\w/xs#draw\w/es3#draw\s/ct#draw\s/cx#draw\b/v2#draw\b/h#draw\b/ad#draw\b/en#draw\g/sp#draw}}
+  \fr/t#draw\startverb\qquad\stopverb\fr/s#draw
+}
+
 \p{\strong{Resemblance check against \citet{Figures 2 and 3}{lipman2023flow}.}
 Across Chapter 9, conditional flow matching is the weakest architectural
 resemblance target because Lipman et al. plot density contours and trajectories
@@ -81,6 +122,7 @@ rather than box-and-wire diagrams; each feature is marked below:}
   \tbody{
     \tr{\td{Continuous density contours and probability-path trajectories}\td{Not matched}\td{Weakest resemblance target in Chapter 9: Lipman et al. plot density trajectories rather than a block diagram, whereas Grip draws the discrete solver stack #{S_{N,h}}.}}
     \tr{\td{Learned velocity field #{v_{\theta}} inside an ODE integrator loop}\td{Exact match}\td{Rendered as opaque #{v_{\theta}} inside the #{N\times} residual Euler stack #{S_{N,h}} (matching \ref{grip-00B8}, \ref{grip-00BU}).}}
+    \tr{\td{Simulation-free training paired with ODE sampling}\td{Exact match}\td{The two-column overview places the single-sample regression block (#{1\times}) beside the #{N\times} Euler sampler #{S_{N,h}}, matching the separation of training and sampling in \citek{lipman2023flow}.}}
     \tr{\td{Noise-to-data transport orientation #{x_0 \to x_N}}\td{Matched up to convention}\td{Drawn top to bottom per Design choice D1 with explicit parameter wire #{\theta} and multiplier wire #{x_N^*}.}}
   }
 }

@@ -68,6 +68,39 @@ defines one reverse step #{P_{\theta, t} : (\theta, x_t) \to x_{t-1}}:}
   \sp/c#draw
 }
 
+\p{\strong{Overall DDPM architecture.} Placing the fixed forward noise chain
+#{Q_{1:T}} (\ref{grip-00CC}) beside the learned reverse chain #{P_{\theta, T:1}}
+around the opaque denoiser #{\varepsilon_{\theta}} gives the paired
+forward-and-reverse architecture diagram of \citet{Figure 2}{ho2020denoising}
+(drawn vertically under Design choice D1): the left column corrupts data #{x_0}
+into isotropic noise #{x_T} through Gaussian kernels #{q_1, \dots, q_T}
+(which collapse in closed form in \ref{grip-00BB}), while the right #{T \times}
+dashed box expands one representative reverse step #{P_{\theta, t}} sharing
+#{\theta} across #{t = T, \dots, 1} as it samples #{x_T \sim \mathcal{N}(0, I_d)}
+back down to #{x_0} (with #{\theta} trained by denoising score matching in
+\ref{grip-00CF}):}
+
+\grip/fig{
+  \let\w/xf{\grip/wire/bot{\grip/even{dd1xf}{x_0}}{x_T}}
+  \let\b/q1{\grip/kernbox{dd1q1}{dd1xf}{dd1xf}{1.3}{q_1(x_1\mid x_0)}}
+  \let\b/qt{\grip/kernbox{dd1qt}{dd1xf}{dd1xf}{2.7}{q_t(x_t\mid x_{t-1})}}
+  \let\b/qT{\grip/kernbox{dd1qT}{dd1xf}{dd1xf}{4.1}{q_T(x_T\mid x_{T-1})}}
+  \let\g/f{\grip/group{dd1gf}{dd1q1,dd1qt,dd1qT}{$Q_{1:T}$}{T\times}}
+  \let\fr/f{\grip/frame/wide{5.2}{1.15}{\w/xf#draw\b/q1#draw\b/qt#draw\b/qT#draw\g/f#draw}}
+  \let\w/e1{\grip/closed{\grip/wire/span{\grip/even{dd1e1}{}}{1.6}{}}{2.15}}
+  \let\w/th{\grip/wire/span{\grip/even{dd1th}{\theta}}{}{1.6}}
+  \let\w/xr{\grip/wire/bot{\grip/even{dd1xr}{x_T}}{x_0}}
+  \let\w/e2{\grip/closed{\grip/wire/span{\grip/even{dd1e2}{}}{2.9}{}}{3.45}}
+  \let\w/s{\grip/wire/span{\grip/even{dd1s}{}}{1.2}{2.9}}
+  \let\s/cp{\grip/copy{dd1cp}{dd1xr}{dd1s}{0.8}{split}}
+  \let\b/ep{\grip/mapbox{dd1ep}{dd1e1}{dd1xr}{1.6}{\varepsilon_{\theta}}}
+  \let\b/mu{\grip/mapbox{dd1mu}{dd1xr}{dd1s}{2.9}{\mu_t}}
+  \let\b/kt{\grip/kernbox{dd1kt}{dd1xr}{dd1xr}{4.2}{p_{\theta,t}}}
+  \let\g/r{\grip/group{dd1gr}{dd1cp,dd1ep,dd1mu,dd1kt,dd1e1,dd1e2}{$P_{\theta,T:1}$}{T\times}}
+  \let\fr/r{\grip/frame/wide{5.2}{0.84}{\w/e1#draw\w/th#draw\w/xr#draw\w/e2#draw\w/s#draw\s/cp#draw\b/ep#draw\b/mu#draw\b/kt#draw\g/r#draw}}
+  \fr/f#draw\startverb\qquad\stopverb\fr/r#draw
+}
+
 \p{\strong{Nonlinear composition boundary.} Inside a single reverse step
 #{P_{\theta, t}}, rule S pair-closing substitutes the deterministic outputs of
 #{\varepsilon_{\theta}} and #{\mu_t} into the Gaussian kernel
