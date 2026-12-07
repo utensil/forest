@@ -1,0 +1,101 @@
+\import{grip-macros}
+\import{grip-0002}
+\meta{agent-authored}{true}
+\tag{math}
+\tag{grip}
+\taxon{Example}
+\title{Overall architecture of a geometric Clifford algebra network}
+\date{2026-12-07}
+
+\p{With the weighted group-action mixing #{G}, the grade-wise smooth block
+#{\Psi}, the residual layer #{\Gamma}, and the #{L}-layer stack
+#{\Gamma_{1:L}} folded in \ref{grip-00BA}, we now zoom out to the end-to-end
+geometric Clifford algebra network (GCAN) architecture of
+\citet{Figure 1 and Section 3}{ruhe2023gcan} in projective geometric algebra
+(PGA) #{\mathbb{G}_{3, 0, 1}}.}
+
+\p{\strong{1. Folding the end-to-end GCAN map #{\bar{\Gamma}} (rule Def).}
+Let #{a_0} denote raw geometric primitives (such as points, lines, planes, and
+scalars), let #{\iota : a_0 \mapsto x_0 \in (\mathbb{G}_{3, 0, 1})^C} be a
+fixed #{\mathrm{Pin}(3, 0, 1)}-equivariant PGA embedding lifting #{a_0} into
+#{C}-channel [multivectors](grip-00C1), and let #{\pi : x_L \mapsto y} be a
+fixed #{\mathrm{Pin}(3, 0, 1)}-equivariant linear readout built from the grade
+projections #{\pi_k} of [multivectors](grip-00C1). Composing #{\iota}, the
+folded #{L}-layer stack #{\Gamma_{1:L}} of \ref{grip-00BA} with parameters
+#{\theta_{1:L} = (w_{1:L}, B_{1:L})}, and #{\pi}, then folding by rule Def
+(\ref{grip-00BH}, \ref{grip-00BL}), defines the end-to-end network map box
+#{\bar{\Gamma} : (\theta_{1:L}, a_0) \to (y, y^*)}:}
+
+\grip/fig{
+  \let\w/e2{\grip/closed{\grip/wire/span{\grip/even{gn1e2}{}}{2.8}{}}{3.35}}
+  \let\w/t{\grip/wire/span{\grip/even{gn1t}{\theta_{1:L}}}{}{2.8}}
+  \let\w/x{\grip/wire/bot{\grip/even{gn1x}{a_0}}{y}}
+  \let\w/ys{\grip/wire/span{\grip/wire/bot{\grip/even{gn1ys}{}}{y^*}}{4.3}{}}
+  \let\w/e1{\grip/closed{\grip/wire/span{\grip/even{gn1e1}{}}{1.3}{}}{1.85}}
+  \let\b/io{\grip/mapbox{gn1io}{gn1x}{gn1e1}{1.3}{\iota}}
+  \let\b/gl{\grip/mapbox{gn1gl}{gn1e2}{gn1x}{2.8}{\Gamma_{1:L}}}
+  \let\b/pi{\grip/mapbox{gn1pi}{gn1x}{gn1ys}{4.3}{\pi}}
+  \let\g/g{\grip/group{gn1gg}{gn1io,gn1gl,gn1pi,gn1e1,gn1e2}{$\bar{\Gamma}$}{}}
+  \let\fr/0{\grip/frame/wide{5.3}{0.76}{\w/e2#draw\w/t#draw\w/x#draw\w/ys#draw\w/e1#draw\b/io#draw\b/gl#draw\b/pi#draw\g/g#draw}}
+  \let\u/t{\grip/wire/span{\grip/even{gn2t}{\theta_{1:L}}}{}{2.8}}
+  \let\u/x{\grip/wire/bot{\grip/even{gn2x}{a_0}}{y}}
+  \let\u/ys{\grip/wire/span{\grip/wire/bot{\grip/even{gn2ys}{}}{y^*}}{2.8}{}}
+  \let\b/bg{\grip/mapbox{gn2bg}{gn2t}{gn2ys}{2.8}{\bar{\Gamma}}}
+  \let\st/f{\grip/rewrite{\fr/0}{fold}{1}{gn1io,gn1gl,gn1pi,gn1e1,gn1e2}{\u/t#draw\u/x#draw\u/ys#draw\b/bg#draw}}
+  \let\sp/f{\grip/step/prod{\st/f}{1}}
+  \sp/f#draw
+}
+
+\p{\strong{2. End-to-end GCAN architecture overview.} Expanding the #{L \times}
+dashed box inside #{\bar{\Gamma}} shows one representative residual layer
+#{\Gamma_{\ell}} with per-layer parameters #{(w_{\ell}, B_{\ell})} repeated
+across #{\ell = 1, \dots, L} between #{\iota} and #{\pi} (drawn top to bottom
+under Design choice D1):}
+
+\grip/fig{
+  \let\w/eg{\grip/closed{\grip/wire/span{\grip/even{oa1eg}{}}{3.4}{}}{3.95}}
+  \let\w/w{\grip/wire/span{\grip/even{oa1w}{w_{1:L}}}{}{3.4}}
+  \let\w/b{\grip/wire/span{\grip/even{oa1b}{B_{1:L}}}{}{3.4}}
+  \let\w/x{\grip/wire/bot{\grip/even{oa1x}{a_0}}{y}}
+  \let\w/ys{\grip/wire/span{\grip/wire/bot{\grip/even{oa1ys}{}}{y^*}}{7.6}{}}
+  \let\w/ei{\grip/closed{\grip/wire/span{\grip/even{oa1ei}{}}{1.2}{}}{1.75}}
+  \let\w/ep{\grip/closed{\grip/wire/span{\grip/even{oa1ep}{}}{4.7}{}}{5.25}}
+  \let\w/s{\grip/wire/span{\grip/even{oa1s}{}}{2.7}{6.0}}
+  \let\w/ea{\grip/closed{\grip/wire/span{\grip/even{oa1ea}{}}{6.0}{}}{6.55}}
+  \let\b/io{\grip/mapbox{oa1io}{oa1x}{oa1ei}{1.2}{\iota}}
+  \let\s/cp{\grip/copy{oa1cp}{oa1x}{oa1s}{2.3}{split}}
+  \let\b/g{\grip/mapbox{oa1gb}{oa1eg}{oa1x}{3.4}{G}}
+  \let\b/ps{\grip/mapbox{oa1ps}{oa1x}{oa1ep}{4.7}{\Psi}}
+  \let\b/ad{\grip/mapbox{oa1ad}{oa1x}{oa1ea}{6.0}{+}}
+  \let\b/pi{\grip/mapbox{oa1pi}{oa1x}{oa1ys}{7.6}{\pi}}
+  \let\g/l{\grip/group{oa1gl}{oa1cp,oa1gb,oa1ps,oa1ad,oa1eg,oa1ep,oa1ea}{GCAN}{L\times}}
+  \let\fr/0{\grip/frame/wide{8.6}{0.76}{\w/eg#draw\w/w#draw\w/b#draw\w/x#draw\w/ys#draw\w/ei#draw\w/ep#draw\w/s#draw\w/ea#draw\b/io#draw\s/cp#draw\b/g#draw\b/ps#draw\b/ad#draw\b/pi#draw\g/l#draw}}
+  \fr/0#draw
+}
+
+\p{\strong{3. Two equivariance regimes anchored here.} Because #{\iota} and
+#{\pi} are fixed #{\mathrm{Pin}(3, 0, 1)}-equivariant maps, end-to-end
+equivariance of #{\bar{\Gamma}} reduces to #{\Gamma} and #{\Gamma_{1:L}}.
+Because #{\mathrm{Pin}(3, 0, 1)} is non-abelian, two distinct regimes split
+across the remainder of this section: \strong{(a)} learned motors
+#{u_{ij} = \exp(B_{ij})} yield joint #{(u, x)}-equivariance inside Circuits
+(proved for one layer in \ref{grip-00C5} and for the stack in \ref{grip-00C6}),
+while fixing non-central motors breaks equivariance in #{x} alone; and
+\strong{(b)} fixed scalar grade weights on Euclidean #{\mathrm{Cl}(n, 0)} yield
+input-only equivariance whose linear and bilinear core transfers to Strands
+(\ref{grip-00C9}).}
+
+\p{\strong{Resemblance check against \citet{Figure 1 and Section 3}{ruhe2023gcan}.}
+The end-to-end architecture #{\bar{\Gamma}} and its folded stack match the GCAN
+architecture of Ruhe et al. (2023) feature for feature up to Design choice D1
+orientation and capped multiplier stubs:}
+
+\table{
+  \thead{\tr{\th{Reference feature (\citek{ruhe2023gcan})}\th{Status}\th{Notes}}}
+  \tbody{
+    \tr{\td{Multivector channel stream #{x \in (\mathbb{G}_{3,0,1})^C}}\td{Exact match}\td{Even wire carried from #{\iota(a_0)} across the residual skip and stack to #{\pi(x_L)}.}}
+    \tr{\td{Learned motor exponential #{\exp(B_{ij})}, sandwich action #{\rho(u_{ij})(x_j)}, and channel sum}\td{Exact match}\td{Folded into #{G} (\ref{grip-00BA}) by rule Def with explicit parameter wires #{(w, B)}.}}
+    \tr{\td{Grade-wise normalization and gating #{\Psi} using #{q_k}}\td{Matched with smooth #{\varepsilon > 0}}\td{Uses #{\sqrt{q_k + \varepsilon}} per Design choice D6; degenerate #{e_0} blades remain smooth.}}
+    \tr{\td{Embedding, residual skip, #{L\times} layer stack, and grade readout}\td{Matched up to convention}\td{Drawn top to bottom (D1) as #{\iota \to [L\times\,\Gamma] \to \pi} with capped multiplier stubs and explicit #{\theta_{1:L} = (w_{1:L}, B_{1:L})} wires.}}
+  }
+}
