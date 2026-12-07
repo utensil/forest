@@ -1,0 +1,197 @@
+\import{grip-macros}
+\import{grip-0002}
+\meta{agent-authored}{true}
+\tag{math}
+\tag{grip}
+\taxon{Proposition}
+\title{Permutation equivariance of the Transformer and where masks and positional encodings block it}
+\date{2026-12-06}
+
+\p{\strong{Setting:} Smooth band on #{X \in \mathbb{R}^{n \times d}} with the
+symmetric group #{\mathfrak{S}_n} acting on tokens by orthogonal row
+permutations #{P_{\pi} \in \mathrm{O}(n)}, #{(P_{\pi} X)_i := X_{\pi(i)}}
+(\ref{grip-00BV}, \ref{grip-00B4}). We prove equivariance down then up via rule
+Def (\ref{grip-00BL}): unfold each box to discharge #{\mathfrak{S}_n}-equivariance,
+fold back, and slide #{P_{\pi}} through the entire encoder layer and stack at
+the top level.}
+
+\ol{
+  \li{\strong{Unmasked Transformer equivariance.} Without positional encodings
+  or attention masks, the scaled dot-product attention box #{A_r}, multi-head
+  attention box #{M_h}, token-wise layer normalization #{\nu_{\varepsilon}},
+  and token-wise feed-forward box #{F} are each #{\mathfrak{S}_n}-equivariant.
+  Consequently, both the post-layer-normalization layer #{T} (\ref{grip-00B9})
+  and the pre-layer-normalization layer #{\widetilde{T}} (\ref{grip-00BW}), as
+  well as their #{N}-layer stacks, satisfy}
+  ##{
+    T(P_{\pi} X) = P_{\pi}\, T(X),
+    \qquad
+    \widetilde{T}(P_{\pi} X) = P_{\pi}\, \widetilde{T}(X)
+    \qquad (\pi \in \mathfrak{S}_n).
+  }
+  \p{Moreover, because #{P_{\pi}} is orthogonal on #{\mathbb{R}^{n \times d}}
+  under the Frobenius inner product, \ref{grip-00B4} (3) gives
+  #{\mathfrak{S}_n}-equivariance of the input gradient for any
+  #{\mathfrak{S}_n}-invariant #{C^1} loss #{\ell}:}
+  ##{
+    \nabla_X(\ell \circ T)(P_{\pi} X)
+    = P_{\pi}\, \nabla_X(\ell \circ T)(X).
+  }
+
+  \li{\strong{Exact obstructions on unfolding (\ref{grip-00BL} (3)).} Two
+  standard modifications block the #{P_{\pi}} slide at one identifiable box:}
+  \ul{
+    \li{\strong{Causal mask (#{n \ge 2}):} adding the lower-triangular score
+    mask #{\mathcal{M}_{ij} = 0} (#{j \le i}) and #{\mathcal{M}_{ij} = -\infty}
+    (#{j > i}) inside unfolded attention breaks #{\mathfrak{S}_n}-equivariance
+    of the masked score and attention-weight maps (and hence of the attention
+    operator and any layer with non-trivial value-output projection) for every
+    non-identity #{\pi \in \mathfrak{S}_n}: any such #{\pi} has an inversion
+    #{i < j} with #{\pi(i) > \pi(j)}, for which
+    #{(P_{\pi} \mathcal{M} P_{\pi}^{\top})_{ij} = \mathcal{M}_{\pi(i), \pi(j)} = 0 \neq -\infty = \mathcal{M}_{ij}}.}
+    \li{\strong{Absolute positional encodings:} adding a fixed matrix
+    #{R \in \mathbb{R}^{n \times d}} (rows #{r_i}) on #{X} breaks equivariance
+    whenever #{P_{\pi} R \neq R} (every non-identity #{\pi} when rows #{r_i}
+    are distinct).}
+  }
+}
+
+\p{\strong{1. Down-then-up discharge on #{A_r} (rule Def and rule M).}
+Unfolding #{A_r} (rule Def) exposes #{\mathsf{Q}\mathsf{K}^{\top}/\sqrt{d_h}},
+#{\operatorname{softmax}}, and #{P\mathsf{V}}; two single-rule applications of
+rule M (composing into the discharged identity
+#{A_r \circ P_{\pi}^{\otimes 3} = P_{\pi} \circ A_r} by \ref{grip-00B4} (1) and
+factoring #{P_{\pi}} out on the output #{O}) move #{P_{\pi}} past the unfolded
+core, and folding back (rule Def) closes the top-level identity:}
+
+\grip/fig{
+  \let\w/q{\grip/wire/span{\grip/even{u1q}{\mathsf{Q}}}{}{2.6}}
+  \let\w/k{\grip/wire/span{\grip/even{u1k}{\mathsf{K}}}{}{2.6}}
+  \let\w/v{\grip/wire/span{\grip/even{u1v}{\mathsf{V}}}{}{2.6}}
+  \let\w/ep{\grip/closed{\grip/wire/span{\grip/even{u1ep}{}}{1.1}{}}{1.65}}
+  \let\w/o{\grip/wire/span{\grip/wire/bot{\grip/even{u1o}{}}{O}}{2.6}{}}
+  \let\w/os{\grip/wire/span{\grip/wire/bot{\grip/even{u1os}{}}{O^*}}{2.6}{}}
+  \let\b/p{\grip/mapbox{u1p}{u1q}{u1ep}{1.1}{P_{\pi}^{\otimes 3}}}
+  \let\b/a{\grip/mapbox{u1a}{u1q}{u1os}{2.6}{A_r}}
+  \let\fr/0{\grip/frame/wide{5.6}{0.52}{\w/q#draw\w/k#draw\w/v#draw\w/ep#draw\w/o#draw\w/os#draw\b/p#draw\b/a#draw}}
+  \let\u/q{\grip/wire/span{\grip/even{u2q}{\mathsf{Q}}}{}{2.5}}
+  \let\u/k{\grip/wire/span{\grip/even{u2k}{\mathsf{K}}}{}{2.5}}
+  \let\u/s{\grip/wire/span{\grip/even{u2s}{}}{2.5}{4.9}}
+  \let\u/e1{\grip/closed{\grip/wire/span{\grip/even{u2e1}{}}{2.5}{}}{3.05}}
+  \let\u/e2{\grip/closed{\grip/wire/span{\grip/even{u2e2}{}}{3.7}{}}{4.25}}
+  \let\u/v{\grip/wire/span{\grip/even{u2v}{\mathsf{V}}}{}{4.9}}
+  \let\u/ep{\grip/closed{\grip/wire/span{\grip/even{u2ep}{}}{1.1}{}}{1.65}}
+  \let\u/o{\grip/wire/span{\grip/wire/bot{\grip/even{u2o}{}}{O}}{4.9}{}}
+  \let\u/os{\grip/wire/span{\grip/wire/bot{\grip/even{u2os}{}}{O^*}}{4.9}{}}
+  \let\b/p2{\grip/mapbox{u2p}{u2q}{u2ep}{1.1}{P_{\pi}^{\otimes 3}}}
+  \let\b/sc{\grip/mapbox{u2sc}{u2q}{u2e1}{2.5}{\mathsf{Q}\mathsf{K}^{\top}/\sqrt{d_h}}}
+  \let\b/sm{\grip/mapbox{u2sm}{u2s}{u2e2}{3.7}{\operatorname{softmax}}}
+  \let\b/pv{\grip/mapbox{u2pv}{u2s}{u2os}{4.9}{P\mathsf{V}}}
+  \let\g/a2{\grip/group{u2ga}{u2sc,u2sm,u2pv,u2e1,u2e2}{$A_r$}{}}
+  \let\st/1{\grip/rewrite{\fr/0}{unfold}{1}{u1a}{\u/q#draw\u/k#draw\u/s#draw\u/e1#draw\u/e2#draw\u/v#draw\u/ep#draw\u/o#draw\u/os#draw\b/p2#draw\b/sc#draw\b/sm#draw\b/pv#draw\g/a2#draw}}
+  \let\m/q{\grip/wire/span{\grip/even{umq}{\mathsf{Q}}}{}{2.8}}
+  \let\m/k{\grip/wire/span{\grip/even{umk}{\mathsf{K}}}{}{2.8}}
+  \let\m/v{\grip/wire/span{\grip/even{umv}{\mathsf{V}}}{}{2.8}}
+  \let\m/o{\grip/wire/span{\grip/wire/bot{\grip/even{umo}{}}{O}}{2.8}{}}
+  \let\m/os{\grip/wire/span{\grip/wire/bot{\grip/even{umos}{}}{O^*}}{2.8}{}}
+  \let\b/mb{\grip/mapbox{umb}{umq}{umos}{2.8}{A_r\circ P_{\pi}^{\otimes 3} = P_{\pi}\circ A_r}}
+  \let\st/2{\grip/rewrite{\st/1#target}{M}{1}{u2p,u2ep,u2sc,u2sm,u2pv,u2e1,u2e2}{\m/q#draw\m/k#draw\m/v#draw\m/o#draw\m/os#draw\b/mb#draw}}
+  \let\v/q{\grip/wire/span{\grip/even{u3q}{\mathsf{Q}}}{}{1.4}}
+  \let\v/k{\grip/wire/span{\grip/even{u3k}{\mathsf{K}}}{}{1.4}}
+  \let\v/s{\grip/wire/span{\grip/even{u3s}{}}{1.4}{3.8}}
+  \let\v/e1{\grip/closed{\grip/wire/span{\grip/even{u3e1}{}}{1.4}{}}{1.95}}
+  \let\v/e2{\grip/closed{\grip/wire/span{\grip/even{u3e2}{}}{2.6}{}}{3.15}}
+  \let\v/v{\grip/wire/span{\grip/even{u3v}{\mathsf{V}}}{}{3.8}}
+  \let\v/o{\grip/wire/span{\grip/wire/bot{\grip/even{u3o}{}}{O}}{3.8}{}}
+  \let\v/e3{\grip/closed{\grip/wire/span{\grip/even{u3e3}{}}{3.8}{}}{4.35}}
+  \let\v/os{\grip/wire/span{\grip/wire/bot{\grip/even{u3os}{}}{O^*}}{5.0}{}}
+  \let\b/sc3{\grip/mapbox{u3sc}{u3q}{u3e1}{1.4}{\mathsf{Q}\mathsf{K}^{\top}/\sqrt{d_h}}}
+  \let\b/sm3{\grip/mapbox{u3sm}{u3s}{u3e2}{2.6}{\operatorname{softmax}}}
+  \let\b/pv3{\grip/mapbox{u3pv}{u3s}{u3e3}{3.8}{P\mathsf{V}}}
+  \let\g/a3{\grip/group{u3ga}{u3sc,u3sm,u3pv,u3e1,u3e2}{$A_r$}{}}
+  \let\b/p3{\grip/mapbox{u3p}{u3o}{u3os}{5.0}{P_{\pi}}}
+  \let\st/3{\grip/rewrite{\st/2#target}{M}{1}{umb}{\v/q#draw\v/k#draw\v/s#draw\v/e1#draw\v/e2#draw\v/v#draw\v/o#draw\v/e3#draw\v/os#draw\b/sc3#draw\b/sm3#draw\b/pv3#draw\g/a3#draw\b/p3#draw}}
+  \let\z/q{\grip/wire/span{\grip/even{u4q}{\mathsf{Q}}}{}{2.0}}
+  \let\z/k{\grip/wire/span{\grip/even{u4k}{\mathsf{K}}}{}{2.0}}
+  \let\z/v{\grip/wire/span{\grip/even{u4v}{\mathsf{V}}}{}{2.0}}
+  \let\z/o{\grip/wire/span{\grip/wire/bot{\grip/even{u4o}{}}{O}}{2.0}{}}
+  \let\z/e{\grip/closed{\grip/wire/span{\grip/even{u4e}{}}{2.0}{}}{2.6}}
+  \let\z/os{\grip/wire/span{\grip/wire/bot{\grip/even{u4os}{}}{O^*}}{3.6}{}}
+  \let\b/a4{\grip/mapbox{u4a}{u4q}{u4e}{2.0}{A_r}}
+  \let\b/p4{\grip/mapbox{u4p}{u4o}{u4os}{3.6}{P_{\pi}}}
+  \let\st/4{\grip/rewrite{\st/3#target}{fold}{1}{u3sc,u3sm,u3pv,u3e1,u3e2}{\z/q#draw\z/k#draw\z/v#draw\z/o#draw\z/e#draw\z/os#draw\b/a4#draw\b/p4#draw}}
+  \let\ch/u{\grip/chain4/prod{\st/1}{\st/2}{\st/3}{\st/4}{1}}
+  \ch/u#draw
+}
+
+\p{\strong{2. Top-level slide past one folded layer (two rule-M steps).} Once
+equivariance is discharged on #{M_h}, #{\nu_{\varepsilon}}, and #{F} and folded
+into #{T}, sliding #{P_{\pi}} past #{T} takes two single-rule applications of
+rule M (\ref{grip-00B2} (2)) using #{T \circ P_{\pi} = P_{\pi} \circ T}
+(\ref{grip-00B4} (1)), and iterates across any #{N}-layer stack:}
+
+\grip/fig{
+  \let\w/x{\grip/even{q1x}{X}}
+  \let\w/e1{\grip/closed{\grip/wire/span{\grip/even{q1e1}{}}{1.2}{}}{1.8}}
+  \let\w/z{\grip/wire/span{\grip/wire/bot{\grip/even{q1z}{}}{X^*}}{2.7}{}}
+  \let\b/p1{\grip/mapbox{q1p}{q1x}{q1e1}{1.2}{P_{\pi}}}
+  \let\b/t1{\grip/mapbox{q1t1}{q1x}{q1z}{2.7}{T}}
+  \let\fr/0{\grip/frame/wide{3.6}{0.92}{\w/x#draw\w/e1#draw\w/z#draw\b/p1#draw\b/t1#draw}}
+  \let\u/x{\grip/even{q2x}{X}}
+  \let\u/z{\grip/wire/span{\grip/wire/bot{\grip/even{q2z}{}}{X^*}}{2.0}{}}
+  \let\b/cm{\grip/mapbox{q2c}{q2x}{q2z}{2.0}{T\circ P_{\pi}=P_{\pi}\circ T}}
+  \let\st/1{\grip/rewrite{\fr/0}{M}{1}{q1p,q1e1,q1t1}{\u/x#draw\u/z#draw\b/cm#draw}}
+  \let\v/x{\grip/even{q3x}{X}}
+  \let\v/e1{\grip/closed{\grip/wire/span{\grip/even{q3e1}{}}{1.2}{}}{1.8}}
+  \let\v/z{\grip/wire/span{\grip/wire/bot{\grip/even{q3z}{}}{X^*}}{2.7}{}}
+  \let\b/t2{\grip/mapbox{q3t}{q3x}{q3e1}{1.2}{T}}
+  \let\b/p2{\grip/mapbox{q3p}{q3x}{q3z}{2.7}{P_{\pi}}}
+  \let\st/2{\grip/rewrite{\st/1#target}{M}{1}{q2c}{\v/x#draw\v/e1#draw\v/z#draw\b/t2#draw\b/p2#draw}}
+  \let\ch/s{\grip/chain/prod{\st/1}{\st/2}{1}}
+  \ch/s#draw
+}
+
+\proof{
+  \p{For (1), unfold each sublayer box by rule Def (\ref{grip-00BL}) and check
+  #{\mathfrak{S}_n}-equivariance directly:}
+
+  \ul{
+    \li{\strong{Unfolded attention #{A_r} and #{M_h}:} right multiplication by
+    #{W_Q^{(r)}, W_K^{(r)}, W_V^{(r)}, W_O} commutes with left multiplication
+    by #{P_{\pi}}. For unmasked scores,
+    #{(P_{\pi} \mathsf{Q})(P_{\pi} \mathsf{K})^{\top} / \sqrt{d_h} = P_{\pi} (\mathsf{Q}\mathsf{K}^{\top} / \sqrt{d_h}) P_{\pi}^{\top}}.
+    Because row-wise #{\operatorname{softmax}} applies the same symmetric
+    normalization across every row's columns,
+    #{\operatorname{softmax}(P_{\pi} S P_{\pi}^{\top}) = P_{\pi} \operatorname{softmax}(S) P_{\pi}^{\top}},
+    whence}
+    ##{
+      \operatorname{softmax}\Bigl(\frac{(P_{\pi}\mathsf{Q})(P_{\pi}\mathsf{K})^{\top}}{\sqrt{d_h}}\Bigr)(P_{\pi}\mathsf{V})
+      = P_{\pi} P P_{\pi}^{\top} P_{\pi} \mathsf{V}
+      = P_{\pi}(P \mathsf{V}),
+    }
+    \p{since #{P_{\pi}^{\top} P_{\pi} = \grip/id_n}. Concatenating heads and
+    multiplying by #{W_O} preserves left multiplication by #{P_{\pi}},
+    discharging #{M_h(P_{\pi} X) = P_{\pi} M_h(X)}.}
+    \li{\strong{Layer normalization #{\nu_{\varepsilon}} and feed-forward
+    #{F}:} both apply identical maps independently to every row #{x_i}, so
+    #{\nu_{\varepsilon}(P_{\pi} X) = P_{\pi} \nu_{\varepsilon}(X)} and
+    #{F(P_{\pi} U) = P_{\pi} F(U)}.}
+    \li{\strong{Spiders and folding back:} copy and add spiders act
+    coordinatewise on matrix entries and therefore commute with #{P_{\pi}}. By
+    \ref{grip-00B4} (1) and congruence (\ref{grip-00BL}), folding the sublayers
+    back into #{T} (or #{\widetilde{T}}) preserves #{\mathfrak{S}_n}-equivariance
+    for one layer and by induction for any stack of #{N} layers. Orthogonality
+    of #{P_{\pi}} then gives gradient equivariance by \ref{grip-00B4} (3).}
+  }
+
+  \p{For (2), with a causal mask the score step produces
+  #{P_{\pi} S P_{\pi}^{\top} + \mathcal{M}}, which equals
+  #{P_{\pi}(S + \mathcal{M}) P_{\pi}^{\top}} if and only if
+  #{P_{\pi} \mathcal{M} P_{\pi}^{\top} = \mathcal{M}}; for any
+  #{\pi \neq \grip/id}, choosing an inversion #{i < j} with #{\pi(i) > \pi(j)}
+  breaks equality at entry #{(i, j)}, breaking equivariance of the attention
+  weights and (for non-trivial value-output projection) of the layer.
+  Similarly, adding fixed positional encodings satisfies
+  #{P_{\pi}(X + R) = P_{\pi} X + R} if and only if #{P_{\pi} R = R}. Thus
+  unfolding locates the exact failed discharge of \ref{grip-00BL} (3).}
+}

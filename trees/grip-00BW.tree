@@ -1,0 +1,173 @@
+\import{grip-macros}
+\import{grip-0002}
+\meta{agent-authored}{true}
+\tag{math}
+\tag{grip}
+\taxon{Proposition}
+\title{Depth in the Transformer: pre-layer-normalization keeps the highway, post-layer-normalization does not}
+\date{2026-12-06}
+
+\p{\strong{Setting:} Smooth band on #{X \in \mathbb{R}^{n \times d}} with
+opaque #{C^1} sublayer boxes #{M_h} (multi-head attention), #{F} (feed-forward
+block), and #{\nu_{\varepsilon, 1}, \nu_{\varepsilon, 2}} (layer normalization
+with #{\varepsilon > 0}, \ref{grip-00BV}), coupled to a #{C^1} terminal loss
+#{\ell : \mathbb{R}^{n \times d} \to \mathbb{R}}. Starting from the
+post-layer-normalization encoder layer #{T} of \ref{grip-00B9}, moving
+#{\nu_{\varepsilon, 1}} and #{\nu_{\varepsilon, 2}} inside the two residual
+branches defines the \newvocab{pre-layer-normalization} layer
+#{\widetilde{T}} (\citet{Figure 1(b)}{xiong2020layer}):}
+
+##{
+  \widetilde{H} := X + M_h\bigl(\nu_{\varepsilon, 1}(X)\bigr),
+  \qquad
+  \widetilde{T}(X) := \widetilde{H} + F\bigl(\nu_{\varepsilon, 2}(\widetilde{H})\bigr).
+}
+
+\p{\strong{Pre-layer-normalization assembly (resemblance to
+\citet{Figure 1(b)}{xiong2020layer}).} Built directly from Circuits objects,
+#{\widetilde{T}} keeps both skip wires completely outside #{\nu_{\varepsilon, 1}}
+and #{\nu_{\varepsilon, 2}}, matching \citet{Figure 1(b)}{xiong2020layer} up to
+the D1 top-to-bottom flip and capped multiplier stubs:}
+
+\grip/fig{
+  \let\w/s1{\grip/wire/span{\grip/even{w1s1}{}}{1.4}{4.6}}
+  \let\w/s2{\grip/wire/span{\grip/even{w1s2}{}}{5.9}{9.1}}
+  \let\w/x{\grip/wire/bot{\grip/even{w1x}{X}}{Y}}
+  \let\w/e1{\grip/closed{\grip/wire/span{\grip/even{w1e1}{}}{2.1}{}}{2.65}}
+  \let\w/e2{\grip/closed{\grip/wire/span{\grip/even{w1e2}{}}{3.4}{}}{3.95}}
+  \let\w/e3{\grip/closed{\grip/wire/span{\grip/even{w1e3}{}}{4.6}{}}{5.15}}
+  \let\w/e4{\grip/closed{\grip/wire/span{\grip/even{w1e4}{}}{6.6}{}}{7.15}}
+  \let\w/e5{\grip/closed{\grip/wire/span{\grip/even{w1e5}{}}{7.9}{}}{8.45}}
+  \let\w/z{\grip/wire/span{\grip/wire/bot{\grip/even{w1z}{}}{Y^*}}{9.1}{}}
+  \let\s/c1{\grip/copy{w1c1}{w1x}{w1s1}{0.9}{split}}
+  \let\b/n1{\grip/mapbox{w1n1}{w1x}{w1e1}{2.1}{\nu_{\varepsilon,1}}}
+  \let\b/m{\grip/mapbox{w1m}{w1x}{w1e2}{3.4}{M_h}}
+  \let\b/a1{\grip/mapbox{w1a1}{w1s1}{w1e3}{4.6}{+}}
+  \let\s/c2{\grip/copy{w1c2}{w1x}{w1s2}{5.5}{split}}
+  \let\b/n2{\grip/mapbox{w1n2}{w1x}{w1e4}{6.6}{\nu_{\varepsilon,2}}}
+  \let\b/f{\grip/mapbox{w1f}{w1x}{w1e5}{7.9}{F}}
+  \let\b/a2{\grip/mapbox{w1a2}{w1s2}{w1z}{9.1}{+}}
+  \let\g/t{\grip/group{w1gt}{w1c1,w1n1,w1m,w1a1,w1c2,w1n2,w1f,w1a2,w1e1,w1e2,w1e3,w1e4,w1e5}{$\widetilde{T}$}{}}
+  \let\fr/0{\grip/frame/wide{9.8}{0.56}{\w/s1#draw\w/s2#draw\w/x#draw\w/e1#draw\w/e2#draw\w/e3#draw\w/e4#draw\w/e5#draw\w/z#draw\s/c1#draw\b/n1#draw\b/m#draw\b/a1#draw\s/c2#draw\b/n2#draw\b/f#draw\b/a2#draw\g/t#draw}}
+  \let\u/x{\grip/wire/bot{\grip/even{w2x}{X}}{Y}}
+  \let\u/z{\grip/wire/span{\grip/wire/bot{\grip/even{w2z}{}}{Y^*}}{4.8}{}}
+  \let\b/t{\grip/mapbox{w2t}{w2x}{w2z}{4.8}{\widetilde{T}}}
+  \let\st/1{\grip/rewrite{\fr/0}{fold}{1}{w1c1,w1n1,w1m,w1a1,w1c2,w1n2,w1f,w1a2,w1e1,w1e2,w1e3,w1e4,w1e5}{\u/x#draw\u/z#draw\b/t#draw}}
+  \let\sp/1{\grip/step/prod{\st/1}{1}}
+  \sp/1#draw
+}
+
+\p{Closing one layer against a downstream #{C^1} potential #{\ell(Y)} (fixing
+#{\eta_Y := \nabla \ell(Y^*)}) by rules S, M, and E (\ref{grip-00B2},
+\ref{grip-00BK}) separates the two placements:}
+
+\ol{
+  \li{\strong{Pre-layer-normalization preserves the additive highway.} For
+  #{\widetilde{T}}, with #{U_1 := \nu_{\varepsilon, 1}(X)} and
+  #{U_2 := \nu_{\varepsilon, 2}(\widetilde{H})}, the backward multipliers
+  satisfy}
+  ##{
+    \begin{aligned}
+      \eta_{\widetilde{H}}
+      &= \Bigl(\grip/id_X + \bigl(D_{\widetilde{H}} \nu_{\varepsilon, 2}\bigr)^{\dagger} \bigl(D_{U_2} F\bigr)^{\dagger}\Bigr) \eta_Y, \\
+      \eta_X
+      &= \Bigl(\grip/id_X + \bigl(D_X \nu_{\varepsilon, 1}\bigr)^{\dagger} \bigl(D_{U_1} M_h\bigr)^{\dagger}\Bigr) \eta_{\widetilde{H}}.
+    \end{aligned}
+  }
+  \p{Across #{N} stacked pre-layer-normalization layers, every sublayer is a
+  residual block of \ref{grip-00BS} with untouched identity highway
+  #{\grip/id_X}. Scaling the sublayer branches by #{h = T / N} therefore places
+  the pre-layer-normalization stack directly under the Euler-limit proposition
+  (\ref{grip-00BN}, \ref{grip-00BU}) whenever the unfolded sublayers satisfy
+  the uniform regularity bounds.}
+
+  \li{\strong{Post-layer-normalization multiplies the highway by
+  #{(D \nu_{\varepsilon})^{\dagger}} at every sublayer.} For #{T} of
+  \ref{grip-00B9}, with #{Z_1 := X + M_h(X)}, #{H := \nu_{\varepsilon, 1}(Z_1)},
+  and #{Z_2 := H + F(H)}, the backward multipliers satisfy}
+  ##{
+    \begin{aligned}
+      \eta_H
+      &= \bigl(\grip/id_X + D_H F\bigr)^{\dagger} \bigl(D_{Z_2} \nu_{\varepsilon, 2}\bigr)^{\dagger} \eta_Y, \\
+      \eta_X
+      &= \bigl(\grip/id_X + D_X M_h\bigr)^{\dagger} \bigl(D_{Z_1} \nu_{\varepsilon, 1}\bigr)^{\dagger} \eta_H.
+    \end{aligned}
+  }
+  \p{Because #{\nu_{\varepsilon}} sits directly on the residual stream, the
+  product across #{N} layers inserts #{2 N} factors of
+  #{(D \nu_{\varepsilon})^{\dagger}} (whose row-wise Jacobian projects out
+  constant-shift and radial directions up to #{\varepsilon}) into the highway.
+  Consequently, the identity highway does not survive intact and the explicit
+  Euler-limit reading of \ref{grip-00BN} does not apply to post-layer-normalization.}
+}
+
+\p{\strong{Top-level readout chain (one post-layer-normalization sublayer).}
+Writing #{Z := X + B(X)} and #{\eta_Z^* := (D_Z \nu_{\varepsilon})^{\dagger} \eta_Y},
+reading one post-layer-normalization sublayer #{\nu_{\varepsilon} \circ (\grip/id_X + B)}
+on #{X} by rule S (closing #{\nu_{\varepsilon}} against #{\ell}, fixing
+#{\eta_Z^*}), rule M (collapsing copy + #{B} + #{+}), and rule E explicitly
+exhibits the extra factor #{(D_Z \nu_{\varepsilon})^{\dagger}} absent from the
+pre-layer-normalization chain of \ref{grip-00BS}:}
+
+\grip/fig{
+  \let\w/l{\grip/closed{\grip/wire/span{\grip/even{p1l}{}}{0.8}{}}{1.7}}
+  \let\w/s{\grip/wire/span{\grip/even{p1s}{}}{2.3}{4.3}}
+  \let\w/x{\grip/closed{\grip/even{p1x}{X}}{7.0}}
+  \let\w/e1{\grip/closed{\grip/wire/span{\grip/even{p1e1}{}}{2.9}{}}{3.4}}
+  \let\w/e2{\grip/closed{\grip/wire/span{\grip/even{p1e2}{}}{4.3}{}}{4.85}}
+  \let\w/e3{\grip/closed{\grip/wire/span{\grip/even{p1e3}{}}{5.4}{}}{5.95}}
+  \let\b/id1{\grip/mapbox{p1id}{p1l}{p1x}{0.8}{\grip/id_X}}
+  \let\s/cp1{\grip/copy{p1cp}{p1x}{p1s}{1.8}{split}}
+  \let\b/b1{\grip/mapbox{p1b}{p1x}{p1e1}{2.9}{B}}
+  \let\b/a1{\grip/mapbox{p1a}{p1s}{p1e2}{4.3}{+}}
+  \let\b/n1{\grip/mapbox{p1n}{p1x}{p1e3}{5.4}{\nu_{\varepsilon}}}
+  \let\b/el1{\grip/actionbox{p1el}{p1x}{p1x}{6.4}{\ell}}
+  \let\fr/0{\grip/frame/wide{7.1}{0.74}{\w/l#draw\w/s#draw\w/x#draw\w/e1#draw\w/e2#draw\w/e3#draw\b/id1#draw\s/cp1#draw\b/b1#draw\b/a1#draw\b/n1#draw\b/el1#draw}}
+  \let\u/l{\grip/closed{\grip/wire/span{\grip/even{p2l}{}}{0.8}{}}{1.7}}
+  \let\u/s{\grip/wire/span{\grip/even{p2s}{}}{2.3}{4.3}}
+  \let\u/x{\grip/closed{\grip/even{p2x}{X}}{6.1}}
+  \let\u/e1{\grip/closed{\grip/wire/span{\grip/even{p2e1}{}}{2.9}{}}{3.4}}
+  \let\u/e2{\grip/closed/lbl{\grip/wire/span{\grip/even{p2e2}{}}{4.3}{}}{5.0}{\eta_Z^*}}
+  \let\b/id2{\grip/mapbox{p2id}{p2l}{p2x}{0.8}{\grip/id_X}}
+  \let\s/cp2{\grip/copy{p2cp}{p2x}{p2s}{1.8}{split}}
+  \let\b/b2{\grip/mapbox{p2b}{p2x}{p2e1}{2.9}{B}}
+  \let\b/a2{\grip/mapbox{p2a}{p2s}{p2e2}{4.3}{+}}
+  \let\b/el2{\grip/actionbox{p2el}{p2x}{p2x}{5.5}{\ell\circ\nu_{\varepsilon}}}
+  \let\st/1{\grip/rewrite{\fr/0}{S}{1}{p1n,p1e3,p1el,p1x}{\u/l#draw\u/s#draw\u/x#draw\u/e1#draw\u/e2#draw\b/id2#draw\s/cp2#draw\b/b2#draw\b/a2#draw\b/el2#draw}}
+  \let\v/l{\grip/closed{\grip/wire/span{\grip/even{p3l}{}}{0.8}{}}{1.7}}
+  \let\v/x{\grip/closed{\grip/even{p3x}{X}}{5.4}}
+  \let\v/e{\grip/closed/lbl{\grip/wire/span{\grip/even{p3e}{}}{2.3}{}}{3.1}{\eta_Z^*}}
+  \let\b/id3{\grip/mapbox{p3id}{p3l}{p3x}{0.8}{\grip/id_X}}
+  \let\b/sum{\grip/mapbox{p3sum}{p3x}{p3e}{2.3}{\grip/id_X+B}}
+  \let\b/el3{\grip/actionbox{p3el}{p3x}{p3x}{4.5}{\ell\circ\nu_{\varepsilon}}}
+  \let\st/2{\grip/rewrite{\st/1#target}{M}{1}{p2cp,p2b,p2e1,p2a}{\v/l#draw\v/x#draw\v/e#draw\b/id3#draw\b/sum#draw\b/el3#draw}}
+  \let\z/l{\grip/closed/lbl{\grip/wire/span{\grip/even{p4l}{}}{2.0}{}}{3.1}{\lambda^*=(\grip/id_X+DB)^{\dagger}\eta_Z^*}}
+  \let\z/x{\grip/wire/span{\grip/even{p4x}{X}}{}{2.0}}
+  \let\b/fin{\grip/actionbox{p4a}{p4l}{p4x}{2.0}{A^*}}
+  \let\st/3{\grip/rewrite{\st/2#target}{E}{1}{p3id,p3l,p3sum,p3e,p3el,p3x}{\z/l#draw\z/x#draw\b/fin#draw}}
+  \let\ch/d{\grip/chain3/prod{\st/1}{\st/2}{\st/3}{1}}
+  \ch/d#draw
+}
+
+\proof{
+  \p{For (1), each sublayer of #{\widetilde{T}} has the exact residual-block
+  form #{x \mapsto x + G(x)} of \ref{grip-00BS}, with
+  #{G_2 = F \circ \nu_{\varepsilon, 2}} and
+  #{G_1 = M_h \circ \nu_{\varepsilon, 1}}. Applying \ref{grip-00BS} to the two
+  stacked blocks and expanding #{(D G_2)^{\dagger} = (D \nu_{\varepsilon, 2})^{\dagger} (D F)^{\dagger}}
+  and #{(D G_1)^{\dagger} = (D \nu_{\varepsilon, 1})^{\dagger} (D M_h)^{\dagger}}
+  by rule M (\ref{grip-00B2} (2)) yields the two stated pre-layer-normalization
+  recurrences, and iterating across #{N} layers gives a product of #{2 N}
+  factors of the form #{\grip/id_X + (\cdots)}.}
+
+  \p{For (2), closing #{\nu_{\varepsilon, 2}} against #{\ell} by rule S
+  replaces #{\ell} by #{\ell \circ \nu_{\varepsilon, 2}} with multiplier
+  #{\eta_{Z_2} = (D_{Z_2} \nu_{\varepsilon, 2})^{\dagger} \eta_Y}. Applying
+  copy and add duality (rule M, \ref{grip-00B2} (3)) and rule E
+  (\ref{grip-00BK}) to the residual addition #{Z_2 = H + F(H)} gives
+  #{\eta_H = (\grip/id_X + D_H F)^{\dagger} (D_{Z_2} \nu_{\varepsilon, 2})^{\dagger} \eta_Y}.
+  Repeating the exact same two steps on #{H = \nu_{\varepsilon, 1}(X + M_h(X))}
+  yields #{\eta_X = (\grip/id_X + D_X M_h)^{\dagger} (D_{Z_1} \nu_{\varepsilon, 1})^{\dagger} \eta_H},
+  multiplying the stream gradient by #{(D \nu_{\varepsilon})^{\dagger}} at
+  every sublayer.}
+}
