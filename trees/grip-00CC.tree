@@ -1,0 +1,48 @@
+\import{grip-macros}
+\import{grip-0002}
+\meta{agent-authored}{true}
+\tag{math}
+\tag{grip}
+\taxon{Example}
+\title{Building the forward noise chain}
+\date{2026-12-06}
+
+\p{Composing the #{T} normalized one-step forward [Gaussian Markov kernels](grip-0093)
+#{q_1, \dots, q_T} of [denoising diffusion probabilistic models](grip-00CB)
+along the latent state wire #{x_0 \to x_1 \to \dots \to x_T} and folding the
+chain by rule Def (\ref{grip-00BH}, \ref{grip-00BL}) produces the forward noise
+chain box #{Q_{1:T} : x_0 \to x_T}:}
+
+\grip/fig{
+  \let\w/x{\grip/wire/bot{\grip/even{f1x}{x_0}}{x_T}}
+  \let\b/q1{\grip/kernbox{f1q1}{f1x}{f1x}{1.2}{q(x_1\mid x_0)}}
+  \let\b/q2{\grip/kernbox{f1q2}{f1x}{f1x}{2.6}{q(x_2\mid x_1)}}
+  \let\b/qt{\grip/kernbox{f1qt}{f1x}{f1x}{4.0}{q(x_T\mid x_{T-1})}}
+  \let\g/c{\grip/group{f1gc}{f1q1,f1q2,f1qt}{$Q_{1:T}$}{T\times}}
+  \let\fr/0{\grip/frame/wide{5.4}{1.15}{\w/x#draw\b/q1#draw\b/q2#draw\b/qt#draw\g/c#draw}}
+  \let\u/x{\grip/wire/bot{\grip/even{f2x}{x_0}}{x_T}}
+  \let\b/qc{\grip/kernbox{f2qc}{f2x}{f2x}{2.6}{Q_{1:T}}}
+  \let\st/f{\grip/rewrite{\fr/0}{fold}{1}{f1q1,f1q2,f1qt}{\u/x#draw\b/qc#draw}}
+  \let\sp/f{\grip/step/prod{\st/f}{1}}
+  \sp/f#draw
+}
+
+\p{Because every step #{q_t(x_t \mid x_{t-1})} is a normalized Gaussian Markov
+kernel in the quadratic band (interface IP6, \ref{grip-005P}), closing
+intermediate wires #{x_1, \dots, x_{T-1}} integrates them out with running
+scalar #{1} (proved in \ref{grip-00BB}).}
+
+\p{\strong{Resemblance check against \citet{Figure 2}{ho2020denoising}.}
+Ho et al. Fig. 2 draws the forward Markov chain #{x_0 \to x_1 \to \dots \to x_T}
+horizontally with dashed forward arrows #{q(x_t \mid x_{t-1})}. Rotating to
+Design choice D1's top-to-bottom convention matches the forward branch feature
+for feature:}
+
+\table{
+  \thead{\tr{\th{Reference feature (\citet{Figure 2}{ho2020denoising})}\th{Status}\th{Notes}}}
+  \tbody{
+    \tr{\td{Sequential latent states #{x_0, x_1, \dots, x_T}}\td{Matched up to convention}\td{Drawn top to bottom per Design choice D1 (90-degree rotation from horizontal).}}
+    \tr{\td{One-step forward Gaussian transitions #{q(x_t \mid x_{t-1})}}\td{Exact match}\td{Rendered as normalized quadratic-band kernel boxes #{q_1, \dots, q_T} inside #{T\times} group #{Q_{1:T}}.}}
+    \tr{\td{Reverse transitions #{p_{\theta}(x_{t-1} \mid x_t)}}\td{Separated into \ref{grip-00CE}}\td{Kept in its own reverse-chain build-up so forward closing (\ref{grip-00BB}) and reverse sampling (\ref{grip-00CE}) each stay single-direction.}}
+  }
+}

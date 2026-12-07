@@ -1,0 +1,66 @@
+\import{grip-macros}
+\import{grip-0002}
+\meta{agent-authored}{true}
+\tag{math}
+\tag{grip}
+\taxon{Example}
+\title{Reverse disintegration of the noise chain}
+\date{2026-12-06}
+
+\p{For #{t \ge 2}, \ref{grip-00BB} (2) disintegrates the two-step joint
+Gaussian #{q(x_{t-1}, x_t \mid x_0)} by rule C6 (\ref{grip-004L} (1)) inside
+the quadratic band of Circuits (interface IP6, \ref{grip-005P}). Copying
+#{x_{t-1}} on the left-hand side exposes the joint distribution of
+#{(x_t, x_{t-1})} given #{x_0}; rule C6 factors it into the collapsed marginal
+#{q(x_t \mid x_0)} and the exact Gaussian reverse posterior
+#{q(x_{t-1} \mid x_t, x_0)} with running scalar #{1} (both sides consist of
+normalized Gaussian Markov kernels via IP6, so the normalization constant
+#{c_C} cancels):}
+
+\grip/fig{
+  \let\w/x{\grip/wire/bot{\grip/even{d1x}{x_0}}{x_t}}
+  \let\w/s{\grip/wire/span{\grip/wire/bot{\grip/even{d1s}{}}{x_{t-1}}}{2.6}{}}
+  \let\b/q1{\grip/kernbox{d1q1}{d1x}{d1x}{1.2}{q(x_{t-1}\mid x_0)}}
+  \let\s/cp{\grip/copy{d1cp}{d1x}{d1s}{2.1}{split}}
+  \let\b/q2{\grip/kernbox{d1q2}{d1x}{d1x}{3.3}{q(x_t\mid x_{t-1})}}
+  \let\fr/0{\grip/frame/wide{4.6}{0.95}{\w/x#draw\w/s#draw\b/q1#draw\s/cp#draw\b/q2#draw}}
+  \let\u/x{\grip/wire/bot{\grip/even{d2x}{x_0}}{x_t}}
+  \let\u/t{\grip/wire/span{\grip/even{d2t}{}}{3.0}{3.6}}
+  \let\u/out{\grip/wire/span{\grip/wire/bot{\grip/even{d2out}{}}{x_{t-1}}}{3.6}{}}
+  \let\u/x2{\grip/wire/span{\grip/even{d2x2}{}}{1.3}{3.6}}
+  \let\s/c0{\grip/copy{d2c0}{d2x}{d2x2}{0.8}{split}}
+  \let\b/qt{\grip/kernbox{d2qt}{d2x}{d2x}{1.8}{q(x_t\mid x_0)}}
+  \let\s/ct{\grip/copy{d2ct}{d2x}{d2t}{2.5}{split}}
+  \let\b/qr{\grip/kernbox{d2qr}{d2t}{d2x2}{3.6}{q(x_{t-1}\mid x_t, x_0)}}
+  \let\st/d{\grip/rewrite{\fr/0}{C6}{1}{d1q1,d1cp,d1q2}{\u/x#draw\u/t#draw\u/out#draw\u/x2#draw\s/c0#draw\b/qt#draw\s/ct#draw\b/qr#draw}}
+  \let\sp/d{\grip/step/prod{\st/d}{1}}
+  \sp/d#draw
+}
+
+\p{\strong{Tractable conditional versus true reverse marginal.} Conditioned on
+the clean datum #{x_0}, the reverse kernel #{q(x_{t-1} \mid x_t, x_0)} is
+explicitly Gaussian for every #{t \ge 2}. By contrast, the unconditional
+reverse marginal}
+
+##{
+  q(x_{t-1} \mid x_t)
+  = \int q(x_{t-1} \mid x_t, x_0)\, q(dx_0 \mid x_t)
+}
+
+\p{integrates over the data posterior #{q(dx_0 \mid x_t)} and is non-Gaussian
+whenever the data law #{q_0} is non-Gaussian. The learned reverse kernel
+#{p_{\theta}(x_{t-1} \mid x_t)} (\ref{grip-00CE}) therefore approximates
+#{q(x_{t-1} \mid x_t)} rather than inverting #{q_t} exactly.}
+
+\p{\strong{Boundary conditions (degenerate #{t = 1} and IP6 non-functoriality).}
+Two boundaries restrict rule C6 here. First, at #{t = 1}, the conditional
+#{q(x_0 \mid x_1, x_0) = \delta_{x_0}} is a degenerate point mass with infinite
+precision and lies outside C6 (\ref{grip-00BB}). Second, \ref{grip-005P}
+establishes both halves of the IP6 boundary: its Part (1) embeds only the
+nondegenerate Gaussian Markov category faithfully into real Circuits (so an
+arbitrary non-Gaussian data law #{q_0} never enters IP6), and its Part (2)
+proves that disintegration #{Q \mapsto \kappa_{Y \mid X}} in the reverse
+direction is not functorial on general Circuits precision boxes (composition
+fails whenever #{M_2 S_2 \neq 0}; it commutes with composition here
+specifically because each forward kernel #{q_t} lies in the image of IP6 and
+has vanishing input Schur complement #{S_X = 0}).}

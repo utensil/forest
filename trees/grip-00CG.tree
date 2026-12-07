@@ -1,0 +1,111 @@
+\import{grip-macros}
+\import{grip-0002}
+\meta{agent-authored}{true}
+\tag{math}
+\tag{grip}
+\taxon{Example}
+\title{Tweedie's formula: exact for a Gaussian data law, an integral counterpart of the readout in general}
+\date{2026-12-06}
+
+\p{Zooming into the marginal score #{\nabla_x \log p_t(x)} of
+[denoising diffusion probabilistic models](grip-00CB) exposes the exact
+separation between Gaussian integration inside Grip and general non-Gaussian
+marginalization.}
+
+\p{\strong{1. Gaussian data law: Tweedie's formula exactly by rules Def, C2,
+and E.} Suppose the data prior is Gaussian,
+#{X_0 \sim \mathcal{N}(\mu_0, \sigma_0^2 I_d)}, and write
+#{a := \sqrt{\bar{\alpha}_t}} and #{s_t^2 := 1 - \bar{\alpha}_t > 0}. Working
+in centered coordinates #{(x_0 - \mu_0,\, x - a\mu_0)} (which leaves
+#{\nabla_x \log p_t(x)} unchanged), rule Def (\ref{grip-00BL}) unfolds the
+negative log-densities #{-\log p_0} and #{-\log q_t} (\ref{grip-00BB}) into
+centered quadratic precision boxes #{Q_0} and #{Q_t}. Gaussian integration
+(rule C2, \ref{grip-004E} (2)) then closes #{x_0} with Gaussian integral
+factor}
+
+##{
+  c_C := (2\pi)^{d / 2}\bigl(\sigma_0^{-2} + a^2 s_t^{-2}\bigr)^{-d / 2}
+}
+
+\p{into the marginal precision box #{Q_m} of #{X_t} (with variance
+#{(a^2 \sigma_0^2 + s_t^2) I_d} and quadratic action
+#{A^*(x) = -\log p_t(x) + \text{const}}). Rule E (\ref{grip-00BK}) then reads
+out #{\lambda_x^* = \partial_x A^*(x) = -\nabla_x \log p_t(x)}, yielding
+Tweedie's formula exactly:}
+
+##{
+  \begin{aligned}
+    \nabla_x \log p_t(x)
+    &= -\frac{x - a \mu_0}{a^2 \sigma_0^2 + s_t^2}
+     = \frac{a\, \hat{x}_0(x) - x}{s_t^2}, \\
+    \hat{x}_0(x)
+    &:= \mathbb{E}[X_0 \mid X_t = x]
+     = \frac{\sigma_0^{-2} \mu_0 + a s_t^{-2} x}{\sigma_0^{-2} + a^2 s_t^{-2}}.
+  \end{aligned}
+}
+
+\grip/fig{
+  \let\w/x0{\grip/wire/span{\grip/even{t0x0}{}}{1.9}{3.6}}
+  \let\w/x{\grip/closed{\grip/even{t0x}{x}}{4.3}}
+  \let\w/l{\grip/closed{\grip/wire/span{\grip/even{t0l}{}}{0.8}{}}{1.45}}
+  \let\b/id0{\grip/mapbox{t0id}{t0x}{t0l}{0.8}{\grip/id_x}}
+  \let\b/k0{\grip/actionbox{t0k0}{t0x0}{t0x0}{1.9}{-\log p_0}}
+  \let\b/kt{\grip/actionbox{t0kt}{t0x0}{t0x}{3.6}{-\log q_t}}
+  \let\fr/0{\grip/frame/wide{4.9}{0.84}{\w/x0#draw\w/x#draw\w/l#draw\b/id0#draw\b/k0#draw\b/kt#draw}}
+  \let\u/x0{\grip/wire/span{\grip/even{t1x0}{}}{1.9}{3.6}}
+  \let\u/x{\grip/closed{\grip/even{t1x}{x}}{4.3}}
+  \let\u/l{\grip/closed{\grip/wire/span{\grip/even{t1l}{}}{0.8}{}}{1.45}}
+  \let\b/id{\grip/mapbox{t1id}{t1x}{t1l}{0.8}{\grip/id_x}}
+  \let\b/p0{\grip/precbox{t1p0}{t1x0}{t1x0}{1.9}{Q_0}}
+  \let\b/pt{\grip/precbox{t1pt}{t1x0}{t1x}{3.6}{Q_t}}
+  \let\g/q{\grip/group{t1gq}{t1p0,t1pt}{}{}}
+  \let\st/1{\grip/rewrite{\fr/0}{unfold}{1}{t0k0,t0kt}{\u/x0#draw\u/x#draw\u/l#draw\b/id#draw\b/p0#draw\b/pt#draw\g/q#draw}}
+  \let\v/x{\grip/closed{\grip/even{t2x}{x}}{3.9}}
+  \let\v/l{\grip/closed{\grip/wire/span{\grip/even{t2l}{}}{0.8}{}}{1.45}}
+  \let\b/id2{\grip/mapbox{t2id}{t2x}{t2l}{0.8}{\grip/id_x}}
+  \let\b/qm{\grip/precbox{t2qm}{t2x}{t2x}{3.0}{Q_m}}
+  \let\st/2{\grip/rewrite{\st/1#target}{C2}{c_C}{t1p0,t1pt}{\v/x#draw\v/l#draw\b/id2#draw\b/qm#draw}}
+  \let\z/x{\grip/wire/span{\grip/even{t3x}{x}}{}{2.3}}
+  \let\z/l{\grip/closed/lbl{\grip/wire/span{\grip/even{t3l}{}}{2.3}{}}{3.5}{\lambda_x^* = -\nabla_x \log p_t(x)}}
+  \let\b/qm2{\grip/precbox{t3qm}{t3x}{t3l}{2.3}{Q_m}}
+  \let\st/3{\grip/rewrite{\st/2#target}{E}{1}{t2id,t2l,t2qm,t2x}{\z/x#draw\z/l#draw\b/qm2#draw}}
+  \let\ch/t{\grip/chain3/prod{\st/1}{\st/2}{\st/3}{c_C}}
+  \ch/t#draw
+}
+
+\p{\strong{2. General data law: log-integral posterior mean versus stationary
+readout.} For a general data law #{q_0}, the marginal density
+#{p_t(x) = \int q(x \mid x_0)\, q_0(dx_0) > 0} is smooth everywhere. Setting
+#{r := \|x - a x_0\| / s_t} and using #{r e^{-r^2 / 2} \le e^{-1 / 2}} gives
+the uniform gradient bound}
+
+##{
+  \|\nabla_x q(x \mid x_0)\|
+  = \frac{r}{s_t}\, q(x \mid x_0)
+  \le \frac{e^{-1 / 2}}{s_t (2\pi s_t^2)^{d / 2}}
+}
+
+\p{on #{\mathbb{R}^d \times \mathbb{R}^d}. Dominated convergence differentiates
+under the integral to give Tweedie's formula (\citek{efron2011tweedie}):}
+
+##{
+  \nabla_x \log p_t(x)
+  = \int \nabla_x \log q(x \mid x_0)\,\frac{q(x \mid x_0)\, q_0(dx_0)}{p_t(x)}
+  = \frac{a\,\mathbb{E}[X_0 \mid X_t = x] - x}{s_t^2}.
+}
+
+\p{Because #{x_0} is integrated against #{q_0(dx_0)} rather than closed at a
+stationary point, this is the log-integral counterpart of rule E and \em{not} a
+rule E rewrite. On a symmetric two-point law
+#{q_0 = \frac{1}{2}\delta_{+1} + \frac{1}{2}\delta_{-1}} in #{d = 1}, the
+exact posterior mean #{\mathbb{E}[X_0 \mid X_t = x] = \tanh(a x / s_t^2)}
+differs from the stationary (maximum-a-posteriori) value
+#{x_0^* = \operatorname{sgn}(x)} (#{x \neq 0}) that stationary closing selects:}
+
+\table{
+  \thead{\tr{\th{Operation on closed #{X_0} (two-point law #{\frac{1}{2}\delta_{+1} + \frac{1}{2}\delta_{-1}})}\th{Resulting field at #{x \neq 0}}\th{Relation to rule E}}}
+  \tbody{
+    \tr{\td{Exact log-integral Tweedie readout #{\nabla_x \log \int q(x \mid x_0)\, q_0(dx_0)}}\td{#{\frac{-x + a \tanh(a x / s_t^2)}{s_t^2}}}\td{Differs from rule E (posterior mean over both modes).}}
+    \tr{\td{Stationary closing on the joint exponent (rule S + rule E)}\td{#{\frac{-x + a \operatorname{sgn}(x)}{s_t^2}}}\td{Selects one mode #{x_0^* = \operatorname{sgn}(x)}; agrees only in the vanishing-noise limit #{s_t \to 0}.}}
+  }
+}

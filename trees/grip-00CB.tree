@@ -1,0 +1,72 @@
+\import{grip-macros}
+\import{grip-0002}
+\meta{agent-authored}{true}
+\tag{math}
+\tag{grip}
+\taxon{Definition}
+\title{Denoising diffusion probabilistic models: definitions and correspondence}
+\date{2026-12-06}
+
+\p{Fix a data probability law #{q_0} on Euclidean #{\mathbb{R}^d} with finite
+second moment #{m_2 := \mathbb{E}_{q_0}[\|X_0\|^2] < \infty} and a
+\newvocab{noise schedule} #{\beta_1, \dots, \beta_T \in (0, 1)}. Set
+#{\alpha_t := 1 - \beta_t} and #{\bar{\alpha}_t := \prod_{s=1}^t \alpha_s} for
+#{1 \le t \le T}. A \newvocab{denoising diffusion probabilistic model} (DDPM,
+\citet{Section 2}{ho2020denoising}) pairs a fixed \newvocab{forward kernel}
+#{q(x_t \mid x_{t-1})} with a parameterized \newvocab{reverse kernel}
+#{p_{\theta}(x_{t-1} \mid x_t)}:}
+
+##{
+  \begin{aligned}
+    q(x_t \mid x_{t-1})
+    &:= \mathcal{N}\bigl(\sqrt{\alpha_t}\, x_{t-1},\; \beta_t I_d\bigr), \\
+    p_{\theta}(x_{t-1} \mid x_t)
+    &:= \mathcal{N}\bigl(\mu_{\theta}(x_t, t),\; \sigma_t^2 I_d\bigr),
+  \end{aligned}
+}
+
+\p{where #{\sigma_t > 0} is a fixed reverse variance and
+#{\mu_{\theta}(x_t, t)} is formed from an opaque smooth denoiser network
+#{\varepsilon_{\theta}(x_t, t)} (or equivalently a score network
+#{s_{\theta}(x_t, t) := -\varepsilon_{\theta}(x_t, t) / \sqrt{1 - \bar{\alpha}_t}}).
+Let #{p_t(x) := \int q(x \mid x_0)\, q_0(dx_0)} denote the marginal law (and
+smooth density) of #{X_t} at step #{t \ge 1}; its \newvocab{score} is the
+gradient #{\nabla_x \log p_t(x)}. In Grip's quadratic band of Circuits
+(\vocabk{Gaussian Markov kernels}{grip-0093}, interface IP6 in \ref{grip-005P}),
+each forward step #{q_t} is a normalized Gaussian kernel box on
+#{\mathbb{R}^d}:}
+
+\grip/fig{
+  \let\w/x{\grip/wire/bot{\grip/even{k1x}{x_{t-1}}}{x_t}}
+  \let\b/q{\grip/kernbox{k1q}{k1x}{k1x}{1.6}{q_t}}
+  \let\fr/0{\grip/frame/wide{3.2}{1.0}{\w/x#draw\b/q#draw}}
+  \fr/0#draw
+}
+
+\p{\strong{Forward mixing bound (following \citet{Section 2}{ho2020denoising}).}
+Writing the #{t}-step forward sample as
+#{X_t = \sqrt{\bar{\alpha}_t}\, X_0 + \sqrt{1 - \bar{\alpha}_t}\, \varepsilon}
+with #{\varepsilon \sim \mathcal{N}(0, I_d)} independent of #{X_0}, the
+coupling #{(X_t, \varepsilon)} uses #{\mathbb{E}[\langle X_0, \varepsilon \rangle] = 0}
+and #{\mathbb{E}[\|\varepsilon\|^2] = d} to bound the squared Wasserstein-#{2}
+distance of the marginal law #{p_t} from #{\mathcal{N}(0, I_d)}:}
+
+##{
+  W_2^2\bigl(p_t,\, \mathcal{N}(0, I_d)\bigr)
+  \le \mathbb{E}\bigl[\|X_t - \varepsilon\|^2\bigr]
+  = \bar{\alpha}_t\, m_2 + d\bigl(1 - \sqrt{1 - \bar{\alpha}_t}\bigr)^2
+  \xrightarrow{\;\bar{\alpha}_t \to 0\;} 0.
+}
+
+\p{The following correspondence table maps the components of
+\citek{ho2020denoising} to Chapter 6's quadratic band and records practical
+research impact:}
+
+\table{
+  \thead{\tr{\th{Literature (\citek{ho2020denoising})}\th{Physics counterpart}\th{Grip rendering}\th{Agrees}\th{Differs, practical impact, and route forward}}}
+  \tbody{
+    \tr{\td{Forward Gaussian transition #{q(x_t \mid x_{t-1})}}\td{Discrete Ornstein-Uhlenbeck propagator and [Gaussian kernel boxes](grip-0093) (\ref{grip-004D})}\td{Normalized quadratic-band kernel box #{q_t} via IP6 (\ref{grip-005P})}\td{Exact composition (C2, C4), exact posterior disintegration for #{t \ge 2} (C6), and running scalar #{1}}\td{At #{t = 1}, #{q(x_0 \mid x_1, x_0) = \delta_{x_0}} is degenerate and outside C6; non-Gaussian data laws #{q_0} lie outside IP6 (\ref{grip-005P}; route: Channels in \ref{grip-006U}).}}
+    \tr{\td{Reverse kernel #{p_{\theta}(x_{t-1} \mid x_t)} and denoiser #{\varepsilon_{\theta}(x_t, t)}}\td{Time-reversed diffusive step driven by an external control field}\td{Opaque smooth map box #{\varepsilon_{\theta}} feeding a Gaussian reverse kernel #{p_{\theta, t}} (\ref{grip-00CE})}\td{Exact reverse-chain folding and exact parameter gradients of per-sample losses (rules S and E)}\td{The true reverse marginal #{q(x_{t-1} \mid x_t)} is non-Gaussian for general #{q_0}, so #{p_{\theta}} approximates it and multi-step marginalization stays outside C2 (route: Channels in \ref{grip-006U}).}}
+    \tr{\td{Denoising score matching objective and Tweedie's formula (\citek{vincent2011connection}, \citek{efron2011tweedie})}\td{Log-partition gradient versus saddle-point readout}\td{Analytic KL-to-quadratic reduction + rule S/E pullback (\ref{grip-00CF}); Gaussian Tweedie by C2 + E (\ref{grip-00CG})}\td{Outer expectation over #{(X_0, \varepsilon)} is one stated analytic step; Gaussian prior gives exact Tweedie}\td{For general #{q_0}, integrating over closed latent #{X_0} yields a posterior mean rather than rule E's stationary point (\ref{grip-00CG}); practical impact: non-Gaussian posterior expectations sit outside rule E (route: Channels Proposition in \ref{grip-006U}).}}
+  }
+}

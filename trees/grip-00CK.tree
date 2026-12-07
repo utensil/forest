@@ -1,0 +1,89 @@
+\import{grip-macros}
+\import{grip-0002}
+\meta{agent-authored}{true}
+\tag{math}
+\tag{grip}
+\taxon{Example}
+\title{Zooming into the conditional velocity on a Gaussian path}
+\date{2026-12-06}
+
+\p{Fix a minimum noise level #{\sigma_0 \in (0, 1)} and set
+#{\sigma_t := 1 - (1 - \sigma_0) t} on #{t \in [0, 1]}, so
+#{\sigma_t \ge \sigma_0 > 0} and #{\dot{\sigma}_t = -(1 - \sigma_0)}. The
+optimal-transport Gaussian conditional probability path
+(\citet{Section 4}{lipman2023flow}) and its conditional velocity are}
+
+##{
+  p_t(x \mid x_1) := \mathcal{N}\bigl(t x_1,\; \sigma_t^2 I_d\bigr),
+  \qquad
+  u_t(x \mid x_1) := \frac{x_1 - (1 - \sigma_0) x}{\sigma_t}.
+}
+
+\p{\strong{1. Unfolding the conditional velocity box (rule Def).} Unfolding the
+smooth map box #{u_t : (t, x, x_1) \to (v, v^*)} by rule Def (\ref{grip-00BL})
+exposes the affine numerator #{w := x_1 - (1 - \sigma_0) x} and scalar scaling
+#{v = \sigma_t^{-1} w}:}
+
+\grip/fig{
+  \let\w/t{\grip/wire/span{\grip/even{u1t}{t}}{}{2.2}}
+  \let\w/x{\grip/wire/span{\grip/even{u1x}{x}}{}{2.2}}
+  \let\w/x1{\grip/wire/span{\grip/even{u1x1}{x_1}}{}{2.2}}
+  \let\w/v{\grip/wire/span{\grip/wire/bot{\grip/even{u1v}{}}{v}}{2.2}{}}
+  \let\w/vs{\grip/wire/span{\grip/wire/bot{\grip/even{u1vs}{}}{v^*}}{2.2}{}}
+  \let\b/ut{\grip/mapbox{u1ut}{u1t}{u1vs}{2.2}{u_t}}
+  \let\fr/0{\grip/frame/wide{4.8}{0.92}{\w/t#draw\w/x#draw\w/x1#draw\w/v#draw\w/vs#draw\b/ut#draw}}
+  \let\u/et{\grip/closed{\grip/wire/span{\grip/even{u2et}{}}{2.1}{}}{2.65}}
+  \let\u/t{\grip/wire/span{\grip/even{u2t}{t}}{}{3.5}}
+  \let\u/x{\grip/wire/span{\grip/even{u2x}{x}}{}{2.1}}
+  \let\u/x1{\grip/wire/span{\grip/even{u2x1}{x_1}}{}{3.5}}
+  \let\u/e1{\grip/closed{\grip/wire/span{\grip/even{u2e1}{}}{2.1}{}}{2.65}}
+  \let\u/v{\grip/wire/span{\grip/wire/bot{\grip/even{u2v}{}}{v}}{3.5}{}}
+  \let\u/vs{\grip/wire/span{\grip/wire/bot{\grip/even{u2vs}{}}{v^*}}{3.5}{}}
+  \let\b/st{\grip/mapbox{u2st}{u2et}{u2t}{2.1}{\sigma_t^{-1}}}
+  \let\b/af{\grip/mapbox{u2af}{u2x}{u2e1}{2.1}{x_1-(1-\sigma_0)x}}
+  \let\b/sc{\grip/mapbox{u2sc}{u2t}{u2vs}{3.5}{\cdot}}
+  \let\g/u{\grip/group{u2gu}{u2st,u2af,u2sc,u2et,u2e1}{$u_t$}{}}
+  \let\st/u{\grip/rewrite{\fr/0}{unfold}{1}{u1ut}{\u/et#draw\u/t#draw\u/x#draw\u/x1#draw\u/e1#draw\u/v#draw\u/vs#draw\b/st#draw\b/af#draw\b/sc#draw\g/u#draw}}
+  \let\sp/u{\grip/step/prod{\st/u}{1}}
+  \sp/u#draw
+}
+
+\p{\strong{2. Discharging the conditional continuity and majorant hypotheses.}
+Since #{\sigma_t - t\dot{\sigma}_t = 1}, the sample
+#{X_t = t X_1 + \sigma_t \varepsilon} (#{\varepsilon \sim \mathcal{N}(0, I_d)}
+independent of #{(t, X_1)}) differentiates along characteristics to}
+
+##{
+  \dot{X}_t = X_1 + \dot{\sigma}_t \varepsilon
+            = X_1 - (1 - \sigma_0)\frac{X_t - t X_1}{\sigma_t}
+            = \frac{X_1 - (1 - \sigma_0) X_t}{\sigma_t}
+            = u_t(X_t \mid X_1),
+}
+
+\p{so #{(p_t(\cdot \mid x_1), u_t(\cdot \mid x_1))} solves the conditional
+continuity equation with finite second moment}
+
+##{
+  \mathbb{E}\bigl[\|u_t(X_t \mid X_1)\|^2\bigr]
+  = \mathbb{E}\bigl[\|X_1 - (1 - \sigma_0)\varepsilon\|^2\bigr]
+  = \mathbb{E}\bigl[\|X_1\|^2\bigr] + (1 - \sigma_0)^2 d < \infty.
+}
+
+\p{Setting #{r := \|x - t x_1\| / \sigma_t} and using
+#{r e^{-r^2 / 2} \le e^{-1 / 2}} and #{r^2 e^{-r^2 / 2} \le 2 e^{-1}}, all
+5 dominated-convergence terms of [conditional flow matching](grip-00CI) obey
+on #{\|x\| \le R} (with #{\|D_x u_t\| = (1 - \sigma_0) / \sigma_t \le \sigma_0^{-1}}):}
+
+##{
+  \begin{aligned}
+    p_t(x \mid x_1) &\le (2\pi \sigma_0^2)^{-d / 2},
+    \qquad
+    \|u_t(x \mid x_1)\| \le \frac{\|x_1\| + R}{\sigma_0}, \\
+    \|\nabla_x p_t\| &\le \frac{e^{-1 / 2}}{\sigma_0 (2\pi \sigma_0^2)^{d / 2}},
+    \qquad
+    |\partial_t p_t| \le \frac{d + 2 e^{-1} + e^{-1 / 2}\|x_1\|}{\sigma_0 (2\pi \sigma_0^2)^{d / 2}},
+  \end{aligned}
+}
+
+\p{so every majorant term is bounded by #{c_R(1 + \|x_1\|) \in L^1(q_1)} by
+Cauchy-Schwarz, discharging all hypotheses of [conditional flow matching](grip-00CI).}
