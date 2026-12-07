@@ -1,0 +1,60 @@
+\import{grip-macros}
+\import{grip-0002}
+\meta{agent-authored}{true}
+\tag{math}
+\tag{grip}
+\taxon{Proposition}
+\title{Joint equivariance of the stack}
+\date{2026-12-06}
+
+\p{\strong{Setting:} Circuits with opaque folded GCAN layers
+#{\Gamma_1, \dots, \Gamma_L} (\ref{grip-00BA}) and rule M (\ref{grip-00B2}).}
+
+\p{Write #{\theta_{\ell} := (w_{\ell}, B_{\ell})} for layer #{\ell}'s
+parameters and #{g \cdot \theta_{\ell} := (w_{\ell}, \rho(g)(B_{\ell}))} for
+bivector conjugation with fixed scalar weights. For every
+#{g \in \mathrm{Pin}(3, 0, 1)}, the #{L}-layer GCAN stack #{\Gamma_{1:L}} is
+jointly equivariant in its motors and input:}
+
+##{
+  \Gamma_{1:L}\bigl(g \cdot \theta_{1:L},\, \rho(g)(x_0)\bigr)
+  = \rho(g)\bigl(\Gamma_{1:L}(\theta_{1:L}, x_0)\bigr).
+}
+
+\proof{
+  \p{Proceed by induction on #{L \ge 1}, keeping every layer box #{\Gamma_{\ell}}
+  opaque. For #{L = 1}, the identity is \ref{grip-00C5}. Given the result for
+  #{L - 1} layers #{\Gamma_{1:L-1}}, write
+  #{x_{L-1} := \Gamma_{1:L-1}(\theta_{1:L-1}, x_0)}. Two single-rule
+  applications of rule M (\ref{grip-00B2} (2)) slide #{g \cdot (\cdot)} and
+  #{\rho(g)} past #{\Gamma_{1:L-1}} to place #{\rho(g)} on #{x_{L-1}}, and two
+  further rule M steps slide #{(g \cdot \theta_L, \rho(g)(x_{L-1}))} past
+  #{\Gamma_L} by \ref{grip-00C5}. At the top level of the folded stack
+  #{\Gamma_{1:L}}, the joint slide takes two rule-M steps:}
+
+  \grip/fig{
+    \let\w/t{\grip/wire/span{\grip/even{k1t}{\theta_{1:L}}}{}{2.6}}
+    \let\w/e1{\grip/closed{\grip/wire/span{\grip/even{k1e1}{}}{1.1}{}}{1.7}}
+    \let\w/x{\grip/wire/bot{\grip/even{k1x}{x_0}}{x_L}}
+    \let\w/e2{\grip/closed{\grip/wire/span{\grip/even{k1e2}{}}{1.1}{}}{1.7}}
+    \let\w/z{\grip/wire/span{\grip/wire/bot{\grip/even{k1z}{}}{x_L^*}}{2.6}{}}
+    \let\b/gt{\grip/mapbox{k1gt}{k1t}{k1e1}{1.1}{g\cdot}}
+    \let\b/gx{\grip/mapbox{k1gx}{k1x}{k1e2}{1.1}{\rho(g)}}
+    \let\b/gl{\grip/mapbox{k1gl}{k1t}{k1z}{2.6}{\Gamma_{1:L}}}
+    \let\fr/0{\grip/frame/wide{4.3}{0.96}{\w/t#draw\w/e1#draw\w/x#draw\w/e2#draw\w/z#draw\b/gt#draw\b/gx#draw\b/gl#draw}}
+    \let\u/t{\grip/wire/span{\grip/even{k2t}{\theta_{1:L}}}{}{2.2}}
+    \let\u/x{\grip/wire/bot{\grip/even{k2x}{x_0}}{x_L}}
+    \let\u/z{\grip/wire/span{\grip/wire/bot{\grip/even{k2z}{}}{x_L^*}}{2.2}{}}
+    \let\b/m{\grip/mapbox{k2m}{k2t}{k2z}{2.2}{\Gamma_{1:L}(g\cdot\theta_{1:L},\rho(g)x_0)=\rho(g)\Gamma_{1:L}}}
+    \let\st/1{\grip/rewrite{\fr/0}{M}{1}{k1gt,k1e1,k1gx,k1e2,k1gl}{\u/t#draw\u/x#draw\u/z#draw\b/m#draw}}
+    \let\v/t{\grip/wire/span{\grip/even{k3t}{\theta_{1:L}}}{}{1.6}}
+    \let\v/x{\grip/wire/bot{\grip/even{k3x}{x_0}}{x_L}}
+    \let\v/e{\grip/closed{\grip/wire/span{\grip/even{k3e}{}}{1.6}{}}{2.2}}
+    \let\v/z{\grip/wire/span{\grip/wire/bot{\grip/even{k3z}{}}{x_L^*}}{3.1}{}}
+    \let\b/gl3{\grip/mapbox{k3gl}{k3t}{k3e}{1.6}{\Gamma_{1:L}}}
+    \let\b/gx3{\grip/mapbox{k3gx}{k3x}{k3z}{3.1}{\rho(g)}}
+    \let\st/2{\grip/rewrite{\st/1#target}{M}{1}{k2m}{\v/t#draw\v/x#draw\v/e#draw\v/z#draw\b/gl3#draw\b/gx3#draw}}
+    \let\ch/s{\grip/chain/prod{\st/1}{\st/2}{1}}
+    \ch/s#draw
+  }
+}

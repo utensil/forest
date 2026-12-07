@@ -1,0 +1,75 @@
+\import{grip-macros}
+\import{grip-0002}
+\meta{agent-authored}{true}
+\tag{math}
+\tag{grip}
+\taxon{Notation}
+\title{The group-action box: twisted conjugation by a versor}
+\date{2026-12-06}
+
+\p{An invertible element #{u \in \mathrm{Cl}(p, q', r)^{\times}} is a
+\newvocab{versor} if it is a finite product #{u = v_1 \cdots v_s} of
+non-isotropic vectors #{v_a \in V} (#{Q(v_a) \neq 0}). Every versor is
+homogeneous of parity #{|u| := s \bmod 2 \in \{0, 1\}}, so
+#{\alpha(u) = (-1)^{|u|} u}, and its inverse is #{u^{-1} = \tilde{u} / (u \tilde{u})}
+where #{u\tilde{u} = \prod_{a=1}^s Q(v_a) \in \mathbb{R}^{\times}}. The
+\newvocab{twisted conjugation} (or sandwich product) by a versor #{u} is the
+linear map #{\rho(u) : \mathrm{Cl}(p, q', r) \to \mathrm{Cl}(p, q', r)} given by
+(\citek{ruhe2023gcan}, \citek{ruhe2024clifford})}
+
+##{
+  \rho(u)(x) := u\, \alpha^{|u|}(x)\, u^{-1},
+  \qquad
+  \rho(u)\bigl(x^{(k)}\bigr) = (-1)^{k|u|}\, u\, x^{(k)}\, u^{-1}.
+}
+
+\p{For fixed parity #{|u| \in \{0, 1\}}, the formula
+#{(u, x) \mapsto u \alpha^{|u|}(x) u^{-1}} is smooth on the open invertible
+locus #{\mathrm{Cl}^{|u|}(p, q', r)^{\times}} (and hence restricts smoothly to
+the versor subgroup inside it). In Circuits, copying #{u}, swapping the copy
+past #{x} by an even symmetric crossing (carrying sign #{+1}, \ref{grip-003D})
+so that #{(\cdot)^{-1}} sits on the right, applying #{\alpha^{|u|}} to #{x},
+and composing two left-to-right [geometric products](grip-00C1) #{m} folds by
+rule Def (\ref{grip-00BH}, \ref{grip-00BL}) into the unique
+\newvocab{group-action box} #{\rho : (u, x) \to (y, y^*)}:}
+
+\grip/fig{
+  \let\w/u{\grip/wire/span{\grip/even{r1u}{u}}{}{4.2}}
+  \let\w/u2{\grip/wire/skip{\grip/wire/span{\grip/even{r1u2}{}}{1.2}{5.5}}{2.0}}
+  \let\w/e1{\grip/closed{\grip/wire/span{\grip/even{r1e1}{}}{3.0}{}}{3.55}}
+  \let\w/e2{\grip/closed{\grip/wire/span{\grip/even{r1e2}{}}{4.2}{}}{4.75}}
+  \let\w/x{\grip/wire/skip{\grip/wire/span{\grip/even{r1x}{x}}{}{5.5}}{2.0}}
+  \let\w/e3{\grip/closed{\grip/wire/span{\grip/even{r1e3}{}}{3.0}{}}{3.55}}
+  \let\w/y{\grip/wire/span{\grip/wire/bot{\grip/even{r1y}{}}{y}}{5.5}{}}
+  \let\w/ys{\grip/wire/span{\grip/wire/bot{\grip/even{r1ys}{}}{y^*}}{5.5}{}}
+  \let\s/cu{\grip/copy{r1cu}{r1u}{r1u2}{0.8}{split}}
+  \let\c/cx{\grip/cross{r1cx}{r1u2}{r1x}{2.0}{even}{even}}
+  \let\b/al{\grip/mapbox{r1al}{r1u2}{r1e1}{3.0}{\alpha^{|u|}}}
+  \let\b/inv{\grip/mapbox{r1inv}{r1x}{r1e3}{3.0}{(\cdot)^{-1}}}
+  \let\b/m1{\grip/mapbox{r1m1}{r1u}{r1e2}{4.2}{m}}
+  \let\b/m2{\grip/mapbox{r1m2}{r1u2}{r1ys}{5.5}{m}}
+  \let\g/r{\grip/group{r1gr}{r1cu,r1cx,r1al,r1inv,r1m1,r1m2,r1e1,r1e2,r1e3}{$\rho$}{}}
+  \let\fr/0{\grip/frame/wide{6.3}{0.70}{\w/u#draw\w/u2#draw\w/e1#draw\w/e2#draw\w/x#draw\w/e3#draw\w/y#draw\w/ys#draw\s/cu#draw\c/cx#draw\b/al#draw\b/inv#draw\b/m1#draw\b/m2#draw\g/r#draw}}
+  \let\v/u{\grip/wire/span{\grip/even{r2u}{u}}{}{3.1}}
+  \let\v/x{\grip/wire/span{\grip/even{r2x}{x}}{}{3.1}}
+  \let\v/y{\grip/wire/span{\grip/wire/bot{\grip/even{r2y}{}}{y}}{3.1}{}}
+  \let\v/ys{\grip/wire/span{\grip/wire/bot{\grip/even{r2ys}{}}{y^*}}{3.1}{}}
+  \let\b/r{\grip/mapbox{r2r}{r2u}{r2ys}{3.1}{\rho}}
+  \let\st/r{\grip/rewrite{\fr/0}{fold}{1}{r1cu,r1cx,r1al,r1inv,r1m1,r1m2,r1e1,r1e2,r1e3}{\v/u#draw\v/x#draw\v/y#draw\v/ys#draw\b/r#draw}}
+  \let\sp/r{\grip/step/prod{\st/r}{1}}
+  \sp/r#draw
+}
+
+\p{In physics, twisted conjugation implements the orthogonal and Euclidean
+symmetries acting on fields: a single unit vector #{v} acts on vectors
+#{w \in V} by reflection}
+
+##{
+  \rho(v)(w) = -v w v^{-1} = w - 2\frac{b_Q(v, w)}{Q(v)}\, v.
+}
+
+\p{An even product of reflections acts by rotation (or Lorentz boost in
+Minkowski signature); in projective geometric algebra #{\mathbb{G}_{3, 0, 1}},
+an even versor combining #{e_{ij}} and #{e_{0i}} bivectors acts by a
+three-dimensional rigid motion combining rotation and translation
+(\citek{ruhe2023gcan}).}

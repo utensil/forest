@@ -1,0 +1,48 @@
+\import{grip-macros}
+\import{grip-0002}
+\meta{agent-authored}{true}
+\tag{math}
+\tag{grip}
+\taxon{Example}
+\title{Motors and screw motions}
+\date{2026-12-06}
+
+\p{Specializing #{\mathrm{Spin}(p, q', r)} (\ref{grip-00C3}) to
+three-dimensional projective geometric algebra #{\mathbb{G}_{3, 0, 1}}, each
+motor #{u \in \mathrm{Spin}(3, 0, 1) \subset \mathrm{Cl}^+(3, 0, 1)} is
+parameterized by an unconstrained bivector
+#{B \in \mathrm{Cl}^{(2)}(3, 0, 1) \cong \mathbb{R}^6} (\citek{ruhe2023gcan}).
+Decomposing #{B = B_R + e_0 B_T} separates spatial rotation generators
+#{B_R \in \operatorname{span}\{e_{12}, e_{13}, e_{23}\}} from spatial
+translation generators #{e_0 B_T \in \operatorname{span}\{e_{01}, e_{02}, e_{03}\}}.
+By the Lie-theoretic exponential map of #{\mathrm{Spin}(3, 0, 1)}
+(\citet{Section 3}{ruhe2023gcan}), the algebra exponential}
+
+##{
+  u = \exp(B) := \sum_{n=0}^{\infty} \frac{B^n}{n!} \in \mathrm{Spin}(3, 0, 1)
+}
+
+\p{is globally smooth on #{\mathrm{Cl}^{(2)}(3, 0, 1)}, maps onto
+#{\mathrm{Spin}(3, 0, 1)}, and satisfies #{u^{-1} = \tilde{u} = \exp(-B)}
+(since #{\widetilde{B} = -B}). Odd elements of #{\mathrm{Pin}(3, 0, 1)} take
+the form #{r_0 \exp(B)} for a fixed unit reflection #{r_0}. Because #{\exp} is
+parameterized on the unconstrained vector space
+#{\mathrm{Cl}^{(2)}(3, 0, 1) \cong \mathbb{R}^6}, [Design choice D6](grip-00AX)
+admits it directly as an opaque smooth motor box #{\exp : B \to (u, u^*)}:}
+
+\grip/fig{
+  \let\w/b{\grip/wire/span{\grip/even{e1b}{B}}{}{1.8}}
+  \let\w/u{\grip/wire/span{\grip/wire/bot{\grip/even{e1u}{}}{u}}{1.8}{}}
+  \let\w/us{\grip/wire/span{\grip/wire/bot{\grip/even{e1us}{}}{u^*}}{1.8}{}}
+  \let\b/ex{\grip/mapbox{e1ex}{e1b}{e1us}{1.8}{\exp}}
+  \let\fr/0{\grip/frame/wide{3.6}{0.95}{\w/b#draw\w/u#draw\w/us#draw\b/ex#draw}}
+  \fr/0#draw
+}
+
+\p{In rigid-body mechanics, the physics counterpart of a motor #{u = \exp(B)}
+is a finite screw motion (Chasles's theorem): rotating by angle #{2\|B_R\|}
+about an axis while translating along it, with the bivector #{B} serving as the
+spatial twist generator in #{\mathfrak{se}(3)}. Because conjugation by any
+#{g \in \mathrm{Pin}(3, 0, 1)} is a continuous algebra automorphism,
+#{g \exp(B) g^{-1} = \exp(g B g^{-1}) = \exp(\rho(g)(B))}, since #{B} has even
+grade #{2}.}
