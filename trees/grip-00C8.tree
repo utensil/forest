@@ -1,0 +1,139 @@
+\import{grip-macros}
+\import{grip-0002}
+\meta{agent-authored}{true}
+\tag{math}
+\tag{grip}
+\taxon{Example}
+\title{Zooming into the sandwich product: backpropagation inside one group-action box}
+\date{2026-12-06}
+
+\p{To compute the exact pullback #{(D_u \rho(u)(x))^{\dagger} \eta_y} used in
+\ref{grip-00C7}, we unfold the [group-action box](grip-00C2)
+#{\rho(u)(x) = u \alpha^{|u|}(x) u^{-1}} for an even motor
+#{u \in \mathrm{Spin}(3, 0, 1)} (where #{\alpha^{|u|} = \grip/id}, so
+#{y = u x u^{-1}}) by rule Def (\ref{grip-00BL}) and apply rules S and E
+inside the unfolded sandwich.}
+
+\p{\strong{1. Intermediate states and differentials.} Write #{v := u^{-1}} and
+#{w := u x}, so #{y = w v} with left-to-right [geometric product](grip-00C1)
+order. Let #{L_a(h) := a h} and #{R_b(h) := h b} denote left and right
+geometric multiplication by fixed multivectors #{a, b}, with
+coordinate-inner-product adjoints #{L_a^{\dagger}} and #{R_b^{\dagger}}. Since
+#{u v = 1} differentiates to #{(\delta u) v + u (\delta v) = 0}, the
+differential of inversion at #{u} is #{D((\cdot)^{-1})_u[\delta u] = -v (\delta u) v}.
+The first-order variation of #{y = u x u^{-1}} is therefore}
+
+##{
+  \delta y
+  = (\delta u)\, x v + u (\delta x)\, v - u x v\, (\delta u)\, v
+  = R_{x v}(\delta u) + L_u R_v(\delta x) - L_y R_v(\delta u).
+}
+
+\p{\strong{2. Unfolding #{\rho} (rule Def).} Coupling #{y = \rho(u)(x)} to a
+downstream potential #{\tilde{\ell}(y)} with #{\grip/id_{u,x}} on the top
+boundary and applying rule Def (\ref{grip-00BL}) unfolds #{\rho} into the
+copy spider on #{u}, the even symmetric crossing placing #{(\cdot)^{-1}} on the
+right, the left-to-right product #{w = ux}, and the outer product #{y = wv}:}
+
+\grip/fig{
+  \let\w/l{\grip/closed{\grip/wire/span{\grip/even{u0l}{}}{0.9}{}}{1.5}}
+  \let\w/u{\grip/wire/span{\grip/even{u0u}{u}}{}{2.7}}
+  \let\w/x{\grip/closed{\grip/even{u0x}{x}}{5.1}}
+  \let\w/e{\grip/closed{\grip/wire/span{\grip/even{u0e}{}}{2.7}{}}{3.35}}
+  \let\b/id{\grip/mapbox{u0id}{u0l}{u0x}{0.9}{\grip/id_{u,x}}}
+  \let\b/rh{\grip/mapbox{u0rh}{u0u}{u0e}{2.7}{\rho}}
+  \let\b/el{\grip/actionbox{u0el}{u0x}{u0x}{4.4}{\tilde{\ell}}}
+  \let\fr/0{\grip/frame/wide{7.9}{0.68}{\w/l#draw\w/u#draw\w/x#draw\w/e#draw\b/id#draw\b/rh#draw\b/el#draw}}
+  \let\u/l{\grip/closed{\grip/wire/span{\grip/even{z1l}{}}{0.8}{}}{1.4}}
+  \let\u/u{\grip/wire/span{\grip/even{z1u}{u}}{}{4.5}}
+  \let\u/u2{\grip/wire/skip{\grip/wire/span{\grip/even{z1u2}{}}{2.1}{5.7}}{2.8}}
+  \let\u/e2{\grip/closed{\grip/wire/span{\grip/even{z1e2}{}}{4.5}{}}{5.05}}
+  \let\u/x{\grip/wire/skip{\grip/wire/span{\grip/even{z1x}{x}}{}{5.7}}{2.8}}
+  \let\u/e1{\grip/closed{\grip/wire/span{\grip/even{z1e1}{}}{3.6}{}}{4.15}}
+  \let\u/y{\grip/closed{\grip/wire/span{\grip/even{z1y}{}}{5.7}{}}{7.5}}
+  \let\u/e3{\grip/closed{\grip/wire/span{\grip/even{z1e3}{}}{5.7}{}}{6.25}}
+  \let\b/id1{\grip/mapbox{z1id}{z1l}{z1x}{0.8}{\grip/id_{u,x}}}
+  \let\s/cu{\grip/copy{z1cu}{z1u}{z1u2}{1.7}{split}}
+  \let\c/cx{\grip/cross{z1cx}{z1u2}{z1x}{2.8}{even}{even}}
+  \let\b/inv{\grip/mapbox{z1inv}{z1x}{z1e1}{3.6}{(\cdot)^{-1}}}
+  \let\b/m1{\grip/mapbox{z1m1}{z1u}{z1e2}{4.5}{m}}
+  \let\b/m2{\grip/mapbox{z1m2}{z1u2}{z1e3}{5.7}{m}}
+  \let\g/r{\grip/group{z1gr}{z1cu,z1cx,z1inv,z1m1,z1m2,z1e1,z1e2}{$\rho$}{}}
+  \let\b/el1{\grip/actionbox{z1el}{z1y}{z1y}{6.9}{\tilde{\ell}}}
+  \let\st/u{\grip/rewrite{\fr/0}{unfold}{1}{u0rh}{\u/l#draw\u/u#draw\u/u2#draw\u/e2#draw\u/x#draw\u/e1#draw\u/y#draw\u/e3#draw\b/id1#draw\s/cu#draw\c/cx#draw\b/inv#draw\b/m1#draw\b/m2#draw\g/r#draw\b/el1#draw}}
+  \let\sp/u{\grip/step/prod{\st/u}{1}}
+  \sp/u#draw
+}
+
+\p{\strong{3. Rule-by-rule pullback (rules S and E).} Closing the outer product
+#{y = w v} against #{\tilde{\ell}} by rule S (\ref{grip-00AZ}) yields
+#{\eta_w^* = R_v^{\dagger} \eta_y^*} and #{\eta_v^* = L_w^{\dagger} \eta_y^*}
+(where #{\eta_y^* := d\tilde{\ell}(y^*)}). Reading out #{(u, x)} by rule E
+(\ref{grip-00BK}) sums the two copy-spider branches on #{u} by copy and add
+duality (\ref{grip-00B2} (3)):}
+
+##{
+  \begin{aligned}
+    \eta_x^* &= L_u^{\dagger} \eta_w^* = \bigl(L_u R_v\bigr)^{\dagger} \eta_y^* = \rho(u)^{\dagger} \eta_y^*, \\
+    \eta_u^* &= R_x^{\dagger} \eta_w^* - \bigl(L_v R_v\bigr)^{\dagger} \eta_v^*
+             = R_{x v}^{\dagger} \eta_y^* - \bigl(L_y R_v\bigr)^{\dagger} \eta_y^*.
+  \end{aligned}
+}
+
+\p{The simplification follows from #{w v = y} and the adjoint composition identities}
+
+##{
+  R_x^{\dagger} R_v^{\dagger} = (R_v R_x)^{\dagger} = R_{xv}^{\dagger},
+  \qquad
+  (L_v R_v)^{\dagger} L_w^{\dagger}
+  = (L_w L_v R_v)^{\dagger}
+  = (L_y R_v)^{\dagger}:
+}
+
+\grip/fig{
+  \let\w/l{\grip/closed{\grip/wire/span{\grip/even{a1l}{}}{0.8}{}}{1.4}}
+  \let\w/u{\grip/wire/span{\grip/even{a1u}{u}}{}{4.5}}
+  \let\w/u2{\grip/wire/skip{\grip/wire/span{\grip/even{a1u2}{}}{2.1}{5.7}}{2.8}}
+  \let\w/e2{\grip/closed{\grip/wire/span{\grip/even{a1e2}{}}{4.5}{}}{5.05}}
+  \let\w/x{\grip/wire/skip{\grip/wire/span{\grip/even{a1x}{x}}{}{5.7}}{2.8}}
+  \let\w/e1{\grip/closed{\grip/wire/span{\grip/even{a1e1}{}}{3.6}{}}{4.15}}
+  \let\w/y{\grip/closed{\grip/wire/span{\grip/even{a1y}{}}{5.7}{}}{7.5}}
+  \let\w/e3{\grip/closed{\grip/wire/span{\grip/even{a1e3}{}}{5.7}{}}{6.25}}
+  \let\b/id{\grip/mapbox{a1id}{a1l}{a1x}{0.8}{\grip/id_{u,x}}}
+  \let\s/cu{\grip/copy{a1cu}{a1u}{a1u2}{1.7}{split}}
+  \let\c/cx{\grip/cross{a1cx}{a1u2}{a1x}{2.8}{even}{even}}
+  \let\b/inv{\grip/mapbox{a1inv}{a1x}{a1e1}{3.6}{(\cdot)^{-1}}}
+  \let\b/m1{\grip/mapbox{a1m1}{a1u}{a1e2}{4.5}{m}}
+  \let\b/m2{\grip/mapbox{a1m2}{a1u2}{a1e3}{5.7}{m}}
+  \let\b/el{\grip/actionbox{a1el}{a1y}{a1y}{6.9}{\tilde{\ell}}}
+  \let\fr/0{\grip/frame/wide{8.2}{0.64}{\w/l#draw\w/u#draw\w/u2#draw\w/e2#draw\w/x#draw\w/e1#draw\w/y#draw\w/e3#draw\b/id#draw\s/cu#draw\c/cx#draw\b/inv#draw\b/m1#draw\b/m2#draw\b/el#draw}}
+  \let\u/l{\grip/closed{\grip/wire/span{\grip/even{z2l}{}}{0.8}{}}{1.4}}
+  \let\u/u{\grip/wire/span{\grip/even{z2u}{u}}{}{4.5}}
+  \let\u/u2{\grip/closed{\grip/wire/skip{\grip/wire/span{\grip/even{z2u2}{}}{2.1}{}}{2.8}}{7.4}}
+  \let\u/e2{\grip/closed/lbl{\grip/wire/span{\grip/even{z2e2}{}}{4.5}{}}{5.15}{\eta_w^*}}
+  \let\u/x{\grip/closed{\grip/wire/skip{\grip/even{z2x}{x}}{2.8}}{7.4}}
+  \let\u/e1{\grip/closed/lbl{\grip/wire/span{\grip/even{z2e1}{}}{3.6}{}}{4.3}{\eta_v^*}}
+  \let\b/id2{\grip/mapbox{z2id}{z2l}{z2x}{0.8}{\grip/id_{u,x}}}
+  \let\s/cu2{\grip/copy{z2cu}{z2u}{z2u2}{1.7}{split}}
+  \let\c/cx2{\grip/cross{z2cx}{z2u2}{z2x}{2.8}{even}{even}}
+  \let\b/inv2{\grip/mapbox{z2inv}{z2x}{z2e1}{3.6}{(\cdot)^{-1}}}
+  \let\b/m1b{\grip/mapbox{z2m1}{z2u}{z2e2}{4.5}{m}}
+  \let\b/el2{\grip/actionbox{z2el}{z2u2}{z2x}{6.7}{\tilde{\ell}\circ m}}
+  \let\st/1{\grip/rewrite{\fr/0}{S}{1}{a1m2,a1e3,a1el,a1y}{\u/l#draw\u/u#draw\u/u2#draw\u/e2#draw\u/x#draw\u/e1#draw\b/id2#draw\s/cu2#draw\c/cx2#draw\b/inv2#draw\b/m1b#draw\b/el2#draw}}
+  \let\v/l{\grip/closed/lbl{\grip/wire/span{\grip/even{z3l}{}}{2.6}{}}{3.8}{(\eta_u^*,\eta_x^*)}}
+  \let\v/u{\grip/wire/span{\grip/even{z3u}{u}}{}{2.6}}
+  \let\v/x{\grip/wire/span{\grip/even{z3x}{x}}{}{2.6}}
+  \let\b/r{\grip/actionbox{z3r}{z3l}{z3x}{2.6}{\tilde{\ell}\circ\rho(u,x)}}
+  \let\st/2{\grip/rewrite{\st/1#target}{E}{1}{z2id,z2l,z2cu,z2cx,z2inv,z2e1,z2m1,z2e2,z2el,z2u2,z2x}{\v/l#draw\v/u#draw\v/x#draw\b/r#draw}}
+  \let\ch/z{\grip/chain/prod{\st/1}{\st/2}{1}}
+  \ch/z#draw
+}
+
+\p{\strong{Hypothesis discharge.} Every motor #{u \in \mathrm{Spin}(3, 0, 1)}
+lies in the open invertible locus #{\mathrm{Cl}^+(3, 0, 1)^{\times}} where
+inversion and geometric multiplication are #{C^{\infty}}. Because every
+internal box is a smooth map box, each pair closing #{(w, \eta_w)},
+#{(v, \eta_v)}, and #{(y, \eta_y)} has unique nondegenerate stationary point
+with invertible Hessian #{\begin{pmatrix} 0 & -\grip/id \\ -\grip/id & \partial^2 \end{pmatrix}},
+so rule Def unfolding and automatic branch matching (\ref{grip-00BL} (2)-(3))
+hold everywhere on #{\mathrm{Spin}(3, 0, 1) \times \mathbb{G}_{3, 0, 1}}.}

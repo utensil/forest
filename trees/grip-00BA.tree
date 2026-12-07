@@ -1,236 +1,142 @@
 \import{grip-macros}
+\import{grip-0002}
 \meta{agent-authored}{true}
 \tag{math}
 \tag{grip}
 \taxon{Example}
-\title{Geometric Clifford algebra networks in projective geometric algebra}
-\date{2026-12-04}
+\title{Geometric Clifford algebra networks in projective geometric algebra: assembling the layer and the stack}
+\date{2026-12-06}
 
-\p{Geometric Clifford algebra networks (\citek{ruhe2023gcan}) act on
-multivector features in three-dimensional projective geometric algebra
-#{\mathbb{G}_{3, 0, 1} = \mathrm{Cl}(3, 0, 1)} (#{e_0^2 = 0},
-#{e_1^2 = e_2^2 = e_3^2 = 1}, real dimension #{16}, grades #{0} to #{4}).
-Because interface IP5 (\ref{grip-005O}, \ref{grip-0084}) requires no
-nondegeneracy, signature #{(3, 0, 1)} is supported directly.}
+\p{We assemble the geometric Clifford algebra network (GCAN) layer and stack of
+\citet{Section 3}{ruhe2023gcan} in #{\mathbb{G}_{3, 0, 1}} entirely from the
+shared Circuits primitives of \ref{grip-006X}, [multivectors](grip-00C1), the
+[group-action box](grip-00C2), and [motors](grip-00C4), establishing the unique
+definition frames for the layer #{\Gamma} and stack #{\Gamma_{1:L}}.}
 
-\p{\strong{1. Smooth motors and GCAN residual block.} Under Design choice D6,
-parameterize each even motor #{u_{ij} \in \mathrm{Spin}(3, 0, 1)} by an
-unconstrained bivector #{B_{ij} \in \mathrm{Cl}^{(2)}(3, 0, 1) \cong \mathbb{R}^6}
-via #{u_{ij} = \exp(B_{ij})}, with inverse
-#{u_{ij}^{-1} = \widetilde{u}_{ij} = \exp(-B_{ij})} (odd #{\mathrm{Pin}}
-elements take the form #{r_0 \exp(B_{ij})} for a fixed unit reflection #{r_0}).
-For homogeneous #{u \in \mathrm{Pin}(3, 0, 1)} of parity #{|u|} and arbitrary
-#{x \in \mathbb{G}_{3, 0, 1}}, define the grade-preserving algebra automorphism
-(\citek{ruhe2023gcan}, \citek{ruhe2024clifford})}
-
-##{
-  \rho(u)(x) := u\, \alpha^{|u|}(x)\, u^{-1},
-  \qquad
-  \rho(u)\bigl(x^{(k)}\bigr) = (-1)^{k|u|} u\, x^{(k)} u^{-1},
-}
-
-\p{where #{\alpha(x^{(k)}) = (-1)^k x^{(k)}} is grade involution. On
-#{C}-channel inputs #{x = (x_1, \dots, x_C) \in (\mathbb{G}_{3, 0, 1})^C},
-the group action layer #{z = L(x, w, B)} and grade-wise smooth block
-#{\Phi(z)} (for #{\varepsilon > 0} and #{C^2} scalars #{\sigma_k}) are}
+\p{\strong{1. Weighted group-action mixing #{G} and grade-wise smooth block
+#{\Psi}.} On #{C}-channel multivector features #{x \in (\mathbb{G}_{3, 0, 1})^C},
+let #{w = (w_{ij}) \in \mathbb{R}^{C \times C}} be scalar mixing weights and
+let #{B = (B_{ij})} be learned bivectors producing motors
+#{u_{ij} = \exp(B_{ij}) \in \mathrm{Spin}(3, 0, 1)}. The group-action mixing
+map #{z = G(w, B, x)} and grade-wise smooth nonlinearity #{\Psi(z)} (for
+#{\varepsilon > 0} and #{C^2} scalar gates #{\sigma_k}) are defined by}
 
 ##{
   \begin{aligned}
-    z_i &= \sum_{j=1}^C w_{ij}\, \rho\bigl(\exp B_{ij}\bigr)(x_j), \\
-    q_k\bigl(z_i^{(k)}\bigr) &:= \bigl\langle z_i^{(k)} \widetilde{z_i^{(k)}} \bigr\rangle_0
-    = \sum_{|I|=k,\, 0 \notin I} (z_{i,I})^2 \ge 0, \\
-    \Phi(z)_i &:= \sum_{k=0}^4 \sigma_k\bigl(q_k(z_i^{(k)})\bigr)\, N_{\varepsilon}\bigl(z_i^{(k)}\bigr),
+    z_i &= G(w, B, x)_i := \sum_{j=1}^C w_{ij}\, \rho\bigl(\exp B_{ij}\bigr)(x_j), \\
+    \Psi(z)_i &:= \sum_{k=0}^4 \sigma_k\bigl(q_k(z_i)\bigr)\, N_{\varepsilon}\bigl(z_i^{(k)}\bigr),
     \qquad
-    N_{\varepsilon}\bigl(z_i^{(k)}\bigr) := \frac{z_i^{(k)}}{\sqrt{q_k(z_i^{(k)}) + \varepsilon}}.
+    N_{\varepsilon}\bigl(z_i^{(k)}\bigr) := \frac{z_i^{(k)}}{\sqrt{q_k(z_i) + \varepsilon}}.
   \end{aligned}
 }
 
-\p{Because #{q_k \ge 0} (with #{q_4 \equiv 0} since every #{4}-blade contains
-#{e_0}), #{\Phi} and the residual output #{y = x + \Phi(z)} are smooth on
-#{\mathbb{G}_{3, 0, 1}} (in indefinite signature #{(p, q')} with #{q' > 0},
-replace #{\sqrt{q_k + \varepsilon}} by #{(q_k^2 + \varepsilon)^{1 / 4}}):}
+\p{By \ref{grip-00C3} (3), #{q_k(z_i) \ge 0} on #{\mathbb{G}_{3, 0, 1}} (with
+#{q_4 \equiv 0}), so #{\Psi} is globally smooth (in indefinite signature
+#{(p, q')} with #{q' > 0}, replace #{\sqrt{q_k + \varepsilon}} by
+#{(q_k^2 + \varepsilon)^{1/4}}). Folding the motor exponential #{\exp}, the
+group-action box #{\rho}, and the #{w}-weighted channel sum #{\Sigma_w} into
+#{G : (w, B, x) \to (z, z^*)} yields the unique definition frame of #{G}:}
 
-\grip/fig{\gripfit{\begin{tikzpicture}[font=\small]
-  % Outer GCAN residual block frame (100% Circuits, F-1 clean)
-  \draw[draw=black!45, line width=0.7pt, rounded corners=6pt, fill=black!2]
-    (-2.95, 2.75) rectangle (2.85, -2.55);
-  \node[font=\scriptsize\sffamily, text=black!65, anchor=north west] at (-2.80, 2.65) {GCAN Residual Block};
-
-  % Nodes anchored first for exact wire connections
-  \node[grip copy] (cp) at (0.0, 1.95) {};
-  \node[draw=black, line width=0.9pt, fill=white, rounded corners=2pt,
-        minimum width=3.15cm, minimum height=0.60cm] (gal) at (0.0, 1.02) {$L:\;\sum_j w_{ij}\,\rho(\exp B_{ij})(x_j)$};
-  \node[draw=black, line width=0.9pt, fill=white, rounded corners=2pt,
-        minimum width=3.15cm, minimum height=0.60cm] (act) at (0.0, -0.35) {$\Phi:\;\sigma_k(q_k)\,N_{\varepsilon}(z^{(k)})$};
-  \node[grip add] (ad) at (0.0, -1.95) {};
-
-  % Top input x and skip path
-  \draw[grip even] (0.0, 3.30) -- (cp.north);
-  \node[grip label, anchor=south] at (0.0, 3.33) {$x \in (\mathbb{G}_{3,0,1})^C$};
-  \draw[grip even] (cp.east) -- (2.35, 1.95) -- (2.35, -1.95) -- (ad.east);
-
-  % Main vertical chain and parameter wire
-  \draw[grip even] (cp.south) -- (gal.north);
-  \draw[grip even] (-3.45, 1.02) -- (gal.west);
-  \node[font=\scriptsize, anchor=east] at (-3.50, 1.02) {$(B, w)$};
-  \draw[grip even] (gal.south) -- (act.north);
-  \node[font=\scriptsize, anchor=east] at (-0.12, 0.34) {$z$};
-  \draw[grip even] (act.south) -- (ad.north);
-  \draw[grip even] (ad.south) -- (0.0, -3.10);
-  \node[grip label, anchor=north] at (0.0, -3.13) {$y \in (\mathbb{G}_{3,0,1})^C$};
-\end{tikzpicture}}}
-
-\p{\strong{2. Parameter gradients by rules S and E.} Equip
-#{\mathbb{G}_{3, 0, 1}} and #{\mathrm{Cl}^{(2)}(3, 0, 1)} with their
-nondegenerate Euclidean coordinate inner products #{\langle \cdot, \cdot \rangle}
-(distinct from #{q_k}), and glue a #{C^1} loss #{\ell(y)} into}
-
-##{
-  A(x, w, B;\, y, \eta, z, \xi)
-  := \ell(y) + \bigl\langle \eta,\, x + \Phi(z) - y \bigr\rangle
-     + \bigl\langle \xi,\, L(x, w, B) - z \bigr\rangle.
+\grip/fig{
+  \let\w/w{\grip/wire/span{\grip/even{g1w}{w}}{}{3.8}}
+  \let\w/b{\grip/wire/span{\grip/even{g1b}{B}}{}{3.8}}
+  \let\w/e1{\grip/closed{\grip/wire/span{\grip/even{g1e1}{}}{1.2}{}}{1.75}}
+  \let\w/x{\grip/wire/span{\grip/even{g1x}{x}}{}{2.5}}
+  \let\w/e2{\grip/closed{\grip/wire/span{\grip/even{g1e2}{}}{2.5}{}}{3.05}}
+  \let\w/z{\grip/wire/span{\grip/wire/bot{\grip/even{g1z}{}}{z}}{3.8}{}}
+  \let\w/zs{\grip/wire/span{\grip/wire/bot{\grip/even{g1zs}{}}{z^*}}{3.8}{}}
+  \let\b/ex{\grip/mapbox{g1ex}{g1b}{g1e1}{1.2}{\exp}}
+  \let\b/rh{\grip/mapbox{g1rh}{g1b}{g1e2}{2.5}{\rho}}
+  \let\b/sw{\grip/mapbox{g1sw}{g1w}{g1zs}{3.8}{\Sigma_w}}
+  \let\g/g{\grip/group{g1gg}{g1ex,g1rh,g1sw,g1e1,g1e2}{$G$}{}}
+  \let\fr/0{\grip/frame/wide{4.6}{0.74}{\w/w#draw\w/b#draw\w/e1#draw\w/x#draw\w/e2#draw\w/z#draw\w/zs#draw\b/ex#draw\b/rh#draw\b/sw#draw\g/g#draw}}
+  \let\u/w{\grip/wire/span{\grip/even{g2w}{w}}{}{2.4}}
+  \let\u/b{\grip/wire/span{\grip/even{g2b}{B}}{}{2.4}}
+  \let\u/x{\grip/wire/span{\grip/even{g2x}{x}}{}{2.4}}
+  \let\u/z{\grip/wire/span{\grip/wire/bot{\grip/even{g2z}{}}{z}}{2.4}{}}
+  \let\u/zs{\grip/wire/span{\grip/wire/bot{\grip/even{g2zs}{}}{z^*}}{2.4}{}}
+  \let\b/g{\grip/mapbox{g2g}{g2w}{g2zs}{2.4}{G}}
+  \let\st/g{\grip/rewrite{\fr/0}{fold}{1}{g1ex,g1rh,g1sw,g1e1,g1e2}{\u/w#draw\u/b#draw\u/x#draw\u/z#draw\u/zs#draw\b/g#draw}}
+  \let\sp/g{\grip/step/prod{\st/g}{1}}
+  \sp/g#draw
 }
 
-\p{Closing #{(y, \eta)} and #{(z, \xi)} via rules S and M (\ref{grip-00AZ},
-\ref{grip-00B2}) gives #{\eta^* = \nabla \ell(y^*)} and
-#{\xi^* = (D_z \Phi)^{\dagger} \eta^*}. Rule E (\ref{grip-00B2} (2)) yields
-exact gradients of #{A^*} (with #{D_u \rho(u_{ij})(x_j)} the differential of
-#{u \mapsto u x_j u^{-1}} on #{\mathrm{Cl}^+(3, 0, 1)^{\times}} at
-#{u_{ij} = \exp(B_{ij})}):}
+\p{\strong{2. Folding the GCAN residual layer #{\Gamma} and the #{L}-layer
+stack #{\Gamma_{1:L}}.} Coupling #{G} to #{\Psi} and adding the copied residual
+skip defines the GCAN layer #{\Gamma : (w, B, x) \to (y, y^*)}:}
 
 ##{
-  \begin{aligned}
-    \partial_{w_{ij}} A^* &= \bigl\langle \xi_i^*,\, \rho(u_{ij})(x_j) \bigr\rangle, \\
-    \nabla_{B_{ij}} A^* &= w_{ij}\, \bigl(D \exp_{B_{ij}}\bigr)^{\dagger} \bigl(D_u \rho(u_{ij})(x_j)\bigr)^{\dagger} \xi_i^*.
-  \end{aligned}
+  y = \Gamma(w, B, x) := x + \Psi\bigl(G(w, B, x)\bigr).
 }
 
-\p{\strong{3. Joint Circuits equivariance versus fixed-weight Strands.}
-Because #{\mathrm{Pin}(3, 0, 1)} is non-abelian, fixed non-central motors
-#{u_{ij}} break equivariance in #{x} alone; two regimes separate across Grip:}
+\p{Folding the skip, #{G}, #{\Psi}, and #{+} gives #{\Gamma} (first figure),
+and stacking #{L} layers #{\Gamma_1, \dots, \Gamma_L} gives the network
+#{\Gamma_{1:L}} (second figure):}
 
-\p{\strong{(a) Joint #{(u, x)}-equivariance in Circuits.} For
-#{g \in \mathrm{Pin}(3, 0, 1)}, conjugation #{u_{ij} \mapsto g u_{ij} g^{-1}}
-acts linearly on #{\mathrm{Cl}^+(3, 0, 1)} preserving #{\mathrm{Spin}(3, 0, 1)}
-(equivalently #{B_{ij} \mapsto g B_{ij} g^{-1} = \rho(g)(B_{ij})} with
-#{w_{ij}} fixed). Together with #{x_j \mapsto \rho(g)(x_j)},}
-
-##{
-  \rho\bigl(g u_{ij} g^{-1}\bigr)\bigl(\rho(g)(x_j)\bigr)
-  = \rho(g)\bigl(\rho(u_{ij})(x_j)\bigr).
+\grip/fig{
+  \let\w/w{\grip/wire/span{\grip/even{l1w}{w}}{}{2.2}}
+  \let\w/b{\grip/wire/span{\grip/even{l1b}{B}}{}{2.2}}
+  \let\w/x{\grip/wire/bot{\grip/even{l1x}{x}}{y}}
+  \let\w/e1{\grip/closed{\grip/wire/span{\grip/even{l1e1}{}}{2.2}{}}{2.8}}
+  \let\w/e2{\grip/closed{\grip/wire/span{\grip/even{l1e2}{}}{3.5}{}}{4.1}}
+  \let\w/s{\grip/wire/span{\grip/even{l1s}{}}{1.4}{4.8}}
+  \let\w/ys{\grip/wire/span{\grip/wire/bot{\grip/even{l1ys}{}}{y^*}}{4.8}{}}
+  \let\s/cp{\grip/copy{l1cp}{l1x}{l1s}{1.0}{split}}
+  \let\b/g{\grip/mapbox{l1g}{l1w}{l1e1}{2.2}{G}}
+  \let\b/ps{\grip/mapbox{l1ps}{l1x}{l1e2}{3.5}{\Psi}}
+  \let\b/ad{\grip/mapbox{l1ad}{l1x}{l1ys}{4.8}{+}}
+  \let\g/l{\grip/group{l1gl}{l1cp,l1g,l1ps,l1ad,l1e1,l1e2}{$\Gamma$}{}}
+  \let\fr/0{\grip/frame/wide{5.6}{0.74}{\w/w#draw\w/b#draw\w/x#draw\w/e1#draw\w/e2#draw\w/s#draw\w/ys#draw\s/cp#draw\b/g#draw\b/ps#draw\b/ad#draw\g/l#draw}}
+  \let\u/w{\grip/wire/span{\grip/even{l2w}{w}}{}{2.8}}
+  \let\u/b{\grip/wire/span{\grip/even{l2b}{B}}{}{2.8}}
+  \let\u/x{\grip/wire/bot{\grip/even{l2x}{x}}{y}}
+  \let\u/ys{\grip/wire/span{\grip/wire/bot{\grip/even{l2ys}{}}{y^*}}{2.8}{}}
+  \let\b/gm{\grip/mapbox{l2gm}{l2w}{l2ys}{2.8}{\Gamma}}
+  \let\st/l{\grip/rewrite{\fr/0}{fold}{1}{l1cp,l1g,l1ps,l1ad,l1e1,l1e2}{\u/w#draw\u/b#draw\u/x#draw\u/ys#draw\b/gm#draw}}
+  \let\sp/l{\grip/step/prod{\st/l}{1}}
+  \sp/l#draw
 }
 
-\p{By \ref{grip-00B4} (1) and two rule M steps (composing on the left,
-rewriting the map box by the displayed identity, and factoring #{\rho(g)} out
-on the right), #{\rho(g)} slides past #{L} inside Circuits:}
+\grip/fig{
+  \let\w/t2{\grip/wire/span{\grip/even{s1t2}{\theta_L}}{}{3.2}}
+  \let\w/t1{\grip/wire/span{\grip/even{s1t1}{\theta_1}}{}{1.5}}
+  \let\w/x{\grip/wire/bot{\grip/even{s1x}{x_0}}{x_L}}
+  \let\w/z{\grip/wire/span{\grip/wire/bot{\grip/even{s1z}{}}{x_L^*}}{3.2}{}}
+  \let\w/e1{\grip/closed{\grip/wire/span{\grip/even{s1e1}{}}{1.5}{}}{2.2}}
+  \let\b/1{\grip/mapbox{s1g1}{s1t1}{s1e1}{1.5}{\Gamma_1}}
+  \let\b/2{\grip/mapbox{s1g2}{s1t2}{s1z}{3.2}{\Gamma_L}}
+  \let\g/s{\grip/group{s1gs}{s1g1,s1g2,s1e1}{$\Gamma_{1:L}$}{L\times}}
+  \let\fr/0{\grip/frame/wide{4.2}{0.88}{\w/t2#draw\w/t1#draw\w/x#draw\w/z#draw\w/e1#draw\b/1#draw\b/2#draw\g/s#draw}}
+  \let\u/t{\grip/wire/span{\grip/even{s2t}{\theta_{1:L}}}{}{2.3}}
+  \let\u/x{\grip/wire/bot{\grip/even{s2x}{x_0}}{x_L}}
+  \let\u/z{\grip/wire/span{\grip/wire/bot{\grip/even{s2z}{}}{x_L^*}}{2.3}{}}
+  \let\b/gl{\grip/mapbox{s2gl}{s2t}{s2z}{2.3}{\Gamma_{1:L}}}
+  \let\st/s{\grip/rewrite{\fr/0}{fold}{1}{s1g1,s1g2,s1e1}{\u/t#draw\u/x#draw\u/z#draw\b/gl#draw}}
+  \let\sp/s{\grip/step/prod{\st/s}{1}}
+  \sp/s#draw
+}
 
-\grip/fig{\gripfit{\begin{tikzpicture}[baseline=(eq1.base), font=\small]
-  % Panel 1 (LHS): rho(g) on x and g(.)g^{-1} on u entering L
-  \begin{scope}[xshift=0cm]
-    \node[draw=black, line width=0.85pt, fill=white, rounded corners=2pt,
-          minimum width=0.88cm, minimum height=0.44cm, font=\scriptsize] (rg1) at (-0.64, 0.72) {$\rho(g)$};
-    \node[draw=black, line width=0.85pt, fill=white, rounded corners=2pt,
-          minimum width=0.94cm, minimum height=0.44cm, font=\scriptsize] (ad1) at (0.64, 0.72) {$g(\cdot)g^{-1}$};
-    \node[draw=black, line width=0.9pt, fill=white, rounded corners=2pt,
-          minimum width=2.24cm, minimum height=0.50cm] (L1) at (0.0, -0.32) {$L$};
-    \draw[grip even] (-0.64, 1.40) -- (rg1.north);
-    \draw[grip even] (0.64, 1.40) -- (ad1.north);
-    \draw[grip even] (rg1.south) -- (-0.64, -0.07);
-    \draw[grip even] (ad1.south) -- (0.64, -0.07);
-    \draw[grip even] (L1.south) -- (0.0, -1.32);
-    \begin{scope}[on background layer]
-      \node[grip halo, fit=(rg1)(ad1)(L1), inner sep=3.5pt] {};
-    \end{scope}
-    \node[grip label, anchor=south] at (-0.64, 1.43) {$x$};
-    \node[grip label, anchor=south] at (0.64, 1.43) {$u$};
-    \node[grip label, anchor=north] at (0.0, -1.35) {$z$};
-  \end{scope}
+\p{\strong{3. Two equivariance regimes anchored here.} Because
+#{\mathrm{Pin}(3, 0, 1)} is non-abelian, two distinct equivariance structures
+split across the remainder of this section: \strong{(a)} learned motors
+#{u_{ij} = \exp(B_{ij})} yield joint #{(u, x)}-equivariance inside Circuits
+(proved for one layer in \ref{grip-00C5} and for the stack in \ref{grip-00C6}),
+while fixing non-central motors breaks equivariance in #{x} alone; and
+\strong{(b)} fixed scalar grade weights on Euclidean #{\mathrm{Cl}(n, 0)} yield
+input-only equivariance whose linear and bilinear core transfers to Strands
+(\ref{grip-00C9}).}
 
-  \node (eq1) at (1.82, 0.05) {$\gripeq{M}{1}$};
+\p{\strong{Resemblance check against \citet{Figure 1 and Section 3}{ruhe2023gcan}.}
+The assembled Circuits layer #{\Gamma} and stack #{\Gamma_{1:L}} match the GCAN
+group-action layer description of Ruhe et al. (2023) feature for feature up to
+Design choice D1 orientation and capped multiplier stubs:}
 
-  % Panel 2 (Middle): single composed map box equated by equivariance
-  \begin{scope}[xshift=4.35cm]
-    \node[draw=black, line width=0.9pt, fill=white, rounded corners=2pt,
-          minimum width=3.55cm, minimum height=0.72cm, font=\scriptsize, align=center] (mid) at (0.0, 0.05) {$L(\rho(g)x,\, g u g^{-1})$\\$= \rho(g)\,L(x, u)$};
-    \draw[grip even] (-0.85, 1.40) -- (mid.north -| -0.85, 0);
-    \draw[grip even] (0.85, 1.40) -- (mid.north -| 0.85, 0);
-    \draw[grip even] (mid.south) -- (0.0, -1.32);
-    \begin{scope}[on background layer]
-      \node[grip halo, fit=(mid), inner sep=3.5pt] {};
-    \end{scope}
-    \node[grip label, anchor=south] at (-0.85, 1.43) {$x$};
-    \node[grip label, anchor=south] at (0.85, 1.43) {$u$};
-    \node[grip label, anchor=north] at (0.0, -1.35) {$z$};
-  \end{scope}
-
-  \node (eq2) at (6.88, 0.05) {$\gripeq{M}{1}$};
-
-  % Panel 3 (RHS): L then rho(g) on output z
-  \begin{scope}[xshift=8.70cm]
-    \node[draw=black, line width=0.9pt, fill=white, rounded corners=2pt,
-          minimum width=2.24cm, minimum height=0.50cm] (L2) at (0.0, 0.36) {$L$};
-    \node[draw=black, line width=0.85pt, fill=white, rounded corners=2pt,
-          minimum width=0.96cm, minimum height=0.44cm, font=\scriptsize] (rg2) at (0.0, -0.62) {$\rho(g)$};
-    \draw[grip even] (-0.64, 1.40) -- (-0.64, 0.61);
-    \draw[grip even] (0.64, 1.40) -- (0.64, 0.61);
-    \draw[grip even] (L2.south) -- (rg2.north);
-    \draw[grip even] (rg2.south) -- (0.0, -1.32);
-    \node[grip label, anchor=south] at (-0.64, 1.43) {$x$};
-    \node[grip label, anchor=south] at (0.64, 1.43) {$u$};
-    \node[grip label, anchor=north] at (0.0, -1.35) {$z$};
-  \end{scope}
-\end{tikzpicture}}}
-
-\p{Because #{\rho(g)} preserves grades and #{q_k}, the same rule M
-factorization slides #{\rho(g)} past #{\Phi}, and linearity slides it past the
-residual copy and add spiders.}
-
-\p{\strong{(b) Fixed-weight Euclidean #{\mathrm{Cl}(n, 0)} equivariance in
-Strands.} On Euclidean #{\mathrm{Cl}(n, 0)}, #{\rho} factors through
-#{\mathrm{Pin}(n, 0) \twoheadrightarrow \mathrm{O}(n)} (kernel #{\{\pm 1\}}),
-and #{\Lambda^k \mathbb{R}^n} (#{0 \le k \le n}) are pairwise non-isomorphic
-absolutely irreducible real #{\mathrm{O}(n)}-representations
-(\citek{ruhe2024clifford}). In a spider-free Strands diagram (Design choice D7),
-any #{\mathrm{Pin}(n, 0)}-intertwiner #{T} slides past #{\rho(g)} by rule T3
-(\ref{grip-003S}, \ref{grip-007S}). Complexifying #{T} and applying
-\ref{grip-0047} (1) (the compact-group analogue of finite-group rule E3,
-\ref{grip-0041}, \ref{grip-0044}) kills off-grade blocks (#{j \neq k}) and
-reduces each grade-#{k} block to #{c_k \grip/id_{\Lambda^k}}, with real scalar
-#{c_k = \grip/tr(T|_{\Lambda^k}) / \binom{n}{k}}:}
-
-\grip/fig{\gripfit{\begin{tikzpicture}[baseline=(eqs.base), font=\small]
-  % Spider-free Strands intertwiner figure: T3 slide and E3 Schur reduction
-  \begin{scope}[xshift=0cm]
-    \node[grip transport, minimum width=0.95cm, minimum height=0.46cm, font=\scriptsize] (g1) at (0.0, 0.55) {$\rho(g)$};
-    \node[grip box, minimum width=0.95cm, minimum height=0.48cm] (T1) at (0.0, -0.42) {$T$};
-    \draw[grip even] (0.0, 1.35) -- (g1.north);
-    \draw[grip even] (g1.south) -- (T1.north);
-    \draw[grip even] (T1.south) -- (0.0, -1.25);
-    \begin{scope}[on background layer]
-      \node[grip halo, fit=(g1)(T1), inner sep=3.5pt] {};
-    \end{scope}
-    \node[grip label, anchor=south] at (0.0, 1.38) {$\Lambda^k$};
-    \node[grip label, anchor=north] at (0.0, -1.28) {$\Lambda^k$};
-  \end{scope}
-  \node (eqs) at (1.75, 0.05) {$\gripeq{T3}{1}$};
-  \begin{scope}[xshift=3.50cm]
-    \node[grip box, minimum width=0.95cm, minimum height=0.48cm] (T2) at (0.0, 0.54) {$T$};
-    \node[grip transport, minimum width=0.95cm, minimum height=0.46cm, font=\scriptsize] (g2) at (0.0, -0.41) {$\rho(g)$};
-    \draw[grip even] (0.0, 1.35) -- (T2.north);
-    \draw[grip even] (T2.south) -- (g2.north);
-    \draw[grip even] (g2.south) -- (0.0, -1.25);
-    \begin{scope}[on background layer]
-      \node[grip halo, fit=(T2), inner sep=3.5pt] {};
-    \end{scope}
-    \node[grip label, anchor=south] at (0.0, 1.38) {$\Lambda^k$};
-    \node[grip label, anchor=north] at (0.0, -1.28) {$\Lambda^k$};
-  \end{scope}
-  \node at (5.35, 0.05) {$\gripeq{E3}{c_k}$};
-  \begin{scope}[xshift=7.05cm]
-    \node[grip transport, minimum width=0.95cm, minimum height=0.46cm, font=\scriptsize] (g3) at (0.0, 0.05) {$\rho(g)$};
-    \draw[grip even] (0.0, 1.35) -- (g3.north);
-    \draw[grip even] (g3.south) -- (0.0, -1.25);
-    \node[grip label, anchor=south] at (0.0, 1.38) {$\Lambda^k$};
-    \node[grip label, anchor=north] at (0.0, -1.28) {$\Lambda^k$};
-  \end{scope}
-\end{tikzpicture}}}
+\table{
+  \thead{\tr{\th{Reference feature (\citek{ruhe2023gcan})}\th{Status}\th{Notes}}}
+  \tbody{
+    \tr{\td{Multivector channel stream #{x \in (\mathbb{G}_{3,0,1})^C}}\td{Exact match}\td{Even wire #{x} carried across the residual skip and stack.}}
+    \tr{\td{Learned motor exponential #{\exp(B_{ij})} + sandwich action #{\rho(u_{ij})(x_j)} + channel sum}\td{Exact match}\td{Folded into #{G} by rule Def with explicit parameter wires #{(w, B)}.}}
+    \tr{\td{Grade-wise normalization and gating #{\Psi} using #{q_k}}\td{Matched with smooth #{\varepsilon > 0}}\td{Uses #{\sqrt{q_k + \varepsilon}} per Design choice D6; degenerate #{e_0} blades remain smooth.}}
+    \tr{\td{Residual skip connection and #{L\times} layer stack}\td{Matched up to convention}\td{Drawn top to bottom (D1) with capped multiplier stubs and explicit #{\theta_{1:L} = (w_{1:L}, B_{1:L})} wires.}}
+  }
+}

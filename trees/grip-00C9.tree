@@ -1,0 +1,140 @@
+\import{grip-macros}
+\import{grip-0002}
+\meta{agent-authored}{true}
+\tag{math}
+\tag{grip}
+\taxon{Example}
+\title{Fixed-weight Clifford group equivariant layers and the correspondence with Strands}
+\date{2026-12-06}
+
+\p{A fixed-weight Clifford group equivariant neural network (CGENN,
+\citek{ruhe2024clifford}) on Euclidean #{\mathrm{Cl}(n, 0)} removes learned
+motors altogether and composes three operations: grade-preserving linear maps,
+grade-weighted geometric products, and grade-wise #{q_k}-gated nonlinearities.
+Because the weights are scalar invariants rather than non-central versors, the
+entire layer is equivariant in its inputs alone. Its linear and bilinear core
+lives naturally in spider-free Strands (Design choice D7), while the
+#{q_k}-gated nonlinearity stays in Circuits, joined across one F-1 interface
+statement.}
+
+\p{\strong{1. Linear and bilinear core in Strands (Euclidean
+#{\mathrm{Cl}(n, 0)}).} On Euclidean #{\mathrm{Cl}(n, 0)}, twisted conjugation
+factors through #{\mathrm{Pin}(n, 0) \twoheadrightarrow \mathrm{O}(n)} (kernel
+#{\{\pm 1\}}), and the grade subspaces #{\Lambda^k \mathbb{R}^n}
+(#{0 \le k \le n}) are pairwise non-isomorphic absolutely irreducible real
+#{\mathrm{O}(n)}-representations (\citet{Section 3}{ruhe2024clifford}).}
+
+\p{\strong{(a) Linear intertwiners and Schur reduction (rules T3 and E3).}
+In a spider-free Strands diagram, any #{\mathrm{Pin}(n, 0)}-intertwiner #{T} on
+#{\Lambda^k} slides past the transport box #{\rho(g)} by rule T3
+(\ref{grip-003S}, \ref{grip-007S}); complexifying #{T} and applying the
+compact-group Schur lemma (\ref{grip-0047} (1), the compact counterpart of rule
+E3 in \ref{grip-0041}, \ref{grip-0044}) kills off-grade blocks (#{j \neq k})
+and reduces each grade-#{k} block to #{c_k \grip/id_{\Lambda^k}} with real
+scalar #{c_k = \grip/tr(T|_{\Lambda^k}) / \binom{n}{k}}:}
+
+\grip/fig{
+  \let\w/1{\grip/wire/bot{\grip/even{s1a}{\Lambda^k}}{\Lambda^k}}
+  \let\b/g1{\grip/transport{s1g}{s1a}{1.1}{\rho(g)}}
+  \let\b/t1{\grip/coupon{s1t}{s1a}{s1a}{2.4}{T}}
+  \let\fr/0{\grip/frame/wide{3.5}{1.0}{\w/1#draw\b/g1#draw\b/t1#draw}}
+  \let\u/1{\grip/wire/bot{\grip/even{s2a}{\Lambda^k}}{\Lambda^k}}
+  \let\b/t2{\grip/coupon{s2t}{s2a}{s2a}{1.1}{T}}
+  \let\b/g2{\grip/transport{s2g}{s2a}{2.4}{\rho(g)}}
+  \let\st/1{\grip/rewrite{\fr/0}{T3}{1}{s1g,s1t}{\u/1#draw\b/t2#draw\b/g2#draw}}
+  \let\v/1{\grip/wire/bot{\grip/even{s3a}{\Lambda^k}}{\Lambda^k}}
+  \let\b/g3{\grip/transport{s3g}{s3a}{1.8}{\rho(g)}}
+  \let\st/2{\grip/rewrite{\st/1#target}{E3}{c_k}{s2t}{\v/1#draw\b/g3#draw}}
+  \let\ch/s{\grip/chain/prod{\st/1}{\st/2}{c_k}}
+  \ch/s#draw
+}
+
+\p{\strong{(b) Geometric product as a bilinear intertwiner without Schur
+reduction.} For any versor #{u \in \mathrm{Pin}(n, 0)} and multivectors
+#{x, y \in \mathrm{Cl}(n, 0)}, twisted conjugation is an algebra automorphism:}
+
+##{
+  \begin{aligned}
+    \rho(u)(xy)
+    &= u\, \alpha^{|u|}(xy)\, u^{-1} \\
+    &= \bigl(u\, \alpha^{|u|}(x)\, u^{-1}\bigr)
+       \bigl(u\, \alpha^{|u|}(y)\, u^{-1}\bigr)
+     = \rho(u)(x)\,\rho(u)(y),
+  \end{aligned}
+}
+
+\p{because #{\alpha^{|u|}} is an algebra automorphism and #{u^{-1} u = 1}.
+Projecting onto grades #{(j, k, \ell)} defines the grade-weighted geometric
+product}
+
+##{
+  m_{w_{jk\ell}}\bigl(x^{(j)}, y^{(k)}\bigr)
+  := w_{jk\ell}\, \pi_{\ell}\bigl(x^{(j)} y^{(k)}\bigr).
+}
+
+\p{This bilinear map is a #{\mathrm{Pin}(n, 0)}-intertwiner
+#{\Lambda^j \otimes \Lambda^k \to \Lambda^{\ell}} that slides past
+#{\rho(g) \otimes \rho(g)} by rule T3 in Strands. Because
+#{\Lambda^j \otimes \Lambda^k} is reducible and Schur's lemma does not collapse
+a bilinear intertwiner to a wire identity, the learned grade-triple weights
+#{w_{jk\ell}} remain carried as labels on the single product box:}
+
+\grip/fig{
+  \let\w/j{\grip/wire/span{\grip/even{p1j}{\Lambda^j}}{}{2.5}}
+  \let\w/k{\grip/wire/span{\grip/even{p1k}{\Lambda^k}}{}{2.5}}
+  \let\w/l{\grip/wire/span{\grip/wire/bot{\grip/even{p1l}{}}{\Lambda^{\ell}}}{2.5}{}}
+  \let\b/gj{\grip/transport{p1gj}{p1j}{1.1}{\rho(g)}}
+  \let\b/gk{\grip/transport{p1gk}{p1k}{1.1}{\rho(g)}}
+  \let\b/m{\grip/coupon{p1m}{p1j}{p1l}{2.5}{m_{w_{jk\ell}}}}
+  \let\fr/0{\grip/frame/wide{3.8}{0.95}{\w/j#draw\w/k#draw\w/l#draw\b/gj#draw\b/gk#draw\b/m#draw}}
+  \let\u/j{\grip/wire/span{\grip/even{p2j}{\Lambda^j}}{}{1.3}}
+  \let\u/k{\grip/wire/span{\grip/even{p2k}{\Lambda^k}}{}{1.3}}
+  \let\u/l{\grip/wire/span{\grip/wire/bot{\grip/even{p2l}{}}{\Lambda^{\ell}}}{1.3}{}}
+  \let\b/m2{\grip/coupon{p2m}{p2j}{p2l}{1.3}{m_{w_{jk\ell}}}}
+  \let\b/gl{\grip/transport{p2gl}{p2l}{2.6}{\rho(g)}}
+  \let\st/p{\grip/rewrite{\fr/0}{T3}{1}{p1gj,p1gk,p1m}{\u/j#draw\u/k#draw\u/l#draw\b/m2#draw\b/gl#draw}}
+  \let\sp/p{\grip/step/prod{\st/p}{1}}
+  \sp/p#draw
+}
+
+\p{\strong{2. The #{q_k}-gated nonlinearity in Circuits and the F-1 interface.}
+The grade-wise nonlinearity #{\Psi(z) = \sum_{k=0}^n \sigma_k(q_k(z)) N_{\varepsilon}(z^{(k)})}
+is nonlinear and therefore remains in Circuits (never mixed onto a Strands
+diagram). By \ref{grip-00C3} (2), #{\rho(g)} preserves every #{q_k(z)} and
+every grade #{z^{(k)}}, so #{\rho(g)} slides past #{\Psi} in Circuits in two
+rule-M steps with no parameter conjugation:}
+
+\grip/fig{
+  \let\w/z{\grip/wire/bot{\grip/even{q1z}{z}}{y}}
+  \let\w/e1{\grip/closed{\grip/wire/span{\grip/even{q1e1}{}}{1.1}{}}{1.7}}
+  \let\w/ys{\grip/wire/span{\grip/wire/bot{\grip/even{q1ys}{}}{y^*}}{2.6}{}}
+  \let\b/g1{\grip/mapbox{q1g}{q1z}{q1e1}{1.1}{\rho(g)}}
+  \let\b/ps1{\grip/mapbox{q1ps}{q1z}{q1ys}{2.6}{\Psi}}
+  \let\fr/0{\grip/frame/wide{4.1}{0.88}{\w/z#draw\w/e1#draw\w/ys#draw\b/g1#draw\b/ps1#draw}}
+  \let\u/z{\grip/wire/bot{\grip/even{q2z}{z}}{y}}
+  \let\u/ys{\grip/wire/span{\grip/wire/bot{\grip/even{q2ys}{}}{y^*}}{2.1}{}}
+  \let\b/m{\grip/mapbox{q2m}{q2z}{q2ys}{2.1}{\Psi\circ\rho(g)=\rho(g)\circ\Psi}}
+  \let\st/1{\grip/rewrite{\fr/0}{M}{1}{q1g,q1e1,q1ps}{\u/z#draw\u/ys#draw\b/m#draw}}
+  \let\v/z{\grip/wire/bot{\grip/even{q3z}{z}}{y}}
+  \let\v/e{\grip/closed{\grip/wire/span{\grip/even{q3e}{}}{1.4}{}}{2.0}}
+  \let\v/ys{\grip/wire/span{\grip/wire/bot{\grip/even{q3ys}{}}{y^*}}{2.9}{}}
+  \let\b/ps3{\grip/mapbox{q3ps}{q3z}{q3e}{1.4}{\Psi}}
+  \let\b/g3{\grip/mapbox{q3g}{q3z}{q3ys}{2.9}{\rho(g)}}
+  \let\st/2{\grip/rewrite{\st/1#target}{M}{1}{q2m}{\v/z#draw\v/e#draw\v/ys#draw\b/ps3#draw\b/g3#draw}}
+  \let\ch/q{\grip/chain/prod{\st/1}{\st/2}{1}}
+  \ch/q#draw
+}
+
+\p{\strong{F-1 interface statement and comparison with \ref{grip-00C5}.} Each
+Strands intertwiner of Part 1 (linear #{c_k \grip/id_{\Lambda^k}} and bilinear
+#{m_{w_{jk\ell}}}) evaluates to a smooth #{\mathrm{Pin}(n, 0)}-equivariant
+Circuits map box on #{\mathrm{Cl}(n, 0)} via the underlying real vector-space
+functor, where it composes with the Circuits map box #{\Psi} of Part 2 without
+mixing Strands and Circuits inside any single figure. Both the GCAN layer of
+\ref{grip-00C5} and the fixed-weight CGENN layer here share the same grade-wise
+#{q_k} invariance (\ref{grip-00C3}) and smooth Circuits backpropagation; they
+differ sharply in their symmetry group action: GCAN learns non-central motors
+in #{\mathrm{Spin}(3, 0, 1)} and is therefore equivariant only \em{jointly} in
+#{(B, x)}, whereas CGENN restricts to fixed scalar grade weights and
+grade-triple product labels on Euclidean #{\mathrm{Cl}(n, 0)} and is therefore
+equivariant in its inputs #{x} alone.}

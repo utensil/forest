@@ -1,0 +1,141 @@
+\import{grip-macros}
+\import{grip-0002}
+\meta{agent-authored}{true}
+\tag{math}
+\tag{grip}
+\taxon{Proposition}
+\title{Joint equivariance of one layer in its motors and inputs}
+\date{2026-12-06}
+
+\p{\strong{Setting:} Circuits with smooth [map boxes](grip-00AV), rule Def
+(\ref{grip-00BL}), rule M (\ref{grip-00B2}), and \ref{grip-00B4} (1) on the
+GCAN residual layer #{\Gamma(w, B, x) = x + \Psi(G(w, B, x))} of
+\ref{grip-00BA}.}
+
+\p{For every #{g \in \mathrm{Pin}(3, 0, 1)}, let #{g \cdot B} denote
+componentwise bivector conjugation #{(g \cdot B)_{ij} := g B_{ij} g^{-1} = \rho(g)(B_{ij})}
+(equivalently motor conjugation #{u_{ij} \mapsto g u_{ij} g^{-1}}), keep scalar
+weights #{w} fixed, and act on inputs by #{\rho(g)(x)_j := \rho(g)(x_j)}. Then
+one GCAN layer #{\Gamma} is jointly equivariant in #{(B, x)}:}
+
+##{
+  \Gamma\bigl(w,\, \rho(g)(B),\, \rho(g)(x)\bigr)
+  = \rho(g)\bigl(\Gamma(w, B, x)\bigr).
+}
+
+\proof{
+  \p{\strong{1. Unfolding #{\Gamma} and discharging the sublayers.} Unfold
+  #{\Gamma} by rule Def (\ref{grip-00BL}) into the copy skip, #{G}, #{\Psi},
+  and #{+}. Inside #{G} (\ref{grip-00BA}), the continuous algebra automorphism
+  #{a \mapsto g a g^{-1}} satisfies #{\exp(g B_{ij} g^{-1}) = g \exp(B_{ij}) g^{-1}}
+  ([motors](grip-00C4)). Writing #{u_{ij} := \exp(B_{ij})} (even parity
+  #{|u_{ij}| = 0}) and using #{\rho(g)(x_j) = g \alpha^{|g|}(x_j) g^{-1}} with
+  #{\alpha^{|g|}(u_{ij}) = u_{ij}},}
+
+  ##{
+    \begin{aligned}
+      \rho\bigl(g u_{ij} g^{-1}\bigr)\bigl(\rho(g)(x_j)\bigr)
+      &= g u_{ij} g^{-1} \bigl(g \alpha^{|g|}(x_j) g^{-1}\bigr) g u_{ij}^{-1} g^{-1} \\
+      &= g \bigl(u_{ij} \alpha^{|g|}(x_j) u_{ij}^{-1}\bigr) g^{-1}
+       = \rho(g)\bigl(\rho(u_{ij})(x_j)\bigr).
+    \end{aligned}
+  }
+
+  \p{Linearity of #{\rho(g)} then gives
+  #{G(w, \rho(g)(B), \rho(g)(x)) = \rho(g)(G(w, B, x))}. Next, by
+  \ref{grip-00C3} (1)-(2), #{\rho(g)} commutes with grade projection #{\pi_k}
+  and preserves #{q_k(z_i)}, so #{\Psi(\rho(g)(z)) = \rho(g)(\Psi(z))}. Finally,
+  #{\rho(g)} is linear, so it commutes with the copy skip and addition #{+}.}
+
+  \p{\strong{2. Down-then-up Circuits chain (rule Def and rule M).} First,
+  unfolding #{\Gamma} (rule Def) exposes #{G}, #{\Psi}, the copy skip, and
+  #{+}, and rule M (\ref{grip-00B2} (2), \ref{grip-00B4} (1)) composes the
+  discharged equivariance identity into a single map box:}
+
+  \grip/fig{
+    \let\w/w{\grip/wire/span{\grip/even{c1w}{w}}{}{2.8}}
+    \let\w/b{\grip/wire/span{\grip/even{c1b}{B}}{}{2.8}}
+    \let\w/e1{\grip/closed{\grip/wire/span{\grip/even{c1e1}{}}{1.1}{}}{1.7}}
+    \let\w/x{\grip/wire/bot{\grip/even{c1x}{x}}{y}}
+    \let\w/e2{\grip/closed{\grip/wire/span{\grip/even{c1e2}{}}{1.1}{}}{1.7}}
+    \let\w/ys{\grip/wire/span{\grip/wire/bot{\grip/even{c1ys}{}}{y^*}}{2.8}{}}
+    \let\b/pb{\grip/mapbox{c1pb}{c1b}{c1e1}{1.1}{\rho(g)}}
+    \let\b/px{\grip/mapbox{c1px}{c1x}{c1e2}{1.1}{\rho(g)}}
+    \let\b/gm{\grip/mapbox{c1gm}{c1w}{c1ys}{2.8}{\Gamma}}
+    \let\fr/0{\grip/frame/wide{6.4}{0.76}{\w/w#draw\w/b#draw\w/e1#draw\w/x#draw\w/e2#draw\w/ys#draw\b/pb#draw\b/px#draw\b/gm#draw}}
+    \let\u/w{\grip/wire/span{\grip/even{c2w}{w}}{}{3.2}}
+    \let\u/b{\grip/wire/span{\grip/even{c2b}{B}}{}{3.2}}
+    \let\u/eb{\grip/closed{\grip/wire/span{\grip/even{c2eb}{}}{1.0}{}}{1.6}}
+    \let\u/x{\grip/wire/bot{\grip/even{c2x}{x}}{y}}
+    \let\u/ex{\grip/closed{\grip/wire/span{\grip/even{c2ex}{}}{1.0}{}}{1.6}}
+    \let\u/eg{\grip/closed{\grip/wire/span{\grip/even{c2eg}{}}{3.2}{}}{3.75}}
+    \let\u/ep{\grip/closed{\grip/wire/span{\grip/even{c2ep}{}}{4.4}{}}{4.95}}
+    \let\u/s{\grip/wire/span{\grip/even{c2s}{}}{2.5}{5.6}}
+    \let\u/ys{\grip/wire/span{\grip/wire/bot{\grip/even{c2ys}{}}{y^*}}{5.6}{}}
+    \let\b/pb2{\grip/mapbox{c2pb}{c2b}{c2eb}{1.0}{\rho(g)}}
+    \let\b/px2{\grip/mapbox{c2px}{c2x}{c2ex}{1.0}{\rho(g)}}
+    \let\s/cp2{\grip/copy{c2cp}{c2x}{c2s}{2.1}{split}}
+    \let\b/g2{\grip/mapbox{c2g}{c2w}{c2eg}{3.2}{G}}
+    \let\b/ps2{\grip/mapbox{c2ps}{c2x}{c2ep}{4.4}{\Psi}}
+    \let\b/ad2{\grip/mapbox{c2ad}{c2x}{c2ys}{5.6}{+}}
+    \let\g/u2{\grip/group{c2gg}{c2cp,c2g,c2ps,c2ad,c2eg,c2ep}{$\Gamma$}{}}
+    \let\st/1{\grip/rewrite{\fr/0}{unfold}{1}{c1gm}{\u/w#draw\u/b#draw\u/eb#draw\u/x#draw\u/ex#draw\u/eg#draw\u/ep#draw\u/s#draw\u/ys#draw\b/pb2#draw\b/px2#draw\s/cp2#draw\b/g2#draw\b/ps2#draw\b/ad2#draw\g/u2#draw}}
+    \let\m/w{\grip/wire/span{\grip/even{c3w}{w}}{}{3.2}}
+    \let\m/b{\grip/wire/span{\grip/even{c3b}{B}}{}{3.2}}
+    \let\m/x{\grip/wire/bot{\grip/even{c3x}{x}}{y}}
+    \let\m/ys{\grip/wire/span{\grip/wire/bot{\grip/even{c3ys}{}}{y^*}}{3.2}{}}
+    \let\b/mb{\grip/mapbox{c3mb}{c3w}{c3ys}{3.2}{\Gamma(w,\rho(g)B,\rho(g)x)=\rho(g)\Gamma}}
+    \let\st/2{\grip/rewrite{\st/1#target}{M}{1}{c2pb,c2eb,c2px,c2ex,c2cp,c2g,c2ps,c2ad,c2eg,c2ep}{\m/w#draw\m/b#draw\m/x#draw\m/ys#draw\b/mb#draw}}
+    \let\ch/a{\grip/chain/prod{\st/1}{\st/2}{1}}
+    \ch/a#draw
+  }
+
+  \p{Second, factoring #{\rho(g)} out on the output #{y} by rule M and folding
+  the internal sublayers back into #{\Gamma} by rule Def completes the
+  top-level joint equivariance slide:}
+
+  \grip/fig{
+    \let\m/w{\grip/wire/span{\grip/even{d3w}{w}}{}{3.2}}
+    \let\m/b{\grip/wire/span{\grip/even{d3b}{B}}{}{3.2}}
+    \let\m/x{\grip/wire/bot{\grip/even{d3x}{x}}{y}}
+    \let\m/ys{\grip/wire/span{\grip/wire/bot{\grip/even{d3ys}{}}{y^*}}{3.2}{}}
+    \let\b/mb{\grip/mapbox{d3mb}{d3w}{d3ys}{3.2}{\Gamma(w,\rho(g)B,\rho(g)x)=\rho(g)\Gamma}}
+    \let\fr/0{\grip/frame/wide{6.8}{0.76}{\m/w#draw\m/b#draw\m/x#draw\m/ys#draw\b/mb#draw}}
+    \let\v/w{\grip/wire/span{\grip/even{c4w}{w}}{}{2.0}}
+    \let\v/b{\grip/wire/span{\grip/even{c4b}{B}}{}{2.0}}
+    \let\v/x{\grip/wire/bot{\grip/even{c4x}{x}}{y}}
+    \let\v/eg{\grip/closed{\grip/wire/span{\grip/even{c4eg}{}}{2.0}{}}{2.55}}
+    \let\v/ep{\grip/closed{\grip/wire/span{\grip/even{c4ep}{}}{3.2}{}}{3.75}}
+    \let\v/s{\grip/wire/span{\grip/even{c4s}{}}{1.4}{4.4}}
+    \let\v/ea{\grip/closed{\grip/wire/span{\grip/even{c4ea}{}}{4.4}{}}{5.0}}
+    \let\v/ys{\grip/wire/span{\grip/wire/bot{\grip/even{c4ys}{}}{y^*}}{6.1}{}}
+    \let\s/cp4{\grip/copy{c4cp}{c4x}{c4s}{1.0}{split}}
+    \let\b/g4{\grip/mapbox{c4g}{c4w}{c4eg}{2.0}{G}}
+    \let\b/ps4{\grip/mapbox{c4ps}{c4x}{c4ep}{3.2}{\Psi}}
+    \let\b/ad4{\grip/mapbox{c4ad}{c4x}{c4ea}{4.4}{+}}
+    \let\g/u4{\grip/group{c4gg}{c4cp,c4g,c4ps,c4ad,c4eg,c4ep}{$\Gamma$}{}}
+    \let\b/pr4{\grip/mapbox{c4pr}{c4x}{c4ys}{6.1}{\rho(g)}}
+    \let\st/3{\grip/rewrite{\fr/0}{M}{1}{d3mb}{\v/w#draw\v/b#draw\v/x#draw\v/eg#draw\v/ep#draw\v/s#draw\v/ea#draw\v/ys#draw\s/cp4#draw\b/g4#draw\b/ps4#draw\b/ad4#draw\g/u4#draw\b/pr4#draw}}
+    \let\z/w{\grip/wire/span{\grip/even{c5w}{w}}{}{2.4}}
+    \let\z/b{\grip/wire/span{\grip/even{c5b}{B}}{}{2.4}}
+    \let\z/x{\grip/wire/bot{\grip/even{c5x}{x}}{y}}
+    \let\z/e{\grip/closed{\grip/wire/span{\grip/even{c5e}{}}{2.4}{}}{3.0}}
+    \let\z/ys{\grip/wire/span{\grip/wire/bot{\grip/even{c5ys}{}}{y^*}}{4.2}{}}
+    \let\b/gm5{\grip/mapbox{c5gm}{c5w}{c5e}{2.4}{\Gamma}}
+    \let\b/pr5{\grip/mapbox{c5pr}{c5x}{c5ys}{4.2}{\rho(g)}}
+    \let\st/4{\grip/rewrite{\st/3#target}{fold}{1}{c4cp,c4g,c4ps,c4ad,c4eg,c4ep}{\z/w#draw\z/b#draw\z/x#draw\z/e#draw\z/ys#draw\b/gm5#draw\b/pr5#draw}}
+    \let\ch/b{\grip/chain/prod{\st/3}{\st/4}{1}}
+    \ch/b#draw
+  }
+}
+
+\p{\strong{Remark (why fixing non-central motors breaks input-only equivariance).}
+If the motors #{u_{ij} = \exp(B_{ij})} are held fixed while acting only on the
+input #{x}, equivariance requires #{\rho(u_{ij})\rho(g) = \rho(g)\rho(u_{ij})},
+that is, #{u_{ij} g = \pm g u_{ij}} for every #{g \in \mathrm{Pin}(3, 0, 1)}.
+Because #{\mathrm{Spin}(3, 0, 1)} is non-abelian, non-central motors fail to
+commute: for example, with #{u = \exp(\phi e_{12})} and
+#{g = \exp(\theta e_{23})} (#{\sin(2\phi), \sin(2\theta) \neq 0}), we have
+#{g u g^{-1} \neq u} and #{\rho(u)(\rho(g)(e_1)) \neq \rho(g)(\rho(u)(e_1))}.
+Input-only equivariance therefore requires removing learned motors in favor of
+fixed scalar grade weights and the geometric product (\ref{grip-00C9}).}

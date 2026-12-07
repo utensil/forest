@@ -1,0 +1,114 @@
+\import{grip-macros}
+\import{grip-0002}
+\meta{agent-authored}{true}
+\tag{math}
+\tag{grip}
+\taxon{Example}
+\title{Gradients as covectors: contragredient transformation and the Euclidean subgroup}
+\date{2026-12-06}
+
+\p{\strong{1. Top-level parameter and input gradients by rules S and E.}
+Equip #{\mathbb{G}_{3, 0, 1}} and #{\mathrm{Cl}^{(2)}(3, 0, 1)} with their
+nondegenerate Euclidean coordinate inner products #{\langle \cdot, \cdot \rangle}
+(distinct from the degenerate Clifford form #{q_k}), and couple a #{C^1} loss
+#{\ell(y)} to one GCAN layer #{y = x + \Psi(z)}, #{z = G(w, B, x)}
+(\ref{grip-00BA}) through the multiplier action}
+
+##{
+  A(w, B, x;\, y, \eta, z, \xi)
+  := \ell(y) + \bigl\langle \eta,\, x + \Psi(z) - y \bigr\rangle
+     + \bigl\langle \xi,\, G(w, B, x) - z \bigr\rangle.
+}
+
+\p{Closing #{(y, \eta)} and #{(z, \xi)} by rule S (\ref{grip-00AZ}) gives
+#{\eta^* = d\ell(y^*)} and #{\xi^* = (D_z \Psi)^{\dagger} \eta^*}. Reading
+#{(w, B, x)} at the top level by rule E (\ref{grip-00BK}) yields the exact
+parameter and input covector gradients of #{A^*}, with
+#{u_{ij} := \exp(B_{ij})}:}
+
+##{
+  \begin{aligned}
+    \partial_{w_{ij}} A^*
+    &= \bigl\langle \xi_i^*,\, \rho(u_{ij})(x_j) \bigr\rangle, \\
+    \lambda_{B_{ij}}^*
+    &= w_{ij}\, \bigl(D \exp_{B_{ij}}\bigr)^{\dagger}
+       \bigl(D_u \rho(u_{ij})(x_j)\bigr)^{\dagger} \xi_i^*, \\
+    \lambda_{x_j}^*
+    &= \eta_j^* + \sum_{i=1}^C w_{ij}\, \rho(u_{ij})^{\dagger} \xi_i^*.
+  \end{aligned}
+}
+
+\grip/fig{
+  \let\w/l{\grip/closed{\grip/wire/span{\grip/even{v1l}{}}{0.8}{}}{1.5}}
+  \let\w/w{\grip/wire/span{\grip/even{v1w}{w}}{}{2.6}}
+  \let\w/b{\grip/wire/span{\grip/even{v1b}{B}}{}{2.6}}
+  \let\w/x{\grip/closed{\grip/even{v1x}{x}}{5.0}}
+  \let\w/e{\grip/closed{\grip/wire/span{\grip/even{v1e}{}}{2.6}{}}{3.3}}
+  \let\b/id{\grip/mapbox{v1id}{v1l}{v1x}{0.8}{\grip/id_{w,B,x}}}
+  \let\b/gm{\grip/mapbox{v1gm}{v1w}{v1e}{2.6}{\Gamma}}
+  \let\b/el{\grip/actionbox{v1el}{v1x}{v1x}{4.3}{\ell}}
+  \let\fr/0{\grip/frame/wide{5.4}{0.82}{\w/l#draw\w/w#draw\w/b#draw\w/x#draw\w/e#draw\b/id#draw\b/gm#draw\b/el#draw}}
+  \let\u/l{\grip/closed{\grip/wire/span{\grip/even{v2l}{}}{0.8}{}}{1.5}}
+  \let\u/w{\grip/closed{\grip/even{v2w}{w}}{3.9}}
+  \let\u/b{\grip/closed{\grip/even{v2b}{B}}{3.9}}
+  \let\u/x{\grip/closed{\grip/even{v2x}{x}}{3.9}}
+  \let\b/id2{\grip/mapbox{v2id}{v2l}{v2x}{0.8}{\grip/id_{w,B,x}}}
+  \let\b/el2{\grip/actionbox{v2el}{v2w}{v2x}{3.1}{\ell\circ\Gamma}}
+  \let\st/1{\grip/rewrite{\fr/0}{S}{1}{v1gm,v1e,v1el,v1x}{\u/l#draw\u/w#draw\u/b#draw\u/x#draw\b/id2#draw\b/el2#draw}}
+  \let\v/l{\grip/closed/lbl{\grip/wire/span{\grip/even{v3l}{}}{2.2}{}}{3.4}{(\partial_w A^*,\lambda_B^*,\lambda_x^*)}}
+  \let\v/w{\grip/wire/span{\grip/even{v3w}{w}}{}{2.2}}
+  \let\v/b{\grip/wire/span{\grip/even{v3b}{B}}{}{2.2}}
+  \let\v/x{\grip/wire/span{\grip/even{v3x}{x}}{}{2.2}}
+  \let\b/r{\grip/actionbox{v3r}{v3l}{v3x}{2.2}{A^*(w,B,x)}}
+  \let\st/2{\grip/rewrite{\st/1#target}{E}{1}{v2id,v2l,v2el,v2w,v2b,v2x}{\v/l#draw\v/w#draw\v/b#draw\v/x#draw\b/r#draw}}
+  \let\ch/g{\grip/chain/prod{\st/1}{\st/2}{1}}
+  \ch/g#draw
+}
+
+\p{\strong{2. Contragredient covectors versus Euclidean gradient vectors.}
+Rule E reads out covectors (linear functionals on tangent variations, i.e.,
+multiplier values). When #{\ell} is invariant (#{\ell(\rho(g)(y)) = \ell(y)}),
+\ref{grip-00C5} gives the joint invariance
+#{A^*(w, \rho(g)(B), \rho(g)(x)) = A^*(w, B, x)}. Differentiating by
+\ref{grip-00B4} (2) proves that for \em{every} #{g \in \mathrm{Pin}(3, 0, 1)},
+both the input covector and the bivector covector transform contragrediently
+under the joint action (while holding non-central #{B} fixed breaks input-only
+contragredience, just as in \ref{grip-00C5}; input-only contragredience holds
+for fixed-weight CGENN layers in \ref{grip-00C9}):}
+
+##{
+  \begin{aligned}
+    \lambda_x^*\bigl(w,\, \rho(g)(B),\, \rho(g)(x)\bigr)
+    &= \bigl(\rho(g)^*\bigr)^{-1}\, \lambda_x^*(w, B, x), \\
+    \lambda_B^*\bigl(w,\, \rho(g)(B),\, \rho(g)(x)\bigr)
+    &= \bigl(\rho(g)^*\bigr)^{-1}\, \lambda_B^*(w, B, x).
+  \end{aligned}
+}
+
+\p{Converting the covector #{\lambda_x^*} into a primal gradient vector
+#{\nabla_x A^*} via the Euclidean coordinate inner product
+#{\langle \nabla_x A^*, h \rangle = \lambda_x^*(h)} replaces
+#{(\rho(g)^*)^{-1}} by #{(\rho(g)^{\top})^{-1}}. This coincides with the
+primal action #{\rho(g)} if and only if #{\rho(g)} is orthogonal for the
+Euclidean coordinate inner product, which holds for every #{g} in the Euclidean
+subgroup #{\mathrm{Pin}(3, 0)}, where #{\rho(g)^{\top} = \rho(g)^{-1}}.}
+
+\p{\strong{Projective translation shear counterexample.} Translations in
+#{\mathrm{Spin}(3, 0, 1)} act by non-orthogonal shears on coordinate vectors.
+For #{t \in \mathbb{R} \setminus \{0\}}, the translation motor
+#{u = \exp(\frac{t}{2} e_{01}) = 1 + \frac{t}{2} e_{01}} has inverse
+#{u^{-1} = 1 - \frac{t}{2} e_{01}} (since #{e_{01}^2 = -e_0^2 e_1^2 = 0}) and
+maps #{e_1} to}
+
+##{
+  \rho(u)(e_1)
+  = \Bigl(1 + \tfrac{t}{2} e_{01}\Bigr)\, e_1\, \Bigl(1 - \tfrac{t}{2} e_{01}\Bigr)
+  = e_1 + t e_0,
+}
+
+\p{because #{e_{01} e_1 = e_0} and #{e_1 e_{01} = -e_0}. Its squared Euclidean
+coordinate norm is #{1 + t^2 \neq 1}, so #{\rho(u)} is not orthogonal and
+#{(\rho(u)^{\top})^{-1} \neq \rho(u)}. Thus Euclidean gradient vectors are
+equivariant under #{\mathrm{Pin}(3, 0)} but not under full
+#{\mathrm{Pin}(3, 0, 1)} translations, whereas Circuits multiplier covectors
+remain contragredient for the entire group #{\mathrm{Pin}(3, 0, 1)}.}
