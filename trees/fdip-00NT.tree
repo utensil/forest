@@ -5,54 +5,82 @@
 \title{Ideal labels of a first-order calculus}
 \date{2026-11-12}
 
-\p{Let #{X} be a finite set and let #{k} be a commutative unital
-ring. Write #{A} for the ring of functions #{X\to k}, with
-pointwise addition and multiplication. For #{x\neq y} in #{X},
-let #{e_{xy}} be a symbol, and let #{\Omega} be the direct sum
-of one copy of #{k} for each such pair. A function #{f\in A}
-acts on the left and on the right by
-##{(f\cdot a)_{xy}=f(x)a_{xy},\qquad
- (a\cdot f)_{xy}=a_{xy}f(y).}
-An #{A}-sub-bimodule of #{\Omega} is an additive subgroup closed
-under both actions. These sub-bimodules are exactly the sums
+\p{Let #{X} be a finite set, let #{k} be a commutative unital ring, and
+write #{A=\mathcal F_k(X)} for the ring of functions #{X\to k}. A
+\em{first-order differential calculus} over #{A} is a unital
+#{A}-bimodule #{\Gamma} (#{1_A\cdot\omega=\omega=\omega\cdot 1_A}) with
+a #{k}-linear derivation #{\extd:A\to\Gamma},
+##{\extd(fg)=(\extd f)\cdot g+f\cdot(\extd g),}
+such that #{\Gamma=A\cdot\extd A}. By the Leibniz identity
+##{f\cdot(\extd g)\cdot h=f\cdot\extd(gh)-(fg)\cdot\extd h,}
+this is equivalent to #{\Gamma=A\cdot\extd A\cdot A}, and
+#{\extd(1_A)=0} forces the left and right #{k}-actions on #{\Gamma} to
+agree.}
+
+\p{Let #{\Omega=\bigoplus_{x\neq y}k e_{xy}} with #{A}-bimodule actions
+##{(f\cdot a)_{xy}=f(x)a_{xy},\qquad (a\cdot f)_{xy}=a_{xy}f(y)}
+and universal derivation
+##{\covwedge_u f=\sum_{x\neq y}\bigl(f(y)-f(x)\bigr)e_{xy}.}
+Then #{(\Omega,\covwedge_u)} is the universal first-order differential
+calculus over #{A}: every first-order calculus #{(\Gamma,\extd)} is
+canonically isomorphic to #{\Omega / N} for a unique #{A}-sub-bimodule
+#{N\subseteq\Omega}. The #{A}-sub-bimodules of #{\Omega} are exactly
 ##{N=\bigoplus_{x\neq y}I_{xy}e_{xy},}
-where each #{I_{xy}} is an ideal of #{k}. The quotient bimodule
-has coefficient ring #{k/I_{xy}} on the pair #{(x,y)}. When
-#{k} is a field, each ideal is #{0} or #{k}, so the quotient is
-the free calculus on a directed graph with no loop. That field
-case is the correspondence of
+with each #{I_{xy}} an ideal of #{k}, giving quotient ring #{k/I_{xy}}
+on #{(x,y)}. When #{k} is a field, each ideal is #{0} or #{k}, yielding
+the loop-free digraph correspondence of
 \citet{pp. 3159-3178}{dimakis1994finite}.}
 
 \proof{
-\p{Let #{\delta_z} be the function with value #{1} at #{z} and
-value #{0} elsewhere. This small delta is the Kronecker delta,
-including #{\delta_x(y)=\delta_{xy}}. It corresponds to the Dirac
-delta at one point and to the position eigenvector there. The
-codifferential of continuum forms is the adjoint #{\extdag} of
-\ref{fdip-00PV}. For #{v\in N} and #{x\neq y},
-##{\delta_x\cdot v\cdot\delta_y=v_{xy}e_{xy}}
-lies in #{N}, because #{N} is a sub-bimodule. Thus every
-component of an element of #{N} lies in #{N}. Let
-#{I_{xy}} be the set of #{c\in k} for which #{c e_{xy}} lies in
-#{N}. If #{c} and #{d} lie in #{I_{xy}}, then so does #{c+d}.
-If #{r\in k} and #{c\in I_{xy}}, the constant function of value
-#{r} multiplies #{c e_{xy}} to #{(rc)e_{xy}}, so #{rc} lies in
-#{I_{xy}}. Hence #{I_{xy}} is an ideal, and
-#{N} is the displayed sum.}
+\p{Let #{\delta_z} be the Kronecker indicator at #{z} (distinct from
+#{\extdag} in \ref{fdip-00PV}). On #{\Omega}, #{\covwedge_u} is
+#{k}-linear, satisfies the Leibniz rule by
+##{f(y)g(y)-f(x)g(x)=(f(y)-f(x))g(y)+f(x)(g(y)-g(x)),}
+and generates #{\Omega} since #{\delta_x\cdot\covwedge_u\delta_y=e_{xy}}
+for #{x\neq y}. Thus #{(\Omega,\covwedge_u)} is a first-order calculus.}
 
-\p{Conversely, fix an ideal #{I_{xy}} for each ordered pair
-#{x\neq y}. The displayed sum is an additive subgroup. Left
-multiplication by #{f} multiplies the #{(x,y)} component by
-#{f(x)}, and right multiplication multiplies it by #{f(y)}.
-Both scalars preserve the ideal, so the sum is a sub-bimodule.
-The quotient on that component is #{k/I_{xy}}.}
+\p{Given a first-order calculus #{(\Gamma,\extd)}, define a #{k}-linear
+map #{\pi:\Omega\to\Gamma} by #{\pi(e_{xy})=\delta_x\cdot\extd\delta_y}.
+Left #{A}-linearity is
+##{\pi(f\cdot e_{xy})=f(x)\delta_x\,\extd\delta_y
+=(f\delta_x)\,\extd\delta_y=f\cdot\pi(e_{xy}).}
+For right #{A}-linearity, applying #{\extd} to #{\delta_y^2=\delta_y}
+and multiplying on the left by #{\delta_x} (#{\delta_x\delta_y=0} for
+#{x\neq y}) gives
+##{\delta_x(\extd\delta_y)=\delta_x(\extd\delta_y)\delta_y,}
+whence
+##{\pi(e_{xy})\cdot f=\delta_x(\extd\delta_y)\delta_y f
+=f(y)\delta_x(\extd\delta_y)=\pi(e_{xy}\cdot f).}}
 
-\p{A field has exactly two ideals, #{0} and itself. Keeping the
-pairs with ideal #{0} and discarding the pairs with ideal
-#{k} is a directed graph with no loop. For a ring that is not a
-field the same description is too small. Take #{k=\mathbb Z}
-and one ordered pair with ideal #{2\mathbb Z}, and take every
-other ideal to be #{0}. The quotient coefficient on that pair
-is #{\mathbb Z/2\mathbb Z}, which is neither #{0} nor
-#{\mathbb Z}.}
+\p{Inserting the vanishing diagonal terms #{f(x)-f(x)=0} and using
+#{\sum_x\delta_x=1_A} and #{\extd(1_A)=0} gives
+##{\begin{aligned}
+\pi(\covwedge_u f)
+&=\sum_{x,y}\bigl(f(y)-f(x)\bigr)\delta_x\,\extd\delta_y\\
+&=\Bigl(\sum_x\delta_x\Bigr)\extd\Bigl(\sum_y f(y)\delta_y\Bigr)
+ -\sum_x f(x)\delta_x\,\extd\Bigl(\sum_y\delta_y\Bigr)
+ =\extd f.
+\end{aligned}}
+Any #{A}-bimodule map #{\pi':\Omega\to\Gamma} with
+#{\pi'\circ\covwedge_u=\extd} obeys
+##{\pi'(e_{xy})=\pi'(\delta_x\covwedge_u\delta_y)=\delta_x\,\extd\delta_y,}
+so #{\pi} is unique. Because #{\Gamma=A\cdot\extd A}, #{\pi} is
+surjective, giving #{\Gamma\cong\Omega / N} for the unique sub-bimodule
+#{N=\ker\pi}. Equivalently, #{\Omega\cong\ker(m:A\otimes_k A\to A)} via
+#{e_{xy}\leftrightarrow\delta_x\otimes\delta_y}.}
+
+\p{For any #{A}-sub-bimodule #{N\subseteq\Omega}, every #{v\in N} and
+#{x\neq y} satisfy
+##{\delta_x\cdot v\cdot\delta_y=v_{xy}e_{xy}\in N.}
+Setting #{I_{xy}=\{c\in k:c e_{xy}\in N\}}, closure under addition and
+constant functions shows #{I_{xy}} is an ideal and
+#{N=\bigoplus_{x\neq y}I_{xy}e_{xy}}. Conversely, any family of ideals
+#{I_{xy}} defines a sub-bimodule because left and right multiplication
+by #{f} scale the #{(x,y)} component by #{f(x)} and #{f(y)}, with
+quotient #{k/I_{xy}}.}
+
+\p{A field has only the ideals #{0} and #{k}, so the surviving pairs
+form a loop-free directed graph. Over #{\mathbb Z}, taking
+#{I_{xy}=2\mathbb Z} on one pair and #{0} elsewhere gives quotient
+#{\mathbb Z/2\mathbb Z}, which is neither #{0} nor #{\mathbb Z}.}
 }
