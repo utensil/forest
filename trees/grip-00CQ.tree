@@ -87,20 +87,15 @@ architecture in one Circuits figure:}
 }
 
 \p{\strong{Resemblance check against \citet{Figures 2 and 3}{lipman2023flow}.}
-Across Chapter 9, conditional flow matching remains the weakest architectural
-resemblance target because Lipman et al. plot density contours and trajectories
-rather than box-and-wire diagrams; each feature of the paired workflow is
-checked below:}
-
-\table{
-  \thead{\tr{\th{Reference feature (\citet{Figures 2 and 3}{lipman2023flow})}\th{Status}\th{Notes}}}
-  \tbody{
-    \tr{\td{Continuous density contours and probability-path trajectories}\td{Not matched}\td{Weakest resemblance target in Chapter 9: Lipman et al. plot density trajectories rather than a block diagram, whereas Grip draws the discrete solver stack #{S_{N,h}}.}}
-    \tr{\td{Learned velocity field #{v_{\theta}} inside an ODE integrator loop}\td{Exact match}\td{Rendered as opaque #{v_{\theta}} inside the #{N\times} residual Euler stack #{S_{N,h}} (matching \ref{grip-00B8}, \ref{grip-00BU}).}}
-    \tr{\td{Simulation-free training paired with ODE sampling}\td{Exact match}\td{The two-column overview places the single-sample regression block (#{1\times}, \ref{grip-00CL}) beside the #{N\times} Euler sampler #{S_{N,h}} (\ref{grip-00CJ}).}}
-    \tr{\td{Noise-to-data transport orientation #{x_0 \to x_N}}\td{Matched up to convention}\td{Drawn top to bottom per Design choice D1 with explicit parameter wire #{\theta} and multiplier wire #{x_N^*}.}}
-  }
-}
+Across Chapter 9, conditional flow matching remains the weakest visual
+resemblance target because Lipman et al. plot continuous density contours and
+trajectories rather than box-and-wire diagrams. Instead, Grip draws the
+noise-to-data transport #{x_0 \to x_N} top to bottom under Design choice D1 as
+the #{N \times} residual Euler solver #{S_{N, h}} (\ref{grip-00CJ}, inheriting
+\ref{grip-00B8} and \ref{grip-00BU}) beside the #{1 \times} simulation-free
+regression block (\ref{grip-00CL}), making explicit both the velocity field
+#{v_{\theta}} inside the ODE loop and the separation between training and
+sampling.}
 
 \p{While training stays strictly inside the left-hand #{1 \times} column with
 no ODE adjoint, differentiating through the trained right-hand sampler

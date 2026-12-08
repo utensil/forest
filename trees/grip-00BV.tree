@@ -90,17 +90,29 @@ scaled dot-product attention is drawn directly from Circuits objects:}
   \fr/0#draw
 }
 
-\p{\strong{Correspondence with the literature and with physics.} Each
-Transformer component maps onto Circuits with its exact agreements, differences,
-practical research impact, and route forward:}
+\p{\strong{Physics counterparts and substantive differences.} Query, key, and
+value fan-out uses a copy spider whose backward pullback sums the three
+branches by copy and add duality (\ref{grip-00BF}, \ref{grip-00B2}), while
+three genuine differences separate Transformer blocks
+(\citek{vaswani2017attention}, \citek{xiong2020layer}) from standard physics
+circuits:}
 
-\table{
-  \thead{\tr{\th{Literature (\citek{vaswani2017attention}, \citek{xiong2020layer})}\th{Physics counterpart}\th{Grip rendering}\th{Agrees}\th{Differs, practical impact, and route forward}}}
-  \tbody{
-    \tr{\td{#{Q, K, V} projections and fan-out (\citet{Figure 2}{vaswani2017attention})}\td{Linear change of variables and shared field (\ref{grip-00BF}, \ref{grip-00B2})}\td{Copy spider into three linear map boxes #{W_Q, W_K, W_V}}\td{Copy and add duality sums the three pullbacks #{\eta_{\mathsf{Q}} W_Q^{\top} + \eta_{\mathsf{K}} W_K^{\top} + \eta_{\mathsf{V}} W_V^{\top}} rule by rule}\td{Standard architecture diagrams omit the capped multiplier stubs below #{W_Q, W_K, W_V}.}}
-    \tr{\td{Scaled dot-product scores and softmax (\citet{Figure 2}{vaswani2017attention})}\td{Bilinear pairing and Gibbs-like weights (no exact linear physics counterpart for softmax)}\td{Map boxes #{S = \mathsf{Q}\mathsf{K}^{\top}/\sqrt{d_h}}, #{\operatorname{softmax}}, and #{P \mathsf{V}}, folded into one attention box}\td{Smooth map composition and exact Jacobian pullback by rules S, M, and E (\ref{grip-00BZ})}\td{Softmax normalization has no physics counterpart in the quadratic band; top-k sparse attention breaks smoothness (outside smooth band; route: subgradient rule S beside \ref{grip-00AU}).}}
-    \tr{\td{Layer normalization (\citek{ba2016layer}; Add and Norm in \citet{Figure 1}{vaswani2017attention})}\td{Token-wise nonlinear rescaling map (\ref{grip-00B4})}\td{Map box #{\nu_{\varepsilon}} with #{\varepsilon > 0}}\td{Smooth map box; token-wise action commutes with #{\mathfrak{S}_n} (\ref{grip-00BX}); post-layer-normalization versus pre-layer-normalization placement derived rule by rule (\ref{grip-00BW})}\td{#{\varepsilon = 0} is singular on constant rows (excluded by Design choice D6); non-identity Jacobian #{D \nu_{\varepsilon}} breaks the Euler depth limit in post-layer-normalization placement.}}
-    \tr{\td{Feed-forward block #{F} (\citet{Section 3.3}{vaswani2017attention})}\td{Token-wise residual branch (\ref{grip-00BR})}\td{Named map box #{F}, unfolding by rule Def into #{W_1, \sigma, W_2}}\td{Token-wise equivariance and exact parameter gradients (\ref{grip-00BT})}\td{Original paper uses rectified linear units; Grip uses smooth #{\sigma} (rectified linear unit kinks sit outside the smooth band; route: convex subgradient rule S beside \ref{grip-00AU}).}}
-    \tr{\td{Positional encoding #{r_i} and causal mask #{\mathcal{M}_{ij}}}\td{Explicit symmetry-breaking background field (\ref{grip-00B4})}\td{Additive input box #{+ R} and additive score box #{+ \mathcal{M}}}\td{Exact localization of where #{\mathfrak{S}_n} permutation equivariance fails (\ref{grip-00BX})}\td{Key-value caching during autoregressive decoding changes runtime cost rather than mathematical value; Grip proves value agreement (congruence, \ref{grip-00BL}) without modelling cache cost.}}
-  }
+\ul{
+  \li{\em{Softmax normalization has no physics counterpart:} exponential score
+  weights resemble Boltzmann weights, but row normalization coupling all keys
+  lies outside the quadratic band (though it differentiates smoothly under
+  rules S, M, and E in \ref{grip-00BZ}); top-#{k} sparse attention breaks
+  smoothness and sits outside Design choice D6 (\ref{grip-00AU}).}
+  \li{\em{Layer normalization regularity and placement:} layer normalization
+  (\citek{ba2016layer}) requires #{\varepsilon > 0} because #{\varepsilon = 0}
+  is singular on constant rows (Design choice D6), and its non-identity
+  Jacobian #{D \nu_{\varepsilon}} breaks the Euler depth limit in
+  post-layer-normalization placement (\ref{grip-00BW}).}
+  \li{\em{Symmetry breaking, activations, and caching:} causal masks
+  #{\mathcal{M}_{ij}} and positional encodings #{r_i} act as explicit
+  symmetry-breaking background fields breaking #{\mathfrak{S}_n} equivariance
+  by design (\ref{grip-00B4}, \ref{grip-00BX}); smooth #{\sigma} replaces the
+  rectified linear unit in #{F} (\citet{Section 3.3}{vaswani2017attention},
+  \ref{grip-00AU}); and key-value caching changes runtime cost rather than
+  mathematical value (congruence, \ref{grip-00BL}).}
 }

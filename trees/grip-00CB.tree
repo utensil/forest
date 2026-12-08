@@ -58,15 +58,19 @@ distance of the marginal law #{p_t} from #{\mathcal{N}(0, I_d)}:}
   \xrightarrow{\;\bar{\alpha}_t \to 0\;} 0.
 }
 
-\p{The following correspondence table maps the components of
-\citek{ho2020denoising} to Chapter 6's quadratic band and records practical
-research impact:}
-
-\table{
-  \thead{\tr{\th{Literature (\citek{ho2020denoising})}\th{Physics counterpart}\th{Grip rendering}\th{Agrees}\th{Differs, practical impact, and route forward}}}
-  \tbody{
-    \tr{\td{Forward Gaussian transition #{q(x_t \mid x_{t-1})}}\td{Discrete Ornstein-Uhlenbeck propagator and [Gaussian kernel boxes](grip-0093) (\ref{grip-004D})}\td{Normalized quadratic-band kernel box #{q_t} via IP6 (\ref{grip-005P})}\td{Exact composition (C2, C4), exact posterior disintegration for #{t \ge 2} (C6), and running scalar #{1}}\td{At #{t = 1}, #{q(x_0 \mid x_1, x_0) = \delta_{x_0}} is degenerate and outside C6; non-Gaussian data laws #{q_0} lie outside IP6 (\ref{grip-005P}; route: Channels in \ref{grip-006U}).}}
-    \tr{\td{Reverse kernel #{p_{\theta}(x_{t-1} \mid x_t)} and denoiser #{\varepsilon_{\theta}(x_t, t)}}\td{Time-reversed diffusive step driven by an external control field}\td{Opaque smooth map box #{\varepsilon_{\theta}} feeding a Gaussian reverse kernel #{p_{\theta, t}} (\ref{grip-00CE})}\td{Exact reverse-chain folding and exact parameter gradients of per-sample losses (rules S and E)}\td{The true reverse marginal #{q(x_{t-1} \mid x_t)} is non-Gaussian for general #{q_0}, so #{p_{\theta}} approximates it and multi-step marginalization stays outside C2 (route: Channels in \ref{grip-006U}).}}
-    \tr{\td{Denoising score matching objective and Tweedie's formula (\citek{vincent2011connection}, \citek{efron2011tweedie})}\td{Log-partition gradient versus saddle-point readout}\td{Analytic KL-to-quadratic reduction + rule S/E pullback (\ref{grip-00CF}); Gaussian Tweedie by C2 + E (\ref{grip-00CG})}\td{Outer expectation over #{(X_0, \varepsilon)} is one stated analytic step; Gaussian prior gives exact Tweedie}\td{For general #{q_0}, integrating over closed latent #{X_0} yields a posterior mean rather than rule E's stationary point (\ref{grip-00CG}); practical impact: non-Gaussian posterior expectations sit outside rule E (route: Channels Proposition in \ref{grip-006U}).}}
-  }
-}
+\p{\strong{Physics counterparts and substantive differences.} Forward steps
+#{q_t} correspond to discrete Ornstein-Uhlenbeck propagators rendered as
+quadratic-band \vocabk{Gaussian Markov kernels}{grip-0093} (\ref{grip-004D},
+interface IP6 in \ref{grip-005P}), while reverse steps #{p_{\theta, t}}
+correspond to controlled time-reversed transitions driven by the opaque
+denoiser #{\varepsilon_{\theta}} (\ref{grip-00CE}). Three boundaries separate
+diffusion models (\citek{ho2020denoising}) from the quadratic and stationary
+bands: (i) at #{t = 1}, the conditional posterior degenerates to a Dirac mass
+outside rule C6 (\ref{grip-00BB}), and general non-Gaussian data laws #{q_0}
+sit outside IP6 (\ref{grip-005P}); (ii) because the true reverse marginal
+#{q(x_{t-1} \mid x_t)} is non-Gaussian for general #{q_0}, multi-step reverse
+marginalization leaves rule C2; and (iii) while denoising score matching
+(\citek{vincent2011connection}, \ref{grip-00CF}) differentiates an outer
+expectation over #{(X_0, \varepsilon)} by one analytic step, integrating over
+closed #{X_0} yields Tweedie's posterior mean (\citek{efron2011tweedie}) rather
+than rule E's stationary value (\ref{grip-00CG}, \ref{grip-00CN}).}

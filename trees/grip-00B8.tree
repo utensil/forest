@@ -142,19 +142,12 @@ starting frame of the top-level backpropagation derivation in \ref{grip-00BS}:}
   \sp/s#draw
 }
 
-\p{\strong{Resemblance check against \citet{Figure 2}{he2016deep}.} The table
-below verifies each visual feature of the reference figure against the Grip
-frames above:}
-
-\table{
-  \thead{\tr{\th{Reference feature (\citet{Figure 2}{he2016deep})}\th{Status}\th{Notes}}}
-  \tbody{
-    \tr{\td{Vertical stack of two weight layers (#{W_1, W_2})}\td{Matched}\td{Drawn top to bottom inside the dashed #{F_{\theta}} group (Design choice D1 matches He et al.'s top-to-bottom flow).}}
-    \tr{\td{Nonlinearity between weight layers}\td{Matched in layout; label differs}\td{He et al. place a rectified linear unit; Grip places a smooth activation #{\sigma} because rectified linear units sit outside the smooth band (\ref{grip-00BR}).}}
-    \tr{\td{Identity skip arc beside the branch}\td{Matched}\td{Copy spider (black dot) splits a parallel bypass wire around #{F_{\theta}}.}}
-    \tr{\td{Elementwise addition at block bottom}\td{Matched}\td{Addition map box #{+} combines the skip wire and branch output (dualizes to copying multipliers by rule M).}}
-    \tr{\td{Repetition of blocks (#{L \times})}\td{Matched}\td{Dashed group outline with #{L \times} badge wraps the stacked blocks.}}
-    \tr{\td{Single tensor arrows (no dual wires)}\td{Partial match}\td{Short capped multiplier stubs stay visible below internal map boxes so every diagram retains exact Circuits semantics (\ref{grip-00BH}).}}
-    \tr{\td{Implicit weights (no parameter wires)}\td{Matched up to convention}\td{Parameters appear as box subscripts #{\theta} in forward and state-gradient views and as explicit wires #{\Theta} when differentiated (\ref{grip-00AV}, \ref{grip-00BT}).}}
-  }
-}
+\p{\strong{Resemblance check against \citet{Figure 2}{he2016deep}.} The folded
+block #{B_{\theta}} and #{L \times} stack #{S_L} match He et al. Fig. 2 top to
+bottom (two weight layers, copy-spider identity skip, bottom addition, and
+repeated stack), differing only in three deliberate Circuits conventions:
+smooth activation #{\sigma} replaces the non-smooth rectified linear unit
+([residual stream](grip-00BR)), short capped multiplier stubs stay visible below
+internal map boxes (\ref{grip-00BH}), and weights appear as box subscripts
+#{\theta} until differentiated on an explicit wire #{\Theta} (\ref{grip-00AV},
+\ref{grip-00BT}).}
