@@ -1,0 +1,34 @@
+\import{ag-macros}
+\meta{agent-authored}{true}
+\tag{ag}
+\tag{math}
+\taxon{Lemma}
+\title{Weighted-homogeneous Moser finite determinacy}
+\date{2026-12-08}
+
+\p{Let #{f_0 \in \CC[x_1, \dots, x_n]} be weighted homogeneous of degree #{d} with positive integer weights #{(w_1, \dots, w_n)} and an isolated critical point at #{0}. Assume every monomial of weighted degree strictly greater than #{d} lies in #{\mfr \cdot J_0(f_0)} inside #{\CC[x_1, \dots, x_n]}. Then for every convergent power series #{h \in \CC\{x_1, \dots, x_n\}} whose nonzero terms all have weighted degree strictly greater than #{d}, the germ #{f_0 + h} is locally biholomorphically equivalent to #{f_0}.}
+
+\proof{
+\p{Consider the one-parameter family #{f_t(x) = f_0(x) + t h(x)} for #{t \in [0, 1]}. Fix any #{t_0 \in [0, 1]} and work in the Noetherian local ring #{A = \CC\{x_1, \dots, x_n, t - t_0\}} with maximal ideal #{\mfr_A = (x_1, \dots, x_n, t - t_0)}. Let #{\mathfrak{a} = (x_1, \dots, x_n) A} and #{J = (\partial_1 f_t, \dots, \partial_n f_t) A}.}
+
+\p{For each integer #{k \ge 0}, let #{M_k \subset A} be the ideal generated over #{A} by all monomials #{x^\alpha} of weighted degree #{\sum_j w_j \alpha_j \ge k}. Because #{\partial_j f_0} is weighted homogeneous of degree #{d - w_j}, taking weighted-homogeneous parts in the hypothesis shows that every monomial #{x^\alpha} of weighted degree #{k' \ge k \ge d + 1} writes as
+##{x^\alpha = \sum_{j = 1}^n a_j\, \partial_j f_0,}
+where each polynomial #{a_j} is weighted homogeneous of degree #{k' - d + w_j \ge 1 + w_j}, so #{a_j \in M_{k - d + w_j} \subset \mathfrak{a}}.}
+
+\p{Substituting #{\partial_j f_0 = \partial_j f_t - t \partial_j h} gives
+##{x^\alpha = \sum_{j = 1}^n a_j\, \partial_j f_t - t \sum_{j = 1}^n a_j\, \partial_j h.}
+Every nonzero term of #{\partial_j h} has weighted degree at least #{d + 1 - w_j}, so every term of #{a_j \partial_j h} has weighted degree at least #{(k - d + w_j) + (d + 1 - w_j) = k + 1}. Hence #{a_j \partial_j h \in M_{k + 1}}, proving
+##{M_k \subset \mathfrak{a} J + M_{k + 1} \qquad \text{for all } k \ge d + 1.}}
+
+\p{Set #{W = \max_j w_j}. Iterating the inclusion #{W} times yields
+##{M_{d + 1} \subset \mathfrak{a} J + M_{d + 1 + W} \subset \mathfrak{a} J + \mathfrak{a} M_{d + 1},}
+since factoring any variable #{x_j} out of a monomial of weighted degree at least #{d + 1 + W} leaves weighted degree at least #{d + 1}. Passing to the finitely generated #{A}-module #{Q = M_{d + 1} / (M_{d + 1} \cap \mathfrak{a} J)} gives #{Q = \mathfrak{a} Q \subset \mfr_A Q}, so Nakayama's lemma forces #{Q = 0}, i.e., #{M_{d + 1} \subset \mathfrak{a} J}.}
+
+\p{Because #{h \in M_{d + 1}}, there exist convergent germs #{v_1, \dots, v_n \in \mathfrak{a} \subset A} satisfying
+##{\sum_{j = 1}^n v_j(x, t)\, \partial_j f_t(x) = -h(x)}
+near #{(0, t_0)}, with #{v(0, t) \equiv 0}. Integrating the holomorphic differential equation #{\dot\varphi_t(x) = v(\varphi_t(x), t)} with initial condition #{\varphi_{t_0}(x) = x} produces local biholomorphisms #{\varphi_t : (\CC^n, 0) \to (\CC^n, 0)} for all #{t} in a neighborhood #{I_{t_0} \subset [0, 1]} of #{t_0}.}
+
+\p{Differentiating along the flow gives
+##{\frac{d}{dt}\bigl(f_t(\varphi_t(x))\bigr) = h(\varphi_t(x)) + \sum_{j = 1}^n \partial_j f_t(\varphi_t(x))\, v_j(\varphi_t(x), t) = 0,}
+so #{f_t \circ \varphi_t = f_{t_0}} for all #{t \in I_{t_0}}. Local biholomorphic equivalence classes therefore partition the connected interval #{[0, 1]} into open subsets, forcing #{f_1 = f_0 + h} to be locally biholomorphically equivalent to #{f_0}.}
+}

@@ -1,0 +1,54 @@
+\import{ag-macros}
+\meta{agent-authored}{true}
+\tag{ag}
+\tag{math}
+\taxon{Lemma}
+\title{Milnor's gradient-angle and transversality lemma}
+\date{2026-12-08}
+
+\p{Let #{f \in \CC[z_1, \dots, z_n]} be a nonconstant polynomial with #{f(0) = 0} and an isolated critical point at #{0 \in \CC^n}. Equip #{\CC^n} with the standard Hermitian inner product #{\langle u, v \rangle = \sum_{j = 1}^n u_j \overline{v_j}}, and on #{\CC^n \setminus V(f)} define
+##{\operatorname{grad}\log f(z) = \frac{\overline{\nabla f(z)}}{\overline{f(z)}}.}
+Then there exists #{\varepsilon_0 > 0} such that for every #{0 < \varepsilon \le \varepsilon_0}:}
+
+\ol{
+  \li{The smooth locus #{V(f) \setminus \{0\}} meets the sphere #{S^{2n - 1}_\varepsilon} transversely.}
+  \li{At every #{z \in B^{2n}_\varepsilon \setminus V(f)}, whenever #{z} and #{\operatorname{grad}\log f(z)} are #{\CC}-linearly dependent—say #{\operatorname{grad}\log f(z) = \lambda z} with #{\lambda \in \CC}—we have #{\lambda \neq 0} and #{|\arg \lambda| < \pi / 4} (in particular #{\operatorname{Re} \lambda > 0}).}
+}
+
+\proof{
+\p{\strong{Part (1).} Choose #{\varepsilon_1 > 0} so that #{0} is the unique critical point of #{f} in #{B^{2n}_{\varepsilon_1}}. For #{z \in (V(f) \cap B^{2n}_{\varepsilon_1}) \setminus \{0\}}, the real normal space to #{V(f)} under #{\operatorname{Re}\langle \cdot, \cdot \rangle} is #{\CC \cdot \overline{\nabla f(z)}}, whereas the normal to #{S^{2n - 1}_{\|z\|}} is #{z}.}
+
+\p{Transversality therefore fails at #{z} if and only if #{\overline{\nabla f(z)} \in \CC \cdot z}. Consider the real algebraic set
+##{A = \bigl\{z \in \CC^n \setminus \{0\} \;\big|\; f(z) = 0,\; \overline{\nabla f(z)} \in \CC \cdot z\bigr\},}
+cut out by #{f = 0} and the vanishing of all #{2 \times 2} minors of the matrix with rows #{z} and #{\overline{\nabla f(z)}}.}
+
+\p{Suppose for contradiction that #{0} lies in the closure of #{A}. By the real algebraic Curve Selection Lemma (\citek{basu2018quantitative}), there is a real analytic curve #{p : [0, \delta] \to \CC^n} with #{p(0) = 0} and #{p(t) \in A} for all #{0 < t \le \delta}. Write #{\overline{\nabla f(p(t))} = \mu(t)\, p(t)} for #{t > 0}.}
+
+\p{Differentiating the identity #{f(p(t)) \equiv 0} yields
+##{0 = \frac{d}{dt} f(p(t)) = \bigl\langle p'(t),\, \overline{\nabla f(p(t))} \bigr\rangle = \overline{\mu(t)}\, \langle p'(t),\, p(t) \rangle.}
+Expanding #{p(t) = a t^k + O(t^{k + 1})} with #{a \neq 0} and #{k \ge 1} gives
+##{\langle p'(t),\, p(t) \rangle = k \|a\|^2 t^{2k - 1} + O(t^{2k}) \neq 0}
+for small #{t > 0}. This forces #{\mu(t) \equiv 0}, hence #{\nabla f(p(t)) = 0} for all small #{t > 0}, contradicting that #{0} is an isolated critical point.}
+
+\p{\strong{Part (2).} Consider the set #{U \subset \CC^n \setminus V(f)} of points #{z} where #{\operatorname{grad}\log f(z) = \lambda z} for some #{\lambda \in \CC} with #{\lambda = 0} or #{|\arg \lambda| \ge \pi / 4}. Writing
+##{\alpha(z) = f(z)\, \bigl\langle \overline{\nabla f(z)},\, z \bigr\rangle = |f(z)|^2 \|z\|^2 \lambda,}
+the condition #{\lambda = 0} or #{|\arg \lambda| \ge \pi / 4} is equivalent to #{\operatorname{Re} \alpha(z) \le |\operatorname{Im} \alpha(z)|}, so #{U} is real semialgebraic.}
+
+\p{Suppose for contradiction that #{0} lies in the closure of #{U}. By the Curve Selection Lemma (\citek{basu2018quantitative}), choose a real analytic curve #{p : [0, \delta] \to \CC^n} with #{p(0) = 0} and #{p(t) \in U} for #{0 < t \le \delta}. Expand
+##{p(t) = a t^k + O(t^{k + 1}), \qquad f(p(t)) = b t^m + O(t^{m + 1}),}
+where #{a \neq 0}, #{b \neq 0}, and #{k, m \ge 1} (since #{f(0) = 0} and #{p(t) \notin V(f)}).}
+
+\p{Along #{p(t)}, the relation #{\operatorname{grad}\log f(p(t)) = \lambda(t)\, p(t)} yields
+##{\begin{aligned}
+  \frac{d}{dt} \log f(p(t)) &= \bigl\langle p'(t),\, \operatorname{grad}\log f(p(t)) \bigr\rangle \\
+  &= \overline{\lambda(t)}\, \langle p'(t),\, p(t) \rangle.
+\end{aligned}}
+As #{t \to 0^+}, the two factors expand as
+##{\begin{aligned}
+  \frac{d}{dt} \log f(p(t)) &= \frac{m}{t}\bigl(1 + o(1)\bigr), \\
+  \langle p'(t), p(t) \rangle &= k \|a\|^2 t^{2k - 1}\bigl(1 + o(1)\bigr).
+\end{aligned}}
+Solving for #{\overline{\lambda(t)}} gives
+##{\overline{\lambda(t)} = \frac{m}{k \|a\|^2}\, t^{-2k}\bigl(1 + o(1)\bigr).}
+Since #{m / (k \|a\|^2) > 0}, we obtain #{\lambda(t) \neq 0} and #{\arg \lambda(t) \to 0} as #{t \to 0^+}, contradicting #{|\arg \lambda(t)| \ge \pi / 4}. Thus #{0 \notin \overline{U}}, completing the proof.}
+}

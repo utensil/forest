@@ -1,0 +1,50 @@
+\import{ag-macros}
+\meta{agent-authored}{true}
+\tag{ag}
+\tag{math}
+\taxon{Lemma}
+\title{Strict drop of the #{\delta}-invariant under a point blow-up}
+\date{2026-12-08}
+
+\p{Let #{k = \bar{k}} be an algebraically closed [field](ag-002T), let #{C = V(f) \subset \AA^2_k} be a reduced plane curve, and let #{p \in C} be a point with local ring #{R = \OO_{C, p}}, total ring of fractions #{K}, and integral closure #{\widetilde{R}} of #{R} in #{K}. Then #{\delta_p = \dim_k(\widetilde{R} / R)} is finite, and #{\delta_p = 0} if and only if #{C} is smooth at #{p}.}
+
+\p{Moreover, if #{p} is a singular point of #{C}, then blowing up #{\AA^2_k} at #{p} yields a \vocabk{strict transform}{ag-008I} #{\widetilde{C}} and \vocabk{exceptional divisor}{ag-008I} #{E} satisfying
+##{\sum_{q \in \widetilde{C} \cap E} \delta_q < \delta_p.}}
+
+\proof{
+\p{\strong{Step 1: Finiteness of #{\delta_p}.} Let #{\pfr_1, \dots, \pfr_r} be the minimal primes of the reduced Noetherian local ring #{R}. Then #{K \cong \prod_{i = 1}^r \operatorname{Frac}(R / \pfr_i)}. Because the idempotents #{e_i \in K} satisfy #{e_i^2 - e_i = 0} and lie in #{\widetilde{R}}, we have #{\widetilde{R} = \prod_{i = 1}^r \widetilde{R / \pfr_i}}.}
+
+\p{Each irreducible component #{C_i} of #{C} through #{p} has coordinate ring #{A_i = k[C_i]}, a finitely generated #{k}-algebra domain. Since every field is Nagata (\citet{Proposition 10.162.16}{stacks2017stacks}, [Tag 0335](https://stacks.math.columbia.edu/tag/0335) and [Tag 032R](https://stacks.math.columbia.edu/tag/032R)), the integral closure of #{A_i} in #{\operatorname{Frac}(A_i)} is a finite #{A_i}-module.}
+
+\p{Localizing at #{p} shows that each #{\widetilde{R / \pfr_i}}—and hence #{\widetilde{R}}—is a finite #{R}-module. Because #{\dim R = 1}, every prime #{\mathfrak{q} \subsetneq \mfr_p} is a minimal prime #{\pfr_i}, at which #{R_{\pfr_i}} is a field and #{(\widetilde{R} / R)_{\pfr_i} = 0}. The finitely generated #{R}-module #{\widetilde{R} / R} is therefore supported only at #{\mfr_p}, hence finite-dimensional over #{R / \mfr_p = k}.}
+
+\p{\strong{Step 2: Smoothness criterion.} If #{C} is smooth at #{p}, then by \ref{ag-003S} the local ring #{R} is a #{1}-dimensional regular local ring, hence a discrete valuation ring and integrally closed in #{K}, giving #{\delta_p = 0}.}
+
+\p{Conversely, assume #{\delta_p = 0}, so #{R = \widetilde{R}}. If #{r \ge 2}, the nontrivial idempotents #{e_i \in K} would belong to #{\widetilde{R} = R}, impossible in a local ring. Thus #{R} is a #{1}-dimensional Noetherian integrally closed local domain.}
+
+\p{Choose a nonzero element #{a \in \mfr_p}. Since #{\mfr_p} is the unique nonzero prime of #{R}, #{\mfr_p^N \subset (a)} for a minimal integer #{N \ge 1}. Pick #{b \in \mfr_p^{N - 1} \setminus (a)} (with #{b = 1} when #{N = 1}) and set #{t = b / a \in K \setminus R}.}
+
+\p{By choice of #{N}, we have #{t \mfr_p \subset R}. If #{t \mfr_p \subset \mfr_p}, then the determinant trick on the faithful finitely generated #{R}-module #{\mfr_p} makes #{t} integral over #{R}, contradicting #{R = \widetilde{R}}. Hence #{t \mfr_p = R}, so #{\mfr_p = (t^{-1})} is principal; thus #{\dim_k(\mfr_p / \mfr_p^2) = 1 = \dim R}, and #{C} is smooth at #{p} by \ref{ag-003S}.}
+
+\p{\strong{Step 3: Strict drop under blow-up.} Assume #{p} is singular; translating coordinates puts #{p = (0, 0)} with multiplicity #{m = m_0(C) \ge 2}. Write #{f = f_m + f_{m + 1} + \dots + f_d} as a sum of homogeneous polynomials. Because #{k = \bar{k}} is infinite, a linear change of coordinates ensures #{f_m(0, 1) \neq 0}.}
+
+\p{Then #{x \nmid f}, so #{x} lies in no minimal prime of #{R}, making #{x} a non-zerodivisor in #{R} and #{v = y / x \in K}. Moreover, every point of #{\widetilde{C} \cap E} lies in the affine chart #{U_1 = \Spec k[x, V]} (#{y = x V}) of \ref{ag-008H}, where #{\widetilde{C} \cap U_1 = V(\widetilde{f})} for
+##{\widetilde{f}(x, V) = x^{-m} f(x, x V).}}
+
+\p{Because #{\widetilde{f}(0, V) = f_m(1, V)} is nonzero (with leading term #{f_m(0, 1) V^m}), #{x} does not divide #{\widetilde{f}} in the UFD #{k[x, V]}, so #{x} is a non-zerodivisor in #{B = k[x, V] / (\widetilde{f})}. Setting #{S = k[x, y] \setminus (x, y)}, localization gives an injection #{S^{-1} B \hookrightarrow (S^{-1} B)_x = R_x \subset K} identifying #{S^{-1} B} with #{R' = R[v] \subset K}.}
+
+\p{We next show #{v \in \widetilde{R}}. Expand
+##{f(x, y) = \sum_{a + b \ge m} c_{a, b} x^a y^b.}
+Dividing #{f(x, y) = 0} by #{x^m} and substituting #{y = x v} writes #{x^{-m} x^a y^b} as #{x^{a + b - m} v^b} when #{b \le m}, and as #{(x^a y^{b - m}) v^m} when #{b > m}.}
+
+\p{Collecting powers of #{v} yields
+##{u v^m + r_{m - 1} v^{m - 1} + \dots + r_0 = 0, \qquad r_j \in R,}
+where #{u \in f_m(0, 1) + \mfr_p} is a unit in #{R}. Dividing by #{u} gives a monic equation for #{v} over #{R}, so #{R \subset R' \subset \widetilde{R}}.}
+
+\p{We also have #{v \notin R}: if #{y / x = g / h} in #{R} with #{h(0, 0) \neq 0}, then #{s(h y - g x) = q f} in #{k[x, y]} for some #{s} with #{s(0, 0) \neq 0}. Since #{f} vanishes to order #{m \ge 2} at #{0}, the linear part #{s(0, 0)(h(0, 0) y - g(0, 0) x)} vanishes, contradicting #{s(0, 0) h(0, 0) \neq 0}. Hence #{R \subsetneq R'} and #{\dim_k(R' / R) \ge 1}.}
+
+\p{Because #{R'} is a finite #{R}-algebra over the local ring #{R}, #{R'} is semilocal, and its maximal ideals are the ideals #{\mfr_q} corresponding to points #{q \in \widetilde{C} \cap E}, with localizations #{R'_{\mfr_q} \cong \OO_{\widetilde{C}, q}}. Since localization commutes with integral closure, applying the Chinese Remainder Theorem to #{\widetilde{R} / R'} gives
+##{\widetilde{R} / R' \cong \prod_{q \in \widetilde{C} \cap E} \widetilde{\OO_{\widetilde{C}, q}} / \OO_{\widetilde{C}, q}.}
+Taking #{k}-dimensions in #{0 \to R' / R \to \widetilde{R} / R \to \widetilde{R} / R' \to 0} yields
+##{\sum_{q \in \widetilde{C} \cap E} \delta_q = \dim_k(\widetilde{R} / R') = \delta_p - \dim_k(R' / R) < \delta_p.}}
+}
