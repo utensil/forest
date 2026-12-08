@@ -3,14 +3,35 @@
 \tag{ag}
 \tag{math}
 \taxon{Theorem}
-\title{Resolution of singularities for plane curves and Hironaka's theorem}
+\title{Embedded resolution of plane curves}
 \date{2026-12-05}
 
-\p{Let #{k = \bar{k}} be an algebraically closed [field](ag-002T).}
+\p{Let #{k = \bar{k}} be an algebraically closed [field](ag-002T), let #{S = \AA^2_k} (or #{\PP^2_k}), and let #{C \subset S} be a reduced plane curve. Then after a finite sequence of point \vocabk{blow-ups}{ag-004M} #{\pi : \widetilde{S} \to S}, the \vocabk{strict transform}{ag-008I} #{\widetilde{C}} is smooth, every \vocabk{exceptional divisor}{ag-008I} component #{E_i} is smooth, and the total inverse image #{\pi^{-1}(C)} has simple normal crossings: at most two components meet at any point, and every intersection is transverse (\citet{Chapter 7}{fulton1969algebraic}).}
 
-\ol{
-  \li{\strong{Embedded resolution of plane curves.} Let #{S = \AA^2_k} (or #{\PP^2_k}) and let #{C \subset S} be a reduced plane curve. After a finite sequence of point \vocabk{blow-ups}{ag-004M} #{\pi : \widetilde{S} \to S}, the strict transform #{\widetilde{C}} is smooth, every exceptional component #{E_i} is smooth, and the total inverse image #{\pi^{-1}(C)} has simple normal crossings (at most two components meet at any point, and always transversely) (\citet{Chapter 7}{fulton1969algebraic}).}
-  \li{\strong{Hironaka's theorem in characteristic zero.} If #{\operatorname{char}(k) = 0} and #{X} is a reduced algebraic variety over #{k}, then there exists a finite sequence of blow-ups along smooth closed centers yielding a smooth variety #{\widetilde{X}} and a proper \vocabk{birational}{ag-00B5} morphism #{\pi : \widetilde{X} \to X} that is an isomorphism over the smooth locus #{X \setminus \Sing(X)} (\citet{Lecture VII}{hauser2014blowups}).}
+\proof{
+\p{By \ref{ag-008H}, blowing up #{\AA^2_k} at a point is covered by two open charts isomorphic to #{\AA^2_k}. By induction, every smooth surface obtained from #{S = \AA^2_k} or #{\PP^2_k} by finitely many point blow-ups is covered by open charts isomorphic to #{\AA^2_k}, so local plane-curve coordinates and \ref{ag-00E5} apply at every stage.}
+
+\p{\strong{Step 1: Desingularizing #{C}.} By \ref{ag-003S}, the singular locus #{\Sing(C)} is a proper closed subset of a #{1}-dimensional variety, hence finite. Define the nonnegative integer
+##{\Delta(C) = \sum_{p \in \Sing(C)} \delta_p \in \ZZ_{\ge 0},}
+which is finite by \ref{ag-00E5}.}
+
+\p{If #{\Delta(C) > 0}, choose a singular point #{p \in \Sing(C)} and blow up the ambient surface at #{p}. Away from #{p}, the blow-up is an isomorphism (\ref{ag-004N}), leaving #{\delta_q} unchanged at all other points of #{C}, while over #{p} we have #{\sum_{q \in \widetilde{C} \cap E} \delta_q < \delta_p} by \ref{ag-00E5}. Thus #{\Delta(\widetilde{C}) < \Delta(C)}. After finitely many blow-ups we reach #{\Delta(\widetilde{C}) = 0}, so #{\widetilde{C}} is smooth everywhere by \ref{ag-00E5}.}
+
+\p{\strong{Step 2: Achieving pairwise transversality.} Each exceptional component #{E_i \cong \PP^1_k} is smooth (\ref{ag-004N}), and blowing up a point #{q} preserves smoothness of every smooth curve #{D}: if #{q \in D}, choosing local #{\AA^2_k}-coordinates centered at #{q = (0, 0)} with tangent line #{T_q D = \{y = 0\}} makes #{x} a uniformizer of the discrete valuation ring #{\OO_{D, q}} with #{y / x \in \OO_{D, q}}, so #{\widetilde{D} \to D} is a local isomorphism at #{q' = (0, 0) \in U_1}.}
+
+\p{Now suppose two distinct smooth components #{D_1 = V(g_1)} and #{D_2 = V(g_2)} of #{\pi^{-1}(C)} meet non-transversely at #{q}, so their \vocabk{intersection multiplicity}{ag-001P} satisfies #{r = I_q(g_1, g_2) \ge 2}. By \ref{ag-002N}, #{D_1} and #{D_2} share a common tangent line at #{q}; rotate local #{\AA^2_k}-coordinates at #{q = (0, 0)} so that #{T_q D_1 = T_q D_2 = \{y = 0\}}.}
+
+\p{Blow up at #{q = (0, 0)}. In chart #{U_1 \cong \AA^2_{x, v}} (#{y = x v}), the new exceptional divisor is #{E' = V(x)}, and each strict transform #{\widetilde{D}_i = V(\widetilde{g}_i)} has equation
+##{\widetilde{g}_i(x, v) = x^{-1} g_i(x, x v) = c_i v + x h_i(x, v), \qquad c_i \in k^\times,}
+meeting #{E'} at the unique point #{q' = (0, 0)}. Since #{\partial_v \widetilde{g}_i(0, 0) = c_i \neq 0}, \ref{ag-002N} shows that #{E'} meets both #{\widetilde{D}_1} and #{\widetilde{D}_2} transversely at #{q'}.}
+
+\p{Under the local isomorphism #{\OO_{D_1, q} \xrightarrow{\;\sim\;} \OO_{\widetilde{D}_1, q'}} with discrete valuation #{v_q}, we have #{v_q(x|_{D_1}) = 1} and #{\widetilde{g}_2 = g_2 / x}, so
+##{I_{q'}(\widetilde{g}_1, \widetilde{g}_2) = v_{q'}(\widetilde{g}_2|_{\widetilde{D}_1}) = v_q(g_2|_{D_1}) - v_q(x|_{D_1}) = r - 1.}
+Any third smooth component #{D_3} through #{q} either shares the tangent line #{y = 0} (so its tangency with #{D_1} also drops by #{1}) or meets #{D_1} transversely (so #{\widetilde{D}_3} meets #{E'} away from #{q'} by \ref{ag-004N}). Meanwhile #{E'} meets every strict transform transversely. Thus the total tangency excess
+##{\sum_{i < j} \sum_{q \in D_i \cap D_j} \bigl(I_q(D_i, D_j) - 1\bigr)}
+strictly decreases at each blow-up, reaching #{0} in finitely many steps so that all pairwise intersections are transverse.}
+
+\p{\strong{Step 3: Separating triple and higher intersections.} With all components smooth and pairwise transverse, suppose #{s \ge 3} components #{D_1, \dots, D_s} pass through a point #{q}. By \ref{ag-002N}, their tangent lines at #{q} are pairwise distinct. Blowing up at #{q} replaces #{q} by a smooth exceptional curve #{E' \cong \PP^1_k} meeting the strict transforms #{\widetilde{D}_1, \dots, \widetilde{D}_s} transversely at #{s} pairwise distinct points (\ref{ag-004N}).}
+
+\p{This reduces the number of points where three or more components meet by #{1} without introducing any new tangencies or triple points. After finitely many blow-ups, at most two components meet at any point and all intersections are transverse, giving simple normal crossings.}
 }
-
-\proof{\p{Omitted. For plane curves see \citet{Chapter 7}{fulton1969algebraic}; for Hironaka's theorem in characteristic zero see \citet{Lecture VII}{hauser2014blowups}.}}

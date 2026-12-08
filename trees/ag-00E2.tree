@@ -1,0 +1,34 @@
+\import{ag-macros}
+\meta{agent-authored}{true}
+\tag{ag}
+\tag{math}
+\taxon{Lemma}
+\title{Analytic splitting lemma}
+\date{2026-12-08}
+
+\p{Let #{f \in \mfr^2 \subset \CC\{x_1, \dots, x_n\}} be a convergent power series whose Hessian matrix #{H_f(0)} at the origin has rank #{r}. Then there exists a local biholomorphism #{\varphi : (\CC^n, 0) \to (\CC^n, 0)} such that
+##{(f \circ \varphi)(x) = x_1^2 + \dots + x_r^2 + g(x_{r + 1}, \dots, x_n)}
+for a convergent power series #{g \in \mfr^3 \subset \CC\{x_{r + 1}, \dots, x_n\}}.}
+
+\proof{
+\p{Because #{H_f(0)} is a complex symmetric matrix of rank #{r}, a linear change of coordinates puts the quadratic part of #{f} into #{x_1^2 + \dots + x_r^2}. Splitting coordinates as #{x' = (x_1, \dots, x_r)} and #{x'' = (x_{r + 1}, \dots, x_n)}, we have
+##{f(x', x'') = \sum_{i = 1}^r x_i^2 + r_3(x', x''), \qquad r_3 \in \mfr^3.}}
+
+\p{Consider the holomorphic map #{F(x', x'') = (\partial_1 f, \dots, \partial_r f)} from #{(\CC^n, 0)} to #{(\CC^r, 0)}. We have #{F(0, 0) = 0}, and its Jacobian with respect to #{x'} at #{0} is #{2 I_r}, which is invertible.}
+
+\p{By the holomorphic Implicit Function Theorem, there exists a unique holomorphic map germ #{h : (\CC^{n - r}, 0) \to (\CC^r, 0)} with #{h(0) = 0} solving #{F(h(x''), x'') = 0}. Differentiating at #{0} gives #{2\, dh(0) = 0} (since all mixed second derivatives #{\partial_i \partial_j f(0)} vanish for #{i \le r < j}), so #{h(x'') \in \mfr^2}.}
+
+\p{Setting #{y' = x' - h(x'')} and #{y'' = x''} defines a local biholomorphism. The transformed germ #{\tilde{f}(y', y'') = f(y' + h(y''), y'')} satisfies #{\partial_{y_i} \tilde{f}(0, y'') = 0} for #{1 \le i \le r}, and #{g(y'') = \tilde{f}(0, y'')} lies in #{\mfr^3} because #{h(y'') \in \mfr^2}.}
+
+\p{Applying Hadamard's lemma twice in #{y'} to #{\tilde{f}(y', y'') - g(y'')} yields
+##{\tilde{f}(y', y'') = g(y'') + \sum_{i, j = 1}^r a_{ij}(y', y'')\, y_i y_j,}
+where the holomorphic functions
+##{a_{ij}(y', y'') = \int_0^1 (1 - s)\, \partial_{y_i} \partial_{y_j} \tilde{f}(s y', y'')\, ds}
+form a holomorphic symmetric #{r \times r} matrix #{A(y', y'')} with #{A(0, 0) = I_r}.}
+
+\p{Write #{A(y', y'') = I_r + E(y', y'')} with #{E(0, 0) = 0}. Near #{0}, the convergent binomial series
+##{B(y', y'') = \sum_{k = 0}^\infty \binom{1 / 2}{k} E(y', y'')^k}
+defines a holomorphic symmetric #{r \times r} matrix satisfying #{B(0, 0) = I_r} and #{B^T B = B^2 = A}.}
+
+\p{Finally, the coordinate change #{z' = B(y', y'') y'}, #{z'' = y''} has Jacobian #{I_n} at #{0} and is therefore a local biholomorphism. In these coordinates, #{(z')^T z' = (y')^T A y'}, reducing #{\tilde{f}} to #{z_1^2 + \dots + z_r^2 + g(z'')}.}
+}

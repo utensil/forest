@@ -1,0 +1,59 @@
+\import{ag-macros}
+\meta{agent-authored}{true}
+\tag{ag}
+\tag{math}
+\taxon{Proposition}
+\title{Cohomology of twisting sheaves on #{\PP^2_k}}
+\date{2026-12-08}
+
+\p{Let #{k} be a [field](ag-002T) and let #{\PP^2_k = \operatorname{Proj} k[x_0, x_1, x_2]} be the \vocabk{projective spectrum}{ag-005Q} of #{k[x_0, x_1, x_2]}. For every integer #{m \in \ZZ}, the sheaf cohomology of the twisting \vocabk{line bundle}{ag-00D5} #{\OO_{\PP^2_k}(m)} is given by (\citet{Lemma 30.8.1}{stacks2017stacks}, [Tag 01XT](https://stacks.math.columbia.edu/tag/01XT)):}
+
+\ol{
+  \li{#{H^0(\PP^2_k, \OO_{\PP^2_k}(m))} has #{k}-dimension #{\binom{m + 2}{2}} for #{m \ge 0} and #{0} for #{m < 0}.}
+  \li{#{H^1(\PP^2_k, \OO_{\PP^2_k}(m)) = 0} for every #{m \in \ZZ}.}
+  \li{#{H^2(\PP^2_k, \OO_{\PP^2_k}(m))} has #{k}-dimension #{\binom{-m - 1}{2}} for #{m \le -3} and #{0} for #{m \ge -2}.}
+}
+
+\p{Moreover, #{H^q(\PP^2_k, \OO_{\PP^2_k}(m)) = 0} for all #{q \ge 3} and all #{m \in \ZZ}.}
+
+\proof{
+\p{Cover #{\PP^2_k} by the standard affine opens #{\mathcal{U} = \{U_0, U_1, U_2\}}, where #{U_i = D_+(x_i)} with ordering #{0 < 1 < 2}. Because #{\PP^2_k} is \vocabk{separated}{ag-005R} and Noetherian and #{\OO_{\PP^2_k}(m)} is quasi-coherent, \ref{ag-006T} identifies
+##{H^q\bigl(\PP^2_k,\, \OO_{\PP^2_k}(m)\bigr) \;\cong\; \check{H}^q\bigl(\mathcal{U},\, \OO_{\PP^2_k}(m)\bigr) \qquad \text{for all } q \ge 0.}
+Since #{\mathcal{U}} has only three open sets, #{\check{C}^q(\mathcal{U}, \OO_{\PP^2_k}(m)) = 0} for all #{q \ge 3}, giving the vanishing in degrees #{q \ge 3}.}
+
+\p{Write #{S = k[x_0, x_1, x_2]}. On each finite intersection #{U_{i_0 \cdots i_p} = D_+(x_{i_0} \cdots x_{i_p})} with #{0 \le i_0 < \dots < i_p \le 2}, the sections of #{\OO_{\PP^2_k}(m)} form the degree-#{m} graded piece
+##{\OO_{\PP^2_k}(m)(U_{i_0 \cdots i_p}) = (S_{x_{i_0} \cdots x_{i_p}})_m,}
+with restriction maps given by inclusions inside #{(S_{x_0 x_1 x_2})_m}.}
+
+\p{Hence the \vocabk{Čech complex}{ag-006R} splits as a direct sum over all integer exponent triples #{\mathbf{a} = (a_0, a_1, a_2)} with #{a_0 + a_1 + a_2 = m}:
+##{\check{C}^\bullet\bigl(\mathcal{U},\, \OO_{\PP^2_k}(m)\bigr) \;=\; \bigoplus_{a_0 + a_1 + a_2 = m} C^\bullet(\mathbf{a}).}
+Because cohomology commutes with direct sums of cochain complexes, we compute each monomial summand #{C^\bullet(\mathbf{a})} separately.}
+
+\p{For each triple #{\mathbf{a} = (a_0, a_1, a_2)}, set #{P(\mathbf{a}) = \{i \in \{0, 1, 2\} \mid a_i < 0\}}. The Laurent monomial #{x^{\mathbf{a}} = x_0^{a_0} x_1^{a_1} x_2^{a_2}} lies in #{(S_{x_{i_0} \cdots x_{i_p}})_m} if and only if #{P(\mathbf{a}) \subseteq \{i_0, \dots, i_p\}}. The Čech coboundaries act on coefficients by
+##{(d^0 c)_{ij} = c_j - c_i \quad (i < j), \qquad (d^1 e)_{012} = e_{12} - e_{02} + e_{01}.}
+We examine each value of #{|P(\mathbf{a})| \in \{0, 1, 2, 3\}} in turn:}
+
+\ul{
+  \li{\strong{Case #{|P(\mathbf{a})| = 0} (all #{a_i \ge 0}).} Every intersection contains #{x^{\mathbf{a}}}, so #{C^\bullet(\mathbf{a})} is
+  ##{0 \longrightarrow k^3 \xrightarrow{\;d^0\;} k^3 \xrightarrow{\;d^1\;} k \longrightarrow 0,}
+  where
+  ##{\begin{aligned}
+    d^0(c_0, c_1, c_2) &= (c_1 - c_0,\, c_2 - c_0,\, c_2 - c_1), \\
+    d^1(e_{01}, e_{02}, e_{12}) &= e_{12} - e_{02} + e_{01}.
+  \end{aligned}}
+  Here #{\ker(d^0) = k \cdot (1, 1, 1)} has dimension #{1}, so #{\operatorname{im}(d^0)} has dimension #{2}. Because #{d^1} is surjective, #{\ker(d^1)} also has dimension #{2} and equals #{\operatorname{im}(d^0)}. Thus #{C^\bullet(\mathbf{a})} contributes #{1} to #{H^0} and #{0} to #{H^1} and #{H^2}.}
+  \li{\strong{Case #{|P(\mathbf{a})| = 1}.} Suppose #{P(\mathbf{a}) = \{0\}}; the cases #{\{1\}} and #{\{2\}} follow identically by coordinate symmetry. The subsets containing #{\{0\}} give
+  ##{0 \longrightarrow k \xrightarrow{\;d^0\;} k^2 \xrightarrow{\;d^1\;} k \longrightarrow 0,}
+  with #{d^0(c_0) = (-c_0, -c_0)} and #{d^1(e_{01}, e_{02}) = -e_{02} + e_{01}}. Because #{d^0} is injective, #{d^1} is surjective, and both #{\operatorname{im}(d^0)} and #{\ker(d^1)} have dimension #{1}, the complex is exact everywhere.}
+  \li{\strong{Case #{|P(\mathbf{a})| = 2}.} Suppose #{P(\mathbf{a}) = \{0, 1\}}; the cases #{\{0, 2\}} and #{\{1, 2\}} differ at most by a sign. Only #{\{0, 1\}} and #{\{0, 1, 2\}} contain #{P(\mathbf{a})}, so #{C^\bullet(\mathbf{a})} is
+  ##{0 \longrightarrow 0 \longrightarrow k \xrightarrow{\;\pm 1\;} k \longrightarrow 0,}
+  an isomorphism in degrees #{1} and #{2}, hence exact everywhere.}
+  \li{\strong{Case #{|P(\mathbf{a})| = 3} (all #{a_i \le -1}).} Only #{\{0, 1, 2\}} contains #{P(\mathbf{a})}, so #{C^\bullet(\mathbf{a})} is concentrated in degree #{2} as a copy of #{k}. It contributes #{1} to #{H^2} and #{0} to #{H^0} and #{H^1}.}
+}
+
+\p{Summing over all #{\mathbf{a}} with #{a_0 + a_1 + a_2 = m}, no summand contributes to #{H^1}, proving (2). In degree #{0}, a #{k}-basis of #{H^0(\PP^2_k, \OO_{\PP^2_k}(m))} is indexed by non-negative integer triples #{(a_0, a_1, a_2)} summing to #{m}. There are #{0} such triples for #{m < 0} and #{\binom{m + 2}{2}} for #{m \ge 0}, proving (1).}
+
+\p{In degree #{2}, a #{k}-basis of #{H^2(\PP^2_k, \OO_{\PP^2_k}(m))} is indexed by triples #{(a_0, a_1, a_2)} with all #{a_i \le -1} summing to #{m}. None exist when #{m \ge -2}. For #{m \le -3}, substituting #{b_i = -a_i - 1 \ge 0} gives a bijection with non-negative integer triples summing to #{-m - 3}, whose count is
+##{\binom{(-m - 3) + 2}{2} = \binom{-m - 1}{2},}
+proving (3).}
+}

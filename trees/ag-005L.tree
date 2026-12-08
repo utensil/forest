@@ -6,12 +6,65 @@
 \title{Classical varieties inside the category of schemes}
 \date{2026-12-08}
 
-\p{Let #{k = \bar{k}} be an algebraically closed [field](ag-002T). There is a fully faithful functor from classical algebraic varieties over #{k} to \vocabk{schemes}{ag-005I} over #{k} satisfying:}
+\p{Let #{k = \bar{k}} be an algebraically closed [field](ag-002T). There is a fully faithful functor #{t} from \vocabk{classical algebraic varieties}{ag-00E8} over #{k} to \vocabk{schemes}{ag-005I} over #{k} satisfying:}
 
 \ol{
-  \li{On an affine variety #{V = V(I) \subset \AA^n_k} with coordinate ring #{k[V] = k[x_1, \dots, x_n] / \sqrt{I}}, the functor sends #{V} to the \vocabk{affine scheme}{ag-0095} #{\Spec k[V]}.}
-  \li{The essential image consists precisely of the \vocabk{reduced}{ag-009A}, separated schemes \vocabk{of finite type}{ag-00C2} over #{k} (with irreducible varieties corresponding to integral schemes).}
+  \li{On an \vocabk{affine algebraic set}{ag-002W} #{V = V(I) \subset \AA^n_k} with coordinate ring #{k[V] = k[x_1, \dots, x_n] / \sqrt{I}}, the functor sends #{V} to the \vocabk{affine scheme}{ag-0095} #{\Spec k[V]}.}
+  \li{The essential image consists precisely of the \vocabk{reduced}{ag-009A}, \vocabk{separated}{ag-005R} schemes \vocabk{of finite type}{ag-00C2} over #{k} (with irreducible varieties corresponding to integral schemes).}
   \li{Recovering the classical variety from its scheme takes the subspace of closed points (\ref{ag-0057}), carrying the induced Zariski topology and sheaf of regular functions.}
 }
 
-\proof{\p{Omitted; see \citet{Chapter II, Section 2, Proposition 2.6}{hartshorne1977graduate}.}}
+\proof{
+\p{\strong{Step 1: Affine equivalence and closed-point topology.} By \ref{ag-001S}, \ref{ag-003A}, and \ref{ag-007G}, sending #{V \mapsto k[V]} gives a contravariant equivalence between affine algebraic sets over #{k = \bar{k}} and reduced finitely generated #{k}-algebras. By \ref{ag-005F} and \ref{ag-0097}, #{A \mapsto \Spec A} gives a contravariant equivalence from reduced finitely generated #{k}-algebras to reduced affine schemes of finite type over #{k}.}
+
+\p{Composing yields a covariant equivalence #{t : V \mapsto \Spec k[V]} on affine objects. Let #{X = \Spec A} with #{A = k[V]} for #{V = V(J) \subset \AA^n_k}, and write #{X_0 \subset X} for the subspace of closed points. By \ref{ag-0033} and \ref{ag-0057}, #{X_0} is canonically homeomorphic to #{V}.}
+
+\p{For any closed subset #{F = V(\mathfrak{a}) \subset X}, lifting #{\mathfrak{a}} to an ideal #{\widetilde{\mathfrak{a}} \subset k[x_1, \dots, x_n]} containing #{J} gives #{\sqrt{\widetilde{\mathfrak{a}}} = I(V(\widetilde{\mathfrak{a}}))} by \ref{ag-001S}. Thus #{F = V(\sqrt{\mathfrak{a}})} is uniquely determined by #{F \cap X_0 = V(\widetilde{\mathfrak{a}})}, and passing to complements shows that #{U \mapsto U \cap X_0} is an inclusion-preserving bijection between open subsets of #{X} and open subsets of #{V}.}
+
+\p{On each distinguished open #{D(f) \subset X} (#{f \in A}), a fraction #{a / f^m \in A_f} vanishes on #{D(f) \cap X_0} precisely when #{a f} vanishes on #{V}, which forces #{a f = 0} in the reduced ring #{A} (\ref{ag-001S}) and hence #{a / f^m = 0} in #{A_f}. Thus #{\OO_X(D(f)) = A_f} identifies canonically with #{\OO_V(D(f) \cap X_0)}, and because distinguished opens form a basis, #{\OO_X(U) \cong \OO_V(U \cap X_0)} for every open #{U \subset X}.}
+
+\p{\strong{Step 2: Global gluing and full faithfulness.} Assume #{(V, \OO_V)} satisfies condition (1) of \ref{ag-00E8}, with a finite affine open cover #{\{V_1, \dots, V_r\}}. Set #{X_i = t(V_i) = \Spec k[V_i]}, and let #{U_{ij} \subset X_i} be the unique open subscheme with #{(U_{ij})_0 = V_i \cap V_j}.}
+
+\p{For any point #{p \in V_i \cap V_j}, choose #{f \in k[V_i]} with #{p \in D_{V_i}(f) \subset V_i \cap V_j} and then #{g \in k[V_j]} with #{p \in D_{V_j}(g) \subset D_{V_i}(f)}. Writing #{g|_{D_{V_i}(f)} = h / f^m \in k[V_i]_f} with #{h \in k[V_i]}, we have #{W = D_{V_j}(g) = D_{V_i}(f h)}, which is simultaneously distinguished in #{V_i} and #{V_j}.}
+
+\p{Consequently there are canonical isomorphisms
+##{D_{X_i}(f h) \;\cong\; \Spec \OO_V(W) \;\cong\; D_{X_j}(g).}
+Covering #{V_i \cap V_j} by such simultaneous distinguished opens glues to a canonical isomorphism #{\varphi_{ij} : U_{ij} \xrightarrow{\sim} U_{ji}} whose pullback on sections is the identity on #{\OO_V}; the cocycle condition on triple overlaps holds automatically.}
+
+\p{By \ref{ag-005J}, the #{X_i} glue along #{\varphi_{ij}} to a \vocabk{reduced}{ag-009A} scheme #{t(V)} \vocabk{of finite type}{ag-00C2} over #{k}.}
+
+\p{On any scheme #{X} of finite type over #{k = \bar{k}}, a point #{x \in X} is closed in #{X} if and only if it is closed in some affine open chart #{U = \Spec B \ni x}. Indeed, if #{x \in U_0}, then #{\kappa(x) = k} (\ref{ag-001R}); any affine chart #{U' = \Spec B'} meeting #{\overline{\{x\}}} contains #{x} and satisfies #{k \subset B' / \pfr_x \subset \kappa(x) = k}, so #{\pfr_x} is maximal and #{x} is closed in #{U'}.}
+
+\p{Hence #{t(V)_0 \cap X_i = (X_i)_0 = V_i} for every #{i}, recovering #{V} as #{t(V)_0} with its topology and sheaf of regular functions. For the same reason, every #{k}-morphism #{g : X \to Y} of finite-type #{k}-schemes maps #{X_0} into #{Y_0} (since #{k \subset \kappa(g(x)) \subset \kappa(x) = k}). Because morphisms of both varieties and schemes are local on open covers, the affine equivalence of Step 1 extends uniquely to a bijection
+##{\operatorname{Mor}(V, W) \xrightarrow{\;\sim\;} \operatorname{Mor}_{k}\bigl(t(V),\, t(W)\bigr),}
+proving that #{t} is fully faithful.}
+
+\p{\strong{Step 3: Products and separatedness.} For any two affine algebraic sets #{V_i \subset \AA^{n_i}_k} and #{V_j \subset \AA^{n_j}_k} over #{k = \bar{k}}, consider the canonical #{k}-algebra homomorphism
+##{\begin{aligned}
+\theta : k[V_i] \otimes_k k[V_j] &\longrightarrow k[V_i \times_k V_j], \\
+a \otimes b &\longmapsto \bigl((p, q) \mapsto a(p)\, b(q)\bigr).
+\end{aligned}}
+The coordinate functions of #{V_i} and #{V_j} generate #{k[V_i \times_k V_j]}, so #{\theta} is surjective.}
+
+\p{For injectivity, write any #{f \in \ker(\theta)} as
+##{f = \sum_{s = 1}^m a_s \otimes b_s}
+with #{a_1, \dots, a_m \in k[V_i]} linearly independent over #{k}. For each fixed #{q \in V_j}, the linear combination
+##{\sum_{s = 1}^m b_s(q)\, a_s}
+vanishes on #{V_i}, hence equals #{0} in #{k[V_i]} (\ref{ag-001S}). Linear independence forces #{b_s(q) = 0} for every #{s} and every #{q \in V_j}, so #{b_s = 0} in #{k[V_j]} (\ref{ag-001S}) and #{f = 0}.}
+
+\p{Thus #{k[V_i] \otimes_k k[V_j] \cong k[V_i \times_k V_j]}. By \ref{ag-005N}, this yields
+##{t(V_i \times_k V_j) \;\cong\; \Spec\bigl(k[V_i] \otimes_k k[V_j]\bigr) \;\cong\; t(V_i) \times_{\Spec k} t(V_j).}
+Gluing over the finite affine cover #{\{V_i\}} of #{V} identifies #{Z := t(V) \times_{\Spec k} t(V)} with #{t(V \times_k V)}, so #{Z_0 = V \times_k V} carries the product variety topology.}
+
+\p{Let #{\Delta = \Delta_{t(V)/k} : t(V) \to Z} be the scheme diagonal, with image #{W = \Delta(t(V))}. By \ref{ag-005R} (\citet{Lemma 26.21.2}{stacks2017stacks}, [Tag 01KJ](https://stacks.math.columbia.edu/tag/01KJ)), #{W} is locally closed in #{Z}, so #{C := \overline{W} \setminus W} is closed in #{Z}. Writing #{p_1 : Z \to t(V)} for the first projection, both #{\Delta} and #{p_1} preserve closed points and satisfy #{p_1 \circ \Delta = \operatorname{id}_{t(V)}}, giving #{W \cap Z_0 = \Delta_V(V)}.}
+
+\p{We claim that #{\overline{W} \cap Z_0 = \overline{\Delta_V(V)}} in #{Z_0}. Clearly #{\overline{\Delta_V(V)} \subset \overline{W} \cap Z_0}. Conversely, choose a closed subset #{F \subset Z} with #{F \cap Z_0 = \overline{\Delta_V(V)}}, and set #{U' = Z \setminus F}. Then #{\Delta^{-1}(U')} is an open subset of #{t(V)} containing no closed points, so #{\Delta^{-1}(U') = \emptyset} by Step 1; hence #{W \subset F}, giving #{\overline{W} \cap Z_0 \subset F \cap Z_0 = \overline{\Delta_V(V)}}.}
+
+\p{Therefore #{C \cap Z_0 = \overline{\Delta_V(V)} \setminus \Delta_V(V)}. Because every nonempty closed subset of a finite-type #{k}-scheme contains a closed point (\ref{ag-001R}), we have #{C = \emptyset} if and only if #{C \cap Z_0 = \emptyset}. Thus #{t(V)} is \vocabk{separated}{ag-005R} over #{k} if and only if #{\Delta_V(V)} is closed in #{V \times_k V}.}
+
+\p{\strong{Step 4: Essential image and irreducibility.} Let #{X} be any reduced, separated scheme of finite type over #{k}. By \ref{ag-00C2} and \ref{ag-009A}, #{X} has a finite affine open cover #{U_i = \Spec A_i} where each #{A_i} is a reduced finitely generated #{k}-algebra.}
+
+\p{Give #{V = X_0} the subspace topology and the sheaf #{\OO_V} of #{k}-valued functions induced by evaluating sections of #{\OO_X} at closed points (injective on each chart because #{A_i} is reduced, \ref{ag-001S}). By Step 1, each #{U_i \cap X_0} is isomorphic to the affine algebraic set #{V_i} with #{k[V_i] = A_i}, so #{V} satisfies condition (1) of \ref{ag-00E8} and Step 2 gives #{t(V) \cong X}.}
+
+\p{Since #{X \cong t(V)} is separated over #{k}, Step 3 implies that #{\Delta_V(V)} is closed in #{V \times_k V}, so #{V} is a classical algebraic variety with #{t(V) \cong X}. Finally, because #{F \mapsto F \cap X_0} is an inclusion-preserving bijection on closed subsets (preserving finite unions), #{V} is irreducible if and only if #{X} is irreducible—equivalently, integral, since #{X} is reduced.}
+}
