@@ -57,18 +57,19 @@ and records the exact correspondence with variational mechanics.}
   \fr/mb#draw
 }
 
-\p{\strong{Correspondence with the literature and with physics.} The table
-below pairs each residual-stream building block with its physics counterpart
-and states what agrees, what differs, the practical effect on machine learning
-research, and the route forward for each boundary (drawn by what gets
-integrated, \ref{grip-00B7}):}
-
-\table{
-  \thead{\tr{\th{Literature (\citek{he2016deep})}\th{Physics counterpart}\th{Grip rendering}\th{Agrees}\th{Differs, practical impact, and route forward}}}
-  \tbody{
-    \tr{\td{Residual branch #{F_{\theta}(x)} (two weight layers and activation)}\td{Coordinate force or vector field #{h v_k} (\ref{grip-00BJ}, \ref{grip-00BO})}\td{Named map box #{F_{\theta}}, unfolding by rule Def into #{W_1}, #{\sigma}, #{W_2}}\td{Smooth composition, Jacobian pullback, and parameter sensitivity under rules M and E}\td{Literature uses rectified linear units, max-pooling, and top-k routing; non-smooth kinks sit outside the smooth band (blocking rule S at kinks). Route: convex subgradient extension of rule S beside \ref{grip-00AU}.}}
-    \tr{\td{Identity skip connection and addition #{x + F_{\theta}(x)} (\citet{Figure 2}{he2016deep})}\td{Explicit Euler cell (\ref{grip-00BO}) and discrete Lagrangian cell (\ref{grip-00B5})}\td{Copy spider, parallel skip wire, addition map box #{+}; folded into #{B_{\theta}}}\td{Copy and add duality splits the pullback into #{\grip/id_X + D_x F_{\theta}} (highway term)}\td{Weights vary freely across layers rather than following a fixed time-stepped potential; Euler-limit hypotheses (\ref{grip-00BN}) require bounded, smoothly varying weights.}}
-    \tr{\td{Terminal loss #{\ell(x_L)} and mini-batch average}\td{Terminal potential #{\ell} (\ref{grip-00BI}, \ref{grip-00BN})}\td{Shaded action box #{\ell}; copy spider on #{\theta} across #{B} scaled boxes}\td{Single-sample and finite mini-batch objectives sit strictly inside Circuits; outer population expectation over data follows by one stated analytic step (differentiation under the integral with a dominating bound)}\td{Objectives integrating over a closed latent variable (non-Gaussian posterior means) exceed rule E, and parameter-dependent measures (policy gradients) exceed Circuits. Route: Channels propositions (\ref{grip-00BD}).}}
-    \tr{\td{Backpropagation #{\partial \ell / \partial x_k}, #{\partial \ell / \partial \theta_k}}\td{Discrete costate / canonical momentum (\ref{grip-00B5}, \ref{grip-00AK})}\td{Capped multiplier #{\eta_k^*} and rule E picture readout #{\lambda^*} (\ref{grip-00BG})}\td{Exact reverse-mode recurrence and parameter gradients rule by rule}\td{Checkpointing and optimizer schedules alter memory or iteration path rather than the value of the gradient; Grip proves value agreement (congruence, \ref{grip-00BL}) without modelling runtime cost.}}
-  }
-}
+\p{\strong{Physics counterparts and substantive differences.} In physics
+terms, each residual block #{x + F_{\theta}(x)} corresponds to an explicit
+Euler or discrete Lagrangian step (\ref{grip-00BO}, \ref{grip-00B5}), the
+terminal loss #{\ell} to a terminal potential (\ref{grip-00BI},
+\ref{grip-00BN}), and backpropagation to discrete canonical momenta read off by
+rule E (\ref{grip-00B5}, \ref{grip-00AK}, \ref{grip-00BG}). Three differences
+from classical mechanics matter here: (i) standard architectures use non-smooth
+rectified linear units, max-pooling, or top-#{k} routing, whose kinks sit
+outside the smooth band (Design choice D6; \ref{grip-00AU}); (ii) unlike a
+fixed time-stepped potential, layer weights vary freely across depth, so the
+Euler depth limit (\ref{grip-00BN}) requires bounded, smoothly varying weights;
+and (iii) while finite mini-batches sit directly inside Circuits and outer
+population expectations follow by one dominated-convergence step, non-Gaussian
+integrals over closed latent variables exceed rule E and parameter-dependent
+measures lie outside Circuits (\ref{grip-00BD}), whereas checkpointing and optimizer schedules
+change runtime cost rather than gradient values (congruence, \ref{grip-00BL}).}

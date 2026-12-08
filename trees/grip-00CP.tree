@@ -77,16 +77,11 @@ Gaussian kernels #{q_1, \dots, q_T}, while the right #{T \times} column samples
 \p{\strong{Resemblance check against \citet{Figure 2}{ho2020denoising}.}
 Ho et al. Fig. 2 draws the forward Markov chain #{x_0 \to \dots \to x_T} and
 reverse chain #{x_T \to \dots \to x_0} horizontally along one latent axis.
-Pairing both chains vertically under Design choice D1 matches every feature:}
-
-\table{
-  \thead{\tr{\th{Reference feature (\citet{Figure 2}{ho2020denoising})}\th{Status}\th{Notes}}}
-  \tbody{
-    \tr{\td{Sequential latent states #{x_0, x_1, \dots, x_T}}\td{Matched up to convention}\td{Drawn top to bottom per Design choice D1 (90-degree rotation from horizontal).}}
-    \tr{\td{Fixed forward Gaussian transitions #{q(x_t \mid x_{t-1})}}\td{Exact match}\td{Rendered as normalized quadratic-band kernel boxes #{q_1, \dots, q_T} inside #{T\times} group #{Q_{1:T}} (\ref{grip-00CC}).}}
-    \tr{\td{Learned reverse transitions #{p_{\theta}(x_{t-1} \mid x_t)} and opaque denoiser #{\varepsilon_{\theta}}}\td{Exact match}\td{Rendered in the paired #{T\times} reverse column #{P_{\theta, T:1}} with deterministic map boxes #{\varepsilon_{\theta}}, #{\mu_t} feeding kernel #{p_{\theta, t}} (\ref{grip-00CE}); U-Net internals remain opaque.}}
-  }
-}
+Pairing #{Q_{1:T}} (\ref{grip-00CC}) beside #{P_{\theta, T:1}} (\ref{grip-00CE})
+matches the two-way graphical model up to a 90-degree rotation to Design choice
+D1, showing deterministic map boxes #{\varepsilon_{\theta}} and #{\mu_t}
+feeding reverse Gaussian kernels #{p_{\theta, t}} while leaving the U-Net
+internals opaque.}
 
 \p{With the fixed forward chain #{Q_{1:T}} and the parameterized reverse chain
 #{P_{\theta, T:1}} placed side by side, \ref{grip-00CF} next shows how matching

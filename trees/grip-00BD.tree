@@ -10,52 +10,25 @@
 \ref{grip-00CA}, and \ref{grip-00CH}) apply Grip's existing 5-family
 graphical language, with no new family, interface, or primitive rule, to 4
 modern machine learning architectures while keeping physics graphical reasoning
-unchanged. Across all 4 models, every derivation rewrites the same
-architecture figure that resembles the literature diagram, one local rule per
-equals sign, moving between abstraction levels strictly by rule Def
-(\ref{grip-00BH}, \ref{grip-00BL}).}
-
-\p{\strong{Summary across the 4 architecture sections.} The table below
-records the resemblance result, top-level derivations, zoom points, hypothesis
-outcomes, and remaining tensions for each section.}
-
-\table{
-  \thead{\tr{\th{Section}\th{Resemblance per feature}\th{Top-level results}\th{Zoom points}\th{Discharged and failed hypotheses}\th{Tensions}}}
-  \tbody{
-    \tr{
-      \td{9.1 Transformers and their residual stream (\ref{grip-00BQ})}
-      \td{Residual stack matches \citet{Figure 2}{he2016deep} (\ref{grip-00B8}); post-layer-normalization encoder and attention match \citet{Figures 1 and 2}{vaswani2017attention} up to vertical orientation (\ref{grip-00B9}); pre-layer-normalization matches \citet{Figure 1(b)}{xiong2020layer} (\ref{grip-00BW}); smooth activations replace rectified linear unit (ReLU).}
-      \td{Highway backpropagation as discrete costate recurrence (\ref{grip-00BS}); depth Euler limit (\ref{grip-00BU}); pre- versus post-layer-normalization highway (\ref{grip-00BW}); permutation equivariance and breaking by masks and positional encodings (\ref{grip-00BX}); encoder-decoder gradient split (\ref{grip-00BY}).}
-      \td{Residual branch parameter gradient (\ref{grip-00BT}); attention scores and softmax backpropagation (\ref{grip-00BZ}).}
-      \td{Discharged: smooth #{C^2} layers, #{\varepsilon > 0} layer normalization, compact tube and Lipschitz bounds for the Euler limit (\ref{grip-00BT}, \ref{grip-00BU}, \ref{grip-00BN}). Failed: non-smooth ReLU; permutation equivariance fails when causal masks or positional encodings are inserted (\ref{grip-00BX}); post-layer-normalization loses the clean identity highway (\ref{grip-00BW}).}
-      \td{Softmax normalization has no physics counterpart; causal masking breaks symmetry by design; multi-head projections add bookkeeping density when unfolded.}
-    }
-    \tr{
-      \td{9.2 Geometric Clifford algebra networks (\ref{grip-00C0})}
-      \td{Multivector group-action layer, sandwich conjugation, grade-wise nonlinearity, embedding, readout, and stack match \citek{ruhe2023gcan} (\ref{grip-00BA}, \ref{grip-00CO}); fixed-weight Clifford group equivariant core matches \citek{ruhe2024clifford} in Strands (\ref{grip-00C9}).}
-      \td{Joint equivariance of one layer (\ref{grip-00C5}) and the stack (\ref{grip-00C6}); contragredient covector gradients (\ref{grip-00C7}); fixed-weight Strands correspondence (\ref{grip-00C9}).}
-      \td{Layer unfolding (\ref{grip-00C5}); backpropagation through the sandwich product inside one group-action box (\ref{grip-00C8}).}
-      \td{Discharged: invertible versors in #{\mathrm{Pin}(3,0,1)} and unit motors in #{\mathrm{Spin}(3,0,1)} (\ref{grip-00C3}, \ref{grip-00C4}); algebra automorphism for geometric product (\ref{grip-00C9}). Failed: fixing non-central motors breaks input-only equivariance (\ref{grip-00C5}); Euclidean gradient-vector equivariance fails under projective translations (shears), holding only for #{\mathrm{Pin}(3,0)} (\ref{grip-00C7}); Schur reduction does not apply to the bilinear geometric product (\ref{grip-00C9}).}
-      \td{Circuits captures joint motor-and-input equivariance while Strands captures fixed-weight input equivariance via one cross-family interface (Design choice F-1); projective degenerate metric breaks Euclidean inner-product identification of covectors.}
-    }
-    \tr{
-      \td{9.3 Denoising diffusion probabilistic models (\ref{grip-00CA})}
-      \td{Vertical forward and reverse chains match \citet{Figure 2}{ho2020denoising} up to a 90-degree rotation (\ref{grip-00CC}, \ref{grip-00CE}, paired in \ref{grip-00CP}); denoiser network stays an opaque map box.}
-      \td{Gaussian chain collapse and closed-form posterior (\ref{grip-00BB}); reverse disintegration of tractable conditional versus non-Gaussian true reverse marginal (\ref{grip-00CD}); weighted noise-prediction training and score-matching reduction (\ref{grip-00CF}).}
-      \td{Exact Gaussian Tweedie formula via rule C2 and rule E versus integral counterpart for general data laws (\ref{grip-00CG}).}
-      \td{Discharged: positive variances #{\beta_t \in (0, 1)} for Gaussian precision boxes; locally integrable gradient envelope for outer training expectations (\ref{grip-00CF}); uniform Gaussian gradient bound for general-law Tweedie differentiation (\ref{grip-00CG}). Failed: degenerate step #{t = 1} lies outside rule C6 (\ref{grip-00BB}, \ref{grip-00CD}); true reverse marginal is non-Gaussian and disintegration is not functorial (\ref{grip-005P}, \ref{grip-00CD}); rule E gives a stationary value rather than the non-Gaussian posterior mean (\ref{grip-00CG}).}
-      \td{Outer expectation over data and noise sits beside the graphical rules as one analytic step; non-Gaussian posterior averaging separates log-integrals from stationary closing (\ref{grip-00AY}); denoiser internals are left opaque.}
-    }
-    \tr{
-      \td{9.4 Conditional flow matching (\ref{grip-00CH})}
-      \td{Weakest architectural resemblance target because \citek{lipman2023flow} draw density trajectories rather than block diagrams; the Euler sampler inherits the residual stream of Section 9.1 and pairs beside simulation-free training (\ref{grip-00CJ}, \ref{grip-00CQ}).}
-      \td{Simulation-free training chain and parameter gradient (\ref{grip-00CL}); trained-sampler costate recurrence, Euler limit, and two-component Gaussian mixture check (\ref{grip-00BC}).}
-      \td{Unfolding the conditional velocity box on a Gaussian probability path (\ref{grip-00CK}).}
-      \td{Discharged: [dominated-convergence majorants](grip-00CI) for equivalence of conditional and marginal objectives; compact tube and Lipschitz bounds on #{v_\theta} and #{D_x v_\theta} for the sampler Euler limit (\ref{grip-00BN}, \ref{grip-00BC}). Failed: non-smooth velocity networks or trajectories that blow up in finite time leave the smooth Euler-limit hypotheses (\ref{grip-00BN}, \ref{grip-00BC}).}
-      \td{Training is simulation-free (no costate needed) while differentiating through a trained sampler uses the costate; objective equivalence is off-target analysis cited rather than proved graphically.}
-    }
-  }
-}
+unchanged: residual streams and Transformers (\citek{he2016deep},
+\citek{vaswani2017attention}, \citek{xiong2020layer}), geometric Clifford
+algebra and Clifford group equivariant networks (\citek{ruhe2023gcan},
+\citek{ruhe2024clifford}), denoising diffusion probabilistic models
+(\citek{ho2020denoising}), and conditional flow matching
+(\citek{lipman2023flow}). Across all 4 models, every derivation rewrites the
+architecture figure one local rule per equals sign, moving between abstraction
+levels strictly by rule Def (\ref{grip-00BH}, \ref{grip-00BL}). The
+architecture-specific failure boundaries encountered along the way are local
+and sharp: post-layer-normalization breaks the identity highway
+(\ref{grip-00BW}); causal masks and positional encodings break #{\mathfrak{S}_n}
+equivariance (\ref{grip-00BX}); fixing non-central motors breaks input-only
+equivariance (\ref{grip-00C5}), projective translations act by shears rather
+than orthogonal maps (\ref{grip-00C7}), and Schur reduction does not collapse
+the bilinear geometric product in Strands (\ref{grip-00C9}); diffusion step
+#{t = 1} degenerates outside rule C6 (\ref{grip-00BB}, \ref{grip-00CD}) while
+reverse disintegration fails functoriality (\ref{grip-005P}); and non-smooth
+velocity fields or finite-time blow-up leave the Euler-limit hypotheses
+(\ref{grip-00BN}, \ref{grip-00BC}).}
 
 \p{\strong{Practical boundary drawn by what gets integrated.} Separating what
 stays inside Circuits from where genuine mathematical boundaries begin turns on
