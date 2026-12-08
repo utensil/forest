@@ -27,53 +27,80 @@ case #{n=1} is the directed cycle, whose prolongation has no
 #{2}-form, as in the triangle of \ref{fdip-00NX}.}
 
 \proof{
-\p{Let #{y=x+2\varepsilon_i}. Then #{N\ge 3} forces #{y\neq x} and
-forces #{x\to y} to be a non-edge, so #{\delta_x\,\covwedge\delta_y=0}.
-Differentiating gives #{\covwedge\delta_x\,\covwedge\delta_y=0}. Expanding the two
-differentials and keeping only composable pairs leaves the single
-word #{e_i(x)\,e_i(x+\varepsilon_i)}, with coefficient #{-1}. That
-word is zero. For #{i\neq j} the same argument with
-#{y=x+\varepsilon_i+\varepsilon_j} leaves the two words
-#{e_i(x)\,e_j(x+\varepsilon_i)} and
-#{e_j(x)\,e_i(x+\varepsilon_j)}, and no others. Their sum is zero.}
+\p{Let #{y=x+2\varepsilon_i}. Because #{N\ge 3}, #{y\neq x} and
+#{x\to y} is not an edge, so #{\delta_x\,\covwedge\delta_y=0} in
+#{\Omega^1}. Differentiating via \ref{fdip-00NW} gives
+#{(\covwedge\delta_x)(\covwedge\delta_y)=0}. Expanding and keeping
+composable pairs leaves #{-e_i(x)\,e_i(x+\varepsilon_i)=0}, so repeated
+consecutive directions vanish.}
 
-\p{An adjacent transposition is one of those relations, and a
-repeated consecutive direction is zero. Bubble sort therefore
-reduces every word to a signed sorted word or to zero. The cubical
-cochains, with the exterior product of cells, extend the same
-first-order calculus: the degree-#{1} cochains are the edge
-coefficients, the coboundary of a function is the forward
-difference, and the coboundary is the transpose of the cellular
-boundary
-##{\partial\sigma_{ij}(x)
-=e_i(x)+e_j(x+\varepsilon_i)
--e_i(x+\varepsilon_j)-e_j(x).}
-That boundary squares to zero by cancellation of
-codimension-#{2} faces, a finite count with coefficients in
-#{\mathbb Z}. The maximal prolongation therefore maps to this
-extension. The map is the identity on functions and on edges, so a
-sorted word is sent to the exterior product of those edges, the dual
-of one cube. Distinct cubes are independent, so the sorted words
-are independent.}
+\p{For #{i\neq j}, setting #{y=x+\varepsilon_i+\varepsilon_j} (neither
+#{x} nor a neighbor since #{N\ge 3}) leaves only
+#{e_i(x)\,e_j(x+\varepsilon_i)} and #{e_j(x)\,e_i(x+\varepsilon_j)},
+whose sum vanishes. Adjacent transpositions and vanishing duplicates
+reduce every degree-#{r} word to zero or to a signed sorted word
+##{w_{i_1\dots i_r}(x)
+=e_{i_1}(x)\,e_{i_2}(x+\varepsilon_{i_1})\cdots
+e_{i_r}(x+\varepsilon_{i_1}+\cdots+\varepsilon_{i_{r-1}})}
+with #{i_1<\cdots<i_r}, so the sorted words span #{\Omega^r}.}
 
-\p{The edge generator is
-#{e_i(x)=\delta_x\,\covwedge\delta_{x+\varepsilon_i}}, so
-##{\covwedge(e_i(x))
-=\sum_p e_p(x-\varepsilon_p)\,e_i(x)
-+\sum_q e_i(x)\,e_q(x+\varepsilon_i).}
-Reduce by the quadratic relations and evaluate on the square
-#{\sigma_{ab}(z)} with #{a<b}. The coefficient is #{+1} when the
-edge is the face #{e_a(z)} or the face #{e_b(z+\varepsilon_a)}, and
-it is #{-1} when the edge is #{e_a(z+\varepsilon_b)} or #{e_b(z)}.
-That is #{\langle e_i(x),\partial\sigma_{ab}(z)\rangle}.}
+\p{Let #{\Lambda^\bullet(k^n)} be the exterior algebra over #{k} on
+#{e^1,\dots,e^n} (#{(e^i)^2=0}, #{e^ie^j=-e^je^i}). Form the
+crossed-product graded algebra #{\Gamma^\bullet=A\rtimes\Lambda^\bullet(k^n)},
+with underlying left #{A}-module #{A\otimes_k\Lambda^\bullet(k^n)} and
+product
+##{e^i\cdot f=(T_if)\cdot e^i,\qquad (T_if)(x)=f(x+\varepsilon_i),}
+so #{(f\otimes e^I)(g\otimes e^J)=(f\cdot T_I g)\otimes e^Ie^J} for
+subsets #{I,J\subseteq\{1,\dots,n\}} with
+#{e^I=e^{i_1}\cdots e^{i_r}} (#{i_1<\cdots<i_r}) and
+#{T_I=\prod_{i\in I}T_i}. Since #{T_1,\dots,T_n} are commuting algebra
+automorphisms of #{A}, this product is associative.}
 
-\p{Write #{e^i=\sum_x e_i(x)}. Summing the formula for
-#{\covwedge(e_i(x))} and using the anticommutator gives #{\covwedge(e^i)=0}.
-Both the prolongation differential and the cubical coboundary are
-graded derivations, they agree on functions, and both kill every
-#{e^i}. A general form is a sum of terms
-#{f\,e^{i_1}\cdots e^{i_r}} with #{i_1<\cdots<i_r}, so the two
-differentials agree in every degree. For #{n=2} the square formula
-is the coordinate formula of \ref{fdip-008Z}. The cancellation that
-proves #{\covwedge^2=0} there uses only addition in #{k}.}
+\p{Set #{\theta=\sum_{p=1}^n e^p\in\Gamma^1} and define
+##{\extd_\Gamma(\alpha)=\theta\alpha-(-1)^{\deg\alpha}\alpha\theta.}
+Since #{\theta^2=0} in #{\Lambda^\bullet(k^n)}, #{\extd_\Gamma} is a
+degree-#{1} graded derivation with #{\extd_\Gamma^2=0} and
+#{\extd_\Gamma(e^i)=\theta e^i+e^i\theta=0}. For #{f\in A},
+##{\extd_\Gamma(f)=\sum_{p=1}^n(T_pf-f)e^p
+=\sum_{x\in X}\sum_{p=1}^n\bigl(f(x+\varepsilon_p)-f(x)\bigr)\,\delta_x e^p.}
+The left and right actions of #{f} on #{\delta_x e^p} scale by #{f(x)}
+and #{f(x+\varepsilon_p)}, so #{e_p(x)\mapsto\delta_x e^p} identifies
+#{\Omega^1} with #{\Gamma^1} as a first-order calculus.}
+
+\p{By \ref{fdip-00NW}, there is a unique differential graded algebra
+map #{\Phi:\Omega^\bullet\to\Gamma^\bullet} extending #{\bbI_A} and
+#{e_p(x)\mapsto\delta_x e^p}. Moving indicators left via
+#{e^i\delta_y=\delta_{y-\varepsilon_i}e^i} gives
+##{\Phi\bigl(w_{i_1\dots i_r}(x)\bigr)=\delta_x e^{i_1}\cdots e^{i_r}.}
+These form a #{k}-basis of #{\Gamma^r} and the sorted words span
+#{\Omega^r}, so #{\Phi} is an isomorphism and the sorted words are a
+#{k}-basis of #{\Omega^r}.}
+
+\p{Identify #{\delta_x e^{i_1}\cdots e^{i_r}} (#{i_1<\cdots<i_r}) with
+the dual of the oriented #{r}-cube #{\sigma_{i_1\dots i_r}(x)}, and
+define the cellular boundary for #{1\le r\le n} by
+##{\partial\sigma_{j_1\dots j_r}(x)
+=\sum_{m=1}^r(-1)^{m-1}\Bigl(
+\sigma_{j_1\dots\widehat{j_m}\dots j_r}(x+\varepsilon_{j_m})
+-\sigma_{j_1\dots\widehat{j_m}\dots j_r}(x)\Bigr).}
+For #{\omega=\delta_z e^{i_1}\cdots e^{i_{r-1}}}
+(#{i_1<\cdots<i_{r-1}}), graded Leibniz and #{\extd_\Gamma(e^i)=0} give
+##{\extd_\Gamma\omega
+=\sum_{p\notin\{i_1,\dots,i_{r-1}\}}(\delta_{z-\varepsilon_p}-\delta_z)\,
+e^pe^{i_1}\cdots e^{i_{r-1}}.}
+Pairing with #{\sigma_{j_1\dots j_r}(x)} (#{j_1<\cdots<j_r}) is nonzero
+only when #{\{i_1,\dots,i_{r-1}\}=\{j_1,\dots,\widehat{j_m},\dots,j_r\}}
+and #{p=j_m}; moving #{e^{j_m}} past #{m-1} factors yields
+##{\langle\extd_\Gamma\omega,\sigma_{j_1\dots j_r}(x)\rangle
+=(-1)^{m-1}\bigl(\delta_z(x+\varepsilon_{j_m})-\delta_z(x)\bigr)
+=\langle\omega,\partial\sigma_{j_1\dots j_r}(x)\rangle.}
+Hence #{\langle\extd_\Gamma\omega,c\rangle=\langle\omega,\partial c\rangle}
+for every chain #{c} in every degree #{1\le r\le n}, and #{\Phi}
+identifies #{\covwedge} with the cubical coboundary.}
 }
+
+\p{For #{n=2} the boundary formula on squares specializes to
+##{\partial\sigma_{12}(x)
+=e_1(x)+e_2(x+\varepsilon_1)-e_1(x+\varepsilon_2)-e_2(x),}
+matching the coordinate coboundary of \ref{fdip-008Z} over any
+commutative unital ring #{k}.}
