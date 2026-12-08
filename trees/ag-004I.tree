@@ -6,14 +6,30 @@
 \title{Birational equivalence and function fields}
 \date{2026-12-05}
 
-\p{Let #{k = \bar{k}} be an algebraically closed [field](ag-002T) and let #{X, Y} be irreducible varieties over #{k}. A dominant \vocabk{rational map}{ag-004H} #{\phi : X \dashrightarrow Y} is \newvocab{birational} if it admits a two-sided dominant rational inverse #{\psi : Y \dashrightarrow X} (so #{\psi \circ \phi = \operatorname{id}_X} and #{\phi \circ \psi = \operatorname{id}_Y} as rational maps); in this case #{X} and #{Y} are called \em{birationally equivalent} (\citet{Chapter 9, Definition 9.5}{gathmann2022algebraic}). The following three conditions are equivalent (\citet{Chapter I, Section 4, Theorem 4.4 and Corollary 4.5}{hartshorne1977graduate}):}
+\p{Let #{k = \bar{k}} be an algebraically closed [field](ag-002T) and let #{X, Y} be irreducible varieties over #{k}. Pullback of rational functions defines a contravariant bijection between \vocabk{dominant}{ag-004H} \vocabk{rational maps}{ag-004H} #{\phi : X \dashrightarrow Y} and #{k}-algebra embeddings #{\phi^* : k(Y) \hookrightarrow k(X)}, compatible with composition and identities. In particular, the following three conditions are equivalent (\citet{Chapter I, Section 4, Theorem 4.4 and Corollary 4.5}{hartshorne1977graduate}):}
 
 \ol{
-  \li{#{X} and #{Y} are birationally equivalent;}
+  \li{#{X} and #{Y} are \vocabk{birational}{ag-004H}ly equivalent;}
   \li{there exist nonempty Zariski-open subsets #{U \subset X} and #{V \subset Y} that are isomorphic as varieties;}
   \li{their \vocabk{function fields}{ag-004H} are isomorphic as #{k}-algebras: #{k(X) \cong k(Y)}.}
 }
 
-\p{The equivalence rests on the contravariant correspondence between dominant rational maps #{X \dashrightarrow Y} and #{k}-algebra embeddings #{k(Y) \hookrightarrow k(X)}. For an affine open piece #{Y_0 \subset \AA^m_k} of #{Y}, sending the coordinate functions #{y_1, \dots, y_m \in k(Y)} to rational functions #{f_1 / g_1, \dots, f_m / g_m \in k(X)} defines a regular map on the dense open locus where every #{g_i} is nonzero.}
+\proof{
+\p{\strong{Step 1: Pullback along dominant rational maps.} Let #{\phi : X \dashrightarrow Y} be a dominant rational map represented by #{\phi_U : U \to Y}. Choose a nonempty affine open subset #{Y_0 \subset Y}; because #{\phi_U(U)} is dense in #{Y}, #{\phi_U^{-1}(Y_0)} is nonempty and open, so we may pick a nonempty affine open #{U_0 \subset \phi_U^{-1}(Y_0)}. The restriction #{\phi_{U_0} : U_0 \to Y_0} is a dominant regular map of irreducible affine varieties.}
 
-\p{If #{\phi^* : k(Y) \xrightarrow{\sim} k(X)} is an isomorphism, its inverse induces a dominant rational map #{\psi : Y \dashrightarrow X} satisfying #{\psi \circ \phi = \operatorname{id}_X} and #{\phi \circ \psi = \operatorname{id}_Y}. Restricting to the dense open domains #{U = \operatorname{dom}(\phi) \cap \phi^{-1}(\operatorname{dom}(\psi))} and #{V = \psi^{-1}(U)} yields an isomorphism of varieties #{U \xrightarrow{\sim} V}.}
+\p{By \ref{ag-007G}, #{\phi_{U_0}} induces a #{k}-algebra homomorphism #{\phi_{U_0}^* : k[Y_0] \to k[U_0]}. Any #{h \in k[Y_0]} with #{\phi_{U_0}^*(h) = 0} vanishes on the dense subset #{\phi_{U_0}(U_0)} and hence #{h = 0}. Thus #{\phi_{U_0}^*} is injective and extends uniquely to a #{k}-algebra embedding
+##{\phi^* : k(Y) = \operatorname{Frac}(k[Y_0]) \hookrightarrow \operatorname{Frac}(k[U_0]) = k(X).}
+Since any two representatives agree on a common nonempty affine open subset, #{\phi^*} is well-defined, and \ref{ag-007G} gives #{(\psi \circ \phi)^* = \phi^* \circ \psi^*} and #{\operatorname{id}_X^* = \operatorname{id}_{k(X)}}.}
+
+\p{\strong{Step 2: Bijectivity of #{\phi \mapsto \phi^*}.} Let #{\alpha : k(Y) \hookrightarrow k(X)} be any #{k}-algebra embedding, and choose nonempty affine open subsets #{X_0 \subset X} and #{Y_0 \subset Y} with coordinate rings #{A = k[X_0]} and #{B = k[Y_0]}. Pick #{k}-algebra generators #{y_1, \dots, y_m} of #{B} and write #{\alpha(y_i) = f_i / g_i} with #{f_i, g_i \in A} and #{g_i \neq 0}. Setting #{g = g_1 \cdots g_m \neq 0}, the principal open #{D(g) \subset X_0} is affine with coordinate ring #{A_g}, and #{\alpha(B) \subset A_g}.}
+
+\p{By \ref{ag-007G}, #{\alpha|_B : B \to A_g} corresponds to a unique regular map #{\phi_0 : D(g) \to Y_0 \subset Y}. Injectivity of #{\alpha|_B} forces #{\phi_0} to be dominant with #{\phi^* = \alpha}. Conversely, if two dominant rational maps induce the same embedding #{k(Y) \hookrightarrow k(X)}, restricting to a common nonempty affine open #{U_0 \to Y_0} gives the same homomorphism #{k[Y_0] \to k[U_0]} and hence the same regular map by \ref{ag-007G}.}
+
+\p{\strong{Step 3: Equivalence of (1), (2), and (3).} By the contravariant bijection of Steps 1 and 2, #{\phi} admits a two-sided rational inverse if and only if #{\phi^*} is a #{k}-algebra isomorphism, proving #{(1) \iff (3)}. Clearly #{(2) \implies (1)}, since an isomorphism #{\phi_0 : U \xrightarrow{\sim} V} and its inverse define mutually inverse dominant rational maps.}
+
+\p{For #{(1) \implies (2)}, let #{\phi : X \dashrightarrow Y} and #{\psi : Y \dashrightarrow X} be mutually inverse dominant rational maps. Choose nonempty affine open subsets #{X_0 \subset X} and #{Y_0 \subset Y}; shrinking as in Step 1 yields dominant regular representatives #{\phi_1 : U_1 \to Y_0} and #{\psi_1 : V_1 \to X_0} on nonempty affine open subsets #{U_1 \subset X_0} and #{V_1 \subset Y_0}. Set #{U = \phi_1^{-1}(V_1)} and #{V = \psi_1^{-1}(U_1)}, both nonempty and open.}
+
+\p{On #{U}, the regular maps #{\psi_1 \circ \phi_1 : U \to X_0} and #{\operatorname{id}_U : U \to X_0} agree on a nonempty dense open subset. Because #{X_0 \subset \AA^n_k} is affine, the equalizer of two regular maps #{U \to X_0} is Zariski-closed in #{U} (cut out by vanishing coordinate differences) and therefore equals all of #{U}.}
+
+\p{Hence #{\psi_1(\phi_1(x)) = x \in U_1} for every #{x \in U}, which also implies #{\phi_1(U) \subset \psi_1^{-1}(U_1) = V}. Symmetrically, since #{Y_0} is affine, #{\phi_1(\psi_1(y)) = y} for all #{y \in V} and #{\psi_1(V) \subset U}. Thus #{\phi_1|_U : U \to V} and #{\psi_1|_V : V \to U} are mutually inverse isomorphisms.}
+}

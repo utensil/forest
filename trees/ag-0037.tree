@@ -8,45 +8,18 @@
 
 \p{Let #{k} be a [field](ag-002T) and let #{X \subset \AA^n_k} be a nonempty [affine algebraic set](ag-002W). Then #{X} admits a finite decomposition
 ##{X = X_1 \cup \dots \cup X_m}
-into [irreducible](ag-0036) closed subsets #{X_i} with #{X_i \not\subset X_j} for all #{i \neq j}. Moreover, this irredundant decomposition is unique up to reordering; the subsets #{X_1, \dots, X_m} are the \newvocab{irreducible components} of #{X} \citet{Chapter 4, Section 6}{cox1997ideals}.}
+into \vocabk{irreducible}{ag-007C} closed subsets #{X_i} with #{X_i \not\subset X_j} for all #{i \neq j}. This irredundant decomposition is unique up to reordering, and #{X_1, \dots, X_m} are precisely the \vocabk{irreducible components}{ag-007C} of #{X} \citet{Chapter 4, Section 6}{cox1997ideals}.}
 
 \proof{
-\p{First observe that #{\AA^n_k} satisfies the descending chain condition on closed subsets: any chain #{Y_1 \supset Y_2 \supset \dots} of algebraic sets yields an ascending chain of ideals #{I(Y_1) \subset I(Y_2) \subset \dots} in #{k[x_1, \dots, x_n]}, which stabilizes by [Hilbert's basis theorem](ag-002Z), whence #{Y_r = V(I(Y_r))} stabilizes by \ref{ag-0030}.}
+\p{First observe that #{\AA^n_k} satisfies the descending chain condition on closed subsets. Any chain #{Y_1 \supset Y_2 \supset \dots} of algebraic sets yields an ascending chain of ideals #{I(Y_1) \subset I(Y_2) \subset \dots} in #{k[x_1, \dots, x_n]}, which stabilizes by [Hilbert's basis theorem](ag-002Z), whence #{Y_r = V(I(Y_r))} stabilizes by \ref{ag-0030}.}
 
 \p{For existence, suppose the collection #{\mathcal{F}} of nonempty algebraic subsets of #{\AA^n_k} admitting no finite decomposition into irreducible closed subsets is nonempty. By the descending chain condition, #{\mathcal{F}} has a minimal element #{Y}.}
 
 \p{Such a #{Y} cannot be irreducible, so #{Y = Y_1 \cup Y_2} for proper closed subsets #{Y_1, Y_2 \subsetneq Y}. By minimality, both #{Y_1} and #{Y_2} are finite unions of irreducible closed subsets, hence so is #{Y}—a contradiction. Discarding any #{X_i} contained in another #{X_j} makes the decomposition irredundant.}
 
+\p{Next, let #{Z \subset X} be any irreducible subset. Writing #{Z = \bigcup_{i=1}^m (Z \cap X_i)} as a finite union of closed subsets of #{Z}, irreducibility forces #{Z \subset X_i} for some #{i}. Since #{X_i \not\subset X_j} for #{i \neq j}, the subsets #{X_1, \dots, X_m} are precisely the maximal irreducible subsets—that is, the irreducible components—of #{X}.}
+
 \p{For uniqueness, suppose
 ##{X = X_1 \cup \dots \cup X_m = Y_1 \cup \dots \cup Y_r}
-are two irredundant decompositions into irreducible closed subsets. For each #{i}, #{X_i = \bigcup_{j=1}^r (X_i \cap Y_j)}, so irreducibility forces #{X_i \subset Y_{j(i)}} for some #{j(i)}, and symmetrically #{Y_{j(i)} \subset X_{i'}} for some #{i'}. Irredundancy forces #{i' = i} and #{X_i = Y_{j(i)}}, so the two decompositions coincide up to permutation.}
+are two irredundant decompositions into irreducible closed subsets. By the preceding paragraph, both #{\{X_1, \dots, X_m\}} and #{\{Y_1, \dots, Y_r\}} equal the set of irreducible components of #{X}, so they coincide up to reordering.}
 }
-
-\tikzfig{\startverb
-\definecolor{specBlue}{HTML}{3288BD}
-\definecolor{specTeal}{HTML}{66C2A5}
-\definecolor{specOrange}{HTML}{F46D43}
-\begin{tikzpicture}[>=stealth, font=\small, scale=1.02]
-  % 3D coordinate planes V(xyz) = V(x) U V(y) U V(z)
-  % z-axis vertical, x-axis down-left, y-axis right
-  % Plane V(z): xy-plane
-  \fill[specTeal!20] (0,0) -- (-1.6,-0.75) -- (0.3,-1.2) -- (1.9,-0.45) -- cycle;
-  \draw[thick, specTeal!85!black] (0,0) -- (-1.6,-0.75) -- (0.3,-1.2) -- (1.9,-0.45) -- cycle;
-  % Plane V(x): yz-plane
-  \fill[specBlue!20] (0,0) -- (1.9,-0.45) -- (1.9,1.35) -- (0,1.8) -- cycle;
-  \draw[thick, specBlue!85!black] (0,0) -- (1.9,-0.45) -- (1.9,1.35) -- (0,1.8) -- cycle;
-  % Plane V(y): xz-plane
-  \fill[specOrange!20] (0,0) -- (-1.6,-0.75) -- (-1.6,1.05) -- (0,1.8) -- cycle;
-  \draw[thick, specOrange!85!black] (0,0) -- (-1.6,-0.75) -- (-1.6,1.05) -- (0,1.8) -- cycle;
-
-  % Axes
-  \draw[->, black!75, thick] (0,0) -- (-2.05,-0.96) node[below left, black] {$x$};
-  \draw[->, black!75, thick] (0,0) -- (2.35,-0.56) node[right, black] {$y$};
-  \draw[->, black!75, thick] (0,0) -- (0,2.2) node[above, black] {$z$};
-
-  \node[specBlue!80!black, font=\scriptsize\bfseries] at (1.15,0.85) {$V(x)$};
-  \node[specOrange!85!black, font=\scriptsize\bfseries] at (-0.95,0.65) {$V(y)$};
-  \node[specTeal!75!black, font=\scriptsize\bfseries] at (0.15,-0.82) {$V(z)$};
-  \node[below, font=\scriptsize, align=center] at (0.1,-1.42) {$V(xyz) = V(x) \cup V(y) \cup V(z)$: three irreducible coordinate planes in $\mathbb{A}^3$};
-\end{tikzpicture}
-\stopverb}

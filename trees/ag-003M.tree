@@ -3,26 +3,45 @@
 \tag{ag}
 \tag{math}
 \taxon{Proposition}
-\title{Smooth plane cubics and inflection points}
+\title{Smoothness and inflection points of a Weierstrass cubic}
 \date{2026-12-05}
 
-\p{Let #{k = \bar{k}} be an algebraically closed [field](ag-002T) with #{\operatorname{char}(k) \neq 2, 3}, and let #{C = V_+(F) \subset \PP^2_k} be a smooth projective plane cubic—meaning #{F \in k[X, Y, Z]} is homogeneous of degree #{3} and its partial derivatives #{F_X, F_Y, F_Z} have no common zero in #{\PP^2_k}. At any point #{p \in C}, the tangent line is #{L_p = V_+(F_X(p) X + F_Y(p) Y + F_Z(p) Z)}; the point #{p} is an \newvocab{inflection point} (or \em{flex}) if #{L_p} meets #{C} with \vocabk{intersection multiplicity}{ag-001P} #{I_p(C, L_p) \ge 3}.}
+\p{Let #{k = \bar{k}} be an algebraically closed [field](ag-002T) with #{\operatorname{char}(k) \neq 2, 3}, and let #{C = V_+(F) \subset \PP^2_k} be a plane cubic in \vocabk{Weierstrass normal form}{ag-007O}:
+##{F(X, Y, Z) = Y^2 Z - X^3 - a X Z^2 - b Z^3 = 0.}}
 
 \ol{
-  \li{\strong{Hessian characterization and count (referenced).} Define the \newvocab{Hessian} of #{F} by
-  ##{H_F = \det\left(\frac{\partial^2 F}{\partial X_i \partial X_j}\right)_{0 \le i, j \le 2},}
-  a homogeneous polynomial of degree #{3}. A point #{p \in C} is a flex if and only if #{H_F(p) = 0} (\citet{Chapter 3, Exercise 3.29}{gathmann2023plane}), and every flex on a smooth cubic is ordinary (#{I_p(C, L_p) = 3}) with #{I_p(C, V_+(H_F)) = 1}. By \ref{ag-003K}, #{C} has exactly #{3 \cdot 3 = 9} distinct flexes (\citet{Section 5.3, Problem 5.23}{fulton1969algebraic}, stated there for #{\operatorname{char}(k) = 0}).}
-  \li{\strong{Weierstrass normal form (referenced).} Placing one flex at #{O = [0 : 1 : 0]} with tangent line #{V_+(Z)} and completing the square in #{Y} and the cube in #{X} puts #{C} in \newvocab{Weierstrass normal form}
-  ##{F(X, Y, Z) = Y^2 Z - X^3 - a X Z^2 - b Z^3 = 0, \qquad 4 a^3 + 27 b^2 \neq 0}
-  (\citet{Section 5.3, Problem 5.24}{fulton1969algebraic}). Conversely, for every such #{F}, #{O = [0 : 1 : 0]} is a smooth flex with tangent line #{V_+(Z)} and #{I_O(C, V_+(Z)) = 3}.}
+  \li{\strong{Smoothness criterion.} The curve #{C} is smooth if and only if #{4 a^3 + 27 b^2 \neq 0}.}
+  \li{\strong{Flex at infinity.} For all #{a, b \in k}, the point #{O = [0 : 1 : 0]} is a smooth \vocabk{inflection point}{ag-007O} of #{C} with tangent line #{L_O = V_+(Z)} and #{I_O(C, L_O) = 3}.}
+  \li{\strong{Nine inflection points.} When #{4 a^3 + 27 b^2 \neq 0}, an affine point #{p = [x_0 : y_0 : 1] \in C} is an inflection point if and only if #{3 x_0^4 + 6 a x_0^2 + 12 b x_0 - a^2 = 0} (equivalently, the \vocabk{Hessian}{ag-007O} vanishes: #{H_F(p) = 0}). In total, #{C} has exactly #{9} distinct inflection points—#{O} and #{8} affine points—each with #{I_p(C, L_p) = 3}.}
 }
 
 \proof{
-\p{We verify the converse claim in (2) directly. On the chart #{Y = 1}, the curve has affine equation #{z - x^3 - a x z^2 - b z^3 = 0} with #{O = (0, 0)}. Its gradient at #{(0, 0)} is #{(0, 1) \neq (0, 0)}, so #{O} is smooth with tangent line #{z = 0} (namely #{V_+(Z)}). Restricting to #{z = 0} yields
-##{\OO_{\AA^2, 0}/(z - x^3 - a x z^2 - b z^3,\, z) \cong k[x]_{(x)}/(x^3),}
-which has dimension #{3}, confirming #{I_O(C, V_+(Z)) = 3}.}
+\p{For (1), compute the partial derivatives:
+##{F_X = -3 X^2 - a Z^2, \qquad F_Y = 2 Y Z, \qquad F_Z = Y^2 - 2 a X Z - 3 b Z^2.}
+On #{Z = 0}, #{F = 0} forces #{X = 0}, leaving only #{O = [0 : 1 : 0]}, where #{F_Z(O) = 1 \neq 0}.}
 
-\p{To check the flex count explicitly on the affine chart #{Z = 1}, reducing #{H_F} modulo #{y^2 - x^3 - a x - b} yields
-##{H_F(x, y, 1) \equiv 8\,(3 x^4 + 6 a x^2 + 12 b x - a^2).}
-The quartic factor has discriminant #{-6912\,(4 a^3 + 27 b^2)^2 \neq 0} and resultant #{-(4 a^3 + 27 b^2)^2 \neq 0} with #{x^3 + a x + b}. Because #{\operatorname{char}(k) \neq 2, 3}, its #{4} distinct #{x}-roots each give two distinct nonzero #{y}-values, yielding #{8} affine flexes plus #{O} for #{9} flexes in total.}
+\p{On #{Z = 1}, since #{\operatorname{char}(k) \neq 2}, #{F_Y = 2 y = 0} forces #{y = 0}. Writing #{p(x) = x^3 + a x + b}, a common zero of #{F, F_X, F_Y} on #{Z = 1} is a common root of #{p(x)} and #{p'(x) = 3 x^2 + a}. By Euler's identity #{3 F = X F_X + Y F_Y + Z F_Z} and #{\operatorname{char}(k) \neq 3}, any such point also satisfies #{F_Z = 0}.}
+
+\p{Observe that #{3 p(x) - x p'(x) = 2 a x + 3 b}. When #{a = 0}, #{p} and #{p'} share a root if and only if #{b = 0}, matching #{4 a^3 + 27 b^2 = 0}. When #{a \neq 0}, the linear equation gives #{x = -3b / (2a)}; substituting into #{p'(x) = 0} yields #{4 a^3 + 27 b^2 = 0}. Thus #{C} is smooth if and only if #{4 a^3 + 27 b^2 \neq 0}.}
+
+\p{For (2), on the chart #{Y = 1} the curve has affine equation #{z - x^3 - a x z^2 - b z^3 = 0} with #{O = (0, 0)}. Its gradient at #{(0, 0)} is #{(0, 1) \neq (0, 0)}, so #{O} is smooth with tangent line #{z = 0}, namely #{V_+(Z)}. Restricting to #{z = 0} gives
+##{\OO_{\AA^2, 0}/(z - x^3 - a x z^2 - b z^3,\, z) \cong k[x]_{(x)}/(x^3),}
+which has dimension #{3}, confirming #{I_O(C, L_O) = 3}.}
+
+\p{For (3), assume #{4 a^3 + 27 b^2 \neq 0}, so #{p(x)} has no repeated root, and set #{q(x) = 3 x^4 + 6 a x^2 + 12 b x - a^2}. Direct expansion of the #{3 \times 3} second-derivative determinant at #{(x, y, 1)} gives
+##{H_F(x, y, 1) = 24 a x^2 + 72 b x + 24 x y^2 - 8 a^2.}
+Substituting #{y^2 = p(x)} yields #{H_F(x, y, 1) = 8 q(x)} on #{C \cap \{Z = 1\}}, so #{H_F(p) = 0} is equivalent to #{q(x_0) = 0}. Notice also that
+##{q(x) = 12 x\, p(x) - p'(x)^2, \qquad q'(x) = 12\, p(x).}}
+
+\p{Take #{p = [x_0 : y_0 : 1] \in C}. If #{y_0 = 0}, then #{p(x_0) = 0} and #{p'(x_0) \neq 0}, so #{q(x_0) = -p'(x_0)^2 \neq 0}. Meanwhile the tangent line is #{x = x_0}, and restricting #{y^2 - p(x)} to #{x = x_0} yields
+##{I_p(C, L_p) = \dim_k k[y]_{(y)}/(y^2) = 2 < 3.}
+Thus neither condition holds when #{y_0 = 0}.}
+
+\p{If #{y_0 \neq 0}, the tangent line #{L_p} is #{y = y_0 + m(x - x_0)} with #{2 y_0 m = p'(x_0)}. Substituting #{x = x_0 + u} and #{y = y_0 + m u} into #{p(x) - y^2} gives
+##{p(x_0 + u) - (y_0 + m u)^2 = (3 x_0 - m^2) u^2 + u^3.}
+Hence #{I_p(C, L_p)} equals #{2} when #{3 x_0 - m^2 \neq 0} and equals #{3} when #{3 x_0 - m^2 = 0}. Multiplying by #{4 y_0^2 = 4 p(x_0) \neq 0} gives
+##{4 y_0^2 (3 x_0 - m^2) = 12 x_0\, p(x_0) - p'(x_0)^2 = q(x_0),}
+so #{p} is a flex if and only if #{q(x_0) = 0}, in which case #{I_p(C, L_p) = 3}.}
+
+\p{Finally, #{q(x)} has degree #{4} because #{\operatorname{char}(k) \neq 3}. If #{q} had a repeated root #{x_0}, then #{q(x_0) = 0} and #{q'(x_0) = 12 p(x_0) = 0}, so #{p(x_0) = 0}; the identity #{q = 12 x p - (p')^2} would force #{p'(x_0) = 0}, contradicting smoothness. Hence #{q} has #{4} distinct roots in #{k}, none a root of #{p}. Each root #{x_i} gives two distinct nonzero square roots #{\pm y_i} of #{p(x_i)}, yielding #{8} affine flexes plus #{O} for #{9} in total.}
 }

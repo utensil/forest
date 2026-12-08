@@ -3,42 +3,8 @@
 \tag{ag}
 \tag{math}
 \taxon{Definition}
-\title{Discriminants and the cubic cusp}
+\title{Discriminant of a polynomial}
 \date{2026-12-05}
 
-\p{Let #{A} be an integral domain and let #{f(x) = \sum_{i = 0}^m a_i x^{m - i} \in A[x]} have degree #{m \ge 2} with #{a_0 \neq 0}, and formal derivative #{f'}. Expanding the first column of #{S_{m, m - 1}(f, f')} shows that #{a_0} divides #{\operatorname{Res}_{m, m - 1}(f, f')} as a universal polynomial in #{(a_0, \dots, a_m)}. The \newvocab{discriminant} of #{f} is (\citet{Chapter 3, Section 6}{cox1997ideals})
+\p{Let #{A} be an integral domain and let #{f(x) = \sum_{i = 0}^m a_i x^{m - i} \in A[x]} have degree #{m \ge 2} with #{a_0 \neq 0}, and formal derivative #{f'}. Expanding the first column of the \vocabk{Sylvester matrix}{ag-004A} #{S_{m, m - 1}(f, f')} shows that #{a_0} divides #{\operatorname{Res}_{m, m - 1}(f, f')} as a universal polynomial in #{(a_0, \dots, a_m)}. The \newvocab{discriminant} of #{f} is (\citet{Chapter 3, Section 6}{cox1997ideals})
 ##{\Delta(f) = \frac{(-1)^{m(m - 1)/2}}{a_0}\, \operatorname{Res}_{m, m - 1}(f, f') \in A.}}
-
-\p{Over #{K = \overline{\operatorname{Frac}(A)}} with #{\operatorname{char}(K) \nmid m}, both leading coefficients #{a_0} and #{m a_0} are nonzero. Combining \ref{ag-003D} and \ref{ag-004B} therefore shows that #{\Delta(f) = 0} if and only if #{f} and #{f'} share a common root in #{K}, i.e., #{f} has a multiple root in #{K}.}
-
-\p{\strong{The depressed cubic discriminant.} For #{f(x) = x^3 + a x + b} (#{m = 3}, #{a_0 = 1}) with #{f'(x) = 3 x^2 + a}, evaluating the #{5 \times 5} Sylvester determinant gives #{\operatorname{Res}_{3, 2}(f, f') = 4 a^3 + 27 b^2}. Since #{(-1)^{3 \cdot 2 / 2} = -1}, the cubic discriminant is
-##{\Delta(x^3 + a x + b) = -(4 a^3 + 27 b^2).}}
-
-\p{Over #{\RR}, the cuspidal cubic #{4 a^3 + 27 b^2 = 0} partitions the #{(a, b)}-plane by real root structure: inside the cusp (#{\Delta > 0}, e.g., #{a = -3, b = 0}) there are three distinct real roots; outside (#{\Delta < 0}, e.g., #{a = 1, b = 0}) there is one real and two complex conjugate roots; on the smooth branches (#{\Delta = 0} away from #{0}, e.g., #{a = -3, b = 2}) there is one double and one simple real root; and at #{(0, 0)} all three roots collide into #{x^3}.}
-
-\tikzfig{\startverb
-\definecolor{specBlue}{HTML}{3288BD}
-\definecolor{specTeal}{HTML}{66C2A5}
-\definecolor{specOrange}{HTML}{F46D43}
-\definecolor{specRed}{HTML}{D53E4F}
-\begin{tikzpicture}[>=stealth, font=\small, scale=1.02]
-  % Fill inside the cusp (Delta > 0: 3 distinct real roots)
-  \fill[specTeal!16]
-    plot[domain=-1.30:1.30, samples=90] ({-1.36*\x*\x}, {0.91*\x*\x*\x}) -- cycle;
-  % Axes
-  \draw[->, gray!65] (-2.75,0) -- (2.35,0) node[right, black] {$a$};
-  \draw[->, gray!65] (0,-2.05) -- (0,2.10) node[above, black] {$b$};
-  % Cuspidal curve 4a^3 + 27b^2 = 0
-  \draw[very thick, specRed, domain=-1.30:1.30, samples=100]
-    plot ({-1.36*\x*\x}, {0.91*\x*\x*\x});
-  % Origin triple root
-  \fill[specRed] (0,0) circle (2.8pt);
-  % Clean non-overlapping labels
-  \node[specTeal!75!black, font=\scriptsize, align=center] at (-2.05,0.62) {$\Delta > 0$:\\$3$ real roots};
-  \node[specBlue!85!black, font=\scriptsize, align=center] at (1.35,1.10) {$\Delta < 0$:\\$1$ real, $2$ complex};
-  \draw[thin, specRed] (0.06,-0.06) -- (0.72,-0.62);
-  \node[right, specRed, font=\scriptsize, align=left] at (0.72,-0.68) {$(0,0)$:\\triple root};
-  \node[below, specRed, font=\scriptsize] at (-1.55,-2.05) {$4a^3 + 27b^2 = 0$ (double root)};
-  \node[above, font=\footnotesize\bfseries] at (-0.15,2.48) {Cubic discriminant $\Delta(x^3 + ax + b) = -(4a^3 + 27b^2)$};
-\end{tikzpicture}
-\stopverb}

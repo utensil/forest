@@ -6,9 +6,27 @@
 \title{The Euler exact sequence}
 \date{2026-12-05}
 
-\p{Let #{A} be a commutative ring and let #{\PP^n_A = \operatorname{Proj} A[x_0, \dots, x_n]} (\ref{ag-005Q}). The sheaf of relative \vocabk{Kähler differentials}{ag-005X} #{\Omega_{\PP^n_A / A}} sits in a canonical short exact sequence of locally free sheaves on #{\PP^n_A}, called the \newvocab{Euler exact sequence} (\citet{Chapter II, Section 8, Theorem 8.13}{hartshorne1977graduate}):
-##{0 \longrightarrow \Omega_{\PP^n_A / A} \longrightarrow \OO_{\PP^n_A}(-1)^{\oplus (n + 1)} \longrightarrow \OO_{\PP^n_A} \longrightarrow 0.}}
+\p{Let #{A} be a commutative ring and let #{\PP^n_A = \operatorname{Proj} A[x_0, \dots, x_n]} (\ref{ag-005Q}). The sheaf of relative \vocabk{Kähler differentials}{ag-005X} #{\Omega_{\PP^n_A / A}} sits in a canonical short exact sequence of locally free sheaves on #{\PP^n_A}, called the \em{Euler exact sequence} (\citet{Chapter II, Section 8, Theorem 8.13}{hartshorne1977graduate}):
+##{0 \longrightarrow \Omega_{\PP^n_A / A} \xrightarrow{\;\alpha\;} \OO_{\PP^n_A}(-1)^{\oplus (n + 1)} \xrightarrow{\;\beta\;} \OO_{\PP^n_A} \longrightarrow 0.}
+Here #{\beta} sends #{(s_0, \dots, s_n)} to #{\sum_{j = 0}^n x_j s_j}. On each standard chart #{U_i = D_+(x_i)} with coordinates #{t_{i, j} = x_j / x_i}, #{\alpha} sends #{d t_{i, j}} to #{(e_j - t_{i, j} e_i) \otimes x_i^{-1}}, where #{e_0, \dots, e_n} is the standard basis.}
 
-\p{The right-hand map sends #{(s_0, \dots, s_n) \in \OO(-1)^{\oplus (n + 1)}} to #{\sum_{i = 0}^n x_i s_i \in \OO}, while the left-hand map sends a differential #{\omega = \sum f_i\, d x_i} satisfying Euler's relation #{\sum x_i f_i = 0} to #{(f_0, \dots, f_n)}. For #{n = 1} over a field #{k}, taking determinants yields the canonical bundle of the projective line:
-##{\Omega_{\PP^1_k / k} \;\cong\; \OO_{\PP^1_k}(-2).}
-Explicitly, the local generator #{d t} on #{U_0 = \Spec k[t]} transforms under #{u = t^{-1}} as #{d u = -t^{-2}\, d t}, matching (up to sign) the transition function #{t^{-2}} of \ref{ag-006J}.}
+\proof{
+\p{Cover #{\PP^n_A} by the standard affine charts #{U_i = D_+(x_i)}, whose coordinate ring is generated over #{A} by #{t_{i, j} = x_j / x_i} (#{j \neq i}, with #{t_{i, i} = 1}). On #{U_i}, the twisting line bundle #{\OO_{\PP^n_A}(-1)|_{U_i}} is free of rank #{1} with generator #{x_i^{-1}}.}
+
+\p{Under this trivialization, #{\beta|_{U_i}} sends each basis vector #{e_j \otimes x_i^{-1}} to #{x_j x_i^{-1} = t_{i, j}}. Because #{\beta|_{U_i}(e_i \otimes x_i^{-1}) = 1}, the map #{\beta|_{U_i}} is surjective.}
+
+\p{An element #{\sum_{j = 0}^n a_j e_j \otimes x_i^{-1}} lies in #{\ker(\beta|_{U_i})} if and only if #{\sum_{j = 0}^n a_j t_{i, j} = 0}, which determines #{a_i = -\sum_{j \neq i} a_j t_{i, j}} uniquely. Thus #{\ker(\beta|_{U_i})} is free of rank #{n} over #{\OO_{U_i}} with basis
+##{\bigl\{(e_j - t_{i, j} e_i) \otimes x_i^{-1} \;\big|\; j \neq i\bigr\}.}}
+
+\p{By \ref{ag-005Y} applied to the polynomial ring #{\OO(U_i)}, the module #{\Omega_{\PP^n_A / A}|_{U_i}} is free on #{\{d t_{i, j} \mid j \neq i\}}. Sending #{d t_{i, j}} to #{(e_j - t_{i, j} e_i) \otimes x_i^{-1}} therefore defines an isomorphism #{\alpha_i : \Omega_{\PP^n_A / A}|_{U_i} \xrightarrow{\sim} \ker(\beta|_{U_i})}, which also satisfies #{\alpha_i(d t_{i, i}) = 0}.}
+
+\p{To verify gluing, fix #{i \neq k} and work on #{U_i \cap U_k}, where #{t_{i, k}} is invertible and #{t_{k, j} = t_{i, j} / t_{i, k}}. The quotient rule for Kähler differentials gives
+##{d t_{k, j} = t_{i, k}^{-1}\, d t_{i, j} - t_{i, k}^{-1} t_{k, j}\, d t_{i, k}.}}
+
+\p{Evaluating #{\alpha_i} on this identity and using #{t_{i, k}^{-1} x_i^{-1} = x_k^{-1}} together with #{t_{i, j} = t_{k, j} t_{i, k}} yields
+##{\begin{aligned}
+\alpha_i(d t_{k, j}) &= \bigl((e_j - t_{i, j} e_i) - t_{k, j}(e_k - t_{i, k} e_i)\bigr) \otimes x_k^{-1} \\
+&= (e_j - t_{k, j} e_k) \otimes x_k^{-1} = \alpha_k(d t_{k, j})
+\end{aligned}}
+for every #{j \neq k} (including #{j = i}). Thus the local maps #{\alpha_i} agree on all overlaps and glue to a global isomorphism #{\alpha : \Omega_{\PP^n_A / A} \xrightarrow{\sim} \ker(\beta)}.}
+}

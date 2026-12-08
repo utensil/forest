@@ -3,21 +3,43 @@
 \tag{ag}
 \tag{math}
 \taxon{Theorem}
-\title{Fibre products of schemes}
-\date{2026-12-05}
+\title{Existence of fibre products of schemes}
+\date{2026-12-07}
 
-\p{Let #{f : X \to S} and #{g : Y \to S} be morphisms of \vocabk{schemes}{ag-005I}. A \newvocab{fibre product} #{X \times_S Y} is a scheme equipped with projections #{p : X \times_S Y \to X} and #{q : X \times_S Y \to Y} satisfying #{f \circ p = g \circ q} that is universal with this property: for every scheme #{T} and morphisms #{u : T \to X}, #{v : T \to Y} with #{f \circ u = g \circ v}, there exists a unique morphism #{(u, v) : T \to X \times_S Y} with #{p \circ (u, v) = u} and #{q \circ (u, v) = v} (\citet{Definition 26.17.1}{stacks2017stacks}, [Tag 01JP](https://stacks.math.columbia.edu/tag/01JP)).}
+\p{Let #{f : X \to S} and #{g : Y \to S} be morphisms of \vocabk{schemes}{ag-005I}.}
 
 \ol{
-  \li{\strong{Affine case (proved).} If #{X = \Spec A}, #{Y = \Spec B}, and #{S = \Spec R}, then the fibre product exists and is given by the tensor product of #{R}-algebras:
+  \li{\strong{Affine case.} If #{X = \Spec A}, #{Y = \Spec B}, and #{S = \Spec R}, then the \vocabk{fibre product}{ag-009C} exists and is canonically given by the tensor product of #{R}-algebras:
   ##{\Spec A \times_{\Spec R} \Spec B \;\cong\; \Spec(A \otimes_R B).}}
-  \li{\strong{General existence (referenced).} The fibre product #{X \times_S Y} exists for arbitrary schemes #{X, Y} over any base scheme #{S}, obtained by gluing affine fibre products (\citet{Section 26.17, Lemma 26.17.4}{stacks2017stacks}, [Tag 01JO](https://stacks.math.columbia.edu/tag/01JO), [Tag 01JS](https://stacks.math.columbia.edu/tag/01JS); \citet{Chapter 10}{vakil2024rising}).}
+  \li{\strong{General case.} The \vocabk{fibre product}{ag-009C} #{X \times_S Y} exists for arbitrary schemes #{X, Y} over any base scheme #{S} (\citet{Section 26.17, Lemma 26.17.4}{stacks2017stacks}, [Tag 01JO](https://stacks.math.columbia.edu/tag/01JO), [Tag 01JS](https://stacks.math.columbia.edu/tag/01JS); \citet{Chapter 10}{vakil2024rising}).}
 }
 
 \proof{
-\p{For (1), let #{T} be any scheme and put #{C = \Gamma(T, \OO_T)}. By \ref{ag-005I}, giving morphisms #{u : T \to \Spec A} and #{v : T \to \Spec B} agreeing over #{\Spec R} is naturally equivalent to giving ring homomorphisms #{\alpha : A \to C} and #{\beta : B \to C} that agree on #{R} (i.e. making #{C} an #{R}-algebra with #{R}-algebra maps #{\alpha, \beta}).}
+\p{\strong{Part (1): Affine case.} Let #{T} be any scheme and put #{C = \Gamma(T, \OO_T)}. By \ref{ag-0097}, giving morphisms #{u : T \to \Spec A} and #{v : T \to \Spec B} with #{f \circ u = g \circ v} is equivalent to giving ring homomorphisms #{\alpha : A \to C} and #{\beta : B \to C} agreeing on #{R}.}
 
-\p{By the universal property of the tensor product #{A \otimes_R B}, such compatible pairs #{(\alpha, \beta)} correspond bijectively to ring homomorphisms #{\gamma : A \otimes_R B \to C}, which by \ref{ag-005I} correspond bijectively to scheme morphisms #{T \to \Spec(A \otimes_R B)} commuting with the projections. Thus #{\Spec(A \otimes_R B)} represents the fibre product.}
+\p{By the universal property of #{A \otimes_R B}, such compatible pairs #{(\alpha, \beta)} correspond bijectively to ring homomorphisms #{\gamma : A \otimes_R B \to C}. Applying \ref{ag-0097} again identifies these with morphisms #{T \to \Spec(A \otimes_R B)} commuting with the canonical projections, so #{\Spec(A \otimes_R B)} represents the fibre product.}
+
+\p{\strong{Open restriction.} Before gluing, suppose #{P = X \times_S Y} exists with projections #{p, q} and #{U \subset X} is an \vocabk{open subscheme}{ag-005I}. Then #{p^{-1}(U) \subset P} represents #{U \times_S Y}: for any scheme #{T}, a morphism #{T \to P} factors through #{p^{-1}(U)} if and only if its projection to #{X} factors through #{U}. Symmetrically, #{q^{-1}(V)} represents #{X \times_S V} for any open subscheme #{V \subset Y}.}
+
+\p{\strong{Part (2), Step 1: Affine #{S}, affine #{Y}, general #{X}.} Cover #{X = \bigcup_{i \in I} U_i} by affine open subschemes. By Part (1), each #{P_i = U_i \times_S Y} exists with projections #{p_i} and #{q_i}. For #{i, j \in I}, set #{U_{ij} = U_i \cap U_j} and #{P_{ij} = p_i^{-1}(U_{ij}) \subset P_i}.}
+
+\p{By open restriction, both #{P_{ij}} and #{P_{ji}} represent #{U_{ij} \times_S Y}. Uniqueness gives a canonical isomorphism #{\varphi_{ij} : P_{ij} \xrightarrow{\sim} P_{ji}} commuting with the projections, with #{\varphi_{ii} = \operatorname{id}_{P_i}}. Setting #{U_{ijk} = U_i \cap U_j \cap U_k}, the triple overlap
+##{P_{ij} \cap P_{ik} = p_i^{-1}(U_{ijk})}
+represents #{U_{ijk} \times_S Y}. Compatibility with projections gives #{\varphi_{ij}(P_{ij} \cap P_{ik}) = P_{ji} \cap P_{jk}}, and uniqueness yields the cocycle condition #{\varphi_{jk} \circ \varphi_{ij} = \varphi_{ik}}.}
+
+\p{By \ref{ag-005J}, the #{P_i} glue along #{\varphi_{ij}} to a scheme #{P} covered by opens isomorphic to #{P_i}. Since the local projections #{p_i} and #{q_i} commute with #{\varphi_{ij}}, gluing (\ref{ag-005J}) yields global projections #{p : P \to X} and #{q : P \to Y} satisfying #{f \circ p = g \circ q} and #{p^{-1}(U_i) = P_i}.}
+
+\p{To verify the universal property of #{P}, let #{u : T \to X} and #{v : T \to Y} satisfy #{f \circ u = g \circ v}, and set #{T_i = u^{-1}(U_i)}. Each restricted pair induces a unique morphism #{h_i : T_i \to P_i \hookrightarrow P} matching the projections. On #{T_i \cap T_j = u^{-1}(U_{ij})}, both #{h_i} and #{h_j} factor through #{P_{ij} \cong U_{ij} \times_S Y} with the same projections, so they agree by uniqueness. Since morphisms of locally ringed spaces glue uniquely on open covers, the #{h_i} assemble into a unique #{h : T \to P} with #{p \circ h = u} and #{q \circ h = v}.}
+
+\p{\strong{Part (2), Step 2: Affine #{S}, general #{X} and #{Y}.} Cover #{Y = \bigcup_{j \in J} V_j} by affine open subschemes. By Step 1, each #{Q_j = X \times_S V_j} exists with projections #{p_j, q_j}. Repeating the exact same gluing along #{Q_{jk} = q_j^{-1}(V_j \cap V_k)}, which represents #{X \times_S (V_j \cap V_k)}, yields #{X \times_S Y} via \ref{ag-005J}.}
+
+\p{\strong{Part (2), Step 3: General #{S}, #{X}, and #{Y}.} Cover #{S = \bigcup_{k \in K} W_k} by affine open subschemes, and put #{X_k = f^{-1}(W_k)} and #{Y_k = g^{-1}(W_k)}. By Step 2, each #{R_k = X_k \times_{W_k} Y_k} exists. Moreover, #{R_k} represents #{X_k \times_S Y_k}: any morphisms #{u : T \to X_k} and #{v : T \to Y_k} automatically compose into the open subscheme #{W_k \subset S}, so equality over #{S} matches equality over #{W_k}.}
+
+\p{For #{k, \ell \in K}, put #{X_{k\ell} = X_k \cap X_\ell} and #{Y_{k\ell} = Y_k \cap Y_\ell}. Because #{f \circ p_k = g \circ q_k}, the preimages inside #{R_k} coincide:
+##{R_{k\ell} = p_k^{-1}(X_{k\ell}) = q_k^{-1}(Y_{k\ell}) \subset R_k.}
+Both #{R_{k\ell}} and #{R_{\ell k}} represent #{X_{k\ell} \times_S Y_{k\ell}}, giving canonical isomorphisms #{\psi_{k\ell} : R_{k\ell} \xrightarrow{\sim} R_{\ell k}} that satisfy the cocycle condition by uniqueness on triple overlaps.}
+
+\p{By \ref{ag-005J}, the #{R_k} glue to a scheme #{R} with projections #{p : R \to X} and #{q : R \to Y}. Given #{u : T \to X} and #{v : T \to Y} with #{f \circ u = g \circ v}, the open sets
+##{T_k = (f \circ u)^{-1}(W_k) = u^{-1}(X_k) = v^{-1}(Y_k)}
+cover #{T}. The unique local morphisms #{T_k \to R_k \hookrightarrow R} agree on #{T_k \cap T_\ell} by uniqueness for #{X_{k\ell} \times_S Y_{k\ell}}, and therefore glue to the unique morphism #{T \to R}.}
 }
-
-\p{For any point #{s \in S} with residue field #{\kappa(s) = \OO_{S, s} / \mfr_{S, s}}, the \newvocab{scheme-theoretic fibre} of #{f : X \to S} over #{s} is #{X_s = X \times_S \Spec \kappa(s)}.}

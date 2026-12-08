@@ -12,9 +12,25 @@
   \li{\strong{First (cotangent) exact sequence.} For ring homomorphisms #{A \to B \to C}, there is a canonical right-exact sequence of #{C}-modules:
   ##{\Omega_{B/A} \otimes_B C \longrightarrow \Omega_{C/A} \longrightarrow \Omega_{C/B} \longrightarrow 0,}
   where the first map sends #{d b \otimes c \mapsto c\, d(\bar{b})} and the second sends #{d c \mapsto d c} (\citet{Lemma 10.131.7}{stacks2017stacks}, [Tag 00RS](https://stacks.math.columbia.edu/tag/00RS)).}
-  \li{\strong{Second (\newvocab{conormal exact sequence}).} For a ring map #{A \to P}, an ideal #{I \subset P}, and #{B = P / I}, there is a canonical right-exact sequence of #{B}-modules:
+  \li{\strong{Second (\em{conormal exact sequence}).} For a ring map #{A \to P}, an ideal #{I \subset P}, and #{B = P / I}, there is a canonical right-exact sequence of #{B}-modules:
   ##{I / I^2 \xrightarrow{\;\delta\;} \Omega_{P/A} \otimes_P B \longrightarrow \Omega_{B/A} \longrightarrow 0,}
   where #{\delta(\bar{f}) = d f \otimes 1} for #{f \in I} and the right map sends #{d p \otimes b \mapsto b\, d \bar{p}} (\citet{Lemma 10.131.9}{stacks2017stacks}, [Tag 00RU](https://stacks.math.columbia.edu/tag/00RU)).}
 }
 
-\p{In (1), exactness follows by applying #{\operatorname{Hom}_C(-, M)} via \ref{ag-005X}: #{B}-derivations #{C \to M} are precisely #{A}-derivations #{C \to M} that vanish on the image of #{B}. In (2), #{\delta} is well defined because #{d(f g) = f\, d g + g\, d f} vanishes upon tensoring with #{B = P / I} whenever #{f, g \in I}, and applying #{\operatorname{Hom}_B(-, M)} identifies #{A}-derivations #{B \to M} with #{A}-derivations #{P \to M} vanishing on #{I}. Taking #{P = A[x_1, \dots, x_n]} and #{I = (f_1, \dots, f_m)}—where #{\Omega_{P/A} = \bigoplus_{j = 1}^n P\, d x_j}—recovers the Jacobian presentation of \ref{ag-005Y} at once.}
+\proof{
+\p{Recall that a sequence of #{R}-modules #{M_1 \xrightarrow{\alpha} M_2 \xrightarrow{\beta} M_3 \to 0} is exact if and only if, for every #{R}-module #{N}, the induced sequence
+##{0 \longrightarrow \operatorname{Hom}_R(M_3, N) \xrightarrow{\;\beta^*\;} \operatorname{Hom}_R(M_2, N) \xrightarrow{\;\alpha^*\;} \operatorname{Hom}_R(M_1, N)}
+is exact: by the Yoneda lemma, this says precisely that #{\beta} induces an isomorphism #{\operatorname{coker}(\alpha) \xrightarrow{\sim} M_3}.}
+
+\p{For (1), let #{N} be any #{C}-module. Applying #{\operatorname{Hom}_C(-, N)} and using tensor–Hom adjunction together with \ref{ag-005X} transforms the sequence into
+##{0 \longrightarrow \operatorname{Der}_B(C, N) \longrightarrow \operatorname{Der}_A(C, N) \longrightarrow \operatorname{Der}_A(B, N),}
+where the first map regards a #{B}-derivation as an #{A}-derivation and the second restricts along #{B \to C}. The first map is visibly injective. By the Leibniz rule #{D(\bar{b} c) = \bar{b} D(c) + c D(\bar{b})}, an #{A}-derivation #{D : C \to N} is #{B}-linear if and only if it vanishes on the image of #{B}, so the sequence is exact.}
+
+\p{For (2), we first verify that #{\delta : I / I^2 \to \Omega_{P/A} \otimes_P B} is well defined and #{B}-linear. For any #{f, g \in I}, the Leibniz rule gives
+##{d(f g) \otimes 1 = d g \otimes \bar{f} + d f \otimes \bar{g} = 0 \qquad \text{in } \Omega_{P/A} \otimes_P B,}
+since #{\bar{f} = \bar{g} = 0} in #{B = P / I}, so #{d(I^2) \otimes 1 = 0}. Likewise, for #{p \in P} and #{f \in I}, #{d(p f) \otimes 1 = d f \otimes \bar{p} + d p \otimes \bar{f} = \bar{p}\,(d f \otimes 1)}, confirming #{B}-linearity.}
+
+\p{Now let #{N} be any #{B}-module and write #{\pi : P \to B} for the quotient map. Applying #{\operatorname{Hom}_B(-, N)} and using tensor–Hom adjunction and \ref{ag-005X} yields
+##{0 \longrightarrow \operatorname{Der}_A(B, N) \xrightarrow{\;\pi^*\;} \operatorname{Der}_A(P, N) \xrightarrow{\;\delta^*\;} \operatorname{Hom}_B(I / I^2, N),}
+where #{\delta^*(D)(\bar{f}) = D(f)}. Surjectivity of #{\pi} makes #{\pi^*} injective, and an #{A}-derivation #{D : P \to N} factors through #{B = P / I} if and only if #{D(I) = 0}—precisely when #{\delta^*(D) = 0}. Hence (2) is right-exact.}
+}

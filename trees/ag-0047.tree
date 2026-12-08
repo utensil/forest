@@ -3,17 +3,31 @@
 \tag{ag}
 \tag{math}
 \taxon{Theorem}
-\title{Gröbner bases and elimination}
+\title{Existence of Gröbner bases and the Elimination Theorem}
 \date{2026-12-05}
 
-\p{Let #{k} be a [field](ag-002T) and equip the monomials of #{k[x_1, \dots, x_n]} with the \newvocab{lexicographic order} #{x_1 > x_2 > \dots > x_n}, where #{x^\alpha > x^\beta} if the leftmost nonzero entry of #{\alpha - \beta} is positive. Writing #{\operatorname{LT}(f)} for the leading term of a nonzero polynomial #{f}, a finite generating set #{G = \{g_1, \dots, g_s\}} of an ideal #{I \subset k[x_1, \dots, x_n]} is a \newvocab{Gröbner basis} of #{I} if
-##{\bigl(\operatorname{LT}(g_1), \dots, \operatorname{LT}(g_s)\bigr) = \bigl(\operatorname{LT}(f) \mid f \in I \setminus \{0\}\bigr)}
-(\citet{Chapter 2}{cox1997ideals}). Every ideal in #{k[x_1, \dots, x_n]} admits a Gröbner basis, computable by Buchberger's algorithm.}
+\p{Let #{k} be a [field](ag-002T) and equip #{k[x_1, \dots, x_n]} with the \vocabk{lexicographic order}{ag-0089} #{x_1 > x_2 > \dots > x_n}. Let #{I \subset k[x_1, \dots, x_n]} be an ideal (\citet{Chapter 2 and Chapter 3, Section 1, Theorem 2}{cox1997ideals}).}
 
-\p{\strong{Elimination Theorem (referenced).} Suppose #{G} is a Gröbner basis of #{I \subset k[x_1, \dots, x_n]} for the lex order #{x_1 > \dots > x_n}. Then for each #{1 \le \ell < n}, the subset
-##{G_\ell = G \cap k[x_{\ell + 1}, \dots, x_n]}
-is a Gröbner basis of the #{\ell}-th elimination ideal #{I_\ell = I \cap k[x_{\ell + 1}, \dots, x_n]} (\citet{Chapter 3, Section 1, Theorem 2}{cox1997ideals}). The reason is direct: if #{f \in I_\ell} is nonzero, its leading term is divisible by #{\operatorname{LT}(g)} for some #{g \in G}; because the lex order makes every monomial involving #{x_1, \dots, x_\ell} larger than every monomial in #{k[x_{\ell + 1}, \dots, x_n]}, #{\operatorname{LT}(g)} and hence all of #{g} must lie in #{k[x_{\ell + 1}, \dots, x_n]}.}
+\ol{
+  \li{\strong{Existence.} The ideal #{I} admits a \vocabk{Gröbner basis}{ag-0089}.}
+  \li{\strong{Elimination Theorem.} If #{G} is a Gröbner basis of #{I} for the lexicographic order #{x_1 > \dots > x_n}, then for every #{1 \le \ell < n}, the intersection
+  ##{G_\ell = G \cap k[x_{\ell + 1}, \dots, x_n]}
+  is a Gröbner basis of the #{\ell}-th \vocabk{elimination ideal}{ag-0086} #{I_\ell = I \cap k[x_{\ell + 1}, \dots, x_n]}.}
+}
 
-\p{\strong{Implicitization of the twisted cubic.} To find the defining equations of #{C = \{(t, t^2, t^3) \mid t \in k\}}, form the parametrization ideal #{I = (x - t,\, y - t^2,\, z - t^3) \subset k[t, z, y, x]} (\citet{Chapter 3, Section 3}{cox1997ideals}). Computing a reduced Gröbner basis under the lexicographic order #{t > z > y > x} yields
-##{G = \{t - x,\; z - x^3,\; y - x^2\},}
-whose intersection with #{k[z, y, x]} immediately recovers #{I_1 = (y - x^2,\, z - x^3)}, matching \ref{ag-003B} without guesswork.}
+\proof{
+\p{\strong{Well-ordering and monomial divisibility.} The lexicographic order on #{\ZZ_{\ge 0}^n} is a well-ordering: any nonempty subset of #{\ZZ_{\ge 0}^n} has a least element, found by successively minimizing coordinates from first to #{n}-th. Moreover, if a nonzero term #{m} lies in a monomial ideal #{(t_1, \dots, t_s)}, writing #{m = \sum_{i = 1}^s h_i t_i} and matching coefficients of the monomial of #{m} shows that #{t_i \mid m} for some #{i}.}
+
+\p{\strong{Proof of (1).} If #{I = (0)}, then #{G = \emptyset} is a Gröbner basis. Assume #{I \neq (0)}. By Hilbert's Basis Theorem (\ref{ag-002Z}), #{k[x_1, \dots, x_n]} is Noetherian, so the leading-term ideal #{\operatorname{LT}(I)} is finitely generated. Expressing each generator in terms of leading terms of elements of #{I \setminus \{0\}} yields finitely many nonzero #{g_1, \dots, g_s \in I} with
+##{\operatorname{LT}(I) = \bigl(\operatorname{LT}(g_1), \dots, \operatorname{LT}(g_s)\bigr).}}
+
+\p{We show #{G = \{g_1, \dots, g_s\}} generates #{I}. Suppose for contradiction that #{I \setminus (g_1, \dots, g_s)} is nonempty, and by well-ordering choose #{f \in I \setminus (g_1, \dots, g_s)} with minimal leading monomial. Because #{\operatorname{LT}(f) \in \operatorname{LT}(I)}, some #{\operatorname{LT}(g_i)} divides #{\operatorname{LT}(f)}, say #{\operatorname{LT}(f) = c x^\gamma \operatorname{LT}(g_i)} with #{c \in k^\times}.}
+
+\p{Then #{f' = f - c x^\gamma g_i} still lies in #{I \setminus (g_1, \dots, g_s)}, yet its leading terms cancel, giving a strictly smaller leading monomial than #{f}—a contradiction. Hence #{I = (g_1, \dots, g_s)} and #{G} is a Gröbner basis of #{I}.}
+
+\p{\strong{Proof of (2).} Let #{G} be a Gröbner basis of #{I}. If #{I_\ell = (0)}, then #{G_\ell = \emptyset} is a Gröbner basis of #{I_\ell}. Otherwise take any nonzero #{f \in I_\ell}. Since #{f \in I \setminus \{0\}}, #{\operatorname{LT}(f) \in \operatorname{LT}(I)}, so #{\operatorname{LT}(g) \mid \operatorname{LT}(f)} for some #{g \in G}.}
+
+\p{Because #{f \in k[x_{\ell + 1}, \dots, x_n]}, neither #{\operatorname{LT}(f)} nor its divisor #{\operatorname{LT}(g)} involves #{x_1, \dots, x_\ell}. Under the lexicographic order #{x_1 > \dots > x_n}, every monomial involving any of #{x_1, \dots, x_\ell} exceeds every monomial in #{k[x_{\ell + 1}, \dots, x_n]}.}
+
+\p{Since #{\operatorname{LT}(g)} is the largest term of #{g}, no term of #{g} can involve #{x_1, \dots, x_\ell}, so #{g \in G_\ell}. This proves #{\operatorname{LT}(I_\ell) = (\operatorname{LT}(g) \mid g \in G_\ell)}. Applying the well-ordering descent from part (1) inside #{k[x_{\ell + 1}, \dots, x_n]} shows that #{G_\ell} generates #{I_\ell}, so #{G_\ell} is a Gröbner basis of #{I_\ell}.}
+}

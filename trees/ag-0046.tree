@@ -6,12 +6,20 @@
 \title{The Closure Theorem}
 \date{2026-12-05}
 
-\p{Let #{k = \bar{k}} be an algebraically closed [field](ag-002T) and let #{I \subset k[x_1, \dots, x_n]} be an ideal with #{\ell}-th elimination ideal #{I_\ell = I \cap k[x_{\ell + 1}, \dots, x_n]} (\ref{ag-0045}). Let #{\pi_\ell : \AA^n_k \to \AA^{n - \ell}_k} be the projection forgetting the first #{\ell} coordinates. Then #{V(I_\ell)} is the exact Zariski closure of the projected image:
+\p{Let #{k = \bar{k}} be an algebraically closed [field](ag-002T) and let #{I \subset k[x_1, \dots, x_n]} be an ideal with #{\ell}-th \vocabk{elimination ideal}{ag-0086} #{I_\ell = I \cap k[x_{\ell + 1}, \dots, x_n]}. Let #{\pi_\ell : \AA^n_k \to \AA^{n - \ell}_k} be the projection forgetting the first #{\ell} coordinates. Then #{V(I_\ell)} is the exact Zariski closure of the projected image:
 ##{V(I_\ell) = \overline{\pi_\ell\bigl(V(I)\bigr)}.}
 Moreover, when #{V(I) \neq \emptyset}, there exists a Zariski-closed subset #{W \subsetneq V(I_\ell)} such that #{V(I_\ell) \setminus W \subset \pi_\ell(V(I))} (\citet{Chapter 3, Section 2, Theorem 3}{cox1997ideals}).}
 
 \proof{
-\p{We prove the closure identity #{V(I_\ell) = \overline{\pi_\ell(V(I))}} directly from the Strong Nullstellensatz (\ref{ag-001S}). A polynomial #{h \in k[x_{\ell + 1}, \dots, x_n]} vanishes on #{\pi_\ell(V(I))} if and only if #{h} vanishes on #{V(I)}, if and only if #{h \in I(V(I)) = \sqrt{I}}, if and only if #{h^N \in I \cap k[x_{\ell + 1}, \dots, x_n] = I_\ell} for some #{N \ge 1}—that is, #{h \in \sqrt{I_\ell}}. Hence #{I(\pi_\ell(V(I))) = \sqrt{I_\ell}}, so #{\overline{\pi_\ell(V(I))} = V(\sqrt{I_\ell}) = V(I_\ell)}.}
-}
+\p{\strong{Closure identity.} We prove #{V(I_\ell) = \overline{\pi_\ell(V(I))}} from the Strong Nullstellensatz (\ref{ag-001S}). A polynomial #{h \in k[x_{\ell + 1}, \dots, x_n]} vanishes on #{\pi_\ell(V(I))} if and only if #{h} vanishes on #{V(I)}, if and only if #{h \in I(V(I)) = \sqrt{I}}, if and only if #{h^N \in I \cap k[x_{\ell + 1}, \dots, x_n] = I_\ell} for some #{N \ge 1}—that is, #{h \in \sqrt{I_\ell}}. Hence #{I(\pi_\ell(V(I))) = \sqrt{I_\ell}}, so #{\overline{\pi_\ell(V(I))} = V(\sqrt{I_\ell}) = V(I_\ell)}.}
 
-\p{\strong{Dense open subset (referenced).} For the second assertion, Chevalley's theorem (\ref{ag-0043}) shows that #{\pi_\ell(V(I))} is constructible and dense in #{V(I_\ell)}, so when #{V(I) \neq \emptyset} it contains a nonempty Zariski-open subset #{V(I_\ell) \setminus W} with #{W \subsetneq V(I_\ell)} (constructively, \citet{Chapter 4, Section 7}{cox1997ideals} proves this via the Extension Theorem on a reduced Gröbner basis and Noetherian induction). Over a non-algebraically closed field such as #{\RR}, the theorem fails: for #{I = (x^2 + y^2 + 1)}, #{I_1 = (0)} gives #{V_\RR(I_1) = \AA^1_\RR} while #{\pi_1(V_\RR(I)) = \emptyset}.}
+\p{\strong{Dense open subset.} Assume #{V(I) \neq \emptyset}, and set #{Y = V(I_\ell)} and #{S = \pi_\ell(V(I))}. By Chevalley's theorem (\ref{ag-0043}), #{S} is \vocabk{constructible}{ag-0084} in #{Y}, so #{S = \bigcup_{j = 1}^r (U_j \cap Z_j)} with #{U_j} open and #{Z_j} closed in #{Y}. Let #{Y = Y_1 \cup \dots \cup Y_m} be the irredundant decomposition into irreducible components (\ref{ag-0037}).}
+
+\p{Because #{S} is dense in #{Y} and the decomposition #{Y = Y_1 \cup \dots \cup Y_m} is irredundant, each open subset #{Y_i \setminus \bigcup_{t \neq i} Y_t} meets #{S} densely, so each component #{Y_i} satisfies
+##{Y_i = \overline{S \cap Y_i} = \bigcup_{j = 1}^r \overline{U_j \cap Z_j \cap Y_i}.}
+Irreducibility of #{Y_i} forces #{Y_i = \overline{U_{j_i} \cap Z_{j_i} \cap Y_i}} for some index #{j_i}, which implies #{Y_i \subset Z_{j_i}} and #{U_{j_i} \cap Y_i \neq \emptyset}.}
+
+\p{The intersection
+##{V_i = U_{j_i} \cap \Bigl(Y_i \setminus \bigcup_{t \neq i} Y_t\Bigr) = U_{j_i} \cap \Bigl(Y \setminus \bigcup_{t \neq i} Y_t\Bigr)}
+is open in #{Y}, nonempty (as the intersection of two nonempty open subsets of the irreducible space #{Y_i}), and contained in #{U_{j_i} \cap Z_{j_i} \subset S}. Setting #{U = \bigcup_{i = 1}^m V_i} and #{W = Y \setminus U} gives a proper Zariski-closed subset #{W \subsetneq V(I_\ell)} with #{V(I_\ell) \setminus W = U \subset \pi_\ell(V(I))}.}
+}
