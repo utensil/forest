@@ -4,18 +4,36 @@
 \tag{math}
 \taxon{Theorem}
 \title{The Riemann–Roch theorem}
-\date{2026-12-08}
+\date{2026-12-09}
 
 \p{Let #{C} be a smooth, connected projective curve of \vocabk{genus}{ag-00AL} #{g} over an algebraically closed [field](ag-002T) #{k = \bar{k}}, with canonical divisor #{K}. For every \vocabk{Weil divisor}{ag-006M} #{D} on #{C},
 ##{\ell(D) - \ell(K - D) = \deg D + 1 - g.}}
 
 \proof{
-\p{Omitted; see \citet{Lemmas 53.5.2, 48.27.1, and 48.15.7}{stacks2017stacks} ([Tag 0BS6](https://stacks.math.columbia.edu/tag/0BS6), [Tag 0FVV](https://stacks.math.columbia.edu/tag/0FVV), [Tag 0BRT](https://stacks.math.columbia.edu/tag/0BRT)). See also \citet{Chapter IV, Theorem 1.3}{hartshorne1977graduate}.}
+\p{\strong{Step 1: Degree induction for the Euler characteristic.} Choose an embedding #{C \hookrightarrow \PP^m_k}. Because #{k = \bar{k}} is infinite and #{\dim C = 1}, pick a hyperplane #{H_1 \subset \PP^m_k} not containing #{C} (so #{C \cap H_1} is finite) and a second hyperplane #{H_2 \subset \PP^m_k} disjoint from #{C \cap H_1} and not containing #{C}.}
 
-\p{Applying Lemma 53.5.2 to the invertible sheaf #{\mathcal{E} = \OO_C(D)} on the smooth proper curve #{C} gives
-##{\chi\bigl(C, \OO_C(D)\bigr) = \deg D + \chi(C, \OO_C) = \deg D + 1 - g,}
-since #{h^0(C, \OO_C) = 1} and #{h^1(C, \OO_C) = g}.}
+\p{Then #{U_1 = C \setminus H_1} and #{U_2 = C \setminus H_2} form a two-element affine open cover #{\mathcal{U}} of #{C}. Since #{C} is \vocabk{separated}{ag-005R} and Noetherian, \ref{ag-006T} identifies #{H^q(C, \mathcal{F}) \cong \check{H}^q(\mathcal{U}, \mathcal{F})} for every quasi-coherent sheaf #{\mathcal{F}}, giving #{H^q(C, \mathcal{F}) = 0} for all #{q \ge 2}.}
 
-\p{By Lemma 48.27.1 and Lemma 48.15.7, the dualizing sheaf of #{C} is #{\omega_C \cong \Omega_{C/k} \cong \OO_C(K)}, which yields
-##{h^1\bigl(C, \OO_C(D)\bigr) = h^0\bigl(C, \OO_C(K - D)\bigr) = \ell(K - D).}}
+\p{For any closed point #{p \in C}, the ideal sheaf #{\OO_C(-p)} is invertible (\ref{ag-006P}) and sits in a short exact sequence #{0 \to \OO_C(-p) \to \OO_C \to \kappa(p) \to 0}, where #{\kappa(p)} is the skyscraper sheaf with stalk #{k} at #{p}. Tensoring with the invertible sheaf #{\OO_C(D)} gives
+##{0 \longrightarrow \OO_C(D - p) \longrightarrow \OO_C(D) \longrightarrow \kappa(p) \longrightarrow 0.}}
+
+\p{On #{\mathcal{U}}, the Čech complex of #{\kappa(p)} is either #{k \to 0} (if #{p} lies in only one #{U_i}) or #{k^2 \to k}, #{(a, b) \mapsto b - a} (if #{p \in U_1 \cap U_2}); in every case #{H^0(C, \kappa(p)) \cong k} and #{H^1(C, \kappa(p)) = 0}.}
+
+\p{The cohomology long exact sequence (\citek{stacks2017stacks}, [Tag 01DZ](https://stacks.math.columbia.edu/tag/01DZ)) therefore reads
+##{\begin{aligned}
+  0 &\to H^0\bigl(C, \OO_C(D - p)\bigr) \to H^0\bigl(C, \OO_C(D)\bigr) \to k \\
+  &\to H^1\bigl(C, \OO_C(D - p)\bigr) \to H^1\bigl(C, \OO_C(D)\bigr) \to 0.
+\end{aligned}}}
+
+\p{Because #{k} is #{1}-dimensional, #{H^0} and #{H^1} of #{\OO_C(D)} are finite-dimensional if and only if those of #{\OO_C(D - p)} are, and taking alternating dimensions gives
+##{\chi\bigl(C, \OO_C(D)\bigr) = \chi\bigl(C, \OO_C(D - p)\bigr) + 1,}
+where #{\chi(C, \mathcal{F}) = h^0(C, \mathcal{F}) - h^1(C, \mathcal{F})}.}
+
+\p{For #{D = 0}, connectedness and projectivity over #{k = \bar{k}} give #{h^0(C, \OO_C) = 1}, while #{h^1(C, \OO_C) = g < \infty} (\ref{ag-00AL}; finiteness holds by \citet{Theorem 18.1.3}{vakil2024rising} and [Tag 02O5](https://stacks.math.columbia.edu/tag/02O5)). Writing #{D = \sum_p a_p [p]} and inducting on #{\sum_p |a_p|} yields
+##{h^0\bigl(C, \OO_C(D)\bigr) - h^1\bigl(C, \OO_C(D)\bigr) = \deg D + 1 - g}
+(cf.\ \citet{Section 18.4, Exercise 18.4.B}{vakil2024rising}).}
+
+\p{\strong{Step 2: Identification of #{h^1} via Serre duality.} By Serre duality for smooth projective curves—proved elementarily via finite covers of #{\PP^1_k} and #{\operatorname{Ext}} in \citet{Corollary 29.3.10 and Section 29.4}{vakil2024rising}, and in general via dualizing complexes in \citet{Lemmas 48.27.1 and 48.15.7}{stacks2017stacks} ([Tag 0FVV](https://stacks.math.columbia.edu/tag/0FVV), [Tag 0BRT](https://stacks.math.columbia.edu/tag/0BRT))—the dualizing sheaf is #{\omega_C \cong \Omega_{C/k} \cong \OO_C(K)}, giving
+##{h^1\bigl(C, \OO_C(D)\bigr) = h^0\bigl(C, \OO_C(K - D)\bigr) = \ell(K - D).}
+See also \citet{Chapter IV, Theorem 1.3}{hartshorne1977graduate}.}
 }
