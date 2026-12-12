@@ -10,19 +10,19 @@
 with #{F} nonempty and closed
 under dual representations, let #{b} and #{T_F} be the
 half-weight and truncated transfer operator of that definition.
-For bounded Borel #{f:X\to\mathbb C}, the gauge average is
-##{(Pf)(U)=\int_K f(h^{-1}\cdot U)\,dh.}
+For bounded Borel #{f:X\to\CC}, the gauge average is
+##{(Pf)(U)=\int_K f(h^{-1}\cdot U)\,\extd h.}
 The matrix coefficients of representations in #{F}, one factor
 on each edge, are a finite set #{\mathcal I_F}. For
 #{f} bounded and Borel,
 ##{(T_Ff)(U)=\sum_{I\in\mathcal I_F}\alpha_I
- b(U)\phi_I(U)\int_X b\overline{\phi_I}f\,dU,
+ b(U)\phi_I(U)\int_X b\overline{\phi_I}f\,\extd U,
  \qquad \alpha_I=\prod_{e\in E_s}a_{\rho_e}>0,}
 and #{\sum_{I\in\mathcal I_F}\alpha_I=\kappa_F^{|E_s|}}.
 This is a finite sum of integrals. The gauge average preserves
-the span of these coefficients. The operator #{S_F}, given by
-#{P}, then #{T_F}, then #{P}, has finite rank. Its trace is the
-matrix trace on the span of the functions #{P(b\phi_I)}.}
+the span of these coefficients. The operator #{S_F=PT_FP}
+has finite rank; setting #{v_I=P(b\phi_I)}, the trace of #{S_F^N}
+is its matrix trace on #{\operatorname{span}\{v_I:I\in\mathcal I_F\}}.}
 
 \p{For every integer #{N\ge1}, put #{U_N=U_0} and take
 independent variables #{U_j\in X} and #{h_j\in K} for
@@ -53,18 +53,30 @@ U_j&\longmapsto g_j\cdot U_j,\\
 h_{j,v}&\longmapsto g_{j,v}h_{j,v}g_{j+1,v}^{-1}.
 \end{aligned}}
 Each #{B_{j,e}} is conjugated by #{g_{j,t(e)}}. Therefore the
-truncated weight and the measure are invariant. If
-#{f_j:X\to\mathbb C} are bounded measurable gauge-invariant
-functions and #{Z_N(F)\ne0}, multiplication by #{f_j} preserves
-the gauge-invariant bounded functions, and
-##{\mathbb E_N\prod_{j=0}^{N-1}f_j(U_j)
- =\frac{1}{Z_N(F)}
+truncated weight and the measure are invariant. Let
+#{f_0,\ldots,f_{N-1}:X\to\CC} be bounded measurable
+gauge-invariant functions, with multiplication operators
+#{M_{f_j}}. Each #{M_{f_j}} preserves the gauge-invariant bounded
+functions, and the finite-rank operator trace on
+#{\mathcal H_{\mathrm{link}}=L^2(X,\extd U;\CC)} (equivalently, the
+matrix trace on any finite-dimensional subspace containing
+#{\{v_I,f_0v_I\}} for #{N=1}, or #{\{v_I,f_jv_I\}} for #{N\ge 2})
+satisfies
+##{\trace(M_{f_0}S_F M_{f_1}S_F\cdots M_{f_{N-1}}S_F)
+ =\int_{X^N\times K^N}
+  \prod_{j=0}^{N-1}f_j(U_j)\,\cW_N(F)\,\extd U\,\extd h.}
+When #{Z_N(F)\ne 0}, dividing by #{Z_N(F)} gives
+##{\begin{aligned}
+&\frac{\trace(M_{f_0}S_F M_{f_1}S_F\cdots M_{f_{N-1}}S_F)}{Z_N(F)}\\
+&\qquad=\frac{1}{Z_N(F)}
  \int_{X^N\times K^N}
- \prod_{j=0}^{N-1}f_j(U_j)\,\mathcal W_N(F)\,dU\,dh.}
-This is a finite periodic-time identity for the specified spatial
-observables, with the temporal links integrated as above. For
-#{N=1,2}, the formula retains the indexed temporal steps; it
-does not identify them with edges of an ordinary simple cycle.}
+ \prod_{j=0}^{N-1}f_j(U_j)\,\cW_N(F)\,\extd U\,\extd h,
+\end{aligned}}
+defining a normalized linear functional on bounded measurable
+gauge-invariant observables (and an actual probability expectation
+whenever #{k_F\ge 0}). For #{N=1,2}, the formula retains the
+indexed temporal steps; it does not identify them with edges of an
+ordinary simple cycle.}
 
 \proof{
 \p{The one-edge identity
@@ -81,37 +93,57 @@ inside the matrix coefficients of the same representation, so
 \p{Averaging the first variable of the kernel of #{T_F} gives
 the bounded Borel kernel of #{S_F}:
 ##{L_F(U,U')=b(U)b(U')\int_K
- \prod_e k_F(U_eh_{s(e)}U_e'^{-1}h_{t(e)}^{-1})\,dh.}
+ \prod_{e\in E_s}k_F(U_eh_{s(e)}U_e'^{-1}h_{t(e)}^{-1})\,\extd h.}
 Centrality moves #{h_{t(e)}^{-1}} from the front of each kernel
-argument to its end. The integral pairing
-#{\int_X\overline f g\,dU} makes #{P} symmetric on bounded
-functions, so #{S_F} expands as the finite sum with vectors
-#{P(b\phi_I)}. Because the sum over #{\mathcal I_F} is finite,
-the matrix trace is the corresponding finite diagonal sum
-##{\trace S_F
- =\sum_{I\in\mathcal I_F}\alpha_I\int_X|P(b\phi_I)|^2\,dU
- =\int_XL_F(U,U)\,dU.}
-For #{N\ge2} the same finite sum, iterated along a cycle of
-length #{N}, equals both #{\trace(S_F^N)} and the
-integral of #{\prod_j L_F(U_j,U_{j+1})}. Expanding each
-#{L_F} with an independent #{h_j} produces
-#{\mathcal W_N(F)}, because the two adjacent factors
-#{b(U_j)} combine to #{\ue^{-V(U_j)}}. Taking every test
-function equal to #{1} proves the partition identity.}
+argument to its end, so
+##{L_F(U,U')=\sum_{I\in\mathcal I_F}\alpha_I
+ v_I(U)\overline{b(U')\phi_I(U')}.}
+Pointwise gauge invariance of #{b} gives
+##{v_I(U)=b(U)\int_K\phi_I(h^{-1}\cdot U)\,\extd h.}
+Expanding the finite sum below with independent #{h,h'\in K},
+substituting #{\tilde h=hh'^{-1}} by right Haar invariance and
+using centrality of #{k_F} yields pointwise
+##{L_F(U,U')=\sum_{I\in\mathcal I_F}\alpha_I
+ v_I(U)\overline{v_I(U')}.}
+The integral pairing #{\int_X\overline f g\,\extd U} makes #{P}
+symmetric on bounded functions, so
+##{S_F=\sum_{I\in\mathcal I_F}\alpha_I |v_I\rangle\langle v_I|.}}
+
+\p{Because #{\mathcal I_F} is finite, for #{N=1} we have
+##{M_{f_0}S_F=\sum_{I\in\mathcal I_F}\alpha_I
+ |f_0 v_I\rangle\langle v_I|.}
+Symmetry of #{P}, #{P^2=P} and #{PM_{f_0}=M_{f_0}P} (from gauge
+invariance of #{f_0}) yield
+##{\begin{aligned}
+\trace(M_{f_0}S_F)
+ &=\sum_{I\in\mathcal I_F}\alpha_I\langle v_I,f_0 v_I\rangle\\
+ &=\sum_{I\in\mathcal I_F}\alpha_I\langle b\phi_I,f_0 P(b\phi_I)\rangle
+  =\int_X f_0(U)L_F(U,U)\,\extd U.
+\end{aligned}}
+For #{N\ge 2}, composing the finite-rank operators #{M_{f_j}S_F}
+around the cycle and taking the trace contracts each sum over
+#{I_j} to #{L_F(U_j,U_{j+1})}, giving
+##{\trace(M_{f_0}S_F\cdots M_{f_{N-1}}S_F)
+ =\int_{X^N}\prod_{j=0}^{N-1}f_j(U_j)\,L_F(U_j,U_{j+1})\,\extd U.}
+Expanding each #{L_F(U_j,U_{j+1})} with an independent #{h_j\in K}
+produces #{\cW_N(F)}, because the two adjacent factors #{b(U_j)}
+combine to #{\ue^{-V(U_j)}}. Setting every #{f_j=1} gives
+#{Z_N(F)=\trace(S_F^N)}, and dividing by #{Z_N(F)\ne 0} gives the
+normalized ratio.}
 
 \p{For the truncation bound, #{|k_F|\le\kappa_F\le\kappa_{F'}}
 and #{|k_{F'}-k_F|\le\varepsilon_{F',F}}. The weight
-#{\mathcal W_N} contains #{M} kernel factors and a potential
+#{\cW_N} contains #{M} kernel factors and a potential
 factor at most #{\|b\|_\infty^{2N}}. Telescoping the product of
 #{M} bounded factors gives the displayed majorant. Normalized
 Haar measure is a probability, so the integrals obey the same
 bound. If #{E_s} is empty there are no kernel factors.}
 
 \p{The gauge transformation conjugates #{B_{j,e}} by direct
-cancellation, which proves the invariance assertion. A
-gauge-invariant bounded function factors out of the #{h_j}
-integrals, and the ratio of integrals is the displayed
-expectation.}
+cancellation, so centrality of #{k_F} and bi-invariance of Haar
+measure prove the invariance of #{\cW_N(F)} and of the measure.
+When #{k_F\ge 0}, #{\cW_N(F)\ge 0}, so the normalized ratio is
+the expectation of a probability measure on #{X^N\times K^N}.}
 }
 
 \texfig{\begin{tikzpicture}[
@@ -135,24 +167,53 @@ first transport acts on the right and the product is exactly
 #{B_{j,e}}. Temporal averaging is retained at every step, so no
 periodic gauge-fixing assumption removes #{P}.}
 
-\p{Remark. Continuum comparison. The convergent series and the
-#{L^2} setting are not the statement above. On the
-\vocabk{link Hilbert space}{fdip-007Z}, normalized gauge
-averaging is the orthogonal projection onto
+\p{Remark. Continuum comparison. The convergent series is not the
+truncated theorem above. On the \vocabk{link Hilbert space}{fdip-007Z},
+normalized gauge averaging is the orthogonal projection #{P}
+(\ref{fdip-008A}) onto the \newvocab{physical Hilbert space}
 ##{\mathcal H_{\mathrm{phys}}
- =\{f:R_hf=f\text{ for every }h\in K\}
- =P\mathcal H_{\mathrm{link}},}
-the \newvocab{physical Hilbert space}. For a kernel #{k} in the continuum comparison of
-[Spatial link fields and their transfer kernel](fdip-007Z),
-the restriction
-#{T_{\mathrm{phys}}} is positive, injective and trace class, and
+ =\{f\in\mathcal H_{\mathrm{link}}:R_hf=f\text{ for every }h\in K\}
+ =P\mathcal H_{\mathrm{link}}.}
+For a kernel #{k} satisfying the
+[positive coefficient conditions](fdip-007I), let #{T} be the
+pure-gauge transfer operator of
+[Spatial link fields and their transfer kernel](fdip-007Z), set
+#{S=PTP} on #{\mathcal H_{\mathrm{link}}}, and let
+#{T_{\mathrm{phys}}} be the restriction of #{T} to
+#{\mathcal H_{\mathrm{phys}}}. By \ref{fdip-0080} and
+\ref{fdip-008A}, #{T_{\mathrm{phys}}} is positive, injective and
+trace class, and #{S} agrees with #{T_{\mathrm{phys}}} on
+#{\mathcal H_{\mathrm{phys}}} while vanishing on
+#{\mathcal H_{\mathrm{phys}}^{\perp}}.}
+
+\p{Because #{k(g)>0} everywhere, the untruncated weight
+##{\cW_N=\prod_{j=0}^{N-1}\ue^{-V(U_j)}
+ \prod_{j=0}^{N-1}\prod_{e\in E_s}k(B_{j,e})}
+is strictly positive, so
+##{Z_N=\int_{X^N\times K^N}\cW_N\,\extd U\,\extd h>0,\qquad
+ \extd\mu_N=Z_N^{-1}\cW_N\,\extd U\,\extd h}
+defines a probability measure on #{X^N\times K^N} with expectation
+#{\mathbb E_N}. Along a directed exhaustion #{F\uparrow\widehat G}
+of finite dual-closed sets, each rank-one tail term
+#{\alpha_I|v_I\rangle\langle v_I|} has trace norm
+#{\alpha_I\|v_I\|_2^2}, bounded by #{\alpha_I\|b\|_\infty^2} since
+#{\|P\|\le 1}, giving
+##{\|S-S_F\|_1
+ \le\|b\|_\infty^2\bigl(\kappa^{|E_s|}-\kappa_F^{|E_s|}\bigr)
+ \longrightarrow 0.}
+At the same time, #{|k-k_F|\le\kappa-\kappa_F\to 0} implies
+uniform convergence #{\cW_N(F)\to\cW_N}. For bounded measurable
+gauge-invariant #{f_0,\ldots,f_{N-1}}, each #{M_{f_j}} commutes
+with #{P} and preserves #{\mathcal H_{\mathrm{phys}}}. Passing to
+the trace-norm limit in the finite identity above gives
+##{\begin{aligned}
+\mathbb E_N\prod_{j=0}^{N-1}f_j(U_j)
+ &=\frac{\trace_{\mathrm{phys}}
+    (M_{f_0}T_{\mathrm{phys}}\cdots M_{f_{N-1}}T_{\mathrm{phys}})}
+   {Z_N}\\
+ &=\frac{\trace_{\mathrm{link}}
+    (M_{f_0}S\cdots M_{f_{N-1}}S)}{Z_N}.
+\end{aligned}}
+Setting every #{f_j=1} recovers
 ##{Z_N=\trace_{\mathrm{phys}}T_{\mathrm{phys}}^N
- =\trace_{\mathrm{link}}(PT^N)>0.}
-The rank-one expansion of \ref{fdip-0080} writes this operator
-as a series over all representation blocks. Its kernel expansion
-converges uniformly on finite sets of blocks, and the tail is the
-corresponding tail of #{\sum_I\alpha_I=\kappa^{|E_s|}}. The
-Hilbert–Schmidt trace identity of \ref{fdip-007V} identifies the
-untruncated periodic trace with the lattice integral of the
-untruncated weight. The finite identities above are the partial
-sums of that comparison.}
+ =\trace_{\mathrm{link}}(PT^N)>0.}}
