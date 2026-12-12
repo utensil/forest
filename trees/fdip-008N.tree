@@ -5,19 +5,17 @@
 \title{Wick states over a ring}
 \date{2026-11-02}
 
-\p{Let #{A} be a commutative ring in which #{2} is a unit, and let #{M}
+\p{Let #{A} be a commutative unital ring, and let #{M}
 be a finite free #{A}-module with a direct-sum decomposition into finite
 free summands #{M=M_R\oplus M_U}. Let #{b} be a symmetric #{A}-bilinear
 form on #{M} whose form map
 ##{b^\sharp:M\to M^*,\qquad b^\sharp(v)(w)=b(v,w)}
-is an isomorphism. Write #{\iota_R} and #{\iota_U} for the inclusions of the
-summands. Compression to a summand is that inclusion, followed by
-#{b^\sharp}, followed by dual restriction. The eliminated compression
+is an isomorphism. Write #{\iota_R} and #{\iota_U} for the inclusions
+of the summands. The eliminated compression
 ##{c_U=\iota_U^*\circ b^\sharp\circ \iota_U:M_U\to M_U^*}
-is an isomorphism. The module and both summands stay finite free. The
-argument asks for no field structure, no positive form, no measure, and
-no faithful pairing on the polynomial algebra, and it is not stated for
-a general projective module.}
+is an isomorphism. The module and both summands stay finite free; no
+invertibility of #{2}, field structure, positivity, measure, or
+faithful pairing on the polynomial algebra is assumed.}
 
 \p{The polynomial algebra is #{\operatorname{Sym}_A(M^*)}. Its linear
 generators are covectors. The covariance pairing on those generators is
@@ -36,75 +34,79 @@ for these contractions. Here the rule is the definition of #{\omega_b}.}
 
 \p{Let #{\beta=\iota_U^*\circ b^\sharp\circ \iota_R:M_R\to M_U^*}, and let
 #{L:M_R\to M_U} be the regression defined by #{c_U\circ L=\beta}. Put
-#{B=-L}. For #{x\in M_R} and #{u\in M_U}, put #{z=u-B(x)}. On
-#{v=\iota_R(x)+\iota_U(u)}, the quadratic form #{v\mapsto b(v,v)} splits as an
-eliminated form in #{z} plus a retained form #{s} on #{M_R}. Write
-#{s^\sharp:M_R\to M_R^*} for the form map of #{s}. Then
-#{s^\sharp} is an isomorphism, and the covariance of the retained
-generators is #{(s^\sharp)^{-1}}. Restriction of #{\omega_b} to
-#{\operatorname{Sym}_A(M_R^*)} is the Wick functional #{\omega_s} of
-#{s^\sharp}. Applying the eliminated Wick functional in the residual
-covectors, with retained covectors as coefficients, produces a polynomial
-#{E[f\mid M_R]}, and
+#{B=-L}. Define the linear isomorphism
+##{\Phi:M_R\oplus M_U\xrightarrow{\sim} M,\qquad
+\Phi(x,z)=\iota_R(x)+\iota_U(B(x)+z),}
+so #{z=u-B(x)} for #{v=\iota_R(x)+\iota_U(u)}. The quadratic form
+#{v\mapsto b(v,v)} splits as #{b(\iota_U(z),\iota_U(z))+s(x,x)} for a
+symmetric retained form #{s} on #{M_R} with form map
+#{s^\sharp:M_R\to M_R^*}.}
+
+\p{Then #{s^\sharp} is an isomorphism, the covariance of the retained
+generators is #{(s^\sharp)^{-1}}, and restricting #{\omega_b} to
+#{\operatorname{Sym}_A(M_R^*)} gives the Wick functional #{\omega_s}
+of #{s^\sharp}. Writing #{\omega_{c_U}} for the Wick functional on
+#{\operatorname{Sym}_A(M_U^*)} with covariance #{c_U^{-1}}, the
+conditional expectation
+##{E[\cdot\mid M_R]=(\mathrm{id}\otimes_A\omega_{c_U})\circ
+\operatorname{Sym}_A(\Phi^*)}
+maps #{\operatorname{Sym}_A(M^*)} to #{\operatorname{Sym}_A(M_R^*)}
+and satisfies
 ##{\omega_b(f)=\omega_s(E[f\mid M_R]).}
 The moment proof does not integrate the quadratic completion.}
 
-\p{The proof uses a basis of #{M} adapted to #{M_R\oplus M_U}. Let #{Q}
-be the Gram matrix of #{b} in that basis, with inverse #{C=Q^{-1}} in
-#{M_n(A)}, and write #{A[x]=A[x_1,\ldots,x_n]} for the resulting
-presentation of #{\operatorname{Sym}_A(M^*)}. The coordinate functions
-are the dual basis, #{c(x_i,x_j)=C_{ij}}, and #{\omega_Q} denotes
-#{\omega_b} in these coordinates, so #{\omega_Q(x_i^4)=3C_{ii}^2}.
-Order the coordinates as the retained set #{R} and the eliminated set
-#{U}. The block #{Q_{UU}} is the matrix of #{c_U}, hence invertible
-over #{A}. Define
-##{\begin{aligned}
-L&=Q_{UU}^{-1}Q_{UR},\\
-B&=-L,\\
-S&=Q_{RR}-Q_{RU}L.
-\end{aligned}}
+\p{In a basis of #{M} adapted to #{M_R\oplus M_U}, let #{Q} be the
+Gram matrix of #{b}, with inverse #{C=Q^{-1}} in #{M_n(A)}, and write
+#{A[x]=A[x_1,\ldots,x_n]} for #{\operatorname{Sym}_A(M^*)}. In dual
+coordinates #{c(x_i,x_j)=C_{ij}}, and #{\omega_Q} denotes #{\omega_b},
+so #{\omega_Q(x_i^4)=3C_{ii}^2}.}
+
+\p{Order the coordinates as retained #{R} and eliminated #{U}; the
+block #{Q_{UU}} represents #{c_U} and is invertible over #{A}. Define
+##{L=Q_{UU}^{-1}Q_{UR},\qquad B=-L,\qquad S=Q_{RR}-Q_{RU}L.}
 Symmetry of #{Q} makes #{S} symmetric, and #{S} is the Gram matrix of
-#{s^\sharp}. For #{f\in A[x]}, substitute #{x_U=Bx_R+z} and apply the
-Wick functional of covariance #{Q_{UU}^{-1}} in the indeterminates #{z},
-treating the retained variables as coefficients. Call the result
-#{E[f\mid x_R]\in A[x_R]}; this is #{E[f\mid M_R]} in the chosen basis.
-The block #{S} is invertible, and #{C_{RR}=S^{-1}}. Restriction of
-#{\omega_Q} to #{A[x_R]} is the Wick functional #{\omega_S}. Furthermore
-#{E[f\mid x_R]} is a polynomial and
+#{s^\sharp}.}
+
+\p{For #{f\in A[x]}, substituting #{x_U=Bx_R+z} and applying the Wick
+functional of covariance #{Q_{UU}^{-1}} in #{z} (with retained
+variables as coefficients) gives #{E[f\mid x_R]\in A[x_R]}, which is
+#{E[f\mid M_R]} in this basis. Then #{S} is invertible with
+#{C_{RR}=S^{-1}}, restricting #{\omega_Q} to #{A[x_R]} yields
+#{\omega_S}, and
 ##{\omega_Q(f)=\omega_S(E[f\mid x_R]).}
-The identity #{2^{-1}x^TQx=2^{-1}z^TQ_{UU}z+2^{-1}x_R^TSx_R}, with
-#{z=x_U-Bx_R}, is the quadratic completion in this basis. The moment
-proof does not integrate that quadratic. These coordinate identities are
-the module identities above.}
+With #{z=x_U-Bx_R}, the unhalved quadratic completion is
+##{x^TQx=z^TQ_{UU}z+x_R^TSx_R;}
+when #{2\in A^\times}, multiplying by #{2^{-1}} recovers the halved
+form. The moment proof does not integrate that quadratic.}
 
 \proof{
 \p{Factor the symmetric matrix in retained and eliminated blocks as
-##{\begin{aligned}
-Q&=\begin{pmatrix}\bbI&Q_{RU}Q_{UU}^{-1}\\0&\bbI\end{pmatrix}
+##{Q=\begin{pmatrix}\bbI&Q_{RU}Q_{UU}^{-1}\\0&\bbI\end{pmatrix}
 \begin{pmatrix}S&0\\0&Q_{UU}\end{pmatrix}
-\begin{pmatrix}\bbI&0\\L&\bbI\end{pmatrix}.
-\end{aligned}}
-The two outer factors are invertible over #{A}: each is undone by changing
-the sign of its off-diagonal block. The hypothesis already makes
-#{Q_{UU}} invertible. If #{S} is invertible, the block-diagonal matrix of
-#{S^{-1}} and #{Q_{UU}^{-1}} inverts the middle factor, so that factor
-and #{Q} are invertible. Conversely, if #{Q} is invertible then the
-middle factor #{D} is invertible. If #{DE=\bbI=ED}, the retained block of
-#{DE} is #{S} times the retained block of #{E}, and the retained block
-of #{ED} is that block times #{S}. Both products are the identity, so
-#{S} is invertible. The same reading applies to #{Q_{UU}}. Thus, once
-#{Q_{UU}} is invertible, #{Q} is invertible if and only if #{S} is.
-The running hypotheses give both, so #{S} is invertible.
-The inverse is
-##{\begin{aligned}
-C&=\begin{pmatrix}\bbI&0\\-L&\bbI\end{pmatrix}
+\begin{pmatrix}\bbI&0\\L&\bbI\end{pmatrix}.}
+The two outer factors are invertible over #{A}: each is undone by
+changing the sign of its off-diagonal block, and #{Q_{UU}} is
+invertible by hypothesis. If #{S} is invertible, the block-diagonal
+matrix of #{S^{-1}} and #{Q_{UU}^{-1}} inverts the middle factor, so
+#{Q} is invertible.}
+
+\p{Conversely, if #{Q} is invertible then the middle factor #{D} is
+invertible. If #{DE=\bbI=ED}, the retained block of #{DE} is #{S}
+times the retained block of #{E} and the retained block of #{ED} is
+that block times #{S}, so #{S} is invertible. The same argument gives
+invertibility of #{Q_{UU}}.}
+
+\p{Thus, once #{Q_{UU}} is invertible, #{Q} is invertible if and only
+if #{S} is. The running hypotheses give both, so #{S} is invertible.}
+
+\p{Inverting the block factorization gives
+##{C=\begin{pmatrix}\bbI&0\\-L&\bbI\end{pmatrix}
 \begin{pmatrix}S^{-1}&0\\0&Q_{UU}^{-1}\end{pmatrix}
-\begin{pmatrix}\bbI&-Q_{RU}Q_{UU}^{-1}\\0&\bbI\end{pmatrix}.
-\end{aligned}}
-Reading blocks gives #{C_{RR}=S^{-1}} and
-#{C_{UR}=-LS^{-1}}. A polynomial in the retained variables alone is paired
-only on retained indices, so its value under #{\omega_Q} uses only
-#{C_{RR}}. That is #{\omega_S}.}
+\begin{pmatrix}\bbI&-Q_{RU}Q_{UU}^{-1}\\0&\bbI\end{pmatrix}.}
+Reading blocks yields #{C_{RR}=S^{-1}} and #{C_{UR}=-LS^{-1}}. A
+polynomial in the retained variables alone is paired only on retained
+indices, so its value under #{\omega_Q} uses only #{C_{RR}}, which is
+#{\omega_S}.}
 
 \p{The same inverse gives
 ##{C_{UU}=Q_{UU}^{-1}+LS^{-1}Q_{RU}Q_{UU}^{-1}.}
@@ -125,21 +127,24 @@ Thus, under #{\omega_Q}, the linear forms #{(x_R,z)} have covariance
 
 \p{If #{\ell=a^Tx} and #{\ell'=b^Tx}, the pairing rule gives
 #{\omega_Q(\ell\ell')=a^TCb}. By multilinearity the same holds for a
-product of linear forms: its moment is the Isserlis value of the matrix of
-those pairwise covariances. Since #{x_U=z-Lx_R}, one has
-#{f(x)=f(x_R,Bx_R+z)} as polynomials. The moment #{\omega_Q(f)} is therefore
-the Isserlis moment of #{(x_R,z)} at the block diagonal covariance above.
-A matching that joins a retained factor to a residual factor contributes
-#{0}. Every surviving matching is a retained matching times a residual
-matching, and the sum factors. Averaging the residual variables first, with
-coefficients in #{A[x_R]}, is #{E[f\mid x_R]}. The retained Wick functional
-of that polynomial is #{\omega_Q(f)}.}
+product of linear forms: its moment is the Isserlis value of the
+matrix of those pairwise covariances. Since #{x_U=z-Lx_R}, one has
+#{f(x)=f(x_R,Bx_R+z)} as polynomials, so #{\omega_Q(f)} is the
+Isserlis moment of #{(x_R,z)} at the block-diagonal covariance above.}
 
-\p{For the quadratic completion expand #{x_U=z+Bx_R=z-Lx_R}. The cross term
-produced by #{Q_{UR}} cancels against #{Q_{UU}L}, and the retained square
-that remains is #{S}. Each half is legitimate because #{2} is a unit. This
-is the same block arithmetic as the [real elimination theorem](fdip-000D),
-without positivity and without the factor
+\p{A matching that joins a retained factor to a residual factor
+contributes #{0}. Every surviving matching is a retained matching
+times a residual matching, so the sum factors. Averaging the residual
+variables first, with coefficients in #{A[x_R]}, produces
+#{E[f\mid x_R]}, and applying #{\omega_S} gives #{\omega_Q(f)}.}
+
+\p{For the quadratic completion, substitute #{x_U=z+Bx_R=z-Lx_R} into
+#{x^TQx}. The cross terms produced by #{Q_{UR}} and #{Q_{RU}} cancel
+against #{Q_{UU}L} and #{L^TQ_{UU}}, leaving
+#{z^TQ_{UU}z+x_R^TSx_R} without inverting #{2}. When #{2\in A^\times},
+multiplying by #{2^{-1}} gives the halved form. This is the same block
+arithmetic as the [real elimination theorem](fdip-000D), without
+positivity and without the factor
 #{(2\pi)^{|U|/2}(\det Q_{UU})^{-1/2}}.}
 }
 
@@ -166,13 +171,16 @@ conditional expectation lies in #{\mathbb Q[x_0,x_1]}.}
 
 \p{The rule is not the [odd Wick rule](fdip-008K), whose matrix is
 alternating and whose value is a Pfaffian. It defines no measure on
-#{A^n}, no finite-field character sum, and no Euler product. Characteristic
-#{2} is outside the hypothesis; the [half-turn example](fdip-000N) is the
-place where an algebra in that characteristic is treated. Nothing here
-evaluates the real normalizer or compares these moments with the logarithm
-of a determinant.}
+#{A^n}, no finite-field character sum, and no Euler product; in
+particular it holds over #{\ZZ} and over rings of characteristic #{2}
+whenever #{Q} and #{Q_{UU}} are invertible. Nothing here evaluates
+the real normalizer or compares these moments with the logarithm of a
+determinant.}
 
 \p{Remark. The sum over pair partitions in the statement has no
-Pfaffian signs. That unsigned sum is the hafnian of the symmetric
-covariance entries. Its odd counterpart is the Pfaffian, the scalar
-part of the Clifford product in \ref{fdip-00MJ}.}
+Pfaffian signs; that unsigned sum is the hafnian of the symmetric
+covariance entries. Its odd counterpart is the alternating Pfaffian
+rule of \ref{fdip-008K}. On a fixed ordered tuple, the same formal
+Pfaffian polynomial also evaluates the symmetric-form Clifford scalar
+part of \ref{fdip-00MJ} on the strict upper-triangular pairings,
+though that scalar part is not alternating in its arguments.}
