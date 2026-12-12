@@ -8,43 +8,54 @@
 \p{Reversing an oriented edge changes the sign of its difference, but
 does not erase its endpoints. Fix a commutative unital ring #{k} and
 two \vocabk{finite incidence presentations}{fdip-0002}
-#{(V,E,s,h)} and #{(V',E',s',h')}. Equip them with weights
-#{w:E\to k}, #{w':E'\to k}, scalars #{\mu,\mu'\in k}, and
-retained subsets #{R\subseteq V}, #{R'\subseteq V'}.
-Empty carriers, loops and distinct parallel edge labels are allowed.}
+#{(V,E,s,h)} and #{(V',E',s',h')} equipped with weights
+#{w:E\to k} and #{w':E'\to k}. Empty carriers, loops and distinct
+parallel edge labels are allowed.}
 
 \p{Write #{C_2=\{+,-\}} for the abstract group with #{-\cdot-=+},
 and #{\sigma:C_2\to k^\times} for #{\sigma(+)=1},
-#{\sigma(-)=-1}. A \newvocab{signed endpoint arrow} consists of
+#{\sigma(-)=-1}. Between weighted presentations #{(V,E,s,h,w)} and
+#{(V',E',s',h',w')}, a \newvocab{signed endpoint arrow} consists of
 bijections #{p:V\to V'}, #{q:E\to E'} and signs
 #{\varepsilon:E\to C_2} such that
 ##{\begin{aligned}
 \varepsilon(e)=+&:\quad s'q(e)=ps(e),\quad h'q(e)=ph(e),\\
 \varepsilon(e)=-&:\quad s'q(e)=ph(e),\quad h'q(e)=ps(e),\\
-w'q&=w,\qquad \mu'=\mu,\qquad pR=R'.
+w'q&=w.
 \end{aligned}}
 The signs are abstract orientation data, even when #{1=-1} in #{k}.
-An arrow with all signs #{+} is directed. For the
-[real Gaussian backgrounds](fdip-000G), directed arrows are their exact
-relabelings, with #{\mu=m^2}; positivity of mass then recovers #{m'=m}.}
+An arrow with all signs #{+} is directed.}
+
+\p{When scalars #{\mu,\mu'\in k} and retained subsets #{R\subseteq V},
+#{R'\subseteq V'} are additionally supplied, a
+\newvocab{partitioned signed endpoint arrow} (or background signed
+endpoint arrow) is a signed endpoint arrow satisfying also
+##{\mu'=\mu,\qquad p(R)=R'.}
+For the [real Gaussian backgrounds](fdip-000G), directed partitioned
+arrows are their exact relabelings, with #{\mu=m^2}; positivity of
+mass then recovers #{m'=m}.}
 
 \p{Composition applies the right arrow first. The composite with
 #{(p',q',\varepsilon')} is
 ##{\bigl(p'p,q'q,\ e\mapsto\varepsilon'(q(e))\varepsilon(e)\bigr).}
 Identity arrows have identity bijections and all signs #{+}. The inverse
 of #{(p,q,\varepsilon)} has bijections #{p^{-1},q^{-1}} and the sign
-#{\varepsilon(e)} at #{q(e)}. These operations make the declared objects
-and arrows a groupoid: composition is associative, identities exist,
-and every arrow is invertible, as for an [action groupoid](fgap-000P).}
+#{\varepsilon(e)} at #{q(e)}. These operations make both layers (weighted presentations with signed
+endpoint arrows, and partitioned weighted presentations with
+partitioned signed endpoint arrows) into groupoids: composition is
+associative, identities exist, and every arrow is invertible, as for
+an [action groupoid](fgap-000P).}
 
 \proof{
 \p{For two arrows, zero, one or two endpoint exchanges occur according
 as their signs are #{(+,+)}, #{(+,-)} or #{(-,+)}, and #{(-,-)}.
 These give, respectively, the product signs #{+,-,+}. Thus composition
-has the required endpoints. Also #{w''q'q=w'q=w} and
-#{p'pR=p'R'=R''}; the scalar stays fixed. The inverse applies the
-same sign twice, so restores endpoints and gives sign #{+}.
-For three arrows either parenthesization gives the sign
+has the required endpoints, and #{w''q'q=w'q=w}. When scalars and
+retained subsets are supplied, #{\mu''=\mu'=\mu} and #{p'p(R)=p'(R')=R''}.}
+\p{The inverse applies the same sign twice, restoring endpoints with
+sign #{+}, preserves weights via #{wq^{-1}=w'}, and on the partitioned
+layer preserves #{\mu} and satisfies #{p^{-1}(R')=R}. For three arrows
+either parenthesization gives the sign
 ##{\varepsilon''(q'q(e))\varepsilon'(q(e))\varepsilon(e).}
 Associativity in #{C_2} and of the bijections proves associativity;
 the stated identities and inverses satisfy both unit and inverse laws.}
@@ -63,28 +74,38 @@ Evaluation at #{q(e)}, in the two endpoint cases, gives
 Both differences vanish on a loop; the endpoint condition still
 remembers where that loop is attached.}
 
-\p{For a \vocabk{left action}{fgap-0008} of a group #{\Gamma},
-take actions #{p_g,q_g} on the vertex and edge sets. A
-\newvocab{signed endpoint action} additionally requires
-##{\varepsilon_1(e)=+,\qquad
-\varepsilon_{gk}(e)=\varepsilon_g(q_k(e))\varepsilon_k(e).}
-Thus the arrow assigned to #{gk} is the composite of those assigned to
-#{g} and #{k}. The induced maps satisfy
-#{P_gP_k=P_{gk}} and #{J_gJ_k=J_{gk}}. Indeed evaluation at
-#{p_{gk}(v)} gives #{f(v)} on both sides of the first equation;
-at #{q_{gk}(e)} the second has coefficient
-#{\sigma(\varepsilon_g(q_k(e)))\sigma(\varepsilon_k(e))a(e)}.
+\p{For a \vocabk{left action}{fgap-0008} of a group #{\Gamma} on a
+weighted presentation #{(V,E,s,h,w)}, take left actions #{p_g,q_g} on
+the vertex and edge sets together with maps #{\varepsilon_g:E\to C_2}.
+A \newvocab{signed endpoint action} requires that each
+#{(p_g,q_g,\varepsilon_g)} be a signed endpoint arrow of the weighted
+presentation and that the abstract sign cocycle hold:
+##{\varepsilon_{gk}(e)=\varepsilon_g(q_k(e))\varepsilon_k(e).}
+Evaluating at #{g=k=1} with #{q_1(e)=e} in #{C_2} gives
+#{\varepsilon_1(e)=+}, so the arrow assigned to #{gk} is the composite
+of those assigned to #{g} and #{k}. When a retained subset
+#{R\subseteq V} is additionally supplied alongside a fixed scalar
+#{\mu\in k}, an \newvocab{#{R}-stable action} is a signed endpoint
+action satisfying
+##{p_g(R)=R\qquad\text{for every }g\in\Gamma,}
+giving an action by partitioned signed endpoint arrows.}
+
+\p{The induced maps satisfy #{P_gP_k=P_{gk}} and #{J_gJ_k=J_{gk}}.
+Indeed evaluation at #{p_{gk}(v)} gives #{f(v)} on both sides of the
+first equation, and at #{q_{gk}(e)} the second has coefficient
+##{\sigma(\varepsilon_g(q_k(e)))\sigma(\varepsilon_k(e))a(e).}
 Identity signs and maps give the identity operators. These are linear
 representations on two distinct carriers; no faithfulness is assumed.}
 
-\p{A weaker \newvocab{signed-incidence symmetry} requires the same
-actions, abstract sign cocycle and weight preservation, but only the
-incidence equation #{\extd_k P_g=J_g\extd_k}, instead of the endpoint equations.
-It is an incidence intertwiner and suffices for
-[operator transport](fdip-003D). It need not be a graph automorphism;
-[loops and characteristic two](fdip-003C) distinguish the requirements.
-The concrete [half-turn](fdip-000J) satisfies the stronger endpoint
-conditions.}
+\p{A weaker \newvocab{signed-incidence symmetry} of #{(V,E,s,h,w)}
+retains the left actions #{p_g,q_g}, weight preservation
+#{w\circ q_g=w} and the abstract sign cocycle, but replaces the
+endpoint equations by the incidence equation #{\extd_k P_g=J_g\extd_k}
+for every #{g\in\Gamma}. It is an incidence intertwiner and suffices
+for [operator transport](fdip-003D). It need not be a graph
+automorphism; [loops and characteristic two](fdip-003C) distinguish
+the requirements. The concrete [half-turn](fdip-000J) satisfies the
+stronger endpoint conditions.}
 
 \p{The left-action and equivariance conventions are
 \citet{Definition 4.1, pp. 57-58}{milne2025group}.
