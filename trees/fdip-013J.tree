@@ -6,63 +6,62 @@
 \date{2026-11-21}
 
 \p{Let a finite group #{G} act linearly on a finite-dimensional
-vector space over #{\mathbb C}. Every #{G}-invariant subspace
+vector space over #{\CC}. Every #{G}-invariant subspace
 has a #{G}-invariant complement. On an irreducible
-representation, averaging the standard Hermitian product gives
+representation #{V}, averaging the standard Hermitian product gives
 a #{G}-invariant positive definite product, linear in its first
-argument. For a subgroup #{H}, that product matches the
-#{H}-invariant vectors with the #{H}-invariant linear forms.}
+argument. For a subgroup #{H}, that product gives a conjugate-linear
+isomorphism #{V^H\xrightarrow{\sim}(V^*)^H}, so
+#{\dim_{\CC}V^H=\dim_{\CC}(V^*)^H}.}
 
 \proof{
-\p{Since the scalar field is #{\mathbb C}, #{|G|} is invertible.
+\p{Since the scalar field is #{\CC}, #{|G|} is invertible.
 Let #{W} be invariant, and let #{\pi} be a linear projection
 onto #{W}. Set
 ##{P=\frac{1}{|G|}\sum_{g\in G}\rho(g)\,\pi\,\rho(g)^{-1}.}
 For #{w\in W} and every #{g}, invariance gives
 #{\rho(g)^{-1}w\in W}, so #{\pi} fixes that vector and
-#{Pw=w}. For an arbitrary vector #{v}, #{\pi} lands in #{W}
+#{Pw=w}. For any vector #{v}, #{\pi} lands in #{W}
 and #{W} is invariant, so #{Pv\in W}. Thus #{P} projects onto
-#{W}. Conjugating the sum gives
+#{W}.}
+
+\p{Conjugating the sum gives
 ##{\rho(h)P\rho(h)^{-1}
  =\frac{1}{|G|}\sum_{g\in G}\rho(hg)\,\pi\,\rho(hg)^{-1}.}
-Reindex by #{g\mapsto hg}. The sum is #{P}, so
+Reindexing by #{g\mapsto hg} returns #{P}, so
 #{\rho(h)P=P\rho(h)}. The kernel of #{P} is an invariant
 complement. A minimal nonzero invariant subspace has no proper
 nonzero invariant subspace, so it is irreducible.}
 
-\p{Choose a basis and let
-#{\langle\sum_i a_i e_i,\sum_j b_j e_j\rangle_0
- =\sum_i a_i\overline{b_i}}.
-This product is linear in its first argument, and
-#{\langle v,v\rangle_0} is a sum of squared moduli, hence
-positive for #{v\ne0}. On an irreducible #{V}, define
+\p{Choose a basis and define the standard product
+##{\Bigl\langle\sum_i a_i e_i,\sum_j b_j e_j\Bigr\rangle_0
+ =\sum_i a_i\overline{b_i}.}
+It is linear in its first argument and positive definite. On an
+irreducible #{V}, set
 ##{\langle u,w\rangle
  =\sum_{g\in G}\langle\rho(g)u,\rho(g)w\rangle_0.}
-The summand at #{g}, evaluated on #{\rho(h)u} and #{\rho(h)w},
-is the summand at #{gh}. Reindex by #{g\mapsto gh}. The sum is
-unchanged, so
-#{\langle\rho(h)u,\rho(h)w\rangle=\langle u,w\rangle}.
-Substitute #{h=a^{-1}} and replace the second argument #{w}
-by #{\rho(a)w}. This gives
-#{\langle\rho(a)^{-1}u,w\rangle=\langle u,\rho(a)w\rangle}.
-For the square,
-#{\langle u,u\rangle
- =\sum_g\langle\rho(g)u,\rho(g)u\rangle_0.}
-Each #{\rho(g)} is invertible, so #{u\ne0} forces every
-summand to be positive. The product is positive definite.}
+Reindexing by #{g\mapsto gh} gives
+#{\langle\rho(h)u,\rho(h)w\rangle=\langle u,w\rangle}. Substituting
+#{h=a^{-1}} and replacing #{w} by #{\rho(a)w} yields
+#{\langle\rho(a)^{-1}u,w\rangle=\langle u,\rho(a)w\rangle}. Since
+each #{\rho(g)} is invertible, #{u\ne 0} makes every summand of
+#{\langle u,u\rangle} positive, so the product is positive definite.}
 
-\p{Write #{\ell_w(u)=\langle u,w\rangle}. Since
-#{\langle w,w\rangle} is positive for #{w\ne0}, the map
-#{w\mapsto\ell_w} is injective. The two spaces have the same
-finite dimension, so every linear form is #{\ell_w} for a
-unique #{w}. If #{\rho(a)w=w} for every #{a\in H}, the
-identity gives #{\ell_w(\rho(a)^{-1}u)=\ell_w(u)}. As #{a}
-runs through #{H}, so does #{a^{-1}}, so this is equivalent
-to #{\ell_w(\rho(a)u)=\ell_w(u)}. If instead
-#{\ell_w(\rho(a)^{-1}u)=\ell_w(u)} for every #{u}, the
-identity gives #{\langle u,\rho(a)w\rangle=\langle u,w\rangle},
-hence #{\langle u,\rho(a)w-w\rangle=0}. Taking
-#{u=\rho(a)w-w} and using positive definiteness forces
-#{\rho(a)w=w}. Invariant vectors and invariant forms
-correspond bijectively.}
+\p{Write #{\ell_w(u)=\langle u,w\rangle}. Because the product is
+linear in its first argument and conjugate-linear in its second, the
+map #{w\mapsto\ell_w} from #{V} to #{V^*} is conjugate-linear, hence
+#{\RR}-linear. Positive definiteness makes it injective. Since #{V}
+and #{V^*} are finite-dimensional #{\RR}-vector spaces of equal real
+dimension #{2\dim_{\CC}V}, #{w\mapsto\ell_w} is a conjugate-linear
+isomorphism #{V\xrightarrow{\sim}V^*}, and every linear form is
+#{\ell_w} for a unique #{w}.}
+
+\p{If #{\rho(a)w=w} for every #{a\in H}, invariance gives
+#{\ell_w(\rho(a)^{-1}u)=\ell_w(u)}, which is equivalent to
+#{\ell_w(\rho(a)u)=\ell_w(u)} as #{a} runs through #{H}. Conversely,
+if #{\ell_w(\rho(a)^{-1}u)=\ell_w(u)} for every #{u}, then
+#{\langle u,\rho(a)w-w\rangle=0}; taking #{u=\rho(a)w-w} forces
+#{\rho(a)w=w}. Thus #{w\mapsto\ell_w} restricts to a conjugate-linear
+isomorphism #{V^H\xrightarrow{\sim}(V^*)^H}, so
+#{\dim_{\CC}V^H=\dim_{\CC}(V^*)^H}.}
 }

@@ -2,45 +2,62 @@
 \meta{agent-authored}{true}
 \tag{fdip}
 \taxon{Proposition}
-\title{Declared values and sizes determine the one-edge polynomial}
+\title{Declared values and incidence counts determine the one-edge polynomial}
 \date{2026-11-21}
 
-\p{Let #{B} be a \vocabk{double-coset kernel}{fdip-012C}, with
-value #{\beta_j} on the #{j}-th double coset, and let that
-coset have size #{s_j}. Let #{\mathcal K} be a
-\vocabk{class-function kernel}{fdip-012C}. On functions
-constant on the double cosets, the
-\vocabk{one-edge operator}{fdip-012C} has the following
-matrix in the indicator basis. For #{g} in the #{m}-th
-double coset, the entry from the #{j}-th coset to the
-#{m}-th equals #{\beta_m\beta_j} times the sum of the values
-#{\mathcal K(gx^{-1})} as #{x} runs through the #{j}-th
-double coset. The sum does not depend on the choice of #{g}
-in its coset. The characteristic polynomial, the determinant
-of #{t{\bbI}} minus this matrix, is determined by the
-declared values of #{B} and of #{\mathcal K} and by the
-double-coset sizes. The rank equals the number of double
-cosets, and \ref{fdip-013G} equates that number with the sum
-of the squares of the invariant dimensions.}
+\p{Let #{B} be a \vocabk{double-coset kernel}{fdip-012C} taking value
+#{\beta_j} on the #{j}-th double coset #{D_j} of size #{s_j}, and let
+#{\mathcal K} be a \vocabk{class-function kernel}{fdip-012C} taking
+value #{\mathcal K(C)} on each conjugacy class #{C} of #{G}. For each
+pair of double cosets #{D_m,D_j} and each conjugacy class #{C}, define
+the incidence count
+##{n_{m,j}(C)=\bigl|\{x\in D_j : g_m x^{-1}\in C\}\bigr|}
+using any representative #{g_m\in D_m}. This integer is independent of
+the choice of #{g_m\in D_m} and satisfies #{\sum_C n_{m,j}(C)=s_j}.}
+
+\p{On functions constant on the double cosets, the
+\vocabk{one-edge operator}{fdip-012C} has matrix #{M} in the indicator
+basis with entries
+##{M_{mj}=\beta_m\beta_j\sum_C n_{m,j}(C)\,\mathcal K(C).}
+The matrix and its characteristic polynomial #{\det(t\bbI - M)} are
+determined by the declared values of #{B} and #{\mathcal K} together
+with the incidence multiplicities #{n_{m,j}(C)}, which depend on the
+group multiplication of #{(G,G^\circ)} and reduce to the sizes #{s_j}
+alone in the two-value case #{\mathcal K(g)=\mu+(\kappa -\mu)\delta_{g,1}}
+of \ref{fdip-0136}. The rank equals the number of double cosets, and
+\ref{fdip-013G} equates that number with the sum of the squares of the
+invariant dimensions.}
 
 \proof{
-\p{Let #{e_j} be the indicator of the #{j}-th double coset.
-Multiplication by #{B}, as in the definition of the
-[one-edge operator](fdip-012C), sends #{e_j} to
-#{\beta_j e_j}. For #{g} in the #{m}-th double coset,
-##{(C_{\mathcal K}(\beta_j e_j))(g)
- =\beta_j\sum_{x\in G}\mathcal K(gx^{-1})e_j(x),}
-and the one-edge operator at #{g} equals #{\beta_m} times
-this value. The values lie in the commutative unital ring of
-that definition. \ref{fdip-012D} shows that the operator
-sends functions constant on double cosets to functions of the
-same kind, so the sum is constant for #{g} in the #{m}-th
-coset. The indicators form a basis, and these constants are
-the matrix entries. Each sum runs through #{s_j} elements,
-and each summand is a declared value of #{\mathcal K}. Each
-entry is therefore determined by the declared values of both
-kernels and by the size #{s_j}. The characteristic polynomial
-is a polynomial in those entries. \ref{fdip-012D} gives the
-rank, and \ref{fdip-013G} identifies it with the sum of the
-squares of the invariant dimensions.}
+\p{Take any #{g_m\in D_m} and any #{a,b\in G^\circ}. The map
+#{y\mapsto ayb} is a bijection on #{D_j}, and for #{x=ayb} the
+product satisfies
+##{(ag_m b)x^{-1}=a(g_m y^{-1})a^{-1},}
+which lies in the same conjugacy class #{C} as #{g_m y^{-1}}. Hence
+#{n_{m,j}(C)} does not depend on #{g_m\in D_m} (equivalently, apply
+\ref{fdip-012D} over #{\ZZ} to #{B\equiv 1} and the indicator of
+#{C}). Since the conjugacy classes partition #{G},
+#{\sum_C n_{m,j}(C)=|D_j|=s_j}.}
+
+\p{Let #{e_j} be the indicator of #{D_j}. By the definition of the
+[one-edge operator](fdip-012C), #{M_B e_j=\beta_j e_j}, and for
+#{g_m\in D_m},
+##{\begin{aligned}
+ (\transferop e_j)(g_m)
+ &=\beta_m\beta_j\sum_{x\in D_j}\mathcal K(g_m x^{-1})\\
+ &=\beta_m\beta_j\sum_C n_{m,j}(C)\,\mathcal K(C).
+\end{aligned}}
+The values lie in the commutative unital ring #{k}, and
+\ref{fdip-012D} ensures that #{\transferop e_j} is constant on each
+double coset.}
+
+\p{The indicators form a basis of the preserved space, so these
+constants are the matrix entries #{M_{mj}}, and #{\det(t\bbI - M)} is
+a polynomial in them. When #{\mathcal K(g)=\mu+(\kappa -\mu)\delta_{g,1}}, only
+##{n_{m,j}(\{1\})=\delta_{mj},\qquad
+ \sum_{C\ne\{1\}}n_{m,j}(C)=s_j-\delta_{mj}}
+enter, reducing the dependence to the sizes #{s_j} alone
+(\ref{fdip-0136}). Finally,
+\ref{fdip-012D} gives the rank and \ref{fdip-013G} identifies it with
+the sum of the squares of the invariant dimensions.}
 }
