@@ -5,54 +5,84 @@
 \title{One law for every block level}
 \date{2026-11-06}
 
-\p{There is a unique probability measure on
-#{\prod_{B\ge 1}\mathbb R^B} whose finite-dimensional
-distributions are the centered Gaussian laws with the
-counting covariance operator of \ref{fdip-00BO}. Whenever #{r} divides #{B},
-the mean of #{r} consecutive coordinates at level #{B}
-equals the coordinate at level #{B/r}, almost surely. These
-countably many identities hold on one common set of full measure.}
+\p{Fix #{\mu>0}. There is a unique probability measure on
+#{\prod_{B\ge 1}\RR^B} whose level-#{B} marginal is the centered
+Gaussian law #{\mu_B} with the counting covariance operator
+#{C^{(B)}} of \ref{fdip-00BO} for every #{B\ge 1}, and such that
+whenever #{r} divides #{B}, the mean of #{r} consecutive
+coordinates at level #{B} equals the corresponding coordinate at
+level #{B/r}, almost surely. Equivalently, its finite-dimensional
+distributions across levels are the pushforwards of #{\mu_{B_*}}
+under the block-averaging maps for any common multiple #{B_*} of
+the levels appearing. These countably many identities hold on one
+common set of full measure.}
 
 \proof{
-\p{Each block-mean law at finite #{M} is centered Gaussian, as
-a linear image of the mesh field. For every
-#{\xi\in\mathbb R^B}, let #{h} be the counting inner product
-on #{\mathbb R^B}. The characteristic function of the
-block-mean law is
-#{\ue^{-\frac{1}{2}h(\xi,C_M\xi)}}, through the counting
-covariance pairing, at an admissible mesh size #{n=BM\ge 3}.
-Pointwise convergence
-of these functions to a continuous limit determines the
-limiting law, and that law is the centered Gaussian with the
-covariance of \ref{fdip-00BO}. Index the
-coordinates by pairs
-#{(B,b)} with #{B\ge 1} and #{b=0,\ldots,B-1}. For a finite
-set of these coordinates, let #{B_*} be a common multiple of
-the levels that appear. The joint law is the image of the
-level-#{B_*} Gaussian under the averaging maps, not merely the
-separate marginal law at each level. At every
-finite #{M}, \ref{fdip-00BN} identifies a coarse block mean
-with the average of the fine ones. Both sides converge in
-distribution, so the identity holds for the limiting
-Gaussians, and enlarging
-the finite set does not change the marginal. Each factor is
-the Borel line #{\mathbb R}, second-countable and completely
-pseudo-metrizable, and each finite-dimensional law is a
-probability measure.}
-\p{Mathlib revision \code{727d8bbe6044} supplies the extension
-for that class of spaces.
-\leanref{MeasureTheory.isProjectiveLimit_projectiveLimit}
-constructs a projective limit,
-\leanref{MeasureTheory.isProbabilityMeasure_projectiveLimit}
-makes it a probability measure, and
-\leanref{MeasureTheory.IsProjectiveLimit.unique} gives
-uniqueness among finite measures with those projections.
-These three projective-limit references remain partial machinery.
-They are not a Gaussian or Green-kernel formalization.
-The declarations take the finite-dimensional laws as data.
-The covariances are the content of \ref{fdip-00BO}, and the
-identification with averaged integrals of #{G} is the content
-of \ref{fdip-00BP}. Every finite collection
-of levels satisfies the averaging identities, so the
-identities hold for the projective limit.}
+\p{For each #{B\ge 1} and admissible mesh size #{n=BM\ge 3}, let
+#{\mu_{B,M}} be the law of the level-#{B}
+[block averages](fdip-00BL). Each #{\mu_{B,M}} is centered
+Gaussian as a linear image of the mesh field, with characteristic
+function #{\ue^{-\frac{1}{2}h(\xi,C_M^{(B)}\xi)}} for
+#{\xi\in\RR^B} in the counting inner product #{h}. By
+\ref{fdip-00BO}, #{C_M^{(B)}\to C^{(B)}} as #{M\to\infty}, so
+these characteristic functions converge pointwise to
+#{\ue^{-\frac{1}{2}h(\xi,C^{(B)}\xi)}} and #{\mu_{B,M}\to\mu_B}
+weakly.}
+
+\p{For #{r\ge 1} and #{B_{**}=rB_*}, let
+#{\pi_{B_{**}\to B_*}:\RR^{B_{**}}\to\RR^{B_*}} take the mean of
+each block of #{r} consecutive coordinates. Applying \ref{fdip-00BN}
+at mesh sizes #{n=B_{**}M=B_*(rM)\ge 3} yields
+##{(\pi_{B_{**}\to B_*})_*\mu_{B_{**},M}=\mu_{B_*,rM}.}
+Since #{\pi_{B_{**}\to B_*}} is continuous, letting #{M\to\infty}
+gives
+##{(\pi_{B_{**}\to B_*})_*\mu_{B_{**}}=\mu_{B_*}.}}
+
+\p{For any nonempty finite set #{J\subset\ZZ_{\ge 1}} of levels,
+choose a common multiple #{B_*} of #{J} and define #{\nu_J} on
+#{\prod_{B\in J}\RR^B} as the pushforward of #{\mu_{B_*}} by
+##{x\longmapsto\bigl(\pi_{B_*\to B}(x)\bigr)_{B\in J}.}
+For #{J=\emptyset}, let #{\nu_\emptyset} be the Dirac probability
+on the one-point product.}
+
+\p{To check independence of #{B_*}, let #{B_{**}} be any second
+common multiple of #{J} and set
+#{B_3=\operatorname{lcm}(B_*,B_{**})}. Associativity of block
+averaging gives
+##{\pi_{B_*\to B}\circ\pi_{B_3\to B_*}=\pi_{B_3\to B}}
+for every #{B\in J}. Combined with
+#{(\pi_{B_3\to B_*})_*\mu_{B_3}=\mu_{B_*}}, this shows that
+#{B_*} and #{B_3} induce the same law on #{\prod_{B\in J}\RR^B};
+the same holds for #{B_{**}}. For #{J\subset J'}, choosing a
+common multiple of #{J'} shows that #{(\nu_J)} is projective.}
+
+\p{Each factor #{\RR^B} is second-countable and completely
+pseudo-metrizable, and each #{\nu_J} is a Borel probability. In
+Mathlib revision \code{727d8bbe6044},
+\leanref{MeasureTheory.isProjectiveLimit_projectiveLimit},
+\leanref{MeasureTheory.isProbabilityMeasure_projectiveLimit}, and
+\leanref{MeasureTheory.IsProjectiveLimit.unique} produce a unique
+probability measure #{\nu} on #{\prod_{B\ge 1}\RR^B} with
+marginals #{\nu_J}. These references supply only the abstract
+projective-limit step; the covariances are the content of
+\ref{fdip-00BO}, and the Green-function average is the content of
+\ref{fdip-00BP}.}
+
+\p{For any #{B\ge 1} and divisor #{r} of #{B} with #{r\ge 2},
+taking #{B_*=B} shows that the joint marginal on
+#{\RR^B\times\RR^{B/r}} is
+#{(x\mapsto(x,\pi_{B\to B/r}(x)))_*\mu_B}, which is supported on
+the closed graph #{\{y=\pi_{B\to B/r}(x)\}} (and the case #{r=1}
+is tautological). Hence each averaging identity holds almost
+surely, and their countable intersection has full measure.}
+
+\p{Conversely, if a probability measure #{P} on
+#{\prod_{B\ge 1}\RR^B} has level-#{B} marginal #{\mu_B} for every
+#{B\ge 1} and satisfies the almost-sure averaging identities, then
+for any nonempty finite #{J=\{B_1,\ldots,B_k\}} with
+#{B_*=\operatorname{lcm}(B_1,\ldots,B_k)}, the coordinates on
+#{J} equal #{(\pi_{B_*\to B}(A^{(B_*)}))_{B\in J}} almost surely
+under #{P}. Thus #{P} has finite-dimensional marginal #{\nu_J} on
+every #{J}, and
+\leanref{MeasureTheory.IsProjectiveLimit.unique} forces #{P=\nu}.}
 }
