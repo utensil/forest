@@ -8,52 +8,78 @@
 \p{Fix #{m>0}, and let #{\nu} be the law of \ref{fdip-00BC}.
 Let #{\delta} be the shorter-arc metric on the
 \vocabk{dyadic index}{fdip-00B6}. The completion of #{D} for
-#{\delta} may be identified with the circle
-#{\mathbb{R}/\mathbb{Z}} of length #{1}. For every order #{0\le\gamma<1/2}, the coordinate
+#{\delta} may be identified with the circle #{\RR / \ZZ} of
+length #{1}. For every order #{0\le\gamma<1/2}, the coordinate
 process of #{\nu} has a version that extends to a random
-function on this completion whose sample paths are Hölder
-continuous of order #{\gamma}.}
+function on this completion whose sample paths are continuous
+and Hölder continuous of order #{\gamma}.}
 
 \proof{
 \p{The position map sends the class of #{j} at level #{k} to
 #{j/2^k} modulo #{1}. It is an isometry of #{\delta} onto the
-dyadic rationals in the circle. The level-#{k} points divide
+dyadic rationals in #{\RR / \ZZ}. The level-#{k} points divide
 the circle into arcs of length #{2^{-k}}, so every point lies
 at distance at most #{2^{-k-1}} from one of them. The dyadic
-rationals are dense. The circle is complete, so it is the
-completion.}
+rationals are dense in the complete space #{\RR / \ZZ}, which
+is therefore the completion.}
 
-\p{Fix #{0\le\gamma<1/2}, and choose an integer #{r\ge 2} large
-enough that #{(r-1)/(2r)>\gamma}. Cover the circle by 4
-closed intervals of length #{1/2}: from #{0} to #{1/2}, from
-#{1/4} to #{3/4}, from #{1/2} to #{1}, and from #{3/4} to
-#{1/4} through #{0}. On each such interval the shorter arc
-between two points equals their distance along the interval.
-Parameterize it by a compact interval #{I}. \ref{fdip-00BD} gives
-#{\mathbb E\lvert f_s-f_t\rvert^{2r}\le C_r\lvert s-t\rvert^r}
-on the dyadic points of #{I}. The Kolmogorov–Chentsov
-criterion, in the standard form that builds a modification
-from a dyadic grid on a compact interval, produces a version
-on those dyadic points which is almost surely Hölder of every
-order less than #{(r-1)/(2r)}, and which extends by uniform
-continuity to #{I}. In particular the paths are almost surely
-Hölder of order #{\gamma} on each of the 4 intervals.}
+\p{Fix #{0\le\gamma<1/2}, choose an integer #{r\ge 2} with
+#{(r-1)/(2r)>\gamma}, and fix #{\gamma'\in(\gamma,(r-1)/(2r))}
+(so #{\gamma'>0} even when #{\gamma=0}). Cover #{\RR / \ZZ} by
+4 closed intervals #{I_1,\ldots,I_4} of length #{1/2}:
+#{[0,1/2]}, #{[1/4,3/4]}, #{[1/2,1]}, and #{[3/4,1/4]} through
+#{0}. On each #{I_k}, shorter-arc distance equals interval
+distance, and \ref{fdip-00BD} gives
+##{\mathbb E\lvert f_s-f_t\rvert^{2r}\le C_r\lvert s-t\rvert^r}
+for all #{s,t\in D\cap I_k}.}
 
-\p{The 4 almost-sure events may be taken on one common full
-set. The index #{D} is countable, so on that set the version
-may be chosen to agree with the original coordinates at every
-point of #{D}. On each
-overlap the two continuous extensions agree on a dense set,
-hence agree everywhere, giving one continuous version on the
-circle. Write #{f'_u} for its value at #{u}: the prime marks
-that modified copy of the coordinate process, not a derivative.
-Any two points at shorter arc at most
-#{1/4} lie together in one interval of the cover, so there is a
-random constant #{H} with
-#{\lvert f'_u-f'_v\rvert\le H\delta(u,v)^\gamma}
-whenever #{\delta(u,v)\le 1/4}. Paths are bounded, say by a
-random #{M}. When #{\delta(u,v)\ge 1/4},
-#{\lvert f'_u-f'_v\rvert\le 2M
-\le 2M(4\delta(u,v))^\gamma}. The two regimes give a Hölder
-bound of order #{\gamma} on the whole circle.}
+\p{By the Kolmogorov–Chentsov theorem on the dyadic grid
+#{D\cap I_k} of the compact interval #{I_k}, there exist a
+modification #{f^{(k)}} of #{f} on #{I_k} and a measurable
+full-measure event #{\Omega_{0,k}} (from uniform #{\gamma'}-Hölder
+bounds on the countable set #{D\cap I_k}) on which #{f^{(k)}} is
+#{\gamma'}-Hölder continuous on #{I_k} and agrees with the
+continuous extension of its restriction to #{D\cap I_k}.}
+
+\p{Define the measurable events
+##{\begin{aligned}
+\Omega_0&:=\bigcap_{k=1}^{4}\Omega_{0,k},\\
+\Omega_1&:=\bigcap_{k=1}^{4}\bigcap_{x\in D\cap I_k}\{f^{(k)}_x=f_x\},\\
+\Omega_*&:=\Omega_0\cap\Omega_1.
+\end{aligned}}
+Because #{D} is countable and each #{f^{(k)}} is a modification
+of #{f} on #{D\cap I_k}, both #{\Omega_0} and #{\Omega_1} have
+probability #{1}, hence #{\mathbb P(\Omega_*)=1}.}
+
+\p{For #{\omega\in\Omega_*}, any two extensions #{f^{(k)}(\omega)}
+and #{f^{(j)}(\omega)} agree with #{f(\omega)} on the dense set
+#{D\cap I_k\cap I_j}, hence agree everywhere on #{I_k\cap I_j}.
+Define #{f'_u(\omega)} for #{u\in\RR / \ZZ} to be this common
+value #{f^{(k)}_u(\omega)} (with #{u\in I_k}) when
+#{\omega\in\Omega_*}, and set #{f'_u(\omega):=0} for all
+#{u\in\RR / \ZZ} when #{\omega\notin\Omega_*}; the prime marks
+this modified copy, not a derivative.}
+
+\p{For each #{u\in\RR / \ZZ}, picking #{k} with #{u\in I_k} and
+dyadic #{x_n\in D\cap I_k} converging to #{u} writes
+##{f'_u(\omega)=\mathbf{1}_{\Omega_*}(\omega)\lim_{n\to\infty}f_{x_n}(\omega),}
+so #{f'_u} is measurable. Moreover #{f'_x(\omega)=f_x(\omega)}
+for all #{\omega\in\Omega_*} and every #{x\in D}, so #{f'} is a
+version of #{f} on #{D}.}
+
+\p{For #{\omega\notin\Omega_*}, the path #{f'(\omega)\equiv 0} is
+continuous and #{\gamma}-Hölder. For #{\omega\in\Omega_*}, each
+restriction to #{I_k} is #{\gamma'}-Hölder with
+#{\gamma'>\gamma\ge 0}, hence continuous (including at
+#{\gamma=0}) and bounded by a finite constant #{M(\omega)}. Any
+#{u,v} with #{\delta(u,v)\le 1/4} lie in one #{I_k}, giving
+##{\lvert f'_u(\omega)-f'_v(\omega)\rvert
+\le H(\omega)\delta(u,v)^{\gamma'}
+\le H(\omega)\delta(u,v)^\gamma.}
+When #{\delta(u,v)\ge 1/4},
+##{\lvert f'_u(\omega)-f'_v(\omega)\rvert
+\le 2M(\omega)
+\le 2M(\omega)\bigl(4\delta(u,v)\bigr)^\gamma.}
+Hence every sample path of #{f'} is continuous and
+#{\gamma}-Hölder continuous on #{\RR / \ZZ}.}
 }
