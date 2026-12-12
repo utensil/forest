@@ -82,39 +82,90 @@ coefficient has degrees among #{4,2,0}; the second has degrees among
 
 \proof{
 \p{Expand the expectation as
-#{1-\lambda a+\lambda^2\mathbb E[V^2\mid x]/2+O(\lambda^3)}.
+##{\mathbb E_\eta\ue^{-\lambda V(v_x)}
+ =1-\lambda a+\frac{\lambda^2}{2}\mathbb E[V^2\mid x]+O(\lambda^3).}
 The identity #{\log(1+u)=u-u^2/2+O(u^3)} gives the displayed
 coefficient #{-b/2}. Square completion in \ref{fdip-000D} identifies
 the normalized conditional Gaussian and the raw scalar #{c_C};
 applying it to each polynomial coefficient proves the fiber identity.
 No convergence or interchange of an infinite series and an integral
 is needed.}
+\p{First verify nested Gaussian elimination and pointwise factorization
+of the conditional kernels. Identify
+#{E=X\mathbin\perp Y\mathbin\perp Z} with #{X\times Y\times Z} by the
+addition isometry, so #{\lambda_{Y\oplus Z}} corresponds to
+#{\lambda_Y\otimes\lambda_Z} (\ref{fdip-002Q}). Let
+#{p_Q(x,y,z)=Z_Q^{-1}w_Q(x,y,z)} be the joint density. By
+\ref{fdip-000D} and \ref{fdip-000E}, eliminating #{Z} yields retained
+precision #{S_{XY}}, fiber scalar #{c_{C_Z}} and marginal density
+##{\begin{aligned}
+p_{XY}(x,y)&=\int_Z p_Q(x,y,z)\,\extd\lambda_Z(z)\\
+ &=Z_{S_{XY}}^{-1}\ue^{-\frac12\langle(x,y),S_{XY}(x,y)\rangle},
+\end{aligned}}
+while eliminating #{Y\oplus Z} directly yields precision #{S_X},
+fiber scalar #{c_{C_{Y\oplus Z}}} and marginal density
+##{\begin{aligned}
+p_X(x)&=\int_{Y\times Z}p_Q(x,y,z)\,\extd(\lambda_Y\otimes\lambda_Z)(y,z)\\
+ &=Z_{S_X}^{-1}\ue^{-\frac12\langle x,S_X x\rangle}.
+\end{aligned}}}
+\p{Eliminating #{Y} from #{S_{XY}} yields precision #{S_X'} and fiber
+scalar #{c_{C_Y'}}. By nonnegative Tonelli (\ref{fdip-002Q}) on #{w_Q},
+for every #{x\in X},
+##{\begin{aligned}
+c_{C_{Y\oplus Z}}\ue^{-\frac12\langle x,S_X x\rangle}
+ &=\int_Y\Bigl(\int_Z w_Q(x,y,z)\,\extd\lambda_Z(z)\Bigr)\,\extd\lambda_Y(y)\\
+ &=c_{C_Z}c_{C_Y'}\ue^{-\frac12\langle x,S_X'x\rangle}.
+\end{aligned}}
+Evaluating at #{x=0} gives #{c_{C_Z}c_{C_Y'}=c_{C_{Y\oplus Z}}}. Dividing
+and taking #{-2\log} gives #{\langle x,S_X x\rangle=\langle x,S_X'x\rangle}
+for all #{x\in X}, so #{S_X'=S_X} by polarization of self-adjoint
+operators.}
+\p{Hence
+##{\int_Y p_{XY}(x,y)\,\extd\lambda_Y(y)=p_X(x).}
+Dividing the everywhere-positive densities (\ref{fdip-003A}) yields
+the pointwise kernel factorization
+##{\begin{aligned}
+k_{Y|X}(y\mid x)\,k_{Z|X,Y}(z\mid x,y)
+ &=\frac{p_{XY}(x,y)}{p_X(x)}\frac{p_Q(x,y,z)}{p_{XY}(x,y)}\\
+ &=\frac{p_Q(x,y,z)}{p_X(x)}=k_{Y\oplus Z|X}(y,z\mid x)
+\end{aligned}}
+for all #{(x,y,z)}. For any polynomial #{P\in\mathcal P(E)} and fixed
+#{x\in X}, translating by the conditional mean (\ref{fdip-002K}) and
+applying polynomial integrability (\ref{fdip-002W}) to the centered
+Gaussian with covariance #{C_{Y\oplus Z}^{-1}} show
+##{\int_{Y\times Z}|P(x,y,z)|\,k_{Y\oplus Z|X}(y,z\mid x)
+   \,\extd(\lambda_Y\otimes\lambda_Z)(y,z)<\infty.}
+Signed Fubini (\ref{fdip-002Q}) therefore gives the pointwise tower
+identity
+##{\mathbb E_{Y|X}\bigl[\mathbb E_{Z|X,Y}[P]\bigr]
+ =\mathbb E_{Y\oplus Z|X}[P].}}
 \p{The first-stage interaction is
-#{F_1=\lambda a_1-\lambda^2b_1/2+O(\lambda^3)}. Hence
+#{F_1=\lambda a_1-\lambda^2b_1/2+O(\lambda^3)}, so
 ##{\ue^{-F_1}=1-\lambda a_1+
  \frac{\lambda^2}{2}(a_1^2+b_1)+O(\lambda^3).}
-Take the #{Y}-given-#{X} expectation and the negative logarithm.
-This yields the stated two-stage formula. Polynomial integrability
-permits signed Fubini for every coefficient, so the tower identities
-for these Gaussian kernels give
+Take the #{Y}-given-#{X} expectation and the negative logarithm to
+obtain the stated two-stage formula. The pointwise tower identity gives
 ##{\begin{aligned}
 &\mathbb E[a_1\mid x]=\mathbb E[V\mid x],\\
 &\mathbb E[b_1\mid x]+\operatorname{Var}(a_1\mid x)\\
 &\qquad=\mathbb E[V^2\mid x]-\mathbb E[V\mid x]^2.
 \end{aligned}}
-These identities also follow directly by expanding #{b_1} and
-cancelling #{\mathbb E[a_1^2\mid x]}. They prove composition
+Applying this tower identity to #{V} gives the first equation, and
+applying it to #{V^2} after expanding #{b_1} and cancelling
+#{\mathbb E[a_1^2\mid x]} gives the second. Together with #{S_X'=S_X}
+and #{c_{C_Z}c_{C_Y'}=c_{C_{Y\oplus Z}}}, they prove composition
 through the stated order without discarding any generated term.}
 \p{The mean of #{v_x} is linear in #{x}, and its centered noise is
 independent of #{x}. Expanding the four-linear tensor and pairing
 centered Gaussian factors by Wick's theorem leaves degrees #{4,2,0}
-in #{a}. In #{\mathbb E[V^2\mid x]-\mathbb E[V\mid x]^2}, pairings
+in #{a}.}
+\p{In #{b(x)}, pairings
 with no contraction between the two copies of #{V} cancel. Every
-remaining pairing uses at least two noise factors. The 8 original
-factors therefore leave at most 6 mean factors. An even number of
-noise factors is paired, giving only degrees #{6,4,2,0}. The
-homogeneous components are symmetric tensors on #{X} by polarization;
-they need not be diagonal in a chosen coordinate basis.}
+remaining pairing uses at least two noise factors, so the 8 original
+factors leave at most 6 mean factors. An even number of noise factors
+is paired, giving only degrees #{6,4,2,0}. The homogeneous components
+are symmetric tensors on #{X} by polarization; they need not be
+diagonal in a chosen coordinate basis.}
 }
 
 \p{Suppose a second such model is related by a linear isometric isomorphism
