@@ -5,51 +5,60 @@
 \title{A law on coherent residue sequences}
 \date{2026-11-06}
 
-\p{Fix an integer #{p\ge 2} and real numbers #{\lambda>0} and
-#{m>0}. Let #{Q_k}, #{\nu_k}, #{T_k} and #{M_k} be the
-precision, law, rescaled class mean and coordinate formula of
-the \vocabk{fixed-ratio precision}{fdip-00BY}. There is a
-unique probability measure on the sequences
-#{(x_k)_{k\ge 0}} satisfying #{x_{k-1}=T_kx_k} for every
-#{k\ge 1}, such that #{x_k} has law #{\nu_k}.}
+\p{Fix an integer #{p\ge 2} and real numbers #{\lambda>0}, #{m>0}.
+Let #{X_k}, #{Q_k}, #{\nu_k}, #{T_k} and #{M_k} be the residue ring,
+precision, law, rescaled class mean and coordinate formula of the
+\vocabk{fixed-ratio precision}{fdip-00BY}. Equip
+#{\prod_{k\ge 0}\RR^{X_k}} with the product topology, and give
+##{\mathcal{X}=\{(x_k)_{k\ge 0}\in\prod_{k\ge 0}\RR^{X_k}:x_{k-1}=T_kx_k\text{ for all }k\ge 1\}}
+its subspace Borel sigma-algebra. There is a unique probability
+measure on #{\mathcal{X}} with #{k}-th marginal #{\nu_k} for
+every #{k\ge 0}.}
 
-\p{For every such sequence, every #{k\ge 1} and every residue
-#{r} modulo #{p^{k-1}},
+\p{For every sequence in #{\mathcal{X}}, every #{k\ge 1}, and every
+residue #{r} modulo #{p^{k-1}},
 ##{\sum_{t=0}^{p-1}M_k(r+tp^{k-1})=M_{k-1}(r).}
-When #{p} is prime, #{M_k(r)} is the ball assignment of the
-ball of #{p}-adic integers congruent to #{r} modulo #{p^k},
-and the displayed sum is finite additivity for the #{p}
-finer balls inside a coarser ball. In that case, if a real
-function on the #{p}-adic integers is constant on residue
-classes modulo #{p^k} for some #{k}, the sum
-#{\sum_r f(r)M_k(r)} is independent of #{k} and linear in
-#{f}.}
+For prime #{p}, #{M_k(r)} is the ball assignment of the #{p}-adic
+ball congruent to #{r} modulo #{p^k}, and this sum gives finite
+additivity across its #{p} subballs. Hence if #{f} on the #{p}-adic
+integers is constant modulo #{p^k}, then #{\sum_r f(r)M_k(r)} is
+independent of #{k} and linear in #{f}.}
 
 \proof{
-\p{Each coordinate space is a finite product of copies of the
-Borel line, so it is second-countable and completely
-pseudo-metrizable, and each #{\nu_k} is a probability
-measure. For #{\ell<k} the map from depth #{k} to depth
-#{\ell} applies #{T_k}, then #{T_{k-1}}, and so on through
-#{T_{\ell+1}}. \ref{fdip-00C2} makes each
-consecutive pushforward consistent, so the compositions are
-consistent. A finite set of coordinates, taken at several
-depths, is a function of the coordinates at the finest depth
-in the set.}
-\p{Mathlib revision \code{727d8bbe6044} supplies the extension
-for that class of spaces.
-\leanref{MeasureTheory.isProjectiveLimit_projectiveLimit}
-constructs a projective limit,
-\leanref{MeasureTheory.isProbabilityMeasure_projectiveLimit}
-makes it a probability measure, and
-\leanref{MeasureTheory.IsProjectiveLimit.unique} gives
-uniqueness among finite measures with those projections.
-The declarations take the finite-dimensional laws as data.
-The Gaussian laws and their covariances are the content of
-the [fixed-ratio precision](fdip-00BY) together with
-\ref{fdip-000B} and \ref{fdip-00C2}. The projections are
-probability measures, so a finite measure with those
-projections is a probability measure.}
+\p{Each #{\RR^{X_k}} is finite-dimensional Euclidean, hence
+second-countable and completely pseudo-metrizable, with Borel
+probability #{\nu_k}. For #{0\le j\le k}, let
+#{T_{j,k}:\RR^{X_k}\to\RR^{X_j}} be the composite
+#{T_{j+1}\circ\cdots\circ T_k} (with #{T_{k,k}=\bbI}); by
+\ref{fdip-00C2} and induction, #{(T_{j,k})_*\nu_k=\nu_j}.}
+\p{For nonempty finite #{J\subset\ZZ_{\ge 0}}, set #{k=\max J} and
+let #{\mu_J} be the pushforward of #{\nu_k} by
+#{x\mapsto(T_{j,k}x)_{j\in J}}; for #{J=\emptyset}, let
+#{\mu_\emptyset} be the Dirac probability on the one-point product.
+For #{J'\supset J} with #{k'=\max J'},
+#{T_{j,k}\circ T_{k,k'}=T_{j,k'}} and
+#{(T_{k,k'})_*\nu_{k'}=\nu_k}, so #{(\mu_J)} is projective.}
+\p{In Mathlib revision \code{727d8bbe6044},
+\leanref{MeasureTheory.isProjectiveLimit_projectiveLimit},
+\leanref{MeasureTheory.isProbabilityMeasure_projectiveLimit}, and
+\leanref{MeasureTheory.IsProjectiveLimit.unique} yield a unique
+Borel probability #{\mu} on #{\prod_{k\ge 0}\RR^{X_k}} with
+marginals #{\mu_J} (using the Gaussian laws of the
+[fixed-ratio precision](fdip-00BY) with \ref{fdip-000B} and
+\ref{fdip-00C2}).}
+\p{Each #{T_k} is continuous, so #{\{x_{k-1}=T_kx_k\}} is closed
+and has probability #{1} under
+#{\mu_{\{k-1,k\}}=(x\mapsto(T_kx,x))_*\nu_k}. Countable
+intersection makes #{\mathcal{X}} closed with #{\mu(\mathcal{X})=1},
+so restricting #{\mu} gives a Borel probability on #{\mathcal{X}}
+with #{k}-th marginal #{\nu_k}.}
+\p{Conversely, on #{\mathcal{X}} every finite tuple
+#{(x_j)_{j\in J}} equals #{(T_{j,\max J}x_{\max J})_{j\in J}}, so
+any Borel probability on #{\mathcal{X}} with marginals #{\nu_k}
+pushes forward to #{\prod_{k\ge 0}\RR^{X_k}} with finite marginals
+#{\mu_J}. Cylinder sets generate the Borel sigma-algebra of the
+second-countable product and its closed subspace #{\mathcal{X}},
+giving uniqueness.}
 \p{Set #{\alpha=\sqrt{\frac{\lambda}{p}}}. The definition of
 #{T_k} gives
 ##{(T_kx)(r)=\alpha\sum_{t=0}^{p-1}x(r+tp^{k-1}),}
