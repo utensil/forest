@@ -5,66 +5,71 @@
 \title{Inverse limit of the residue rings}
 \date{2026-11-07}
 
-\p{Fix an integer #{p\ge 2}. Let #{X_k} be the ring of
-residues modulo #{p^k}, and let
-#{\pi_k:X_k\to X_{k-1}} be reduction modulo #{p^{k-1}}. The
-inverse limit #{X} is the set of coherent sequences
-#{(r_k)_{k\ge 0}} with #{\pi_k(r_k)=r_{k-1}}. Each #{X_k} is
-finite and discrete. The product of the #{X_k} is compact,
-and #{X} is closed in that product, hence compact. For
-#{a\neq b} in #{X}, let #{v(a,b)} be the largest integer such
-that #{a} and #{b} agree modulo #{p^{v(a,b)}}. Set
-#{\delta(a,a)=0} and #{\delta(a,b)=p^{-v(a,b)}}. Then
-#{\delta} is an ultrametric, it induces the inverse-limit
-topology, and #{(X,\delta)} is complete.}
+\p{Fix an integer #{p\ge 2}, let #{X_k} be the ring of residues
+modulo #{p^k}, and let #{\pi_k:X_k\to X_{k-1}} be reduction modulo
+#{p^{k-1}}. The inverse limit #{X} consists of coherent sequences
+#{(r_k)_{k\ge 0}} with #{\pi_k(r_k)=r_{k-1}}. Each #{X_k} is finite
+and discrete, so #{\prod_{k\ge 0}X_k} is compact and #{X} is a closed,
+compact subspace.}
 
-\p{Let #{\eta_k} be the uniform probability on #{X_k}. There
-is a unique probability measure #{\eta} on the Borel sets of
-#{X} whose image under the coordinate map #{X\to X_k} is
-#{\eta_k}. A cylinder of depth #{k} then has measure
-#{p^{-k}}. When #{p} is prime, #{X} is the ring of #{p}-adic
-integers named by the
+\p{For #{a\neq b} in #{X}, let #{v(a,b)} be the largest integer with
+#{a\equiv b\pmod{p^{v(a,b)}}}; set #{\delta(a,a)=0} and
+#{\delta(a,b)=p^{-v(a,b)}}. Then #{\delta} is an ultrametric
+inducing the inverse-limit topology, and #{(X,\delta)} is complete.
+Let #{\eta_k} be the uniform probability on #{X_k}. There is a
+unique Borel probability #{\eta} on #{X} whose projection to #{X_k}
+is #{\eta_k}; each depth-#{k} cylinder has measure #{p^{-k}}. For
+prime #{p}, #{X} is the ring of #{p}-adic integers of the
 \vocabk{fixed-ratio precision}{fdip-00BY}.}
 
 \proof{
-\p{A sequence lies in #{X} when each consecutive pair satisfies
-the closed condition #{\pi_k(r_k)=r_{k-1}}. Thus #{X} is a
-closed subset of a compact product, so #{X} is compact. The
-basic open sets of the product specify finitely many
-coordinates. Agreement through the finest of those depths is
-a cylinder, and every cylinder arises in this way. The
-cylinder sets form a base for the subspace topology.}
+\p{Each constraint #{\pi_k(r_k)=r_{k-1}} is closed, so #{X} is
+closed in the compact product #{\prod_{k\ge 0}X_k}, hence compact.
+Basic open sets of the product fix finitely many coordinates;
+agreement through their maximum depth defines a cylinder, so
+cylinders form a base for the subspace topology.}
 
-\p{If #{a}, #{b} and #{c} are points of #{X}, then
-#{v(a,c)\ge\min(v(a,b),v(b,c))}, because congruence modulo a
-fixed power of #{p} is an equivalence relation. The function
-#{p^{-v}} reverses this inequality, so
-#{\delta(a,c)\le\max(\delta(a,b),\delta(b,c))}. Since
-#{\delta(a,b)=p^{-v(a,b)}}, the inequality
-#{\delta(a,b)<p^{-n}} holds exactly when #{v(a,b)\ge n+1}.
-The open ball of radius #{p^{-n}} about #{a} is therefore
-the cylinder of depth #{n+1}. For #{n\ge 1} the cylinder of
-depth #{n} is the open ball of radius #{p^{-(n-1)}}. Those
-balls are a neighborhood base, so #{\delta} induces the
-inverse-limit topology. A compact metrizable space is complete: a Cauchy
-sequence has a convergent subsequence by compactness, and a
-Cauchy sequence with a convergent subsequence converges to
-the same point.}
+\p{Congruence modulo #{p^n} is an equivalence relation, so
+#{v(a,c)\ge\min(v(a,b),v(b,c))} and hence
+##{\delta(a,c)\le\max(\delta(a,b),\delta(b,c)).}
+Since #{\delta(a,b)<p^{-n}} holds exactly when #{v(a,b)\ge n+1},
+the open ball of radius #{p^{-n}} about #{a} is the depth-#{(n+1)}
+cylinder (and for #{n\ge 1}, the depth-#{n} cylinder has radius
+#{p^{-(n-1)}}). Thus #{\delta} induces the inverse-limit topology;
+compact metrizability gives completeness.}
 
-\p{Each #{X_k} is finite, hence second-countable and completely
-pseudo-metrizable. Every residue modulo #{p^{k-1}} has #{p}
-representatives modulo #{p^k}, so #{\pi_k} pushes #{\eta_k}
-forward to #{\eta_{k-1}}. Mathlib revision
-\code{727d8bbe6044} supplies the projective extension used in
-\ref{fdip-00C3}.
-\leanref{MeasureTheory.isProjectiveLimit_projectiveLimit}
-constructs a projective limit,
-\leanref{MeasureTheory.isProbabilityMeasure_projectiveLimit}
-makes it a probability measure, and
-\leanref{MeasureTheory.IsProjectiveLimit.unique} gives
-uniqueness among finite measures with those coordinate laws.
-A depth-#{k} cylinder is the preimage of one residue, so its
-measure equals #{p^{-k}}. The identification of the inverse
-limit with the #{p}-adic integers, for prime #{p}, is the
-sentence in the [fixed-ratio precision](fdip-00BY).}
+\p{Each #{X_k} is finite and discrete, hence second-countable and
+completely pseudo-metrizable. Each residue modulo #{p^{k-1}} has
+#{p} lifts modulo #{p^k}, so #{(\pi_k)_*\eta_k=\eta_{k-1}}. For
+#{0\le j\le k}, the composite reduction #{\pi_{j,k}:X_k\to X_j}
+(with #{\pi_{k,k}=\bbI}) satisfies #{(\pi_{j,k})_*\eta_k=\eta_j}.}
+
+\p{For nonempty finite #{J\subset\ZZ_{\ge 0}}, set #{k=\max J} and
+let #{\mu_J} on #{\prod_{j\in J}X_j} be the pushforward of #{\eta_k}
+by #{r\mapsto(\pi_{j,k}(r))_{j\in J}}; for #{J=\emptyset}, let
+#{\mu_\emptyset} be the Dirac probability on the one-point product.
+Composite reduction consistency makes #{(\mu_J)} projective.}
+
+\p{By the Mathlib revision \code{727d8bbe6044} results cited in
+\ref{fdip-00C3}
+(\leanref{MeasureTheory.isProjectiveLimit_projectiveLimit},
+\leanref{MeasureTheory.isProbabilityMeasure_projectiveLimit},
+\leanref{MeasureTheory.IsProjectiveLimit.unique}), a unique Borel
+probability #{\tilde{\eta}} on #{\prod_{k\ge 0}X_k} has marginals
+#{\mu_J}. Each closed event #{\{r_{k-1}=\pi_k(r_k)\}} has
+probability #{1} under #{\mu_{\{k-1,k\}}}, so their intersection
+#{X} is closed with #{\tilde{\eta}(X)=1}; restriction yields a
+Borel probability #{\eta} on #{X} with marginals #{\eta_k}.}
+
+\p{Conversely, on #{X} every tuple #{(r_j)_{j\in J}} is determined
+by #{r_{\max J}} via #{\pi_{j,\max J}}, so any Borel probability on
+#{X} with marginals #{\eta_k} induces the same finite marginals
+#{\mu_J} on #{\prod_{k\ge 0}X_k}. Cylinder sets generate the Borel
+sigma-algebra of the second-countable product and its closed
+subspace #{X}, giving uniqueness.}
+
+\p{A depth-#{k} cylinder is the preimage of one residue in #{X_k},
+so its #{\eta}-measure is #{p^{-k}}. For prime #{p}, identifying
+#{X} with the #{p}-adic integers is the remark in the
+[fixed-ratio precision](fdip-00BY).}
 }
