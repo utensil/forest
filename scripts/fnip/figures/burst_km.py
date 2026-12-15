@@ -132,7 +132,7 @@ def main():
     n_pts = coords((x_of(t), y_n(nM)) for t, _, nM in window)
     lines = [
         r"\begin{tikzpicture}[line cap=round,font=\small]",
-        r"  \useasboundingbox (-0.85,-0.55) rectangle (6.45,6.45);",
+        r"  \useasboundingbox (-0.85,-0.55) rectangle (6.45,6.70);",
         r"\begin{scope}[yshift=3.55cm]",
         r"  \draw[->] (0,0) -- (6.05,0) node[right] {$t$};",
         r"  \draw[->] (0,0) -- (0,2.55) node[above] {$V$};",
