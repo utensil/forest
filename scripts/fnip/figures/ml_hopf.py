@@ -45,6 +45,11 @@ then reversed so the sample order is forward time, reduced to 80 samples
 and closed. Stderr reports the stability signs and no prose decimal.
 
 The prose does not print the decimals this script reports.
+--fig critical (fnip-0167): the voltage nullcline at I_app = 100,
+split at the two zeros of d(V-dot)/dV. Solid branches are the
+outer ones. The dashed branch is the middle one. Horizontal
+arrows lie on n = 0.3 and n = 0.5, both chosen for the drawing.
+Stderr reports only the qualitative signs.
 """
 import math
 import re
@@ -190,6 +195,116 @@ def nullcline_lists():
         null_curve(100, "n"),
         periodic(),
         [(xm(v), ym(n)) for v, n in trans],
+    ]
+
+
+def fv_along(v, current=100.0):
+    n = n_of_v(v, current)
+    h = 1e-4
+    return (field(v + h, n, current)[0] - field(v - h, n, current)[0]) / (2 * h)
+
+
+def critical_knees(current=100.0):
+    knees = []
+    v = -70.0
+    prev_s = fv_along(v, current)
+    while v < 45.0:
+        v2 = v + 0.1
+        s = fv_along(v2, current)
+        if prev_s * s < 0:
+            a, b = v, v2
+            for _ in range(80):
+                m = 0.5 * (a + b)
+                if fv_along(a, current) * fv_along(m, current) <= 0:
+                    b = m
+                else:
+                    a = m
+            knees.append(0.5 * (a + b))
+        v, prev_s = v2, s
+    return knees
+
+
+def critical_branch(v0, v1, current=100.0):
+    pts = []
+    v = v0
+    while v <= v1 + 1e-9:
+        y = n_of_v(v, current)
+        if NLO <= y <= NHI:
+            pts.append((xm(v), ym(y)))
+        v += 1.0
+    y1 = n_of_v(v1, current)
+    if NLO <= y1 <= NHI:
+        end = (xm(v1), ym(y1))
+        if not pts or abs(pts[-1][0] - end[0]) > 1e-9 or abs(pts[-1][1] - end[1]) > 1e-9:
+            pts.append(end)
+    return pts
+
+
+def critical_hits(nstar, current=100.0):
+    hits = []
+    v = VLO
+    prev = n_of_v(v, current) - nstar
+    while v < VHI - 1e-9:
+        v2 = min(VHI, v + 0.25)
+        cur = n_of_v(v2, current) - nstar
+        if prev == 0 or prev * cur < 0:
+            a, b = v, v2
+            for _ in range(60):
+                m = 0.5 * (a + b)
+                if (n_of_v(a, current) - nstar) * (n_of_v(m, current) - nstar) <= 0:
+                    b = m
+                else:
+                    a = m
+            hits.append(0.5 * (a + b))
+        v, prev = v2, cur
+    return hits
+
+
+def critical_arrows(nstar, current=100.0):
+    out = []
+    for z in critical_hits(nstar, current):
+        for side in (-1, 1):
+            flow = field(z + side, nstar, current)[0]
+            if flow > 0:
+                a, b = (z - 8.0, z - 2.0) if side < 0 else (z + 2.0, z + 8.0)
+            else:
+                a, b = (z - 2.0, z - 8.0) if side < 0 else (z + 8.0, z + 2.0)
+            if min(a, b) < VLO or max(a, b) > VHI:
+                raise SystemExit("critical arrow leaves the window")
+            out.append([(xm(a), ym(nstar)), (xm(b), ym(nstar))])
+    return out
+
+
+def critical_lists():
+    current = 100.0
+    knees = critical_knees(current)
+    if len(knees) != 2:
+        raise SystemExit("critical manifold does not have two folds")
+    left, right = knees
+    for z in knees:
+        n = n_of_v(z, current)
+        fvv = (fv_along(z + 1e-3, current) - fv_along(z - 1e-3, current)) / 2e-3
+        fn = (field(z, n + 1e-4, current)[0] - field(z, n - 1e-4, current)[0]) / 2e-4
+        g = (ninf(z) - n) / tau(z)
+        if abs(fvv) < 1e-4 or abs(fn) < 1e-4 or abs(g) < 1e-4:
+            raise SystemExit("fold nondegeneracy failed")
+    mid = 0.5 * (left + right)
+    if not (
+        fv_along(left - 10.0, current) < 0
+        and fv_along(mid, current) > 0
+        and fv_along(right + 10.0, current) < 0
+    ):
+        raise SystemExit("branch stability is not outer attracting")
+    if len(critical_hits(0.3, current)) != 3 or len(critical_hits(0.5, current)) != 1:
+        raise SystemExit("fiber intersection count changed")
+    print("author-check two generic folds", file=sys.stderr)
+    print("author-check outer attracting, middle repelling", file=sys.stderr)
+    return [
+        critical_branch(VLO, left, current),
+        critical_branch(left, right, current),
+        critical_branch(right, VHI, current),
+        *critical_arrows(0.3, current),
+        *critical_arrows(0.5, current),
     ]
 
 
@@ -454,6 +569,7 @@ FIGS = {
     "cycle": ("fnip-0056.tree", cycle_lists),
     "equilibrium": ("fnip-0084.tree", equilibrium_lists),
     "bistable": ("fnip-0102.tree", bistable_lists),
+    "critical": ("fnip-0167.tree", critical_lists),
 }
 
 
