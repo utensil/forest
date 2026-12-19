@@ -1,0 +1,74 @@
+\import{fdip-macros}
+\meta{agent-authored}{true}
+\tag{fdip}
+\taxon{Example}
+\title{Kirchhoff Schur match on #{C_{2M}\to C_M} versus Haar and 2D NNN couplings}
+\date{2026-12-19}
+
+\p{Decimate the weighted cycle #{C_{2M}} (#{M\ge 2}, positive edge
+weights #{w_0,\dots,w_{2M-1}}) onto its even vertices #{E} by
+eliminating odd vertices #{O}. Because #{Q_{OO}} is strictly diagonal,
+\em{zero next-nearest-neighbor (NNN) couplings arise} at either #{m=0}
+or #{m>0}. Let #{j_h:=\lbrack\bbI_E,\,-Q_{OO}^{-1}Q_{OE}\rbrack^T} be
+the harmonic voltage-divider extension, and let #{r^*} restrict to
+#{E}.}
+
+\ul{
+\li{\strong{Massless match (#{m=0}).} Exactly,
+#{r^*\extdag_{w'}\extd' j_h=Q_{\mathrm{eff}}=Q_{w_{\mathrm{eff}}}}
+with Kirchhoff series weight
+#{w_{\mathrm{eff},j}=(w_{2j}^{-1}+w_{2j+1}^{-1})^{-1}}
+(\ref{fdip-01OD}). On #{C_6\to C_3} with #{w=(2,3,5,7,11,13)},
+#{Q_{\mathrm{eff}}(0,1)=-6 / 5}. By contrast, symmetric Galerkin
+blocking #{j_\ell^T\extdag_{w'}\extd' j_\ell} (with linear
+interpolation #{(j_\ell u)_{2j}=u_j},
+#{(j_\ell u)_{2j+1}=(u_j+u_{j+1}) / 2}) gives
+#{-(w_{2j}+w_{2j+1}) / 4} (matching iff #{w_{2j}=w_{2j+1}}), and
+one-sided #{r^*\extdag_{w'}\extd' j_\ell} is asymmetric
+(#{-w_0 / 2} at #{(0,1)}).}
+\li{\strong{Massive screening (#{m>0}).} Writing
+#{Q':=\extdag_{w'}\extd'+m^2\bbI}, one has #{r^* Q' j_h=Q_{\mathrm{eff}}}
+with off-diagonal weight
+#{-w_{2j}w_{2j+1} / (w_{2j}+w_{2j+1}+m^2)} and shifted site mass; on
+#{C_6\to C_3} at #{m^2=1}, #{Q_{\mathrm{eff}}(0,1)=-1}.}
+\li{\strong{Where NNN couplings appear.} Under 1D Haar box blocking on
+#{C_8\to C_4} (#{w\equiv 1}, #{s_j=\tfrac{1}{2}(\phi_{2j}+\phi_{2j+1})},
+#{\phi_{2j}=s_j+d_j}, #{\phi_{2j+1}=s_j-d_j}), eliminating #{d} yields
+row #{0} of #{Q_{\mathrm{eff}}} equal to #{(5 / 3,\,-1,\,1 / 3,\,-1)}
+(NNN entry #{+1 / 3}). On the 2D checkerboard #{C_4\times C_4}
+(#{w\equiv 1}, keeping #{x+y} even), eliminating odd sites gives
+diagonal NNN entry #{-1 / 2} at #{(1,1)} and entry #{-1 / 2} at
+#{(2,0)} (two length-#{2} paths, one wrap-around, each contributing
+#{-1 / 4}).}
+}
+
+\tikzfigs{0.92}{\begin{tikzpicture}[
+  x=1cm, y=1cm,
+  v/.style={circle, draw, fill=white, minimum size=4.6mm, inner sep=0.5pt, font=\scriptsize},
+  vo/.style={circle, draw=black!55, fill=black!10, minimum size=4.2mm, inner sep=0.5pt, font=\scriptsize},
+  every node/.style={font=\scriptsize, inner sep=1.5pt}
+]
+% Left: 1D C_4 -> C_2 Kirchhoff series
+\node[font=\footnotesize\bfseries] at (2.0,2.85) {1D $C_4 \to C_2$ (no NNN)};
+\node[v] (e0) at (0.6,1.2) {$0$};
+\node[vo] (o1) at (2.0,2.05) {$1$};
+\node[v] (e2) at (3.4,1.2) {$2$};
+\node[vo] (o3) at (2.0,0.35) {$3$};
+\draw[black!65] (e0) -- node[above left] {$w_0$} (o1) -- node[above right] {$w_1$} (e2);
+\draw[black!65] (e2) -- node[below right] {$w_2$} (o3) -- node[below left] {$w_3$} (e0);
+\draw[blue!70!black, line width=0.95pt, bend left=16] (e0) to node[above=1pt, fill=white, inner sep=1pt] {$w_{\mathrm{eff}}$} (e2);
+\node[align=center] at (2.0,-0.25) {upper arc: $(w_0^{-1}+w_1^{-1})^{-1}$};
+
+% Separator
+\draw[dashed, black!35] (4.65,-0.35) -- (4.65,3.0);
+
+% Right: 2D checkerboard NNN
+\node[font=\footnotesize\bfseries] at (7.1,2.85) {2D checkerboard (NNN)};
+\node[v] (c00) at (5.9,0.5) {$00$};
+\node[vo] (c10) at (7.9,0.5) {$10$};
+\node[vo] (c01) at (5.9,2.1) {$01$};
+\node[v] (c11) at (7.9,2.1) {$11$};
+\draw[black!60] (c00) -- (c10) -- (c11) -- (c01) -- (c00);
+\draw[dashed, red!70!black, line width=0.95pt] (c00) -- node[midway, fill=white, inner sep=1.5pt, text=red!70!black] {$-\tfrac{1}{2}$} (c11);
+\node[align=center] at (7.1,-0.25) {two paths induce diagonal NNN};
+\end{tikzpicture}}

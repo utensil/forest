@@ -1,0 +1,89 @@
+\import{fdip-macros}
+\meta{agent-authored}{true}
+\tag{fdip}
+\taxon{Theorem}
+\title{Abelian towers and Jordan's universal non-Abelian freezing floor}
+\date{2026-12-19}
+
+\p{Adopt the vector [Wilson freezing threshold](fdip-01I5)
+##{\Delta_0(G,\rho):=\min_{g\in G\setminus\ker\rho}\bigl(n-\trace\rho(g)\bigr)}
+for #{\rho:K\to\mathrm{SO}(n)} (on #{U(1)\cong\mathrm{SO}(2)}, this is
+twice the fundamental unitary threshold of \ref{fdip-01JG}; on
+#{\mathrm{SU}(2)}, #{\rho} is the adjoint #{\mathrm{SO}(3)} action
+rather than the spin-#{1/2} representation of \ref{fdip-01JG}). Let
+#{d_\pi(G,K)} be the [Peter–Weyl quadrature degree](fdip-01I5)
+with respect to a faithful unitary representation #{\pi:K\hookrightarrow U(n)},
+and define the band-limited quadrature error
+##{\varepsilon_m(G,K):=\sup_{\substack{f\in\mathcal A_\pi^{\le m}(K)\\ \|f\|_\infty\le 1}}
+\left|\frac{1}{|G|}\sum_{h\in G}f(h)-\int_K f(g)\,\extd\mu_K(g)\right|.}}
+
+\ol{
+\li{\strong{Abelian congruence tower #{C_{p^k}\subset U(1)}.} For every
+prime #{p} and #{k\ge 1}, #{d_\pi(C_{p^k},U(1))=p^k-1} and
+##{\Delta_0(C_{p^k},\mathrm{SO}(2))=2\bigl(1-\cos(2\pi / p^k)\bigr)=\Theta(p^{-2k}).}
+By \ref{fdip-01I8} Item 2 (with #{d_S=1}, Stirling bound), strong-coupling
+averages converge whenever #{\beta_k\ll p^k / (\ue^2\|S\|_\infty)},
+and Wilson freezing (#{\beta_k\Delta_0\gtrsim 1}) is avoided throughout
+#{\beta_k\ll p^{2k}}.}
+\li{\strong{Universal Jordan freezing floor.} Let #{K} be \em{any}
+compact connected non-Abelian Lie group (such as #{\mathrm{SU}(2)},
+#{\mathrm{SU}(3)}, or #{\mathrm{Spin}(5)}). Then there exist finite
+constants #{D(K)\in\ZZ_{\ge 0}} and #{\varepsilon_0(K)>0} such that
+every finite subgroup #{G\subset K} obeys
+##{d_\pi(G,K)\le D(K)\qquad\text{and}\qquad \varepsilon_{D(K)}(G,K)\ge\varepsilon_0(K)>0.}
+In particular, #{\sup_{G\text{ finite}\subset K} d_\pi(G,K)<\infty}
+and no sequence of finite subgroups of #{K} yields asymptotically exact
+Haar quadrature. For #{\mathrm{SU}(2)} (#{\pi=V_{1/2}}), the sharp
+maximum is #{\sup d_\pi=11}, attained by the binary icosahedral group
+#{2I} with
+##{\Delta_0(2I,\mathrm{SO}(3))=\frac{5-\sqrt 5}{2}\approx 1.3820.}}
+\li{\strong{Contrast with #{p}-adic groups.} The congruence quotients
+#{\mathrm{SL}_2(\ZZ / p^k\ZZ)} do not embed in compact real
+#{\mathrm{SU}(2)} for large #{p^k} (by the ADE classification, or by
+Jordan's theorem since minimal Abelian-subgroup index grows without
+bound); their inverse limit is the compact profinite #{p}-adic group
+#{\mathrm{SL}_2(\ZZ_p)} rather than #{\mathrm{SU}(2)}.}
+}
+
+\proof{
+\p{Item 1 follows from #{\sum_{z\in C_{p^k}}z^r=0} for
+#{1\le|r|\le p^k-1} (\ref{fdip-01JG} Item 1), minimizing
+#{2(1-\cos\theta)} at #{\theta=2\pi / p^k}, and applying
+##{(M+1)!\ge\bigl((M+1) / \ue\bigr)^{M+1}}
+in \ref{fdip-01I8} Item 2 with #{M=p^k-1}.}
+
+\p{For Item 2, faithfully embed #{K\subset U(n)} and fix one maximal
+torus #{T_0\subset K}. By Jordan's theorem, every finite subgroup
+#{G\subset K} contains a normal Abelian subgroup #{A\trianglelefteq G}
+of index at most #{J(n)}. Choose a maximal torus #{T_U\subset U(n)}
+containing #{A} (by simultaneous unitary diagonalization).}
+
+\p{Because #{K} is real algebraic inside #{U(n)}, Milnor–Thom bounds
+give #{|\pi_0(T_U\cap K)|\le C(K)<\infty} independent of #{T_U}. Its
+identity component lies in a maximal torus #{T_G\subset K}; since #{K}
+is connected, conjugating #{G} inside #{K} moves #{T_G} onto #{T_0},
+leaving
+##{A_0:=A\cap(T_U\cap K)^0\subseteq T_0}
+of index at most #{M:=J(n)C(K)}, so #{G\subseteq\bigcup_{j=1}^M h_j T_0}.}
+
+\p{Fix a regular element #{X\in\operatorname{Lie}(T_0)} (whose
+centralizer in connected #{K} is #{T_0}) and set
+##{P_h(g):=\prod_{j=1}^M\bigl\|\operatorname{Ad}(g)X-\operatorname{Ad}(h_j)X\bigr\|_{\mathrm{HS}}^2
+\in\mathcal A_\pi^{\le 4M}(K).}
+Each factor vanishes iff #{g\in h_j T_0}, so #{P_h|_G\equiv 0} while
+#{P_h>0} on the open dense complement
+#{K\setminus\bigcup_{j=1}^M h_j T_0} (since #{K} is connected and
+non-Abelian, #{\dim T_0<\dim K}).}
+
+\p{Hence #{\int_K P_h\,\extd\mu_K>0} for every
+#{h=(h_1,\dots,h_M)\in K^M}. Setting #{D(K):=4M}, compactness of
+#{K^M} forces
+##{\varepsilon_0(K):=\min_{h\in K^M}\frac{\int_K P_h\,\extd\mu_K}{\|P_h\|_\infty}>0,}
+proving both uniform bounds (unchanged under conjugation in #{K}). For
+#{\mathrm{SU}(2)}, every finite subgroup is cyclic #{C_n}, binary
+dihedral #{Q_{4n}}, or one of #{2T,2O,2I}; the least invariant spin
+#{j_0>0} gives #{d_\pi=2j_0-1\le 11} (attained at #{j_0=6} for #{2I},
+minimal #{\mathrm{SO}(3)} angle #{2\pi / 5}). Item 3 follows from the
+ADE classification (or directly from Jordan's theorem, as minimal
+Abelian-subgroup index in #{\mathrm{SL}_2(\ZZ / p^k\ZZ)} is unbounded).}
+}
