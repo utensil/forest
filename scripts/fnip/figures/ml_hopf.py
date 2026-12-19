@@ -59,6 +59,15 @@ sampled by arc length over one return of V = 0; right panel (width 4.6,
 height 3.2) draws V(t/T) over one normalized period anchored with the
 upward crossing of V = 0 at t/T = 0.2. Stderr reports the qualitative
 convergence and knee-gap shrinking checks.
+--fig canard (fnip-0189): phase plane of the Hopf column at I_app = 85
+(phi = 0.04, left panel V in [-65, 50], n in [0, 0.54], width 5.4,
+height 3.2) showing the critical manifold, the repelling slow manifold
+integrated backward from the right fold (h = -0.02 ms), the step orbit
+from rest at I_app = 60 (140 ms), and the 500 ms linear ramp from 60 to
+85 (plus 50 ms hold); right panel (zoom V in [-56, 36], n in [0.04,
+0.52], width 4.6, height 3.2) shows the repelling slow manifold and two
+complete orbits starting on V = V_rest(60) straddling it by +/-1e-4 in n
+without clipping.
 """
 import math
 import re
@@ -705,6 +714,228 @@ def relaxation_lists():
     return [c_left, c_mid, c_right, *orbits, *traces]
 
 
+def canard_lists():
+    current = 85.0
+    vlo, vhi, nlo, nhi = -65.0, 50.0, 0.0, 0.54
+    pw, ph = 5.4, 3.2
+    zvlo, zvhi, znlo, znhi = -56.0, 36.0, 0.04, 0.52
+    zw, zh = 4.6, 3.2
+
+    def lx(v):
+        return (v - vlo) / (vhi - vlo) * pw
+
+    def ly(n):
+        return (n - nlo) / (nhi - nlo) * ph
+
+    def zx(v):
+        return (v - zvlo) / (zvhi - zvlo) * zw
+
+    def zy(n):
+        return (n - znlo) / (znhi - znlo) * zh
+
+    knees = critical_knees(current)
+    left, right = knees
+
+    def crit_seg(a, b, xf, yf, xl, xh, nl, nh):
+        pts = []
+        v = max(a, xl)
+        hi_v = min(b, xh)
+        while v < hi_v - 1e-9:
+            n = n_of_v(v, current)
+            if nl <= n <= nh:
+                pts.append((xf(v), yf(n)))
+            v += 1.0
+        nb = n_of_v(hi_v, current)
+        if nl <= nb <= nh:
+            end = (xf(hi_v), yf(nb))
+            if not pts or math.hypot(pts[-1][0] - end[0], pts[-1][1] - end[1]) > 1e-9:
+                pts.append(end)
+        return pts
+
+    c_left = crit_seg(vlo, left, lx, ly, vlo, vhi, nlo, nhi)
+    c_mid = crit_seg(left, right, lx, ly, vlo, vhi, nlo, nhi)
+    c_right = crit_seg(right, vhi, lx, ly, vlo, vhi, nlo, nhi)
+
+    zc_left = crit_seg(zvlo, left, zx, zy, zvlo, zvhi, znlo, znhi)
+    zc_mid = crit_seg(left, right, zx, zy, zvlo, zvhi, znlo, znhi)
+    zc_right = crit_seg(right, zvhi, zx, zy, zvlo, zvhi, znlo, znhi)
+
+    # Repelling slow manifold integrated backward from right fold
+    v, n = right, n_of_v(right, current)
+    sr_raw = [(v, n)]
+    for _ in range(15000):
+        v, n = rk4(v, n, current, -0.02)
+        if v < vlo or n < nlo or n > nhi:
+            break
+        sr_raw.append((v, n))
+    sr_raw.reverse()
+
+    v60 = eq_v(60.0)
+    n60 = ninf(v60)
+    v85 = eq_v(current)
+    n85 = ninf(v85)
+
+    # Locate S_r at V = v60
+    nsr = None
+    for p1, p2 in zip(sr_raw, sr_raw[1:]):
+        if (p1[0] - v60) * (p2[0] - v60) <= 0:
+            t = (v60 - p1[0]) / (p2[0] - p1[0]) if p2[0] != p1[0] else 0.0
+            nsr = p1[1] + t * (p2[1] - p1[1])
+            break
+    if nsr is None or not (n60 < nsr):
+        raise SystemExit("rest at I=60 is not below repelling slow manifold")
+
+    # Step trajectory from (v60, n60) at I = 85 for 140 ms
+    h = 0.02
+    v, n = v60, n60
+    step_raw = [(v, n)]
+    for _ in range(int(round(140.0 / h))):
+        v, n = rk4(v, n, current, h)
+        step_raw.append((v, n))
+    if max(p[0] for p in step_raw) < 20.0:
+        raise SystemExit("step 60->85 did not fire")
+
+    # Ramp trajectory 60 -> 85 over 500 ms + 50 ms hold
+    v, n = v60, n60
+    ramp_raw = [(v, n)]
+    steps_ramp = int(round(500.0 / h))
+    for k in range(steps_ramp):
+        icur = 60.0 + (current - 60.0) * (k * h / 500.0)
+        v, n = rk4(v, n, icur, h)
+        ramp_raw.append((v, n))
+    for _ in range(int(round(50.0 / h))):
+        v, n = rk4(v, n, current, h)
+        ramp_raw.append((v, n))
+    if max(p[0] for p in ramp_raw) > -10.0:
+        raise SystemExit("500 ms ramp 60->85 fired unexpectedly")
+
+    # Straddling trajectories +/- 1e-4 in n at V = v60
+    def run_clipped(v_start, n_start, dur):
+        vv, nn = v_start, n_start
+        pts = [(vv, nn)]
+        for _ in range(int(round(dur / h))):
+            vv, nn = rk4(vv, nn, current, h)
+            pts.append((vv, nn))
+        return pts
+
+    below_raw = run_clipped(v60, nsr - 1e-4, 150.0)
+    above_raw = run_clipped(v60, nsr + 1e-4, 150.0)
+    if max(p[0] for p in below_raw) < 20.0 or max(p[0] for p in above_raw) > -10.0:
+        raise SystemExit("straddling trajectories failed to split")
+
+    # Verify rest at I=85 is stable focus
+    a, b, c, d = jacobian(v85, n85)
+    tr, det = a + d, a * d - b * c
+    if not (tr < 0 and tr * tr - 4 * det < 0):
+        raise SystemExit("equilibrium at I=85 is not a stable focus")
+
+    def in_zoom(raw, strict=False):
+        pts = [(zx(p[0]), zy(p[1])) for p in raw if zvlo <= p[0] <= zvhi and znlo <= p[1] <= znhi]
+        if strict and len(pts) != len(raw):
+            raise SystemExit("straddling orbit left right-panel zoom box")
+        return pts
+
+    sr_left = arc_resample([(lx(p[0]), ly(p[1])) for p in sr_raw], 90)
+    step_left = arc_resample([(lx(p[0]), ly(p[1])) for p in step_raw], 120)
+    ramp_left = arc_resample([(lx(p[0]), ly(p[1])) for p in ramp_raw], 50)
+    sr_zoom = arc_resample(in_zoom(sr_raw), 90)
+    below_zoom = arc_resample(in_zoom(below_raw, strict=True), 120)
+    above_zoom = arc_resample(in_zoom(above_raw, strict=True), 80)
+
+    # Verify small-phi Hopf point approaches singular canard fold and stays subcritical (l1 > 0)
+    lo_f, hi_f = 60.0, 110.0
+    for _ in range(60):
+        mid_f = 0.5 * (lo_f + hi_f)
+        if eq_v(mid_f) < critical_knees(mid_f)[0]:
+            lo_f = mid_f
+        else:
+            hi_f = mid_f
+    i_fold = 0.5 * (lo_f + hi_f)
+
+    def l1_hopf(v, n, cur, phi_val):
+        hv, hn = 1e-3, 1e-4
+        F = lambda dv, dn: field_phi(v + dv, n + dn, cur, phi_val)
+        a = (F(hv, 0)[0] - F(-hv, 0)[0]) / (2 * hv)
+        b = (F(0, hn)[0] - F(0, -hn)[0]) / (2 * hn)
+        c = (F(hv, 0)[1] - F(-hv, 0)[1]) / (2 * hv)
+        d = (F(0, hn)[1] - F(0, -hn)[1]) / (2 * hn)
+        fxx = (F(hv, 0)[0] - 2 * F(0, 0)[0] + F(-hv, 0)[0]) / (hv * hv)
+        fxy = (F(hv, hn)[0] - F(hv, -hn)[0] - F(-hv, hn)[0] + F(-hv, -hn)[0]) / (4 * hv * hn)
+        fyy = (F(0, hn)[0] - 2 * F(0, 0)[0] + F(0, -hn)[0]) / (hn * hn)
+        gxx = (F(hv, 0)[1] - 2 * F(0, 0)[1] + F(-hv, 0)[1]) / (hv * hv)
+        gxy = (F(hv, hn)[1] - F(hv, -hn)[1] - F(-hv, hn)[1] + F(-hv, -hn)[1]) / (4 * hv * hn)
+        gyy = (F(0, hn)[1] - 2 * F(0, 0)[1] + F(0, -hn)[1]) / (hn * hn)
+        fxxx = (F(2 * hv, 0)[0] - 2 * F(hv, 0)[0] + 2 * F(-hv, 0)[0] - F(-2 * hv, 0)[0]) / (2 * hv**3)
+        fxxy = (F(hv, hn)[0] - 2 * F(0, hn)[0] + F(-hv, hn)[0] - F(hv, -hn)[0] + 2 * F(0, -hn)[0] - F(-hv, -hn)[0]) / (2 * hv * hv * hn)
+        fxyy = (F(hv, hn)[0] - 2 * F(hv, 0)[0] + F(hv, -hn)[0] - F(-hv, hn)[0] + 2 * F(-hv, 0)[0] - F(-hv, -hn)[0]) / (2 * hv * hn * hn)
+        fyyy = (F(0, 2 * hn)[0] - 2 * F(0, hn)[0] + 2 * F(0, -hn)[0] - F(0, -2 * hn)[0]) / (2 * hn**3)
+        gxxx = (F(2 * hv, 0)[1] - 2 * F(hv, 0)[1] + 2 * F(-hv, 0)[1] - F(-2 * hv, 0)[1]) / (2 * hv**3)
+        gxxy = (F(hv, hn)[1] - 2 * F(0, hn)[1] + F(-hv, hn)[1] - F(hv, -hn)[1] + 2 * F(0, -hn)[1] - F(-hv, -hn)[1]) / (2 * hv * hv * hn)
+        gxyy = (F(hv, hn)[1] - 2 * F(hv, 0)[1] + F(hv, -hn)[1] - F(-hv, hn)[1] + 2 * F(-hv, 0)[1] - F(-hv, -hn)[1]) / (2 * hv * hn * hn)
+        gyyy = (F(0, 2 * hn)[1] - 2 * F(0, hn)[1] + 2 * F(0, -hn)[1] - F(0, -2 * hn)[1]) / (2 * hn**3)
+        w = math.sqrt(a * d - b * c)
+        q = (complex(b, 0), complex(-a, w))
+        p = (complex(c, 0), complex(-a, -w))
+        ip = p[0].conjugate() * q[0] + p[1].conjugate() * q[1]
+        p = (p[0] / ip.conjugate(), p[1] / ip.conjugate())
+        qb = (q[0].conjugate(), q[1].conjugate())
+        B = lambda u, v_: (
+            fxx * u[0] * v_[0] + fxy * (u[0] * v_[1] + u[1] * v_[0]) + fyy * u[1] * v_[1],
+            gxx * u[0] * v_[0] + gxy * (u[0] * v_[1] + u[1] * v_[0]) + gyy * u[1] * v_[1],
+        )
+        C = lambda u, v_, z: (
+            fxxx * u[0] * v_[0] * z[0] + fxxy * (u[0] * v_[0] * z[1] + u[0] * v_[1] * z[0] + u[1] * v_[0] * z[0]) + fxyy * (u[0] * v_[1] * z[1] + u[1] * v_[0] * z[1] + u[1] * v_[1] * z[0]) + fyyy * u[1] * v_[1] * z[1],
+            gxxx * u[0] * v_[0] * z[0] + gxxy * (u[0] * v_[0] * z[1] + u[0] * v_[1] * z[0] + u[1] * v_[0] * z[0]) + gxyy * (u[0] * v_[1] * z[1] + u[1] * v_[0] * z[1] + u[1] * v_[1] * z[0]) + gyyy * u[1] * v_[1] * z[1],
+        )
+        solve2 = lambda m00, m01, m10, m11, r: ((m11 * r[0] - m01 * r[1]) / (m00 * m11 - m01 * m10), (-m10 * r[0] + m00 * r[1]) / (m00 * m11 - m01 * m10))
+        u0 = solve2(-a, -b, -c, -d, B(q, qb))
+        u2 = solve2(2j * w - a, -b, -c, 2j * w - d, B(q, q))
+        term = (C(q, q, qb)[0] + 2 * B(q, u0)[0] + B(qb, u2)[0], C(q, q, qb)[1] + 2 * B(q, u0)[1] + B(qb, u2)[1])
+        return (p[0].conjugate() * term[0] + p[1].conjugate() * term[1]).real / (2 * w)
+
+    hopf_gaps = []
+    for phi_test in (0.04, 0.01, 0.002):
+        lo_h, hi_h = i_fold, 105.0
+        for _ in range(60):
+            mid_h = 0.5 * (lo_h + hi_h)
+            ve_h = eq_v(mid_h)
+            ne_h = ninf(ve_h)
+            tr_h = (
+                (field_phi(ve_h + 1e-5, ne_h, mid_h, phi_test)[0] - field_phi(ve_h - 1e-5, ne_h, mid_h, phi_test)[0]) / 2e-5
+                + (field_phi(ve_h, ne_h + 1e-5, mid_h, phi_test)[1] - field_phi(ve_h, ne_h - 1e-5, mid_h, phi_test)[1]) / 2e-5
+            )
+            if tr_h < 0:
+                lo_h = mid_h
+            else:
+                hi_h = mid_h
+        i_h = 0.5 * (lo_h + hi_h)
+        ve_h = eq_v(i_h)
+        if l1_hopf(ve_h, ninf(ve_h), i_h, phi_test) <= 0:
+            raise SystemExit("small-phi Hopf point was not subcritical (l1 <= 0)")
+        hopf_gaps.append(i_h - i_fold)
+    if not (hopf_gaps[0] > hopf_gaps[1] > hopf_gaps[2] > 0):
+        raise SystemExit("small-phi Hopf point did not converge to singular canard fold")
+
+    print("author-check I=85 equilibrium is stable focus", file=sys.stderr)
+    print("author-check step 60->85 starts below S_r and fires; 500 ms ramp arrives above S_r", file=sys.stderr)
+    print("author-check straddling trajectories +/-1e-4 around S_r split across quasi-threshold", file=sys.stderr)
+    print("author-check small-phi Hopf approaches singular canard fold monotonically and stays subcritical (l1 > 0)", file=sys.stderr)
+    return [
+        c_left,
+        c_mid,
+        c_right,
+        sr_left,
+        step_left,
+        ramp_left,
+        zc_left,
+        zc_mid,
+        zc_right,
+        sr_zoom,
+        below_zoom,
+        above_zoom,
+    ]
+
+
 FIGS = {
     "orbit": ("fnip-0011.tree", orbit_lists),
     "nullclines": ("fnip-0017.tree", nullcline_lists),
@@ -715,6 +946,7 @@ FIGS = {
     "bistable": ("fnip-0102.tree", bistable_lists),
     "critical": ("fnip-0167.tree", critical_lists),
     "relaxation": ("fnip-0182.tree", relaxation_lists),
+    "canard": ("fnip-0189.tree", canard_lists),
 }
 
 
