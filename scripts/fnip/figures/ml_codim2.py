@@ -201,9 +201,19 @@ def emit_codim2():
         if i <= i0: sub_l.append(p)
         if i0 <= i <= i1: sup_m.append(p)
         if i >= i1: sub_r.append(p)
-    # Bautin interpolated endpoints
-    b_l = (0.5 * (pts[i0-1][0] + pts[i0][0]), 0.5 * (pts[i0-1][1] + pts[i0][1]))
-    b_r = (0.5 * (pts[i1][0] + pts[i1+1][0]), 0.5 * (pts[i1][1] + pts[i1+1][1]))
+    # Exact Bautin points via root-finding on l1(V) along the Hopf curve
+    def l1_at_v(v):
+        dfV, _, _, dgn = jacobian(v, HOPF_COL, phi=1.0)
+        return l1_kuznetsov_2d(v, HOPF_COL, -dfV / dgn)
+    def exact_bautin(va, vb):
+        vb_root = brentq(l1_at_v, va, vb)
+        dfV, _, _, dgn = jacobian(vb_root, HOPF_COL, phi=1.0)
+        return (I_of_V(vb_root, HOPF_COL), -dfV / dgn, vb_root, 0.0)
+    b_l = exact_bautin(pts[i0 - 1][2], pts[i0][2])
+    b_r = exact_bautin(pts[i1][2], pts[i1 + 1][2])
+    sub_l = [p for p in sub_l if p[0] < b_l[0]][::2] + [b_l]
+    sup_m = [b_l] + [p for p in sup_m if b_l[0] < p[0] < b_r[0]][::2] + [b_r]
+    sub_r = [b_r] + [p for p in sub_r if p[0] > b_r[0]][::2]
 
     def hx(I): return (I - 85.0) / 140.0 * 3.8
     def hy(phi): return phi / 0.50 * 2.6
@@ -233,9 +243,9 @@ def emit_codim2():
         lines.append(rf"  \draw ({hx(Iv):.3f},0) -- ({hx(Iv):.3f},-0.05) node[below] {{${Iv}$}};")
     for pv in (0.0, 0.2, 0.4):
         lines.append(rf"  \draw (0,{hy(pv):.3f}) -- (-0.05,{hy(pv):.3f}) node[left] {{${pv:.1f}$}};")
-    lines.append(rf"  \draw[thick,dashed] plot coordinates {{{coords(sub_l[::2])}}};")
-    lines.append(rf"  \draw[thick] plot coordinates {{{coords(sup_m[::2])}}};")
-    lines.append(rf"  \draw[thick,dashed] plot coordinates {{{coords(sub_r[::2])}}};")
+    lines.append(rf"  \draw[thick,dashed] plot coordinates {{{coords(sub_l)}}};")
+    lines.append(rf"  \draw[thick] plot coordinates {{{coords(sup_m)}}};")
+    lines.append(rf"  \draw[thick,dashed] plot coordinates {{{coords(sub_r)}}};")
     lines.append(rf"  \draw[fill=white,thick] ({hx(b_l[0]):.3f},{hy(b_l[1]):.3f}) circle (1.6pt) node[above left] {{$\mathrm{{GH}}_{{1}}$}};")
     lines.append(rf"  \draw[fill=white,thick] ({hx(b_r[0]):.3f},{hy(b_r[1]):.3f}) circle (1.6pt) node[above right] {{$\mathrm{{GH}}_{{2}}$}};")
     lines.append(r"  \node[above] at (1.9,2.80) {Hopf column};")
@@ -262,7 +272,7 @@ def emit_stepramp():
     sol_rest = solve_ivp(rhs_ml, (0, 500), [-36.0, 0.07], args=(60.0, HOPF_COL), method="DOP853", rtol=1e-9, atol=1e-11)
     y0 = sol_rest.y[:, -1]
     t_eval = np.linspace(0, 520, 521)
-    sol_step = solve_ivp(rhs_ml, (0, 520), y0, args=(lambda t: 60.0 if t < 20.0 else 85.0, HOPF_COL),
+    sol_step = solve_ivp(rhs_ml, (0, 220), y0, args=(lambda t: 60.0 if t < 20.0 else 85.0, HOPF_COL),
                          method="DOP853", rtol=1e-9, atol=1e-11, max_step=0.5, t_eval=np.linspace(0, 220, 441))
     sol_ramp = solve_ivp(rhs_ml, (0, 520), y0, args=(lambda t: 60.0 + 25.0 * min(1.0, t / 500.0), HOPF_COL),
                          method="DOP853", rtol=1e-9, atol=1e-11, max_step=1.0, t_eval=t_eval)
@@ -379,7 +389,7 @@ def emit_hopf_bif():
         return out
 
     dn = cont(np.concatenate([np.linspace(150, 96, 12), np.linspace(94, 88.3, 12)]))[::-1]
-    up = cont(np.concatenate([np.linspace(150, 206, 12), np.linspace(208, 217.0, 14)]))
+    up = cont(np.concatenate([np.linspace(150, 206, 12), np.linspace(208, 215.5, 10), np.linspace(216.0, 217.0, 11)]))
     cyc = dn + up[1:]
 
     def hx(I): return (I - 70.0) / 165.0 * 6.0
