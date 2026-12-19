@@ -189,10 +189,8 @@ def bt_coeffs(v):
         state = (vvec[0] * xi + w[0] * eta, vvec[1] * xi + w[1] * eta)
         return pinv(q_state(*state))
 
-    # a20 is the xi^2 coeff of the first new component? After reduction
-    # x' = y + a20 x^2 + a11 x y + a02 y^2
-    # y' = b20 x^2 + b11 x y + b02 y^2
-    # Kuznetsov: b20 != 0 and a20 + b11 != 0.
+    # Without a 1/2 factor on the quadratic terms, eliminating a20*x^2
+    # via y -> y + a20*x^2 gives the Kuznetsov coefficient 2*a20 + b11.
     a20 = coeff((1.0, 0.0))[0]
     b20 = coeff((1.0, 0.0))[1]
     # mixed xi*eta: polarization
@@ -211,7 +209,7 @@ def bt_coeffs(v):
         "a20": a20,
         "b11": b11,
         "b20": b20,
-        "sum": a20 + b11,
+        "sum": 2.0 * a20 + b11,
     }
 
 
@@ -230,7 +228,7 @@ def main():
             f"trace={row['trace']:.3e}",
             f"det={row['det']:.3e}",
             f"b20={row['b20']:.6e}",
-            f"a20+b11={row['sum']:.6e}",
+            f"2a20+b11={row['sum']:.6e}",
             "nondegenerate" if ok else "DEGENERATE",
         )
     if bad:
