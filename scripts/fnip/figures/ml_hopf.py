@@ -50,6 +50,15 @@ split at the two zeros of d(V-dot)/dV. Solid branches are the
 outer ones. The dashed branch is the middle one. Horizontal
 arrows lie on n = 0.3 and n = 0.5, both chosen for the drawing.
 Stderr reports only the qualitative signs.
+--fig relaxation (fnip-0182): the critical manifold at I_app = 100
+on V in [-72, 56], n in [0, 0.58] (left panel, width 5.4, height 3.2),
+overlaid with the stable limit cycles at phi = 0.04, 0.01, and 0.0025
+(departures from Table 3.1 along the phi-axis of Fig. 3.4c), integrated
+by classical RK4 with h = 0.05 ms after a transient of 24/phi ms and
+sampled by arc length over one return of V = 0; right panel (width 4.6,
+height 3.2) draws V(t/T) over one normalized period anchored with the
+upward crossing of V = 0 at t/T = 0.2. Stderr reports the qualitative
+convergence and knee-gap shrinking checks.
 """
 import math
 import re
@@ -561,6 +570,141 @@ def bistable_lists():
     ]
 
 
+def field_phi(v, n, current, phi):
+    return (current - ionic(v, n)) / CM, phi * (ninf(v) - n) / tau(v)
+
+
+def rk4_phi(v, n, current, phi, h):
+    k1 = field_phi(v, n, current, phi)
+    k2 = field_phi(v + 0.5 * h * k1[0], n + 0.5 * h * k1[1], current, phi)
+    k3 = field_phi(v + 0.5 * h * k2[0], n + 0.5 * h * k2[1], current, phi)
+    k4 = field_phi(v + h * k3[0], n + h * k3[1], current, phi)
+    return (
+        v + h * (k1[0] + 2 * k2[0] + 2 * k3[0] + k4[0]) / 6.0,
+        n + h * (k1[1] + 2 * k2[1] + 2 * k3[1] + k4[1]) / 6.0,
+    )
+
+
+def arc_resample(pts, count, closed=False):
+    dist = [0.0]
+    for i in range(1, len(pts)):
+        dx = pts[i][0] - pts[i - 1][0]
+        dy = pts[i][1] - pts[i - 1][1]
+        dist.append(dist[-1] + math.hypot(dx, dy))
+    total = dist[-1]
+    if total == 0:
+        return [pts[0]] * count
+    out = []
+    j = 0
+    for k in range(count):
+        target = total * k / (count - 1)
+        while j + 1 < len(dist) - 1 and dist[j + 1] < target:
+            j += 1
+        span = dist[j + 1] - dist[j]
+        a = 0.0 if span == 0 else (target - dist[j]) / span
+        x = pts[j][0] + a * (pts[j + 1][0] - pts[j][0])
+        y = pts[j][1] + a * (pts[j + 1][1] - pts[j][1])
+        out.append((x, y))
+    if closed:
+        out[-1] = out[0]
+    return out
+
+
+def relaxation_lists():
+    current = 100.0
+    vlo, vhi, nlo, nhi = -72.0, 56.0, 0.0, 0.58
+    pw, ph = 5.4, 3.2
+    tw, th = 4.6, 3.2
+    tvlo, tvhi = -65.0, 55.0
+
+    def rx(v):
+        return (v - vlo) / (vhi - vlo) * pw
+
+    def ry(n):
+        return (n - nlo) / (nhi - nlo) * ph
+
+    def tx(s):
+        return s * tw
+
+    def ty(v):
+        return (v - tvlo) / (tvhi - tvlo) * th
+
+    knees = critical_knees(current)
+    left, right = knees
+    n_lo, n_hi = n_of_v(left, current), n_of_v(right, current)
+
+    def crit_seg(a, b):
+        pts = []
+        v = a
+        while v < b - 1e-9:
+            n = n_of_v(v, current)
+            if nlo <= n <= nhi:
+                pts.append((rx(v), ry(n)))
+            v += 1.0
+        nb = n_of_v(b, current)
+        if nlo <= nb <= nhi:
+            pts.append((rx(b), ry(nb)))
+        return pts
+
+    c_left = crit_seg(vlo, left)
+    c_mid = crit_seg(left, right)
+    c_right = crit_seg(right, vhi)
+
+    orbits = []
+    traces = []
+    gaps_lo, gaps_hi = [], []
+    phis = (0.04, 0.01, 0.0025)
+    for phi in phis:
+        h = 0.05
+        t_trans = 24.0 / phi
+        v, n = 0.0, 0.3
+        for _ in range(int(round(t_trans / h))):
+            v, n = rk4_phi(v, n, current, phi, h)
+        raw = []
+        crosses = []
+        prev = v
+        t = 0.0
+        max_t = 12.0 / phi
+        while len(crosses) < 2 and t < max_t:
+            v, n = rk4_phi(v, n, current, phi, h)
+            t += h
+            raw.append((t, v, n))
+            if prev < 0.0 <= v:
+                crosses.append(len(raw) - 1)
+            prev = v
+        if len(crosses) < 2:
+            raise SystemExit("relaxation cycle did not close")
+        seg = raw[crosses[0] : crosses[1] + 1]
+        period = seg[-1][0] - seg[0][0]
+        n_min = min(p[2] for p in seg)
+        n_max = max(p[2] for p in seg)
+        gaps_lo.append(n_lo - n_min)
+        gaps_hi.append(n_max - n_hi)
+        orb_xy = [(rx(p[1]), ry(p[2])) for p in seg]
+        orb_xy.append(orb_xy[0])
+        orbits.append(arc_resample(orb_xy, 120, closed=True))
+
+        # Shift phase so upward crossing V=0 sits at s = 0.2
+        t0 = seg[0][0]
+        shifted = []
+        for p in seg[:-1]:
+            s = ((p[0] - t0) / period + 0.2) % 1.0
+            shifted.append((s, p[1]))
+        shifted.sort(key=lambda q: q[0])
+        shifted.append((1.0, shifted[0][1]))
+        trc_xy = [(tx(s), ty(v_)) for s, v_ in shifted]
+        traces.append(arc_resample(trc_xy, 120, closed=False))
+
+    if not (gaps_lo[0] > gaps_lo[1] > gaps_lo[2] > 0 and gaps_hi[0] > gaps_hi[1] > gaps_hi[2] > 0):
+        raise SystemExit("knee gaps did not decrease monotonically")
+    r_lo = (gaps_lo[0] / gaps_lo[1], gaps_lo[1] / gaps_lo[2])
+    r_hi = (gaps_hi[0] / gaps_hi[1], gaps_hi[1] / gaps_hi[2])
+    if not (all(2.2 < r < 2.7 for r in r_lo) and all(2.2 < r < 2.7 for r in r_hi)):
+        raise SystemExit(f"fold scaling ratio out of expected 4^(2/3) band: {r_lo}, {r_hi}")
+    print("author-check relaxation knee gaps shrink monotonically near 4^(2/3)", file=sys.stderr)
+    return [c_left, c_mid, c_right, *orbits, *traces]
+
+
 FIGS = {
     "orbit": ("fnip-0011.tree", orbit_lists),
     "nullclines": ("fnip-0017.tree", nullcline_lists),
@@ -570,6 +714,7 @@ FIGS = {
     "equilibrium": ("fnip-0084.tree", equilibrium_lists),
     "bistable": ("fnip-0102.tree", bistable_lists),
     "critical": ("fnip-0167.tree", critical_lists),
+    "relaxation": ("fnip-0182.tree", relaxation_lists),
 }
 
 
