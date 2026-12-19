@@ -4,7 +4,7 @@ Paper: Teka, Tabak, Vo, Wechselberger, and Bertram (2011),
 J. Math. Neurosci. 1:12, Section 2 and Table 1, p. 4.
 Parameters: C_m = 5 pF, g_Ca = 2 nS, V_Ca = 50 mV, v_m = -20 mV,
 s_m = 12 mV, g_K = 4 nS (MMO) or 5.1 nS (tonic spiking), V_K = -75 mV,
-v_n = -5 mV, s_n = 10 mV, tau_n = 43 ms, g_KCa = 1.7 nS, k_s = 0.5 uM,
+v_n = -5 mV, s_n = 10 mV, tau_n = 43 ms, g_KCa = 1.7 nS, K_d = 0.5 uM,
 g_BK = 0.4 nS, v_b = -20 mV, s_b = 5.6 mV, f_c = 0.01,
 alpha = 0.0015 uM/fC, k_c = 0.16 ms^-1.
 
@@ -23,7 +23,7 @@ from pathlib import Path
 
 CM, GCA, VCA, VM, SM = 5.0, 2.0, 50.0, -20.0, 12.0
 VK, VN, SN, TAUN = -75.0, -5.0, 10.0, 43.0
-GKCA, KS, GBK, VB, SB = 1.7, 0.5, 0.4, -20.0, 5.6
+GKCA, KD, GBK, VB, SB = 1.7, 0.5, 0.4, -20.0, 5.6
 FC, ALPHA, KC = 0.01, 0.0015, 0.16
 
 
@@ -36,7 +36,7 @@ def ica(v):
 
 
 def sinf(c):
-    return c * c / (c * c + KS * KS)
+    return c * c / (c * c + KD * KD)
 
 
 def fast_f(v, n, c, gk):
