@@ -390,7 +390,7 @@ def emit_lyap():
     for lv in (0, int(ym // 2), int(ym)):
         y = y_of(lv)
         lines.append(rf"  \draw (0,{y:.3f}) -- (-0.06,{y:.3f}) node[left] {{${lv}$}};")
-    label_dy = {1.228: 0.0, 1.225: 0.0, 1.0: 0.16, 1.3: -0.14}
+    label_dy = {1.228: 0.0, 1.225: 0.0, 1.3: 0.16, 1.0: -0.14}
     for k_ca, style, lab, _, ts, hist in data:
         pts = [(x_of(ts[i]), y_of(hist[i])) for i in range(0, len(ts), 2)]
         lines.append(rf"  \draw[{style}] plot coordinates {{{coords(pts)}}};")
@@ -610,11 +610,11 @@ def write_svg_sync(path):
     parts.append(f'<line x1="{tx(0):.1f}" y1="45" x2="{tx(0):.1f}" y2="230" stroke="{axis_c}" stroke-width="0.8" stroke-dasharray="3,3" opacity="0.65">'
                  f'<animate attributeName="x1" values="{t_cx}" keyTimes="{kt}" dur="{dur}" repeatCount="indefinite"/>'
                  f'<animate attributeName="x2" values="{t_cx}" keyTimes="{kt}" dur="{dur}" repeatCount="indefinite"/></line>')
-    parts.append(f'<circle cx="{zx(zs[0]):.1f}" cy="{zy(Vs[0]):.1f}" r="5" stroke="#ffffff" stroke-width="1.4">'
+    parts.append(f'<circle cx="{zx(zs[0]):.1f}" cy="{zy(Vs[0]):.1f}" r="5" stroke="#57606a" stroke-width="1.2">'
                  f'<animate attributeName="cx" values="{z_cx}" keyTimes="{kt}" dur="{dur}" repeatCount="indefinite"/>'
                  f'<animate attributeName="cy" values="{z_cy}" keyTimes="{kt}" dur="{dur}" repeatCount="indefinite"/>'
                  f'<animate attributeName="fill" values="{dot_col}" keyTimes="{kt}" dur="{dur}" repeatCount="indefinite"/></circle>')
-    parts.append(f'<circle cx="{tx(0):.1f}" cy="{ty(Vs[0]):.1f}" r="5" stroke="#ffffff" stroke-width="1.4">'
+    parts.append(f'<circle cx="{tx(0):.1f}" cy="{ty(Vs[0]):.1f}" r="5" stroke="#57606a" stroke-width="1.2">'
                  f'<animate attributeName="cx" values="{t_cx}" keyTimes="{kt}" dur="{dur}" repeatCount="indefinite"/>'
                  f'<animate attributeName="cy" values="{t_cy}" keyTimes="{kt}" dur="{dur}" repeatCount="indefinite"/>'
                  f'<animate attributeName="fill" values="{dot_col}" keyTimes="{kt}" dur="{dur}" repeatCount="indefinite"/></circle>')
@@ -646,7 +646,7 @@ def write_svg_3d(path):
         cy, sy = math.cos(yaw), math.sin(yaw)
         xr = cy * x + sy * y
         yr = -sy * x + cy * y
-        yp = ce * z - se * yr
+        yp = ce * z + se * yr
         return 210.0 + xr * 90.0, 158.0 - yp * 68.0
 
     # Build animated axis segments + 8 color-binned orbit chunks
@@ -703,7 +703,7 @@ def write_svg_cobweb(path):
     cas = np.array([c[2] for c in cr])
     c_lo, c_hi = 1.46, 1.75
     def xy_x(c): return 56.0 + (c - c_lo) / (c_hi - c_lo) * 240.0
-    def xy_y(c): return 268.0 - (c - c_lo) / (c_hi - c_lo) * 220.0
+    def xy_y(c): return 284.0 - (c - c_lo) / (c_hi - c_lo) * 240.0
     pairs = [(float(cas[i]), float(cas[i + 1])) for i in range(min(40, len(cas) - 1))
              if c_lo <= cas[i] <= c_hi and c_lo <= cas[i + 1] <= c_hi]
     sp = sorted(zip(cas[:-1], cas[1:]))
@@ -714,16 +714,16 @@ def write_svg_cobweb(path):
             break
     axis_c = "#7b848e"
     parts = [
-        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 310" width="340" height="310" role="img" aria-label="Animated consecutive iterates on the chaotic spiking Poincare return map">',
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 330" width="340" height="330" role="img" aria-label="Animated consecutive iterates on the chaotic spiking Poincare return map">',
         f'<g font-family="ui-sans-serif,system-ui,sans-serif" font-size="11" fill="{axis_c}">',
         '<text x="176" y="18" text-anchor="middle" font-weight="600">Chaotic spiking return map (k<tspan dy="3" font-size="8">Ca</tspan><tspan dy="-3"> = 1.228)</tspan></text>',
-        f'<line x1="56" y1="268" x2="304" y2="268" stroke="{axis_c}" stroke-width="1"/>',
-        f'<line x1="56" y1="268" x2="56" y2="42" stroke="{axis_c}" stroke-width="1"/>',
-        '<text x="309" y="272">c<tspan dy="3" font-size="8">k</tspan></text><text x="54" y="34" text-anchor="middle">c<tspan dy="3" font-size="8">k+1</tspan></text>',
+        f'<line x1="56" y1="284" x2="304" y2="284" stroke="{axis_c}" stroke-width="1"/>',
+        f'<line x1="56" y1="284" x2="56" y2="40" stroke="{axis_c}" stroke-width="1"/>',
+        '<text x="309" y="288">c<tspan dy="3" font-size="8">k</tspan></text><text x="54" y="34" text-anchor="middle">c<tspan dy="3" font-size="8">k+1</tspan></text>',
         f'<line x1="{xy_x(c_lo):.1f}" y1="{xy_y(c_lo):.1f}" x2="{xy_x(c_hi):.1f}" y2="{xy_y(c_hi):.1f}" stroke="{axis_c}" stroke-dasharray="5,4"/>',
     ]
     for cv in (1.50, 1.60, 1.70):
-        parts.append(f'<text x="{xy_x(cv):.1f}" y="284" text-anchor="middle">{cv:.2f}</text>')
+        parts.append(f'<text x="{xy_x(cv):.1f}" y="300" text-anchor="middle">{cv:.2f}</text>')
         parts.append(f'<text x="48" y="{xy_y(cv)+4:.1f}" text-anchor="end">{cv:.2f}</text>')
     # All sampled attractor points
     for x, y in sp:
@@ -739,15 +739,15 @@ def write_svg_cobweb(path):
     cys = ";".join(f"{xy_y(y):.1f}" for _, y in pairs)
     diag_x = ";".join(f"{xy_x(x):.1f}" for x, _ in pairs)
     diag_y = ";".join(f"{xy_y(x):.1f}" for x, _ in pairs)
-    parts.append(f'<line x1="{xy_x(pairs[0][0]):.1f}" y1="{xy_y(pairs[0][0]):.1f}" x2="{xy_x(pairs[0][0]):.1f}" y2="{xy_y(pairs[0][1]):.1f}" stroke="#bddf26" stroke-width="1.6">'
+    parts.append(f'<line x1="{xy_x(pairs[0][0]):.1f}" y1="{xy_y(pairs[0][0]):.1f}" x2="{xy_x(pairs[0][0]):.1f}" y2="{xy_y(pairs[0][1]):.1f}" stroke="#21918c" stroke-width="2.0">'
                  f'<animate attributeName="x1" values="{diag_x}" keyTimes="{kt}" calcMode="discrete" dur="{dur}" repeatCount="indefinite"/>'
                  f'<animate attributeName="y1" values="{diag_y}" keyTimes="{kt}" calcMode="discrete" dur="{dur}" repeatCount="indefinite"/>'
                  f'<animate attributeName="x2" values="{cxs}" keyTimes="{kt}" calcMode="discrete" dur="{dur}" repeatCount="indefinite"/>'
                  f'<animate attributeName="y2" values="{cys}" keyTimes="{kt}" calcMode="discrete" dur="{dur}" repeatCount="indefinite"/></line>')
-    parts.append(f'<circle cx="{xy_x(pairs[0][0]):.1f}" cy="{xy_y(pairs[0][1]):.1f}" r="5" fill="#5ec962" stroke="#ffffff" stroke-width="1.4">'
+    parts.append(f'<circle cx="{xy_x(pairs[0][0]):.1f}" cy="{xy_y(pairs[0][1]):.1f}" r="5" fill="#21918c" stroke="#1f2328" stroke-width="1.2">'
                  f'<animate attributeName="cx" values="{cxs}" keyTimes="{kt}" calcMode="discrete" dur="{dur}" repeatCount="indefinite"/>'
                  f'<animate attributeName="cy" values="{cys}" keyTimes="{kt}" calcMode="discrete" dur="{dur}" repeatCount="indefinite"/></circle>')
-    parts.append('<text x="170" y="302" text-anchor="middle" font-size="10">Consecutive V = 0 down-crossings (open circle = unstable fixed point).</text>')
+    parts.append('<text x="170" y="320" text-anchor="middle" font-size="10">Consecutive V = 0 down-crossings (open circle = unstable fixed point).</text>')
     parts.append('</g></svg>\n')
     with open(path, "w") as f:
         f.write("\n".join(parts))
