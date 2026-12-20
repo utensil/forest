@@ -373,11 +373,11 @@ def emit_tikz():
         elif name == "Pot":
             lines.append(rf"  \node[above,font=\sffamily\tiny,teal!60!black] at ({xc:.2f},{y_of(vd):.2f}) {{$4,4,4$}};")
 
-    # Legend (3 regimes)
+    # Legend (3 regimes, shifted right to give crisp clearance from the e-axis arrow)
     lines += [
-        r"  \fill[teal!70!black] (0.10,3.02) rectangle (0.30,3.18); \node[right,font=\sffamily\scriptsize] at (0.32,3.10) {displaced};",
-        r"  \fill[violet!70!black!75] (1.72,3.02) rectangle (1.92,3.18); \node[right,font=\sffamily\scriptsize] at (1.94,3.10) {rot-only};",
-        r"  \fill[orange!80!black!70] (3.18,3.02) rectangle (3.38,3.18); \node[right,font=\sffamily\scriptsize] at (3.40,3.10) {bag-of-feat.};",
+        r"  \fill[teal!70!black] (0.45,3.04) rectangle (0.65,3.20); \node[right,font=\sffamily\scriptsize] at (0.67,3.12) {displaced};",
+        r"  \fill[violet!70!black!75] (2.02,3.04) rectangle (2.22,3.20); \node[right,font=\sffamily\scriptsize] at (2.24,3.12) {rot-only};",
+        r"  \fill[orange!80!black!70] (3.44,3.04) rectangle (3.64,3.20); \node[right,font=\sffamily\scriptsize] at (3.66,3.12) {bag-of-feat.};",
         r"\end{scope}",
         r"\end{tikzpicture}",
     ]
