@@ -3,13 +3,13 @@
 \tag{fdip}
 \taxon{Proposition}
 \title{Indefiniteness of the oscillatory phase-weight transfer operator}
-\date{2026-12-19}
+\date{2026-12-20}
 
 \p{Assume the hypotheses of \ref{fdip-01HW} Item 1 over #{\RR} and
 #{\CC} (\citek{osterwalder1978gauge}): a mirror-symmetric complex
 #{K=K_+\cup_\Sigma K_-} with no cell crossing #{\Sigma}, compact gauge
 group #{G\subseteq\operatorname{Spin}(5)}, compact contact orbit
-#{O_V}, reflection-symmetric action #{e^{-S_0+\ui S_M}} (writing
+#{O_V}, reflection-symmetric action #{\ue^{-S_0+\ui S_M}} (writing
 #{S_M:=S_{\mathrm{MM}}}, #{\theta}-antisymmetric and vanishing on the
 diagonal), and positive partition function #{Z>0}. Let #{\transferop}
 be the slice-to-slice transfer operator.}
@@ -25,14 +25,24 @@ discarding #{\operatorname{sgn}(\transferop)}.}
 only if #{\ue^{\ui S_M(x,y)}=u(x)\overline{u(y)}} is a pure coboundary.
 Every non-coboundary #{S_M} yields strictly negative eigenvalues of
 #{\transferop} at #{S_0=0} (and sufficiently small #{S_0}).}
-\li{\strong{Explicit #{S^1} threshold.} On the #{4}-state circle
-(#{M=4}) with nearest-neighbor weight #{S_0=-\kappa\cos(\Delta\phi)}
-and phase #{S_M=\alpha\sin(\Delta\phi)} (#{+\ui} discrete Fourier
-convention; #{\lambda_3} under #{-\ui}),
-##{\lambda_1=2(\sinh\kappa-\sin\alpha),}
-which is strictly negative whenever #{\sinh\kappa<\sin\alpha} (on
-#{\sin\alpha\ge 0}, #{\lambda_0,\lambda_2,\lambda_3\ge 0}, so
-#{\lambda_1\ge 0\iff\transferop\succeq 0}).}
+\li{\strong{General circulant #{S^1} threshold (#{M\ge 2}).} On
+#{\ZZ / M\ZZ} (#{M\ge 2}), any circulant Hermitian kernel
+#{K(x,y)=\ue^{-S_0(y-x)+\ui S_M(y-x)}} (#{S_0(-d)=S_0(d)},
+#{S_M(-d)=-S_M(d)}) has real eigenvalues
+##{\lambda_k=\sum_{d=0}^{M-1}\ue^{-S_0(d)}\cos\bigl(S_M(d)+2\pi k d / M\bigr)
+\qquad(0\le k\le M-1),}
+and #{\transferop\succeq 0\iff\min_k\lambda_k\ge 0}. For the
+cosine–sine circle family #{S_0(\Delta\phi)=-\kappa\cos(\Delta\phi)},
+#{S_M(\Delta\phi)=\alpha\sin(\Delta\phi)} (#{\Delta\phi=2\pi d / M}),
+##{\lambda_k=M\sum_{\substack{a,b\ge 0\\ a-b\equiv -k\pmod M}}
+\frac{((\kappa+\alpha) / 2)^a((\kappa-\alpha) / 2)^b}{a!\,b!},}
+so #{\kappa\ge|\alpha|} implies #{\transferop\succeq 0} universally
+for all #{M\ge 2} (strictly positive for #{\kappa>|\alpha|}). Whenever
+#{\ue^{\ui\alpha\sin(\Delta\phi)}} is not a coboundary on
+#{\ZZ / M\ZZ}, the threshold
+##{\kappa_c(M,\alpha):=\sup\{\kappa\ge 0 : \min_k\lambda_k(\kappa)<0\}}
+satisfies #{0<\kappa_c(M,\alpha)\le|\alpha|}
+(see \ref{fdip-01OQ} for the closed-form #{M=4} spectrum).}
 }
 
 \proof{
@@ -49,12 +59,23 @@ eigenvalue, so #{\operatorname{rank}(\transferop)=1} and
 #{K(x,y)=u(x)\overline{u(y)}}. Conversely, every rank-#{1} coboundary
 kernel is positive semidefinite.}
 
-\p{\strong{Item 3.} Evaluating the #{+\ui k\pi / 2} Fourier transform
-of #{(\ue^\kappa,\ue^{\ui\alpha},\ue^{-\kappa},\ue^{-\ui\alpha})} at
-#{k=1} gives
-##{\lambda_1=\ue^\kappa-\ue^{-\kappa}+\ui\ue^{\ui\alpha}-\ui\ue^{-\ui\alpha}
-=2(\sinh\kappa-\sin\alpha),}
-with #{\lambda_0=2(\cosh\kappa+\cos\alpha)},
-#{\lambda_2=2(\cosh\kappa-\cos\alpha)}, and
-#{\lambda_3=2(\sinh\kappa+\sin\alpha)}.}
+\p{\strong{Item 3.} Acting on the Fourier eigenvector
+#{v_k(y)=\ue^{+\ui 2\pi k y / M}} gives
+##{\lambda_k=\sum_{d=0}^{M-1}\ue^{-S_0(d)+\ui(S_M(d)+2\pi k d / M)};}
+pairing #{d} with #{-d\pmod M} cancels the imaginary part and yields
+the cosine sum. For #{S_0=-\kappa\cos\theta} and
+#{S_M=\alpha\sin\theta} (#{\theta_d=2\pi d / M}, #{z=\ue^{\ui\theta_d}}),
+writing
+##{\kappa\cos\theta+\ui\alpha\sin\theta
+=\frac{\kappa+\alpha}{2}z+\frac{\kappa-\alpha}{2}z^{-1}}
+and expanding the exponential product gives
+##{\lambda_k=\sum_{a,b\ge 0}\frac{((\kappa+\alpha) / 2)^a((\kappa-\alpha) / 2)^b}{a!\,b!}
+\sum_{d=0}^{M-1}\ue^{\ui 2\pi d(a-b+k) / M}.}
+The inner geometric sum equals #{M} when #{a-b\equiv -k\pmod M} and
+#{0} otherwise. When #{\kappa\ge|\alpha|}, both
+#{(\kappa\pm\alpha) / 2\ge 0}, so every summand is nonnegative (and
+strictly positive when #{\kappa>|\alpha|}). If
+#{\ue^{\ui\alpha\sin(\Delta\phi)}} is not a coboundary, Item 2 gives
+#{\min_k\lambda_k(0)<0}, while #{\min_k\lambda_k(\kappa)\ge 0} for all
+#{\kappa\ge|\alpha|}, proving #{0<\kappa_c(M,\alpha)\le|\alpha|}.}
 }
