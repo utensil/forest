@@ -1,0 +1,68 @@
+\import{fnip-macros}
+\meta{agent-authored}{true}
+\tag{fnip}
+\taxon{Theorem}
+\title{Linear observability, observers, and Kalman filtering}
+\date{2026-12-19}
+
+\p{Consider a finite-dimensional linear time-invariant system
+with state #{x\in\mathbb{R}^{n}}, input #{u\in\mathbb{R}^{m}},
+and measurement #{y\in\mathbb{R}^{p}},
+##{\dot x = Ax + Bu,\qquad y = Cx}
+(or in discrete time, #{x_{k+1}=Ax_{k}+Bu_{k}}, #{y_{k}=Cx_{k}}).
+Define the \newvocab{observability matrix}
+##{\mathcal{O}(A,C)=\begin{pmatrix} C \\ CA \\ \vdots \\ CA^{n-1} \end{pmatrix}.}
+Then the following hold:}
+
+\ol{
+\li{The pair #{(A,C)} is \newvocab{observable}—meaning any two
+distinct initial states produce distinct output trajectories for
+a given input—if and only if
+#{\operatorname{rank}\mathcal{O}(A,C)=n}
+(\citet{Theorem 23, p. 271; Theorem 25, p. 279}{sontag1998mathematical}).}
+\li{If #{(A,C)} is detectable (in particular if it is observable),
+there exists a gain matrix #{L\in\mathbb{R}^{n\times p}} such
+that #{A+LC} is Hurwitz, so the Luenberger observer
+##{\dot{\hat x} = (A+LC)\hat x + Bu - Ly}
+drives the estimation error #{e=\hat x - x} exponentially to zero
+for every initial state and input
+(\citet{Theorem 31, p. 319}{sontag1998mathematical}).}
+\li{In discrete time with independent zero-mean Gaussian process
+noise #{w_{k}\sim\mathcal{N}(0,Q)} and measurement noise
+#{v_{k}\sim\mathcal{N}(0,R)} (#{R\succ 0}), the Kalman filter
+propagates the posterior mean #{\hat x_{k}} and covariance
+#{P_{k}} via
+##{P_{k+1}^{-}=AP_{k}A^{\top}+Q,\qquad
+  K_{k+1}=P_{k+1}^{-}C^{\top}\bigl(CP_{k+1}^{-}C^{\top}+R\bigr)^{-1},}
+with mean and covariance updates
+##{\hat x_{k+1}=\hat x_{k+1}^{-}+K_{k+1}(y_{k+1}-C\hat x_{k+1}^{-}),\qquad
+  P_{k+1}=(I-K_{k+1}C)P_{k+1}^{-}}
+(compare the continuous-time Riccati duality in
+\citet{§8.3, Theorem 38, pp. 371–374}{sontag1998mathematical}).}
+}
+
+\proof{
+\p{For (1) in discrete time with #{u\equiv 0}, two initial states
+#{x_{1},x_{2}} yield identical outputs for all #{k\ge 0} if and
+only if #{CA^{k}(x_{1}-x_{2})=0} for all #{k\ge 0}. By the
+Cayley–Hamilton theorem, every power #{A^{k}} with #{k\ge n} is
+a linear combination of #{I,A,\dots,A^{n-1}}. Thus that condition
+reduces to #{\mathcal{O}(A,C)(x_{1}-x_{2})=0}, which forces
+#{x_{1}=x_{2}} iff #{\operatorname{rank}\mathcal{O}(A,C)=n}.}
+
+\p{In continuous time, differentiating
+#{Ce^{At}(x_{1}-x_{2})\equiv 0} at #{t=0} yields the same kernel
+condition. Conversely, #{\mathcal{O}(A,C)v=0} implies
+#{CA^{k}v=0} for all #{k\ge 0}, and hence #{Ce^{At}v\equiv 0}.}
+
+\p{For (2), subtracting #{\dot x=Ax+Bu} from the observer gives
+##{\dot e = (A+LC)e.}
+By duality, detectability of #{(A,C)} is equivalent to
+stabilizability of #{(A^{\top},C^{\top})}, guaranteeing a gain
+#{L} with #{A+LC} Hurwitz
+(\citet{Lemma 7.1.2, p. 318}{sontag1998mathematical}).}
+
+\p{For (3), conditioning the joint Gaussian prediction
+#{(x_{k+1},y_{k+1})} on the innovation
+#{y_{k+1}-C\hat x_{k+1}^{-}} gives the linear minimum
+mean-square update with gain #{K_{k+1}}.}}
