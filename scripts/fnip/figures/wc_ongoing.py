@@ -232,9 +232,9 @@ def emit_ongoing_tikz():
         rf"  \draw[black!45,densely dashed] plot coordinates {{{c_pts([px(p[0]) for p in sep_pts], [py(p[1]) for p in sep_pts], k=1)}}};",
         rf"  \draw[thick,black!75,densely dotted] plot coordinates {{{c_pts([px(e) for e in sub.y[0]], [py(i) for i in sub.y[1]], k=4)}}};",
         rf"  \draw[thick] plot coordinates {{{c_pts([px(e) for e in sup.y[0]], [py(i) for i in sup.y[1]], k=4)}}};",
-        rf"  \fill ({px(eqs[0][0]):.3f},{py(eqs[0][1]):.3f}) circle (1.5pt) node[below right] {{$E_{{\mathrm{{low}}}}$}};",
+        rf"  \fill ({px(eqs[0][0]):.3f},{py(eqs[0][1]):.3f}) circle (1.5pt) node[below right] {{$p_{{-}}$}};",
         rf"  \draw[fill=white,thick] ({px(eqs[1][0]):.3f},{py(eqs[1][1]):.3f}) circle (1.5pt);",
-        rf"  \fill ({px(eqs[2][0]):.3f},{py(eqs[2][1]):.3f}) circle (1.5pt) node[above left] {{$E_{{\mathrm{{high}}}}$}};",
+        rf"  \fill ({px(eqs[2][0]):.3f},{py(eqs[2][1]):.3f}) circle (1.5pt) node[above left] {{$p_{{+}}$}};",
         r"  \node[above] at (1.9,2.80) {Phase plane $(E,I)$};",
         r"\end{scope}",
         # Right panel: E(t) with pulse bar

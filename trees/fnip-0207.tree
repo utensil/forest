@@ -3,33 +3,43 @@
 \tag{fnip}
 \taxon{Definition}
 \title{Constrained pursuit and platform-basking dynamics}
-\date{2026-12-19}
+\date{2026-12-20}
 
 \p{Fix a circular bowl of radius #{R>0} containing a turtle of
 radius #{r_{\mathrm{t}}} with pose #{(p,\theta)\in\mathbb{R}^{2}\times S^{1}},
 speed #{v(t)\ge 0}, and bounded turning rate
-#{|u(t)|\le\omega_{\max}}. Its kinematics are
+#{|u(t)|\le\omega_{\max}} (#{\omega_{\max}>0}). Inside the
+interior #{\|p\|<R-r_{\mathrm{t}}}, its kinematics are
 ##{\dot p = v\begin{pmatrix}\cos\theta \\ \sin\theta\end{pmatrix},\qquad
-   \dot\theta = u,\qquad \|p\|\le R-r_{\mathrm{t}},}
+   \dot\theta = u,}
 defining the minimum turning radius
 #{r_{\min}=v/\omega_{\max}} when #{v>0} (compare time-optimal
 bounded-control systems in
-\citet{§4.4, p. 107}{liberzon2011calculus}).}
+\citet{§4.4, p. 107}{liberzon2011calculus}). At the glass wall
+#{\|p\|=R-r_{\mathrm{t}}}, radial position is clamped to
+#{R-r_{\mathrm{t}}} and any outward heading component is
+projected onto the tangent direction so the turtle slides along
+the curved boundary.}
 
 \p{A prey fish moves at #{p_{\mathrm{p}}(t)} along a circular
-path of radius #{r_{\mathrm{p}}<R}. A floating platform of radius
-#{r_{\mathrm{f}}} sits at #{p_{\mathrm{f}}(t)} inside
-#{\|p_{\mathrm{f}}\|\le R-r_{\mathrm{f}}} and moves along the
-pushing direction when the turtle contacts it from behind. A UVB
-lamp produces Gaussian intensity
+path of radius #{r_{\mathrm{p}}\in(0,R)}. A floating platform of
+radius #{r_{\mathrm{f}}} sits at #{p_{\mathrm{f}}(t)} inside
+#{\|p_{\mathrm{f}}\|\le R-r_{\mathrm{f}}} and moves toward the
+lamp when contacted from behind. A UVB lamp produces Gaussian
+irradiance
 ##{I_{\mathrm{UV}}(q)=\exp\Bigl(-\frac{\|q-p_{\mathrm{UV}}\|^{2}}{2\sigma_{\mathrm{UV}}^{2}}\Bigr).}
-A slow homeostatic \newvocab{UVB deficit} #{D(t)\in[0,1]} rises
-at rate #{\varepsilon_{D}>0} in water and drains at rate
-#{\beta_{D}I_{\mathrm{UV}}(p_{\mathrm{f}})} with #{\beta_{D}>0}
-(so #{\dot D=-\beta_{D}I_{\mathrm{UV}}(p_{\mathrm{f}})}) while the
-turtle basks on the platform. A \newvocab{hysteresis switch}
-#{m\in\{0,1\}} sets #{m=1} (push and bask) when
-#{D\ge D_{\mathrm{hi}}} and returns to #{m=0} (hunt) when
-#{D\le D_{\mathrm{lo}}}, with #{0<D_{\mathrm{lo}}<D_{\mathrm{hi}}<1}
-(compare hybrid switching systems in
+A slow homeostatic \newvocab{UVB deficit} #{D(t)\in[0,1]} obeys
+##{\dot D = \varepsilon_{D} - \beta_{D}\,I_{\mathrm{UV}}(p_{\mathrm{f}})\,\mathbf{1}_{\mathrm{bask}},}
+clamped to #{[0,1]}, with constant rise rate #{\varepsilon_{D}>0}
+and drain rate #{\beta_{D}>0} active whenever the turtle is
+basking on a sufficiently lit platform
+(#{I_{\mathrm{UV}}(p_{\mathrm{f}})\ge I_{\mathrm{UV}}^{*}} and
+#{\|p-p_{\mathrm{f}}\|<r_{\mathrm{b}}}). A \newvocab{hysteresis switch}
+#{m\in\{0,1\}} enters #{m=1} (push until
+#{I_{\mathrm{UV}}(p_{\mathrm{f}})\ge I_{\mathrm{UV}}^{*}}, then
+climb and bask) when #{D\ge D_{+}} and returns to #{m=0} (hunt)
+when #{D\le D_{-}}, with #{0<D_{-}<D_{+}<1}. Because
+#{D_{-}<D_{+}} and #{|\dot D|} is bounded, mode transitions have
+a strictly positive dwell time and avoid Zeno chattering (compare
+hybrid switching systems in
 \citet{§7.4, pp. 176–177}{liberzon2011calculus}).}
