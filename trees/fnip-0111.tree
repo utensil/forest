@@ -47,7 +47,149 @@ state where the old equilibrium was.}
 \end{scope}
 \end{tikzpicture}}
 
-\webonly{\<html:img>[src]{/forest/images/fnip/ml-step-ramp.svg}[alt]{Animated comparison of Morris-Lecar step versus 500 ms ramp from 60 to 85}[class]{fnip-anim}}
+\webonly{
+\figure{
+\shadertoy{iTime-3.2}\verb>>>|
+// Live GPU RK4 Morris-Lecar step vs. 500 ms linear ramp (FNIP fnip-0111)
+// Hopf column (Table 3.1): ECA=120, EK=-84, EL=-60, gCa=4.4, gK=8, gL=2,
+// V1=-1.2, V2=18, V3=2, V4=30, C=20, phi=0.04; I: 60 -> 85 at t=20 ms.
+
+float th(float x) { x = clamp(x, -15.0, 15.0); float e = exp(2.0 * x); return (e - 1.0) / (e + 1.0); }
+float ch(float x) { x = clamp(x, -15.0, 15.0); float e = exp(x); return 0.5 * (e + 1.0 / e); }
+
+float segDist(vec2 p, vec2 a, vec2 b) {
+    vec2 pa = p - a, ba = b - a;
+    float h = clamp(dot(pa, ba) / max(dot(ba, ba), 1e-6), 0.0, 1.0);
+    return length(pa - ba * h);
+}
+
+void overBlend(inout vec3 col, inout float alpha, vec3 c, float a) {
+    a = clamp(a, 0.0, 1.0);
+    col = c * a + col * (1.0 - a);
+    alpha = a + alpha * (1.0 - a);
+}
+
+vec2 mlRhs(vec2 y, float I) {
+    float V = y.x, n = y.y;
+    float minf = 0.5 * (1.0 + th((V + 1.2) / 18.0));
+    float ninf = 0.5 * (1.0 + th((V - 2.0) / 30.0));
+    float taun = 1.0 / ch((V - 2.0) / 60.0);
+    float dV = (I - 2.0 * (V + 60.0) - 8.0 * n * (V + 84.0) - 4.4 * minf * (V - 120.0)) / 20.0;
+    float dn = 0.04 * (ninf - n) / taun;
+    return vec2(dV, dn);
+}
+
+vec2 rk4Step(vec2 y, float t, float dt, float isRamp) {
+    float I0 = t < 20.0 ? 60.0 : (isRamp > 0.5 ? 60.0 + 25.0 * clamp((t - 20.0) / 500.0, 0.0, 1.0) : 85.0);
+    float tm = t + 0.5 * dt;
+    float Im = tm < 20.0 ? 60.0 : (isRamp > 0.5 ? 60.0 + 25.0 * clamp((tm - 20.0) / 500.0, 0.0, 1.0) : 85.0);
+    float t1 = t + dt;
+    float I1 = t1 < 20.0 ? 60.0 : (isRamp > 0.5 ? 60.0 + 25.0 * clamp((t1 - 20.0) / 500.0, 0.0, 1.0) : 85.0);
+    vec2 k1 = mlRhs(y, I0);
+    vec2 k2 = mlRhs(y + 0.5 * dt * k1, Im);
+    vec2 k3 = mlRhs(y + 0.5 * dt * k2, Im);
+    vec2 k4 = mlRhs(y + dt * k3, I1);
+    return y + (dt / 6.0) * (k1 + 2.0 * k2 + 2.0 * k3 + k4);
+}
+
+vec2 toP(float t, float V, vec2 o, vec2 sz) {
+    return vec2(o.x + (t / 520.0) * sz.x, o.y + ((V + 58.0) / 102.0) * sz.y);
+}
+
+float dashH(vec2 p, float x0, float x1, float y) {
+    float d = segDist(p, vec2(x0, y), vec2(x1, y));
+    return smoothstep(0.0045, 0.0018, d) * step(fract((p.x - x0) / 0.03), 0.5);
+}
+
+void mainImage(out vec4 fragColor, in vec2 fragCoord) {
+    vec2 uv = fragCoord / iResolution.xy;
+    float asp = iResolution.x / iResolution.y;
+    vec2 p = vec2((uv.x - 0.5) * asp, uv.y - 0.5);
+
+    vec3 col = vec3(0.0);
+    float alpha = 0.0;
+
+    vec3 axisC = vec3(0.49, 0.53, 0.58);
+    vec3 stepC = vec3(0.11, 0.58, 0.55);
+    vec3 rampC = vec3(0.84, 0.44, 0.16);
+    vec3 currC = vec3(0.45, 0.50, 0.85);
+
+    // Cycle time in [0, 520] ms over 5.2 s
+    float tCur = mod(iTime * 100.0, 520.0);
+
+    vec2 oL = vec2(-0.78, -0.32);
+    vec2 oR = vec2( 0.08, -0.32);
+    vec2 sz = vec2( 0.70,  0.64);
+
+    // Axes & V=0 dashed line for both panels
+    for (int k = 0; k < 2; k++) {
+        vec2 o = (k == 0) ? oL : oR;
+        overBlend(col, alpha, axisC, 0.88 * smoothstep(0.005, 0.0018, segDist(p, o, o + vec2(sz.x, 0.0))));
+        overBlend(col, alpha, axisC, 0.88 * smoothstep(0.005, 0.0018, segDist(p, o, o + vec2(0.0, sz.y))));
+        float y0 = o.y + (58.0 / 102.0) * sz.y;
+        overBlend(col, alpha, axisC, 0.35 * dashH(p, o.x, o.x + sz.x, y0));
+        // t = 20 ms marker
+        float x20 = o.x + (20.0 / 520.0) * sz.x;
+        overBlend(col, alpha, currC, 0.32 * smoothstep(0.004, 0.0015, segDist(p, vec2(x20, o.y), vec2(x20, o.y + sz.y))));
+        // Subtle I(t) protocol bar along bottom strip
+        float iY0 = o.y + 0.03;
+        float iY1 = o.y + 0.11;
+        vec2 ip0 = vec2(o.x, iY0);
+        vec2 ip1 = vec2(x20, iY0);
+        vec2 ip2 = (k == 0) ? vec2(x20, iY1) : vec2(o.x + sz.x, iY1);
+        vec2 ip3 = vec2(o.x + sz.x, iY1);
+        float dI = min(segDist(p, ip0, ip1), min(segDist(p, ip1, ip2), segDist(p, ip2, ip3)));
+        overBlend(col, alpha, currC, 0.45 * smoothstep(0.0045, 0.0018, dI));
+    }
+
+    // Live RK4 integration for both step (left) and ramp (right)
+    vec2 yS = vec2(-36.754742, 0.070198);
+    vec2 yR = vec2(-36.754742, 0.070198);
+    vec2 curS = yS, curR = yR;
+    float dt = 520.0 / 260.0;
+    float dSFull = 10.0, dS = 10.0, dRFull = 10.0, dR = 10.0;
+
+    for (int i = 0; i < 260; i++) {
+        float ti = float(i) * dt;
+        float tn = ti + dt;
+        vec2 ySn = rk4Step(yS, ti, dt, 0.0);
+        vec2 yRn = rk4Step(yR, ti, dt, 1.0);
+        vec2 s0 = toP(ti, yS.x, oL, sz), s1 = toP(tn, ySn.x, oL, sz);
+        vec2 r0 = toP(ti, yR.x, oR, sz), r1 = toP(tn, yRn.x, oR, sz);
+        dSFull = min(dSFull, segDist(p, s0, s1));
+        dRFull = min(dRFull, segDist(p, r0, r1));
+        if (tn <= tCur) {
+            dS = min(dS, segDist(p, s0, s1));
+            dR = min(dR, segDist(p, r0, r1));
+            curS = ySn;
+            curR = yRn;
+        }
+        yS = ySn;
+        yR = yRn;
+    }
+
+    // Ghost full traces + active drawn traces
+    overBlend(col, alpha, stepC, 0.24 * smoothstep(0.0055, 0.0020, dSFull));
+    overBlend(col, alpha, rampC, 0.24 * smoothstep(0.0055, 0.0020, dRFull));
+    overBlend(col, alpha, stepC, 0.96 * smoothstep(0.0075, 0.0026, dS));
+    overBlend(col, alpha, rampC, 0.96 * smoothstep(0.0075, 0.0026, dR));
+
+    // Moving time cursor & dots
+    vec2 hS = toP(tCur, curS.x, oL, sz);
+    vec2 hR = toP(tCur, curR.x, oR, sz);
+    overBlend(col, alpha, axisC, 0.30 * smoothstep(0.0038, 0.0014, abs(p.x - hS.x)) * step(oL.y, p.y) * step(p.y, oL.y + sz.y));
+    overBlend(col, alpha, axisC, 0.30 * smoothstep(0.0038, 0.0014, abs(p.x - hR.x)) * step(oR.y, p.y) * step(p.y, oR.y + sz.y));
+    overBlend(col, alpha, stepC, 0.28 * exp(-dot(p - hS, p - hS) * 900.0));
+    overBlend(col, alpha, rampC, 0.28 * exp(-dot(p - hR, p - hR) * 900.0));
+    overBlend(col, alpha, stepC, 0.98 * smoothstep(0.019, 0.012, length(p - hS)));
+    overBlend(col, alpha, rampC, 0.98 * smoothstep(0.019, 0.012, length(p - hR)));
+
+    fragColor = vec4(col, alpha);
+}
+>>>
+\figcaption{Hover to animate live Morris–Lecar dynamics (#{\phi=0.04}) from #{t=0} to #{520} ms: left, instantaneous step #{I_{\mathrm{app}}:60\to 85} at #{t=20} ms fires a spike (#{V\approx +33} mV) before ringing down; right, the #{500} ms linear ramp peaks near #{-28} mV without spiking. Faint lower curves show #{I_{\mathrm{app}}(t)}; dashed lines mark #{V=0}.}
+}
+}
 
 \p{Computed at #{\phi=0.04}: the step applied at #{t=20} ms
 reaches #{V\approx +33} mV before relaxing to rest, whereas the
