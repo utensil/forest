@@ -3,53 +3,76 @@
 \tag{fnip}
 \taxon{Example}
 \title{Disambiguating four shapes by displaced lateral voting}
-\date{2026-12-19}
+\date{2026-12-20}
 
-\p{To test \ref{fnip-0213} in a minimal planar analogue
-(\code{scripts/fnip/figures/monty_voting.py --check}), four objects
-share an identical #{[-1,1]^{2}} body with flat-wall samples
-(#{n=0}) and differ only by high-curvature knobs (#{n=1}) at
-#{1.45} from the origin: \strong{Can} (#{0} knobs), \strong{Mug}
-(#{1} knob at #{+x}), \strong{Vase} (#{2} opposite knobs at
-#{\pm x}), and \strong{Pot} (#{2} adjacent knobs at #{+x,+y}).
-Each object admits four discrete rotations
-#{R\in\{0^{\circ},90^{\circ},180^{\circ},270^{\circ}\}}, with
-#{\varepsilon=0.25} and #{\sigma_{\mathrm{v}}=0.28}.}
+\p{To test \ref{fnip-0213} in a minimal planar analogue, four
+objects share an identical #{[-1,1]^{2}} body with 12
+flat-wall samples at coordinates #{\{-0.7,0,0.7\}} (#{n=0}) and
+differ only by high-curvature knobs (#{n=1}): \strong{Can} (#{0}
+knobs), \strong{Mug} (#{1} knob at #{(1.45,0)} with normal
+#{(1,0)}), \strong{Jug} (#{2} near-corner knobs at
+#{(1.45,0.50)} with normal #{(1,0)} and #{(0.50,1.45)} with
+normal #{(0,1)}), and \strong{Pot} (#{2} wide-spaced knobs at
+#{(1.45,-0.50)} with normal #{(1,0)} and #{(-0.50,1.45)} with
+normal #{(0,1)}). Crucially, \strong{Jug} and \strong{Pot} carry
+the exact same multiset of local features and outward surface
+normals, differing strictly in relative spatial displacement
+(#{1.34} vs. #{2.76} in object coordinates).}
+
+\p{Each object admits four discrete rotations
+#{R\in\{0^{\circ},90^{\circ},180^{\circ},270^{\circ}\}}. The
+scoring constants are #{\Delta e^{R}=+1.0} for aligned normals
+(dot product #{>0.95}) and #{-1.5} otherwise,
+#{\Delta e^{n}=+1.0} for matching curvature (difference
+#{<0.25}) and #{0.0} otherwise, miss penalties
+#{\gamma_{\mathrm{loc}}=1.5} and #{\gamma_{\mathrm{v}}=1.0},
+search radius #{\varepsilon=0.12} (robust across
+#{\varepsilon\pm 0.04}), and vote width #{\sigma_{\mathrm{v}}=0.28}.
+Note that \strong{Can} has #{C_{4}} rotational symmetry, so flat
+walls alone cannot break its fourfold pose tie.}
 
 \p{The true stimulus is \strong{Pot} rotated #{90^{\circ}} CCW,
-so its knobs sit at #{(0,1.45)} and #{(-1.45,0)}. Comparing three
-inference regimes shows why displaced voting outperforms both
-single-patch walking and unordered feature pooling:}
+so its knobs sit at #{(0.50,1.45)} and #{(-1.45,-0.50)}.
+Comparing four inference regimes isolates the specific role of
+spatial displacement:}
 
 \ul{
 \li{\strong{Single LM (sequential walk):} starting on the flat
 back wall, all four objects tie through step #{1} (#{e=4.0}).
-Hitting one knob at step #{2} separates Can (#{5.0}) from a
-three-way tie (#{6.0}); only step #{3} (second knob) isolates Pot
-(#{8.0} vs. #{4.5}).}
+Hitting the first knob at step #{2} separates Can and Mug
+(#{2.5}) from a tie between Jug and Pot (#{6.0}); only step #{3}
+(second knob) isolates Pot (#{8.0} vs. Jug #{4.5}, Can/Mug #{1.0}).}
 \li{\strong{Three LMs, displaced voting (#{t=0}):}
-#{\mathrm{SM}_{1}} touches knob #{(0,1.45)},
-#{\mathrm{SM}_{2}} touches knob #{(-1.45,0)}, and
+#{\mathrm{SM}_{1}} touches knob #{(0.50,1.45)},
+#{\mathrm{SM}_{2}} touches knob #{(-1.45,-0.50)}, and
 #{\mathrm{SM}_{3}} touches the flat wall #{(1,0)}. Pre-vote,
-#{\mathrm{LM}_{1}} ties Mug, Vase, and Pot at #{2.0}. After one
-voting round using #{{}^{B}d_{2\to 1}} and #{{}^{B}d_{3\to 1}},
-evidence splits to Can #{-1.0}, Mug #{2.0}, Vase #{2.0}, and
-\strong{Pot #{4.0}}, with unique winning pose
+#{\mathrm{LM}_{1}} ties Mug, Jug, and Pot at #{2.0} (Can #{1.0}).
+After one voting round using #{{}^{B}d_{2\to 1}} and
+#{{}^{B}d_{3\to 1}}, evidence splits to Can #{-1.0}, Mug #{0.0},
+Jug #{2.0}, and \strong{Pot #{4.0}}, with unique winning pose
 #{(\mathrm{Pot},90^{\circ})}.}
-\li{\strong{Three LMs, bag-of-features ablation:} dropping the
-displacement shift leaves Can at #{1.0} and ties Mug, Vase, and
-Pot all at #{4.0} across five competing object–rotation pairs
-(#{(\mathrm{Mug},90^{\circ})}, #{(\mathrm{Pot},0^{\circ})},
-#{(\mathrm{Pot},90^{\circ})}, #{(\mathrm{Vase},90^{\circ})}, and
-#{(\mathrm{Vase},270^{\circ})}).}
+\li{\strong{Three LMs, rotation-only ablation:} matching both
+object identity and rotation #{(m_{j},R_{j})=(m_{k},R_{k})}
+while omitting the spatial shift #{{}^{B}d_{t}} rules out Can
+(#{1.0}) and Mug (#{3.0}), yet ties #{(\mathrm{Jug},90^{\circ})}
+and #{(\mathrm{Pot},90^{\circ})} at #{4.0} because both share
+identical local features and outward normals at #{R=90^{\circ}}.}
+\li{\strong{Three LMs, bag-of-features ablation:} dropping both
+displacement and rotation leaves Can at #{1.0} and ties Mug, Jug,
+and Pot all at #{4.0} across 5 competing object–rotation pairs
+(#{(\mathrm{Mug},90^{\circ})}, #{(\mathrm{Jug},0^{\circ})},
+#{(\mathrm{Jug},90^{\circ})}, #{(\mathrm{Pot},0^{\circ})}, and
+#{(\mathrm{Pot},90^{\circ})}).}
 }
 
 \webonly{
 \figure{
 \shadertoy{iTime-3.6}\verb>>>|
-// Planar Monty lateral-voting schematic with true e = 0 bar baseline (FNIP fnip-0214)
-// Left: rotated Pot (90 deg CCW), 3 sensor patches, displaced vote pulses, and N_eps search ball.
-// Right: max-evidence bars strictly anchored at e = 0 (positive up, negative down).
+// Planar Monty lateral-voting schematic with 3-regime ablation & e = 0 baseline (FNIP fnip-0214)
+// Left: rotated Pot (90 deg CCW) wide knobs vs. fading Jug near-corner ghost knobs (same normals!),
+//       3 sensor patches, displaced vote pulses, and N_eps search ball.
+// Right: max-evidence bars anchored strictly at e = 0 across displaced (teal/crimson),
+//        rotation-only (violet), and bag-of-features (amber) regimes.
 
 float th(float x) { x = clamp(x, -15.0, 15.0); float e = exp(2.0 * x); return (e - 1.0) / (e + 1.0); }
 float ch(float x) { x = clamp(x, -15.0, 15.0); float e = exp(x); return 0.5 * (e + 1.0 / e); }
@@ -89,6 +112,7 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord) {
     vec3 axisC  = vec3(0.47, 0.51, 0.56);
     vec3 tealC  = vec3(0.11, 0.58, 0.55);
     vec3 negC   = vec3(0.76, 0.28, 0.32);
+    vec3 rotC   = vec3(0.54, 0.30, 0.80);
     vec3 amberC = vec3(0.86, 0.48, 0.14);
     vec3 sm1C   = vec3(0.90, 0.48, 0.10);
     vec3 sm2C   = vec3(0.54, 0.30, 0.80);
@@ -99,36 +123,38 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord) {
     float sVote = smoothstep(0.0, 1.0, voteProg);
     float settle = smoothstep(2.6, 3.6, tc);
 
-    // ---- LEFT PANEL: Rotated Pot (90 deg CCW) + displaced search ball N_eps ----
+    // ---- LEFT PANEL: Rotated Pot (90 deg CCW) wide knobs + Jug ghost knobs + N_eps ball ----
     vec2 orig = vec2(-0.44, -0.02);
-    float sc = 0.175;
-    vec2 sm1 = orig + vec2(0.0, 1.45) * sc;
-    vec2 sm2 = orig + vec2(-1.45, 0.0) * sc;
-    vec2 sm3 = orig + vec2(1.0, 0.0) * sc;
+    float sc = 0.172;
+    vec2 sm1 = orig + vec2( 0.50,  1.45) * sc;
+    vec2 sm2 = orig + vec2(-1.45, -0.50) * sc;
+    vec2 sm3 = orig + vec2( 1.00,  0.00) * sc;
 
     float dBox = boxDist(p, orig, vec2(sc));
     overBlend(col, alpha, axisC, 0.10 * smoothstep(0.004, -0.004, dBox));
     overBlend(col, alpha, axisC, 0.85 * smoothstep(0.0068, 0.0022, abs(dBox)));
 
-    // Epsilon search ball N_eps around SM1 (radius 0.25 * sc) glowing as votes land
-    float epsR = 0.25 * sc;
+    // Search ball N_eps around SM1 (scaled visually from eps=0.12 so it reads crisply)
+    float epsR = 0.22 * sc;
     float dEps = length(p - sm1) - epsR;
     overBlend(col, alpha, tealC, (0.10 + 0.16 * settle) * smoothstep(0.004, -0.004, dEps));
     overBlend(col, alpha, tealC, (0.45 + 0.38 * settle) * smoothstep(0.0048, 0.0016, abs(dEps)));
 
-    // Faint ghost of Vase opposite knob at (+1.45, 0) fading out under displaced voting
-    float ghostAlpha = (1.0 - sVote) * 0.48;
-    float dGhostStem = segDist(p, orig + vec2(sc, 0.0), orig + vec2(1.45 * sc, 0.0));
-    float dGhostKnob = length(p - (orig + vec2(1.45 * sc, 0.0))) - 0.022;
-    overBlend(col, alpha, amberC, ghostAlpha * smoothstep(0.0052, 0.0018, dGhostStem));
-    overBlend(col, alpha, amberC, ghostAlpha * smoothstep(0.0052, 0.0018, abs(dGhostKnob)));
+    // Competing Jug near-corner ghost knobs at (-0.50, 1.45) and (-1.45, 0.50): same normals, fades under displaced vote
+    float ghostAlpha = (1.0 - 0.82 * sVote) * 0.52;
+    vec2 j1 = orig + vec2(-0.50, 1.45) * sc;
+    vec2 j2 = orig + vec2(-1.45, 0.50) * sc;
+    float dGStem = min(segDist(p, orig + vec2(-0.50, 1.0) * sc, j1), segDist(p, orig + vec2(-1.0, 0.50) * sc, j2));
+    float dGKnob = min(abs(length(p - j1) - 0.020), abs(length(p - j2) - 0.020));
+    overBlend(col, alpha, rotC, ghostAlpha * smoothstep(0.0050, 0.0018, dGStem));
+    overBlend(col, alpha, rotC, ghostAlpha * smoothstep(0.0050, 0.0018, dGKnob));
 
-    // True Pot stems and knobs
-    float dSt1 = segDist(p, orig + vec2(0.0, sc), sm1);
-    float dSt2 = segDist(p, orig + vec2(-sc, 0.0), sm2);
+    // True Pot wide-spaced stems and knobs
+    float dSt1 = segDist(p, orig + vec2(0.50, 1.0) * sc, sm1);
+    float dSt2 = segDist(p, orig + vec2(-1.0, -0.50) * sc, sm2);
     overBlend(col, alpha, tealC, 0.90 * smoothstep(0.0065, 0.0022, min(dSt1, dSt2)));
-    overBlend(col, alpha, tealC, 0.92 * smoothstep(0.004, -0.004, length(p - sm1) - 0.024));
-    overBlend(col, alpha, tealC, 0.92 * smoothstep(0.004, -0.004, length(p - sm2) - 0.024));
+    overBlend(col, alpha, tealC, 0.92 * smoothstep(0.004, -0.004, length(p - sm1) - 0.023));
+    overBlend(col, alpha, tealC, 0.92 * smoothstep(0.004, -0.004, length(p - sm2) - 0.023));
 
     // Displacement vectors into SM1
     overBlend(col, alpha, sm2C, 0.72 * dashSeg(p, sm2, sm1, 0.032, 0.55));
@@ -152,52 +178,61 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord) {
     }
 
     // Three sensor patch markers
-    overBlend(col, alpha, sm1C, 0.98 * smoothstep(0.003, -0.003, length(p - sm1) - 0.015));
-    overBlend(col, alpha, sm2C, 0.98 * smoothstep(0.003, -0.003, length(p - sm2) - 0.015));
-    overBlend(col, alpha, sm3C, 0.98 * smoothstep(0.003, -0.003, length(p - sm3) - 0.015));
+    overBlend(col, alpha, sm1C, 0.98 * smoothstep(0.003, -0.003, length(p - sm1) - 0.014));
+    overBlend(col, alpha, sm2C, 0.98 * smoothstep(0.003, -0.003, length(p - sm2) - 0.014));
+    overBlend(col, alpha, sm3C, 0.98 * smoothstep(0.003, -0.003, length(p - sm3) - 0.014));
 
-    // ---- RIGHT PANEL: Evidence bars strictly anchored at e = 0 (range [-1.4, 4.5]) ----
-    vec2 bx0 = vec2(0.05, -0.34);
-    float bw = 0.72, bh = 0.68;
+    // ---- RIGHT PANEL: 3-regime evidence bars anchored at e = 0 (range [-1.4, 4.5]) ----
+    vec2 bx0 = vec2(0.04, -0.34);
+    float bw = 0.74, bh = 0.68;
     float eMin = -1.4, eSpan = 5.9;
     float yZero = bx0.y + ((0.0 - eMin) / eSpan) * bh;
     float yNeg1 = bx0.y + ((-1.0 - eMin) / eSpan) * bh;
     float yTwo  = bx0.y + ((2.0 - eMin) / eSpan) * bh;
     float yFour = bx0.y + ((4.0 - eMin) / eSpan) * bh;
 
-    // Reference gridlines at e = -1, 2, 4 and solid e = 0 zero-axis
     overBlend(col, alpha, axisC, 0.26 * dashSeg(p, vec2(bx0.x, yNeg1), vec2(bx0.x + bw, yNeg1), 0.032, 0.45));
     overBlend(col, alpha, axisC, 0.26 * dashSeg(p, vec2(bx0.x, yTwo),  vec2(bx0.x + bw, yTwo),  0.032, 0.45));
     overBlend(col, alpha, axisC, 0.26 * dashSeg(p, vec2(bx0.x, yFour), vec2(bx0.x + bw, yFour), 0.032, 0.45));
     overBlend(col, alpha, axisC, 0.90 * smoothstep(0.0055, 0.0020, segDist(p, vec2(bx0.x, yZero), vec2(bx0.x + bw, yZero))));
     overBlend(col, alpha, axisC, 0.90 * smoothstep(0.0055, 0.0020, segDist(p, bx0, bx0 + vec2(0.0, bh))));
 
-    // Exact computed values from monty_voting.py
-    float d0 = mix(1.0, -1.0, sVote); float b0 = 1.0;
-    float d1 = 2.0;                   float b1 = mix(2.0, 4.0, sVote);
-    float d2 = 2.0;                   float b2 = mix(2.0, 4.0, sVote);
-    float d3 = mix(2.0,  4.0, sVote); float b3 = mix(2.0, 4.0, sVote);
+    // Exact computed values from monty_voting.py (Can, Mug, Jug, Pot)
+    // Pre-vote: (1, 2, 2, 2) -> Post-vote:
+    //   displaced:       (-1, 0, 2, 4)
+    //   rotation-only:   ( 1, 3, 4, 4)
+    //   bag-of-features: ( 1, 4, 4, 4)
+    float d0 = mix(1.0, -1.0, sVote); float r0 = 1.0;                   float b0 = 1.0;
+    float d1 = mix(2.0,  0.0, sVote); float r1 = mix(2.0, 3.0, sVote);  float b1 = mix(2.0, 4.0, sVote);
+    float d2 = 2.0;                   float r2 = mix(2.0, 4.0, sVote);  float b2 = mix(2.0, 4.0, sVote);
+    float d3 = mix(2.0,  4.0, sVote); float r3 = mix(2.0, 4.0, sVote);  float b3 = mix(2.0, 4.0, sVote);
 
-    float barW = 0.031;
+    float barW = 0.021;
     for (int i = 0; i < 4; i++) {
         float valsD = (i == 0) ? d0 : (i == 1 ? d1 : (i == 2 ? d2 : d3));
+        float valsR = (i == 0) ? r0 : (i == 1 ? r1 : (i == 2 ? r2 : r3));
         float valsB = (i == 0) ? b0 : (i == 1 ? b1 : (i == 2 ? b2 : b3));
 
-        float xc = bx0.x + 0.11 + float(i) * 0.17;
+        float xc = bx0.x + 0.11 + float(i) * 0.175;
         float yD = bx0.y + ((valsD - eMin) / eSpan) * bh;
+        float yR = bx0.y + ((valsR - eMin) / eSpan) * bh;
         float yB = bx0.y + ((valsB - eMin) / eSpan) * bh;
 
         float hD = max(0.003, abs(yD - yZero));
+        float hR = max(0.003, abs(yR - yZero));
         float hB = max(0.003, abs(yB - yZero));
-        vec2 cD = vec2(xc - 0.036, 0.5 * (yZero + yD));
-        vec2 cB = vec2(xc + 0.036, 0.5 * (yZero + yB));
+        vec2 cD = vec2(xc - 0.048, 0.5 * (yZero + yD));
+        vec2 cR = vec2(xc,         0.5 * (yZero + yR));
+        vec2 cB = vec2(xc + 0.048, 0.5 * (yZero + yB));
 
         float boxD = boxDist(p, cD, vec2(barW, 0.5 * hD));
+        float boxR = boxDist(p, cR, vec2(barW, 0.5 * hR));
         float boxB = boxDist(p, cB, vec2(barW, 0.5 * hB));
 
         vec3 colD = valsD < 0.0 ? negC : tealC;
         overBlend(col, alpha, colD,   (i == 3 ? 0.96 : 0.84) * smoothstep(0.003, -0.003, boxD));
-        overBlend(col, alpha, amberC, 0.76 * smoothstep(0.003, -0.003, boxB));
+        overBlend(col, alpha, rotC,   0.78 * smoothstep(0.003, -0.003, boxR));
+        overBlend(col, alpha, amberC, 0.74 * smoothstep(0.003, -0.003, boxB));
 
         if (i == 3 && settle > 0.0) {
             overBlend(col, alpha, tealC, 0.92 * settle * smoothstep(0.006, 0.0018, abs(boxD - 0.002)));
@@ -208,65 +243,81 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord) {
     fragColor = vec4(col, alpha);
 }
 >>>
-\figcaption{Hover to play from #{t=0} (unhover to pause). Left: rotated Pot (#{90^{\circ}} CCW) with displacement-transformed vote pulses from #{\mathrm{SM}_{2}} (violet) and #{\mathrm{SM}_{3}} (blue) arriving inside the #{\varepsilon}-search ball #{\mathcal{N}_{\varepsilon}} around #{\mathrm{SM}_{1}} (orange) while the opposite-knob Vase ghost fades. Right: max evidence anchored at the solid #{e=0} baseline (teal/crimson: displaced voting, isolating Pot at #{4.0} and penalizing Can to #{-1.0}; amber: bag-of-features tie at #{4.0}; dashed gridlines at #{e=-1,2,4}).}
+\figcaption{Hover to play from #{t=0} (unhover to pause). Left: rotated Pot (#{90^{\circ}} CCW) with displacement-transformed vote pulses from #{\mathrm{SM}_{2}} (violet) and #{\mathrm{SM}_{3}} (blue) arriving inside the #{\varepsilon}-search ball #{\mathcal{N}_{\varepsilon}} around #{\mathrm{SM}_{1}} (orange) while the competing near-corner Jug ghost knobs (same local normals, different spacing) fade. Right: max evidence anchored at the solid #{e=0} baseline across displaced voting (teal/crimson: isolates Pot at #{4.0} over Jug #{2.0}, Mug #{0.0}, Can #{-1.0}), rotation-only voting (violet: ties Jug and Pot at #{4.0}), and bag-of-features voting (amber: ties Mug, Jug, and Pot at #{4.0}).}
 }
 }
 
 \texfig{
 \begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\footnotesize,>=Latex]
-% Left panel: rotated Pot (90 deg CCW) with 3 sensors and displacement arrows
+% Left panel: rotated Pot (90 deg CCW) with 3 sensors, displacement arrows, and Jug ghost knobs
 \begin{scope}[shift={(0,0)}]
   \node[font=\sffamily\footnotesize\bfseries] at (0,2.25) {True object: Pot ($R=90^\circ$)};
   \draw[gray!60,line width=0.9pt,fill=gray!8] (-1,-1) rectangle (1,1);
-  \fill[teal!70!black] (0,1.45) circle (3.2pt);
-  \draw[teal!70!black,line width=0.8pt] (0,1.0) -- (0,1.45);
-  \fill[teal!70!black] (-1.45,0) circle (3.2pt);
-  \draw[teal!70!black,line width=0.8pt] (-1.0,0) -- (-1.45,0);
-  \fill[orange!85!black] (0,1.45) circle (2.2pt) node[above=4pt] {$\mathrm{SM}_1$};
-  \fill[violet!80!black] (-1.45,0) circle (2.2pt) node[left=4pt] {$\mathrm{SM}_2$};
-  \fill[blue!70!black] (1.0,0) circle (2.2pt) node[right=4pt] {$\mathrm{SM}_3$};
-  \draw[->,violet!80!black,dashed,line width=0.8pt] (-1.40,0.08) -- (-0.08,1.38) node[midway,above left=6pt,fill=white,inner sep=1pt] {${}^B d_{2\to 1}$};
-  \draw[->,blue!70!black,dashed,line width=0.8pt] (0.94,0.08) -- (0.08,1.38) node[midway,above right=6pt,fill=white,inner sep=1pt] {${}^B d_{3\to 1}$};
+  % Competing Jug knob positions (identical normals, near-corner spacing)
+  \draw[gray!55,densely dashed,line width=0.7pt] (-0.50,1.0) -- (-0.50,1.45);
+  \draw[gray!55,densely dashed,fill=white,line width=0.7pt] (-0.50,1.45) circle (2.6pt);
+  \draw[gray!55,densely dashed,line width=0.7pt] (-1.0,0.50) -- (-1.45,0.50);
+  \draw[gray!55,densely dashed,fill=white,line width=0.7pt] (-1.45,0.50) circle (2.6pt);
+  \node[font=\sffamily\tiny,gray!70!black] at (-1.18,1.58) {Jug knobs};
+  % True Pot wide-spaced knobs at (+0.50, +1.45) and (-1.45, -0.50)
+  \draw[teal!70!black,line width=0.8pt] (0.50,1.0) -- (0.50,1.45);
+  \fill[teal!70!black] (0.50,1.45) circle (3.2pt);
+  \draw[teal!70!black,line width=0.8pt] (-1.0,-0.50) -- (-1.45,-0.50);
+  \fill[teal!70!black] (-1.45,-0.50) circle (3.2pt);
+  % Sensor patches SM1, SM2, SM3
+  \fill[orange!85!black] (0.50,1.45) circle (2.2pt) node[above=4pt] {$\mathrm{SM}_1$};
+  \fill[violet!80!black] (-1.45,-0.50) circle (2.2pt) node[left=4pt] {$\mathrm{SM}_2$};
+  \fill[blue!70!black] (1.0,0.0) circle (2.2pt) node[right=4pt] {$\mathrm{SM}_3$};
+  % Body-frame displacement vectors
+  \draw[->,violet!80!black,dashed,line width=0.8pt] (-1.38,-0.43) -- (0.43,1.38) node[midway,above left=4pt,fill=white,inner sep=1pt] {${}^B d_{2\to 1}$};
+  \draw[->,blue!70!black,dashed,line width=0.8pt] (0.97,0.08) -- (0.53,1.37) node[midway,right=3pt,fill=white,inner sep=1pt] {${}^B d_{3\to 1}$};
 \end{scope}
-% Right panel: Object max-evidence comparison (displaced vs bag-of-features)
-\begin{scope}[shift={(4.0,-1.15)}]
-  \node[font=\sffamily\footnotesize\bfseries] at (2.4,3.4) {Max evidence after 1 voting step};
-  \draw[->] (0,0.49) -- (4.8,0.49) node[right] {object};
+% Right panel: Object max-evidence comparison (displaced vs rotation-only vs bag-of-features)
+\begin{scope}[shift={(3.75,-1.15)}]
+  \node[font=\sffamily\footnotesize\bfseries] at (2.65,3.55) {Max evidence after 1 voting step};
+  \draw[->] (0,0.50) -- (5.25,0.50) node[right] {object};
   \draw[->] (0,-0.15) -- (0,2.85) node[above] {$e$};
-  \draw[gray!35,dashed] (0,0.00) -- (4.7,0.00);
-  \draw[gray!35,dashed] (0,1.47) -- (4.7,1.47);
-  \draw[gray!35,dashed] (0,2.45) -- (4.7,2.45);
+  \draw[gray!35,dashed] (0,0.00) -- (5.10,0.00);
   \node[left,font=\sffamily\scriptsize] at (0,0.00) {$-1.0$};
-  \node[left,font=\sffamily\scriptsize] at (0,0.49) {$0.0$};
-  \node[left,font=\sffamily\scriptsize] at (0,1.47) {$2.0$};
-  \node[left,font=\sffamily\scriptsize] at (0,2.45) {$4.0$};
-  \fill[red!65!black!75] (0.41,0.49) rectangle (0.63,0.00);
-  \fill[orange!80!black!70] (0.67,0.49) rectangle (0.89,0.98);
-  \node[below] at (0.65,-0.22) {Can};
-  \node[below,font=\sffamily\tiny,red!65!black] at (0.48,0.00) {$-1.0$};
-  \node[above,font=\sffamily\tiny,orange!70!black] at (0.82,0.98) {$1.0$};
-  \fill[teal!70!black] (1.51,0.49) rectangle (1.73,1.47);
-  \fill[orange!80!black!70] (1.77,0.49) rectangle (1.99,2.45);
-  \node[below] at (1.75,-0.22) {Mug};
-  \node[above,font=\sffamily\tiny,teal!60!black] at (1.58,1.47) {$2.0$};
-  \node[above,font=\sffamily\tiny,orange!70!black] at (1.92,2.45) {$4.0$};
-  \fill[teal!70!black] (2.61,0.49) rectangle (2.83,1.47);
-  \fill[orange!80!black!70] (2.87,0.49) rectangle (3.09,2.45);
-  \node[below] at (2.85,-0.22) {Vase};
-  \node[above,font=\sffamily\tiny,teal!60!black] at (2.68,1.47) {$2.0$};
-  \node[above,font=\sffamily\tiny,orange!70!black] at (3.02,2.45) {$4.0$};
-  \fill[teal!70!black] (3.71,0.49) rectangle (3.93,2.45);
-  \fill[orange!80!black!70] (3.97,0.49) rectangle (4.19,2.45);
-  \node[below] at (3.95,-0.22) {Pot};
-  \node[above,font=\sffamily\tiny,teal!60!black] at (3.78,2.45) {$4.0$};
-  \node[above,font=\sffamily\tiny,orange!70!black] at (4.12,2.45) {$4.0$};
-  \fill[teal!70!black] (0.55,2.95) rectangle (0.78,3.13); \node[right,font=\sffamily\scriptsize] at (0.80,3.04) {displaced};
-  \fill[orange!80!black!70] (2.35,2.95) rectangle (2.58,3.13); \node[right,font=\sffamily\scriptsize] at (2.60,3.04) {bag-of-features};
+  \node[left,font=\sffamily\scriptsize] at (0,0.50) {$0.0$};
+  \draw[gray!35,dashed] (0,1.50) -- (5.10,1.50);
+  \node[left,font=\sffamily\scriptsize] at (0,1.50) {$2.0$};
+  \draw[gray!35,dashed] (0,2.50) -- (5.10,2.50);
+  \node[left,font=\sffamily\scriptsize] at (0,2.50) {$4.0$};
+  \fill[red!65!black!75] (0.39,0.50) rectangle (0.57,0.00);
+  \fill[violet!70!black!75] (0.61,0.50) rectangle (0.79,1.00);
+  \fill[orange!80!black!70] (0.83,0.50) rectangle (1.01,1.00);
+  \node[below] at (0.70,-0.22) {Can};
+  \node[below,font=\sffamily\tiny,red!65!black] at (0.48,0.00) {$-1$};
+  \node[above,font=\sffamily\tiny,black!75] at (0.81,1.00) {$1,1$};
+  \draw[teal!70!black,line width=1.1pt] (1.64,0.50) -- (1.82,0.50);
+  \fill[violet!70!black!75] (1.86,0.50) rectangle (2.04,2.00);
+  \fill[orange!80!black!70] (2.08,0.50) rectangle (2.26,2.50);
+  \node[below] at (1.95,-0.22) {Mug};
+  \node[above,font=\sffamily\tiny,teal!60!black] at (1.73,0.50) {$0$};
+  \node[above,font=\sffamily\tiny,violet!70!black] at (1.95,2.00) {$3$};
+  \node[above,font=\sffamily\tiny,orange!70!black] at (2.17,2.50) {$4$};
+  \fill[teal!70!black] (2.89,0.50) rectangle (3.07,1.50);
+  \fill[violet!70!black!75] (3.11,0.50) rectangle (3.29,2.50);
+  \fill[orange!80!black!70] (3.33,0.50) rectangle (3.51,2.50);
+  \node[below] at (3.20,-0.22) {Jug};
+  \node[above,font=\sffamily\tiny,teal!60!black] at (2.98,1.50) {$2$};
+  \node[above,font=\sffamily\tiny,black!75] at (3.31,2.50) {$4,4$};
+  \fill[teal!70!black] (4.14,0.50) rectangle (4.32,2.50);
+  \fill[violet!70!black!75] (4.36,0.50) rectangle (4.54,2.50);
+  \fill[orange!80!black!70] (4.58,0.50) rectangle (4.76,2.50);
+  \node[below] at (4.45,-0.22) {Pot};
+  \node[above,font=\sffamily\tiny,teal!60!black] at (4.45,2.50) {$4,4,4$};
+  \fill[teal!70!black] (0.45,3.04) rectangle (0.65,3.20); \node[right,font=\sffamily\scriptsize] at (0.67,3.12) {displaced};
+  \fill[violet!70!black!75] (2.02,3.04) rectangle (2.22,3.20); \node[right,font=\sffamily\scriptsize] at (2.24,3.12) {rot-only};
+  \fill[orange!80!black!70] (3.44,3.04) rectangle (3.64,3.20); \node[right,font=\sffamily\scriptsize] at (3.66,3.12) {bag-of-feat.};
 \end{scope}
 \end{tikzpicture}
 }
 
-\p{Left: rotated \strong{Pot} with three sensor patches and
+\p{Left: rotated \strong{Pot} with three sensor patches,
 instantaneous displacement vectors #{{}^{B}d_{2\to 1}} and
-#{{}^{B}d_{3\to 1}}. Right: max evidence per object at
-#{\mathrm{LM}_{1}} after one voting round.}
+#{{}^{B}d_{3\to 1}}, and dashed ghost knobs for \strong{Jug}
+(identical local normals, nearer corner spacing). Right: max
+evidence per object at #{\mathrm{LM}_{1}} after one voting round
+across displaced, rotation-only, and bag-of-features regimes.}

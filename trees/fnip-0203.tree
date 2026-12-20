@@ -3,46 +3,57 @@
 \tag{fnip}
 \taxon{Theorem}
 \title{Linear observability, observers, and Kalman filtering}
-\date{2026-12-19}
+\date{2026-12-20}
 
 \p{Consider a finite-dimensional linear time-invariant system
 with state #{x\in\mathbb{R}^{n}}, input #{u\in\mathbb{R}^{m}},
 and measurement #{y\in\mathbb{R}^{p}},
 ##{\dot x = Ax + Bu,\qquad y = Cx}
-(or in discrete time, #{x_{k+1}=Ax_{k}+Bu_{k}}, #{y_{k}=Cx_{k}}).
-Define the \newvocab{observability matrix}
-##{\mathcal{O}(A,C)=\begin{pmatrix} C \\ CA \\ \vdots \\ CA^{n-1} \end{pmatrix}.}
+(or in discrete time, #{x_{k+1}=Ax_{k}+Bu_{k}}, #{y_{k}=Cx_{k}}),
+with \vocabk{observability matrix}{fnip-0216} #{\mathcal{O}(A,C)}.
 Then the following hold:}
 
 \ol{
-\li{The pair #{(A,C)} is \newvocab{observable}—meaning any two
-distinct initial states produce distinct output trajectories for
-a given input (over #{0\le k\le n-1} in discrete time, or any
-interval #{[0,\varepsilon]} with #{\varepsilon>0} in continuous
-time)—if and only if #{\operatorname{rank}\mathcal{O}(A,C)=n}
-(\citet{Theorems 23 and 24, p. 271}{sontag1998mathematical}).}
-\li{If #{(A,C)} is detectable (in particular if it is observable),
-there exists a gain matrix #{L\in\mathbb{R}^{n\times p}} such
-that #{A+LC} is Hurwitz (or Schur in discrete time), so the
-Luenberger observer
-##{\dot{\hat x} = (A+LC)\hat x + Bu - Ly}
-drives the estimation error #{e=\hat x - x} exponentially to zero
+\li{The pair #{(A,C)} is \vocabk{observable}{fnip-0216} if and
+only if #{\operatorname{rank}\mathcal{O}(A,C)=n}
+(\citet{§6.2, Theorems 23–24, p. 271}{sontag1998mathematical}).}
+\li{If #{(A,C)} is \vocabk{detectable}{fnip-0216} (in particular
+if it is observable), there exists a gain matrix
+#{L\in\mathbb{R}^{n\times p}} such that #{A+LC} is
+\vocabk{Hurwitz}{fnip-0216} in continuous time (or
+\vocabk{Schur}{fnip-0216} in discrete time), so the Luenberger
+observer
+##{\dot{\hat x} = (A+LC)\hat x + Bu - Ly,\qquad
+   \hat x_{k+1} = (A+LC)\hat x_{k} + Bu_{k} - Ly_{k},}
+in continuous or discrete time respectively, drives the
+estimation error #{e=\hat x - x} exponentially to zero
 for every initial state and input
-(\citet{Theorem 31, p. 319}{sontag1998mathematical}).}
+(\citet{§7.1, Theorem 31, p. 319}{sontag1998mathematical}).}
 \li{Consider the noisy discrete-time system
-##{x_{k+1}=Ax_{k}+Bu_{k}+w_{k},\qquad y_{k}=Cx_{k}+v_{k},}
-with zero-mean Gaussian initial state #{x_{0}} of covariance
-#{P_{0}\succeq 0} and mutually independent Gaussian noises
+##{x_{k+1}=Ax_{k}+Bu_{k}+w_{k}\quad (k\ge 0),\qquad
+   y_{k}=Cx_{k}+v_{k}\quad (k\ge 1),}
+with deterministic inputs #{\{u_{k}\}_{k\ge 0}}, Gaussian prior
+#{x_{0}\sim\mathcal{N}(\hat x_{0},P_{0})} (#{P_{0}\succeq 0}),
+and Gaussian white-noise sequences
 #{w_{k}\sim\mathcal{N}(0,Q)} (#{Q\succeq 0}) and
-#{v_{k}\sim\mathcal{N}(0,R)} (#{R\succ 0}), independent of
-#{x_{0}}. Initialized at #{\hat x_{0}=0}, the Kalman filter propagates the predicted state
-#{\hat x_{k+1}^{-}=A\hat x_{k}+Bu_{k}} and covariance via
-##{P_{k+1}^{-}=AP_{k}A^{\top}+Q,\qquad
-  K_{k+1}=P_{k+1}^{-}C^{\top}\bigl(CP_{k+1}^{-}C^{\top}+R\bigr)^{-1},}
-with posterior mean and covariance updates
+#{v_{k}\sim\mathcal{N}(0,R)} (#{R\succ 0}) that are mutually
+independent across all time indices and independent of #{x_{0}}.
+Then for every #{k\ge 1}, the conditional distribution of
+#{x_{k}} given #{y_{1:k}=(y_{1},\dots,y_{k})} is Gaussian,
+##{x_{k}\mid y_{1:k}\sim\mathcal{N}(\hat x_{k},P_{k}),}
+so #{\hat x_{k}=\mathbb{E}[x_{k}\mid y_{1:k}]} is the
+almost-surely unique minimum-mean-square-error (MMSE) estimator
+of #{x_{k}} among square-integrable functions of #{y_{1:k}}, with
+symmetric positive-semidefinite error covariance
+#{P_{k}=\operatorname{Cov}(x_{k}-\hat x_{k})\succeq 0},
+propagated recursively from #{(\hat x_{0},P_{0})} by
+##{\hat x_{k+1}^{-}=A\hat x_{k}+Bu_{k},\qquad
+   P_{k+1}^{-}=AP_{k}A^{\top}+Q,}
+##{K_{k+1}=P_{k+1}^{-}C^{\top}\bigl(CP_{k+1}^{-}C^{\top}+R\bigr)^{-1},}
 ##{\hat x_{k+1}=\hat x_{k+1}^{-}+K_{k+1}(y_{k+1}-C\hat x_{k+1}^{-}),\qquad
-  P_{k+1}=(I-K_{k+1}C)P_{k+1}^{-}}
-(compare the continuous-time filtering Riccati duality in
+   P_{k+1}=(I-K_{k+1}C)P_{k+1}^{-}}
+(\citet{Theorem 3, pp. 39–41}{kalman1960new}; compare the
+deterministic continuous-time filtering Riccati duality in
 \citet{§8.3, Theorems 39–40, pp. 375–378}{sontag1998mathematical}).}
 }
 
@@ -60,24 +71,51 @@ which forces #{x_{1}=x_{2}} iff
 #{Ce^{At}(x_{1}-x_{2})\equiv 0} on #{[0,\varepsilon]} at #{t=0}
 yields the same kernel condition. Conversely,
 #{\mathcal{O}(A,C)v=0} implies #{CA^{k}v=0} for all #{k\ge 0},
-and hence #{Ce^{At}v\equiv 0}.}
+and hence #{Ce^{At}v\equiv 0} by the power series of #{e^{At}}.}
 
-\p{For (2), subtracting #{\dot x=Ax+Bu} from the observer gives
-##{\dot e = (A+LC)e.}
-By duality, detectability of #{(A,C)} is equivalent to
-stabilizability of #{(A^{\top},C^{\top})}, guaranteeing a gain
-#{L} with #{A+LC} Hurwitz (or Schur in discrete time;
-\citet{Lemma 7.1.2, p. 318}{sontag1998mathematical}).}
+\p{For (2), subtracting the plant from the observer gives
+#{\dot e = (A+LC)e} in continuous time and #{e_{k+1}=(A+LC)e_{k}}
+in discrete time. By duality, detectability of #{(A,C)} is
+equivalent to [stabilizability](fnip-0216) of
+#{(A^{\top},C^{\top})}, which guarantees a matrix
+#{F=L^{\top}} making #{A^{\top}+C^{\top}L^{\top}}—and hence its
+transpose #{A+LC}—Hurwitz or Schur
+(\citet{Proposition 5.5.6, p. 213; Lemma 7.1.2, p. 318}{sontag1998mathematical}).}
 
-\p{For (3), let #{\tilde x^{-}=x_{k+1}-\hat x_{k+1}^{-}} and
-innovation #{r=y_{k+1}-C\hat x_{k+1}^{-}=C\tilde x^{-}+v_{k+1}}.
-Because #{P_{k+1}^{-}\succeq 0} and #{R\succ 0}, the innovation
-covariance #{S_{k+1}=CP_{k+1}^{-}C^{\top}+R} is positive definite
-and invertible, and the cross-covariance is
-#{\mathrm{Cov}(\tilde x^{-},r)=P_{k+1}^{-}C^{\top}}.
-Gaussian conditioning yields
-#{\hat x_{k+1}=\hat x_{k+1}^{-}+K_{k+1}r} with
-#{K_{k+1}=P_{k+1}^{-}C^{\top}S_{k+1}^{-1}}, and posterior
-covariance
-##{P_{k+1}=P_{k+1}^{-}-K_{k+1}S_{k+1}K_{k+1}^{\top}
-  =(I-K_{k+1}C)P_{k+1}^{-}.}}}
+\p{For (3), proceed by induction on #{k\ge 0} with the convention
+#{y_{1:0}=\emptyset}. The base case #{k=0} is the prior
+#{x_{0}\sim\mathcal{N}(\hat x_{0},P_{0})} with #{P_{0}\succeq 0}.
+Assume #{x_{k}\mid y_{1:k}\sim\mathcal{N}(\hat x_{k},P_{k})} with
+#{P_{k}\succeq 0}. Because #{w_{k}} is independent of
+#{(x_{k},y_{1:k})} and #{u_{k}} is deterministic, the predicted
+state #{x_{k+1}=Ax_{k}+Bu_{k}+w_{k}} satisfies
+##{x_{k+1}\mid y_{1:k}\sim\mathcal{N}(\hat x_{k+1}^{-},P_{k+1}^{-}),}
+with #{\hat x_{k+1}^{-}=A\hat x_{k}+Bu_{k}} and
+#{P_{k+1}^{-}=AP_{k}A^{\top}+Q\succeq 0}.}
+
+\p{Because #{v_{k+1}\sim\mathcal{N}(0,R)} is independent of
+#{(x_{k+1},y_{1:k})}, the pair #{(x_{k+1},y_{k+1})} given
+#{y_{1:k}} is jointly Gaussian. Its innovation is
+##{r_{k+1} = y_{k+1} - C\hat x_{k+1}^{-}
+  = C(x_{k+1}-\hat x_{k+1}^{-}) + v_{k+1},}
+with invertible covariance
+#{S_{k+1}=CP_{k+1}^{-}C^{\top}+R\succ 0} (since
+#{P_{k+1}^{-}\succeq 0} and #{R\succ 0}) and cross-covariance
+#{P_{k+1}^{-}C^{\top}}. Standard Gaussian conditioning yields
+#{x_{k+1}\mid y_{1:k+1}\sim\mathcal{N}(\hat x_{k+1},P_{k+1})} with
+#{K_{k+1}=P_{k+1}^{-}C^{\top}S_{k+1}^{-1}} and
+#{\hat x_{k+1}=\hat x_{k+1}^{-}+K_{k+1}r_{k+1}}.}
+
+\p{Substituting #{K_{k+1}S_{k+1}=P_{k+1}^{-}C^{\top}} into
+#{P_{k+1}=P_{k+1}^{-}-K_{k+1}S_{k+1}K_{k+1}^{\top}} gives both
+#{(I-K_{k+1}C)P_{k+1}^{-}} and the symmetric Joseph form
+##{P_{k+1}=(I-K_{k+1}C)P_{k+1}^{-}(I-K_{k+1}C)^{\top}
+  + K_{k+1}RK_{k+1}^{\top}\succeq 0,}
+preserving symmetry and positive semidefiniteness. For any square-integrable measurable estimator
+#{\tilde x(y_{1:k+1})}, orthogonality of
+#{x_{k+1}-\hat x_{k+1}} to square-integrable functions of
+#{y_{1:k+1}} gives
+##{\mathbb{E}\|x_{k+1}-\tilde x\|^{2}
+  =\mathbb{E}\|x_{k+1}-\hat x_{k+1}\|^{2}
+  +\mathbb{E}\|\hat x_{k+1}-\tilde x\|^{2},}
+so #{\hat x_{k+1}} is the almost-surely unique MMSE estimator.}}

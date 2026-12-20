@@ -3,34 +3,46 @@
 \tag{fnip}
 \taxon{Example}
 \title{Reconstructing hidden inhibition from excitatory readout}
-\date{2026-12-19}
+\date{2026-12-20}
 
 \p{Take the Wilson–Cowan system of \ref{fnip-0199} in its
-oscillatory regime: #{w_{EE}=16}, #{w_{EI}=12}, #{w_{IE}=15},
-#{w_{II}=3}, #{a_{E}=1.3}, #{\theta_{E}=4.0}, #{a_{I}=2.0},
-#{\theta_{I}=3.7}, #{r=1}, #{\tau=10} ms, and constant drive
-#{h_{E}=1.25}, #{h_{I}=0}. This produces a stable limit cycle
-with #{E\in[0.102,0.271]} and #{I\in[0.021,0.197]}. Suppose a
-measurement records only noisy excitatory activity,
-#{y_{k}=E(t_{k})+\nu_{k}} with #{C=(1,0)}, #{\Delta t=0.5} ms,
-and #{\sigma=0.03}, leaving the inhibitory coordinate #{I}
-unmeasured.}
+oscillatory parameter regime (\citet{pp. 16–19}{wilson1972excitatory};
+\citet{Fig. 10 (right), p. 11}{cowan2016wilson}): #{w_{EE}=16},
+#{w_{EI}=12}, #{w_{IE}=15}, #{w_{II}=3}, #{a_{E}=1.3},
+#{\theta_{E}=4.0}, #{a_{I}=2.0}, #{\theta_{I}=3.7}, #{r=1},
+#{\tau=10} ms, and constant drive #{h_{E}=1.25}, #{h_{I}=0}. This
+produces a stable limit cycle with #{E\in[0.102,0.271]} and
+#{I\in[0.021,0.197]}. Suppose a measurement records only noisy
+excitatory activity, #{y_{k}=E(t_{k})+\nu_{k}} with #{C=(1,0)},
+#{\Delta t=0.5} ms, and #{\sigma=0.03}, leaving the inhibitory
+coordinate #{I} unmeasured.}
 
-\p{For #{C=(1,0)} and Jacobian #{J=(J_{ij})}, the observability
-matrix of \ref{fnip-0203} is
+\p{For #{C=(1,0)} and Jacobian #{J=(J_{ij})}, the
+[observability matrix](fnip-0216) is
 ##{\mathcal{O}(J,C)=\begin{pmatrix} 1 & 0 \\ J_{EE} & J_{EI} \end{pmatrix},}
 which has full rank #{2} precisely when
 #{J_{EI}=-(1-rE)w_{EI}f_{E}'/\tau\neq 0}. Cutting the feedback
 from inhibition to excitation (#{w_{EI}=0}) drops the rank to
-#{1} and renders #{I} unobservable from #{E}. In the coupled
-network, initializing an extended Kalman filter (clamped to
-#{[0,1]^{2}}, with #{Q=\mathrm{diag}(10^{-5},10^{-5})} and
-#{P_{0}=\mathrm{diag}(0.05,0.05)}) far from the true orbit at
-#{(0.05,0.35)} yields an initial hidden error of #{0.325} in
-#{I}. Using only the noisy #{E}-trace, the filter collapses
-that error over #{80\le t\le 200} ms to a tail RMSE of #{0.006}
-in #{I} and #{0.009} in #{E} (more than three times below the
-measurement noise).}
+#{1} and renders #{I} unobservable from #{E}. Full rank of the
+frozen-point pair #{(J,C)} certifies local observability near a
+given state (\citet{§6.4, Theorem 26, p. 280}{sontag1998mathematical})
+rather than global convergence of a nonlinear filter along a
+limit cycle.}
+
+\p{An extended Kalman filter propagates the mean by one
+fourth-order Runge–Kutta step and updates the predicted
+covariance via #{P_{k+1}^{-}=F_{k}P_{k}F_{k}^{\top}+Q} using the
+second-order discrete transition matrix
+##{F_{k} = I + \Delta t\,J(\hat x_{k})
+  + \tfrac{1}{2}\Delta t^{2}J(\hat x_{k})^{2},}
+clamping estimates to #{[0,1]^{2}} with
+#{Q=\mathrm{diag}(10^{-5},10^{-5})} and
+#{P_{0}=\mathrm{diag}(0.05,0.05)}. Initialized far from the true
+orbit at #{(0.05,0.35)} (initial hidden error #{0.325} in #{I}),
+the filter uses only the noisy #{E}-trace to collapse that error
+over #{80\le t\le 200} ms to a tail RMSE of #{0.006} in #{I} and
+#{0.009} in #{E} (more than three times below the measurement
+noise).}
 
 % generator: scripts/fnip/figures/wc_ongoing.py --fig kalman
 \texfig{\begin{tikzpicture}[line cap=round,line join=round,font=\footnotesize]

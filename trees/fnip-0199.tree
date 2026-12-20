@@ -3,39 +3,49 @@
 \tag{fnip}
 \taxon{Proposition}
 \title{Wilson–Cowan excitatory–inhibitory population system}
-\date{2026-12-19}
+\date{2026-12-20}
 
-\p{Let #{E(t)} and #{I(t)} denote the low-pass-filtered fractions
-of active excitatory and inhibitory neurons in a spatially
+\p{Let #{E(t)} and #{I(t)} denote the time-coarse-grained
+proportions of excitatory and inhibitory neurons activated per
+unit time (dimension #{\mathrm{time}^{-1}}) in a spatially
 homogeneous cortical population, with membrane time constant
-#{\tau>0}, refractory period #{r>0}, synaptic couplings
+#{\tau>0}, refractory period #{r>0} (so #{0\le rE,rI<1} are
+dimensionless refractory fractions), synaptic couplings
 #{w_{EE},w_{EI},w_{IE},w_{II}>0}, and external drives
 #{h_{E}(t),h_{I}(t)}. The Wilson–Cowan equations
-(\citet{(7), p. 9}{cowan2016wilson}) are
+(\citet{pp. 4–10}{wilson1972excitatory};
+\citet{(7), (9), pp. 9–10}{cowan2016wilson}) are
 ##{\tau\dot E = -E + (1-rE)\,f_{E}\bigl(w_{EE}E - w_{EI}I + h_{E}(t)\bigr),}
 ##{\tau\dot I = -I + (1-rI)\,f_{I}\bigl(w_{IE}E - w_{II}I + h_{I}(t)\bigr),}
-where each gain function shifts the logistic sigmoid
-(\citet{(3), p. 9; p. 10}{cowan2016wilson}) with slope #{a_{k}>0}
-and threshold #{\theta_{k}},
+where each shifted logistic response function
+(\citet{pp. 10–11}{wilson1972excitatory};
+compare \citet{(3), p. 9; p. 10}{cowan2016wilson}) with slope
+#{a_{k}>0} and threshold #{\theta_{k}} is
 ##{f_{k}(u)=\bigl(1+e^{-a_{k}(u-\theta_{k})}\bigr)^{-1}
   -\bigl(1+e^{a_{k}\theta_{k}}\bigr)^{-1},}
 so that #{f_{k}(0)=0} and #{f_{k}'(u)>0}.}
 
 \p{At any constant-drive equilibrium #{(E_{*},I_{*})} with
 #{0\le rE_{*}<1} and #{0\le rI_{*}<1}, write
-#{\alpha_{E}=f_{E}(u_{E*})}, #{d_{E}=(1-rE_{*})f_{E}'(u_{E*})>0},
-and analogously #{\alpha_{I},d_{I}}. The Jacobian #{J} satisfies
+#{\alpha_{E}=f_{E}(u_{E*})}, #{\alpha_{I}=f_{I}(u_{I*})},
+#{d_{E}=(1-rE_{*})f_{E}'(u_{E*})>0}, and
+#{d_{I}=(1-rI_{*})f_{I}'(u_{I*})>0}, noting that the equilibrium
+equations give #{1+r\alpha_{E}=(1-rE_{*})^{-1}>0} and
+#{1+r\alpha_{I}=(1-rI_{*})^{-1}>0}. The Jacobian #{J} satisfies
 ##{\tau\,\mathrm{tr}\,J = -(2+r\alpha_{E}+r\alpha_{I})
   + w_{EE}d_{E} - w_{II}d_{I},}
 ##{\tau^{2}\det J = (1+r\alpha_{E}-w_{EE}d_{E})(1+r\alpha_{I}+w_{II}d_{I})
   + w_{EI}w_{IE}d_{E}d_{I}.}
-Consequently, strong recurrent excitation #{w_{EE}d_{E}} relative
-to self-inhibition can drive #{\det J<0} (making the equilibrium
-a saddle, which organizes bistability when outer stable equilibria
-coexist) or, when feedback inhibition #{w_{EI}w_{IE}d_{E}d_{I}}
-keeps #{\det J>0}, provide the spectral crossing #{\mathrm{tr}\,J=0}
-for a Hopf bifurcation (yielding a limit cycle under
-transversality and nondegeneracy).}
+Because #{(d_{E},d_{I},\alpha_{E},\alpha_{I})} depend on the
+equilibrium itself, these identities provide local algebraic
+criteria: an equilibrium with #{w_{EE}d_{E}>1+r\alpha_{E}} is a
+saddle (#{\det J<0}) when cross-inhibition #{w_{EI}w_{IE}d_{E}d_{I}}
+is smaller than
+#{(w_{EE}d_{E}-1-r\alpha_{E})(1+r\alpha_{I}+w_{II}d_{I})}, whereas
+stronger cross-inhibition maintains #{\det J>0} while permitting
+#{\mathrm{tr}\,J=0} for a Hopf bifurcation under transversality
+and nondegeneracy (\ref{fnip-0200}; \ref{fnip-0204};
+\citet{Fig. 10, p. 11}{cowan2016wilson}).}
 
 \proof{
 \p{Differentiating the right-hand sides with respect to #{E} and
@@ -44,13 +54,16 @@ transversality and nondegeneracy).}
   -1 - r\alpha_{E} + w_{EE}d_{E} & -w_{EI}d_{E} \\
    w_{IE}d_{I} & -1 - r\alpha_{I} - w_{II}d_{I}
 \end{pmatrix}.}
-Summing the diagonal entries gives #{\tau\,\mathrm{tr}\,J}.
-Taking the determinant gives
+Because #{E_{*}=(1-rE_{*})\alpha_{E}} at equilibrium,
+#{1+r\alpha_{E}=(1-rE_{*})^{-1}>0}, and similarly
+#{1+r\alpha_{I}=(1-rI_{*})^{-1}>0}. Summing the diagonal entries
+gives #{\tau\,\mathrm{tr}\,J}, and taking the determinant gives
 ##{(1+r\alpha_{E}-w_{EE}d_{E})(1+r\alpha_{I}+w_{II}d_{I})
-  -(-w_{EI}d_{E})(w_{IE}d_{I})=\tau^{2}\det J.}
-Because #{d_{E},d_{I}>0} and #{w_{EI},w_{IE}>0}, the product
-#{w_{EI}w_{IE}d_{E}d_{I}} is strictly positive. Thus when
-#{w_{EE}d_{E}>1+r\alpha_{E}} makes the first factor negative,
-moderate inhibition leaves #{\det J<0} (a saddle), whereas
-stronger cross-inhibition #{w_{EI}w_{IE}d_{E}d_{I}} restores
-#{\det J>0} while allowing #{\mathrm{tr}\,J} to cross zero.}}
+  + w_{EI}w_{IE}d_{E}d_{I}=\tau^{2}\det J.}
+Since #{d_{E},d_{I}>0} and #{w_{EI},w_{IE}>0}, the second term is
+strictly positive while #{1+r\alpha_{I}+w_{II}d_{I}>0}. Thus a
+necessary condition for #{\det J<0} is #{w_{EE}d_{E}>1+r\alpha_{E}},
+with the sign of #{\det J} decided by the balance between the
+first product and #{w_{EI}w_{IE}d_{E}d_{I}}, whereas #{\det J>0}
+and #{\mathrm{tr}\,J=0} yield a pair of purely imaginary
+eigenvalues.}}

@@ -300,29 +300,30 @@ def turtle_knots():
     ts, Pt, Pp, Pf, Ds, modes, switches = turtle_bowl.simulate_arbitration()
     # 145 uniform knots (every 0.167 s) for smooth curved turtle arcs & exact switches
     idx = np.linspace(0, len(ts) - 1, 145).round().astype(int)
-    # Estimate smooth heading from velocity or directly integrate with heading recorded
-    # Re-run tiny loop to capture exact heading th(t) and turning rate u(t)
+    # Re-run exact unified loop to record heading th(t) and turning rate u(t)
     pos = np.array([-0.55, -0.15])
     th = 0.1
     plat = np.array([-0.05, -0.22])
     ang_p = 0.8
     r_p, w_p = 0.68, 0.65
-    D, D_HI, D_LO, mode = 0.58, 0.72, 0.28, 0
+    D, mode = 0.58, 0
     v_t, w_max, dt = 0.62, 3.2, 0.02
-    ths, us = [], []
+    ths, us, pts_chk, ds_chk = [], [], [], []
     for k in range(int(24.0 / dt) + 1):
         fish = np.array([r_p * math.cos(ang_p), r_p * math.sin(ang_p)])
-        if mode == 0 and D >= D_HI:
+        if mode == 0 and D >= turtle_bowl.D_PLUS:
             mode = 1
-        elif mode == 1 and D <= D_LO:
+        elif mode == 1 and D <= turtle_bowl.D_MINUS:
             mode = 0
+        pts_chk.append(pos.copy())
+        ds_chk.append(D)
         uv_p = turtle_bowl.uv_intensity(plat)
+        basking = False
         if mode == 0:
             u = turtle_bowl.steer_toward(pos, th, fish, w_max, kp=4.5)
             speed = v_t
-            D = min(1.0, D + 0.032 * dt)
         else:
-            if uv_p < 0.82:
+            if uv_p < turtle_bowl.UV_BASK_THRESH:
                 to_uv = turtle_bowl.UV_POS - plat
                 dir_uv = to_uv / (np.linalg.norm(to_uv) + 1e-9)
                 push_pt = plat - dir_uv * (turtle_bowl.R_PLAT + 0.04)
@@ -334,20 +335,23 @@ def turtle_knots():
                 else:
                     target, speed = push_pt, v_t
                 u = turtle_bowl.steer_toward(pos, th, target, w_max, kp=5.0)
-                D = min(1.0, D + 0.015 * dt)
             else:
                 u = turtle_bowl.steer_toward(pos, th, plat, w_max, kp=5.0)
                 d_on = np.linalg.norm(pos - plat)
                 speed = 0.45 if d_on > 0.04 else 0.0
-                D = max(0.0, D - 0.11 * uv_p * dt) if d_on < 0.14 else min(1.0, D + 0.015 * dt)
+                if d_on < 0.14:
+                    basking = True
+        dD = turtle_bowl.EPS_D - (turtle_bowl.BETA_D * uv_p if basking else 0.0)
+        D = max(0.0, min(1.0, D + dD * dt))
         ths.append(th)
         us.append(u)
         th = turtle_bowl.wrap(th + u * dt)
         pos = pos + dt * speed * np.array([math.cos(th), math.sin(th)])
-        rad = np.linalg.norm(pos)
-        if rad > turtle_bowl.R_BOWL - turtle_bowl.R_TURTLE:
-            pos = pos * ((turtle_bowl.R_BOWL - turtle_bowl.R_TURTLE) / rad)
+        pos, th = turtle_bowl.project_bowl_wall(pos, th)
         ang_p += w_p * dt
+
+    assert np.allclose(np.array(pts_chk), Pt, atol=1e-12), "turtle_knots trajectory parity mismatch"
+    assert np.allclose(np.array(ds_chk), Ds, atol=1e-12), "turtle_knots deficit parity mismatch"
 
     # kTurtle(i) = vec4(x_t, y_t, th_t, D)
     # kEnv(i)    = vec4(x_p, y_p, mode, sign_u)

@@ -3,10 +3,12 @@
 
 Combines:
   1. Constrained Dubins-like pursuit inside a circular bowl (radius R = 1)
-     with bounded turning rate |u| <= w_max (min turn radius r_min = v / w_max).
+     with bounded turning rate |u| <= w_max (min turn radius r_min = v / w_max)
+     and a shared radial-clamp + outward-velocity tangent-slide wall law.
   2. Contact-driven manipulation of a floating platform toward a UVB lamp spot.
   3. Two-timescale hysteresis arbitration between fast prey pursuit and slow
-     homeostatic UVB deficit D(t).
+     homeostatic UVB deficit D(t) obeying one unified law:
+       dD/dt = EPS_D - BETA_D * I_UV(p_f) * 1_{basking},  clamped to [0, 1].
 
 Usage:
   uv run --with numpy python scripts/fnip/figures/turtle_bowl.py --check
@@ -23,6 +25,11 @@ UV_POS = np.array([0.48, 0.36])
 UV_SIGMA = 0.28
 R_TURTLE = 0.10
 R_PLAT = 0.20
+EPS_D = 0.032
+BETA_D = 0.11
+UV_BASK_THRESH = 0.82
+D_MINUS = 0.28
+D_PLUS = 0.72
 
 
 def wrap(a):
@@ -37,6 +44,21 @@ def uv_intensity(p):
 def steer_toward(pos, th, target, w_max, kp=4.0):
     ang = math.atan2(target[1] - pos[1], target[0] - pos[0])
     return max(-w_max, min(w_max, kp * wrap(ang - th)))
+
+
+def project_bowl_wall(pos, th):
+    """Shared bowl-wall contact law: clamp radius to R - r_t and slide heading
+    tangentially along the curved glass whenever velocity points outward."""
+    rad = np.linalg.norm(pos)
+    if rad > R_BOWL - R_TURTLE:
+        pos = pos * ((R_BOWL - R_TURTLE) / rad)
+        nrm = pos / np.linalg.norm(pos)
+        dvec = np.array([math.cos(th), math.sin(th)])
+        if np.dot(dvec, nrm) > 0:
+            tvec = dvec - np.dot(dvec, nrm) * nrm
+            if np.linalg.norm(tvec) > 1e-6:
+                th = math.atan2(tvec[1], tvec[0])
+    return pos, th
 
 
 def simulate_pursuit(w_max, v_t=0.55, v_p=0.50, dt=0.02, T=12.0):
@@ -58,16 +80,7 @@ def simulate_pursuit(w_max, v_t=0.55, v_p=0.50, dt=0.02, T=12.0):
         u = steer_toward(pos, th, p_pos, w_max, kp=4.5)
         th = wrap(th + u * dt)
         pos = pos + dt * v_t * np.array([math.cos(th), math.sin(th)])
-        rad = np.linalg.norm(pos)
-        if rad > R_BOWL - R_TURTLE:
-            pos = pos * ((R_BOWL - R_TURTLE) / rad)
-            # Gently slide tangent along the curved glass
-            nrm = pos / np.linalg.norm(pos)
-            dvec = np.array([math.cos(th), math.sin(th)])
-            if np.dot(dvec, nrm) > 0:
-                tvec = dvec - np.dot(dvec, nrm) * nrm
-                if np.linalg.norm(tvec) > 1e-6:
-                    th = math.atan2(tvec[1], tvec[0])
+        pos, th = project_bowl_wall(pos, th)
         ang_p += w_p * dt
     return np.array(traj_t), np.array(traj_p), capture_t
 
@@ -82,7 +95,6 @@ def simulate_arbitration(dt=0.02, T=24.0):
     w_p = 0.65
 
     D = 0.58       # slow UVB deficit (0 = satisfied, 1 = urgent)
-    D_HI, D_LO = 0.72, 0.28
     mode = 0       # 0 = hunt, 1 = push/bask
 
     v_t = 0.62
@@ -93,11 +105,11 @@ def simulate_arbitration(dt=0.02, T=24.0):
     for k in range(int(T / dt) + 1):
         t = k * dt
         fish = np.array([r_p * math.cos(ang_p), r_p * math.sin(ang_p)])
-        # Hysteresis arbitration
+        # Hysteresis arbitration (D_- < D_+ prevents Zeno chattering)
         prev_mode = mode
-        if mode == 0 and D >= D_HI:
+        if mode == 0 and D >= D_PLUS:
             mode = 1
-        elif mode == 1 and D <= D_LO:
+        elif mode == 1 and D <= D_MINUS:
             mode = 0
         if mode != prev_mode:
             switch_times.append((t, mode))
@@ -110,13 +122,13 @@ def simulate_arbitration(dt=0.02, T=24.0):
         modes.append(mode)
 
         uv_p = uv_intensity(plat)
+        basking = False
         if mode == 0:
             # Hunt fast fish
             u = steer_toward(pos, th, fish, w_max, kp=4.5)
             speed = v_t
-            D = min(1.0, D + 0.032 * dt)
         else:
-            if uv_p < 0.82:
+            if uv_p < UV_BASK_THRESH:
                 # Approach the side of the platform opposite UV_POS to push it under the lamp
                 to_uv = UV_POS - plat
                 d_uv = np.linalg.norm(to_uv) + 1e-9
@@ -134,22 +146,21 @@ def simulate_arbitration(dt=0.02, T=24.0):
                     target = push_pt
                     speed = v_t
                 u = steer_toward(pos, th, target, w_max, kp=5.0)
-                D = min(1.0, D + 0.015 * dt)
             else:
                 # Platform is lit: climb on top and bask
                 u = steer_toward(pos, th, plat, w_max, kp=5.0)
                 d_on = np.linalg.norm(pos - plat)
                 speed = 0.45 if d_on > 0.04 else 0.0
                 if d_on < 0.14:
-                    D = max(0.0, D - 0.11 * uv_p * dt)
-                else:
-                    D = min(1.0, D + 0.015 * dt)
+                    basking = True
+
+        # Unified slow deficit ODE: dD/dt = EPS_D - BETA_D * I_UV(p_f) * 1_{basking}, clamped to [0, 1]
+        dD = EPS_D - (BETA_D * uv_p if basking else 0.0)
+        D = max(0.0, min(1.0, D + dD * dt))
 
         th = wrap(th + u * dt)
         pos = pos + dt * speed * np.array([math.cos(th), math.sin(th)])
-        rad = np.linalg.norm(pos)
-        if rad > R_BOWL - R_TURTLE:
-            pos = pos * ((R_BOWL - R_TURTLE) / rad)
+        pos, th = project_bowl_wall(pos, th)
         ang_p += w_p * dt
 
     return np.array(ts), np.array(P_t), np.array(P_p), np.array(P_f), np.array(Ds), np.array(modes), switch_times
@@ -157,7 +168,7 @@ def simulate_arbitration(dt=0.02, T=24.0):
 
 def run_check():
     _, _, t_tight = simulate_pursuit(w_max=3.2)   # r_min = 0.172 << R
-    _, _, t_wide = simulate_pursuit(w_max=0.65)   # r_min = 0.846 ~ R
+    _, _, t_wide = simulate_pursuit(w_max=0.65)   # r_min = 0.846 > r_p = 0.72
     print(f"Pursuit capture: tight turn (w_max=3.2, r_min={0.55/3.2:.3f}) t={t_tight}, wide turn (w_max=0.65, r_min={0.55/0.65:.3f}) t={t_wide}", file=sys.stderr)
     assert t_tight is not None and t_tight < 6.0
     assert t_wide is None or t_wide > t_tight * 2.0
@@ -166,7 +177,7 @@ def run_check():
     uv_start = uv_intensity(Pf[0])
     uv_max = max(uv_intensity(p) for p in Pf)
     print(f"Arbitration: UV(plat) start={uv_start:.3f} -> max={uv_max:.3f}, D=[{Ds.min():.3f}, {Ds.max():.3f}], switches={[(round(t,2), m) for t,m in switches]}", file=sys.stderr)
-    assert uv_max > 0.82, "platform never pushed under UVB lamp"
+    assert uv_max > UV_BASK_THRESH, "platform never pushed under UVB lamp"
     assert len(switches) >= 2, f"expected hunt->bask->hunt cycle, got {switches}"
     print("CHECK OK", file=sys.stderr)
 
@@ -203,10 +214,10 @@ def emit_tikz():
         r"  \draw[->] (4.15,0.35) -- (4.15,2.80) node[above] {$D$};",
         rf"  \draw ({tx(12):.3f},0.35) -- ({tx(12):.3f},0.30) node[below] {{$12$}};",
         rf"  \draw ({tx(24):.3f},0.35) -- ({tx(24):.3f},0.30) node[below] {{$24$}};",
-        rf"  \draw (4.15,{dy(0.28):.3f}) -- (4.10,{dy(0.28):.3f}) node[left] {{$D_{{\mathrm{{lo}}}}$}};",
-        rf"  \draw (4.15,{dy(0.72):.3f}) -- (4.10,{dy(0.72):.3f}) node[left] {{$D_{{\mathrm{{hi}}}}$}};",
-        rf"  \draw[black!40,densely dashed] (4.15,{dy(0.28):.3f}) -- (9.15,{dy(0.28):.3f});",
-        rf"  \draw[black!40,densely dashed] (4.15,{dy(0.72):.3f}) -- (9.15,{dy(0.72):.3f});",
+        rf"  \draw (4.15,{dy(D_MINUS):.3f}) -- (4.10,{dy(D_MINUS):.3f}) node[left] {{$D_{{-}}$}};",
+        rf"  \draw (4.15,{dy(D_PLUS):.3f}) -- (4.10,{dy(D_PLUS):.3f}) node[left] {{$D_{{+}}$}};",
+        rf"  \draw[black!40,densely dashed] (4.15,{dy(D_MINUS):.3f}) -- (9.15,{dy(D_MINUS):.3f});",
+        rf"  \draw[black!40,densely dashed] (4.15,{dy(D_PLUS):.3f}) -- (9.15,{dy(D_PLUS):.3f});",
         rf"  \draw[thick] plot coordinates {{{c_pts([tx(t) for t in ts], [dy(d) for d in Ds], k=12)}}};",
         r"  \node[above] at (6.65,2.85) {Slow UVB deficit and hysteresis};",
         r"\end{tikzpicture}",
