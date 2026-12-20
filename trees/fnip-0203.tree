@@ -1,0 +1,83 @@
+\import{fnip-macros}
+\meta{agent-authored}{true}
+\tag{fnip}
+\taxon{Theorem}
+\title{Linear observability, observers, and Kalman filtering}
+\date{2026-12-19}
+
+\p{Consider a finite-dimensional linear time-invariant system
+with state #{x\in\mathbb{R}^{n}}, input #{u\in\mathbb{R}^{m}},
+and measurement #{y\in\mathbb{R}^{p}},
+##{\dot x = Ax + Bu,\qquad y = Cx}
+(or in discrete time, #{x_{k+1}=Ax_{k}+Bu_{k}}, #{y_{k}=Cx_{k}}).
+Define the \newvocab{observability matrix}
+##{\mathcal{O}(A,C)=\begin{pmatrix} C \\ CA \\ \vdots \\ CA^{n-1} \end{pmatrix}.}
+Then the following hold:}
+
+\ol{
+\li{The pair #{(A,C)} is \newvocab{observable}—meaning any two
+distinct initial states produce distinct output trajectories for
+a given input (over #{0\le k\le n-1} in discrete time, or any
+interval #{[0,\varepsilon]} with #{\varepsilon>0} in continuous
+time)—if and only if #{\operatorname{rank}\mathcal{O}(A,C)=n}
+(\citet{Theorems 23 and 24, p. 271}{sontag1998mathematical}).}
+\li{If #{(A,C)} is detectable (in particular if it is observable),
+there exists a gain matrix #{L\in\mathbb{R}^{n\times p}} such
+that #{A+LC} is Hurwitz (or Schur in discrete time), so the
+Luenberger observer
+##{\dot{\hat x} = (A+LC)\hat x + Bu - Ly}
+drives the estimation error #{e=\hat x - x} exponentially to zero
+for every initial state and input
+(\citet{Theorem 31, p. 319}{sontag1998mathematical}).}
+\li{Consider the noisy discrete-time system
+##{x_{k+1}=Ax_{k}+Bu_{k}+w_{k},\qquad y_{k}=Cx_{k}+v_{k},}
+with zero-mean Gaussian initial state #{x_{0}} of covariance
+#{P_{0}\succeq 0} and mutually independent Gaussian noises
+#{w_{k}\sim\mathcal{N}(0,Q)} (#{Q\succeq 0}) and
+#{v_{k}\sim\mathcal{N}(0,R)} (#{R\succ 0}), independent of
+#{x_{0}}. Initialized at #{\hat x_{0}=0}, the Kalman filter propagates the predicted state
+#{\hat x_{k+1}^{-}=A\hat x_{k}+Bu_{k}} and covariance via
+##{P_{k+1}^{-}=AP_{k}A^{\top}+Q,\qquad
+  K_{k+1}=P_{k+1}^{-}C^{\top}\bigl(CP_{k+1}^{-}C^{\top}+R\bigr)^{-1},}
+with posterior mean and covariance updates
+##{\hat x_{k+1}=\hat x_{k+1}^{-}+K_{k+1}(y_{k+1}-C\hat x_{k+1}^{-}),\qquad
+  P_{k+1}=(I-K_{k+1}C)P_{k+1}^{-}}
+(compare the continuous-time filtering Riccati duality in
+\citet{§8.3, Theorems 39–40, pp. 375–378}{sontag1998mathematical}).}
+}
+
+\proof{
+\p{For (1) in discrete time, the forced input cancels in the
+output difference #{y^{(1)}_{k}-y^{(2)}_{k}=CA^{k}(x_{1}-x_{2})}.
+By the Cayley–Hamilton theorem, every power #{A^{k}} with
+#{k\ge n} is a linear combination of #{I,A,\dots,A^{n-1}}.
+Thus #{y^{(1)}_{k}=y^{(2)}_{k}} for all #{k\ge 0} (equivalently
+#{0\le k\le n-1}) reduces to #{\mathcal{O}(A,C)(x_{1}-x_{2})=0},
+which forces #{x_{1}=x_{2}} iff
+#{\operatorname{rank}\mathcal{O}(A,C)=n}.}
+
+\p{In continuous time, differentiating
+#{Ce^{At}(x_{1}-x_{2})\equiv 0} on #{[0,\varepsilon]} at #{t=0}
+yields the same kernel condition. Conversely,
+#{\mathcal{O}(A,C)v=0} implies #{CA^{k}v=0} for all #{k\ge 0},
+and hence #{Ce^{At}v\equiv 0}.}
+
+\p{For (2), subtracting #{\dot x=Ax+Bu} from the observer gives
+##{\dot e = (A+LC)e.}
+By duality, detectability of #{(A,C)} is equivalent to
+stabilizability of #{(A^{\top},C^{\top})}, guaranteeing a gain
+#{L} with #{A+LC} Hurwitz (or Schur in discrete time;
+\citet{Lemma 7.1.2, p. 318}{sontag1998mathematical}).}
+
+\p{For (3), let #{\tilde x^{-}=x_{k+1}-\hat x_{k+1}^{-}} and
+innovation #{r=y_{k+1}-C\hat x_{k+1}^{-}=C\tilde x^{-}+v_{k+1}}.
+Because #{P_{k+1}^{-}\succeq 0} and #{R\succ 0}, the innovation
+covariance #{S_{k+1}=CP_{k+1}^{-}C^{\top}+R} is positive definite
+and invertible, and the cross-covariance is
+#{\mathrm{Cov}(\tilde x^{-},r)=P_{k+1}^{-}C^{\top}}.
+Gaussian conditioning yields
+#{\hat x_{k+1}=\hat x_{k+1}^{-}+K_{k+1}r} with
+#{K_{k+1}=P_{k+1}^{-}C^{\top}S_{k+1}^{-1}}, and posterior
+covariance
+##{P_{k+1}=P_{k+1}^{-}-K_{k+1}S_{k+1}K_{k+1}^{\top}
+  =(I-K_{k+1}C)P_{k+1}^{-}.}}}

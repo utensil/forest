@@ -1,0 +1,330 @@
+\import{fnip-macros}
+\meta{agent-authored}{true}
+\tag{fnip}
+\taxon{Example}
+\title{Reconstructing hidden inhibition from excitatory readout}
+\date{2026-12-19}
+
+\p{Take the Wilson–Cowan system of \ref{fnip-0199} in its
+oscillatory regime: #{w_{EE}=16}, #{w_{EI}=12}, #{w_{IE}=15},
+#{w_{II}=3}, #{a_{E}=1.3}, #{\theta_{E}=4.0}, #{a_{I}=2.0},
+#{\theta_{I}=3.7}, #{r=1}, #{\tau=10} ms, and constant drive
+#{h_{E}=1.25}, #{h_{I}=0}. This produces a stable limit cycle
+with #{E\in[0.102,0.271]} and #{I\in[0.021,0.197]}. Suppose a
+measurement records only noisy excitatory activity,
+#{y_{k}=E(t_{k})+\nu_{k}} with #{C=(1,0)}, #{\Delta t=0.5} ms,
+and #{\sigma=0.03}, leaving the inhibitory coordinate #{I}
+unmeasured.}
+
+\p{For #{C=(1,0)} and Jacobian #{J=(J_{ij})}, the observability
+matrix of \ref{fnip-0203} is
+##{\mathcal{O}(J,C)=\begin{pmatrix} 1 & 0 \\ J_{EE} & J_{EI} \end{pmatrix},}
+which has full rank #{2} precisely when
+#{J_{EI}=-(1-rE)w_{EI}f_{E}'/\tau\neq 0}. Cutting the feedback
+from inhibition to excitation (#{w_{EI}=0}) drops the rank to
+#{1} and renders #{I} unobservable from #{E}. In the coupled
+network, initializing an extended Kalman filter (clamped to
+#{[0,1]^{2}}, with #{Q=\mathrm{diag}(10^{-5},10^{-5})} and
+#{P_{0}=\mathrm{diag}(0.05,0.05)}) far from the true orbit at
+#{(0.05,0.35)} yields an initial hidden error of #{0.325} in
+#{I}. Using only the noisy #{E}-trace, the filter collapses
+that error over #{80\le t\le 200} ms to a tail RMSE of #{0.006}
+in #{I} and #{0.009} in #{E} (more than three times below the
+measurement noise).}
+
+% generator: scripts/fnip/figures/wc_ongoing.py --fig kalman
+\texfig{\begin{tikzpicture}[line cap=round,line join=round,font=\footnotesize]
+  \useasboundingbox (-0.75,-0.55) rectangle (9.80,3.05);
+\begin{scope}
+  \draw[->] (0,0) -- (4.50,0) node[right] {$t$};
+  \draw[->] (0,0) -- (0,2.70) node[above] {$E$};
+  \draw (2.150,0) -- (2.150,-0.05) node[below] {$100$};
+  \draw (4.300,0) -- (4.300,-0.05) node[below] {$200$};
+  \draw (0,0.909) -- (-0.05,0.909) node[left] {$0.2$};
+  \draw (0,1.818) -- (-0.05,1.818) node[left] {$0.4$};
+  \fill[black!35] (0.000,0.537) circle (0.7pt);
+  \fill[black!35] (0.086,0.560) circle (0.7pt);
+  \fill[black!35] (0.172,0.756) circle (0.7pt);
+  \fill[black!35] (0.258,0.930) circle (0.7pt);
+  \fill[black!35] (0.344,1.157) circle (0.7pt);
+  \fill[black!35] (0.430,1.232) circle (0.7pt);
+  \fill[black!35] (0.516,1.004) circle (0.7pt);
+  \fill[black!35] (0.602,0.692) circle (0.7pt);
+  \fill[black!35] (0.688,0.700) circle (0.7pt);
+  \fill[black!35] (0.774,0.396) circle (0.7pt);
+  \fill[black!35] (0.860,0.540) circle (0.7pt);
+  \fill[black!35] (0.946,0.528) circle (0.7pt);
+  \fill[black!35] (1.032,0.296) circle (0.7pt);
+  \fill[black!35] (1.118,0.395) circle (0.7pt);
+  \fill[black!35] (1.204,0.542) circle (0.7pt);
+  \fill[black!35] (1.290,0.695) circle (0.7pt);
+  \fill[black!35] (1.376,1.061) circle (0.7pt);
+  \fill[black!35] (1.462,1.255) circle (0.7pt);
+  \fill[black!35] (1.548,0.906) circle (0.7pt);
+  \fill[black!35] (1.634,0.582) circle (0.7pt);
+  \fill[black!35] (1.720,0.525) circle (0.7pt);
+  \fill[black!35] (1.806,0.534) circle (0.7pt);
+  \fill[black!35] (1.892,0.709) circle (0.7pt);
+  \fill[black!35] (1.978,0.524) circle (0.7pt);
+  \fill[black!35] (2.064,0.413) circle (0.7pt);
+  \fill[black!35] (2.150,0.540) circle (0.7pt);
+  \fill[black!35] (2.236,0.443) circle (0.7pt);
+  \fill[black!35] (2.322,0.783) circle (0.7pt);
+  \fill[black!35] (2.408,1.008) circle (0.7pt);
+  \fill[black!35] (2.494,1.272) circle (0.7pt);
+  \fill[black!35] (2.580,1.007) circle (0.7pt);
+  \fill[black!35] (2.666,1.304) circle (0.7pt);
+  \fill[black!35] (2.752,0.785) circle (0.7pt);
+  \fill[black!35] (2.838,0.664) circle (0.7pt);
+  \fill[black!35] (2.924,0.506) circle (0.7pt);
+  \fill[black!35] (3.010,0.541) circle (0.7pt);
+  \fill[black!35] (3.096,0.422) circle (0.7pt);
+  \fill[black!35] (3.182,0.515) circle (0.7pt);
+  \fill[black!35] (3.268,0.513) circle (0.7pt);
+  \fill[black!35] (3.354,0.860) circle (0.7pt);
+  \fill[black!35] (3.440,0.940) circle (0.7pt);
+  \fill[black!35] (3.526,0.987) circle (0.7pt);
+  \fill[black!35] (3.612,1.122) circle (0.7pt);
+  \fill[black!35] (3.698,1.238) circle (0.7pt);
+  \fill[black!35] (3.784,0.733) circle (0.7pt);
+  \fill[black!35] (3.870,0.636) circle (0.7pt);
+  \fill[black!35] (3.956,0.583) circle (0.7pt);
+  \fill[black!35] (4.042,0.466) circle (0.7pt);
+  \fill[black!35] (4.128,0.247) circle (0.7pt);
+  \fill[black!35] (4.214,0.400) circle (0.7pt);
+  \fill[black!35] (4.300,0.468) circle (0.7pt);
+  \draw[thick,black!75] plot coordinates {(0.000,0.495) (0.043,0.522) (0.086,0.563) (0.129,0.621) (0.172,0.706) (0.215,0.829) (0.258,0.989) (0.301,1.142) (0.344,1.227) (0.387,1.214) (0.430,1.131) (0.473,1.021) (0.516,0.912) (0.559,0.814) (0.602,0.730) (0.645,0.660) (0.688,0.603) (0.731,0.557) (0.774,0.522) (0.817,0.496) (0.860,0.477) (0.903,0.467) (0.946,0.463) (0.989,0.466) (1.032,0.476) (1.075,0.494) (1.118,0.522) (1.161,0.563) (1.204,0.623) (1.247,0.710) (1.290,0.835) (1.333,0.995) (1.376,1.148) (1.419,1.229) (1.462,1.212) (1.505,1.127) (1.548,1.017) (1.591,0.908) (1.634,0.810) (1.677,0.726) (1.720,0.657) (1.763,0.600) (1.806,0.555) (1.849,0.520) (1.892,0.494) (1.935,0.476) (1.978,0.466) (2.021,0.462) (2.064,0.465) (2.107,0.475) (2.150,0.494) (2.193,0.522) (2.236,0.563) (2.279,0.623) (2.322,0.710) (2.365,0.835) (2.408,0.996) (2.451,1.148) (2.494,1.229) (2.537,1.212) (2.580,1.127) (2.623,1.016) (2.666,0.907) (2.709,0.810) (2.752,0.726) (2.795,0.657) (2.838,0.600) (2.881,0.555) (2.924,0.520) (2.967,0.494) (3.010,0.476) (3.053,0.465) (3.096,0.462) (3.139,0.465) (3.182,0.475) (3.225,0.493) (3.268,0.521) (3.311,0.562) (3.354,0.622) (3.397,0.708) (3.440,0.833) (3.483,0.994) (3.526,1.147) (3.569,1.229) (3.612,1.213) (3.655,1.128) (3.698,1.018) (3.741,0.908) (3.784,0.811) (3.827,0.727) (3.870,0.657) (3.913,0.600) (3.956,0.555) (3.999,0.520) (4.042,0.494) (4.085,0.476) (4.128,0.465) (4.171,0.462) (4.214,0.465) (4.257,0.475) (4.300,0.493)};
+  \draw[thick,densely dashed] plot coordinates {(0.000,0.227) (0.043,0.429) (0.086,0.401) (0.129,0.423) (0.172,0.666) (0.215,0.840) (0.258,1.010) (0.301,1.188) (0.344,1.276) (0.387,1.242) (0.430,1.135) (0.473,1.018) (0.516,0.928) (0.559,0.811) (0.602,0.702) (0.645,0.632) (0.688,0.600) (0.731,0.566) (0.774,0.474) (0.817,0.475) (0.860,0.478) (0.903,0.425) (0.946,0.445) (0.989,0.462) (1.032,0.389) (1.075,0.407) (1.118,0.474) (1.161,0.529) (1.204,0.575) (1.247,0.656) (1.290,0.814) (1.333,1.062) (1.376,1.180) (1.419,1.213) (1.462,1.170) (1.505,1.194) (1.548,1.011) (1.591,0.905) (1.634,0.770) (1.677,0.721) (1.720,0.627) (1.763,0.603) (1.806,0.563) (1.849,0.516) (1.892,0.488) (1.935,0.503) (1.978,0.509) (2.021,0.460) (2.064,0.505) (2.107,0.496) (2.150,0.502) (2.193,0.510) (2.236,0.485) (2.279,0.556) (2.322,0.697) (2.365,0.829) (2.408,0.980) (2.451,1.212) (2.494,1.228) (2.537,1.162) (2.580,1.057) (2.623,0.970) (2.666,0.932) (2.709,0.852) (2.752,0.765) (2.795,0.654) (2.838,0.601) (2.881,0.579) (2.924,0.530) (2.967,0.544) (3.010,0.524) (3.053,0.469) (3.096,0.455) (3.139,0.487) (3.182,0.455) (3.225,0.488) (3.268,0.502) (3.311,0.571) (3.354,0.753) (3.397,0.797) (3.440,0.874) (3.483,1.092) (3.526,1.142) (3.569,1.216) (3.612,1.153) (3.655,1.083) (3.698,1.030) (3.741,0.876) (3.784,0.818) (3.827,0.765) (3.870,0.670) (3.913,0.609) (3.956,0.559) (3.999,0.570) (4.042,0.581) (4.085,0.518) (4.128,0.425) (4.171,0.443) (4.214,0.388) (4.257,0.458) (4.300,0.478)};
+  \node[above] at (2.15,2.60) {Observed coordinate $E(t)$};
+\end{scope}
+\begin{scope}[xshift=5.15cm]
+  \draw[->] (0,0) -- (4.50,0) node[right] {$t$};
+  \draw[->] (0,0) -- (0,2.70) node[above] {$I$};
+  \draw (2.150,0) -- (2.150,-0.05) node[below] {$100$};
+  \draw (4.300,0) -- (4.300,-0.05) node[below] {$200$};
+  \draw (0,0.909) -- (-0.05,0.909) node[left] {$0.2$};
+  \draw (0,1.818) -- (-0.05,1.818) node[left] {$0.4$};
+  \draw[thick,black!75] plot coordinates {(0.000,0.112) (0.043,0.104) (0.086,0.100) (0.129,0.102) (0.172,0.116) (0.215,0.155) (0.258,0.255) (0.301,0.447) (0.344,0.678) (0.387,0.843) (0.430,0.896) (0.473,0.858) (0.516,0.776) (0.559,0.679) (0.602,0.585) (0.645,0.499) (0.688,0.424) (0.731,0.359) (0.774,0.304) (0.817,0.257) (0.860,0.219) (0.903,0.187) (0.946,0.161) (0.989,0.139) (1.032,0.123) (1.075,0.110) (1.118,0.102) (1.161,0.098) (1.204,0.101) (1.247,0.115) (1.290,0.156) (1.333,0.260) (1.376,0.456) (1.419,0.687) (1.462,0.848) (1.505,0.897) (1.548,0.856) (1.591,0.773) (1.634,0.676) (1.677,0.582) (1.720,0.496) (1.763,0.421) (1.806,0.356) (1.849,0.302) (1.892,0.256) (1.935,0.217) (1.978,0.186) (2.021,0.160) (2.064,0.139) (2.107,0.122) (2.150,0.110) (2.193,0.101) (2.236,0.098) (2.279,0.101) (2.322,0.115) (2.365,0.156) (2.408,0.260) (2.451,0.457) (2.494,0.687) (2.537,0.849) (2.580,0.897) (2.623,0.857) (2.666,0.773) (2.709,0.676) (2.752,0.582) (2.795,0.496) (2.838,0.421) (2.881,0.356) (2.924,0.301) (2.967,0.255) (3.010,0.217) (3.053,0.185) (3.096,0.159) (3.139,0.138) (3.182,0.122) (3.225,0.109) (3.268,0.101) (3.311,0.097) (3.354,0.100) (3.397,0.115) (3.440,0.155) (3.483,0.258) (3.526,0.454) (3.569,0.685) (3.612,0.848) (3.655,0.897) (3.698,0.857) (3.741,0.774) (3.784,0.677) (3.827,0.582) (3.870,0.497) (3.913,0.421) (3.956,0.357) (3.999,0.302) (4.042,0.256) (4.085,0.217) (4.128,0.186) (4.171,0.160) (4.214,0.139) (4.257,0.122) (4.300,0.110)};
+  \draw[thick,densely dashed] plot coordinates {(0.000,1.591) (0.043,1.310) (0.086,1.007) (0.129,0.503) (0.172,0.000) (0.215,0.071) (0.258,0.212) (0.301,0.453) (0.344,0.742) (0.387,0.912) (0.430,0.941) (0.473,0.891) (0.516,0.810) (0.559,0.707) (0.602,0.603) (0.645,0.512) (0.688,0.430) (0.731,0.363) (0.774,0.313) (0.817,0.259) (0.860,0.216) (0.903,0.190) (0.946,0.158) (0.989,0.135) (1.032,0.129) (1.075,0.108) (1.118,0.090) (1.161,0.080) (1.204,0.081) (1.247,0.088) (1.290,0.128) (1.333,0.272) (1.376,0.499) (1.419,0.689) (1.462,0.808) (1.505,0.922) (1.548,0.860) (1.591,0.770) (1.634,0.667) (1.677,0.571) (1.720,0.488) (1.763,0.411) (1.806,0.348) (1.849,0.297) (1.892,0.249) (1.935,0.207) (1.978,0.178) (2.021,0.165) (2.064,0.142) (2.107,0.130) (2.150,0.118) (2.193,0.114) (2.236,0.110) (2.279,0.099) (2.322,0.098) (2.365,0.144) (2.408,0.243) (2.451,0.515) (2.494,0.715) (2.537,0.842) (2.580,0.842) (2.623,0.783) (2.666,0.713) (2.709,0.634) (2.752,0.554) (2.795,0.476) (2.838,0.404) (2.881,0.343) (2.924,0.294) (2.967,0.251) (3.010,0.217) (3.053,0.192) (3.096,0.166) (3.139,0.138) (3.182,0.125) (3.225,0.106) (3.268,0.098) (3.311,0.088) (3.354,0.098) (3.397,0.142) (3.440,0.188) (3.483,0.341) (3.526,0.509) (3.569,0.722) (3.612,0.822) (3.655,0.856) (3.698,0.833) (3.741,0.736) (3.784,0.654) (3.827,0.573) (3.870,0.493) (3.913,0.421) (3.956,0.358) (3.999,0.300) (4.042,0.257) (4.085,0.228) (4.128,0.206) (4.171,0.170) (4.214,0.150) (4.257,0.118) (4.300,0.106)};
+  \draw[black!45,densely dotted] plot coordinates {(0.000,1.591) (0.043,1.302) (0.086,1.066) (0.129,0.873) (0.172,0.714) (0.215,0.585) (0.258,0.479) (0.301,0.392) (0.344,0.321) (0.387,0.263) (0.430,0.215) (0.473,0.176) (0.516,0.144) (0.559,0.118) (0.602,0.097) (0.645,0.079) (0.688,0.065) (0.731,0.054) (0.774,0.044) (0.817,0.037) (0.860,0.030) (0.903,0.025) (0.946,0.021) (0.989,0.018) (1.032,0.016) (1.075,0.014) (1.118,0.012) (1.161,0.011) (1.204,0.010) (1.247,0.009) (1.290,0.009) (1.333,0.009) (1.376,0.009) (1.419,0.009) (1.462,0.009) (1.505,0.010) (1.548,0.010) (1.591,0.011) (1.634,0.012) (1.677,0.013) (1.720,0.015) (1.763,0.017) (1.806,0.020) (1.849,0.023) (1.892,0.028) (1.935,0.036) (1.978,0.051) (2.021,0.080) (2.064,0.154) (2.107,0.327) (2.150,0.589) (2.193,0.821) (2.236,0.933) (2.279,0.925) (2.322,0.847) (2.365,0.745) (2.408,0.642) (2.451,0.546) (2.494,0.462) (2.537,0.390) (2.580,0.328) (2.623,0.276) (2.666,0.233) (2.709,0.197) (2.752,0.168) (2.795,0.143) (2.838,0.124) (2.881,0.108) (2.924,0.095) (2.967,0.086) (3.010,0.081) (3.053,0.079) (3.096,0.082) (3.139,0.095) (3.182,0.129) (3.225,0.217) (3.268,0.402) (3.311,0.645) (3.354,0.835) (3.397,0.909) (3.440,0.882) (3.483,0.801) (3.526,0.703) (3.569,0.606) (3.612,0.516) (3.655,0.438) (3.698,0.370) (3.741,0.313) (3.784,0.265) (3.827,0.224) (3.870,0.191) (3.913,0.163) (3.956,0.141) (3.999,0.123) (4.042,0.109) (4.085,0.099) (4.128,0.093) (4.171,0.092) (4.214,0.098) (4.257,0.117) (4.300,0.171)};
+  \node[above] at (2.15,2.60) {Hidden coordinate $I(t)$};
+\end{scope}
+\end{tikzpicture}}
+
+\webonly{
+\figure{
+\shadertoy{iTime-2.2}\verb>>>|
+// Live GPU Wilson-Cowan oscillator + Extended Kalman Filter reconstructing
+// hidden inhibitory state I from noisy excitatory readout y = E + v.
+// Hover to continue animation (t in [0, 200] ms looped over 8 s).
+
+float wcSig(float x) {
+    return 1.0 / (1.0 + exp(-clamp(x, -30.0, 30.0)));
+}
+
+float wcF(float x, float a, float th) {
+    return wcSig(a * (x - th)) - wcSig(-a * th);
+}
+
+float wcDF(float x, float a, float th) {
+    float s = wcSig(a * (x - th));
+    return a * s * (1.0 - s);
+}
+
+vec2 oscVel(vec2 y) {
+    float E = y.x, I = y.y;
+    float uE = 16.0 * E - 12.0 * I + 1.25;
+    float uI = 15.0 * E - 3.0 * I;
+    return vec2(
+        (-E + (1.0 - E) * wcF(uE, 1.3, 4.0)) / 10.0,
+        (-I + (1.0 - I) * wcF(uI, 2.0, 3.7)) / 10.0
+    );
+}
+
+mat2 oscJac(vec2 y) {
+    float E = y.x, I = y.y;
+    float uE = 16.0 * E - 12.0 * I + 1.25;
+    float uI = 15.0 * E - 3.0 * I;
+    float fE = wcF(uE, 1.3, 4.0), dfE = wcDF(uE, 1.3, 4.0);
+    float fI = wcF(uI, 2.0, 3.7), dfI = wcDF(uI, 2.0, 3.7);
+    float a = (-1.0 - fE + (1.0 - E) * 16.0 * dfE) / 10.0;
+    float b = (-(1.0 - E) * 12.0 * dfE) / 10.0;
+    float c = ((1.0 - I) * 15.0 * dfI) / 10.0;
+    float d = (-1.0 - fI - (1.0 - I) * 3.0 * dfI) / 10.0;
+    return mat2(a, c, b, d); // column-major
+}
+
+mat2 tr2(mat2 m) {
+    return mat2(m[0][0], m[1][0], m[0][1], m[1][1]);
+}
+
+vec2 oscRk2(vec2 y, float dt) {
+    vec2 k1 = oscVel(y);
+    return y + dt * oscVel(y + 0.5 * dt * k1);
+}
+
+float hashNoise(float k) {
+    // Box-Muller-like deterministic zero-mean noise ~ N(0, 1)
+    float u1 = max(fract(sin(k * 12.9898 + 1.23) * 43758.5453), 1e-4);
+    float u2 = fract(sin(k * 78.233 + 4.56) * 24634.6345);
+    return clamp(sqrt(-2.0 * log(u1)) * cos(6.2831853 * u2), -2.5, 2.5);
+}
+
+float segDist(vec2 p, vec2 a, vec2 b) {
+    vec2 pa = p - a, ba = b - a;
+    float h = clamp(dot(pa, ba) / max(dot(ba, ba), 1e-8), 0.0, 1.0);
+    return length(pa - ba * h);
+}
+
+void overBlend(inout vec3 col, inout float alpha, vec3 c, float a) {
+    col = c * a + col * (1.0 - a);
+    alpha = a + alpha * (1.0 - a);
+}
+
+void mainImage(out vec4 fragColor, in vec2 fragCoord) {
+    vec2 uv = fragCoord / iResolution.xy;
+    vec2 aspect = vec2(16.0, 9.0);
+    vec2 uvA = uv * aspect;
+    float tCur = mod(iTime * 25.0, 200.0);
+
+    vec3 col = vec3(0.0);
+    float alpha = 0.0;
+
+    vec3 axisCol = vec3(0.49, 0.53, 0.57);
+    vec3 trueCol = vec3(0.129, 0.569, 0.549); // teal #21918c
+    vec3 estCol  = vec3(0.769, 0.353, 0.702); // magenta #c45ab3
+
+    vec2 pMin = vec2(0.05, 0.12), pMax = vec2(0.47, 0.88);
+    vec2 sMax = vec2(0.36, 0.40);
+    vec2 tMin = vec2(0.54, 0.12), tMax = vec2(0.96, 0.88);
+
+    // Subtle coordinate grid in left panel (clean monograph aesthetic)
+    if (uv.x >= pMin.x && uv.x <= pMax.x && uv.y >= pMin.y && uv.y <= pMax.y) {
+        vec2 st = ((uv - pMin) / (pMax - pMin)) * sMax;
+        float gx = 1.0 - smoothstep(0.001, 0.003, abs(fract(st.x / 0.1 + 0.5) - 0.5) * 0.1);
+        float gy = 1.0 - smoothstep(0.001, 0.003, abs(fract(st.y / 0.1 + 0.5) - 0.5) * 0.1);
+        overBlend(col, alpha, axisCol, 0.10 * max(gx, gy));
+    }
+
+    // Live simulation of true oscillator, EKF (observing y = E + noise), and open-loop prediction
+    vec2 xt = vec2(0.109, 0.025); // on limit cycle
+    vec2 xh = vec2(0.05, 0.35);
+    vec2 xo = vec2(0.05, 0.35);
+    mat2 P = mat2(0.05, 0.0, 0.0, 0.05);
+    float R = 0.03 * 0.03;
+    mat2 Q = mat2(1e-4, 0.0, 0.0, 1e-4);
+    float dt = 200.0 / 160.0;
+
+    float dT_p = 10.0, dE_p = 10.0;
+    float dT_t = 10.0, dE_t = 10.0, dO_t = 10.0;
+    float dT_tf = 10.0, dO_tf = 10.0;
+    vec2 xtCur = xt, xhCur = xh;
+    mat2 Pcur = P;
+
+    for (int i = 0; i < 160; i++) {
+        float ti = float(i) * dt;
+        float tn = ti + dt;
+        vec2 xtN = oscRk2(xt, dt);
+        vec2 xoN = oscRk2(xo, dt);
+
+        // EKF predict
+        vec2 xp = oscRk2(xh, dt);
+        mat2 J = oscJac(xh);
+        mat2 F = mat2(1.0) + dt * J;
+        mat2 Pp = F * P * tr2(F) + Q;
+
+        // Noisy excitatory-only measurement y = E + v
+        float yMeas = xtN.x + 0.03 * hashNoise(float(i));
+        float S = Pp[0][0] + R;
+        vec2 K = vec2(Pp[0][0], Pp[0][1]) / S;
+        vec2 xhN = clamp(xp + K * (yMeas - xp.x), vec2(0.0), vec2(1.0));
+        mat2 IKC = mat2(1.0 - K.x, -K.y, 0.0, 1.0);
+        mat2 PN = IKC * Pp;
+
+        // Left panel distances
+        vec2 lp0 = (xt / sMax) * (pMax - pMin) + pMin;
+        vec2 lp1 = (xtN / sMax) * (pMax - pMin) + pMin;
+        vec2 le0 = (xh / sMax) * (pMax - pMin) + pMin;
+        vec2 le1 = (xhN / sMax) * (pMax - pMin) + pMin;
+        // Right panel (I vs t) distances
+        vec2 rp0 = vec2(tMin.x + ti / 200.0 * (tMax.x - tMin.x), tMin.y + xt.y / sMax.y * (tMax.y - tMin.y));
+        vec2 rp1 = vec2(tMin.x + tn / 200.0 * (tMax.x - tMin.x), tMin.y + xtN.y / sMax.y * (tMax.y - tMin.y));
+        vec2 re0 = vec2(tMin.x + ti / 200.0 * (tMax.x - tMin.x), tMin.y + xh.y / sMax.y * (tMax.y - tMin.y));
+        vec2 re1 = vec2(tMin.x + tn / 200.0 * (tMax.x - tMin.x), tMin.y + xhN.y / sMax.y * (tMax.y - tMin.y));
+        vec2 ro0 = vec2(tMin.x + ti / 200.0 * (tMax.x - tMin.x), tMin.y + xo.y / sMax.y * (tMax.y - tMin.y));
+        vec2 ro1 = vec2(tMin.x + tn / 200.0 * (tMax.x - tMin.x), tMin.y + xoN.y / sMax.y * (tMax.y - tMin.y));
+
+        dT_tf = min(dT_tf, segDist(uvA, rp0 * aspect, rp1 * aspect));
+        dO_tf = min(dO_tf, segDist(uvA, ro0 * aspect, ro1 * aspect));
+        if (ti <= tCur) {
+            dT_p = min(dT_p, segDist(uvA, lp0 * aspect, lp1 * aspect));
+            dE_p = min(dE_p, segDist(uvA, le0 * aspect, le1 * aspect));
+            dT_t = min(dT_t, segDist(uvA, rp0 * aspect, rp1 * aspect));
+            dE_t = min(dE_t, segDist(uvA, re0 * aspect, re1 * aspect));
+            dO_t = min(dO_t, segDist(uvA, ro0 * aspect, ro1 * aspect));
+            xtCur = xtN;
+            xhCur = xhN;
+            Pcur = PN;
+        }
+        xt = xtN; xh = xhN; xo = xoN; P = PN;
+    }
+
+    // Draw trajectories
+    overBlend(col, alpha, axisCol, 0.25 * (1.0 - smoothstep(0.03, 0.055, dO_tf)));
+    overBlend(col, alpha, trueCol, 0.24 * (1.0 - smoothstep(0.035, 0.065, dT_tf)));
+    overBlend(col, alpha, axisCol, 0.55 * (1.0 - smoothstep(0.03, 0.06, dO_t)));
+    overBlend(col, alpha, trueCol, 0.95 * (1.0 - smoothstep(0.045, 0.085, dT_p)));
+    overBlend(col, alpha, estCol,  0.95 * (1.0 - smoothstep(0.045, 0.085, dE_p)));
+    overBlend(col, alpha, trueCol, 0.95 * (1.0 - smoothstep(0.045, 0.085, dT_t)));
+    overBlend(col, alpha, estCol,  0.95 * (1.0 - smoothstep(0.045, 0.085, dE_t)));
+
+    // Shrinking covariance ellipse around (E_hat, I_hat) in left panel (1.5-sigma)
+    if (uv.x >= pMin.x && uv.x <= pMax.x && uv.y >= pMin.y && uv.y <= pMax.y) {
+        vec2 st = ((uv - pMin) / (pMax - pMin)) * sMax;
+        vec2 diff = st - xhCur;
+        float det = max(Pcur[0][0] * Pcur[1][1] - Pcur[0][1] * Pcur[1][0], 1e-9);
+        float m2 = (Pcur[1][1] * diff.x * diff.x - 2.0 * Pcur[0][1] * diff.x * diff.y + Pcur[0][0] * diff.y * diff.y) / det;
+        float fillE = 1.0 - smoothstep(2.0, 2.5, m2);
+        float ringE = smoothstep(1.8, 2.15, m2) * (1.0 - smoothstep(2.35, 2.7, m2));
+        overBlend(col, alpha, estCol, 0.16 * fillE + 0.65 * ringE);
+    }
+
+    // Scanline cursor clipped cleanly to right panel
+    float curX = tMin.x + (tCur / 200.0) * (tMax.x - tMin.x);
+    if (uv.y >= tMin.y && uv.y <= tMax.y) {
+        overBlend(col, alpha, axisCol, 0.35 * (1.0 - smoothstep(0.015, 0.04, abs(uv.x - curX) * 16.0)));
+    }
+
+    // Moving beads
+    vec2 lcT = ((xtCur / sMax) * (pMax - pMin) + pMin) * aspect;
+    vec2 lcE = ((xhCur / sMax) * (pMax - pMin) + pMin) * aspect;
+    vec2 rcT = vec2(curX, tMin.y + xtCur.y / sMax.y * (tMax.y - tMin.y)) * aspect;
+    vec2 rcE = vec2(curX, tMin.y + xhCur.y / sMax.y * (tMax.y - tMin.y)) * aspect;
+    overBlend(col, alpha, trueCol, 1.0 - smoothstep(0.13, 0.18, length(uvA - lcT)));
+    overBlend(col, alpha, estCol,  1.0 - smoothstep(0.13, 0.18, length(uvA - lcE)));
+    overBlend(col, alpha, trueCol, 1.0 - smoothstep(0.13, 0.18, length(uvA - rcT)));
+    overBlend(col, alpha, estCol,  1.0 - smoothstep(0.13, 0.18, length(uvA - rcE)));
+
+    // Axes
+    float dAxL = min(
+        segDist(uvA, vec2(0.05, 0.12) * aspect, vec2(0.47, 0.12) * aspect),
+        segDist(uvA, vec2(0.05, 0.12) * aspect, vec2(0.05, 0.88) * aspect)
+    );
+    float dAxR = min(
+        segDist(uvA, vec2(0.54, 0.12) * aspect, vec2(0.96, 0.12) * aspect),
+        segDist(uvA, vec2(0.54, 0.12) * aspect, vec2(0.54, 0.88) * aspect)
+    );
+    overBlend(col, alpha, axisCol, 0.85 * (1.0 - smoothstep(0.02, 0.045, min(dAxL, dAxR))));
+
+    fragColor = vec4(col, alpha);
+}
+>>>
+\figcaption{Live GPU extended Kalman filter on the oscillatory Wilson–Cowan circuit: true trajectory (teal), excitatory-only EKF estimate with contracting #{1.5\sigma} covariance ellipse (magenta), and unguided open-loop drift (gray); hover to continue animation.}
+}
+}
+
+\p{Solid curves show the true oscillator, dashed curves show the
+extended Kalman filter estimate, light dots in the left panel
+show subsampled noisy measurements #{y_{k}}, and the dotted curve
+in the right panel shows the open-loop prediction from the same
+wrong initial state without measurement feedback.}
