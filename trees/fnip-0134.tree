@@ -342,8 +342,8 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord) {
     float frac = fract(u);
 
     for (int k = 0; k < 16; k++) {
-        // Age behind current iterate (mod 16)
-        float age = float(curIdx - k);
+        // Age behind current iterate (mod 16, seamless across wrap)
+        float age = mod(float(curIdx - k + 16), 16.0);
         if (age >= 0.0 && age <= 5.0) {
             vec2 pr = getPair(k);
             vec2 a = toP(vec2(pr.x, pr.x), o, s);

@@ -184,16 +184,16 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord) {
     overBlend(col, alpha, markC, 0.90 * smoothstep(0.0055, 0.0018, abs(length(p - snP) - 0.017)));
     overBlend(col, alpha, markC, 0.90 * smoothstep(0.0055, 0.0018, abs(length(p - hP)  - 0.017)));
 
-    // Live 3D RK4 periodic burst orbit (T = 46.59, N = 720 for smooth spike crests)
+    // Live 3D RK4 periodic burst orbit (T = 46.59, N = 1440 for tight closure & smooth crests)
     float T = 46.59;
-    float dt = T / 720.0;
+    float dt = T / 1440.0;
     float tCur = mod(iTime * 7.5, T);
     vec3 y = vec3(-20.3907, 0.0213, 0.6222);
     vec3 yCur = y;
 
     float dFullZV = 10.0, dActZV = 10.0;
     float dFullTV = 10.0, dActTV = 10.0;
-    for (int i = 0; i < 720; i++) {
+    for (int i = 0; i < 1440; i++) {
         float ti = float(i) * dt;
         float tn = ti + dt;
         vec3 yn = rk4B(y, dt);
@@ -334,22 +334,22 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord) {
     overBlend(col, alpha, vec3(0.55, 0.38, 0.80), 0.72 * smoothstep(0.006, 0.002, segDist(p, aO, proj(c010, az, el))));
     overBlend(col, alpha, vec3(0.11, 0.58, 0.55), 0.72 * smoothstep(0.006, 0.002, segDist(p, aO, proj(c001, az, el))));
 
-    // Live 3D RK4 bursting orbit (N = 720 for smooth spike crests)
+    // Live 3D RK4 bursting orbit (N = 1440 for tight closure & smooth crests)
     float T = 46.59;
-    float dt = T / 720.0;
+    float dt = T / 1440.0;
     float tHead = mod(iTime * 7.5, T);
     vec3 y = vec3(-20.3907, 0.0213, 0.6222);
     vec3 yHead = y;
     float dLo = 10.0, dHi = 10.0;
     vec2 prevP = proj(normState(y), az, el);
-    for (int i = 0; i < 720; i++) {
+    for (int i = 0; i < 1440; i++) {
         float ti = float(i) * dt;
         vec3 yn = rk4B(y, dt);
         vec2 curP = proj(normState(yn), az, el);
         float d = segDist(p, prevP, curP);
         if (0.5 * (y.x + yn.x) > -10.0) dHi = min(dHi, d);
         else dLo = min(dLo, d);
-        if (ti <= tHead && tHead < ti + dt) yHead = yn;
+        if (ti <= tHead && tHead < ti + dt) yHead = mix(y, yn, (tHead - ti) / dt);
         prevP = curP;
         y = yn;
     }
@@ -365,7 +365,7 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord) {
     fragColor = vec4(col, alpha);
 }
 >>>
-\figcaption{Hover to rotate the same live #{3}D bursting orbit in #{(z,n,V)} space (orange #{z}-axis, violet #{n}-axis, teal #{V}-axis), colored blue during the silent phase (#{V<-10}) and teal during active spiking.}
+\figcaption{Hover to rotate the same live #{3}D bursting orbit in #{(z,n,V)} space (orange #{z}-axis, violet #{n}-axis, teal #{V}-axis), colored blue below #{V=-10} and teal above.}
 }
 }
 
