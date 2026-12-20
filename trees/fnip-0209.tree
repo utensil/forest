@@ -9,15 +9,18 @@
 platform radius #{r_{\mathrm{f}}=0.20} starting at
 #{(-0.05,-0.22)}, and UVB lamp at #{p_{\mathrm{UV}}=(0.48,0.36)}
 with #{\sigma_{\mathrm{UV}}=0.28}. For pure pursuit of a fish
-at #{r_{\mathrm{p}}=0.72} with #{v_{\mathrm{t}}=0.55},
-a tight turning cap (#{\omega_{\max}=3.2}, #{r_{\min}=0.172})
-captures at #{t=5.84} s, whereas a wide cap
+at #{r_{\mathrm{p}}=0.72} (#{v_{\mathrm{p}}=0.50}) with
+#{v_{\mathrm{t}}=0.55}, a tight turning radius
+(#{\omega_{\max}=3.2}, #{r_{\min}=0.172})
+captures at #{t=5.84} s, whereas a wide turning radius
 (#{\omega_{\max}=0.65}, #{r_{\min}=0.846>r_{\mathrm{p}}})
 never catches the fish, illustrating \ref{fnip-0208}.}
 
 \p{In the full #{24} s hysteresis run (fish at
-#{r_{\mathrm{p}}=0.68}, #{D_{\mathrm{lo}}=0.28},
-#{D_{\mathrm{hi}}=0.72}, initial #{D(0)=0.58}), the deficit
+#{r_{\mathrm{p}}=0.68}, #{\omega_{\mathrm{p}}=0.65}, turtle speed
+#{v_{\mathrm{t}}=0.62}, #{\omega_{\max}=3.2},
+#{D_{\mathrm{lo}}=0.28}, #{D_{\mathrm{hi}}=0.72}, initial
+#{D(0)=0.58}), the deficit
 crosses #{D_{\mathrm{hi}}} at #{t=4.38} s, triggering the
 turtle to push the platform from #{I_{\mathrm{UV}}=0.020} up
 to #{0.825} under the lamp. Basking then drains #{D} from its
@@ -115,20 +118,20 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord) {
         overBlend(col, alpha, uvCol, 0.30 * spot);
     }
 
-    // Live simulation (120 steps, dt = 0.20 s -> 24 s)
+    // Live simulation (240 steps, dt = 0.10 s -> 24 s)
     vec2 pos = vec2(-0.55, -0.15);
     float th = 0.1;
     vec2 plat = vec2(-0.05, -0.22);
     float angP = 0.8;
     float D = 0.58;
     float mode = 0.0; // 0 = hunt, 1 = push/bask
-    float dt = 24.0 / 120.0;
+    float dt = 24.0 / 240.0;
 
     float dTrail = 10.0, dFishTrail = 10.0, dDef = 10.0, dDefFull = 10.0;
     vec2 posCur = pos, fishCur = vec2(0.68 * cos(angP), 0.68 * sin(angP)), platCur = plat;
     float thCur = th, Dcur = D;
 
-    for (int i = 0; i < 120; i++) {
+    for (int i = 0; i < 240; i++) {
         float ti = float(i) * dt;
         float tn = ti + dt;
         vec2 fish = vec2(0.68 * cos(angP), 0.68 * sin(angP));
@@ -177,7 +180,7 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord) {
         vec2 q0 = vec2(tMin.x + ti / 24.0 * (tMax.x - tMin.x), tMin.y + D * (tMax.y - tMin.y)) * aspect;
         vec2 q1 = vec2(tMin.x + tn / 24.0 * (tMax.x - tMin.x), tMin.y + Dnext * (tMax.y - tMin.y)) * aspect;
         dDefFull = min(dDefFull, segDist(uvA, q0, q1));
-        if (ti <= tCur) {
+        if (tn <= tCur) {
             dTrail = min(dTrail, segDist(uvA, p0, p1));
             dFishTrail = min(dFishTrail, segDist(uvA, bCenter + fish * bRad, bCenter + fishNext * bRad));
             dDef = min(dDef, segDist(uvA, q0, q1));
@@ -246,7 +249,8 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord) {
 }
 }
 
-\p{Left: bowl trajectory from initial rest (filled dot), showing
+\p{Left: bowl trajectory from its initial position
+#{(-0.55,-0.15)} (filled dot), showing
 the dashed initial platform moved along the dotted vector into the
 shaded UVB zone. Right: slow UVB deficit #{D(t)} oscillating
 between #{D_{\mathrm{lo}}} and #{D_{\mathrm{hi}}}.}

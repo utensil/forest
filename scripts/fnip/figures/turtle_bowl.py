@@ -1,5 +1,5 @@
 """Minimal controlled dynamical system for a turtle in a circular fish bowl
-(FNIP thesis-spine Note 2: Ch. 15 case study).
+(FNIP Ch. 8 case study).
 
 Combines:
   1. Constrained Dubins-like pursuit inside a circular bowl (radius R = 1)
@@ -9,9 +9,8 @@ Combines:
      homeostatic UVB deficit D(t).
 
 Usage:
-  uv run --with numpy python turtle_bowl.py --check
-  uv run --with numpy python turtle_bowl.py --fig bowl
-  uv run --with numpy python turtle_bowl.py --svg turtle-bowl.svg
+  uv run --with numpy python scripts/fnip/figures/turtle_bowl.py --check
+  uv run --with numpy python scripts/fnip/figures/turtle_bowl.py --fig bowl
 """
 
 import argparse
@@ -215,74 +214,12 @@ def emit_tikz():
     sys.stdout.write("\n".join(lines) + "\n")
 
 
-def write_svg(path):
-    ts, Pt, Pp, Pf, Ds, modes, _ = simulate_arbitration()
-    def bx(x): return 145.0 + x * 105.0
-    def by(y): return 132.0 - y * 105.0
-    def tx(t): return 320.0 + (t / 24.0) * 290.0
-    def dy(d): return 208.0 - d * 160.0
-
-    idxs = list(range(0, len(ts), 10))
-    if idxs[-1] != len(ts) - 1: idxs.append(len(ts) - 1)
-    kt = ";".join(f"{ts[i]/24.0:.4f}" for i in idxs)
-    dur = "10s"
-    axis_c = "#7b848e"
-    turtle_c, fish_c, uv_c = "#21918c", "#c45ab3", "#e6b800"
-
-    def pth(xs, ys, k=8):
-        return "M" + " L".join(f"{x:.1f},{y:.1f}" for x, y in list(zip(xs, ys))[::k])
-
-    parts = [
-        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 650 262" width="650" height="262" role="img" aria-label="Animated turtle pursuing fish, pushing floating platform under UVB lamp, and basking as slow deficit drains">',
-        f'<g font-family="ui-sans-serif,system-ui,sans-serif" font-size="11" fill="{axis_c}">',
-        '<text x="145" y="18" text-anchor="middle" font-weight="600">Fish bowl: hunt, push platform, bask</text>',
-        '<text x="465" y="18" text-anchor="middle" font-weight="600">Slow UVB deficit D(t)</text>',
-        # Bowl and UVB spot
-        f'<circle cx="{bx(0):.1f}" cy="{by(0):.1f}" r="{R_BOWL*105:.1f}" fill="none" stroke="{axis_c}" stroke-width="1.8"/>',
-        f'<circle cx="{bx(UV_POS[0]):.1f}" cy="{by(UV_POS[1]):.1f}" r="{UV_SIGMA*105:.1f}" fill="{uv_c}" opacity="0.22" stroke="{uv_c}" stroke-width="1" stroke-dasharray="4,3"/>',
-        f'<text x="{bx(UV_POS[0]):.1f}" y="{by(UV_POS[1]+0.38):.1f}" text-anchor="middle" font-size="9" fill="{uv_c}">UVB</text>',
-        # Faint turtle path
-        f'<path d="{pth([bx(p[0]) for p in Pt], [by(p[1]) for p in Pt])}" fill="none" stroke="{turtle_c}" stroke-width="1.1" opacity="0.4"/>',
-        # Platform (moving circle)
-        f'<circle cx="{bx(Pf[0,0]):.1f}" cy="{by(Pf[0,1]):.1f}" r="{R_PLAT*105:.1f}" fill="{uv_c}" fill-opacity="0.16" stroke="{axis_c}" stroke-width="1.6">'
-        f'<animate attributeName="cx" values="{";".join(f"{bx(Pf[i,0]):.1f}" for i in idxs)}" keyTimes="{kt}" dur="{dur}" repeatCount="indefinite"/>'
-        f'<animate attributeName="cy" values="{";".join(f"{by(Pf[i,1]):.1f}" for i in idxs)}" keyTimes="{kt}" dur="{dur}" repeatCount="indefinite"/></circle>',
-        # Fish (moving dot)
-        f'<circle cx="{bx(Pp[0,0]):.1f}" cy="{by(Pp[0,1]):.1f}" r="4.5" fill="{fish_c}" stroke="#57606a" stroke-width="0.9">'
-        f'<animate attributeName="cx" values="{";".join(f"{bx(Pp[i,0]):.1f}" for i in idxs)}" keyTimes="{kt}" dur="{dur}" repeatCount="indefinite"/>'
-        f'<animate attributeName="cy" values="{";".join(f"{by(Pp[i,1]):.1f}" for i in idxs)}" keyTimes="{kt}" dur="{dur}" repeatCount="indefinite"/></circle>',
-        # Turtle (moving larger dot)
-        f'<circle cx="{bx(Pt[0,0]):.1f}" cy="{by(Pt[0,1]):.1f}" r="8.0" fill="{turtle_c}" stroke="#57606a" stroke-width="1.2">'
-        f'<animate attributeName="cx" values="{";".join(f"{bx(Pt[i,0]):.1f}" for i in idxs)}" keyTimes="{kt}" dur="{dur}" repeatCount="indefinite"/>'
-        f'<animate attributeName="cy" values="{";".join(f"{by(Pt[i,1]):.1f}" for i in idxs)}" keyTimes="{kt}" dur="{dur}" repeatCount="indefinite"/></circle>',
-        # Deficit plot axes + thresholds
-        f'<line x1="320" y1="208" x2="620" y2="208" stroke="{axis_c}"/><line x1="320" y1="208" x2="320" y2="40" stroke="{axis_c}"/>',
-        '<text x="625" y="212">t</text><text x="316" y="34" text-anchor="middle">D</text>',
-        f'<text x="{tx(12):.1f}" y="223" text-anchor="middle">12</text><text x="{tx(24):.1f}" y="223" text-anchor="middle">24</text>',
-        f'<line x1="320" y1="{dy(0.28):.1f}" x2="610" y2="{dy(0.28):.1f}" stroke="{axis_c}" stroke-width="0.9" stroke-dasharray="4,3"/>',
-        f'<line x1="320" y1="{dy(0.72):.1f}" x2="610" y2="{dy(0.72):.1f}" stroke="{axis_c}" stroke-width="0.9" stroke-dasharray="4,3"/>',
-        f'<text x="313" y="{dy(0.28)+3:.1f}" text-anchor="end" font-size="9">lo</text>',
-        f'<text x="313" y="{dy(0.72)+3:.1f}" text-anchor="end" font-size="9">hi</text>',
-        f'<path d="{pth([tx(t) for t in ts], [dy(d) for d in Ds])}" fill="none" stroke="{turtle_c}" stroke-width="2.0"/>',
-        f'<circle cx="{tx(0):.1f}" cy="{dy(Ds[0]):.1f}" r="4.8" fill="{turtle_c}" stroke="#57606a" stroke-width="1.1">'
-        f'<animate attributeName="cx" values="{";".join(f"{tx(ts[i]):.1f}" for i in idxs)}" keyTimes="{kt}" dur="{dur}" repeatCount="indefinite"/>'
-        f'<animate attributeName="cy" values="{";".join(f"{dy(Ds[i]):.1f}" for i in idxs)}" keyTimes="{kt}" dur="{dur}" repeatCount="indefinite"/></circle>',
-        '<text x="325" y="252" text-anchor="middle" font-size="10">Teal = turtle; magenta = fast fish; yellow ring = UVB lamp; floating disk moves when pushed toward the lamp.</text>',
-        '</g></svg>\n',
-    ]
-    with open(path, "w") as f:
-        f.write("\n".join(parts))
-    print(f"wrote {path}", file=sys.stderr)
-
-
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true")
     ap.add_argument("--fig", choices=["bowl"])
-    ap.add_argument("--svg")
     args = ap.parse_args()
     if args.check: run_check()
-    if args.svg: write_svg(args.svg)
     if args.fig == "bowl": emit_tikz()
 
 
