@@ -37,8 +37,10 @@
 %% Typesetting
 
 \hyphenpenalty=750
+\emergencystretch=2em
 
 \usepackage{microtype}
+\usepackage{breakcites}
 \usepackage{xspace}
 \usepackage{xpatch}
 
@@ -128,6 +130,12 @@
 
 % https://tex.stackexchange.com/questions/383054/biblatex-error-incompatible-backref-package
 % \usepackage[backend=biber]{biblatex}
+
+%% Load algpseudocodex in the main preamble so standalone subpreambles (\minialg)
+%% do not pull tcolorbox/pseudo inside \begin{document} or collide with \pr.
+\usepackage[endComment={\quad}]{algpseudocodex}
+\tikzset{algpxIndentLine/.style={draw=gray,very thin}}
+\makeatletter\gdef\forest@pdf@preamble{}\makeatother
 
 %% Include tex or graphics
 

@@ -137,7 +137,7 @@
   </xsl:template>
 
   <xsl:template match="f:taxon[text()='Algorithm']">
-    <xsl:text>algorithm</xsl:text>
+    <xsl:text>algorithmcard</xsl:text>
   </xsl:template> 
   
   <xsl:template match="f:tree[f:frontmatter/f:taxon[text()='Proof']]">
@@ -453,7 +453,7 @@
         <xsl:if test="ancestor::f:title and ancestor::f:tree[parent::f:mainmatter]/f:frontmatter/f:taxon and ../preceding-sibling::node()[normalize-space()]">
           <xsl:text>\protect\newline</xsl:text>
         </xsl:if>
-        <xsl:text>{\sloppy\cite</xsl:text>
+        <xsl:text>\cite</xsl:text>
         <xsl:if test="../@tid">
           <xsl:text>[</xsl:text>
           <xsl:value-of select="../@tid" />
@@ -461,7 +461,7 @@
         </xsl:if>
         <xsl:text>{</xsl:text>
         <xsl:value-of select="@display-uri" />
-        <xsl:text>}}</xsl:text>
+        <xsl:text>}</xsl:text>
       </xsl:when>
       <xsl:otherwise>
         <xsl:text>\href{</xsl:text>

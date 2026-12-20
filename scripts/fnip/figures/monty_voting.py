@@ -276,14 +276,17 @@ def emit_tikz():
         r"% Right panel: Object max-evidence comparison (displaced vs bag-of-features)",
         r"\begin{scope}[shift={(4.0,-1.15)}]",
         r"  \node[font=\sffamily\footnotesize\bfseries] at (2.4,3.4) {Max evidence after 1 voting step};",
-        r"  \draw[->] (0,0) -- (4.8,0) node[right] {object};",
-        r"  \draw[->] (0,0) -- (0,2.85) node[above] {$e$};",
-        r"  \draw[gray!50,dashed] (0,0.49) -- (4.7,0.49);",
+        r"  \draw[->] (0,0.49) -- (4.8,0.49) node[right] {object};",
+        r"  \draw[->] (0,-0.15) -- (0,2.85) node[above] {$e$};",
+        r"  \draw[gray!35,dashed] (0,0.00) -- (4.7,0.00);",
+        r"  \draw[gray!35,dashed] (0,1.47) -- (4.7,1.47);",
+        r"  \draw[gray!35,dashed] (0,2.45) -- (4.7,2.45);",
     ]
-    # Scale e in [-1.0, 4.5] -> y in [0, 2.7]
+    # Scale e in [-1.0, 4.5] -> y in [0, 2.7], baseline at e=0 (y=0.49)
     def ey(e):
         return max(0.0, min(2.7, (e + 1.0) / 5.5 * 2.7))
-    lines.append(r"  \node[left,font=\sffamily\scriptsize] at (0,0.0) {$-1.0$};")
+    y0 = ey(0.0)
+    lines.append(r"  \node[left,font=\sffamily\scriptsize] at (0,0.00) {$-1.0$};")
     lines.append(r"  \node[left,font=\sffamily\scriptsize] at (0,0.49) {$0.0$};")
     lines.append(r"  \node[left,font=\sffamily\scriptsize] at (0,1.47) {$2.0$};")
     lines.append(r"  \node[left,font=\sffamily\scriptsize] at (0,2.45) {$4.0$};")
@@ -291,11 +294,14 @@ def emit_tikz():
         xc = 0.65 + idx * 1.1
         yv = ey(sv[name])
         yb = ey(sb[name])
-        lines.append(f"  \\fill[teal!70!black] ({xc-0.24:.2f},0) rectangle ({xc-0.02:.2f},{yv:.2f});")
-        lines.append(f"  \\fill[orange!80!black!70] ({xc+0.02:.2f},0) rectangle ({xc+0.24:.2f},{yb:.2f});")
-        lines.append(f"  \\node[below] at ({xc:.2f},0) {{{name}}};")
-        lines.append(f"  \\node[above,font=\\sffamily\\tiny,teal!60!black] at ({xc-0.16:.2f},{yv:.2f}) {{{sv[name]:.1f}}};")
-        lines.append(f"  \\node[above,font=\\sffamily\\tiny,orange!70!black] at ({xc+0.16:.2f},{yb:.2f}) {{{sb[name]:.1f}}};")
+        vcol = "red!65!black!75" if sv[name] < 0 else "teal!70!black"
+        vlbl = "red!65!black" if sv[name] < 0 else "teal!60!black"
+        vpos = "below" if sv[name] < 0 else "above"
+        lines.append(f"  \\fill[{vcol}] ({xc-0.24:.2f},{y0:.2f}) rectangle ({xc-0.02:.2f},{yv:.2f});")
+        lines.append(f"  \\fill[orange!80!black!70] ({xc+0.02:.2f},{y0:.2f}) rectangle ({xc+0.24:.2f},{yb:.2f});")
+        lines.append(f"  \\node[below] at ({xc:.2f},-0.22) {{{name}}};")
+        lines.append(f"  \\node[{vpos},font=\\sffamily\\tiny,{vlbl}] at ({xc-0.13:.2f},{yv:.2f}) {{${sv[name]:.1f}$}};")
+        lines.append(f"  \\node[above,font=\\sffamily\\tiny,orange!70!black] at ({xc+0.13:.2f},{yb:.2f}) {{${sb[name]:.1f}$}};")
     lines.append(r"  \fill[teal!70!black] (0.55,2.95) rectangle (0.78,3.13); \node[right,font=\sffamily\scriptsize] at (0.80,3.04) {displaced};")
     lines.append(r"  \fill[orange!80!black!70] (2.35,2.95) rectangle (2.58,3.13); \node[right,font=\sffamily\scriptsize] at (2.60,3.04) {bag-of-features};")
     lines.append(r"\end{scope}")

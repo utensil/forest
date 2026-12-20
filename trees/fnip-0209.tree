@@ -29,7 +29,7 @@ returning the turtle to pursuit.}
 
 % generator: scripts/fnip/figures/turtle_bowl.py --fig bowl
 \texfig{\begin{tikzpicture}[line cap=round,font=\footnotesize]
-  \useasboundingbox (-0.15,-0.30) rectangle (9.75,3.45);
+  \useasboundingbox (-0.15,-0.30) rectangle (9.75,3.75);
   \draw[thick] (1.650,1.650) circle (1.450);
   \fill[black!10] (2.346,2.172) circle (0.406);
   \draw[black!40,densely dotted] (2.346,2.172) circle (0.406);
@@ -54,15 +54,14 @@ returning the turtle to pursuit.}
 
 \webonly{
 \figure{
-\shadertoy{iTime-3.8}\verb>>>|
-// Live GPU Turtle-in-a-Fish-Bowl minimal controlled dynamical system:
-// fast prey pursuit (Dubins turning cap) + platform pushing toward UVB lamp
-// + slow homeostatic UVB deficit D(t) with hysteresis arbitration.
-// Hover to continue animation (t in [0, 24] s looped over 10 s).
+\shadertoy{iTime-2.7 iTime-resume}\verb>>>|
+// Turtle-in-a-fish-bowl hysteresis arbitration & Dubins turning geometry (FNIP fnip-0209)
+// Exact dt = 0.02 s simulation from turtle_bowl.py (switches at t = 4.38 s and 13.24 s).
+// Left: bowl, Gaussian UVB contour rings, floating platform, fish, turtle + dashed r_min turn circle.
+// Right: slow UVB deficit D(t) with shaded hysteresis band [D_lo, D_hi] and active-mode bar.
 
-float wrapAngle(float a) {
-    return mod(a + 3.14159265, 6.28318530) - 3.14159265;
-}
+float th(float x) { x = clamp(x, -15.0, 15.0); float e = exp(2.0 * x); return (e - 1.0) / (e + 1.0); }
+float ch(float x) { x = clamp(x, -15.0, 15.0); float e = exp(x); return 0.5 * (e + 1.0 / e); }
 
 float segDist(vec2 p, vec2 a, vec2 b) {
     vec2 pa = p - a, ba = b - a;
@@ -71,181 +70,576 @@ float segDist(vec2 p, vec2 a, vec2 b) {
 }
 
 void overBlend(inout vec3 col, inout float alpha, vec3 c, float a) {
+    a = clamp(a, 0.0, 1.0);
     col = c * a + col * (1.0 - a);
     alpha = a + alpha * (1.0 - a);
 }
 
-float uvAt(vec2 p) {
-    vec2 d = p - vec2(0.48, 0.36);
+// N = 145
+vec4 getTurtle(int i){
+  if(i<=72){
+    if(i<=36){
+      if(i<=18){
+        if(i<=9){
+          if(i<=4){
+            if(i<=2){
+              if(i==0)return vec4(-0.5500,-0.1500,0.1000,0.5800); if(i==1)return vec4(-0.4544,-0.1245,0.3657,0.5851); return vec4(-0.3554,-0.0734,0.5543,0.5909);
+            }else{
+              if(i==3)return vec4(-0.2751,-0.0153,0.6785,0.5960); return vec4(-0.2019,0.0516,0.7888,0.6011);
+            }
+          }else{
+            if(i<=7){
+              if(i==5)return vec4(-0.1290,0.1360,0.9154,0.6069); if(i==6)return vec4(-0.0743,0.2187,1.0437,0.6120); return vec4(-0.0319,0.3083,1.2016,0.6171);
+            }else{
+              if(i==8)return vec4(-0.0052,0.4163,1.4425,0.6229); return vec4(-0.0088,0.5151,1.7529,0.6280);
+            }
+          }
+        }else{
+          if(i<=14){
+            if(i<=12){
+              if(i==10)return vec4(-0.0486,0.6051,2.1869,0.6331); if(i==11)return vec4(-0.1371,0.6706,2.7601,0.6389); return vec4(-0.2348,0.6805,-3.0354,0.6440);
+            }else{
+              if(i==13)return vec4(-0.3280,0.6483,-2.6506,0.6491); return vec4(-0.4156,0.5797,-2.3596,0.6549);
+            }
+          }else{
+            if(i==15)return vec4(-0.4795,0.5039,-2.2178,0.6600); if(i==16)return vec4(-0.5364,0.4227,-2.1638,0.6651); if(i==17)return vec4(-0.5970,0.3290,-2.1122,0.6709); return vec4(-0.6340,0.2373,-2.0179,0.6760);
+          }
+        }
+      }else{
+        if(i<=27){
+          if(i<=23){
+            if(i<=21){
+              if(i==19)return vec4(-0.6988,0.1632,-2.4019,0.6811); if(i==20)return vec4(-0.7526,0.0672,-1.8259,0.6869); return vec4(-0.7494,-0.0309,-1.3139,0.6920);
+            }else{
+              if(i==22)return vec4(-0.6985,-0.1148,-0.8019,0.6971); return vec4(-0.6010,-0.1658,-0.2259,0.7029);
+            }
+          }else{
+            if(i==24)return vec4(-0.5031,-0.1597,0.2861,0.7080); if(i==25)return vec4(-0.4207,-0.1064,0.7981,0.7131); if(i==26)return vec4(-0.3725,-0.0074,1.3741,0.7189); return vec4(-0.3487,0.0880,1.1181,0.7220);
+          }
+        }else{
+          if(i<=32){
+            if(i<=30){
+              if(i==28)return vec4(-0.2825,0.1605,0.6061,0.7244); if(i==29)return vec4(-0.1769,0.1915,0.0301,0.7271); return vec4(-0.0820,0.1665,-0.4819,0.7295);
+            }else{
+              if(i==31)return vec4(-0.0115,0.0982,-0.9939,0.7319); return vec4(0.0166,-0.0083,-1.5634,0.7346);
+            }
+          }else{
+            if(i==33)return vec4(-0.0028,-0.1051,-1.8976,0.7370); if(i==34)return vec4(-0.0450,-0.1947,-2.0856,0.7394); if(i==35)return vec4(-0.0746,-0.2718,-1.6715,0.7421); return vec4(-0.0623,-0.3371,-1.1595,0.7445);
+          }
+        }
+      }
+    }else{
+      if(i<=54){
+        if(i<=45){
+          if(i<=41){
+            if(i<=39){
+              if(i==37)return vec4(-0.0195,-0.3880,-0.6475,0.7469); if(i==38)return vec4(0.0669,-0.4147,-0.0715,0.7496); return vec4(0.1590,-0.3951,0.4405,0.7520);
+            }else{
+              if(i==40)return vec4(0.2134,-0.3499,0.8634,0.7544); return vec4(0.2541,-0.2864,1.0849,0.7571);
+            }
+          }else{
+            if(i==42)return vec4(0.2821,-0.2253,1.1734,0.7595); if(i==43)return vec4(0.3065,-0.1627,1.2158,0.7619); if(i==44)return vec4(0.3318,-0.0915,1.2381,0.7646); return vec4(0.3534,-0.0278,1.2474,0.7670);
+          }
+        }else{
+          if(i<=50){
+            if(i<=48){
+              if(i==46)return vec4(0.3745,0.0360,1.2522,0.7694); if(i==47)return vec4(0.3935,0.1120,1.4593,0.7699); return vec4(0.3904,0.1837,1.7327,0.7554);
+            }else{
+              if(i==49)return vec4(0.3865,0.2013,2.0055,0.7409); return vec4(0.3865,0.2013,2.1436,0.7246);
+            }
+          }else{
+            if(i==51)return vec4(0.3865,0.2013,2.1933,0.7101); if(i==52)return vec4(0.3865,0.2013,2.2147,0.6955); if(i==53)return vec4(0.3865,0.2013,2.2246,0.6792); return vec4(0.3865,0.2013,2.2282,0.6647);
+          }
+        }
+      }else{
+        if(i<=63){
+          if(i<=59){
+            if(i<=57){
+              if(i==55)return vec4(0.3865,0.2013,2.2297,0.6502); if(i==56)return vec4(0.3865,0.2013,2.2304,0.6338); return vec4(0.3865,0.2013,2.2307,0.6193);
+            }else{
+              if(i==58)return vec4(0.3865,0.2013,2.2308,0.6048); return vec4(0.3865,0.2013,2.2308,0.5884);
+            }
+          }else{
+            if(i==60)return vec4(0.3865,0.2013,2.2308,0.5739); if(i==61)return vec4(0.3865,0.2013,2.2309,0.5594); if(i==62)return vec4(0.3865,0.2013,2.2309,0.5431); return vec4(0.3865,0.2013,2.2309,0.5286);
+          }
+        }else{
+          if(i<=68){
+            if(i<=66){
+              if(i==64)return vec4(0.3865,0.2013,2.2309,0.5140); if(i==65)return vec4(0.3865,0.2013,2.2309,0.4977); return vec4(0.3865,0.2013,2.2309,0.4832);
+            }else{
+              if(i==67)return vec4(0.3865,0.2013,2.2309,0.4687); return vec4(0.3865,0.2013,2.2309,0.4523);
+            }
+          }else{
+            if(i==69)return vec4(0.3865,0.2013,2.2309,0.4378); if(i==70)return vec4(0.3865,0.2013,2.2309,0.4233); if(i==71)return vec4(0.3865,0.2013,2.2309,0.4070); return vec4(0.3865,0.2013,2.2309,0.3924);
+          }
+        }
+      }
+    }
+  }else{
+    if(i<=108){
+      if(i<=90){
+        if(i<=81){
+          if(i<=77){
+            if(i<=75){
+              if(i==73)return vec4(0.3865,0.2013,2.2309,0.3779); if(i==74)return vec4(0.3865,0.2013,2.2309,0.3616); return vec4(0.3865,0.2013,2.2309,0.3471);
+            }else{
+              if(i==76)return vec4(0.3865,0.2013,2.2309,0.3325); return vec4(0.3865,0.2013,2.2309,0.3162);
+            }
+          }else{
+            if(i==78)return vec4(0.3865,0.2013,2.2309,0.3017); if(i==79)return vec4(0.3865,0.2013,2.2309,0.2872); if(i==80)return vec4(0.3400,0.2419,2.5509,0.2831); return vec4(0.2465,0.2722,3.0223,0.2882);
+          }
+        }else{
+          if(i<=86){
+            if(i<=84){
+              if(i==82)return vec4(0.1478,0.2663,-2.9633,0.2933); if(i==83)return vec4(0.0416,0.2328,-2.7456,0.2991); return vec4(-0.0463,0.1870,-2.5993,0.3042);
+            }else{
+              if(i==85)return vec4(-0.1272,0.1297,-2.4694,0.3093); return vec4(-0.2086,0.0535,-2.3244,0.3151);
+            }
+          }else{
+            if(i==87)return vec4(-0.2707,-0.0238,-2.1862,0.3202); if(i==88)return vec4(-0.3208,-0.1093,-2.0317,0.3253); if(i==89)return vec4(-0.3592,-0.2138,-1.8309,0.3311); return vec4(-0.3736,-0.3118,-1.6227,0.3362);
+          }
+        }
+      }else{
+        if(i<=99){
+          if(i<=95){
+            if(i<=93){
+              if(i==91)return vec4(-0.3657,-0.4105,-1.3845,0.3413); if(i==92)return vec4(-0.3275,-0.5149,-1.0851,0.3471); return vec4(-0.2682,-0.5940,-0.8034,0.3522);
+            }else{
+              if(i==94)return vec4(-0.1892,-0.6535,-0.5242,0.3573); return vec4(-0.0851,-0.6926,-0.2324,0.3631);
+            }
+          }else{
+            if(i==96)return vec4(0.0134,-0.7026,-0.0042,0.3682); if(i==97)return vec4(0.1118,-0.6919,0.1906,0.3733); if(i==98)return vec4(0.2185,-0.6596,0.3724,0.3791); return vec4(0.3077,-0.6164,0.5094,0.3842);
+          }
+        }else{
+          if(i<=104){
+            if(i<=102){
+              if(i==100)return vec4(0.3905,-0.5618,0.6425,0.3893); if(i==101)return vec4(0.4744,-0.4885,0.6342,0.3951); return vec4(0.5508,-0.4265,0.8902,0.4002);
+            }else{
+              if(i==103)return vec4(0.5883,-0.3358,1.4022,0.4053); return vec4(0.5717,-0.2270,1.9782,0.4111);
+            }
+          }else{
+            if(i==105)return vec4(0.5089,-0.1516,2.4902,0.4162); if(i==106)return vec4(0.4171,-0.1168,3.0022,0.4213); if(i==107)return vec4(0.3088,-0.1365,-2.7050,0.4271); return vec4(0.2354,-0.2016,-2.1930,0.4322);
+          }
+        }
+      }
+    }else{
+      if(i<=126){
+        if(i<=117){
+          if(i<=113){
+            if(i<=111){
+              if(i==109)return vec4(0.2032,-0.2943,-1.6810,0.4373); if(i==110)return vec4(0.2261,-0.4020,-1.1050,0.4431); return vec4(0.2933,-0.4735,-0.5930,0.4482);
+            }else{
+              if(i==112)return vec4(0.3869,-0.5030,-0.0810,0.4533); return vec4(0.4938,-0.4769,0.4950,0.4591);
+            }
+          }else{
+            if(i==114)return vec4(0.5636,-0.4078,0.9929,0.4642); if(i==115)return vec4(0.6000,-0.3160,1.3249,0.4693); if(i==116)return vec4(0.6123,-0.2053,1.5524,0.4751); return vec4(0.6061,-0.1064,1.6904,0.4802);
+          }
+        }else{
+          if(i<=122){
+            if(i<=120){
+              if(i==118)return vec4(0.5881,-0.0089,1.8005,0.4853); if(i==119)return vec4(0.5560,0.0980,1.9114,0.4911); return vec4(0.5178,0.1895,2.0084,0.4962);
+            }else{
+              if(i==121)return vec4(0.4708,0.2768,2.1094,0.5013); return vec4(0.4073,0.3685,2.2316,0.5071);
+            }
+          }else{
+            if(i==123)return vec4(0.3414,0.4426,2.3500,0.5122); if(i==124)return vec4(0.2669,0.5079,2.4790,0.5173); if(i==125)return vec4(0.1734,0.5686,2.6377,0.5231); return vec4(0.0828,0.6089,2.7908,0.5282);
+          }
+        }
+      }else{
+        if(i<=135){
+          if(i<=131){
+            if(i<=129){
+              if(i==127)return vec4(-0.0129,0.6344,2.9545,0.5333); if(i==128)return vec4(-0.1240,0.6432,-3.1337,0.5391); return vec4(-0.2225,0.6325,-2.9537,0.5442);
+            }else{
+              if(i==130)return vec4(-0.3174,0.6041,-2.7705,0.5493); return vec4(-0.4159,0.5521,-2.5648,0.5551);
+            }
+          }else{
+            if(i==132)return vec4(-0.4931,0.4899,-2.3856,0.5602); if(i==133)return vec4(-0.5582,0.4152,-2.2122,0.5653); if(i==134)return vec4(-0.6151,0.3194,-2.0249,0.5711); return vec4(-0.6503,0.2268,-1.8638,0.5762);
+          }
+        }else{
+          if(i<=140){
+            if(i<=138){
+              if(i==136)return vec4(-0.6702,0.1297,-1.6997,0.5813); if(i==137)return vec4(-0.6883,0.0200,-1.7444,0.5871); return vec4(-0.6770,-0.0775,-1.2324,0.5922);
+            }else{
+              if(i==139)return vec4(-0.6195,-0.1570,-0.7204,0.5973); return vec4(-0.5181,-0.1999,-0.1444,0.6031);
+            }
+          }else{
+            if(i==141)return vec4(-0.4210,-0.1859,0.3676,0.6082); if(i==142)return vec4(-0.3432,-0.1261,0.8796,0.6133); if(i==143)return vec4(-0.3033,-0.0235,1.4556,0.6191); return vec4(-0.3202,0.0732,1.9676,0.6242);
+          }
+        }
+      }
+    }
+  }
+}
+
+// N = 145
+vec4 getEnv(int i){
+  if(i<=72){
+    if(i<=36){
+      if(i<=18){
+        if(i<=9){
+          if(i<=4){
+            if(i<=2){
+              if(i==0)return vec4(-0.0500,-0.2200,0.0000,0.6429); if(i==1)return vec4(-0.0500,-0.2200,0.0000,0.3933); return vec4(-0.0500,-0.2200,0.0000,0.2657);
+            }else{
+              if(i==3)return vec4(-0.0500,-0.2200,0.0000,0.2214); return vec4(-0.0500,-0.2200,0.0000,0.2131);
+            }
+          }else{
+            if(i<=7){
+              if(i==5)return vec4(-0.0500,-0.2200,0.0000,0.2335); if(i==6)return vec4(-0.0500,-0.2200,0.0000,0.2775); return vec4(-0.0500,-0.2200,0.0000,0.3560);
+            }else{
+              if(i==8)return vec4(-0.0500,-0.2200,0.0000,0.5136); return vec4(-0.0500,-0.2200,0.0000,0.7394);
+            }
+          }
+        }else{
+          if(i<=14){
+            if(i<=12){
+              if(i==10)return vec4(-0.0500,-0.2200,0.0000,0.9691); if(i==11)return vec4(-0.0500,-0.2200,0.0000,1.0000); return vec4(-0.0500,-0.2200,0.0000,0.8511);
+            }else{
+              if(i==13)return vec4(-0.0500,-0.2200,0.0000,0.6204); return vec4(-0.0500,-0.2200,0.0000,0.3657);
+            }
+          }else{
+            if(i==15)return vec4(-0.0500,-0.2200,0.0000,0.1701); if(i==16)return vec4(-0.0500,-0.2200,0.0000,0.0432); if(i==17)return vec4(-0.0500,-0.2200,0.0000,0.4734); return vec4(-0.0500,-0.2200,0.0000,-1.0000);
+          }
+        }
+      }else{
+        if(i<=27){
+          if(i<=23){
+            if(i<=21){
+              if(i==19)return vec4(-0.0500,-0.2200,0.0000,1.0000); if(i==20)return vec4(-0.0500,-0.2200,0.0000,1.0000); return vec4(-0.0500,-0.2200,0.0000,1.0000);
+            }else{
+              if(i==22)return vec4(-0.0500,-0.2200,0.0000,1.0000); return vec4(-0.0500,-0.2200,0.0000,1.0000);
+            }
+          }else{
+            if(i==24)return vec4(-0.0500,-0.2200,0.0000,1.0000); if(i==25)return vec4(-0.0500,-0.2200,0.0000,1.0000); if(i==26)return vec4(-0.0500,-0.2200,0.0000,1.0000); return vec4(-0.0500,-0.2200,1.0000,-1.0000);
+          }
+        }else{
+          if(i<=32){
+            if(i<=30){
+              if(i==28)return vec4(-0.0500,-0.2200,1.0000,-1.0000); if(i==29)return vec4(-0.0500,-0.2200,1.0000,-1.0000); return vec4(-0.0500,-0.2200,1.0000,-1.0000);
+            }else{
+              if(i==31)return vec4(-0.0500,-0.2200,1.0000,-1.0000); return vec4(-0.0500,-0.2200,1.0000,-0.8415);
+            }
+          }else{
+            if(i==33)return vec4(-0.0500,-0.2200,1.0000,-0.4603); if(i==34)return vec4(-0.0500,-0.2200,1.0000,-0.2726); if(i==35)return vec4(-0.0179,-0.1849,1.0000,1.0000); return vec4(0.0188,-0.1447,1.0000,1.0000);
+          }
+        }
+      }
+    }else{
+      if(i<=54){
+        if(i<=45){
+          if(i<=41){
+            if(i<=39){
+              if(i==37)return vec4(0.0555,-0.1045,1.0000,1.0000); if(i==38)return vec4(0.0784,-0.0794,1.0000,1.0000); return vec4(0.0830,-0.0744,1.0000,1.0000);
+            }else{
+              if(i==40)return vec4(0.1151,-0.0393,1.0000,0.5440); return vec4(0.1564,0.0059,1.0000,0.2338);
+            }
+          }else{
+            if(i==42)return vec4(0.1931,0.0461,1.0000,0.1116); if(i==43)return vec4(0.2298,0.0862,1.0000,0.0539); if(i==44)return vec4(0.2711,0.1314,1.0000,0.0242); return vec4(0.3078,0.1715,1.0000,0.0121);
+          }
+        }else{
+          if(i<=50){
+            if(i<=48){
+              if(i==46)return vec4(0.3445,0.2117,1.0000,0.0063); if(i==47)return vec4(0.3628,0.2318,1.0000,0.5660); return vec4(0.3628,0.2318,1.0000,0.5601);
+            }else{
+              if(i==49)return vec4(0.3628,0.2318,1.0000,0.3521); return vec4(0.3628,0.2318,1.0000,0.1364);
+            }
+          }else{
+            if(i==51)return vec4(0.3628,0.2318,1.0000,0.0587); if(i==52)return vec4(0.3628,0.2318,1.0000,0.0253); if(i==53)return vec4(0.3628,0.2318,1.0000,0.0098); return vec4(0.3628,0.2318,1.0000,0.0042);
+          }
+        }
+      }else{
+        if(i<=63){
+          if(i<=59){
+            if(i<=57){
+              if(i==55)return vec4(0.3628,0.2318,1.0000,0.0018); if(i==56)return vec4(0.3628,0.2318,1.0000,0.0007); return vec4(0.3628,0.2318,1.0000,0.0003);
+            }else{
+              if(i==58)return vec4(0.3628,0.2318,1.0000,0.0001); return vec4(0.3628,0.2318,1.0000,0.0001);
+            }
+          }else{
+            if(i==60)return vec4(0.3628,0.2318,1.0000,0.0000); if(i==61)return vec4(0.3628,0.2318,1.0000,0.0000); if(i==62)return vec4(0.3628,0.2318,1.0000,0.0000); return vec4(0.3628,0.2318,1.0000,0.0000);
+          }
+        }else{
+          if(i<=68){
+            if(i<=66){
+              if(i==64)return vec4(0.3628,0.2318,1.0000,0.0000); if(i==65)return vec4(0.3628,0.2318,1.0000,0.0000); return vec4(0.3628,0.2318,1.0000,0.0000);
+            }else{
+              if(i==67)return vec4(0.3628,0.2318,1.0000,0.0000); return vec4(0.3628,0.2318,1.0000,0.0000);
+            }
+          }else{
+            if(i==69)return vec4(0.3628,0.2318,1.0000,0.0000); if(i==70)return vec4(0.3628,0.2318,1.0000,0.0000); if(i==71)return vec4(0.3628,0.2318,1.0000,0.0000); return vec4(0.3628,0.2318,1.0000,0.0000);
+          }
+        }
+      }
+    }
+  }else{
+    if(i<=108){
+      if(i<=90){
+        if(i<=81){
+          if(i<=77){
+            if(i<=75){
+              if(i==73)return vec4(0.3628,0.2318,1.0000,0.0000); if(i==74)return vec4(0.3628,0.2318,1.0000,0.0000); return vec4(0.3628,0.2318,1.0000,0.0000);
+            }else{
+              if(i==76)return vec4(0.3628,0.2318,1.0000,0.0000); return vec4(0.3628,0.2318,1.0000,0.0000);
+            }
+          }else{
+            if(i==78)return vec4(0.3628,0.2318,1.0000,0.0000); if(i==79)return vec4(0.3628,0.2318,1.0000,0.0000); if(i==80)return vec4(0.3628,0.2318,0.0000,1.0000); return vec4(0.3628,0.2318,0.0000,0.7113);
+          }
+        }else{
+          if(i<=86){
+            if(i<=84){
+              if(i==82)return vec4(0.3628,0.2318,0.0000,0.4484); if(i==83)return vec4(0.3628,0.2318,0.0000,0.3114); return vec4(0.3628,0.2318,0.0000,0.2617);
+            }else{
+              if(i==85)return vec4(0.3628,0.2318,0.0000,0.2485); return vec4(0.3628,0.2318,0.0000,0.2597);
+            }
+          }else{
+            if(i==87)return vec4(0.3628,0.2318,0.0000,0.2858); if(i==88)return vec4(0.3628,0.2318,0.0000,0.3245); if(i==89)return vec4(0.3628,0.2318,0.0000,0.3813); return vec4(0.3628,0.2318,0.0000,0.4397);
+          }
+        }
+      }else{
+        if(i<=99){
+          if(i<=95){
+            if(i<=93){
+              if(i==91)return vec4(0.3628,0.2318,0.0000,0.4970); if(i==92)return vec4(0.3628,0.2318,0.0000,0.5429); return vec4(0.3628,0.2318,0.0000,0.5529);
+            }else{
+              if(i==94)return vec4(0.3628,0.2318,0.0000,0.5298); return vec4(0.3628,0.2318,0.0000,0.4732);
+            }
+          }else{
+            if(i==96)return vec4(0.3628,0.2318,0.0000,0.4091); if(i==97)return vec4(0.3628,0.2318,0.0000,0.3444); if(i==98)return vec4(0.3628,0.2318,0.0000,0.2833); return vec4(0.3628,0.2318,0.0000,0.2538);
+          }
+        }else{
+          if(i<=104){
+            if(i<=102){
+              if(i==100)return vec4(0.3628,0.2318,0.0000,0.2915); if(i==101)return vec4(0.3628,0.2318,0.0000,-1.0000); return vec4(0.3628,0.2318,0.0000,1.0000);
+            }else{
+              if(i==103)return vec4(0.3628,0.2318,0.0000,1.0000); return vec4(0.3628,0.2318,0.0000,1.0000);
+            }
+          }else{
+            if(i==105)return vec4(0.3628,0.2318,0.0000,1.0000); if(i==106)return vec4(0.3628,0.2318,0.0000,1.0000); if(i==107)return vec4(0.3628,0.2318,0.0000,1.0000); return vec4(0.3628,0.2318,0.0000,1.0000);
+          }
+        }
+      }
+    }else{
+      if(i<=126){
+        if(i<=117){
+          if(i<=113){
+            if(i<=111){
+              if(i==109)return vec4(0.3628,0.2318,0.0000,1.0000); if(i==110)return vec4(0.3628,0.2318,0.0000,1.0000); return vec4(0.3628,0.2318,0.0000,1.0000);
+            }else{
+              if(i==112)return vec4(0.3628,0.2318,0.0000,1.0000); return vec4(0.3628,0.2318,0.0000,1.0000);
+            }
+          }else{
+            if(i==114)return vec4(0.3628,0.2318,0.0000,0.8058); if(i==115)return vec4(0.3628,0.2318,0.0000,0.4855); if(i==116)return vec4(0.3628,0.2318,0.0000,0.3068); return vec4(0.3628,0.2318,0.0000,0.2320);
+          }
+        }else{
+          if(i<=122){
+            if(i<=120){
+              if(i==118)return vec4(0.3628,0.2318,0.0000,0.1988); if(i==119)return vec4(0.3628,0.2318,0.0000,0.1885); return vec4(0.3628,0.2318,0.0000,0.1927);
+            }else{
+              if(i==121)return vec4(0.3628,0.2318,0.0000,0.2042); return vec4(0.3628,0.2318,0.0000,0.2228);
+            }
+          }else{
+            if(i==123)return vec4(0.3628,0.2318,0.0000,0.2426); if(i==124)return vec4(0.3628,0.2318,0.0000,0.2642); if(i==125)return vec4(0.3628,0.2318,0.0000,0.2894); return vec4(0.3628,0.2318,0.0000,0.3111);
+          }
+        }
+      }else{
+        if(i<=135){
+          if(i<=131){
+            if(i<=129){
+              if(i==127)return vec4(0.3628,0.2318,0.0000,0.3305); if(i==128)return vec4(0.3628,0.2318,0.0000,0.3473); return vec4(0.3628,0.2318,0.0000,0.3562);
+            }else{
+              if(i==130)return vec4(0.3628,0.2318,0.0000,0.3586); return vec4(0.3628,0.2318,0.0000,0.3538);
+            }
+          }else{
+            if(i==132)return vec4(0.3628,0.2318,0.0000,0.3441); if(i==133)return vec4(0.3628,0.2318,0.0000,0.3315); if(i==134)return vec4(0.3628,0.2318,0.0000,0.3179); return vec4(0.3628,0.2318,0.0000,0.3128);
+          }
+        }else{
+          if(i<=140){
+            if(i<=138){
+              if(i==136)return vec4(0.3628,0.2318,0.0000,0.3530); if(i==137)return vec4(0.3628,0.2318,0.0000,1.0000); return vec4(0.3628,0.2318,0.0000,1.0000);
+            }else{
+              if(i==139)return vec4(0.3628,0.2318,0.0000,1.0000); return vec4(0.3628,0.2318,0.0000,1.0000);
+            }
+          }else{
+            if(i==141)return vec4(0.3628,0.2318,0.0000,1.0000); if(i==142)return vec4(0.3628,0.2318,0.0000,1.0000); if(i==143)return vec4(0.3628,0.2318,0.0000,1.0000); return vec4(0.3628,0.2318,0.0000,1.0000);
+          }
+        }
+      }
+    }
+  }
+}
+
+float uvAt(vec2 q) {
+    vec2 d = q - vec2(0.48, 0.36);
     return exp(-dot(d, d) / (2.0 * 0.28 * 0.28));
 }
 
-float steerToward(vec2 pos, float th, vec2 target, float wMax, float kp) {
-    float ang = atan(target.y - pos.y, target.x - pos.x);
-    return clamp(kp * wrapAngle(ang - th), -wMax, wMax);
+float lerpAngle(float a, float b, float f) {
+    float d = mod(b - a + 3.14159265, 6.28318530) - 3.14159265;
+    return a + d * f;
 }
 
 void mainImage(out vec4 fragColor, in vec2 fragCoord) {
     vec2 uv = fragCoord / iResolution.xy;
-    vec2 aspect = vec2(16.0, 9.0);
-    vec2 uvA = uv * aspect;
-    float tCur = mod(iTime * 2.4, 24.0);
+    float asp = iResolution.x / iResolution.y;
+    vec2 p = vec2((uv.x - 0.5) * asp, uv.y - 0.5);
 
     vec3 col = vec3(0.0);
     float alpha = 0.0;
 
-    vec3 axisCol   = vec3(0.49, 0.53, 0.57);
-    vec3 turtleCol = vec3(0.129, 0.569, 0.549); // teal #21918c
-    vec3 fishCol   = vec3(0.769, 0.353, 0.702); // magenta #c45ab3
-    vec3 uvCol     = vec3(0.902, 0.722, 0.0);   // amber/yellow UVB
+    vec3 axisC   = vec3(0.47, 0.51, 0.56);
+    vec3 huntC   = vec3(0.11, 0.58, 0.55);
+    vec3 baskC   = vec3(0.86, 0.52, 0.14);
+    vec3 fishC   = vec3(0.77, 0.33, 0.69);
+    vec3 uvC     = vec3(0.90, 0.70, 0.08);
 
-    // Left panel: circular bowl centered at (0.26, 0.50) in uv, radius 0.39 in uv.y
-    vec2 bCenter = vec2(0.26, 0.50) * aspect;
-    float bRad = 0.39 * aspect.y;
-    vec2 uvPos = vec2(0.48, 0.36);
-    float uvRad = 0.28;
+    float sCur = mod(iTime / 10.0, 1.0);
+    float tCur = sCur * 24.0;
 
-    // Right panel: slow UVB deficit D(t)
-    vec2 tMin = vec2(0.54, 0.14), tMax = vec2(0.95, 0.86);
+    vec2 bC = vec2(-0.41, 0.0);
+    float bR = 0.38;
+    vec2 oR = vec2( 0.08, -0.34);
+    vec2 szR = vec2( 0.72, 0.68);
 
-    // Subtle bowl interior & UVB spotlight
-    float rBowl = length(uvA - bCenter);
-    if (rBowl <= bRad) {
-        vec2 bp = (uvA - bCenter) / bRad;
-        float rip = 0.5 + 0.5 * sin(length(bp) * 26.0 - iTime * 2.4);
-        overBlend(col, alpha, turtleCol, 0.04 + 0.02 * rip);
+    // ---- LEFT PANEL: Bowl water, Gaussian UVB contours, fish orbit ----
+    float rBowl = length(p - bC);
+    if (rBowl <= bR) {
+        vec2 bp = (p - bC) / bR;
+        float rip = 0.5 + 0.5 * sin(length(bp) * 24.0 - iTime * 2.2);
+        overBlend(col, alpha, huntC, 0.045 + 0.018 * rip);
         float spot = uvAt(bp);
-        overBlend(col, alpha, uvCol, 0.30 * spot);
+        overBlend(col, alpha, uvC, 0.30 * spot);
+        // Iso-irradiance contour rings (0.25, 0.50, 0.75)
+        float cRing = smoothstep(0.038, 0.012, abs(fract(spot * 4.0 + 0.5) - 0.5));
+        overBlend(col, alpha, uvC, 0.20 * cRing * smoothstep(0.12, 0.25, spot));
+        // Fish orbital path r_p = 0.68 (faint dotted)
+        float dOrbit = abs(length(bp) - 0.68) * bR;
+        float ang = atan(bp.y, bp.x);
+        overBlend(col, alpha, fishC, 0.24 * step(0.5, fract(ang * 9.0)) * smoothstep(0.0045, 0.0016, dOrbit));
     }
 
-    // Live simulation (240 steps, dt = 0.10 s -> 24 s)
-    vec2 pos = vec2(-0.55, -0.15);
-    float th = 0.1;
-    vec2 plat = vec2(-0.05, -0.22);
-    float angP = 0.8;
-    float D = 0.58;
-    float mode = 0.0; // 0 = hunt, 1 = push/bask
-    float dt = 24.0 / 240.0;
+    // O(1) lookup for exact current turtle & platform state
+    float fCur = sCur * 144.0;
+    int kC = int(clamp(floor(fCur), 0.0, 143.0));
+    float frC = clamp(fCur - float(kC), 0.0, 1.0);
+    vec4 tC0 = getTurtle(kC), tC1 = getTurtle(kC + 1);
+    vec4 tCurV = vec4(mix(tC0.xy, tC1.xy, frC), lerpAngle(tC0.z, tC1.z, frC), mix(tC0.w, tC1.w, frC));
+    vec4 eCurV = mix(getEnv(kC), getEnv(kC + 1), frC);
 
-    float dTrail = 10.0, dFishTrail = 10.0, dDef = 10.0, dDefFull = 10.0;
-    vec2 posCur = pos, fishCur = vec2(0.68 * cos(angP), 0.68 * sin(angP)), platCur = plat;
-    float thCur = th, Dcur = D;
-
-    for (int i = 0; i < 240; i++) {
-        float ti = float(i) * dt;
-        float tn = ti + dt;
-        vec2 fish = vec2(0.68 * cos(angP), 0.68 * sin(angP));
-
-        if (mode < 0.5 && D >= 0.72) mode = 1.0;
-        else if (mode > 0.5 && D <= 0.28) mode = 0.0;
-
-        vec2 posNext = pos;
-        vec2 platNext = plat;
-        float thNext = th;
-        float Dnext = D;
-        float uvP = uvAt(plat);
-        float u = 0.0, spd = 0.62;
-
-        if (mode < 0.5) {
-            u = steerToward(pos, th, fish, 3.2, 4.5);
-            Dnext = min(1.0, D + 0.032 * dt);
-        } else {
-            if (uvP < 0.82) {
-                vec2 toUv = uvPos - plat;
-                vec2 dirUv = toUv / max(length(toUv), 1e-6);
-                vec2 pushPt = plat - dirUv * 0.24;
-                if (length(pos - plat) <= 0.33 && dot(plat - pos, dirUv) > 0.0) {
-                    u = steerToward(pos, th, uvPos, 3.2, 5.0);
-                    spd = 0.42;
-                    platNext = plat + dt * 0.34 * dirUv;
-                    if (length(platNext) > 0.80) platNext *= 0.80 / length(platNext);
-                } else {
-                    u = steerToward(pos, th, pushPt, 3.2, 5.0);
+    float dHunt = 10.0, dBask = 10.0, dDefF = 10.0, dDefA = 10.0;
+    // Left bowl trail: ONLY run loop inside the circular bowl!
+    if (rBowl <= bR + 0.025) {
+        vec4 t0 = getTurtle(0);
+        for (int i = 1; i < 145; i++) {
+            float u0 = float(i - 1) / 144.0;
+            if (u0 > sCur) break;
+            vec4 t1 = getTurtle(i);
+            float u1 = float(i) / 144.0;
+            float f = clamp((sCur - u0) / (u1 - u0), 0.0, 1.0);
+            vec2 b0 = bC + t0.xy * bR, bm = bC + mix(t0.xy, t1.xy, f) * bR;
+            float ti = u0 * 24.0;
+            if (ti >= 4.38 && ti <= 13.24) dBask = min(dBask, segDist(p, b0, bm));
+            else dHunt = min(dHunt, segDist(p, b0, bm));
+            t0 = t1;
+        }
+    }
+    // Right panel D(t): monotonic in t -> O(1) 5-knot local window!
+    if (p.x >= oR.x - 0.025 && p.x <= oR.x + szR.x + 0.025 && p.y >= oR.y - 0.025 && p.y <= oR.y + szR.y + 0.025) {
+        float uPix = clamp((p.x - oR.x) / szR.x, 0.0, 1.0);
+        int kP = int(clamp(floor(uPix * 144.0), 0.0, 143.0));
+        for (int dk = -2; dk <= 2; dk++) {
+            int k0 = kP + dk;
+            if (k0 >= 0 && k0 < 144) {
+                vec4 t0 = getTurtle(k0), t1 = getTurtle(k0 + 1);
+                float u0 = float(k0) / 144.0, u1 = float(k0 + 1) / 144.0;
+                vec2 q0 = vec2(oR.x + u0 * szR.x, oR.y + t0.w * szR.y);
+                vec2 q1 = vec2(oR.x + u1 * szR.x, oR.y + t1.w * szR.y);
+                dDefF = min(dDefF, segDist(p, q0, q1));
+                if (u0 <= sCur) {
+                    float f = clamp((sCur - u0) / (u1 - u0), 0.0, 1.0);
+                    float um = mix(u0, u1, f), dm = mix(t0.w, t1.w, f);
+                    dDefA = min(dDefA, segDist(p, q0, vec2(oR.x + um * szR.x, oR.y + dm * szR.y)));
                 }
-                Dnext = min(1.0, D + 0.015 * dt);
-            } else {
-                u = steerToward(pos, th, plat, 3.2, 5.0);
-                float dOn = length(pos - plat);
-                spd = (dOn > 0.04) ? 0.45 : 0.0;
-                Dnext = (dOn < 0.14) ? max(0.0, D - 0.11 * uvP * dt) : min(1.0, D + 0.015 * dt);
             }
         }
-        thNext = wrapAngle(th + u * dt);
-        posNext = pos + dt * spd * vec2(cos(thNext), sin(thNext));
-        if (length(posNext) > 0.90) posNext *= 0.90 / length(posNext);
-        vec2 fishNext = vec2(0.68 * cos(angP + 0.65 * dt), 0.68 * sin(angP + 0.65 * dt));
+    }
 
-        vec2 p0 = bCenter + pos * bRad;
-        vec2 p1 = bCenter + posNext * bRad;
-        vec2 q0 = vec2(tMin.x + ti / 24.0 * (tMax.x - tMin.x), tMin.y + D * (tMax.y - tMin.y)) * aspect;
-        vec2 q1 = vec2(tMin.x + tn / 24.0 * (tMax.x - tMin.x), tMin.y + Dnext * (tMax.y - tMin.y)) * aspect;
-        dDefFull = min(dDefFull, segDist(uvA, q0, q1));
-        if (tn <= tCur) {
-            dTrail = min(dTrail, segDist(uvA, p0, p1));
-            dFishTrail = min(dFishTrail, segDist(uvA, bCenter + fish * bRad, bCenter + fishNext * bRad));
-            dDef = min(dDef, segDist(uvA, q0, q1));
-            posCur = posNext; fishCur = fishNext; platCur = platNext; thCur = thNext; Dcur = Dnext;
+    // Mode-colored turtle trails
+    overBlend(col, alpha, huntC, 0.55 * smoothstep(0.006, 0.002, dHunt));
+    overBlend(col, alpha, baskC, 0.65 * smoothstep(0.006, 0.002, dBask));
+
+    // Floating platform disk (brightens under UVB)
+    vec2 plP = bC + eCurV.xy * bR;
+    float rPl = length(p - plP);
+    float pr = 0.20 * bR;
+    float uvPl = uvAt(eCurV.xy);
+    overBlend(col, alpha, uvC,   (0.18 + 0.30 * uvPl) * smoothstep(pr + 0.004, pr - 0.004, rPl));
+    overBlend(col, alpha, mix(axisC, baskC, smoothstep(0.3, 0.82, uvPl)), 0.90 * smoothstep(0.0055, 0.0018, abs(rPl - pr)));
+
+    // Bowl rim & 1-sigma UVB ring
+    overBlend(col, alpha, axisC, 0.90 * smoothstep(0.0065, 0.0020, abs(rBowl - bR)));
+    float rUv = length(p - (bC + vec2(0.48, 0.36) * bR));
+    overBlend(col, alpha, uvC, 0.65 * smoothstep(0.0050, 0.0018, abs(rUv - 0.28 * bR)));
+
+    // Live dashed minimum turning circle r_min = 0.62 / 3.2 = 0.19375 tangent to turtle
+    vec2 tPos = bC + tCurV.xy * bR;
+    vec2 fwd = vec2(cos(tCurV.z), sin(tCurV.z));
+    vec2 leftN = vec2(-fwd.y, fwd.x);
+    float turnSide = eCurV.w >= 0.0 ? 1.0 : -1.0;
+    float turnMag = smoothstep(0.08, 0.35, abs(eCurV.w));
+    float rMin = (0.62 / 3.2) * bR;
+    vec2 turnC = tPos + turnSide * leftN * rMin;
+    float dTurn = abs(length(p - turnC) - rMin);
+    float angT = atan(p.y - turnC.y, p.x - turnC.x);
+    overBlend(col, alpha, huntC, 0.42 * turnMag * step(0.45, fract(angT * 5.0)) * smoothstep(0.0045, 0.0015, dTurn));
+
+    // Orbiting fish marker (exact analytical orbit)
+    float angFish = 0.8 + 0.65 * tCur;
+    vec2 fPos = bC + vec2(0.68 * cos(angFish), 0.68 * sin(angFish)) * bR;
+    overBlend(col, alpha, fishC, 0.98 * smoothstep(0.017, 0.010, length(p - fPos)));
+
+    // Oriented turtle shell + head
+    vec2 td = p - tPos;
+    float rx = dot(td, fwd) / 0.029;
+    float ry = dot(td, leftN) / 0.022;
+    vec3 curCol = mix(huntC, baskC, smoothstep(0.2, 0.8, eCurV.z));
+    overBlend(col, alpha, curCol, 0.98 * smoothstep(1.06, 0.86, sqrt(rx * rx + ry * ry)));
+    overBlend(col, alpha, curCol * 0.82, 0.98 * smoothstep(0.013, 0.008, length(td - fwd * 0.028)));
+
+    // ---- RIGHT PANEL: Hysteresis deadband [0.28, 0.72] + active-mode bar + D(t) ----
+    float yLo = oR.y + 0.28 * szR.y;
+    float yHi = oR.y + 0.72 * szR.y;
+    if (p.x >= oR.x && p.x <= oR.x + szR.x) {
+        if (p.y >= yLo && p.y <= yHi) {
+            overBlend(col, alpha, axisC, 0.075);
         }
-        pos = posNext; plat = platNext; th = thNext; D = Dnext; angP += 0.65 * dt;
+        float dash = step(0.45, fract((p.x - oR.x) / 0.036));
+        overBlend(col, alpha, axisC, 0.55 * dash * smoothstep(0.0042, 0.0015, min(abs(p.y - yLo), abs(p.y - yHi))));
+        // Top mode timeline strip (hunt teal vs. push/bask amber: switches at 4.38 s and 13.24 s)
+        if (p.y >= oR.y + szR.y - 0.026 && p.y <= oR.y + szR.y) {
+            float tX = (p.x - oR.x) / szR.x * 24.0;
+            float mBar = (tX >= 4.38 && tX <= 13.24) ? 1.0 : 0.0;
+            overBlend(col, alpha, mix(huntC, baskC, mBar), 0.42);
+        }
     }
 
-    // Trails
-    overBlend(col, alpha, fishCol,   0.25 * (1.0 - smoothstep(0.025, 0.05, dFishTrail)));
-    overBlend(col, alpha, turtleCol, 0.55 * (1.0 - smoothstep(0.03, 0.06, dTrail)));
+    overBlend(col, alpha, huntC,  0.22 * smoothstep(0.005, 0.0018, dDefF));
+    overBlend(col, alpha, curCol, 0.96 * smoothstep(0.007, 0.0024, dDefA));
 
-    // Floating platform disk
-    float rPl = length(uvA - (bCenter + platCur * bRad));
-    float pr = 0.20 * bRad;
-    overBlend(col, alpha, uvCol,   0.22 * (1.0 - smoothstep(pr - 0.04, pr + 0.02, rPl)));
-    overBlend(col, alpha, axisCol, 0.90 * smoothstep(pr - 0.06, pr - 0.02, rPl) * (1.0 - smoothstep(pr + 0.01, pr + 0.05, rPl)));
-
-    // Bowl rim & UVB ring
-    overBlend(col, alpha, axisCol, 0.90 * smoothstep(bRad - 0.06, bRad - 0.02, rBowl) * (1.0 - smoothstep(bRad + 0.02, bRad + 0.06, rBowl)));
-    float rUv = length(uvA - (bCenter + uvPos * bRad));
-    overBlend(col, alpha, uvCol,   0.70 * smoothstep(uvRad * bRad - 0.05, uvRad * bRad - 0.01, rUv) * (1.0 - smoothstep(uvRad * bRad + 0.01, uvRad * bRad + 0.05, rUv)));
-
-    // Fish marker
-    float rFi = length(uvA - (bCenter + fishCur * bRad));
-    overBlend(col, alpha, fishCol, 1.0 - smoothstep(0.11, 0.16, rFi));
-
-    // Oriented turtle body (shell ellipse + small head along heading)
-    vec2 td = uvA - (bCenter + posCur * bRad);
-    vec2 fwd = vec2(cos(thCur), sin(thCur));
-    vec2 side = vec2(-fwd.y, fwd.x);
-    float rx = dot(td, fwd) / 0.28;
-    float ry = dot(td, side) / 0.21;
-    overBlend(col, alpha, turtleCol, 1.0 - smoothstep(0.88, 1.05, sqrt(rx * rx + ry * ry)));
-    float rHd = length(td - fwd * 0.27);
-    overBlend(col, alpha, turtleCol * 0.85, 1.0 - smoothstep(0.08, 0.12, rHd));
-
-    // Right panel: thresholds, traces, cursor, bead
-    float yLo = (tMin.y + 0.28 * (tMax.y - tMin.y)) * aspect.y;
-    float yHi = (tMin.y + 0.72 * (tMax.y - tMin.y)) * aspect.y;
-    if (uv.x >= tMin.x && uv.x <= tMax.x) {
-        float dash = step(0.45, fract(uv.x * 26.0));
-        overBlend(col, alpha, axisCol, 0.50 * dash * (1.0 - smoothstep(0.015, 0.04, abs(uvA.y - yLo))));
-        overBlend(col, alpha, axisCol, 0.50 * dash * (1.0 - smoothstep(0.015, 0.04, abs(uvA.y - yHi))));
+    float curX = oR.x + sCur * szR.x;
+    if (p.y >= oR.y && p.y <= oR.y + szR.y) {
+        overBlend(col, alpha, axisC, 0.30 * smoothstep(0.0038, 0.0014, abs(p.x - curX)));
     }
-    overBlend(col, alpha, turtleCol, 0.24 * (1.0 - smoothstep(0.035, 0.065, dDefFull)));
-    overBlend(col, alpha, turtleCol, 0.95 * (1.0 - smoothstep(0.045, 0.085, dDef)));
+    vec2 bead = vec2(curX, oR.y + tCurV.w * szR.y);
+    overBlend(col, alpha, curCol, 0.98 * smoothstep(0.017, 0.010, length(p - bead)));
 
-    float curX = tMin.x + (tCur / 24.0) * (tMax.x - tMin.x);
-    if (uv.y >= tMin.y && uv.y <= tMax.y) {
-        overBlend(col, alpha, axisCol, 0.35 * (1.0 - smoothstep(0.015, 0.04, abs(uv.x - curX) * 16.0)));
-    }
-    vec2 bead = vec2(curX, tMin.y + Dcur * (tMax.y - tMin.y)) * aspect;
-    overBlend(col, alpha, turtleCol, 1.0 - smoothstep(0.13, 0.18, length(uvA - bead)));
-
-    float dAxR = min(
-        segDist(uvA, vec2(tMin.x, tMin.y) * aspect, vec2(tMax.x, tMin.y) * aspect),
-        segDist(uvA, vec2(tMin.x, tMin.y) * aspect, vec2(tMin.x, tMax.y) * aspect)
-    );
-    overBlend(col, alpha, axisCol, 0.85 * (1.0 - smoothstep(0.02, 0.045, dAxR)));
+    // Right axes
+    overBlend(col, alpha, axisC, 0.88 * smoothstep(0.005, 0.0018, min(segDist(p, oR, oR + vec2(szR.x, 0.0)), segDist(p, oR, oR + vec2(0.0, szR.y)))));
 
     fragColor = vec4(col, alpha);
 }
 >>>
-\figcaption{Live GPU turtle-in-a-fish-bowl dynamics: oriented turtle (teal), orbiting fish (magenta), floating platform, golden UVB spotlight, and slow deficit #{D(t)} between hysteresis thresholds; hover to continue animation.}
+\figcaption{Hover to continue the #{24} s arbitration cycle (#{\Delta t=0.02} s). Left: fish bowl with Gaussian UVB irradiance contours, orbiting fish (magenta), floating platform, mode-colored turtle trajectory (teal: hunting, amber: pushing and basking), and dashed minimum turning circle #{r_{\min}=v_{\mathrm{t}}/\omega_{\max}}. Right: slow UVB deficit #{D(t)} inside the shaded hysteresis deadband with active-mode bar.}
 }
 }
 

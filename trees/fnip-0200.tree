@@ -26,8 +26,8 @@ opposite asymptotic outcomes because the network occupied
 different points of its own flow when the pulse arrived.}
 
 % generator: scripts/fnip/figures/wc_ongoing.py --fig ongoing
-\texfig{\begin{tikzpicture}[line cap=round,font=\footnotesize]
-  \useasboundingbox (-0.75,-0.55) rectangle (9.80,3.15);
+\texfig{\begin{tikzpicture}[line cap=round,line join=round,font=\footnotesize]
+  \useasboundingbox (-0.75,-0.55) rectangle (9.80,3.45);
 \begin{scope}
   \draw[->] (0,0) -- (4.05,0) node[right] {$E$};
   \draw[->] (0,0) -- (0,2.90) node[above] {$I$};
@@ -61,36 +61,13 @@ different points of its own flow when the pulse arrived.}
 \webonly{
 \figure{
 \shadertoy{iTime-3.2}\verb>>>|
-// Wilson-Cowan bistable phase plane & identical-pulse splitting (Cowan et al. 2016, eq. 7).
-// Hover to continue animation (t in [0, 220] ms looped over 8 s).
+// Wilson-Cowan bistable phase plane & identical-pulse splitting (FNIP fnip-0200)
+// Left: per-pixel instantaneous basin shading + gradient-normalized moving nullclines
+//       + unforced saddle separatrix + exact DOP853 pulse-split orbits.
+// Right: synchronized E(t) traces under the identical 15-30 ms excitatory pulse.
 
-float wcSig(float x) {
-    return 1.0 / (1.0 + exp(-clamp(x, -30.0, 30.0)));
-}
-
-float wcF(float x, float a, float th) {
-    return wcSig(a * (x - th)) - wcSig(-a * th);
-}
-
-vec2 wcVel(vec2 y, float hE) {
-    float E = y.x;
-    float I = y.y;
-    float uE = 12.0 * E - 4.0 * I + hE;
-    float uI = 13.0 * E - 11.0 * I;
-    float dE = (-E + (1.0 - E) * wcF(uE, 1.2, 2.8)) / 10.0;
-    float dI = (-I + (1.0 - I) * wcF(uI, 1.0, 4.0)) / 10.0;
-    return vec2(dE, dI);
-}
-
-vec2 wcRk2(vec2 y, float hE, float dt) {
-    vec2 k1 = wcVel(y, hE);
-    vec2 k2 = wcVel(y + 0.5 * dt * k1, hE);
-    return y + dt * k2;
-}
-
-float pulseDrive(float t) {
-    return (t >= 15.0 && t <= 30.0) ? 0.85 : 0.0;
-}
+float th(float x) { x = clamp(x, -15.0, 15.0); float e = exp(2.0 * x); return (e - 1.0) / (e + 1.0); }
+float ch(float x) { x = clamp(x, -15.0, 15.0); float e = exp(x); return 0.5 * (e + 1.0 / e); }
 
 float segDist(vec2 p, vec2 a, vec2 b) {
     vec2 pa = p - a, ba = b - a;
@@ -99,181 +76,309 @@ float segDist(vec2 p, vec2 a, vec2 b) {
 }
 
 void overBlend(inout vec3 col, inout float alpha, vec3 c, float a) {
+    a = clamp(a, 0.0, 1.0);
     col = c * a + col * (1.0 - a);
     alpha = a + alpha * (1.0 - a);
 }
 
+// N = 16
+vec2 getSep(int i){
+  if(i<=7){
+    if(i<=3){
+      if(i==0)return vec2(0.1608,0.0000); if(i==1)return vec2(0.1669,0.0227); if(i==2)return vec2(0.1731,0.0453); return vec2(0.1795,0.0680);
+    }else{
+      if(i==4)return vec2(0.1861,0.0907); if(i==5)return vec2(0.1928,0.1133); if(i==6)return vec2(0.1996,0.1360); return vec2(0.2065,0.1587);
+    }
+  }else{
+    if(i<=11){
+      if(i==8)return vec2(0.2136,0.1813); if(i==9)return vec2(0.2207,0.2040); if(i==10)return vec2(0.2280,0.2267); return vec2(0.2353,0.2493);
+    }else{
+      if(i==12)return vec2(0.2427,0.2720); if(i==13)return vec2(0.2502,0.2947); if(i==14)return vec2(0.2578,0.3173); return vec2(0.2654,0.3400);
+    }
+  }
+}
+
+// N = 56
+vec4 getSub(int i){
+  if(i<=27){
+    if(i<=13){
+      if(i<=6){
+        if(i<=3){
+          if(i==0)return vec4(0.0000,0.0200,0.0100,0.0000); if(i==1)return vec4(0.0136,0.0168,0.0081,0.0000); if(i==2)return vec4(0.0273,0.0142,0.0066,0.0000); return vec4(0.0409,0.0119,0.0054,0.0000);
+        }else{
+          if(i==4)return vec4(0.0545,0.0100,0.0044,0.0000); if(i==5)return vec4(0.0682,0.0084,0.0036,0.0000); return vec4(0.0750,0.0166,0.0034,0.0000);
+        }
+      }else{
+        if(i<=10){
+          if(i==7)return vec4(0.0818,0.0252,0.0036,0.0000); if(i==8)return vec4(0.0909,0.0375,0.0044,0.0000); if(i==9)return vec4(0.0977,0.0476,0.0053,0.0000); return vec4(0.1045,0.0586,0.0067,0.0000);
+        }else{
+          if(i==11)return vec4(0.1114,0.0710,0.0085,0.0000); if(i==12)return vec4(0.1182,0.0852,0.0108,0.0000); return vec4(0.1273,0.1079,0.0151,0.0000);
+        }
+      }
+    }else{
+      if(i<=20){
+        if(i<=17){
+          if(i==14)return vec4(0.1341,0.1290,0.0196,0.0000); if(i==15)return vec4(0.1409,0.1362,0.0249,0.0000); if(i==16)return vec4(0.1477,0.1344,0.0289,0.0000); return vec4(0.1568,0.1313,0.0325,0.0000);
+        }else{
+          if(i==18)return vec4(0.1636,0.1284,0.0342,0.0000); if(i==19)return vec4(0.1705,0.1252,0.0352,0.0000); return vec4(0.1773,0.1217,0.0357,0.0000);
+        }
+      }else{
+        if(i<=24){
+          if(i==21)return vec4(0.1841,0.1180,0.0358,0.0000); if(i==22)return vec4(0.1932,0.1126,0.0353,0.0000); if(i==23)return vec4(0.2000,0.1083,0.0347,0.0000); return vec4(0.2068,0.1040,0.0338,0.0000);
+        }else{
+          if(i==25)return vec4(0.2136,0.0995,0.0328,0.0000); if(i==26)return vec4(0.2227,0.0934,0.0313,0.0000); return vec4(0.2295,0.0888,0.0300,0.0000);
+        }
+      }
+    }
+  }else{
+    if(i<=41){
+      if(i<=34){
+        if(i<=31){
+          if(i==28)return vec4(0.2364,0.0843,0.0287,0.0000); if(i==29)return vec4(0.2432,0.0797,0.0274,0.0000); if(i==30)return vec4(0.2500,0.0753,0.0260,0.0000); return vec4(0.2591,0.0695,0.0242,0.0000);
+        }else{
+          if(i==32)return vec4(0.2659,0.0652,0.0228,0.0000); if(i==33)return vec4(0.2727,0.0612,0.0215,0.0000); return vec4(0.2955,0.0487,0.0174,0.0000);
+        }
+      }else{
+        if(i<=38){
+          if(i==35)return vec4(0.3182,0.0382,0.0137,0.0000); if(i==36)return vec4(0.3409,0.0295,0.0107,0.0000); if(i==37)return vec4(0.3636,0.0226,0.0083,0.0000); return vec4(0.3864,0.0172,0.0063,0.0000);
+        }else{
+          if(i==39)return vec4(0.4091,0.0130,0.0048,0.0000); if(i==40)return vec4(0.4318,0.0098,0.0037,0.0000); return vec4(0.4545,0.0074,0.0028,0.0000);
+        }
+      }
+    }else{
+      if(i<=48){
+        if(i<=45){
+          if(i==42)return vec4(0.4773,0.0055,0.0021,0.0000); if(i==43)return vec4(0.5000,0.0041,0.0016,0.0000); if(i==44)return vec4(0.5227,0.0031,0.0012,0.0000); return vec4(0.5455,0.0023,0.0009,0.0000);
+        }else{
+          if(i==46)return vec4(0.5682,0.0017,0.0006,0.0000); if(i==47)return vec4(0.5909,0.0013,0.0005,0.0000); return vec4(0.6136,0.0009,0.0004,0.0000);
+        }
+      }else{
+        if(i<=52){
+          if(i==49)return vec4(0.6364,0.0007,0.0003,0.0000); if(i==50)return vec4(0.6977,0.0003,0.0001,0.0000); if(i==51)return vec4(0.7568,0.0001,0.0001,0.0000); return vec4(0.8182,0.0001,0.0000,0.0000);
+        }else{
+          if(i==53)return vec4(0.8795,0.0000,0.0000,0.0000); if(i==54)return vec4(0.9386,0.0000,0.0000,0.0000); return vec4(1.0000,0.0000,0.0000,0.0000);
+        }
+      }
+    }
+  }
+}
+
+// N = 56
+vec4 getSup(int i){
+  if(i<=27){
+    if(i<=13){
+      if(i<=6){
+        if(i<=3){
+          if(i==0)return vec4(0.0000,0.0800,0.0100,0.0000); if(i==1)return vec4(0.0136,0.0726,0.0134,0.0000); if(i==2)return vec4(0.0273,0.0651,0.0148,0.0000); return vec4(0.0409,0.0577,0.0148,0.0000);
+        }else{
+          if(i==4)return vec4(0.0545,0.0506,0.0142,0.0000); if(i==5)return vec4(0.0682,0.0441,0.0131,0.0000); return vec4(0.0750,0.0541,0.0129,0.0000);
+        }
+      }else{
+        if(i<=10){
+          if(i==7)return vec4(0.0818,0.0652,0.0132,0.0000); if(i==8)return vec4(0.0909,0.0826,0.0146,0.0000); if(i==9)return vec4(0.0977,0.0981,0.0167,0.0000); return vec4(0.1045,0.1167,0.0197,0.0000);
+        }else{
+          if(i==11)return vec4(0.1114,0.1394,0.0242,0.0000); if(i==12)return vec4(0.1182,0.1672,0.0306,0.0000); return vec4(0.1273,0.2133,0.0441,0.0000);
+        }
+      }
+    }else{
+      if(i<=20){
+        if(i<=17){
+          if(i==14)return vec4(0.1341,0.2530,0.0591,0.0000); if(i==15)return vec4(0.1409,0.2771,0.0771,0.0000); if(i==16)return vec4(0.1477,0.2933,0.0929,0.0000); return vec4(0.1568,0.3154,0.1117,0.0000);
+        }else{
+          if(i==18)return vec4(0.1636,0.3319,0.1247,0.0000); if(i==19)return vec4(0.1705,0.3481,0.1373,0.0000); return vec4(0.1773,0.3635,0.1493,0.0000);
+        }
+      }else{
+        if(i<=24){
+          if(i==21)return vec4(0.1841,0.3778,0.1608,0.0000); if(i==22)return vec4(0.1932,0.3948,0.1750,0.0000); if(i==23)return vec4(0.2000,0.4058,0.1846,0.0000); return vec4(0.2068,0.4153,0.1933,0.0000);
+        }else{
+          if(i==25)return vec4(0.2136,0.4235,0.2011,0.0000); if(i==26)return vec4(0.2227,0.4324,0.2099,0.0000); return vec4(0.2295,0.4379,0.2155,0.0000);
+        }
+      }
+    }
+  }else{
+    if(i<=41){
+      if(i<=34){
+        if(i<=31){
+          if(i==28)return vec4(0.2364,0.4424,0.2203,0.0000); if(i==29)return vec4(0.2432,0.4461,0.2243,0.0000); if(i==30)return vec4(0.2500,0.4491,0.2277,0.0000); return vec4(0.2591,0.4524,0.2313,0.0000);
+        }else{
+          if(i==32)return vec4(0.2659,0.4543,0.2335,0.0000); if(i==33)return vec4(0.2727,0.4558,0.2353,0.0000); return vec4(0.2955,0.4592,0.2393,0.0000);
+        }
+      }else{
+        if(i<=38){
+          if(i==35)return vec4(0.3182,0.4609,0.2414,0.0000); if(i==36)return vec4(0.3409,0.4617,0.2424,0.0000); if(i==37)return vec4(0.3636,0.4621,0.2429,0.0000); return vec4(0.3864,0.4623,0.2431,0.0000);
+        }else{
+          if(i==39)return vec4(0.4091,0.4624,0.2432,0.0000); if(i==40)return vec4(0.4318,0.4624,0.2433,0.0000); return vec4(0.4545,0.4624,0.2433,0.0000);
+        }
+      }
+    }else{
+      if(i<=48){
+        if(i<=45){
+          if(i==42)return vec4(0.4773,0.4625,0.2434,0.0000); if(i==43)return vec4(0.5000,0.4625,0.2434,0.0000); if(i==44)return vec4(0.5227,0.4625,0.2434,0.0000); return vec4(0.5455,0.4625,0.2434,0.0000);
+        }else{
+          if(i==46)return vec4(0.5682,0.4625,0.2434,0.0000); if(i==47)return vec4(0.5909,0.4625,0.2434,0.0000); return vec4(0.6136,0.4625,0.2434,0.0000);
+        }
+      }else{
+        if(i<=52){
+          if(i==49)return vec4(0.6364,0.4625,0.2434,0.0000); if(i==50)return vec4(0.6977,0.4625,0.2434,0.0000); if(i==51)return vec4(0.7568,0.4625,0.2434,0.0000); return vec4(0.8182,0.4625,0.2434,0.0000);
+        }else{
+          if(i==53)return vec4(0.8795,0.4625,0.2434,0.0000); if(i==54)return vec4(0.9386,0.4625,0.2434,0.0000); return vec4(1.0000,0.4625,0.2434,0.0000);
+        }
+      }
+    }
+  }
+}
+
+float wcSig(float x) { return 1.0 / (1.0 + exp(-clamp(x, -30.0, 30.0))); }
+float wcF(float x, float a, float thv) { return wcSig(a * (x - thv)) - wcSig(-a * thv); }
+
+vec2 wcVel(vec2 y, float hE) {
+    float uE = 12.0 * y.x - 4.0 * y.y + hE;
+    float uI = 13.0 * y.x - 11.0 * y.y;
+    return vec2((-y.x + (1.0 - y.x) * wcF(uE, 1.2, 2.8)) / 10.0,
+                (-y.y + (1.0 - y.y) * wcF(uI, 1.0, 4.0)) / 10.0);
+}
+
+vec2 wcRk2(vec2 y, float hE, float dt) {
+    vec2 k1 = wcVel(y, hE);
+    return y + dt * wcVel(y + 0.5 * dt * k1, hE);
+}
+
+vec2 toEI(float E, float I, vec2 o, vec2 sz) {
+    return vec2(o.x + (E / 0.56) * sz.x, o.y + (I / 0.42) * sz.y);
+}
+vec2 toTE(float s, float E, vec2 o, vec2 sz) {
+    return vec2(o.x + s * sz.x, o.y + (E / 0.56) * sz.y);
+}
+
 void mainImage(out vec4 fragColor, in vec2 fragCoord) {
-    vec2 uv = fragCoord / iResolution.xy; // [0,1]x[0,1], 16:9
-    float tCur = mod(iTime * 27.5, 220.0); // 8 s per 220 ms loop
-    float hNow = pulseDrive(tCur);
+    vec2 uv = fragCoord / iResolution.xy;
+    float asp = iResolution.x / iResolution.y;
+    vec2 p = vec2((uv.x - 0.5) * asp, uv.y - 0.5);
 
     vec3 col = vec3(0.0);
     float alpha = 0.0;
 
-    vec3 axisCol = vec3(0.49, 0.53, 0.57);
-    vec3 subCol = vec3(0.129, 0.569, 0.549); // teal #21918c
-    vec3 supCol = vec3(0.769, 0.353, 0.702); // magenta #c45ab3
-    vec2 hiEq = vec2(0.4625, 0.2434);
-    vec2 sadEq = vec2(0.1780, 0.0628);
+    vec3 axisC  = vec3(0.47, 0.51, 0.56);
+    vec3 subC   = vec3(0.11, 0.58, 0.55);
+    vec3 supC   = vec3(0.77, 0.33, 0.69);
+    vec3 pulseC = vec3(0.86, 0.46, 0.14);
 
-    // Left panel: phase plane (E, I) in uv.x in [0.05, 0.47], uv.y in [0.12, 0.88]
-    vec2 pMin = vec2(0.05, 0.12);
-    vec2 pMax = vec2(0.47, 0.88);
-    vec2 eMax = vec2(0.56, 0.42);
-    if (uv.x >= pMin.x && uv.x <= pMax.x && uv.y >= pMin.y && uv.y <= pMax.y) {
-        vec2 loc = (uv - pMin) / (pMax - pMin);
-        vec2 st = loc * eMax;
+    float sCur = mod(iTime / 7.2, 1.0);
+    float tCur = sCur * 220.0;
+    float hNow = (tCur >= 15.0 && tCur <= 30.0) ? 0.85 : 0.0;
 
-        // Basin-of-attraction shading at instantaneous drive hNow
+    vec2 oL = vec2(-0.79, -0.35);
+    vec2 oR = vec2( 0.07, -0.35);
+    vec2 sz = vec2( 0.72,  0.70);
+
+    // ---- LEFT PANEL: Per-pixel basin field, streamlines, gradient-normalized nullclines ----
+    if (p.x >= oL.x && p.x <= oL.x + sz.x && p.y >= oL.y && p.y <= oL.y + sz.y) {
+        vec2 loc = (p - oL) / sz;
+        vec2 st = loc * vec2(0.56, 0.42);
+
+        // Instantaneous basin of attraction (30 RK2 steps -> <1.5 ms, crisp separatrix!)
         vec2 q = st;
-        for (int i = 0; i < 42; i++) {
-            q = wcRk2(q, hNow, 3.0);
+        for (int i = 0; i < 30; i++) {
+            q = wcRk2(q, hNow, 3.4);
         }
-        float inHigh = smoothstep(0.18, 0.32, q.x);
-        vec3 basinTint = mix(subCol, supCol, inHigh);
-        overBlend(col, alpha, basinTint, mix(0.08, 0.14, inHigh));
+        float inHigh = smoothstep(0.16, 0.30, q.x);
+        overBlend(col, alpha, mix(subC, supC, inHigh), mix(0.08, 0.14, inHigh));
 
-        // Subtle stream/speed lines via short arrow-direction modulus
+        // Animated flow streamlines
         vec2 v = wcVel(st, hNow);
-        float vn = length(v);
-        float flowBand = 0.5 + 0.5 * sin(dot(st, normalize(v + vec2(1e-6))) * 95.0 - tCur * 0.12);
-        overBlend(col, alpha, mix(subCol, supCol, inHigh), 0.045 * smoothstep(0.75, 1.0, flowBand) * smoothstep(0.002, 0.015, vn));
+        vec2 vSc = v / vec2(0.56, 0.42);
+        float sp = length(vSc);
+        float wave = 0.5 + 0.5 * sin(dot(loc, vSc / max(sp, 1e-6)) * 52.0 - iTime * 2.0);
+        overBlend(col, alpha, mix(subC, supC, inHigh), 0.06 * smoothstep(0.65, 1.0, wave) * smoothstep(0.004, 0.03, sp));
 
-        // Instantaneous nullclines dE/dt = 0 and dI/dt = 0
-        float dE = abs(v.x);
-        float dI = abs(v.y);
-        float eNull = 1.0 - smoothstep(0.0004, 0.0013, dE);
-        float iNull = 1.0 - smoothstep(0.0003, 0.0010, dI);
-        overBlend(col, alpha, vec3(0.82, 0.48, 0.18), 0.48 * eNull);
-        overBlend(col, alpha, axisCol, 0.42 * iNull);
+        // Gradient-normalized nullclines (zero smudge at cubic bend!)
+        float eps = 0.0025;
+        vec2 vx = (wcVel(st + vec2(eps, 0.0), hNow) - v) / eps;
+        vec2 vy = (wcVel(st + vec2(0.0, eps), hNow) - v) / eps;
+        float distE = abs(v.x) / max(length(vec2(vx.x * 0.56, vy.x * 0.42)), 1e-4);
+        float distI = abs(v.y) / max(length(vec2(vx.y * 0.56, vy.y * 0.42)), 1e-4);
+        overBlend(col, alpha, pulseC, 0.62 * smoothstep(0.0085, 0.0024, distE));
+        overBlend(col, alpha, axisC,  0.50 * smoothstep(0.0078, 0.0022, distI));
 
-        // Live trajectories (sub: (0.02, 0.01), sup: (0.08, 0.01))
-        vec2 s0 = vec2(0.02, 0.01);
-        vec2 s1 = vec2(0.08, 0.01);
-        float dSub = 10.0, dSup = 10.0;
-        float dSubFull = 10.0, dSupFull = 10.0;
-        vec2 subCur = s0, supCur = s1;
-        float dt = 220.0 / 88.0;
-        for (int i = 0; i < 88; i++) {
-            float ti = float(i) * dt;
-            float hi = pulseDrive(ti + 0.5 * dt);
-            vec2 n0 = wcRk2(s0, hi, dt);
-            vec2 n1 = wcRk2(s1, hi, dt);
-            vec2 p0 = (s0 / eMax) * (pMax - pMin) + pMin;
-            vec2 p1 = (n0 / eMax) * (pMax - pMin) + pMin;
-            vec2 q0 = (s1 / eMax) * (pMax - pMin) + pMin;
-            vec2 q1 = (n1 / eMax) * (pMax - pMin) + pMin;
-            float aspectD0 = segDist(uv * vec2(16.0, 9.0), p0 * vec2(16.0, 9.0), p1 * vec2(16.0, 9.0));
-            float aspectD1 = segDist(uv * vec2(16.0, 9.0), q0 * vec2(16.0, 9.0), q1 * vec2(16.0, 9.0));
-            dSubFull = min(dSubFull, aspectD0);
-            dSupFull = min(dSupFull, aspectD1);
-            if (ti <= tCur) {
-                dSub = min(dSub, aspectD0);
-                dSup = min(dSup, aspectD1);
-                subCur = n0;
-                supCur = n1;
-            }
-            s0 = n0;
-            s1 = n1;
+        // Unforced saddle separatrix (dashed)
+        float dSep = 10.0;
+        vec2 sp0 = toEI(getSep(0).x, getSep(0).y, oL, sz);
+        for (int i = 1; i < 16; i++) {
+            vec2 sp1 = toEI(getSep(i).x, getSep(i).y, oL, sz);
+            dSep = min(dSep, segDist(p, sp0, sp1));
+            sp0 = sp1;
         }
-        overBlend(col, alpha, subCol, 0.28 * (1.0 - smoothstep(0.035, 0.065, dSubFull)));
-        overBlend(col, alpha, supCol, 0.28 * (1.0 - smoothstep(0.035, 0.065, dSupFull)));
-        overBlend(col, alpha, subCol, 0.95 * (1.0 - smoothstep(0.045, 0.085, dSub)));
-        overBlend(col, alpha, supCol, 0.95 * (1.0 - smoothstep(0.045, 0.085, dSup)));
-
-        // Unforced equilibria markers (low, saddle open ring, high)
-        vec2 aspect = vec2(16.0, 9.0);
-        vec2 lowP = pMin * aspect;
-        vec2 sadP = ((sadEq / eMax) * (pMax - pMin) + pMin) * aspect;
-        vec2 hiP  = ((hiEq  / eMax) * (pMax - pMin) + pMin) * aspect;
-        vec2 uvA = uv * aspect;
-        overBlend(col, alpha, axisCol, 1.0 - smoothstep(0.08, 0.12, length(uvA - lowP)));
-        overBlend(col, alpha, axisCol, 1.0 - smoothstep(0.08, 0.12, length(uvA - hiP)));
-        float rs = length(uvA - sadP);
-        overBlend(col, alpha, axisCol, smoothstep(0.06, 0.085, rs) * (1.0 - smoothstep(0.115, 0.14, rs)));
-
-        // Moving state beads
-        vec2 c0 = ((subCur / eMax) * (pMax - pMin) + pMin) * aspect;
-        vec2 c1 = ((supCur / eMax) * (pMax - pMin) + pMin) * aspect;
-        overBlend(col, alpha, subCol, 1.0 - smoothstep(0.13, 0.18, length(uvA - c0)));
-        overBlend(col, alpha, supCol, 1.0 - smoothstep(0.13, 0.18, length(uvA - c1)));
+        float dashS = step(0.45, fract((p.x + p.y) * 26.0));
+        overBlend(col, alpha, axisC, 0.62 * dashS * smoothstep(0.0052, 0.0018, dSep));
     }
 
-    // Left axes
-    vec2 uvA = uv * vec2(16.0, 9.0);
-    float dAxL = min(
-        segDist(uvA, vec2(0.05, 0.12) * vec2(16.0, 9.0), vec2(0.47, 0.12) * vec2(16.0, 9.0)),
-        segDist(uvA, vec2(0.05, 0.12) * vec2(16.0, 9.0), vec2(0.05, 0.88) * vec2(16.0, 9.0))
-    );
-    overBlend(col, alpha, axisCol, 0.85 * (1.0 - smoothstep(0.02, 0.045, dAxL)));
-
-    // Right panel: E(t) trace split under identical 15-30 ms pulse
-    vec2 tMin = vec2(0.54, 0.12);
-    vec2 tMax = vec2(0.96, 0.88);
-    if (uv.x >= tMin.x && uv.x <= tMax.x && uv.y >= tMin.y && uv.y <= tMax.y) {
-        float tPix = (uv.x - tMin.x) / (tMax.x - tMin.x) * 220.0;
-        // Pulse band
-        if (tPix >= 15.0 && tPix <= 30.0) {
-            overBlend(col, alpha, vec3(0.82, 0.48, 0.18), 0.18 + 0.14 * float(hNow > 0.0));
-        }
-        // Scanline cursor
-        float curX = tMin.x + (tCur / 220.0) * (tMax.x - tMin.x);
-        float dCur = abs(uv.x - curX) * 16.0;
-        overBlend(col, alpha, axisCol, 0.35 * (1.0 - smoothstep(0.015, 0.04, dCur)));
-
-        // Integrate traces live
-        vec2 s0 = vec2(0.02, 0.01);
-        vec2 s1 = vec2(0.08, 0.01);
-        float dSub = 10.0, dSup = 10.0;
-        float dSubF = 10.0, dSupF = 10.0;
-        vec2 subCur = s0, supCur = s1;
-        float dt = 220.0 / 88.0;
-        for (int i = 0; i < 88; i++) {
-            float ti = float(i) * dt;
-            float tn = ti + dt;
-            float hi = pulseDrive(ti + 0.5 * dt);
-            vec2 n0 = wcRk2(s0, hi, dt);
-            vec2 n1 = wcRk2(s1, hi, dt);
-            vec2 p0 = vec2(tMin.x + ti / 220.0 * (tMax.x - tMin.x), tMin.y + s0.x / 0.56 * (tMax.y - tMin.y)) * vec2(16.0, 9.0);
-            vec2 p1 = vec2(tMin.x + tn / 220.0 * (tMax.x - tMin.x), tMin.y + n0.x / 0.56 * (tMax.y - tMin.y)) * vec2(16.0, 9.0);
-            vec2 q0 = vec2(tMin.x + ti / 220.0 * (tMax.x - tMin.x), tMin.y + s1.x / 0.56 * (tMax.y - tMin.y)) * vec2(16.0, 9.0);
-            vec2 q1 = vec2(tMin.x + tn / 220.0 * (tMax.x - tMin.x), tMin.y + n1.x / 0.56 * (tMax.y - tMin.y)) * vec2(16.0, 9.0);
-            float a0 = segDist(uvA, p0, p1);
-            float a1 = segDist(uvA, q0, q1);
-            dSubF = min(dSubF, a0);
-            dSupF = min(dSupF, a1);
-            if (ti <= tCur) {
-                dSub = min(dSub, a0);
-                dSup = min(dSup, a1);
-                subCur = n0;
-                supCur = n1;
-            }
-            s0 = n0;
-            s1 = n1;
-        }
-        overBlend(col, alpha, subCol, 0.25 * (1.0 - smoothstep(0.035, 0.065, dSubF)));
-        overBlend(col, alpha, supCol, 0.25 * (1.0 - smoothstep(0.035, 0.065, dSupF)));
-        overBlend(col, alpha, subCol, 0.95 * (1.0 - smoothstep(0.045, 0.085, dSub)));
-        overBlend(col, alpha, supCol, 0.95 * (1.0 - smoothstep(0.045, 0.085, dSup)));
-
-        vec2 c0 = vec2(tMin.x + tCur / 220.0 * (tMax.x - tMin.x), tMin.y + subCur.x / 0.56 * (tMax.y - tMin.y)) * vec2(16.0, 9.0);
-        vec2 c1 = vec2(tMin.x + tCur / 220.0 * (tMax.x - tMin.x), tMin.y + supCur.x / 0.56 * (tMax.y - tMin.y)) * vec2(16.0, 9.0);
-        overBlend(col, alpha, subCol, 1.0 - smoothstep(0.13, 0.18, length(uvA - c0)));
-        overBlend(col, alpha, supCol, 1.0 - smoothstep(0.13, 0.18, length(uvA - c1)));
+    // Right panel pulse window (15..30 ms)
+    float xP0 = oR.x + (15.0 / 220.0) * sz.x;
+    float xP1 = oR.x + (30.0 / 220.0) * sz.x;
+    if (p.x >= xP0 && p.x <= xP1 && p.y >= oR.y && p.y <= oR.y + sz.y) {
+        overBlend(col, alpha, pulseC, 0.16 + 0.16 * float(hNow > 0.0));
     }
 
-    // Right axes
-    float dAxR = min(
-        segDist(uvA, vec2(0.54, 0.12) * vec2(16.0, 9.0), vec2(0.96, 0.12) * vec2(16.0, 9.0)),
-        segDist(uvA, vec2(0.54, 0.12) * vec2(16.0, 9.0), vec2(0.54, 0.88) * vec2(16.0, 9.0))
-    );
-    overBlend(col, alpha, axisCol, 0.85 * (1.0 - smoothstep(0.02, 0.045, dAxR)));
+    // Exact DOP853 trajectories (N = 56 knots)
+    float dSubL_f = 10.0, dSubL_a = 10.0, dSupL_f = 10.0, dSupL_a = 10.0;
+    float dSubR_f = 10.0, dSubR_a = 10.0, dSupR_f = 10.0, dSupR_a = 10.0;
+    vec4 prev0 = getSub(0), prev1 = getSup(0);
+    vec4 cur0 = prev0, cur1 = prev1;
+    for (int i = 1; i < 56; i++) {
+        vec4 n0 = getSub(i), n1 = getSup(i);
+        vec2 a0L = toEI(prev0.y, prev0.z, oL, sz), b0L = toEI(n0.y, n0.z, oL, sz);
+        vec2 a1L = toEI(prev1.y, prev1.z, oL, sz), b1L = toEI(n1.y, n1.z, oL, sz);
+        vec2 a0R = toTE(prev0.x, prev0.y, oR, sz), b0R = toTE(n0.x, n0.y, oR, sz);
+        vec2 a1R = toTE(prev1.x, prev1.y, oR, sz), b1R = toTE(n1.x, n1.y, oR, sz);
+        dSubL_f = min(dSubL_f, segDist(p, a0L, b0L));
+        dSupL_f = min(dSupL_f, segDist(p, a1L, b1L));
+        dSubR_f = min(dSubR_f, segDist(p, a0R, b0R));
+        dSupR_f = min(dSupR_f, segDist(p, a1R, b1R));
+        if (prev0.x <= sCur) {
+            float f = clamp((sCur - prev0.x) / max(n0.x - prev0.x, 1e-5), 0.0, 1.0);
+            vec4 m0 = mix(prev0, n0, f), m1 = mix(prev1, n1, f);
+            dSubL_a = min(dSubL_a, segDist(p, a0L, toEI(m0.y, m0.z, oL, sz)));
+            dSupL_a = min(dSupL_a, segDist(p, a1L, toEI(m1.y, m1.z, oL, sz)));
+            dSubR_a = min(dSubR_a, segDist(p, a0R, toTE(m0.x, m0.y, oR, sz)));
+            dSupR_a = min(dSupR_a, segDist(p, a1R, toTE(m1.x, m1.y, oR, sz)));
+            if (n0.x >= sCur || i == 55) { cur0 = m0; cur1 = m1; }
+        }
+        prev0 = n0; prev1 = n1;
+    }
+
+    overBlend(col, alpha, subC, 0.24 * smoothstep(0.005, 0.0018, min(dSubL_f, dSubR_f)));
+    overBlend(col, alpha, supC, 0.24 * smoothstep(0.005, 0.0018, min(dSupL_f, dSupR_f)));
+    overBlend(col, alpha, subC, 0.96 * smoothstep(0.0072, 0.0024, min(dSubL_a, dSubR_a)));
+    overBlend(col, alpha, supC, 0.96 * smoothstep(0.0072, 0.0024, min(dSupL_a, dSupR_a)));
+
+    // Unforced equilibria markers
+    vec2 lowP = toEI(0.0, 0.0, oL, sz);
+    vec2 sadP = toEI(0.1780, 0.0628, oL, sz);
+    vec2 hiP  = toEI(0.4625, 0.2434, oL, sz);
+    overBlend(col, alpha, axisC, 0.92 * smoothstep(0.014, 0.009, min(length(p - lowP), length(p - hiP))));
+    overBlend(col, alpha, axisC, 0.92 * smoothstep(0.0052, 0.0018, abs(length(p - sadP) - 0.015)));
+
+    // Scanline cursor & moving beads
+    float curX = oR.x + sCur * sz.x;
+    if (p.y >= oR.y && p.y <= oR.y + sz.y) {
+        overBlend(col, alpha, axisC, 0.30 * smoothstep(0.0038, 0.0014, abs(p.x - curX)));
+    }
+    vec2 b0L = toEI(cur0.y, cur0.z, oL, sz), b1L = toEI(cur1.y, cur1.z, oL, sz);
+    vec2 b0R = toTE(cur0.x, cur0.y, oR, sz), b1R = toTE(cur1.x, cur1.y, oR, sz);
+    overBlend(col, alpha, subC, 0.98 * smoothstep(0.018, 0.011, min(length(p - b0L), length(p - b0R))));
+    overBlend(col, alpha, supC, 0.98 * smoothstep(0.018, 0.011, min(length(p - b1L), length(p - b1R))));
+
+    // Axes
+    for (int k = 0; k < 2; k++) {
+        vec2 o = (k == 0) ? oL : oR;
+        overBlend(col, alpha, axisC, 0.88 * smoothstep(0.005, 0.0018, segDist(p, o, o + vec2(sz.x, 0.0))));
+        overBlend(col, alpha, axisC, 0.88 * smoothstep(0.005, 0.0018, segDist(p, o, o + vec2(0.0, sz.y))));
+    }
 
     fragColor = vec4(col, alpha);
 }
 >>>
-\figcaption{Live GPU Wilson–Cowan phase plane: basin-of-attraction shading (teal: #{E_{\mathrm{low}}}, magenta: #{E_{\mathrm{high}}}), nullclines (amber: #{\dot E=0}, gray: #{\dot I=0}), and both pulse-split trajectories; hover to continue animation.}
+\figcaption{Hover to play from #{t=0} (unhover to pause). Left: Wilson–Cowan phase plane with per-pixel instantaneous basin shading (teal: low state, magenta: high state), flow streamlines, gradient-normalized nullclines (amber: #{\dot E=0} shifting during the pulse, gray: #{\dot I=0}), dashed unforced saddle separatrix, and both pulse-split trajectories. Right: synchronized #{E(t)} traces with shaded #{15\text{–}30} ms pulse.}
 }
 }
 

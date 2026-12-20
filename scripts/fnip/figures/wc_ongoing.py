@@ -222,7 +222,7 @@ def emit_ongoing_tikz():
 
     lines = [
         r"\begin{tikzpicture}[line cap=round,line join=round,font=\footnotesize]",
-        r"  \useasboundingbox (-0.75,-0.55) rectangle (9.80,3.15);",
+        r"  \useasboundingbox (-0.75,-0.55) rectangle (9.80,3.45);",
         # Left panel: phase plane (E, I)
         r"\begin{scope}",
         r"  \draw[->] (0,0) -- (4.05,0) node[right] {$E$};",
@@ -342,7 +342,7 @@ def emit_kalman_tikz():
 
     lines = [
         r"\begin{tikzpicture}[line cap=round,line join=round,font=\footnotesize]",
-        r"  \useasboundingbox (-0.75,-0.55) rectangle (9.80,3.05);",
+        r"  \useasboundingbox (-0.75,-0.55) rectangle (9.80,3.30);",
         # Left: observed E(t)
         r"\begin{scope}",
         r"  \draw[->] (0,0) -- (4.50,0) node[right] {$t$};",

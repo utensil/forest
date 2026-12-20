@@ -184,7 +184,7 @@ def emit_tikz():
 
     lines = [
         r"\begin{tikzpicture}[line cap=round,font=\footnotesize]",
-        r"  \useasboundingbox (-0.15,-0.30) rectangle (9.75,3.45);",
+        r"  \useasboundingbox (-0.15,-0.30) rectangle (9.75,3.75);",
         # Left: bowl geometry
         rf"  \draw[thick] ({bx(0):.3f},{by(0):.3f}) circle ({R_BOWL*1.45:.3f});",
         rf"  \fill[black!10] ({bx(UV_POS[0]):.3f},{by(UV_POS[1]):.3f}) circle ({UV_SIGMA*1.45:.3f});",

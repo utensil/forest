@@ -34,7 +34,7 @@ measurement noise).}
 
 % generator: scripts/fnip/figures/wc_ongoing.py --fig kalman
 \texfig{\begin{tikzpicture}[line cap=round,line join=round,font=\footnotesize]
-  \useasboundingbox (-0.75,-0.55) rectangle (9.80,3.05);
+  \useasboundingbox (-0.75,-0.55) rectangle (9.80,3.30);
 \begin{scope}
   \draw[->] (0,0) -- (4.50,0) node[right] {$t$};
   \draw[->] (0,0) -- (0,2.70) node[above] {$E$};
@@ -113,62 +113,14 @@ measurement noise).}
 
 \webonly{
 \figure{
-\shadertoy{iTime-2.2}\verb>>>|
-// Live GPU Wilson-Cowan oscillator + Extended Kalman Filter reconstructing
-// hidden inhibitory state I from noisy excitatory readout y = E + v.
-// Hover to continue animation (t in [0, 200] ms looped over 8 s).
+\shadertoy{iTime-3.5}\verb>>>|
+// Wilson-Cowan partial-observability EKF hidden-state reconstruction (FNIP fnip-0204)
+// Exact dt = 0.5 ms, Q = diag(1e-5, 1e-5), P_0 = diag(0.05, 0.05) run from wc_ongoing.py.
+// Left: (E, I) phase plane with live vertical observation band E = y_k +/- sigma and shrinking 2-sigma ellipse.
+// Right: hidden I(t) with live I_hat(t) +/- 2*sigma_I(t) confidence tube vs. drifted open-loop forecast.
 
-float wcSig(float x) {
-    return 1.0 / (1.0 + exp(-clamp(x, -30.0, 30.0)));
-}
-
-float wcF(float x, float a, float th) {
-    return wcSig(a * (x - th)) - wcSig(-a * th);
-}
-
-float wcDF(float x, float a, float th) {
-    float s = wcSig(a * (x - th));
-    return a * s * (1.0 - s);
-}
-
-vec2 oscVel(vec2 y) {
-    float E = y.x, I = y.y;
-    float uE = 16.0 * E - 12.0 * I + 1.25;
-    float uI = 15.0 * E - 3.0 * I;
-    return vec2(
-        (-E + (1.0 - E) * wcF(uE, 1.3, 4.0)) / 10.0,
-        (-I + (1.0 - I) * wcF(uI, 2.0, 3.7)) / 10.0
-    );
-}
-
-mat2 oscJac(vec2 y) {
-    float E = y.x, I = y.y;
-    float uE = 16.0 * E - 12.0 * I + 1.25;
-    float uI = 15.0 * E - 3.0 * I;
-    float fE = wcF(uE, 1.3, 4.0), dfE = wcDF(uE, 1.3, 4.0);
-    float fI = wcF(uI, 2.0, 3.7), dfI = wcDF(uI, 2.0, 3.7);
-    float a = (-1.0 - fE + (1.0 - E) * 16.0 * dfE) / 10.0;
-    float b = (-(1.0 - E) * 12.0 * dfE) / 10.0;
-    float c = ((1.0 - I) * 15.0 * dfI) / 10.0;
-    float d = (-1.0 - fI - (1.0 - I) * 3.0 * dfI) / 10.0;
-    return mat2(a, c, b, d); // column-major
-}
-
-mat2 tr2(mat2 m) {
-    return mat2(m[0][0], m[1][0], m[0][1], m[1][1]);
-}
-
-vec2 oscRk2(vec2 y, float dt) {
-    vec2 k1 = oscVel(y);
-    return y + dt * oscVel(y + 0.5 * dt * k1);
-}
-
-float hashNoise(float k) {
-    // Box-Muller-like deterministic zero-mean noise ~ N(0, 1)
-    float u1 = max(fract(sin(k * 12.9898 + 1.23) * 43758.5453), 1e-4);
-    float u2 = fract(sin(k * 78.233 + 4.56) * 24634.6345);
-    return clamp(sqrt(-2.0 * log(u1)) * cos(6.2831853 * u2), -2.5, 2.5);
-}
+float th(float x) { x = clamp(x, -15.0, 15.0); float e = exp(2.0 * x); return (e - 1.0) / (e + 1.0); }
+float ch(float x) { x = clamp(x, -15.0, 15.0); float e = exp(x); return 0.5 * (e + 1.0 / e); }
 
 float segDist(vec2 p, vec2 a, vec2 b) {
     vec2 pa = p - a, ba = b - a;
@@ -177,149 +129,565 @@ float segDist(vec2 p, vec2 a, vec2 b) {
 }
 
 void overBlend(inout vec3 col, inout float alpha, vec3 c, float a) {
+    a = clamp(a, 0.0, 1.0);
     col = c * a + col * (1.0 - a);
     alpha = a + alpha * (1.0 - a);
 }
 
+// N = 121
+vec4 getState(int i){
+  if(i<=60){
+    if(i<=30){
+      if(i<=15){
+        if(i<=7){
+          if(i<=3){
+            if(i==0)return vec4(0.1089,0.0247,0.0500,0.3500); if(i==1)return vec4(0.1132,0.0232,0.1109,0.2987); if(i==2)return vec4(0.1212,0.0220,0.0880,0.2405); return vec4(0.1296,0.0219,0.0889,0.1765);
+          }else{
+            if(i==4)return vec4(0.1406,0.0229,0.1001,0.0463); if(i==5)return vec4(0.1613,0.0269,0.1430,0.0186); if(i==6)return vec4(0.1824,0.0341,0.1847,0.0155); return vec4(0.2083,0.0487,0.2170,0.0378);
+          }
+        }else{
+          if(i<=11){
+            if(i==8)return vec4(0.2438,0.0861,0.2523,0.0841); if(i==9)return vec4(0.2632,0.1242,0.2819,0.1378); if(i==10)return vec4(0.2711,0.1602,0.2770,0.1728); return vec4(0.2636,0.1908,0.2651,0.2036);
+          }else{
+            if(i==12)return vec4(0.2488,0.1971,0.2497,0.2070); if(i==13)return vec4(0.2308,0.1922,0.2301,0.1999); if(i==14)return vec4(0.2064,0.1757,0.2085,0.1828); return vec4(0.1895,0.1602,0.1928,0.1672);
+          }
+        }
+      }else{
+        if(i<=23){
+          if(i<=19){
+            if(i==16)return vec4(0.1741,0.1442,0.1722,0.1497); if(i==17)return vec4(0.1564,0.1238,0.1556,0.1274); if(i==18)return vec4(0.1451,0.1098,0.1390,0.1127); return vec4(0.1355,0.0971,0.1322,0.0989);
+          }else{
+            if(i==20)return vec4(0.1248,0.0823,0.1237,0.0836); if(i==21)return vec4(0.1184,0.0726,0.1145,0.0741); if(i==22)return vec4(0.1132,0.0641,0.1056,0.0654); return vec4(0.1079,0.0543,0.1044,0.0545);
+          }
+        }else{
+          if(i<=27){
+            if(i==24)return vec4(0.1050,0.0481,0.1052,0.0476); if(i==25)return vec4(0.1031,0.0427,0.0983,0.0429); if(i==26)return vec4(0.1019,0.0367,0.0952,0.0366); return vec4(0.1020,0.0329,0.1035,0.0313);
+          }else{
+            if(i==28)return vec4(0.1029,0.0297,0.1017,0.0288); if(i==29)return vec4(0.1056,0.0262,0.0841,0.0275); return vec4(0.1087,0.0242,0.0895,0.0239);
+          }
+        }
+      }
+    }else{
+      if(i<=45){
+        if(i<=38){
+          if(i<=34){
+            if(i==31)return vec4(0.1131,0.0228,0.1062,0.0196); if(i==32)return vec4(0.1214,0.0217,0.1075,0.0189); if(i==33)return vec4(0.1299,0.0217,0.1185,0.0178); return vec4(0.1411,0.0227,0.1233,0.0188);
+          }else{
+            if(i==35)return vec4(0.1621,0.0269,0.1528,0.0202); if(i==36)return vec4(0.1836,0.0344,0.1791,0.0282); if(i==37)return vec4(0.2098,0.0496,0.2203,0.0480); return vec4(0.2452,0.0879,0.2569,0.0988);
+          }
+        }else{
+          if(i<=42){
+            if(i==39)return vec4(0.2641,0.1263,0.2638,0.1311); if(i==40)return vec4(0.2714,0.1620,0.2672,0.1613); if(i==41)return vec4(0.2630,0.1917,0.2582,0.1836); return vec4(0.2479,0.1973,0.2626,0.2029);
+          }else{
+            if(i==43)return vec4(0.2299,0.1919,0.2316,0.1940); if(i==44)return vec4(0.2055,0.1750,0.2012,0.1736); return vec4(0.1886,0.1594,0.1881,0.1590);
+          }
+        }
+      }else{
+        if(i<=53){
+          if(i<=49){
+            if(i==46)return vec4(0.1733,0.1434,0.1639,0.1409); if(i==47)return vec4(0.1557,0.1230,0.1580,0.1208); if(i==48)return vec4(0.1445,0.1091,0.1380,0.1075); return vec4(0.1349,0.0965,0.1321,0.0945);
+          }else{
+            if(i==50)return vec4(0.1244,0.0817,0.1269,0.0796); if(i==51)return vec4(0.1180,0.0721,0.1169,0.0709); if(i==52)return vec4(0.1128,0.0636,0.1072,0.0633); return vec4(0.1076,0.0540,0.1071,0.0525);
+          }
+        }else{
+          if(i<=57){
+            if(i==54)return vec4(0.1048,0.0478,0.1106,0.0456); if(i==55)return vec4(0.1029,0.0424,0.1113,0.0406); if(i==56)return vec4(0.1017,0.0364,0.1088,0.0364); return vec4(0.1018,0.0327,0.1168,0.0318);
+          }else{
+            if(i==58)return vec4(0.1027,0.0295,0.1180,0.0296); if(i==59)return vec4(0.1054,0.0261,0.1073,0.0282); return vec4(0.1086,0.0241,0.1105,0.0259);
+          }
+        }
+      }
+    }
+  }else{
+    if(i<=90){
+      if(i<=75){
+        if(i<=68){
+          if(i<=64){
+            if(i==61)return vec4(0.1130,0.0226,0.1238,0.0238); if(i==62)return vec4(0.1213,0.0216,0.1076,0.0245); if(i==63)return vec4(0.1298,0.0216,0.1195,0.0220); return vec4(0.1411,0.0226,0.1252,0.0217);
+          }else{
+            if(i==65)return vec4(0.1621,0.0268,0.1692,0.0229); if(i==66)return vec4(0.1837,0.0344,0.1824,0.0318); if(i==67)return vec4(0.2099,0.0496,0.2048,0.0461); return vec4(0.2453,0.0880,0.2663,0.1016);
+          }
+        }else{
+          if(i<=72){
+            if(i==69)return vec4(0.2642,0.1264,0.2669,0.1350); if(i==70)return vec4(0.2714,0.1622,0.2747,0.1703); if(i==71)return vec4(0.2630,0.1918,0.2522,0.1880); return vec4(0.2479,0.1974,0.2326,0.1852);
+          }else{
+            if(i==73)return vec4(0.2298,0.1919,0.2097,0.1734); if(i==74)return vec4(0.2054,0.1750,0.1995,0.1589); return vec4(0.1885,0.1594,0.1894,0.1475);
+          }
+        }
+      }else{
+        if(i<=83){
+          if(i<=79){
+            if(i==76)return vec4(0.1732,0.1434,0.1785,0.1348); if(i==77)return vec4(0.1556,0.1230,0.1621,0.1175); if(i==78)return vec4(0.1444,0.1091,0.1438,0.1047); return vec4(0.1348,0.0965,0.1328,0.0928);
+          }else{
+            if(i==80)return vec4(0.1243,0.0817,0.1299,0.0786); if(i==81)return vec4(0.1179,0.0721,0.1195,0.0702); if(i==82)return vec4(0.1127,0.0636,0.1233,0.0612); return vec4(0.1075,0.0539,0.1123,0.0540);
+          }
+        }else{
+          if(i<=87){
+            if(i==84)return vec4(0.1047,0.0478,0.1154,0.0477); if(i==85)return vec4(0.1028,0.0424,0.1095,0.0431); if(i==86)return vec4(0.1016,0.0364,0.1016,0.0377); return vec4(0.1017,0.0326,0.0989,0.0340);
+          }else{
+            if(i==88)return vec4(0.1027,0.0295,0.0951,0.0314); if(i==89)return vec4(0.1053,0.0260,0.0997,0.0268); return vec4(0.1085,0.0241,0.1074,0.0232);
+          }
+        }
+      }
+    }else{
+      if(i<=105){
+        if(i<=98){
+          if(i<=94){
+            if(i==91)return vec4(0.1129,0.0226,0.1084,0.0220); if(i==92)return vec4(0.1212,0.0215,0.1194,0.0198); if(i==93)return vec4(0.1296,0.0215,0.1481,0.0188); return vec4(0.1409,0.0225,0.1689,0.0242);
+          }else{
+            if(i==95)return vec4(0.1618,0.0267,0.1731,0.0325); if(i==96)return vec4(0.1833,0.0342,0.1923,0.0414); if(i==97)return vec4(0.2095,0.0493,0.2234,0.0614); return vec4(0.2450,0.0875,0.2511,0.1045);
+          }
+        }else{
+          if(i<=102){
+            if(i==99)return vec4(0.2640,0.1259,0.2641,0.1366); if(i==100)return vec4(0.2714,0.1618,0.2641,0.1659); if(i==101)return vec4(0.2632,0.1916,0.2524,0.1847); return vec4(0.2482,0.1974,0.2383,0.1883);
+          }else{
+            if(i==103)return vec4(0.2301,0.1921,0.2266,0.1840); if(i==104)return vec4(0.2057,0.1753,0.2033,0.1682); return vec4(0.1887,0.1596,0.1893,0.1535);
+          }
+        }
+      }else{
+        if(i<=113){
+          if(i<=109){
+            if(i==106)return vec4(0.1734,0.1436,0.1780,0.1394); if(i==107)return vec4(0.1558,0.1232,0.1645,0.1216); if(i==108)return vec4(0.1446,0.1093,0.1475,0.1084); return vec4(0.1349,0.0966,0.1377,0.0964);
+          }else{
+            if(i==110)return vec4(0.1244,0.0818,0.1246,0.0823); if(i==111)return vec4(0.1180,0.0722,0.1217,0.0724); if(i==112)return vec4(0.1128,0.0637,0.1261,0.0634); return vec4(0.1075,0.0540,0.1152,0.0562);
+          }
+        }else{
+          if(i<=117){
+            if(i==114)return vec4(0.1047,0.0478,0.1139,0.0501); if(i==115)return vec4(0.1028,0.0425,0.1010,0.0463); if(i==116)return vec4(0.1016,0.0364,0.0960,0.0392); return vec4(0.1017,0.0327,0.0832,0.0365);
+          }else{
+            if(i==118)return vec4(0.1026,0.0295,0.0893,0.0310); if(i==119)return vec4(0.1053,0.0261,0.1030,0.0250); return vec4(0.1085,0.0241,0.1051,0.0233);
+          }
+        }
+      }
+    }
+  }
+}
+
+// N = 121
+vec4 getCov(int i){
+  if(i<=60){
+    if(i<=30){
+      if(i<=15){
+        if(i<=7){
+          if(i<=3){
+            if(i==0)return vec4(0.3500,5.0000,0.0000,5.0000); if(i==1)return vec4(0.3012,0.0276,-0.0038,3.7017); if(i==2)return vec4(0.2466,0.0115,-0.0137,2.4696); return vec4(0.2122,0.0089,-0.0245,1.8107);
+          }else{
+            if(i==4)return vec4(0.1826,0.0109,-0.0629,1.2506); if(i==5)return vec4(0.1495,0.0483,-0.0639,0.1240); if(i==6)return vec4(0.1287,0.0375,-0.0136,0.0202); return vec4(0.1107,0.0275,0.0043,0.0110);
+          }
+        }else{
+          if(i<=11){
+            if(i==8)return vec4(0.0906,0.0169,0.0119,0.0195); if(i==9)return vec4(0.0780,0.0121,0.0104,0.0238); if(i==10)return vec4(0.0671,0.0105,0.0073,0.0223); return vec4(0.0550,0.0106,0.0059,0.0191);
+          }else{
+            if(i==12)return vec4(0.0473,0.0102,0.0056,0.0176); if(i==13)return vec4(0.0407,0.0096,0.0049,0.0163); if(i==14)return vec4(0.0333,0.0093,0.0034,0.0143); return vec4(0.0287,0.0093,0.0024,0.0130);
+          }
+        }
+      }else{
+        if(i<=23){
+          if(i<=19){
+            if(i==16)return vec4(0.0247,0.0095,0.0015,0.0119); if(i==17)return vec4(0.0203,0.0096,0.0004,0.0110); if(i==18)return vec4(0.0175,0.0099,-0.0002,0.0104); return vec4(0.0151,0.0101,-0.0007,0.0101);
+          }else{
+            if(i==20)return vec4(0.0124,0.0108,-0.0011,0.0097); if(i==21)return vec4(0.0107,0.0112,-0.0014,0.0095); if(i==22)return vec4(0.0093,0.0111,-0.0015,0.0094); return vec4(0.0077,0.0114,-0.0017,0.0093);
+          }
+        }else{
+          if(i<=27){
+            if(i==24)return vec4(0.0067,0.0119,-0.0019,0.0092); if(i==25)return vec4(0.0059,0.0123,-0.0020,0.0091); if(i==26)return vec4(0.0049,0.0124,-0.0020,0.0091); return vec4(0.0043,0.0130,-0.0021,0.0090);
+          }else{
+            if(i==28)return vec4(0.0038,0.0139,-0.0022,0.0089); if(i==29)return vec4(0.0033,0.0135,-0.0021,0.0089); return vec4(0.0030,0.0132,-0.0021,0.0089);
+          }
+        }
+      }
+    }else{
+      if(i<=45){
+        if(i<=38){
+          if(i<=34){
+            if(i==31)return vec4(0.0027,0.0141,-0.0023,0.0088); if(i==32)return vec4(0.0024,0.0159,-0.0023,0.0086); if(i==33)return vec4(0.0023,0.0171,-0.0022,0.0084); return vec4(0.0022,0.0188,-0.0018,0.0081);
+          }else{
+            if(i==35)return vec4(0.0020,0.0206,-0.0008,0.0079); if(i==36)return vec4(0.0020,0.0220,0.0026,0.0081); if(i==37)return vec4(0.0019,0.0204,0.0066,0.0105); return vec4(0.0019,0.0141,0.0111,0.0199);
+          }
+        }else{
+          if(i<=42){
+            if(i==39)return vec4(0.0020,0.0110,0.0090,0.0228); if(i==40)return vec4(0.0020,0.0105,0.0065,0.0214); if(i==41)return vec4(0.0021,0.0110,0.0056,0.0185); return vec4(0.0021,0.0110,0.0060,0.0175);
+          }else{
+            if(i==43)return vec4(0.0022,0.0102,0.0056,0.0168); if(i==44)return vec4(0.0024,0.0095,0.0036,0.0149); return vec4(0.0026,0.0095,0.0023,0.0134);
+          }
+        }
+      }else{
+        if(i<=53){
+          if(i<=49){
+            if(i==46)return vec4(0.0027,0.0096,0.0012,0.0122); if(i==47)return vec4(0.0030,0.0100,0.0001,0.0111); if(i==48)return vec4(0.0033,0.0104,-0.0004,0.0104); return vec4(0.0036,0.0106,-0.0008,0.0100);
+          }else{
+            if(i==50)return vec4(0.0042,0.0111,-0.0012,0.0096); if(i==51)return vec4(0.0047,0.0116,-0.0014,0.0094); if(i==52)return vec4(0.0053,0.0118,-0.0016,0.0093); return vec4(0.0066,0.0117,-0.0017,0.0092);
+          }
+        }else{
+          if(i<=57){
+            if(i==54)return vec4(0.0080,0.0122,-0.0019,0.0091); if(i==55)return vec4(0.0102,0.0131,-0.0020,0.0090); if(i==56)return vec4(0.0155,0.0148,-0.0021,0.0087); return vec4(0.0238,0.0147,-0.0020,0.0087);
+          }else{
+            if(i==58)return vec4(0.0408,0.0156,-0.0019,0.0085); if(i==59)return vec4(0.0853,0.0158,-0.0019,0.0085); return vec4(0.1295,0.0158,-0.0019,0.0085);
+          }
+        }
+      }
+    }
+  }else{
+    if(i<=90){
+      if(i<=75){
+        if(i<=68){
+          if(i<=64){
+            if(i==61)return vec4(0.1698,0.0169,-0.0018,0.0084); if(i==62)return vec4(0.2019,0.0171,-0.0017,0.0084); if(i==63)return vec4(0.2070,0.0166,-0.0017,0.0084); return vec4(0.2001,0.0177,-0.0016,0.0083);
+          }else{
+            if(i==65)return vec4(0.1810,0.0205,-0.0005,0.0080); if(i==66)return vec4(0.1639,0.0217,0.0029,0.0083); if(i==67)return vec4(0.1467,0.0201,0.0068,0.0109); return vec4(0.1252,0.0152,0.0105,0.0181);
+          }
+        }else{
+          if(i<=72){
+            if(i==69)return vec4(0.1106,0.0117,0.0096,0.0220); if(i==70)return vec4(0.0975,0.0105,0.0072,0.0216); if(i==71)return vec4(0.0821,0.0106,0.0058,0.0190); return vec4(0.0722,0.0104,0.0051,0.0173);
+          }else{
+            if(i==73)return vec4(0.0635,0.0101,0.0040,0.0156); if(i==74)return vec4(0.0535,0.0101,0.0025,0.0135); return vec4(0.0472,0.0106,0.0020,0.0122);
+          }
+        }
+      }else{
+        if(i<=83){
+          if(i<=79){
+            if(i==76)return vec4(0.0417,0.0110,0.0014,0.0113); if(i==77)return vec4(0.0354,0.0113,0.0007,0.0104); if(i==78)return vec4(0.0315,0.0113,0.0001,0.0100); return vec4(0.0282,0.0113,-0.0004,0.0098);
+          }else{
+            if(i==80)return vec4(0.0245,0.0116,-0.0010,0.0095); if(i==81)return vec4(0.0223,0.0120,-0.0012,0.0093); if(i==82)return vec4(0.0204,0.0122,-0.0014,0.0092); return vec4(0.0186,0.0135,-0.0016,0.0089);
+          }
+        }else{
+          if(i<=87){
+            if(i==84)return vec4(0.0178,0.0136,-0.0017,0.0089); if(i==85)return vec4(0.0173,0.0136,-0.0017,0.0088); if(i==86)return vec4(0.0177,0.0134,-0.0018,0.0089); return vec4(0.0191,0.0135,-0.0019,0.0089);
+          }else{
+            if(i==88)return vec4(0.0221,0.0140,-0.0020,0.0088); if(i==89)return vec4(0.0317,0.0140,-0.0021,0.0088); return vec4(0.0478,0.0142,-0.0021,0.0088);
+          }
+        }
+      }
+    }else{
+      if(i<=105){
+        if(i<=98){
+          if(i<=94){
+            if(i==91)return vec4(0.0763,0.0153,-0.0022,0.0087); if(i==92)return vec4(0.1287,0.0164,-0.0021,0.0085); if(i==93)return vec4(0.1655,0.0190,-0.0017,0.0081); return vec4(0.1903,0.0216,0.0005,0.0077);
+          }else{
+            if(i==95)return vec4(0.2002,0.0214,0.0040,0.0090); if(i==96)return vec4(0.1940,0.0202,0.0051,0.0105); if(i==97)return vec4(0.1813,0.0184,0.0076,0.0133); return vec4(0.1602,0.0136,0.0101,0.0204);
+          }
+        }else{
+          if(i<=102){
+            if(i==99)return vec4(0.1438,0.0115,0.0083,0.0221); if(i==100)return vec4(0.1281,0.0111,0.0067,0.0208); if(i==101)return vec4(0.1091,0.0110,0.0059,0.0187); return vec4(0.0963,0.0107,0.0057,0.0175);
+          }else{
+            if(i==103)return vec4(0.0849,0.0102,0.0047,0.0161); if(i==104)return vec4(0.0718,0.0099,0.0033,0.0143); return vec4(0.0633,0.0100,0.0022,0.0129);
+          }
+        }
+      }else{
+        if(i<=113){
+          if(i<=109){
+            if(i==106)return vec4(0.0558,0.0103,0.0013,0.0118); if(i==107)return vec4(0.0473,0.0109,0.0005,0.0107); if(i==108)return vec4(0.0420,0.0111,0.0000,0.0102); return vec4(0.0373,0.0113,-0.0005,0.0098);
+          }else{
+            if(i==110)return vec4(0.0321,0.0115,-0.0009,0.0095); if(i==111)return vec4(0.0289,0.0117,-0.0012,0.0094); if(i==112)return vec4(0.0262,0.0123,-0.0014,0.0092); return vec4(0.0234,0.0138,-0.0016,0.0089);
+          }
+        }else{
+          if(i<=117){
+            if(i==114)return vec4(0.0218,0.0138,-0.0016,0.0088); if(i==115)return vec4(0.0207,0.0138,-0.0017,0.0088); if(i==116)return vec4(0.0201,0.0125,-0.0017,0.0089); return vec4(0.0205,0.0126,-0.0018,0.0090);
+          }else{
+            if(i==118)return vec4(0.0222,0.0121,-0.0019,0.0091); if(i==119)return vec4(0.0278,0.0133,-0.0022,0.0090); return vec4(0.0377,0.0147,-0.0023,0.0088);
+          }
+        }
+      }
+    }
+  }
+}
+
+// N = 121
+vec2 getObs(int i){
+  if(i<=60){
+    if(i<=30){
+      if(i<=15){
+        if(i<=7){
+          if(i<=3){
+            if(i==0)return vec2(0.0500,0.1180); if(i==1)return vec2(0.0424,0.1414); if(i==2)return vec2(0.0339,0.1118); return vec2(0.0286,0.1560);
+          }else{
+            if(i==4)return vec2(0.0242,0.1745); if(i==5)return vec2(0.0194,0.1325); if(i==6)return vec2(0.0166,0.1769); return vec2(0.0144,0.2037);
+          }
+        }else{
+          if(i<=11){
+            if(i==8)return vec2(0.0122,0.2548); if(i==9)return vec2(0.0110,0.3274); if(i==10)return vec2(0.0103,0.2467); return vec2(0.0098,0.2384);
+          }else{
+            if(i==12)return vec2(0.0098,0.2711); if(i==13)return vec2(0.0100,0.2378); if(i==14)return vec2(0.0107,0.2132); return vec2(0.0114,0.1981);
+          }
+        }
+      }else{
+        if(i<=23){
+          if(i<=19){
+            if(i==16)return vec2(0.0122,0.1645); if(i==17)return vec2(0.0135,0.2013); if(i==18)return vec2(0.0146,0.0946); return vec2(0.0158,0.1530);
+          }else{
+            if(i==20)return vec2(0.0175,0.1110); if(i==21)return vec2(0.0188,0.0801); if(i==22)return vec2(0.0202,0.1281); return vec2(0.0221,0.1126);
+          }
+        }else{
+          if(i<=27){
+            if(i==24)return vec2(0.0235,0.1187); if(i==25)return vec2(0.0250,0.0917); if(i==26)return vec2(0.0270,0.1023); return vec2(0.0285,0.1219);
+          }else{
+            if(i==28)return vec2(0.0300,0.1005); if(i==29)return vec2(0.0321,0.0756); return vec2(0.0336,0.0974);
+          }
+        }
+      }
+    }else{
+      if(i<=45){
+        if(i<=38){
+          if(i<=34){
+            if(i==31)return vec2(0.0352,0.1353); if(i==32)return vec2(0.0373,0.1112); if(i==33)return vec2(0.0389,0.1429); return vec2(0.0406,0.0977);
+          }else{
+            if(i==35)return vec2(0.0428,0.1628); if(i==36)return vec2(0.0445,0.1529); if(i==37)return vec2(0.0463,0.2505); return vec2(0.0487,0.2095);
+          }
+        }else{
+          if(i<=42){
+            if(i==39)return vec2(0.0506,0.2524); if(i==40)return vec2(0.0525,0.2647); if(i==41)return vec2(0.0553,0.2882); return vec2(0.0574,0.2604);
+          }else{
+            if(i==43)return vec2(0.0597,0.2379); if(i==44)return vec2(0.0630,0.2013); return vec2(0.0656,0.1838);
+          }
+        }
+      }else{
+        if(i<=53){
+          if(i<=49){
+            if(i==46)return vec2(0.0685,0.1587); if(i==47)return vec2(0.0727,0.1852); if(i==48)return vec2(0.0763,0.1155); return vec2(0.0802,0.1103);
+          }else{
+            if(i==50)return vec2(0.0863,0.1359); if(i==51)return vec2(0.0917,0.0983); if(i==52)return vec2(0.0981,0.0760); return vec2(0.1086,0.1124);
+          }
+        }else{
+          if(i<=57){
+            if(i==54)return vec2(0.1187,0.1439); if(i==55)return vec2(0.1317,0.1361); if(i==56)return vec2(0.1554,0.0650); return vec2(0.1799,0.1535);
+          }else{
+            if(i==58)return vec2(0.2099,0.1466); if(i==59)return vec2(0.2502,0.0936); return vec2(0.2711,0.1188);
+          }
+        }
+      }
+    }
+  }else{
+    if(i<=90){
+      if(i<=75){
+        if(i<=68){
+          if(i<=64){
+            if(i==61)return vec2(0.2785,0.1324); if(i==62)return vec2(0.2680,0.0847); if(i==63)return vec2(0.2508,0.1573); return vec2(0.2309,0.1266);
+          }else{
+            if(i==65)return vec2(0.2047,0.2022); if(i==66)return vec2(0.1868,0.1769); if(i==67)return vec2(0.1707,0.1773); return vec2(0.1523,0.3016);
+          }
+        }else{
+          if(i<=72){
+            if(i==69)return vec2(0.1406,0.2202); if(i==70)return vec2(0.1306,0.3076); if(i==71)return vec2(0.1195,0.2582); return vec2(0.1128,0.2216);
+          }else{
+            if(i==73)return vec2(0.1072,0.1858); if(i==74)return vec2(0.1015,0.2605); return vec2(0.0982,0.1775);
+          }
+        }
+      }else{
+        if(i<=83){
+          if(i<=79){
+            if(i==76)return vec2(0.0959,0.1436); if(i==77)return vec2(0.0939,0.1443); if(i==78)return vec2(0.0933,0.1373); return vec2(0.0934,0.1182);
+          }else{
+            if(i==80)return vec2(0.0947,0.1348); if(i==81)return vec2(0.0965,0.0963); if(i==82)return vec2(0.0991,0.1755); return vec2(0.1040,0.0741);
+          }
+        }else{
+          if(i<=87){
+            if(i==84)return vec2(0.1090,0.1191); if(i==85)return vec2(0.1154,0.1164); if(i==86)return vec2(0.1270,0.1032); return vec2(0.1388,0.0942);
+          }else{
+            if(i==88)return vec2(0.1545,0.0257); if(i==89)return vec2(0.1834,0.0942); return vec2(0.2108,0.1604);
+          }
+        }
+      }
+    }else{
+      if(i<=105){
+        if(i<=98){
+          if(i<=94){
+            if(i==91)return vec2(0.2390,0.1031); if(i==92)return vec2(0.2666,0.1602); if(i==93)return vec2(0.2735,0.1650); return vec2(0.2681,0.1541);
+          }else{
+            if(i==95)return vec2(0.2482,0.1409); if(i==96)return vec2(0.2295,0.2068); if(i==97)return vec2(0.2107,0.2320); return vec2(0.1874,0.2429);
+          }
+        }else{
+          if(i<=102){
+            if(i==99)return vec2(0.1720,0.3093); if(i==100)return vec2(0.1583,0.2410); if(i==101)return vec2(0.1429,0.2726); return vec2(0.1332,0.1794);
+          }else{
+            if(i==103)return vec2(0.1250,0.2425); if(i==104)return vec2(0.1161,0.2234); return vec2(0.1109,0.1998);
+          }
+        }
+      }else{
+        if(i<=113){
+          if(i<=109){
+            if(i==106)return vec2(0.1067,0.1978); if(i==107)return vec2(0.1026,0.1639); if(i==108)return vec2(0.1006,0.1400); return vec2(0.0994,0.1032);
+          }else{
+            if(i==110)return vec2(0.0991,0.0997); if(i==111)return vec2(0.0998,0.1183); if(i==112)return vec2(0.1013,0.1380); return vec2(0.1047,0.0474);
+          }
+        }else{
+          if(i<=117){
+            if(i==114)return vec2(0.1085,0.1079); if(i==115)return vec2(0.1136,0.0653); if(i==116)return vec2(0.1229,0.1173); return vec2(0.1324,0.0324);
+          }else{
+            if(i==118)return vec2(0.1451,0.1164); if(i==119)return vec2(0.1686,0.1122); return vec2(0.1923,0.1031);
+          }
+        }
+      }
+    }
+  }
+}
+
+vec2 toEI(float E, float I, vec2 o, vec2 sz) {
+    return vec2(o.x + (E / 0.36) * sz.x, o.y + (I / 0.40) * sz.y);
+}
+vec2 toTI(float s, float I, vec2 o, vec2 sz) {
+    return vec2(o.x + s * sz.x, o.y + (I / 0.40) * sz.y);
+}
+
 void mainImage(out vec4 fragColor, in vec2 fragCoord) {
     vec2 uv = fragCoord / iResolution.xy;
-    vec2 aspect = vec2(16.0, 9.0);
-    vec2 uvA = uv * aspect;
-    float tCur = mod(iTime * 25.0, 200.0);
+    float asp = iResolution.x / iResolution.y;
+    vec2 p = vec2((uv.x - 0.5) * asp, uv.y - 0.5);
 
     vec3 col = vec3(0.0);
     float alpha = 0.0;
 
-    vec3 axisCol = vec3(0.49, 0.53, 0.57);
-    vec3 trueCol = vec3(0.129, 0.569, 0.549); // teal #21918c
-    vec3 estCol  = vec3(0.769, 0.353, 0.702); // magenta #c45ab3
+    vec3 axisC = vec3(0.47, 0.51, 0.56);
+    vec3 trueC = vec3(0.11, 0.58, 0.55);
+    vec3 estC  = vec3(0.77, 0.33, 0.69);
+    vec3 obsC  = vec3(0.86, 0.46, 0.14);
 
-    vec2 pMin = vec2(0.05, 0.12), pMax = vec2(0.47, 0.88);
-    vec2 sMax = vec2(0.36, 0.40);
-    vec2 tMin = vec2(0.54, 0.12), tMax = vec2(0.96, 0.88);
+    vec2 oL = vec2(-0.79, -0.35);
+    vec2 oR = vec2( 0.07, -0.35);
+    vec2 sz = vec2( 0.72,  0.70);
 
-    // Subtle coordinate grid in left panel (clean monograph aesthetic)
-    if (uv.x >= pMin.x && uv.x <= pMax.x && uv.y >= pMin.y && uv.y <= pMax.y) {
-        vec2 st = ((uv - pMin) / (pMax - pMin)) * sMax;
-        float gx = 1.0 - smoothstep(0.001, 0.003, abs(fract(st.x / 0.1 + 0.5) - 0.5) * 0.1);
-        float gy = 1.0 - smoothstep(0.001, 0.003, abs(fract(st.y / 0.1 + 0.5) - 0.5) * 0.1);
-        overBlend(col, alpha, axisCol, 0.10 * max(gx, gy));
+    float sCur = mod(iTime / 7.5, 1.0);
+
+    // O(1) lookup for current EKF state, covariance P_k, and observation y_k
+    float fCur = sCur * 120.0;
+    int kC = int(clamp(floor(fCur), 0.0, 119.0));
+    float frC = clamp(fCur - float(kC), 0.0, 1.0);
+    vec4 sCurV  = mix(getState(kC), getState(kC + 1), frC);
+    vec4 cCurV  = mix(getCov(kC),   getCov(kC + 1),   frC);
+    vec2 obCurV = mix(getObs(kC),   getObs(kC + 1),   frC);
+
+    bool inL = (p.x >= oL.x - 0.025 && p.x <= oL.x + sz.x + 0.025 && p.y >= oL.y - 0.025 && p.y <= oL.y + sz.y + 0.025);
+    bool inR = (p.x >= oR.x - 0.025 && p.x <= oR.x + sz.x + 0.025 && p.y >= oR.y - 0.025 && p.y <= oR.y + sz.y + 0.025);
+
+    // Subtle coordinate grid on left panel
+    if (p.x >= oL.x && p.x <= oL.x + sz.x && p.y >= oL.y && p.y <= oL.y + sz.y) {
+        vec2 st = ((p - oL) / sz) * vec2(0.36, 0.40);
+        float gx = smoothstep(0.0032, 0.001, abs(fract(st.x / 0.1 + 0.5) - 0.5) * 0.1);
+        float gy = smoothstep(0.0032, 0.001, abs(fract(st.y / 0.1 + 0.5) - 0.5) * 0.1);
+        overBlend(col, alpha, axisC, 0.10 * max(gx, gy));
     }
 
-    // Live simulation of true oscillator, EKF (observing y = E + noise), and open-loop prediction
-    vec2 xt = vec2(0.109, 0.025); // on limit cycle
-    vec2 xh = vec2(0.05, 0.35);
-    vec2 xo = vec2(0.05, 0.35);
-    mat2 P = mat2(0.05, 0.0, 0.0, 0.05);
-    float R = 0.03 * 0.03;
-    mat2 Q = mat2(1e-4, 0.0, 0.0, 1e-4);
-    float dt = 200.0 / 160.0;
+    float dT_L = 10.0, dE_L = 10.0, dO_L = 10.0;
+    float dT_Rf = 10.0, dO_Rf = 10.0, dT_Ra = 10.0, dE_Ra = 10.0, dO_Ra = 10.0;
+    float inTube = 0.0;
+    float dTubeEdge = 10.0;
 
-    float dT_p = 10.0, dE_p = 10.0;
-    float dT_t = 10.0, dE_t = 10.0, dO_t = 10.0;
-    float dT_tf = 10.0, dO_tf = 10.0;
-    vec2 xtCur = xt, xhCur = xh;
-    mat2 Pcur = P;
-
-    for (int i = 0; i < 160; i++) {
-        float ti = float(i) * dt;
-        float tn = ti + dt;
-        vec2 xtN = oscRk2(xt, dt);
-        vec2 xoN = oscRk2(xo, dt);
-
-        // EKF predict
-        vec2 xp = oscRk2(xh, dt);
-        mat2 J = oscJac(xh);
-        mat2 F = mat2(1.0) + dt * J;
-        mat2 Pp = F * P * tr2(F) + Q;
-
-        // Noisy excitatory-only measurement y = E + v
-        float yMeas = xtN.x + 0.03 * hashNoise(float(i));
-        float S = Pp[0][0] + R;
-        vec2 K = vec2(Pp[0][0], Pp[0][1]) / S;
-        vec2 xhN = clamp(xp + K * (yMeas - xp.x), vec2(0.0), vec2(1.0));
-        mat2 IKC = mat2(1.0 - K.x, -K.y, 0.0, 1.0);
-        mat2 PN = IKC * Pp;
-
-        // Left panel distances
-        vec2 lp0 = (xt / sMax) * (pMax - pMin) + pMin;
-        vec2 lp1 = (xtN / sMax) * (pMax - pMin) + pMin;
-        vec2 le0 = (xh / sMax) * (pMax - pMin) + pMin;
-        vec2 le1 = (xhN / sMax) * (pMax - pMin) + pMin;
-        // Right panel (I vs t) distances
-        vec2 rp0 = vec2(tMin.x + ti / 200.0 * (tMax.x - tMin.x), tMin.y + xt.y / sMax.y * (tMax.y - tMin.y));
-        vec2 rp1 = vec2(tMin.x + tn / 200.0 * (tMax.x - tMin.x), tMin.y + xtN.y / sMax.y * (tMax.y - tMin.y));
-        vec2 re0 = vec2(tMin.x + ti / 200.0 * (tMax.x - tMin.x), tMin.y + xh.y / sMax.y * (tMax.y - tMin.y));
-        vec2 re1 = vec2(tMin.x + tn / 200.0 * (tMax.x - tMin.x), tMin.y + xhN.y / sMax.y * (tMax.y - tMin.y));
-        vec2 ro0 = vec2(tMin.x + ti / 200.0 * (tMax.x - tMin.x), tMin.y + xo.y / sMax.y * (tMax.y - tMin.y));
-        vec2 ro1 = vec2(tMin.x + tn / 200.0 * (tMax.x - tMin.x), tMin.y + xoN.y / sMax.y * (tMax.y - tMin.y));
-
-        dT_tf = min(dT_tf, segDist(uvA, rp0 * aspect, rp1 * aspect));
-        dO_tf = min(dO_tf, segDist(uvA, ro0 * aspect, ro1 * aspect));
-        if (ti <= tCur) {
-            dT_p = min(dT_p, segDist(uvA, lp0 * aspect, lp1 * aspect));
-            dE_p = min(dE_p, segDist(uvA, le0 * aspect, le1 * aspect));
-            dT_t = min(dT_t, segDist(uvA, rp0 * aspect, rp1 * aspect));
-            dE_t = min(dE_t, segDist(uvA, re0 * aspect, re1 * aspect));
-            dO_t = min(dO_t, segDist(uvA, ro0 * aspect, ro1 * aspect));
-            xtCur = xtN;
-            xhCur = xhN;
-            Pcur = PN;
+    // Left panel: ONLY run loop inside left box (skip getCov/getObs for speed, sample open-loop every 3rd knot)
+    if (inL) {
+        vec4 s0 = getState(0);
+        for (int i = 1; i < 121; i++) {
+            float u0 = float(i - 1) / 120.0;
+            if (u0 > sCur) break;
+            vec4 s1 = getState(i);
+            float u1 = float(i) / 120.0;
+            float f = clamp((sCur - u0) / (u1 - u0), 0.0, 1.0);
+            vec4 sm = mix(s0, s1, f);
+            dT_L = min(dT_L, segDist(p, toEI(s0.x, s0.y, oL, sz), toEI(sm.x, sm.y, oL, sz)));
+            dE_L = min(dE_L, segDist(p, toEI(s0.z, s0.w, oL, sz), toEI(sm.z, sm.w, oL, sz)));
+            s0 = s1;
         }
-        xt = xtN; xh = xhN; xo = xoN; P = PN;
+        vec2 op0 = vec2(getObs(0).x, getCov(0).x);
+        for (int j = 3; j <= 120; j += 3) {
+            float u0 = float(j - 3) / 120.0;
+            if (u0 > sCur) break;
+            vec2 op1 = vec2(getObs(j).x, getCov(j).x);
+            float u1 = float(j) / 120.0;
+            vec2 opm = mix(op0, op1, clamp((sCur - u0) / (u1 - u0), 0.0, 1.0));
+            dO_L = min(dO_L, segDist(p, toEI(op0.x, op0.y, oL, sz), toEI(opm.x, opm.y, oL, sz)));
+            op0 = op1;
+        }
     }
 
-    // Draw trajectories
-    overBlend(col, alpha, axisCol, 0.25 * (1.0 - smoothstep(0.03, 0.055, dO_tf)));
-    overBlend(col, alpha, trueCol, 0.24 * (1.0 - smoothstep(0.035, 0.065, dT_tf)));
-    overBlend(col, alpha, axisCol, 0.55 * (1.0 - smoothstep(0.03, 0.06, dO_t)));
-    overBlend(col, alpha, trueCol, 0.95 * (1.0 - smoothstep(0.045, 0.085, dT_p)));
-    overBlend(col, alpha, estCol,  0.95 * (1.0 - smoothstep(0.045, 0.085, dE_p)));
-    overBlend(col, alpha, trueCol, 0.95 * (1.0 - smoothstep(0.045, 0.085, dT_t)));
-    overBlend(col, alpha, estCol,  0.95 * (1.0 - smoothstep(0.045, 0.085, dE_t)));
-
-    // Shrinking covariance ellipse around (E_hat, I_hat) in left panel (1.5-sigma)
-    if (uv.x >= pMin.x && uv.x <= pMax.x && uv.y >= pMin.y && uv.y <= pMax.y) {
-        vec2 st = ((uv - pMin) / (pMax - pMin)) * sMax;
-        vec2 diff = st - xhCur;
-        float det = max(Pcur[0][0] * Pcur[1][1] - Pcur[0][1] * Pcur[1][0], 1e-9);
-        float m2 = (Pcur[1][1] * diff.x * diff.x - 2.0 * Pcur[0][1] * diff.x * diff.y + Pcur[0][0] * diff.y * diff.y) / det;
-        float fillE = 1.0 - smoothstep(2.0, 2.5, m2);
-        float ringE = smoothstep(1.8, 2.15, m2) * (1.0 - smoothstep(2.35, 2.7, m2));
-        overBlend(col, alpha, estCol, 0.16 * fillE + 0.65 * ringE);
+    // Right panel: t is monotonic -> O(1) 5-knot local window (ZERO 120-step loop!)
+    if (inR) {
+        float uPix = clamp((p.x - oR.x) / sz.x, 0.0, 1.0);
+        int kP = int(clamp(floor(uPix * 120.0), 0.0, 119.0));
+        for (int dk = -2; dk <= 2; dk++) {
+            int k0 = kP + dk;
+            if (k0 >= 0 && k0 < 120) {
+                vec4 s0 = getState(k0), s1 = getState(k0 + 1);
+                vec4 c0 = getCov(k0),   c1 = getCov(k0 + 1);
+                float u0 = float(k0) / 120.0, u1 = float(k0 + 1) / 120.0;
+                vec2 pT0 = toTI(u0, s0.y, oR, sz), pT1 = toTI(u1, s1.y, oR, sz);
+                vec2 pO0 = toTI(u0, c0.x, oR, sz), pO1 = toTI(u1, c1.x, oR, sz);
+                dT_Rf = min(dT_Rf, segDist(p, pT0, pT1));
+                dO_Rf = min(dO_Rf, segDist(p, pO0, pO1));
+                if (u0 <= sCur) {
+                    float f = clamp((sCur - u0) / (u1 - u0), 0.0, 1.0);
+                    vec4 sm = mix(s0, s1, f), cm = mix(c0, c1, f);
+                    float um = mix(u0, u1, f);
+                    dT_Ra = min(dT_Ra, segDist(p, pT0, toTI(um, sm.y, oR, sz)));
+                    dE_Ra = min(dE_Ra, segDist(p, toTI(u0, s0.w, oR, sz), toTI(um, sm.w, oR, sz)));
+                    dO_Ra = min(dO_Ra, segDist(p, pO0, toTI(um, cm.x, oR, sz)));
+                    float sig0 = 2.0 * sqrt(max(c0.w * 0.01, 1e-7));
+                    float sigM = 2.0 * sqrt(max(cm.w * 0.01, 1e-7));
+                    float hi0 = clamp(s0.w + sig0, 0.0, 0.40), hiM = clamp(sm.w + sigM, 0.0, 0.40);
+                    float lo0 = clamp(s0.w - sig0, 0.0, 0.40), loM = clamp(sm.w - sigM, 0.0, 0.40);
+                    dTubeEdge = min(dTubeEdge, segDist(p, toTI(u0, hi0, oR, sz), toTI(um, hiM, oR, sz)));
+                    dTubeEdge = min(dTubeEdge, segDist(p, toTI(u0, lo0, oR, sz), toTI(um, loM, oR, sz)));
+                    if (dk == 0 && uPix <= um && p.y >= oR.y && p.y <= oR.y + sz.y) {
+                        float ff = clamp((uPix - u0) / max(um - u0, 1e-5), 0.0, 1.0);
+                        float iMid = mix(s0.w, sm.w, ff);
+                        float sMid = mix(sig0, sigM, ff);
+                        float iPix = (p.y - oR.y) / sz.y * 0.40;
+                        if (abs(iPix - iMid) <= sMid) inTube = 1.0;
+                    }
+                }
+            }
+        }
     }
 
-    // Scanline cursor clipped cleanly to right panel
-    float curX = tMin.x + (tCur / 200.0) * (tMax.x - tMin.x);
-    if (uv.y >= tMin.y && uv.y <= tMax.y) {
-        overBlend(col, alpha, axisCol, 0.35 * (1.0 - smoothstep(0.015, 0.04, abs(uv.x - curX) * 16.0)));
+    // Live vertical observation band E = y_k +/- sigma on left panel (only E is observed!)
+    if (p.x >= oL.x && p.x <= oL.x + sz.x && p.y >= oL.y && p.y <= oL.y + sz.y) {
+        float ePix = (p.x - oL.x) / sz.x * 0.36;
+        float dObs = abs(ePix - obCurV.y);
+        overBlend(col, alpha, obsC, 0.16 * smoothstep(0.033, 0.025, dObs));
+        overBlend(col, alpha, obsC, 0.45 * smoothstep(0.004, 0.0012, dObs));
+
+        // Exact 2-sigma Gaussian posterior covariance ellipse around (E_hat, I_hat)
+        vec2 st = ((p - oL) / sz) * vec2(0.36, 0.40);
+        vec2 diff = st - sCurV.zw;
+        float P00 = max(cCurV.y * 0.01, 1e-7);
+        float P01 = cCurV.z * 0.01;
+        float P11 = max(cCurV.w * 0.01, 1e-7);
+        float det = max(P00 * P11 - P01 * P01, 1e-11);
+        float m2 = (P11 * diff.x * diff.x - 2.0 * P01 * diff.x * diff.y + P00 * diff.y * diff.y) / det;
+        float fillE = smoothstep(4.2, 3.6, m2);
+        float ringE = smoothstep(3.3, 3.8, m2) * smoothstep(4.5, 4.0, m2);
+        overBlend(col, alpha, estC, 0.16 * fillE + 0.72 * ringE);
     }
 
-    // Moving beads
-    vec2 lcT = ((xtCur / sMax) * (pMax - pMin) + pMin) * aspect;
-    vec2 lcE = ((xhCur / sMax) * (pMax - pMin) + pMin) * aspect;
-    vec2 rcT = vec2(curX, tMin.y + xtCur.y / sMax.y * (tMax.y - tMin.y)) * aspect;
-    vec2 rcE = vec2(curX, tMin.y + xhCur.y / sMax.y * (tMax.y - tMin.y)) * aspect;
-    overBlend(col, alpha, trueCol, 1.0 - smoothstep(0.13, 0.18, length(uvA - lcT)));
-    overBlend(col, alpha, estCol,  1.0 - smoothstep(0.13, 0.18, length(uvA - lcE)));
-    overBlend(col, alpha, trueCol, 1.0 - smoothstep(0.13, 0.18, length(uvA - rcT)));
-    overBlend(col, alpha, estCol,  1.0 - smoothstep(0.13, 0.18, length(uvA - rcE)));
+    // Right panel 2-sigma tube
+    overBlend(col, alpha, estC, 0.13 * inTube);
+    overBlend(col, alpha, estC, 0.32 * smoothstep(0.0045, 0.0016, dTubeEdge));
+
+    // Trajectories
+    overBlend(col, alpha, axisC, 0.22 * smoothstep(0.0048, 0.0016, dO_Rf));
+    overBlend(col, alpha, trueC, 0.22 * smoothstep(0.0048, 0.0016, dT_Rf));
+    overBlend(col, alpha, axisC, 0.50 * smoothstep(0.0052, 0.0018, min(dO_L, dO_Ra)));
+    overBlend(col, alpha, trueC, 0.96 * smoothstep(0.0068, 0.0022, min(dT_L, dT_Ra)));
+    overBlend(col, alpha, estC,  0.96 * smoothstep(0.0068, 0.0022, min(dE_L, dE_Ra)));
+
+    // Scanline cursor & moving beads
+    float curX = oR.x + sCur * sz.x;
+    if (p.y >= oR.y && p.y <= oR.y + sz.y) {
+        overBlend(col, alpha, axisC, 0.30 * smoothstep(0.0038, 0.0014, abs(p.x - curX)));
+    }
+    vec2 lcT = toEI(sCurV.x, sCurV.y, oL, sz), lcE = toEI(sCurV.z, sCurV.w, oL, sz);
+    vec2 rcT = toTI(sCur, sCurV.y, oR, sz),    rcE = toTI(sCur, sCurV.w, oR, sz);
+    overBlend(col, alpha, trueC, 0.98 * smoothstep(0.017, 0.010, min(length(p - lcT), length(p - rcT))));
+    overBlend(col, alpha, estC,  0.98 * smoothstep(0.017, 0.010, min(length(p - lcE), length(p - rcE))));
 
     // Axes
-    float dAxL = min(
-        segDist(uvA, vec2(0.05, 0.12) * aspect, vec2(0.47, 0.12) * aspect),
-        segDist(uvA, vec2(0.05, 0.12) * aspect, vec2(0.05, 0.88) * aspect)
-    );
-    float dAxR = min(
-        segDist(uvA, vec2(0.54, 0.12) * aspect, vec2(0.96, 0.12) * aspect),
-        segDist(uvA, vec2(0.54, 0.12) * aspect, vec2(0.54, 0.88) * aspect)
-    );
-    overBlend(col, alpha, axisCol, 0.85 * (1.0 - smoothstep(0.02, 0.045, min(dAxL, dAxR))));
+    for (int k = 0; k < 2; k++) {
+        vec2 o = (k == 0) ? oL : oR;
+        overBlend(col, alpha, axisC, 0.88 * smoothstep(0.005, 0.0018, segDist(p, o, o + vec2(sz.x, 0.0))));
+        overBlend(col, alpha, axisC, 0.88 * smoothstep(0.005, 0.0018, segDist(p, o, o + vec2(0.0, sz.y))));
+    }
 
     fragColor = vec4(col, alpha);
 }
 >>>
-\figcaption{Live GPU extended Kalman filter on the oscillatory Wilson–Cowan circuit: true trajectory (teal), excitatory-only EKF estimate with contracting #{1.5\sigma} covariance ellipse (magenta), and unguided open-loop drift (gray); hover to continue animation.}
+\figcaption{Hover to play from #{t=0} (unhover to pause). Left: #{(E,I)} phase plane showing the true oscillation (teal), extended Kalman estimate (magenta, #{\Delta t=0.5} ms, #{Q=10^{-5}I}), open-loop drift (gray), live noisy measurement strip #{E=y_{k}\pm\sigma} (amber), and shrinking #{2\sigma} posterior covariance ellipse. Right: hidden #{I(t)} with #{2\sigma_{I}(t)} confidence tube pinching onto the true oscillation.}
 }
 }
 
