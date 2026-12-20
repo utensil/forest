@@ -217,7 +217,166 @@ the cross-section.}
   \draw[fill=white,thick] (3.526,3.526) circle (2.0pt);
 \end{tikzpicture}}
 
-\webonly{\<html:img>[src]{/forest/images/fnip/ml-retmap-cobweb.svg}[alt]{Animated consecutive iterates on the chaotic spiking Poincare return map}[class]{fnip-anim}}
+\webonly{
+\figure{
+\shadertoy{iTime-4.6}\verb>>>|
+// Animated cobweb on the chaotic spiking Poincare return map (FNIP fnip-0134)
+// Exact sampled down-crossings of V = 0 at k_Ca = 1.228 from ml_burst.py.
+
+float segDist(vec2 p, vec2 a, vec2 b) {
+    vec2 pa = p - a, ba = b - a;
+    float h = clamp(dot(pa, ba) / max(dot(ba, ba), 1e-6), 0.0, 1.0);
+    return length(pa - ba * h);
+}
+
+void overBlend(inout vec3 col, inout float alpha, vec3 c, float a) {
+    a = clamp(a, 0.0, 1.0);
+    col = c * a + col * (1.0 - a);
+    alpha = a + alpha * (1.0 - a);
+}
+
+vec2 toP(vec2 c, vec2 o, float s) {
+    return o + (c - 1.46) / (1.75 - 1.46) * s;
+}
+
+float dashDiag(vec2 p, vec2 a, vec2 b) {
+    float len = length(b - a);
+    vec2 dir = (b - a) / len;
+    float proj = dot(p - a, dir);
+    return smoothstep(0.0045, 0.0018, segDist(p, a, b)) * step(fract(proj / 0.036), 0.52);
+}
+
+vec2 getPair(int idx) {
+    if (idx == 0)  return vec2(1.7235, 1.6396);
+    if (idx == 1)  return vec2(1.6396, 1.7305);
+    if (idx == 2)  return vec2(1.7305, 1.5079);
+    if (idx == 3)  return vec2(1.5079, 1.6848);
+    if (idx == 4)  return vec2(1.6848, 1.7214);
+    if (idx == 5)  return vec2(1.7214, 1.6533);
+    if (idx == 6)  return vec2(1.6533, 1.7306);
+    if (idx == 7)  return vec2(1.7306, 1.5033);
+    if (idx == 8)  return vec2(1.5033, 1.6825);
+    if (idx == 9)  return vec2(1.6825, 1.7227);
+    if (idx == 10) return vec2(1.7227, 1.6457);
+    if (idx == 11) return vec2(1.6457, 1.7306);
+    if (idx == 12) return vec2(1.7306, 1.4823);
+    if (idx == 13) return vec2(1.4823, 1.6716);
+    if (idx == 14) return vec2(1.6716, 1.7274);
+    return vec2(1.7274, 1.6020);
+}
+
+vec2 getScat(int i) {
+    if (i == 0)  return vec2(1.4823,1.6716); if (i == 1)  return vec2(1.4972,1.6794);
+    if (i == 2)  return vec2(1.5079,1.6848); if (i == 3)  return vec2(1.5220,1.6919);
+    if (i == 4)  return vec2(1.5306,1.6959); if (i == 5)  return vec2(1.5339,1.6977);
+    if (i == 6)  return vec2(1.5588,1.7085); if (i == 7)  return vec2(1.5911,1.7203);
+    if (i == 8)  return vec2(1.6040,1.7242); if (i == 9)  return vec2(1.6211,1.7280);
+    if (i == 10) return vec2(1.6353,1.7302); if (i == 11) return vec2(1.6384,1.7303);
+    if (i == 12) return vec2(1.6430,1.7307); if (i == 13) return vec2(1.6523,1.7306);
+    if (i == 14) return vec2(1.6568,1.7302); if (i == 15) return vec2(1.6589,1.7300);
+    if (i == 16) return vec2(1.6712,1.7273); if (i == 17) return vec2(1.6748,1.7261);
+    if (i == 18) return vec2(1.6779,1.7248); if (i == 19) return vec2(1.6819,1.7232);
+    if (i == 20) return vec2(1.6848,1.7214); if (i == 21) return vec2(1.6858,1.7206);
+    if (i == 22) return vec2(1.6879,1.7194); if (i == 23) return vec2(1.6925,1.7157);
+    if (i == 24) return vec2(1.6947,1.7136); if (i == 25) return vec2(1.6960,1.7123);
+    if (i == 26) return vec2(1.6987,1.7096); if (i == 27) return vec2(1.7087,1.6937);
+    if (i == 28) return vec2(1.7118,1.6876); if (i == 29) return vec2(1.7129,1.6843);
+    if (i == 30) return vec2(1.7146,1.6795); if (i == 31) return vec2(1.7171,1.6717);
+    if (i == 32) return vec2(1.7196,1.6622); if (i == 33) return vec2(1.7206,1.6568);
+    if (i == 34) return vec2(1.7214,1.6531); if (i == 35) return vec2(1.7228,1.6453);
+    if (i == 36) return vec2(1.7237,1.6390); if (i == 37) return vec2(1.7242,1.6357);
+    if (i == 38) return vec2(1.7255,1.6240); if (i == 39) return vec2(1.7271,1.6040);
+    if (i == 40) return vec2(1.7274,1.6024); if (i == 41) return vec2(1.7294,1.5599);
+    if (i == 42) return vec2(1.7300,1.5363); if (i == 43) return vec2(1.7301,1.5339);
+    if (i == 44) return vec2(1.7302,1.5240); if (i == 45) return vec2(1.7304,1.5106);
+    if (i == 46) return vec2(1.7306,1.4972);
+    return vec2(1.7307,1.4908);
+}
+
+void mainImage(out vec4 fragColor, in vec2 fragCoord) {
+    vec2 uv = fragCoord / iResolution.xy;
+    float asp = iResolution.x / iResolution.y;
+    vec2 p = vec2((uv.x - 0.5) * asp, uv.y - 0.5);
+
+    vec3 col = vec3(0.0);
+    float alpha = 0.0;
+
+    vec3 axisC = vec3(0.49, 0.53, 0.58);
+    vec3 mapC  = vec3(0.19, 0.41, 0.56);
+    vec3 webC  = vec3(0.11, 0.58, 0.55);
+    vec3 fpC   = vec3(0.86, 0.46, 0.16);
+
+    float s = 0.74;
+    vec2 o = vec2(-0.37, -0.37);
+
+    // Axes & identity diagonal
+    overBlend(col, alpha, axisC, 0.88 * smoothstep(0.0055, 0.0018, segDist(p, o, o + vec2(s, 0.0))));
+    overBlend(col, alpha, axisC, 0.88 * smoothstep(0.0055, 0.0018, segDist(p, o, o + vec2(0.0, s))));
+    overBlend(col, alpha, axisC, 0.50 * dashDiag(p, o, o + vec2(s, s)));
+
+    // Subtle ticks at 1.50, 1.60, 1.70
+    for (int t = 0; t < 3; t++) {
+        float tv = 1.50 + float(t) * 0.10;
+        vec2 tx = toP(vec2(tv, 1.46), o, s);
+        vec2 ty = toP(vec2(1.46, tv), o, s);
+        overBlend(col, alpha, axisC, 0.75 * smoothstep(0.0045, 0.0015, segDist(p, tx, tx - vec2(0.0, 0.02))));
+        overBlend(col, alpha, axisC, 0.75 * smoothstep(0.0045, 0.0015, segDist(p, ty, ty - vec2(0.02, 0.0))));
+    }
+
+    // Smoothly connect & dot the 48 sampled return-map points
+    float dCurve = 10.0, dDots = 10.0;
+    vec2 prevS = toP(getScat(0), o, s);
+    dDots = min(dDots, length(p - prevS));
+    for (int i = 1; i < 48; i++) {
+        vec2 curS = toP(getScat(i), o, s);
+        dCurve = min(dCurve, segDist(p, prevS, curS));
+        dDots = min(dDots, length(p - curS));
+        prevS = curS;
+    }
+    overBlend(col, alpha, mapC, 0.40 * smoothstep(0.0048, 0.0018, dCurve));
+    overBlend(col, alpha, mapC, 0.85 * smoothstep(0.0115, 0.0070, dDots));
+
+    // Animated cobweb staircase over 16 consecutive iterates
+    float u = mod(iTime * 1.15, 16.0);
+    int curIdx = int(floor(u));
+    float frac = fract(u);
+
+    for (int k = 0; k < 16; k++) {
+        // Age behind current iterate (mod 16)
+        float age = float(curIdx - k);
+        if (age >= 0.0 && age <= 5.0) {
+            vec2 pr = getPair(k);
+            vec2 a = toP(vec2(pr.x, pr.x), o, s);
+            vec2 b = toP(vec2(pr.x, pr.y), o, s);
+            vec2 c = toP(vec2(pr.y, pr.y), o, s);
+            float fade = (age == 0.0) ? 1.0 : exp(-0.48 * age);
+            float vEnd = (age == 0.0) ? clamp(frac * 2.0, 0.0, 1.0) : 1.0;
+            float hEnd = (age == 0.0) ? clamp((frac - 0.5) * 2.0, 0.0, 1.0) : 1.0;
+            vec2 bv = mix(a, b, vEnd);
+            vec2 ch = mix(b, c, hEnd);
+            float w = (age == 0.0) ? 0.0068 : 0.0052;
+            overBlend(col, alpha, webC, 0.90 * fade * smoothstep(w, 0.0018, segDist(p, a, bv)));
+            if (hEnd > 0.0) {
+                overBlend(col, alpha, webC, 0.90 * fade * smoothstep(w, 0.0018, segDist(p, b, ch)));
+            }
+            if (age == 0.0) {
+                vec2 head = (frac < 0.5) ? bv : ch;
+                overBlend(col, alpha, webC, 0.30 * exp(-dot(p - head, p - head) * 850.0));
+                overBlend(col, alpha, webC, 0.98 * smoothstep(0.017, 0.010, length(p - head)));
+            }
+        }
+    }
+
+    // Unstable fixed point (open circle at fp = 1.7035)
+    vec2 fp = toP(vec2(1.7035, 1.7035), o, s);
+    overBlend(col, alpha, fpC, 0.94 * smoothstep(0.0060, 0.0020, abs(length(p - fp) - 0.019)));
+
+    fragColor = vec4(col, alpha);
+}
+>>>
+\figcaption{Hover to step through #{16} consecutive iterates on the chaotic spiking Poincaré return map (#{k_{\mathrm{Ca}}=1.228}, #{c_{k},c_{k+1}\in[1.46,1.75]}, ticks at #{1.50,1.60,1.70}). The orange open circle marks the unstable fixed point near #{1.704}.}
+}
+}
 
 \p{The dots plot consecutive downward crossings
 #{(c_{k},c_{k+1})} at #{k_{\mathrm{Ca}}=1.228}

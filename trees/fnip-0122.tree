@@ -83,7 +83,291 @@ and the full orbit produces periodic four-spike bursts spanning
   \draw[fill=white,thick] (2.565,2.750) circle (1.6pt) node[above right] {H};
 \end{tikzpicture}}
 
-\webonly{\<html:img>[src]{/forest/images/fnip/ml-burst-sync.svg}[alt]{Synchronized square-wave Morris-Lecar burst on the fast-subsystem curve and voltage trace}[class]{fnip-anim} \<html:img>[src]{/forest/images/fnip/ml-burst-3d.svg}[alt]{Rotating 3D bursting orbit in (z, n, V) space}[class]{fnip-anim}}
+\webonly{
+\figure{
+\shadertoy{iTime-3.4}\verb>>>|
+// Live GPU 3D RK4 square-wave Morris-Lecar burster (FNIP fnip-0122)
+// Synchronized fast-subsystem equilibrium curve in (z, V) and V(t) trace.
+// Ermentrout-Terman (5.2)-(5.3), Table 5.1 with g_KCa = 0.25, k_Ca = 1.0.
+
+float th(float x) { x = clamp(x, -15.0, 15.0); float e = exp(2.0 * x); return (e - 1.0) / (e + 1.0); }
+float ch(float x) { x = clamp(x, -15.0, 15.0); float e = exp(x); return 0.5 * (e + 1.0 / e); }
+
+float segDist(vec2 p, vec2 a, vec2 b) {
+    vec2 pa = p - a, ba = b - a;
+    float h = clamp(dot(pa, ba) / max(dot(ba, ba), 1e-6), 0.0, 1.0);
+    return length(pa - ba * h);
+}
+
+void overBlend(inout vec3 col, inout float alpha, vec3 c, float a) {
+    a = clamp(a, 0.0, 1.0);
+    col = c * a + col * (1.0 - a);
+    alpha = a + alpha * (1.0 - a);
+}
+
+float minf(float V) { return 0.5 * (1.0 + th((V + 1.2) / 18.0)); }
+float ninf(float V) { return 0.5 * (1.0 + th((V - 12.0) / 17.4)); }
+float taun(float V) { return 1.0 / ch((V - 12.0) / 34.8); }
+
+float zEq(float V) {
+    float ICa = 4.0 * minf(V) * (V - 120.0);
+    float IK  = 8.0 * ninf(V) * (V + 84.0);
+    float IL  = 2.0 * (V + 60.0);
+    return (45.0 - IL - IK - ICa) / (0.25 * (V + 84.0));
+}
+
+vec3 bRhs(vec3 y) {
+    float V = y.x, n = y.y, ca = y.z;
+    float ICa = 4.0 * minf(V) * (V - 120.0);
+    float z = ca / (ca + 1.0);
+    float IKCa = 0.25 * z * (V + 84.0);
+    float dV = 45.0 - 2.0 * (V + 60.0) - 8.0 * n * (V + 84.0) - ICa - IKCa;
+    float dn = 4.6 * (ninf(V) - n) / taun(V);
+    float dca = 0.1 * (-0.02 * ICa - ca);
+    return vec3(dV, dn, dca);
+}
+
+vec3 rk4B(vec3 y, float dt) {
+    vec3 k1 = bRhs(y);
+    vec3 k2 = bRhs(y + 0.5 * dt * k1);
+    vec3 k3 = bRhs(y + 0.5 * dt * k2);
+    vec3 k4 = bRhs(y + dt * k3);
+    return y + (dt / 6.0) * (k1 + 2.0 * k2 + 2.0 * k3 + k4);
+}
+
+vec2 toZV(float z, float V, vec2 o, vec2 sz) {
+    return vec2(o.x + (z - 0.28) / 0.44 * sz.x, o.y + (V + 40.0) / 64.0 * sz.y);
+}
+
+vec2 toTV(float t, float V, vec2 o, vec2 sz) {
+    return vec2(o.x + (t / 46.59) * sz.x, o.y + (V + 40.0) / 64.0 * sz.y);
+}
+
+void mainImage(out vec4 fragColor, in vec2 fragCoord) {
+    vec2 uv = fragCoord / iResolution.xy;
+    float asp = iResolution.x / iResolution.y;
+    vec2 p = vec2((uv.x - 0.5) * asp, uv.y - 0.5);
+
+    vec3 col = vec3(0.0);
+    float alpha = 0.0;
+
+    vec3 axisC  = vec3(0.49, 0.53, 0.58);
+    vec3 curveC = vec3(0.32, 0.38, 0.46);
+    vec3 burstC = vec3(0.11, 0.58, 0.55);
+    vec3 markC  = vec3(0.86, 0.46, 0.16);
+
+    vec2 oL = vec2(-0.78, -0.32);
+    vec2 oR = vec2( 0.08, -0.32);
+    vec2 sz = vec2( 0.70,  0.64);
+
+    // Axes
+    overBlend(col, alpha, axisC, 0.88 * smoothstep(0.005, 0.0018, segDist(p, oL, oL + vec2(sz.x, 0.0))));
+    overBlend(col, alpha, axisC, 0.88 * smoothstep(0.005, 0.0018, segDist(p, oL, oL + vec2(0.0, sz.y))));
+    overBlend(col, alpha, axisC, 0.88 * smoothstep(0.005, 0.0018, segDist(p, oR, oR + vec2(sz.x, 0.0))));
+    overBlend(col, alpha, axisC, 0.88 * smoothstep(0.005, 0.0018, segDist(p, oR, oR + vec2(0.0, sz.y))));
+
+    // Analytical Z-curve in (z, V), V in [-38, 22], strictly clipped to left plot box
+    float dZ = 10.0;
+    vec2 prevZ = toZV(zEq(-38.0), -38.0, oL, sz);
+    for (int i = 1; i <= 100; i++) {
+        float V = -38.0 + float(i) * (60.0 / 100.0);
+        vec2 curZ = toZV(zEq(V), V, oL, sz);
+        dZ = min(dZ, segDist(p, prevZ, curZ));
+        prevZ = curZ;
+    }
+    float inL = step(oL.x, p.x) * step(p.x, oL.x + sz.x) * step(oL.y, p.y) * step(p.y, oL.y + sz.y);
+    overBlend(col, alpha, curveC, 0.72 * inL * smoothstep(0.0055, 0.0018, dZ));
+
+    // SN (-28.86, z=0.367) and H (4.25, z=0.481) open circles
+    vec2 snP = toZV(0.3672, -28.8646, oL, sz);
+    vec2 hP  = toZV(0.4810,   4.2507, oL, sz);
+    overBlend(col, alpha, markC, 0.90 * smoothstep(0.0055, 0.0018, abs(length(p - snP) - 0.017)));
+    overBlend(col, alpha, markC, 0.90 * smoothstep(0.0055, 0.0018, abs(length(p - hP)  - 0.017)));
+
+    // Live 3D RK4 periodic burst orbit (T = 46.59, N = 720 for smooth spike crests)
+    float T = 46.59;
+    float dt = T / 720.0;
+    float tCur = mod(iTime * 7.5, T);
+    vec3 y = vec3(-20.3907, 0.0213, 0.6222);
+    vec3 yCur = y;
+
+    float dFullZV = 10.0, dActZV = 10.0;
+    float dFullTV = 10.0, dActTV = 10.0;
+    for (int i = 0; i < 720; i++) {
+        float ti = float(i) * dt;
+        float tn = ti + dt;
+        vec3 yn = rk4B(y, dt);
+        float z0 = y.z / (y.z + 1.0);
+        float z1 = yn.z / (yn.z + 1.0);
+        vec2 aL = toZV(z0, y.x, oL, sz), bL = toZV(z1, yn.x, oL, sz);
+        vec2 aR = toTV(ti, y.x, oR, sz), bR = toTV(tn, yn.x, oR, sz);
+        dFullZV = min(dFullZV, segDist(p, aL, bL));
+        dFullTV = min(dFullTV, segDist(p, aR, bR));
+        if (tn <= tCur) {
+            dActZV = min(dActZV, segDist(p, aL, bL));
+            dActTV = min(dActTV, segDist(p, aR, bR));
+            yCur = yn;
+        }
+        y = yn;
+    }
+
+    overBlend(col, alpha, burstC, 0.25 * smoothstep(0.0052, 0.0018, dFullZV));
+    overBlend(col, alpha, burstC, 0.25 * smoothstep(0.0052, 0.0018, dFullTV));
+    overBlend(col, alpha, burstC, 0.96 * smoothstep(0.0068, 0.0022, dActZV));
+    overBlend(col, alpha, burstC, 0.96 * smoothstep(0.0068, 0.0022, dActTV));
+
+    // Synchronized head dots
+    float zC = yCur.z / (yCur.z + 1.0);
+    vec2 hL = toZV(zC, yCur.x, oL, sz);
+    vec2 hR = toTV(tCur, yCur.x, oR, sz);
+    overBlend(col, alpha, axisC, 0.30 * smoothstep(0.0038, 0.0014, abs(p.x - hR.x)) * step(oR.y, p.y) * step(p.y, oR.y + sz.y));
+    overBlend(col, alpha, markC, 0.30 * exp(-dot(p - hL, p - hL) * 850.0));
+    overBlend(col, alpha, markC, 0.30 * exp(-dot(p - hR, p - hR) * 850.0));
+    overBlend(col, alpha, markC, 0.98 * smoothstep(0.018, 0.011, length(p - hL)));
+    overBlend(col, alpha, markC, 0.98 * smoothstep(0.018, 0.011, length(p - hR)));
+
+    fragColor = vec4(col, alpha);
+}
+>>>
+\figcaption{Hover to animate one live periodic square-wave burst (#{k_{\mathrm{Ca}}=1}, #{g_{\mathrm{KCa}}=0.25}): left, trajectory on the fast-subsystem equilibrium curve in #{(z,V)} with open circles at #{\mathrm{SN}} and #{\mathrm{H}}; right, synchronized #{V(t)} trace over one period (#{T\approx 46.6}).}
+}
+\figure{
+\shadertoy{iTime-2.2}\verb>>>|
+// Live GPU 3D rotating Morris-Lecar bursting orbit in (z, n, V) (FNIP fnip-0122)
+// Ermentrout-Terman (5.2)-(5.3), Table 5.1 with g_KCa = 0.25, k_Ca = 1.0.
+
+float th(float x) { x = clamp(x, -15.0, 15.0); float e = exp(2.0 * x); return (e - 1.0) / (e + 1.0); }
+float ch(float x) { x = clamp(x, -15.0, 15.0); float e = exp(x); return 0.5 * (e + 1.0 / e); }
+
+float segDist(vec2 p, vec2 a, vec2 b) {
+    vec2 pa = p - a, ba = b - a;
+    float h = clamp(dot(pa, ba) / max(dot(ba, ba), 1e-6), 0.0, 1.0);
+    return length(pa - ba * h);
+}
+
+void overBlend(inout vec3 col, inout float alpha, vec3 c, float a) {
+    a = clamp(a, 0.0, 1.0);
+    col = c * a + col * (1.0 - a);
+    alpha = a + alpha * (1.0 - a);
+}
+
+float minf(float V) { return 0.5 * (1.0 + th((V + 1.2) / 18.0)); }
+float ninf(float V) { return 0.5 * (1.0 + th((V - 12.0) / 17.4)); }
+float taun(float V) { return 1.0 / ch((V - 12.0) / 34.8); }
+
+vec3 bRhs(vec3 y) {
+    float V = y.x, n = y.y, ca = y.z;
+    float ICa = 4.0 * minf(V) * (V - 120.0);
+    float z = ca / (ca + 1.0);
+    float IKCa = 0.25 * z * (V + 84.0);
+    float dV = 45.0 - 2.0 * (V + 60.0) - 8.0 * n * (V + 84.0) - ICa - IKCa;
+    float dn = 4.6 * (ninf(V) - n) / taun(V);
+    float dca = 0.1 * (-0.02 * ICa - ca);
+    return vec3(dV, dn, dca);
+}
+
+vec3 rk4B(vec3 y, float dt) {
+    vec3 k1 = bRhs(y);
+    vec3 k2 = bRhs(y + 0.5 * dt * k1);
+    vec3 k3 = bRhs(y + 0.5 * dt * k2);
+    vec3 k4 = bRhs(y + dt * k3);
+    return y + (dt / 6.0) * (k1 + 2.0 * k2 + 2.0 * k3 + k4);
+}
+
+vec2 proj(vec3 q, float az, float el) {
+    // q in [-1, 1]^3: x=z, y=n, z=V (up)
+    float ca = cos(az), sa = sin(az);
+    float ce = cos(el), se = sin(el);
+    float x1 =  ca * q.x + sa * q.y;
+    float y1 = -sa * q.x + ca * q.y;
+    float z1 = q.z;
+    float yr = ce * y1 + se * z1;
+    float zr = -se * y1 + ce * z1;
+    float persp = 3.2 / (3.2 - 0.55 * yr);
+    return vec2(x1, zr) * persp * 0.31;
+}
+
+vec3 normState(vec3 y) {
+    float z = y.z / (y.z + 1.0);
+    return vec3((z - 0.498) / 0.17, (y.y - 0.21) / 0.22, (y.x + 9.0) / 27.0);
+}
+
+void mainImage(out vec4 fragColor, in vec2 fragCoord) {
+    vec2 uv = fragCoord / iResolution.xy;
+    float asp = iResolution.x / iResolution.y;
+    vec2 p = vec2((uv.x - 0.5) * asp, uv.y - 0.5);
+
+    vec3 col = vec3(0.0);
+    float alpha = 0.0;
+
+    vec3 boxC  = vec3(0.49, 0.53, 0.58);
+    vec3 lowC  = vec3(0.22, 0.42, 0.72);
+    vec3 highC = vec3(0.11, 0.66, 0.56);
+    vec3 dotC  = vec3(0.88, 0.48, 0.16);
+
+    float az = 0.55 + iTime * 0.45;
+    float el = 0.42;
+
+    // 3D bounding cube edges
+    vec3 c000 = vec3(-1.0, -1.0, -1.0), c100 = vec3( 1.0, -1.0, -1.0);
+    vec3 c010 = vec3(-1.0,  1.0, -1.0), c110 = vec3( 1.0,  1.0, -1.0);
+    vec3 c001 = vec3(-1.0, -1.0,  1.0), c101 = vec3( 1.0, -1.0,  1.0);
+    vec3 c011 = vec3(-1.0,  1.0,  1.0), c111 = vec3( 1.0,  1.0,  1.0);
+    float dBox = 10.0;
+    dBox = min(dBox, segDist(p, proj(c000, az, el), proj(c100, az, el)));
+    dBox = min(dBox, segDist(p, proj(c100, az, el), proj(c110, az, el)));
+    dBox = min(dBox, segDist(p, proj(c110, az, el), proj(c010, az, el)));
+    dBox = min(dBox, segDist(p, proj(c010, az, el), proj(c000, az, el)));
+    dBox = min(dBox, segDist(p, proj(c001, az, el), proj(c101, az, el)));
+    dBox = min(dBox, segDist(p, proj(c101, az, el), proj(c111, az, el)));
+    dBox = min(dBox, segDist(p, proj(c111, az, el), proj(c011, az, el)));
+    dBox = min(dBox, segDist(p, proj(c011, az, el), proj(c001, az, el)));
+    dBox = min(dBox, segDist(p, proj(c000, az, el), proj(c001, az, el)));
+    dBox = min(dBox, segDist(p, proj(c100, az, el), proj(c101, az, el)));
+    dBox = min(dBox, segDist(p, proj(c110, az, el), proj(c111, az, el)));
+    dBox = min(dBox, segDist(p, proj(c010, az, el), proj(c011, az, el)));
+    overBlend(col, alpha, boxC, 0.38 * smoothstep(0.0045, 0.0015, dBox));
+
+    // Emphasized axis corner triad from (-1,-1,-1)
+    vec2 aO = proj(c000, az, el);
+    overBlend(col, alpha, vec3(0.84, 0.44, 0.22), 0.72 * smoothstep(0.006, 0.002, segDist(p, aO, proj(c100, az, el))));
+    overBlend(col, alpha, vec3(0.55, 0.38, 0.80), 0.72 * smoothstep(0.006, 0.002, segDist(p, aO, proj(c010, az, el))));
+    overBlend(col, alpha, vec3(0.11, 0.58, 0.55), 0.72 * smoothstep(0.006, 0.002, segDist(p, aO, proj(c001, az, el))));
+
+    // Live 3D RK4 bursting orbit (N = 720 for smooth spike crests)
+    float T = 46.59;
+    float dt = T / 720.0;
+    float tHead = mod(iTime * 7.5, T);
+    vec3 y = vec3(-20.3907, 0.0213, 0.6222);
+    vec3 yHead = y;
+    float dLo = 10.0, dHi = 10.0;
+    vec2 prevP = proj(normState(y), az, el);
+    for (int i = 0; i < 720; i++) {
+        float ti = float(i) * dt;
+        vec3 yn = rk4B(y, dt);
+        vec2 curP = proj(normState(yn), az, el);
+        float d = segDist(p, prevP, curP);
+        if (0.5 * (y.x + yn.x) > -10.0) dHi = min(dHi, d);
+        else dLo = min(dLo, d);
+        if (ti <= tHead && tHead < ti + dt) yHead = yn;
+        prevP = curP;
+        y = yn;
+    }
+
+    overBlend(col, alpha, lowC,  0.88 * smoothstep(0.0070, 0.0024, dLo));
+    overBlend(col, alpha, highC, 0.96 * smoothstep(0.0072, 0.0024, dHi));
+
+    // Luminous head bead
+    vec2 hp = proj(normState(yHead), az, el);
+    overBlend(col, alpha, dotC, 0.34 * exp(-dot(p - hp, p - hp) * 650.0));
+    overBlend(col, alpha, dotC, 0.98 * smoothstep(0.020, 0.011, length(p - hp)));
+
+    fragColor = vec4(col, alpha);
+}
+>>>
+\figcaption{Hover to rotate the same live #{3}D bursting orbit in #{(z,n,V)} space (orange #{z}-axis, violet #{n}-axis, teal #{V}-axis), colored blue during the silent phase (#{V<-10}) and teal during active spiking.}
+}
+}
 
 \p{The static diagram projects one periodic burst (#{k_{\mathrm{Ca}}=1},
 #{g_{\mathrm{KCa}}=0.25}) onto the fast-subsystem
