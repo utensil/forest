@@ -20,7 +20,7 @@ state where the old equilibrium was.}
 
 % generator: scripts/fnip/figures/ml_codim2.py --fig stepramp
 \texfig{\begin{tikzpicture}[line cap=round,font=\footnotesize]
-  \useasboundingbox (-0.85,-0.60) rectangle (8.30,2.55);
+  \useasboundingbox (-0.85,-0.60) rectangle (8.30,2.80);
 \begin{scope}
   \draw[->] (0,0) -- (3.35,0) node[right] {$t$};
   \draw[->] (0,0) -- (0,2.25) node[above] {$V$};
@@ -50,16 +50,15 @@ state where the old equilibrium was.}
 \webonly{
 \figure{
 \shadertoy{iTime-3.2}\verb>>>|
-// Live GPU RK4 Morris-Lecar step vs. 500 ms linear ramp (FNIP fnip-0111)
-// Hopf column (Table 3.1): ECA=120, EK=-84, EL=-60, gCa=4.4, gK=8, gL=2,
-// V1=-1.2, V2=18, V3=2, V4=30, C=20, phi=0.04; I: 60 -> 85 at t=20 ms.
+// Morris-Lecar step vs. 500 ms ramp: live (V, n) moving-nullcline phase plane + V(t) (FNIP fnip-0111)
+// Exact DOP853 trajectories from ml_codim2.py (Hopf column, phi=0.04, I_app: 60 -> 85).
 
 float th(float x) { x = clamp(x, -15.0, 15.0); float e = exp(2.0 * x); return (e - 1.0) / (e + 1.0); }
 float ch(float x) { x = clamp(x, -15.0, 15.0); float e = exp(x); return 0.5 * (e + 1.0 / e); }
 
 float segDist(vec2 p, vec2 a, vec2 b) {
     vec2 pa = p - a, ba = b - a;
-    float h = clamp(dot(pa, ba) / max(dot(ba, ba), 1e-6), 0.0, 1.0);
+    float h = clamp(dot(pa, ba) / max(dot(ba, ba), 1e-8), 0.0, 1.0);
     return length(pa - ba * h);
 }
 
@@ -67,6 +66,136 @@ void overBlend(inout vec3 col, inout float alpha, vec3 c, float a) {
     a = clamp(a, 0.0, 1.0);
     col = c * a + col * (1.0 - a);
     alpha = a + alpha * (1.0 - a);
+}
+
+// N = 64
+vec4 getStep(int i){
+  if(i<=31){
+    if(i<=15){
+      if(i<=7){
+        if(i<=3){
+          if(i==0)return vec4(0.0000,-36.7547,0.0702,60.0000); if(i==1)return vec4(0.0886,-36.7547,0.0702,60.0000); if(i==2)return vec4(0.1082,-32.4754,0.0720,85.0000); return vec4(0.1291,-28.1677,0.0782,85.0000);
+        }else{
+          if(i==4)return vec4(0.1505,-24.2108,0.0886,85.0000); if(i==5)return vec4(0.1705,-20.3177,0.1020,85.0000); if(i==6)return vec4(0.1855,-16.4971,0.1153,85.0000); return vec4(0.1959,-12.3016,0.1275,85.0000);
+        }
+      }else{
+        if(i<=11){
+          if(i==8)return vec4(0.2023,-8.0700,0.1374,85.0000); if(i==9)return vec4(0.2064,-3.8926,0.1456,85.0000); if(i==10)return vec4(0.2095,0.6488,0.1537,85.0000); return vec4(0.2118,4.7173,0.1608,85.0000);
+        }else{
+          if(i==12)return vec4(0.2141,9.3393,0.1692,85.0000); if(i==13)return vec4(0.2159,13.1960,0.1769,85.0000); if(i==14)return vec4(0.2182,17.8444,0.1878,85.0000); return vec4(0.2205,21.9826,0.1998,85.0000);
+        }
+      }
+    }else{
+      if(i<=23){
+        if(i<=19){
+          if(i==16)return vec4(0.2227,25.4352,0.2126,85.0000); if(i==17)return vec4(0.2259,29.0577,0.2316,85.0000); if(i==18)return vec4(0.2295,31.6268,0.2540,85.0000); return vec4(0.2336,32.9061,0.2791,85.0000);
+        }else{
+          if(i==20)return vec4(0.2382,32.8783,0.3062,85.0000); if(i==21)return vec4(0.2432,31.7020,0.3342,85.0000); if(i==22)return vec4(0.2482,29.8316,0.3600,85.0000); return vec4(0.2532,27.6148,0.3834,85.0000);
+        }
+      }else{
+        if(i<=27){
+          if(i==24)return vec4(0.2586,25.0463,0.4063,85.0000); if(i==25)return vec4(0.2645,22.2463,0.4280,85.0000); if(i==26)return vec4(0.2709,19.2862,0.4479,85.0000); return vec4(0.2782,15.9635,0.4666,85.0000);
+        }else{
+          if(i==28)return vec4(0.2859,12.3793,0.4817,85.0000); if(i==29)return vec4(0.2941,8.2014,0.4925,85.0000); if(i==30)return vec4(0.3009,3.8919,0.4969,85.0000); return vec4(0.3064,-0.7837,0.4968,85.0000);
+        }
+      }
+    }
+  }else{
+    if(i<=47){
+      if(i<=39){
+        if(i<=35){
+          if(i==32)return vec4(0.3105,-5.6026,0.4939,85.0000); if(i==33)return vec4(0.3132,-9.6638,0.4903,85.0000); if(i==34)return vec4(0.3159,-14.3748,0.4853,85.0000); return vec4(0.3182,-18.6107,0.4799,85.0000);
+        }else{
+          if(i==36)return vec4(0.3205,-22.8878,0.4735,85.0000); if(i==37)return vec4(0.3232,-27.7839,0.4648,85.0000); if(i==38)return vec4(0.3255,-31.5107,0.4567,85.0000); return vec4(0.3282,-35.4719,0.4463,85.0000);
+        }
+      }else{
+        if(i<=43){
+          if(i==40)return vec4(0.3314,-39.3787,0.4336,85.0000); if(i==41)return vec4(0.3355,-43.3697,0.4165,85.0000); if(i==42)return vec4(0.3395,-46.3815,0.3991,85.0000); return vec4(0.3450,-49.2053,0.3759,85.0000);
+        }else{
+          if(i==44)return vec4(0.3509,-51.1240,0.3516,85.0000); if(i==45)return vec4(0.3577,-52.3101,0.3249,85.0000); if(i==46)return vec4(0.3655,-52.7642,0.2969,85.0000); return vec4(0.3736,-52.5815,0.2701,85.0000);
+        }
+      }
+    }else{
+      if(i<=55){
+        if(i<=51){
+          if(i==48)return vec4(0.3832,-51.8356,0.2423,85.0000); if(i==49)return vec4(0.3936,-50.6305,0.2161,85.0000); if(i==50)return vec4(0.4055,-49.0029,0.1910,85.0000); return vec4(0.4195,-46.8936,0.1666,85.0000);
+        }else{
+          if(i==52)return vec4(0.4359,-44.3857,0.1445,85.0000); if(i==53)return vec4(0.4559,-41.3903,0.1249,85.0000); if(i==54)return vec4(0.4805,-37.9505,0.1093,85.0000); return vec4(0.5114,-34.0869,0.0995,85.0000);
+        }
+      }else{
+        if(i<=59){
+          if(i==56)return vec4(0.5495,-30.0741,0.0979,85.0000); if(i==57)return vec4(0.5945,-26.4482,0.1056,85.0000); if(i==58)return vec4(0.6495,-24.0390,0.1209,85.0000); return vec4(0.7145,-25.7578,0.1325,85.0000);
+        }else{
+          if(i==60)return vec4(0.7673,-29.2407,0.1280,85.0000); if(i==61)return vec4(0.8382,-30.4556,0.1157,85.0000); if(i==62)return vec4(0.9177,-28.6621,0.1120,85.0000); return vec4(1.0000,-27.3631,0.1169,85.0000);
+        }
+      }
+    }
+  }
+}
+
+// N = 40
+vec4 getRamp(int i){
+  if(i<=19){
+    if(i<=9){
+      if(i<=4){
+        if(i<=2){
+          if(i==0)return vec4(0.0000,-36.7547,0.0702,60.0000); if(i==1)return vec4(0.0346,-36.4878,0.0705,60.9000); return vec4(0.0577,-36.2035,0.0712,61.5000);
+        }else{
+          if(i==3)return vec4(0.0808,-35.9403,0.0721,62.1000); return vec4(0.1058,-35.6915,0.0732,62.7500);
+        }
+      }else{
+        if(i<=7){
+          if(i==5)return vec4(0.1327,-35.4473,0.0744,63.4500); if(i==6)return vec4(0.1596,-35.2086,0.0755,64.1500); return vec4(0.1856,-34.9761,0.0766,64.8250);
+        }else{
+          if(i==8)return vec4(0.2125,-34.7326,0.0778,65.5250); return vec4(0.2394,-34.4883,0.0790,66.2250);
+        }
+      }
+    }else{
+      if(i<=14){
+        if(i<=12){
+          if(i==10)return vec4(0.2654,-34.2531,0.0801,66.9000); if(i==11)return vec4(0.2913,-34.0186,0.0813,67.5750); return vec4(0.3183,-33.7760,0.0825,68.2750);
+        }else{
+          if(i==13)return vec4(0.3442,-33.5424,0.0837,68.9500); return vec4(0.3702,-33.3091,0.0849,69.6250);
+        }
+      }else{
+        if(i<=17){
+          if(i==15)return vec4(0.3962,-33.0760,0.0861,70.3000); if(i==16)return vec4(0.4221,-32.8431,0.0873,70.9750); return vec4(0.4481,-32.6105,0.0885,71.6500);
+        }else{
+          if(i==18)return vec4(0.4740,-32.3780,0.0898,72.3250); return vec4(0.5000,-32.1457,0.0911,73.0000);
+        }
+      }
+    }
+  }else{
+    if(i<=29){
+      if(i<=24){
+        if(i<=22){
+          if(i==20)return vec4(0.5260,-31.9136,0.0924,73.6750); if(i==21)return vec4(0.5510,-31.6901,0.0936,74.3250); return vec4(0.5760,-31.4667,0.0949,74.9750);
+        }else{
+          if(i==23)return vec4(0.6019,-31.2348,0.0962,75.6500); return vec4(0.6269,-31.0115,0.0975,76.3000);
+        }
+      }else{
+        if(i<=27){
+          if(i==25)return vec4(0.6519,-30.7882,0.0988,76.9500); if(i==26)return vec4(0.6769,-30.5649,0.1002,77.6000); return vec4(0.7019,-30.3415,0.1015,78.2500);
+        }else{
+          if(i==28)return vec4(0.7269,-30.1180,0.1029,78.9000); return vec4(0.7510,-29.9029,0.1042,79.5250);
+        }
+      }
+    }else{
+      if(i<=34){
+        if(i<=32){
+          if(i==30)return vec4(0.7760,-29.6791,0.1056,80.1750); if(i==31)return vec4(0.8000,-29.4638,0.1069,80.8000); return vec4(0.8250,-29.2396,0.1084,81.4500);
+        }else{
+          if(i==33)return vec4(0.8490,-29.0237,0.1098,82.0750); return vec4(0.8731,-28.8076,0.1112,82.7000);
+        }
+      }else{
+        if(i<=37){
+          if(i==35)return vec4(0.8971,-28.5912,0.1126,83.3250); if(i==36)return vec4(0.9202,-28.3831,0.1140,83.9250); return vec4(0.9442,-28.1659,0.1154,84.5500);
+        }else{
+          if(i==38)return vec4(0.9683,-27.9637,0.1169,85.0000); return vec4(1.0000,-28.0976,0.1181,85.0000);
+        }
+      }
+    }
+  }
 }
 
 vec2 mlRhs(vec2 y, float I) {
@@ -79,26 +208,12 @@ vec2 mlRhs(vec2 y, float I) {
     return vec2(dV, dn);
 }
 
-vec2 rk4Step(vec2 y, float t, float dt, float isRamp) {
-    float I0 = t < 20.0 ? 60.0 : (isRamp > 0.5 ? 60.0 + 25.0 * clamp((t - 20.0) / 500.0, 0.0, 1.0) : 85.0);
-    float tm = t + 0.5 * dt;
-    float Im = tm < 20.0 ? 60.0 : (isRamp > 0.5 ? 60.0 + 25.0 * clamp((tm - 20.0) / 500.0, 0.0, 1.0) : 85.0);
-    float t1 = t + dt;
-    float I1 = t1 < 20.0 ? 60.0 : (isRamp > 0.5 ? 60.0 + 25.0 * clamp((t1 - 20.0) / 500.0, 0.0, 1.0) : 85.0);
-    vec2 k1 = mlRhs(y, I0);
-    vec2 k2 = mlRhs(y + 0.5 * dt * k1, Im);
-    vec2 k3 = mlRhs(y + 0.5 * dt * k2, Im);
-    vec2 k4 = mlRhs(y + dt * k3, I1);
-    return y + (dt / 6.0) * (k1 + 2.0 * k2 + 2.0 * k3 + k4);
+vec2 toVN(float V, float n, vec2 o, vec2 sz) {
+    return vec2(o.x + ((V + 58.0) / 104.0) * sz.x, o.y + ((n + 0.02) / 0.62) * sz.y);
 }
 
-vec2 toP(float t, float V, vec2 o, vec2 sz) {
-    return vec2(o.x + (t / 520.0) * sz.x, o.y + ((V + 58.0) / 102.0) * sz.y);
-}
-
-float dashH(vec2 p, float x0, float x1, float y) {
-    float d = segDist(p, vec2(x0, y), vec2(x1, y));
-    return smoothstep(0.0045, 0.0018, d) * step(fract((p.x - x0) / 0.03), 0.5);
+vec2 toTV(float s, float V, vec2 o, vec2 sz) {
+    return vec2(o.x + s * sz.x, o.y + ((V + 58.0) / 104.0) * sz.y);
 }
 
 void mainImage(out vec4 fragColor, in vec2 fragCoord) {
@@ -109,85 +224,161 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord) {
     vec3 col = vec3(0.0);
     float alpha = 0.0;
 
-    vec3 axisC = vec3(0.49, 0.53, 0.58);
+    vec3 axisC = vec3(0.47, 0.51, 0.56);
     vec3 stepC = vec3(0.11, 0.58, 0.55);
-    vec3 rampC = vec3(0.84, 0.44, 0.16);
-    vec3 currC = vec3(0.45, 0.50, 0.85);
+    vec3 rampC = vec3(0.86, 0.46, 0.14);
 
-    // Cycle time in [0, 520] ms over 5.2 s
-    float tCur = mod(iTime * 100.0, 520.0);
+    float sCur = mod(iTime / 5.5, 1.0);
+    float I_ramp = 60.0 + 25.0 * clamp(sCur * 520.0 / 500.0, 0.0, 1.0);
 
-    vec2 oL = vec2(-0.78, -0.32);
-    vec2 oR = vec2( 0.08, -0.32);
-    vec2 sz = vec2( 0.70,  0.64);
+    vec2 oL = vec2(-0.79, -0.35);
+    vec2 oR = vec2( 0.07, -0.35);
+    vec2 sz = vec2( 0.72,  0.70);
 
-    // Axes & V=0 dashed line for both panels
+    // ---- LEFT PANEL: Live (V, n) phase plane with moving V-nullcline ----
+    if (p.x >= oL.x && p.x <= oL.x + sz.x && p.y >= oL.y && p.y <= oL.y + sz.y) {
+        vec2 loc = (p - oL) / sz;
+        float V = -58.0 + loc.x * 104.0;
+        float n = -0.02 + loc.y * 0.62;
+        vec2 vNow = mlRhs(vec2(V, n), I_ramp);
+        // Scale to visual screen coordinates so flow arrows reflect phase-plane geometry
+        vec2 vSc = vec2(vNow.x / 104.0, vNow.y / 0.62);
+        float sp = length(vSc);
+        vec2 dir = vSc / max(sp, 1e-6);
+        float flowWave = 0.5 + 0.5 * sin(dot(loc, dir) * 58.0 - iTime * 2.2);
+        float flowFade = smoothstep(0.002, 0.025, sp);
+        overBlend(col, alpha, axisC, 0.075 * smoothstep(0.55, 1.0, flowWave) * flowFade);
+
+        // Gradient-normalized n-nullcline: n = n_inf(V)
+        float nInf = 0.5 * (1.0 + th((V - 2.0) / 30.0));
+        float dnInf_dV = 0.5 / (30.0 * ch((V - 2.0) / 30.0) * ch((V - 2.0) / 30.0));
+        float fN = (n - nInf) / 0.62;
+        vec2 gN = vec2(-dnInf_dV * (104.0 / 0.62), 1.0);
+        float distN = abs(fN) / length(gN);
+        overBlend(col, alpha, axisC, 0.50 * smoothstep(0.0075, 0.0022, distN));
+
+        // Gradient-normalized moving V-nullcline at I_ramp(sCur) (amber) & fixed I=85 (dashed teal)
+        float epsV = 0.35, epsN = 0.004;
+        float vR0 = mlRhs(vec2(V, n), I_ramp).x;
+        vec2 gVR = vec2(
+            (mlRhs(vec2(V + epsV, n), I_ramp).x - vR0) / epsV * 104.0,
+            (mlRhs(vec2(V, n + epsN), I_ramp).x - vR0) / epsN * 0.62
+        );
+        float distVR = abs(vR0) / max(length(gVR), 1e-4);
+        overBlend(col, alpha, rampC, 0.58 * smoothstep(0.0085, 0.0025, distVR));
+
+        float v85 = mlRhs(vec2(V, n), 85.0).x;
+        float distV85 = abs(v85) / max(length(gVR), 1e-4);
+        float dash85 = step(0.45, fract((loc.x + loc.y) * 20.0));
+        overBlend(col, alpha, stepC, 0.34 * dash85 * smoothstep(0.0075, 0.0022, distV85));
+    }
+
+    // Step trajectory (N=64) & Ramp trajectory (N=40), gated per panel!
+    bool inL = (p.x >= oL.x - 0.025 && p.x <= oL.x + sz.x + 0.025 && p.y >= oL.y - 0.025 && p.y <= oL.y + sz.y + 0.025);
+    bool inR = (p.x >= oR.x - 0.025 && p.x <= oR.x + sz.x + 0.025 && p.y >= oR.y - 0.025 && p.y <= oR.y + sz.y + 0.025);
+    int loS = 0, hiS = 63;
+    for (int st = 0; st < 7; st++) { int m = (loS + hiS) / 2; if (getStep(m).x <= sCur) loS = m; else hiS = m; }
+    vec4 sA = getStep(loS), sB = getStep(loS < 63 ? loS + 1 : 63);
+    vec4 curS = mix(sA, sB, clamp((sCur - sA.x) / max(sB.x - sA.x, 1e-5), 0.0, 1.0));
+    int loR = 0, hiR = 39;
+    for (int st = 0; st < 6; st++) { int m = (loR + hiR) / 2; if (getRamp(m).x <= sCur) loR = m; else hiR = m; }
+    vec4 rA = getRamp(loR), rB = getRamp(loR < 39 ? loR + 1 : 39);
+    vec4 curR = mix(rA, rB, clamp((sCur - rA.x) / max(rB.x - rA.x, 1e-5), 0.0, 1.0));
+
+    float dSL_f = 10.0, dSL_a = 10.0, dSR_f = 10.0, dSR_a = 10.0;
+    float dRL_f = 10.0, dRL_a = 10.0, dRR_f = 10.0, dRR_a = 10.0;
+    if (inL || inR) {
+        vec4 prevS = getStep(0);
+        for (int i = 1; i < 64; i++) {
+            vec4 nxt = getStep(i);
+            if (inL) {
+                vec2 aL = toVN(prevS.y, prevS.z, oL, sz), bL = toVN(nxt.y, nxt.z, oL, sz);
+                dSL_f = min(dSL_f, segDist(p, aL, bL));
+                if (prevS.x <= sCur) {
+                    float f = clamp((sCur - prevS.x) / max(nxt.x - prevS.x, 1e-5), 0.0, 1.0);
+                    vec4 mid = mix(prevS, nxt, f);
+                    dSL_a = min(dSL_a, segDist(p, aL, toVN(mid.y, mid.z, oL, sz)));
+                }
+            } else {
+                vec2 aR = toTV(prevS.x, prevS.y, oR, sz), bR = toTV(nxt.x, nxt.y, oR, sz);
+                dSR_f = min(dSR_f, segDist(p, aR, bR));
+                if (prevS.x <= sCur) {
+                    float f = clamp((sCur - prevS.x) / max(nxt.x - prevS.x, 1e-5), 0.0, 1.0);
+                    vec4 mid = mix(prevS, nxt, f);
+                    dSR_a = min(dSR_a, segDist(p, aR, toTV(mid.x, mid.y, oR, sz)));
+                }
+            }
+            prevS = nxt;
+        }
+        vec4 prevR = getRamp(0);
+        for (int i = 1; i < 40; i++) {
+            vec4 nxt = getRamp(i);
+            if (inL) {
+                vec2 aL = toVN(prevR.y, prevR.z, oL, sz), bL = toVN(nxt.y, nxt.z, oL, sz);
+                dRL_f = min(dRL_f, segDist(p, aL, bL));
+                if (prevR.x <= sCur) {
+                    float f = clamp((sCur - prevR.x) / max(nxt.x - prevR.x, 1e-5), 0.0, 1.0);
+                    vec4 mid = mix(prevR, nxt, f);
+                    dRL_a = min(dRL_a, segDist(p, aL, toVN(mid.y, mid.z, oL, sz)));
+                }
+            } else {
+                vec2 aR = toTV(prevR.x, prevR.y, oR, sz), bR = toTV(nxt.x, nxt.y, oR, sz);
+                dRR_f = min(dRR_f, segDist(p, aR, bR));
+                if (prevR.x <= sCur) {
+                    float f = clamp((sCur - prevR.x) / max(nxt.x - prevR.x, 1e-5), 0.0, 1.0);
+                    vec4 mid = mix(prevR, nxt, f);
+                    dRR_a = min(dRR_a, segDist(p, aR, toTV(mid.x, mid.y, oR, sz)));
+                }
+            }
+            prevR = nxt;
+        }
+    }
+
+    // Right panel: V=0 dashed line & protocol inset strip
+    float yV0 = oR.y + (58.0 / 104.0) * sz.y;
+    overBlend(col, alpha, axisC, 0.35 * smoothstep(0.004, 0.0016, segDist(p, vec2(oR.x, yV0), vec2(oR.x + sz.x, yV0))) * step(fract((p.x - oR.x) / 0.032), 0.5));
+    float iy0 = oR.y + 0.035, iy1 = oR.y + 0.115;
+    float xStep = oR.x + (20.0 / 220.0) * sz.x;
+    float dIS = min(segDist(p, vec2(oR.x, iy0), vec2(xStep, iy0)),
+                min(segDist(p, vec2(xStep, iy0), vec2(xStep, iy1)),
+                    segDist(p, vec2(xStep, iy1), vec2(oR.x + sz.x, iy1))));
+    float xRampEnd = oR.x + (500.0 / 520.0) * sz.x;
+    float dIR = min(segDist(p, vec2(oR.x, iy0), vec2(xRampEnd, iy1)),
+                    segDist(p, vec2(xRampEnd, iy1), vec2(oR.x + sz.x, iy1)));
+    overBlend(col, alpha, stepC, 0.36 * smoothstep(0.0042, 0.0016, dIS));
+    overBlend(col, alpha, rampC, 0.36 * smoothstep(0.0042, 0.0016, dIR));
+
+    // Full ghost + active traces
+    overBlend(col, alpha, stepC, 0.24 * smoothstep(0.005, 0.0018, min(dSL_f, dSR_f)));
+    overBlend(col, alpha, rampC, 0.24 * smoothstep(0.005, 0.0018, min(dRL_f, dRR_f)));
+    overBlend(col, alpha, stepC, 0.96 * smoothstep(0.0072, 0.0024, min(dSL_a, dSR_a)));
+    overBlend(col, alpha, rampC, 0.96 * smoothstep(0.0072, 0.0024, min(dRL_a, dRR_a)));
+
+    // Scanline cursor on right panel
+    float curX = oR.x + sCur * sz.x;
+    if (p.y >= oR.y && p.y <= oR.y + sz.y) {
+        overBlend(col, alpha, axisC, 0.30 * smoothstep(0.0038, 0.0014, abs(p.x - curX)));
+    }
+
+    // Live moving beads
+    vec2 hSL = toVN(curS.y, curS.z, oL, sz), hRL = toVN(curR.y, curR.z, oL, sz);
+    vec2 hSR = toTV(curS.x, curS.y, oR, sz), hRR = toTV(curR.x, curR.y, oR, sz);
+    overBlend(col, alpha, stepC, 0.30 * exp(-dot(p - hSL, p - hSL) * 900.0));
+    overBlend(col, alpha, rampC, 0.30 * exp(-dot(p - hRL, p - hRL) * 900.0));
+    overBlend(col, alpha, stepC, 0.98 * smoothstep(0.018, 0.011, min(length(p - hSL), length(p - hSR))));
+    overBlend(col, alpha, rampC, 0.98 * smoothstep(0.018, 0.011, min(length(p - hRL), length(p - hRR))));
+
+    // Axes
     for (int k = 0; k < 2; k++) {
         vec2 o = (k == 0) ? oL : oR;
         overBlend(col, alpha, axisC, 0.88 * smoothstep(0.005, 0.0018, segDist(p, o, o + vec2(sz.x, 0.0))));
         overBlend(col, alpha, axisC, 0.88 * smoothstep(0.005, 0.0018, segDist(p, o, o + vec2(0.0, sz.y))));
-        float y0 = o.y + (58.0 / 102.0) * sz.y;
-        overBlend(col, alpha, axisC, 0.35 * dashH(p, o.x, o.x + sz.x, y0));
-        // t = 20 ms marker
-        float x20 = o.x + (20.0 / 520.0) * sz.x;
-        overBlend(col, alpha, currC, 0.32 * smoothstep(0.004, 0.0015, segDist(p, vec2(x20, o.y), vec2(x20, o.y + sz.y))));
-        // Subtle I(t) protocol bar along bottom strip
-        float iY0 = o.y + 0.03;
-        float iY1 = o.y + 0.11;
-        vec2 ip0 = vec2(o.x, iY0);
-        vec2 ip1 = vec2(x20, iY0);
-        vec2 ip2 = (k == 0) ? vec2(x20, iY1) : vec2(o.x + sz.x, iY1);
-        vec2 ip3 = vec2(o.x + sz.x, iY1);
-        float dI = min(segDist(p, ip0, ip1), min(segDist(p, ip1, ip2), segDist(p, ip2, ip3)));
-        overBlend(col, alpha, currC, 0.45 * smoothstep(0.0045, 0.0018, dI));
     }
-
-    // Live RK4 integration for both step (left) and ramp (right)
-    vec2 yS = vec2(-36.754742, 0.070198);
-    vec2 yR = vec2(-36.754742, 0.070198);
-    vec2 curS = yS, curR = yR;
-    float dt = 520.0 / 260.0;
-    float dSFull = 10.0, dS = 10.0, dRFull = 10.0, dR = 10.0;
-
-    for (int i = 0; i < 260; i++) {
-        float ti = float(i) * dt;
-        float tn = ti + dt;
-        vec2 ySn = rk4Step(yS, ti, dt, 0.0);
-        vec2 yRn = rk4Step(yR, ti, dt, 1.0);
-        vec2 s0 = toP(ti, yS.x, oL, sz), s1 = toP(tn, ySn.x, oL, sz);
-        vec2 r0 = toP(ti, yR.x, oR, sz), r1 = toP(tn, yRn.x, oR, sz);
-        dSFull = min(dSFull, segDist(p, s0, s1));
-        dRFull = min(dRFull, segDist(p, r0, r1));
-        if (tn <= tCur) {
-            dS = min(dS, segDist(p, s0, s1));
-            dR = min(dR, segDist(p, r0, r1));
-            curS = ySn;
-            curR = yRn;
-        }
-        yS = ySn;
-        yR = yRn;
-    }
-
-    // Ghost full traces + active drawn traces
-    overBlend(col, alpha, stepC, 0.24 * smoothstep(0.0055, 0.0020, dSFull));
-    overBlend(col, alpha, rampC, 0.24 * smoothstep(0.0055, 0.0020, dRFull));
-    overBlend(col, alpha, stepC, 0.96 * smoothstep(0.0075, 0.0026, dS));
-    overBlend(col, alpha, rampC, 0.96 * smoothstep(0.0075, 0.0026, dR));
-
-    // Moving time cursor & dots
-    vec2 hS = toP(tCur, curS.x, oL, sz);
-    vec2 hR = toP(tCur, curR.x, oR, sz);
-    overBlend(col, alpha, axisC, 0.30 * smoothstep(0.0038, 0.0014, abs(p.x - hS.x)) * step(oL.y, p.y) * step(p.y, oL.y + sz.y));
-    overBlend(col, alpha, axisC, 0.30 * smoothstep(0.0038, 0.0014, abs(p.x - hR.x)) * step(oR.y, p.y) * step(p.y, oR.y + sz.y));
-    overBlend(col, alpha, stepC, 0.28 * exp(-dot(p - hS, p - hS) * 900.0));
-    overBlend(col, alpha, rampC, 0.28 * exp(-dot(p - hR, p - hR) * 900.0));
-    overBlend(col, alpha, stepC, 0.98 * smoothstep(0.019, 0.012, length(p - hS)));
-    overBlend(col, alpha, rampC, 0.98 * smoothstep(0.019, 0.012, length(p - hR)));
 
     fragColor = vec4(col, alpha);
 }
 >>>
-\figcaption{Hover to animate live Morris–Lecar dynamics (#{\phi=0.04}) from #{t=0} to #{520} ms: left, instantaneous step #{I_{\mathrm{app}}:60\to 85} at #{t=20} ms fires a spike (#{V\approx +33} mV) before ringing down; right, the #{500} ms linear ramp peaks near #{-28} mV without spiking. Faint lower curves show #{I_{\mathrm{app}}(t)}; dashed lines mark #{V=0}.}
+\figcaption{Hover to play from #{t=0} (unhover to pause). Left: live Morris–Lecar #{(V,n)} phase plane (#{\phi=0.04}) with vector-field streamlines, #{n}-nullcline (gray), moving ramp #{V}-nullcline (amber), and dashed target #{I=85} #{V}-nullcline (teal); the stepped state (teal) launches into a spike while the #{500} ms ramp (amber) tracks the drifting resting focus. Right: synchronized #{V(t)} traces over normalized protocol progress (step #{0\text{–}220} ms, ramp #{0\text{–}520} ms) with #{I_{\mathrm{app}}(t)} inset and dashed #{V=0}.}
 }
 }
 

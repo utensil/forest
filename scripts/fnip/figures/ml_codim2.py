@@ -234,7 +234,7 @@ def emit_codim2():
 
     lines = [
         r"\begin{tikzpicture}[line cap=round,font=\footnotesize]",
-        r"  \useasboundingbox (-0.85,-0.65) rectangle (9.85,3.25);",
+        r"  \useasboundingbox (-0.85,-0.65) rectangle (9.85,3.45);",
         r"\begin{scope}",
         r"  \draw[->] (0,0) -- (3.95,0) node[right] {$I_{\mathrm{app}}$};",
         r"  \draw[->] (0,0) -- (0,2.75) node[above] {$\phi$};",
@@ -282,7 +282,7 @@ def emit_stepramp():
     def vy(v): return (v + 58.0) / 100.0 * 2.1
     lines = [
         r"\begin{tikzpicture}[line cap=round,font=\footnotesize]",
-        r"  \useasboundingbox (-0.85,-0.60) rectangle (8.30,2.55);",
+        r"  \useasboundingbox (-0.85,-0.60) rectangle (8.30,2.80);",
         r"\begin{scope}",
         r"  \draw[->] (0,0) -- (3.35,0) node[right] {$t$};",
         r"  \draw[->] (0,0) -- (0,2.25) node[above] {$V$};",

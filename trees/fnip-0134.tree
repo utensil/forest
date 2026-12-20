@@ -219,13 +219,18 @@ the cross-section.}
 
 \webonly{
 \figure{
-\shadertoy{iTime-4.6}\verb>>>|
-// Animated cobweb on the chaotic spiking Poincare return map (FNIP fnip-0134)
-// Exact sampled down-crossings of V = 0 at k_Ca = 1.228 from ml_burst.py.
+\shadertoy{iTime-5.8}\verb>>>|
+// Chaotic Poincare return map cobweb + twin-orbit sensitive dependence (FNIP fnip-0134)
+// Exact V = 0 downward-crossing calcium samples at k_Ca = 1.228 from ml_burst.py.
+// Left: folded return map P(c) with expanding region |P'(c)| > 1 shaded amber + cobweb.
+// Right: twin orbits starting delta c_0 = 8e-4 apart diverging across the steep fold.
+
+float th(float x) { x = clamp(x, -15.0, 15.0); float e = exp(2.0 * x); return (e - 1.0) / (e + 1.0); }
+float ch(float x) { x = clamp(x, -15.0, 15.0); float e = exp(x); return 0.5 * (e + 1.0 / e); }
 
 float segDist(vec2 p, vec2 a, vec2 b) {
     vec2 pa = p - a, ba = b - a;
-    float h = clamp(dot(pa, ba) / max(dot(ba, ba), 1e-6), 0.0, 1.0);
+    float h = clamp(dot(pa, ba) / max(dot(ba, ba), 1e-8), 0.0, 1.0);
     return length(pa - ba * h);
 }
 
@@ -235,62 +240,102 @@ void overBlend(inout vec3 col, inout float alpha, vec3 c, float a) {
     alpha = a + alpha * (1.0 - a);
 }
 
-vec2 toP(vec2 c, vec2 o, float s) {
+// N = 18
+vec2 getTwin(int i){
+  if(i<=8){
+    if(i<=4){
+      if(i<=2){
+        if(i==0)return vec2(1.7297,1.7305); if(i==1)return vec2(1.5996,1.5786); return vec2(1.7229,1.7161);
+      }else{
+        if(i==3)return vec2(1.6439,1.6754); return vec2(1.7306,1.7259);
+      }
+    }else{
+      if(i==5)return vec2(1.4868,1.6191); if(i==6)return vec2(1.6739,1.7278); if(i==7)return vec2(1.7267,1.5973); return vec2(1.6124,1.7223);
+    }
+  }else{
+    if(i<=13){
+      if(i<=11){
+        if(i==9)return vec2(1.7262,1.6482); if(i==10)return vec2(1.6163,1.7307); return vec2(1.7271,1.4818);
+      }else{
+        if(i==12)return vec2(1.6057,1.6711); return vec2(1.7245,1.7274);
+      }
+    }else{
+      if(i==14)return vec2(1.6322,1.6004); if(i==15)return vec2(1.7297,1.7231); if(i==16)return vec2(1.5465,1.6426); return vec2(1.7034,1.7305);
+    }
+  }
+}
+
+// N = 40
+vec2 getScat(int i){
+  if(i<=19){
+    if(i<=9){
+      if(i<=4){
+        if(i<=2){
+          if(i==0)return vec2(1.4810,1.6705); if(i==1)return vec2(1.4836,1.6721); return vec2(1.5232,1.6925);
+        }else{
+          if(i==3)return vec2(1.5597,1.7089); return vec2(1.5823,1.7173);
+        }
+      }else{
+        if(i<=7){
+          if(i==5)return vec2(1.5922,1.7207); if(i==6)return vec2(1.5990,1.7229); return vec2(1.6070,1.7247);
+        }else{
+          if(i==8)return vec2(1.6163,1.7272); return vec2(1.6235,1.7283);
+        }
+      }
+    }else{
+      if(i<=14){
+        if(i<=12){
+          if(i==10)return vec2(1.6366,1.7303); if(i==11)return vec2(1.6462,1.7305); return vec2(1.6646,1.7291);
+        }else{
+          if(i==13)return vec2(1.6689,1.7280); return vec2(1.6705,1.7275);
+        }
+      }else{
+        if(i<=17){
+          if(i==15)return vec2(1.6726,1.7268); if(i==16)return vec2(1.6761,1.7254); return vec2(1.6884,1.7188);
+        }else{
+          if(i==18)return vec2(1.6925,1.7157); return vec2(1.6972,1.7110);
+        }
+      }
+    }
+  }else{
+    if(i<=29){
+      if(i<=24){
+        if(i<=22){
+          if(i==20)return vec2(1.7027,1.7039); if(i==21)return vec2(1.7032,1.7033); return vec2(1.7036,1.7027);
+        }else{
+          if(i==23)return vec2(1.7070,1.6972); return vec2(1.7111,1.6884);
+        }
+      }else{
+        if(i<=27){
+          if(i==25)return vec2(1.7157,1.6764); if(i==26)return vec2(1.7173,1.6704); return vec2(1.7184,1.6672);
+        }else{
+          if(i==28)return vec2(1.7222,1.6474); return vec2(1.7229,1.6449);
+        }
+      }
+    }else{
+      if(i<=34){
+        if(i<=32){
+          if(i==30)return vec2(1.7247,1.6293); if(i==31)return vec2(1.7256,1.6233); return vec2(1.7267,1.6095);
+        }else{
+          if(i==33)return vec2(1.7273,1.5990); return vec2(1.7276,1.5980);
+        }
+      }else{
+        if(i<=37){
+          if(i==35)return vec2(1.7282,1.5833); if(i==36)return vec2(1.7291,1.5709); return vec2(1.7297,1.5406);
+        }else{
+          if(i==38)return vec2(1.7305,1.4845); return vec2(1.7307,1.4836);
+        }
+      }
+    }
+  }
+}
+
+vec2 toMap(vec2 c, vec2 o, float s) {
     return o + (c - 1.46) / (1.75 - 1.46) * s;
 }
 
-float dashDiag(vec2 p, vec2 a, vec2 b) {
-    float len = length(b - a);
-    vec2 dir = (b - a) / len;
-    float proj = dot(p - a, dir);
-    return smoothstep(0.0045, 0.0018, segDist(p, a, b)) * step(fract(proj / 0.036), 0.52);
-}
-
-vec2 getPair(int idx) {
-    if (idx == 0)  return vec2(1.7235, 1.6396);
-    if (idx == 1)  return vec2(1.6396, 1.7305);
-    if (idx == 2)  return vec2(1.7305, 1.5079);
-    if (idx == 3)  return vec2(1.5079, 1.6848);
-    if (idx == 4)  return vec2(1.6848, 1.7214);
-    if (idx == 5)  return vec2(1.7214, 1.6533);
-    if (idx == 6)  return vec2(1.6533, 1.7306);
-    if (idx == 7)  return vec2(1.7306, 1.5033);
-    if (idx == 8)  return vec2(1.5033, 1.6825);
-    if (idx == 9)  return vec2(1.6825, 1.7227);
-    if (idx == 10) return vec2(1.7227, 1.6457);
-    if (idx == 11) return vec2(1.6457, 1.7306);
-    if (idx == 12) return vec2(1.7306, 1.4823);
-    if (idx == 13) return vec2(1.4823, 1.6716);
-    if (idx == 14) return vec2(1.6716, 1.7274);
-    return vec2(1.7274, 1.6020);
-}
-
-vec2 getScat(int i) {
-    if (i == 0)  return vec2(1.4823,1.6716); if (i == 1)  return vec2(1.4972,1.6794);
-    if (i == 2)  return vec2(1.5079,1.6848); if (i == 3)  return vec2(1.5220,1.6919);
-    if (i == 4)  return vec2(1.5306,1.6959); if (i == 5)  return vec2(1.5339,1.6977);
-    if (i == 6)  return vec2(1.5588,1.7085); if (i == 7)  return vec2(1.5911,1.7203);
-    if (i == 8)  return vec2(1.6040,1.7242); if (i == 9)  return vec2(1.6211,1.7280);
-    if (i == 10) return vec2(1.6353,1.7302); if (i == 11) return vec2(1.6384,1.7303);
-    if (i == 12) return vec2(1.6430,1.7307); if (i == 13) return vec2(1.6523,1.7306);
-    if (i == 14) return vec2(1.6568,1.7302); if (i == 15) return vec2(1.6589,1.7300);
-    if (i == 16) return vec2(1.6712,1.7273); if (i == 17) return vec2(1.6748,1.7261);
-    if (i == 18) return vec2(1.6779,1.7248); if (i == 19) return vec2(1.6819,1.7232);
-    if (i == 20) return vec2(1.6848,1.7214); if (i == 21) return vec2(1.6858,1.7206);
-    if (i == 22) return vec2(1.6879,1.7194); if (i == 23) return vec2(1.6925,1.7157);
-    if (i == 24) return vec2(1.6947,1.7136); if (i == 25) return vec2(1.6960,1.7123);
-    if (i == 26) return vec2(1.6987,1.7096); if (i == 27) return vec2(1.7087,1.6937);
-    if (i == 28) return vec2(1.7118,1.6876); if (i == 29) return vec2(1.7129,1.6843);
-    if (i == 30) return vec2(1.7146,1.6795); if (i == 31) return vec2(1.7171,1.6717);
-    if (i == 32) return vec2(1.7196,1.6622); if (i == 33) return vec2(1.7206,1.6568);
-    if (i == 34) return vec2(1.7214,1.6531); if (i == 35) return vec2(1.7228,1.6453);
-    if (i == 36) return vec2(1.7237,1.6390); if (i == 37) return vec2(1.7242,1.6357);
-    if (i == 38) return vec2(1.7255,1.6240); if (i == 39) return vec2(1.7271,1.6040);
-    if (i == 40) return vec2(1.7274,1.6024); if (i == 41) return vec2(1.7294,1.5599);
-    if (i == 42) return vec2(1.7300,1.5363); if (i == 43) return vec2(1.7301,1.5339);
-    if (i == 44) return vec2(1.7302,1.5240); if (i == 45) return vec2(1.7304,1.5106);
-    if (i == 46) return vec2(1.7306,1.4972);
-    return vec2(1.7307,1.4908);
+vec2 toTS(float k, float c, vec2 o, vec2 sz) {
+    return vec2(o.x + (k / 17.0) * sz.x, o.y + ((c - 1.46) / (1.75 - 1.46)) * sz.y);
 }
 
 void mainImage(out vec4 fragColor, in vec2 fragCoord) {
@@ -301,80 +346,115 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord) {
     vec3 col = vec3(0.0);
     float alpha = 0.0;
 
-    vec3 axisC = vec3(0.49, 0.53, 0.58);
-    vec3 mapC  = vec3(0.19, 0.41, 0.56);
-    vec3 webC  = vec3(0.11, 0.58, 0.55);
-    vec3 fpC   = vec3(0.86, 0.46, 0.16);
+    vec3 axisC = vec3(0.47, 0.51, 0.56);
+    vec3 orbA  = vec3(0.11, 0.58, 0.55);
+    vec3 orbB  = vec3(0.77, 0.33, 0.69);
+    vec3 foldC = vec3(0.86, 0.46, 0.14);
 
-    float s = 0.74;
-    vec2 o = vec2(-0.37, -0.37);
+    vec2 oL = vec2(-0.79, -0.36); float sL = 0.72;
+    vec2 oR = vec2( 0.06, -0.36); vec2 szR = vec2(0.74, 0.72);
 
-    // Axes & identity diagonal
-    overBlend(col, alpha, axisC, 0.88 * smoothstep(0.0055, 0.0018, segDist(p, o, o + vec2(s, 0.0))));
-    overBlend(col, alpha, axisC, 0.88 * smoothstep(0.0055, 0.0018, segDist(p, o, o + vec2(0.0, s))));
-    overBlend(col, alpha, axisC, 0.50 * dashDiag(p, o, o + vec2(s, s)));
-
-    // Subtle ticks at 1.50, 1.60, 1.70
-    for (int t = 0; t < 3; t++) {
-        float tv = 1.50 + float(t) * 0.10;
-        vec2 tx = toP(vec2(tv, 1.46), o, s);
-        vec2 ty = toP(vec2(1.46, tv), o, s);
-        overBlend(col, alpha, axisC, 0.75 * smoothstep(0.0045, 0.0015, segDist(p, tx, tx - vec2(0.0, 0.02))));
-        overBlend(col, alpha, axisC, 0.75 * smoothstep(0.0045, 0.0015, segDist(p, ty, ty - vec2(0.02, 0.0))));
+    // Subtle stretching-region background on left panel:
+    // gentle shoulder c < 1.69 (cool teal, |P'|<1) vs. steep expanding fold c >= 1.69 (warm amber, |P'|>1)
+    if (p.x >= oL.x && p.x <= oL.x + sL && p.y >= oL.y && p.y <= oL.y + sL) {
+        float cX = 1.46 + (p.x - oL.x) / sL * (1.75 - 1.46);
+        float steep = smoothstep(1.685, 1.705, cX);
+        overBlend(col, alpha, mix(orbA, foldC, steep), mix(0.055, 0.135, steep));
     }
 
-    // Smoothly connect & dot the 48 sampled return-map points
+    // Identity diagonal y = x
+    vec2 d0 = oL, d1 = oL + vec2(sL);
+    float diagProj = dot(p - d0, normalize(d1 - d0));
+    overBlend(col, alpha, axisC, 0.52 * smoothstep(0.0045, 0.0018, segDist(p, d0, d1)) * step(fract(diagProj / 0.036), 0.52));
+
+    // Smooth return map curve + scatter points
     float dCurve = 10.0, dDots = 10.0;
-    vec2 prevS = toP(getScat(0), o, s);
-    dDots = min(dDots, length(p - prevS));
-    for (int i = 1; i < 48; i++) {
-        vec2 curS = toP(getScat(i), o, s);
-        dCurve = min(dCurve, segDist(p, prevS, curS));
-        dDots = min(dDots, length(p - curS));
-        prevS = curS;
+    vec2 sc0 = toMap(getScat(0), oL, sL);
+    dDots = min(dDots, length(p - sc0));
+    for (int i = 1; i < 40; i++) {
+        vec2 sc1 = toMap(getScat(i), oL, sL);
+        dCurve = min(dCurve, segDist(p, sc0, sc1));
+        dDots = min(dDots, length(p - sc1));
+        sc0 = sc1;
     }
-    overBlend(col, alpha, mapC, 0.40 * smoothstep(0.0048, 0.0018, dCurve));
-    overBlend(col, alpha, mapC, 0.85 * smoothstep(0.0115, 0.0070, dDots));
+    overBlend(col, alpha, axisC, 0.48 * smoothstep(0.005, 0.0018, dCurve));
+    overBlend(col, alpha, axisC, 0.78 * smoothstep(0.0085, 0.0045, dDots));
 
-    // Animated cobweb staircase over 16 consecutive iterates
-    float u = mod(iTime * 1.15, 16.0);
-    int curIdx = int(floor(u));
-    float frac = fract(u);
+    // Unstable fixed point c* ~ 1.7034
+    vec2 fp = toMap(vec2(1.7034, 1.7034), oL, sL);
+    overBlend(col, alpha, foldC, 0.92 * smoothstep(0.0055, 0.0018, abs(length(p - fp) - 0.017)));
 
-    for (int k = 0; k < 16; k++) {
-        // Age behind current iterate (mod 16, seamless across wrap)
-        float age = mod(float(curIdx - k + 16), 16.0);
-        if (age >= 0.0 && age <= 5.0) {
-            vec2 pr = getPair(k);
-            vec2 a = toP(vec2(pr.x, pr.x), o, s);
-            vec2 b = toP(vec2(pr.x, pr.y), o, s);
-            vec2 c = toP(vec2(pr.y, pr.y), o, s);
-            float fade = (age == 0.0) ? 1.0 : exp(-0.48 * age);
-            float vEnd = (age == 0.0) ? clamp(frac * 2.0, 0.0, 1.0) : 1.0;
-            float hEnd = (age == 0.0) ? clamp((frac - 0.5) * 2.0, 0.0, 1.0) : 1.0;
-            vec2 bv = mix(a, b, vEnd);
-            vec2 ch = mix(b, c, hEnd);
-            float w = (age == 0.0) ? 0.0068 : 0.0052;
-            overBlend(col, alpha, webC, 0.90 * fade * smoothstep(w, 0.0018, segDist(p, a, bv)));
-            if (hEnd > 0.0) {
-                overBlend(col, alpha, webC, 0.90 * fade * smoothstep(w, 0.0018, segDist(p, b, ch)));
+    // Animated cobweb (left) + synchronized twin-orbit divergence (right)
+    float stepF = mod(iTime * 2.1, 17.0);
+    float dCob = 10.0, dHeadCob = 10.0;
+    float dTA_f = 10.0, dTB_f = 10.0, dTA_a = 10.0, dTB_a = 10.0;
+    vec2 curCob = toMap(vec2(getTwin(0).x, getTwin(0).x), oL, sL);
+    vec2 curA = toTS(0.0, getTwin(0).x, oR, szR);
+    vec2 curB = toTS(0.0, getTwin(0).y, oR, szR);
+
+    for (int k = 0; k < 17; k++) {
+        vec2 t0 = getTwin(k);
+        vec2 t1 = getTwin(k + 1);
+        float fk = float(k);
+        // Right panel segments
+        vec2 a0 = toTS(fk, t0.x, oR, szR), a1 = toTS(fk + 1.0, t1.x, oR, szR);
+        vec2 b0 = toTS(fk, t0.y, oR, szR), b1 = toTS(fk + 1.0, t1.y, oR, szR);
+        dTA_f = min(dTA_f, segDist(p, a0, a1));
+        dTB_f = min(dTB_f, segDist(p, b0, b1));
+
+        // Left panel cobweb for orbit A: (c_k, c_k) -> (c_k, c_{k+1}) -> (c_{k+1}, c_{k+1})
+        vec2 m0 = toMap(vec2(t0.x, t0.x), oL, sL);
+        vec2 m1 = toMap(vec2(t0.x, t1.x), oL, sL);
+        vec2 m2 = toMap(vec2(t1.x, t1.x), oL, sL);
+
+        if (fk + 1.0 <= stepF) {
+            dCob = min(dCob, min(segDist(p, m0, m1), segDist(p, m1, m2)));
+            dTA_a = min(dTA_a, segDist(p, a0, a1));
+            dTB_a = min(dTB_a, segDist(p, b0, b1));
+            curCob = m2; curA = a1; curB = b1;
+        } else if (fk < stepF) {
+            float frac = stepF - fk;
+            if (frac < 0.5) {
+                vec2 q = mix(m0, m1, frac * 2.0);
+                dHeadCob = min(dHeadCob, segDist(p, m0, q));
+                curCob = q;
+            } else {
+                vec2 q = mix(m1, m2, (frac - 0.5) * 2.0);
+                dHeadCob = min(dHeadCob, min(segDist(p, m0, m1), segDist(p, m1, q)));
+                curCob = q;
             }
-            if (age == 0.0) {
-                vec2 head = (frac < 0.5) ? bv : ch;
-                overBlend(col, alpha, webC, 0.30 * exp(-dot(p - head, p - head) * 850.0));
-                overBlend(col, alpha, webC, 0.98 * smoothstep(0.017, 0.010, length(p - head)));
-            }
+            vec2 qA = mix(a0, a1, frac), qB = mix(b0, b1, frac);
+            dTA_a = min(dTA_a, segDist(p, a0, qA));
+            dTB_a = min(dTB_a, segDist(p, b0, qB));
+            curA = qA; curB = qB;
         }
     }
 
-    // Unstable fixed point (open circle at fp = 1.7035)
-    vec2 fp = toP(vec2(1.7035, 1.7035), o, s);
-    overBlend(col, alpha, fpC, 0.94 * smoothstep(0.0060, 0.0020, abs(length(p - fp) - 0.019)));
+    // Draw cobweb & twin orbits
+    overBlend(col, alpha, orbA,  0.76 * smoothstep(0.0052, 0.0018, dCob));
+    overBlend(col, alpha, foldC, 0.96 * smoothstep(0.0068, 0.0022, dHeadCob));
+    overBlend(col, alpha, orbA,  0.22 * smoothstep(0.0048, 0.0018, dTA_f));
+    overBlend(col, alpha, orbB,  0.22 * smoothstep(0.0048, 0.0018, dTB_f));
+    overBlend(col, alpha, orbA,  0.94 * smoothstep(0.0068, 0.0022, dTA_a));
+    overBlend(col, alpha, orbB,  0.94 * smoothstep(0.0068, 0.0022, dTB_a));
+
+    // Gap connector between twin orbits at current step
+    overBlend(col, alpha, foldC, 0.65 * smoothstep(0.0055, 0.0020, segDist(p, curA, curB)));
+
+    // Moving dots
+    overBlend(col, alpha, foldC, 0.30 * exp(-dot(p - curCob, p - curCob) * 900.0));
+    overBlend(col, alpha, foldC, 0.98 * smoothstep(0.017, 0.010, length(p - curCob)));
+    overBlend(col, alpha, orbA,  0.98 * smoothstep(0.016, 0.010, length(p - curA)));
+    overBlend(col, alpha, orbB,  0.98 * smoothstep(0.016, 0.010, length(p - curB)));
+
+    // Axes
+    overBlend(col, alpha, axisC, 0.88 * smoothstep(0.005, 0.0018, min(segDist(p, oL, oL + vec2(sL, 0.0)), segDist(p, oL, oL + vec2(0.0, sL)))));
+    overBlend(col, alpha, axisC, 0.88 * smoothstep(0.005, 0.0018, min(segDist(p, oR, oR + vec2(szR.x, 0.0)), segDist(p, oR, oR + vec2(0.0, szR.y)))));
 
     fragColor = vec4(col, alpha);
 }
 >>>
-\figcaption{Hover to step through #{16} consecutive iterates on the chaotic spiking Poincaré return map (#{k_{\mathrm{Ca}}=1.228}, #{c_{k},c_{k+1}\in[1.46,1.75]}, ticks at #{1.50,1.60,1.70}). The orange open circle marks the unstable fixed point near #{1.704}.}
+\figcaption{Hover to play from step #{0} (unhover to pause). Left: chaotic spiking Poincaré return map #{c_{k+1}=P(c_{k})} at #{k_{\mathrm{Ca}}=1.228} with animated cobweb, unstable fixed point (orange ring), gentle shoulder (cool tint), and steep expanding fold (amber tint). Right: twin exact orbits starting #{\Delta c_{0}=8\times 10^{-4}} apart (teal and magenta) separating across the expanding fold.}
 }
 }
 

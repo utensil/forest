@@ -90,6 +90,7 @@ const ShaderPlane = (props) => {
     // const [isInView, setIsInView] = useState(false);
     const { invalidate, setFrameloop } = useThree()
     const initialTime = props.initialTime
+    const resumeOnHover = Boolean(props.resumeOnHover)
 
     useFrame((state) => {
         const { clock } = state
@@ -98,7 +99,10 @@ const ShaderPlane = (props) => {
             return
         }
         if (isHovered === HOVER_STARTED) {
-            if (mesh.current.material.uniforms.iTime.value === initialTime) {
+            if (
+                !resumeOnHover &&
+                mesh.current.material.uniforms.iTime.value === initialTime
+            ) {
                 mesh.current.material.uniforms.iTime.value = 0
             }
             setInitialHoverTime(
@@ -207,6 +211,10 @@ for (const element of embeded_shaders) {
     element.classList.add('lazy-loading')
 
     let initialTime = 0.0
+    const resumeOnHover = element.classList.contains('iTime-resume')
+    if (resumeOnHover) {
+        element.classList.remove('iTime-resume')
+    }
     // if classList has something starting with iTime-, then extract the rest as a number and use it as initial time
     for (const className of element.classList) {
         if (className.startsWith('iTime-')) {
@@ -231,6 +239,7 @@ for (const element of embeded_shaders) {
                     <ShaderPlane
                         fragmentShader={shader}
                         initialTime={initialTime}
+                        resumeOnHover={resumeOnHover}
                     />
                     {/* element={element}  */}
                 </Billboard>

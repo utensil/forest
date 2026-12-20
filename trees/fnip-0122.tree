@@ -85,17 +85,18 @@ and the full orbit produces periodic four-spike bursts spanning
 
 \webonly{
 \figure{
-\shadertoy{iTime-3.4}\verb>>>|
-// Live GPU 3D RK4 square-wave Morris-Lecar burster (FNIP fnip-0122)
-// Synchronized fast-subsystem equilibrium curve in (z, V) and V(t) trace.
-// Ermentrout-Terman (5.2)-(5.3), Table 5.1 with g_KCa = 0.25, k_Ca = 1.0.
+\shadertoy{iTime-2.8 iTime-resume}\verb>>>|
+// Fast-slow dissection of the square-wave Morris-Lecar burster (FNIP fnip-0122)
+// Left: (z, V) Z-curve (solid/dashed/dotted stability) + fast-cycle envelope + 4-spike orbit.
+// Top-right: synchronized V(t) burst trace. Bottom-right: live fast-subsystem (V, n) phase plane at z(t).
+// Exact DOP853 periodic orbit (T = 46.60, g_KCa = 0.25, k_Ca = 1.0) from ml_burst.py.
 
 float th(float x) { x = clamp(x, -15.0, 15.0); float e = exp(2.0 * x); return (e - 1.0) / (e + 1.0); }
 float ch(float x) { x = clamp(x, -15.0, 15.0); float e = exp(x); return 0.5 * (e + 1.0 / e); }
 
 float segDist(vec2 p, vec2 a, vec2 b) {
     vec2 pa = p - a, ba = b - a;
-    float h = clamp(dot(pa, ba) / max(dot(ba, ba), 1e-6), 0.0, 1.0);
+    float h = clamp(dot(pa, ba) / max(dot(ba, ba), 1e-8), 0.0, 1.0);
     return length(pa - ba * h);
 }
 
@@ -105,42 +106,179 @@ void overBlend(inout vec3 col, inout float alpha, vec3 c, float a) {
     alpha = a + alpha * (1.0 - a);
 }
 
-float minf(float V) { return 0.5 * (1.0 + th((V + 1.2) / 18.0)); }
-float ninf(float V) { return 0.5 * (1.0 + th((V - 12.0) / 17.4)); }
-float taun(float V) { return 1.0 / ch((V - 12.0) / 34.8); }
+// N = 120
+vec4 getBurst(int i){
+  if(i<=59){
+    if(i<=29){
+      if(i<=14){
+        if(i<=7){
+          if(i<=3){
+            if(i==0)return vec4(0.0000,-28.6944,0.0092,0.3487); if(i==1)return vec4(0.1395,-25.8840,0.0125,0.3631); if(i==2)return vec4(0.1777,-21.9919,0.0184,0.3791); return vec4(0.1880,-17.6522,0.0267,0.3898);
+          }else{
+            if(i==4)return vec4(0.1918,-13.5659,0.0362,0.3974); if(i==5)return vec4(0.1940,-9.2431,0.0483,0.4041); if(i==6)return vec4(0.1953,-5.0394,0.0624,0.4099); return vec4(0.1961,-1.1512,0.0785,0.4150);
+          }
+        }else{
+          if(i<=11){
+            if(i==8)return vec4(0.1970,3.6745,0.1045,0.4213); if(i==9)return vec4(0.1974,6.2909,0.1228,0.4249); if(i==10)return vec4(0.1983,11.2090,0.1717,0.4326); return vec4(0.1987,13.1795,0.2012,0.4366);
+          }else{
+            if(i==12)return vec4(0.1991,14.6631,0.2325,0.4406); if(i==13)return vec4(0.1996,15.6117,0.2641,0.4446); return vec4(0.2004,15.9690,0.3228,0.4524);
+          }
+        }
+      }else{
+        if(i<=22){
+          if(i<=18){
+            if(i==15)return vec4(0.2009,15.4935,0.3479,0.4563); if(i==16)return vec4(0.2017,13.6212,0.3861,0.4637); if(i==17)return vec4(0.2030,9.5617,0.4106,0.4740); return vec4(0.2039,6.5872,0.4068,0.4802);
+          }else{
+            if(i==19)return vec4(0.2052,2.1897,0.3785,0.4883); if(i==20)return vec4(0.2060,-0.6055,0.3498,0.4928); if(i==21)return vec4(0.2069,-3.2673,0.3168,0.4965); return vec4(0.2077,-5.7815,0.2821,0.4996);
+          }
+        }else{
+          if(i<=26){
+            if(i==23)return vec4(0.2086,-8.1268,0.2475,0.5021); if(i==24)return vec4(0.2094,-10.2748,0.2146,0.5041); if(i==25)return vec4(0.2107,-13.0689,0.1700,0.5063); return vec4(0.2116,-14.6237,0.1444,0.5073);
+          }else{
+            if(i==27)return vec4(0.2133,-17.0070,0.1032,0.5088); if(i==28)return vec4(0.2155,-18.8215,0.0688,0.5098); return vec4(0.2219,-19.7998,0.0311,0.5115);
+          }
+        }
+      }
+    }else{
+      if(i<=44){
+        if(i<=37){
+          if(i<=33){
+            if(i==30)return vec4(0.2309,-15.4058,0.0334,0.5155); if(i==31)return vec4(0.2339,-11.2012,0.0440,0.5191); if(i==32)return vec4(0.2356,-6.8389,0.0576,0.5226); return vec4(0.2369,-1.7007,0.0778,0.5267);
+          }else{
+            if(i==34)return vec4(0.2378,2.8606,0.1017,0.5303); if(i==35)return vec4(0.2382,5.3762,0.1185,0.5325); if(i==36)return vec4(0.2386,7.8945,0.1392,0.5347); return vec4(0.2395,12.2974,0.1916,0.5396);
+          }
+        }else{
+          if(i<=41){
+            if(i==38)return vec4(0.2399,13.9023,0.2216,0.5421); if(i==39)return vec4(0.2403,15.0023,0.2525,0.5446); if(i==40)return vec4(0.2412,15.6838,0.3111,0.5496); return vec4(0.2416,15.3561,0.3367,0.5520);
+          }else{
+            if(i==42)return vec4(0.2425,13.7204,0.3767,0.5567); if(i==43)return vec4(0.2433,11.2584,0.3998,0.5612); return vec4(0.2446,6.9537,0.4037,0.5674);
+          }
+        }
+      }else{
+        if(i<=52){
+          if(i<=48){
+            if(i==45)return vec4(0.2459,2.5902,0.3786,0.5727); if(i==46)return vec4(0.2468,-0.2057,0.3513,0.5756); if(i==47)return vec4(0.2476,-2.8823,0.3193,0.5780); return vec4(0.2485,-5.4262,0.2852,0.5800);
+          }else{
+            if(i==49)return vec4(0.2494,-7.8177,0.2509,0.5815); if(i==50)return vec4(0.2506,-11.0581,0.2021,0.5832); if(i==51)return vec4(0.2515,-12.9467,0.1728,0.5839); return vec4(0.2528,-15.3325,0.1349,0.5846);
+          }
+        }else{
+          if(i<=56){
+            if(i==53)return vec4(0.2541,-17.1888,0.1044,0.5849); if(i==54)return vec4(0.2562,-19.2735,0.0687,0.5849); if(i==55)return vec4(0.2609,-21.0716,0.0334,0.5841); return vec4(0.2790,-17.8306,0.0276,0.5813);
+          }else{
+            if(i==57)return vec4(0.2841,-13.4220,0.0381,0.5829); if(i==58)return vec4(0.2867,-8.4807,0.0524,0.5854); return vec4(0.2880,-4.2468,0.0676,0.5877);
+          }
+        }
+      }
+    }
+  }else{
+    if(i<=89){
+      if(i<=74){
+        if(i<=67){
+          if(i<=63){
+            if(i==60)return vec4(0.2888,-0.3652,0.0847,0.5898); if(i==61)return vec4(0.2897,4.3484,0.1121,0.5925); if(i==62)return vec4(0.2901,6.8421,0.1311,0.5941); return vec4(0.2906,9.2442,0.1539,0.5958);
+          }else{
+            if(i==64)return vec4(0.2914,13.1588,0.2092,0.5993); if(i==65)return vec4(0.2918,14.4476,0.2395,0.6011); if(i==66)return vec4(0.2923,15.2284,0.2697,0.6029); return vec4(0.2931,15.3574,0.3251,0.6065);
+          }
+        }else{
+          if(i<=71){
+            if(i==68)return vec4(0.2940,13.9816,0.3678,0.6100); if(i==69)return vec4(0.2948,11.6752,0.3941,0.6133); if(i==70)return vec4(0.2961,7.4654,0.4026,0.6179); return vec4(0.2970,4.5509,0.3908,0.6206);
+          }else{
+            if(i==72)return vec4(0.2983,0.3016,0.3551,0.6240); if(i==73)return vec4(0.2991,-2.3990,0.3241,0.6258); return vec4(0.3000,-4.9771,0.2905,0.6272);
+          }
+        }
+      }else{
+        if(i<=82){
+          if(i<=78){
+            if(i==75)return vec4(0.3009,-7.4151,0.2562,0.6284); if(i==76)return vec4(0.3017,-9.6862,0.2229,0.6292); if(i==77)return vec4(0.3026,-11.7604,0.1918,0.6297); return vec4(0.3039,-14.4500,0.1504,0.6301);
+          }else{
+            if(i==79)return vec4(0.3052,-16.6094,0.1165,0.6302); if(i==80)return vec4(0.3069,-18.7259,0.0825,0.6300); if(i==81)return vec4(0.3099,-20.8598,0.0472,0.6292); return vec4(0.3343,-22.3767,0.0188,0.6185);
+          }
+        }else{
+          if(i<=86){
+            if(i==83)return vec4(0.3674,-18.5639,0.0261,0.6074); if(i==84)return vec4(0.3738,-14.0055,0.0367,0.6080); if(i==85)return vec4(0.3764,-9.7068,0.0488,0.6096); return vec4(0.3781,-4.5555,0.0666,0.6118);
+          }else{
+            if(i==87)return vec4(0.3790,-0.7895,0.0830,0.6136); if(i==88)return vec4(0.3798,3.8258,0.1091,0.6158); return vec4(0.3803,6.3017,0.1272,0.6172);
+          }
+        }
+      }
+    }else{
+      if(i<=104){
+        if(i<=97){
+          if(i<=93){
+            if(i==90)return vec4(0.3811,10.9195,0.1746,0.6201); if(i==91)return vec4(0.3815,12.7613,0.2030,0.6217); if(i==92)return vec4(0.3820,14.1461,0.2329,0.6232); return vec4(0.3824,15.0298,0.2631,0.6248);
+          }else{
+            if(i==94)return vec4(0.3833,15.3502,0.3191,0.6279); if(i==95)return vec4(0.3841,14.1161,0.3631,0.6309); if(i==96)return vec4(0.3850,11.8959,0.3911,0.6338); return vec4(0.3863,7.7395,0.4020,0.6378);
+          }
+        }else{
+          if(i<=101){
+            if(i==98)return vec4(0.3871,4.8322,0.3916,0.6402); if(i==99)return vec4(0.3884,0.5759,0.3573,0.6432); if(i==100)return vec4(0.3893,-2.1356,0.3268,0.6448); return vec4(0.3901,-4.7289,0.2934,0.6461);
+          }else{
+            if(i==102)return vec4(0.3910,-7.1873,0.2592,0.6470); if(i==103)return vec4(0.3918,-9.4850,0.2258,0.6477); return vec4(0.3927,-11.5914,0.1944,0.6481);
+          }
+        }
+      }else{
+        if(i<=112){
+          if(i<=108){
+            if(i==105)return vec4(0.3940,-14.3373,0.1526,0.6484); if(i==106)return vec4(0.3953,-16.5565,0.1182,0.6484); if(i==107)return vec4(0.3970,-18.7497,0.0835,0.6481); return vec4(0.3996,-20.7717,0.0511,0.6472);
+          }else{
+            if(i==109)return vec4(0.4124,-23.1220,0.0183,0.6410); if(i==110)return vec4(0.4464,-26.7714,0.0121,0.6214); if(i==111)return vec4(0.4695,-30.5581,0.0078,0.6044); return vec4(0.5013,-33.4701,0.0054,0.5779);
+          }
+        }else{
+          if(i<=116){
+            if(i==113)return vec4(0.5425,-34.1549,0.0049,0.5423); if(i==114)return vec4(0.5863,-33.8364,0.0051,0.5059); if(i==115)return vec4(0.6335,-33.2749,0.0054,0.4700); return vec4(0.6871,-32.5871,0.0059,0.4344);
+          }else{
+            if(i==117)return vec4(0.7524,-31.7446,0.0065,0.3998); if(i==118)return vec4(0.8438,-30.5941,0.0074,0.3674); return vec4(1.0000,-28.6944,0.0092,0.3487);
+          }
+        }
+      }
+    }
+  }
+}
+
+// N = 16
+vec4 getEnv(int i){
+  if(i<=7){
+    if(i<=3){
+      if(i==0)return vec4(0.4820,-18.4333,15.8240,0.0000); if(i==1)return vec4(0.4922,-18.6545,15.6862,0.0000); if(i==2)return vec4(0.5025,-18.8752,15.7829,0.0000); return vec4(0.5128,-19.0950,15.7587,0.0000);
+    }else{
+      if(i==4)return vec4(0.5230,-19.3147,15.7331,0.0000); if(i==5)return vec4(0.5333,-19.5352,15.7058,0.0000); if(i==6)return vec4(0.5435,-19.7566,15.6777,0.0000); return vec4(0.5537,-19.9814,15.6486,0.0000);
+    }
+  }else{
+    if(i<=11){
+      if(i==8)return vec4(0.5640,-20.2033,15.6172,0.0000); if(i==9)return vec4(0.5743,-20.4412,15.5870,0.0000); if(i==10)return vec4(0.5845,-20.6798,15.5472,0.0000); return vec4(0.5948,-20.9268,15.5222,0.0000);
+    }else{
+      if(i==12)return vec4(0.6050,-21.1857,15.4890,0.0000); if(i==13)return vec4(0.6153,-21.4617,15.4440,0.0000); if(i==14)return vec4(0.6255,-21.7654,15.4210,0.0000); return vec4(0.6358,-22.1265,15.3859,0.0000);
+    }
+  }
+}
+
+float minfB(float V) { return 0.5 * (1.0 + th((V + 1.2) / 18.0)); }
+float ninfB(float V) { return 0.5 * (1.0 + th((V - 12.0) / 17.4)); }
+float taunB(float V) { return 1.0 / ch((V - 12.0) / 34.8); }
 
 float zEq(float V) {
-    float ICa = 4.0 * minf(V) * (V - 120.0);
-    float IK  = 8.0 * ninf(V) * (V + 84.0);
+    float ICa = 4.0 * minfB(V) * (V - 120.0);
+    float IK  = 8.0 * ninfB(V) * (V + 84.0);
     float IL  = 2.0 * (V + 60.0);
     return (45.0 - IL - IK - ICa) / (0.25 * (V + 84.0));
 }
 
-vec3 bRhs(vec3 y) {
-    float V = y.x, n = y.y, ca = y.z;
-    float ICa = 4.0 * minf(V) * (V - 120.0);
-    float z = ca / (ca + 1.0);
-    float IKCa = 0.25 * z * (V + 84.0);
-    float dV = 45.0 - 2.0 * (V + 60.0) - 8.0 * n * (V + 84.0) - ICa - IKCa;
-    float dn = 4.6 * (ninf(V) - n) / taun(V);
-    float dca = 0.1 * (-0.02 * ICa - ca);
-    return vec3(dV, dn, dca);
-}
-
-vec3 rk4B(vec3 y, float dt) {
-    vec3 k1 = bRhs(y);
-    vec3 k2 = bRhs(y + 0.5 * dt * k1);
-    vec3 k3 = bRhs(y + 0.5 * dt * k2);
-    vec3 k4 = bRhs(y + dt * k3);
-    return y + (dt / 6.0) * (k1 + 2.0 * k2 + 2.0 * k3 + k4);
+vec2 fastRhs(vec2 y, float z) {
+    float V = y.x, n = y.y;
+    float ICa = 4.0 * minfB(V) * (V - 120.0);
+    float dV = 45.0 - 2.0 * (V + 60.0) - 8.0 * n * (V + 84.0) - ICa - 0.25 * z * (V + 84.0);
+    float dn = 4.6 * (ninfB(V) - n) / taunB(V);
+    return vec2(dV, dn);
 }
 
 vec2 toZV(float z, float V, vec2 o, vec2 sz) {
-    return vec2(o.x + (z - 0.28) / 0.44 * sz.x, o.y + (V + 40.0) / 64.0 * sz.y);
+    return vec2(o.x + (z - 0.26) / 0.46 * sz.x, o.y + (V + 40.0) / 62.0 * sz.y);
 }
-
-vec2 toTV(float t, float V, vec2 o, vec2 sz) {
-    return vec2(o.x + (t / 46.59) * sz.x, o.y + (V + 40.0) / 64.0 * sz.y);
+vec2 toTV(float s, float V, vec2 o, vec2 sz) {
+    return vec2(o.x + s * sz.x, o.y + (V + 40.0) / 62.0 * sz.y);
+}
+vec2 toVN(float V, float n, vec2 o, vec2 sz) {
+    return vec2(o.x + (V + 42.0) / 64.0 * sz.x, o.y + (n + 0.02) / 0.48 * sz.y);
 }
 
 void mainImage(out vec4 fragColor, in vec2 fragCoord) {
@@ -151,97 +289,217 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord) {
     vec3 col = vec3(0.0);
     float alpha = 0.0;
 
-    vec3 axisC  = vec3(0.49, 0.53, 0.58);
-    vec3 curveC = vec3(0.32, 0.38, 0.46);
+    vec3 axisC  = vec3(0.47, 0.51, 0.56);
+    vec3 curveC = vec3(0.36, 0.42, 0.50);
     vec3 burstC = vec3(0.11, 0.58, 0.55);
-    vec3 markC  = vec3(0.86, 0.46, 0.16);
+    vec3 envC   = vec3(0.48, 0.36, 0.78);
+    vec3 markC  = vec3(0.86, 0.46, 0.14);
 
-    vec2 oL = vec2(-0.78, -0.32);
-    vec2 oR = vec2( 0.08, -0.32);
-    vec2 sz = vec2( 0.70,  0.64);
+    vec2 oL  = vec2(-0.80, -0.37); vec2 szL  = vec2(0.75, 0.74);
+    vec2 oRT = vec2( 0.06,  0.04); vec2 szRT = vec2(0.74, 0.33);
+    vec2 oRB = vec2( 0.06, -0.37); vec2 szRB = vec2(0.74, 0.33);
 
-    // Axes
-    overBlend(col, alpha, axisC, 0.88 * smoothstep(0.005, 0.0018, segDist(p, oL, oL + vec2(sz.x, 0.0))));
-    overBlend(col, alpha, axisC, 0.88 * smoothstep(0.005, 0.0018, segDist(p, oL, oL + vec2(0.0, sz.y))));
-    overBlend(col, alpha, axisC, 0.88 * smoothstep(0.005, 0.0018, segDist(p, oR, oR + vec2(sz.x, 0.0))));
-    overBlend(col, alpha, axisC, 0.88 * smoothstep(0.005, 0.0018, segDist(p, oR, oR + vec2(0.0, sz.y))));
+    float sCur = mod(iTime / 6.2, 1.0);
 
-    // Analytical Z-curve in (z, V), V in [-38, 22], strictly clipped to left plot box
-    float dZ = 10.0;
-    vec2 prevZ = toZV(zEq(-38.0), -38.0, oL, sz);
-    for (int i = 1; i <= 100; i++) {
-        float V = -38.0 + float(i) * (60.0 / 100.0);
-        vec2 curZ = toZV(zEq(V), V, oL, sz);
-        dZ = min(dZ, segDist(p, prevZ, curZ));
-        prevZ = curZ;
+    // O(log N) binary search for exact current burst state cur at sCur (7 lookups instead of 120!)
+    int loB = 0, hiB = 119;
+    for (int st = 0; st < 7; st++) {
+        int mid = (loB + hiB) / 2;
+        if (getBurst(mid).x <= sCur) loB = mid;
+        else hiB = mid;
     }
-    float inL = step(oL.x, p.x) * step(p.x, oL.x + sz.x) * step(oL.y, p.y) * step(p.y, oL.y + sz.y);
-    overBlend(col, alpha, curveC, 0.72 * inL * smoothstep(0.0055, 0.0018, dZ));
+    vec4 bLo = getBurst(loB);
+    vec4 bHi = getBurst(loB < 119 ? loB + 1 : 119);
+    vec4 cur = mix(bLo, bHi, clamp((sCur - bLo.x) / max(bHi.x - bLo.x, 1e-5), 0.0, 1.0));
 
-    // SN (-28.86, z=0.367) and H (4.25, z=0.481) open circles
-    vec2 snP = toZV(0.3672, -28.8646, oL, sz);
-    vec2 hP  = toZV(0.4810,   4.2507, oL, sz);
-    overBlend(col, alpha, markC, 0.90 * smoothstep(0.0055, 0.0018, abs(length(p - snP) - 0.017)));
-    overBlend(col, alpha, markC, 0.90 * smoothstep(0.0055, 0.0018, abs(length(p - hP)  - 0.017)));
+    bool inL  = (p.x >= oL.x  - 0.025 && p.x <= oL.x  + szL.x  + 0.025 && p.y >= oL.y  - 0.025 && p.y <= oL.y  + szL.y  + 0.025);
+    bool inRT = (p.x >= oRT.x - 0.025 && p.x <= oRT.x + szRT.x + 0.025 && p.y >= oRT.y - 0.025 && p.y <= oRT.y + szRT.y + 0.025);
+    bool inRB = (p.x >= oRB.x - 0.025 && p.x <= oRB.x + szRB.x + 0.025 && p.y >= oRB.y - 0.025 && p.y <= oRB.y + szRB.y + 0.025);
 
-    // Live 3D RK4 periodic burst orbit (T = 46.59, N = 1440 for tight closure & smooth crests)
-    float T = 46.59;
-    float dt = T / 1440.0;
-    float tCur = mod(iTime * 7.5, T);
-    vec3 y = vec3(-20.3907, 0.0213, 0.6222);
-    vec3 yCur = y;
-
-    float dFullZV = 10.0, dActZV = 10.0;
-    float dFullTV = 10.0, dActTV = 10.0;
-    for (int i = 0; i < 1440; i++) {
-        float ti = float(i) * dt;
-        float tn = ti + dt;
-        vec3 yn = rk4B(y, dt);
-        float z0 = y.z / (y.z + 1.0);
-        float z1 = yn.z / (yn.z + 1.0);
-        vec2 aL = toZV(z0, y.x, oL, sz), bL = toZV(z1, yn.x, oL, sz);
-        vec2 aR = toTV(ti, y.x, oR, sz), bR = toTV(tn, yn.x, oR, sz);
-        dFullZV = min(dFullZV, segDist(p, aL, bL));
-        dFullTV = min(dFullTV, segDist(p, aR, bR));
-        if (tn <= tCur) {
-            dActZV = min(dActZV, segDist(p, aL, bL));
-            dActTV = min(dActTV, segDist(p, aR, bR));
-            yCur = yn;
+    float dZV_f = 10.0, dZV_a = 10.0, dTV_f = 10.0, dTV_a = 10.0, dVN_a = 10.0;
+    if (inL || inRB) {
+        vec4 prev = getBurst(0);
+        for (int i = 1; i < 120; i++) {
+            vec4 nxt = getBurst(i);
+            if (inL) {
+                vec2 aL = toZV(prev.w, prev.y, oL, szL), bL = toZV(nxt.w, nxt.y, oL, szL);
+                dZV_f = min(dZV_f, segDist(p, aL, bL));
+                if (prev.x <= sCur) {
+                    float f = clamp((sCur - prev.x) / max(nxt.x - prev.x, 1e-5), 0.0, 1.0);
+                    vec4 mid = mix(prev, nxt, f);
+                    dZV_a = min(dZV_a, segDist(p, aL, toZV(mid.w, mid.y, oL, szL)));
+                }
+            } else if (prev.x <= sCur && nxt.x >= sCur - 0.10) {
+                float f = clamp((sCur - prev.x) / max(nxt.x - prev.x, 1e-5), 0.0, 1.0);
+                vec4 mid = mix(prev, nxt, f);
+                dVN_a = min(dVN_a, segDist(p, toVN(prev.y, prev.z, oRB, szRB), toVN(mid.y, mid.z, oRB, szRB)));
+            }
+            prev = nxt;
         }
-        y = yn;
+    }
+    // Top-right panel V(t) is monotonic in t -> O(log N) binary search + local neighborhood!
+    if (inRT) {
+        float sPix = clamp((p.x - oRT.x) / szRT.x, 0.0, 1.0);
+        int loP = 0, hiP = 119;
+        for (int st = 0; st < 7; st++) {
+            int mid = (loP + hiP) / 2;
+            if (getBurst(mid).x <= sPix) loP = mid;
+            else hiP = mid;
+        }
+        for (int dk = -18; dk <= 18; dk++) {
+            int k0 = loP + dk;
+            if (k0 >= 0 && k0 < 119) {
+                vec4 q0 = getBurst(k0), q1 = getBurst(k0 + 1);
+                if (q1.x < sPix - 0.025 || q0.x > sPix + 0.025) continue;
+                vec2 aT = toTV(q0.x, q0.y, oRT, szRT), bT = toTV(q1.x, q1.y, oRT, szRT);
+                dTV_f = min(dTV_f, segDist(p, aT, bT));
+                if (q0.x <= sCur) {
+                    float f = clamp((sCur - q0.x) / max(q1.x - q0.x, 1e-5), 0.0, 1.0);
+                    vec4 mid = mix(q0, q1, f);
+                    dTV_a = min(dTV_a, segDist(p, aT, toTV(mid.x, mid.y, oRT, szRT)));
+                }
+            }
+        }
     }
 
-    overBlend(col, alpha, burstC, 0.25 * smoothstep(0.0052, 0.0018, dFullZV));
-    overBlend(col, alpha, burstC, 0.25 * smoothstep(0.0052, 0.0018, dFullTV));
-    overBlend(col, alpha, burstC, 0.96 * smoothstep(0.0068, 0.0022, dActZV));
-    overBlend(col, alpha, burstC, 0.96 * smoothstep(0.0068, 0.0022, dActTV));
+    // ---- LEFT PANEL: Z-curve (solid / dashed / dotted) + fast-cycle envelope ----
+    if (p.x >= oL.x && p.x <= oL.x + szL.x && p.y >= oL.y && p.y <= oL.y + szL.y) {
+        // Shaded fast-subsystem oscillation envelope (V_min(z), V_max(z))
+        float zPix = 0.26 + (p.x - oL.x) / szL.x * 0.46;
+        float VPix = -40.0 + (p.y - oL.y) / szL.y * 62.0;
+        vec4 e0 = getEnv(0);
+        float dEnvEdge = 10.0;
+        float inEnv = 0.0;
+        for (int i = 1; i < 16; i++) {
+            vec4 e1 = getEnv(i);
+            vec2 lo0 = toZV(e0.x, e0.y, oL, szL), lo1 = toZV(e1.x, e1.y, oL, szL);
+            vec2 hi0 = toZV(e0.x, e0.z, oL, szL), hi1 = toZV(e1.x, e1.z, oL, szL);
+            dEnvEdge = min(dEnvEdge, min(segDist(p, lo0, lo1), segDist(p, hi0, hi1)));
+            if (zPix >= e0.x && zPix <= e1.x) {
+                float ff = (zPix - e0.x) / max(e1.x - e0.x, 1e-5);
+                float vLo = mix(e0.y, e1.y, ff);
+                float vHi = mix(e0.z, e1.z, ff);
+                if (VPix >= vLo && VPix <= vHi) inEnv = 1.0;
+            }
+            e0 = e1;
+        }
+        overBlend(col, alpha, envC, 0.11 * inEnv);
+        overBlend(col, alpha, envC, 0.55 * smoothstep(0.0055, 0.0018, dEnvEdge));
 
-    // Synchronized head dots
-    float zC = yCur.z / (yCur.z + 1.0);
-    vec2 hL = toZV(zC, yCur.x, oL, sz);
-    vec2 hR = toTV(tCur, yCur.x, oR, sz);
-    overBlend(col, alpha, axisC, 0.30 * smoothstep(0.0038, 0.0014, abs(p.x - hR.x)) * step(oR.y, p.y) * step(p.y, oR.y + sz.y));
-    overBlend(col, alpha, markC, 0.30 * exp(-dot(p - hL, p - hL) * 850.0));
-    overBlend(col, alpha, markC, 0.30 * exp(-dot(p - hR, p - hR) * 850.0));
-    overBlend(col, alpha, markC, 0.98 * smoothstep(0.018, 0.011, length(p - hL)));
-    overBlend(col, alpha, markC, 0.98 * smoothstep(0.018, 0.011, length(p - hR)));
+        // Analytical Z-curve with restored stability encoding:
+        //   1. Lower attracting node (V in [-38, -28.865]): solid
+        //   2. Middle saddle (V in [-28.865, -18.0]): dashed
+        //   3. Upper branch (V in [3.4, 4.9]): dotted unstable focus (z > 0.481), solid stable focus (z <= 0.481)
+        float dSolid = 10.0, dDash = 10.0, dDot = 10.0;
+        vec2 pZ0 = toZV(zEq(-38.0), -38.0, oL, szL);
+        for (int i = 1; i <= 48; i++) {
+            float V1 = -38.0 + float(i) * (20.0 / 48.0);
+            vec2 pZ1 = toZV(zEq(V1), V1, oL, szL);
+            float d = segDist(p, pZ0, pZ1);
+            if (V1 <= -28.865) {
+                dSolid = min(dSolid, d);
+            } else {
+                if (step(0.45, fract((p.x + p.y) * 28.0)) > 0.5) dDash = min(dDash, d);
+            }
+            pZ0 = pZ1;
+        }
+        vec2 pU0 = toZV(zEq(3.35), 3.35, oL, szL);
+        for (int i = 1; i <= 32; i++) {
+            float V1 = 3.35 + float(i) * (1.55 / 32.0);
+            float z1 = zEq(V1);
+            vec2 pU1 = toZV(z1, V1, oL, szL);
+            if (z1 >= 0.24 && z1 <= 0.74) {
+                float d = segDist(p, pU0, pU1);
+                if (z1 <= 0.4810) {
+                    dSolid = min(dSolid, d);
+                } else {
+                    if (step(0.58, fract(p.x * 58.0)) > 0.5) dDot = min(dDot, d);
+                }
+            }
+            pU0 = pU1;
+        }
+        overBlend(col, alpha, curveC, 0.85 * smoothstep(0.0055, 0.0018, dSolid));
+        overBlend(col, alpha, curveC, 0.78 * smoothstep(0.0052, 0.0018, dDash));
+        overBlend(col, alpha, curveC, 0.82 * smoothstep(0.0055, 0.0018, dDot));
+
+        // Live vertical slice at instantaneous slow variable z(t)
+        float xSlice = toZV(cur.w, 0.0, oL, szL).x;
+        overBlend(col, alpha, markC, 0.34 * smoothstep(0.0042, 0.0014, abs(p.x - xSlice)));
+    }
+
+    // SN & H open circles on left panel
+    vec2 snP = toZV(0.3672, -28.8646, oL, szL);
+    vec2 hP  = toZV(0.4810,   4.2507, oL, szL);
+    overBlend(col, alpha, markC, 0.92 * smoothstep(0.0055, 0.0018, abs(length(p - snP) - 0.017)));
+    overBlend(col, alpha, markC, 0.92 * smoothstep(0.0055, 0.0018, abs(length(p - hP)  - 0.017)));
+
+    // ---- BOTTOM-RIGHT PANEL: Live fast-subsystem (V, n) phase plane at instantaneous z(t) ----
+    if (p.x >= oRB.x && p.x <= oRB.x + szRB.x && p.y >= oRB.y && p.y <= oRB.y + szRB.y) {
+        vec2 loc = (p - oRB) / szRB;
+        float V = -42.0 + loc.x * 64.0;
+        float n = -0.02 + loc.y * 0.48;
+        vec2 vf = fastRhs(vec2(V, n), cur.w);
+        vec2 vSc = vec2(vf.x / 64.0, vf.y / 0.48);
+        float sp = length(vSc);
+        vec2 dir = vSc / max(sp, 1e-6);
+        float wave = 0.5 + 0.5 * sin(dot(loc, dir) * 44.0 - iTime * 3.0);
+        overBlend(col, alpha, axisC, 0.08 * smoothstep(0.55, 1.0, wave) * smoothstep(0.01, 0.12, sp));
+
+        // Gradient-normalized n-nullcline
+        float nI = ninfB(V);
+        float dnI = 0.5 / (17.4 * ch((V - 12.0) / 17.4) * ch((V - 12.0) / 17.4));
+        float distN = abs((n - nI) / 0.48) / length(vec2(-dnI * (64.0 / 0.48), 1.0));
+        overBlend(col, alpha, axisC, 0.52 * smoothstep(0.011, 0.0032, distN));
+
+        // Gradient-normalized live V-nullcline at current z(t)
+        float epsV = 0.25, epsN = 0.003;
+        float v0 = vf.x;
+        vec2 gV = vec2(
+            (fastRhs(vec2(V + epsV, n), cur.w).x - v0) / epsV * 64.0,
+            (fastRhs(vec2(V, n + epsN), cur.w).x - v0) / epsN * 0.48
+        );
+        float distV = abs(v0) / max(length(gV), 1e-4);
+        overBlend(col, alpha, markC, 0.68 * smoothstep(0.012, 0.0035, distV));
+    }
+
+    // Draw trajectories
+    overBlend(col, alpha, burstC, 0.24 * smoothstep(0.005, 0.0018, min(dZV_f, dTV_f)));
+    overBlend(col, alpha, burstC, 0.96 * smoothstep(0.0068, 0.0022, min(dZV_a, dTV_a)));
+    overBlend(col, alpha, burstC, 0.85 * smoothstep(0.0065, 0.0022, dVN_a));
+
+    // Synchronized head dots & scanline
+    vec2 hL  = toZV(cur.w, cur.y, oL, szL);
+    vec2 hRT = toTV(cur.x, cur.y, oRT, szRT);
+    vec2 hRB = toVN(cur.y, cur.z, oRB, szRB);
+    if (p.y >= oRT.y && p.y <= oRT.y + szRT.y) {
+        overBlend(col, alpha, axisC, 0.30 * smoothstep(0.0038, 0.0014, abs(p.x - hRT.x)));
+    }
+    overBlend(col, alpha, markC, 0.30 * exp(-dot(p - hL,  p - hL)  * 900.0));
+    overBlend(col, alpha, markC, 0.30 * exp(-dot(p - hRT, p - hRT) * 900.0));
+    overBlend(col, alpha, markC, 0.30 * exp(-dot(p - hRB, p - hRB) * 900.0));
+    overBlend(col, alpha, markC, 0.98 * smoothstep(0.017, 0.010, min(length(p - hL), min(length(p - hRT), length(p - hRB)))));
+
+    // Panel axes
+    overBlend(col, alpha, axisC, 0.88 * smoothstep(0.005, 0.0018, min(segDist(p, oL,  oL  + vec2(szL.x,  0.0)), segDist(p, oL,  oL  + vec2(0.0, szL.y)))));
+    overBlend(col, alpha, axisC, 0.88 * smoothstep(0.005, 0.0018, min(segDist(p, oRT, oRT + vec2(szRT.x, 0.0)), segDist(p, oRT, oRT + vec2(0.0, szRT.y)))));
+    overBlend(col, alpha, axisC, 0.88 * smoothstep(0.005, 0.0018, min(segDist(p, oRB, oRB + vec2(szRB.x, 0.0)), segDist(p, oRB, oRB + vec2(0.0, szRB.y)))));
 
     fragColor = vec4(col, alpha);
 }
 >>>
-\figcaption{Hover to animate one live periodic square-wave burst (#{k_{\mathrm{Ca}}=1}, #{g_{\mathrm{KCa}}=0.25}): left, trajectory on the fast-subsystem equilibrium curve in #{(z,V)} with open circles at #{\mathrm{SN}} and #{\mathrm{H}}; right, synchronized #{V(t)} trace over one period (#{T\approx 46.6}).}
+\figcaption{Hover to continue the periodic square-wave burst (#{k_{\mathrm{Ca}}=1}, #{g_{\mathrm{KCa}}=0.25}, #{T\approx 46.6}). Left: fast-subsystem Z-curve in #{(z,V)} (solid stable branches, dashed middle saddle, dotted upper unstable focus), shaded fast-cycle envelope, open circles at #{\mathrm{SN}} and #{\mathrm{H}}, and live #{z(t)} slice. Top right: synchronized #{V(t)} burst trace. Bottom right: instantaneous fast-subsystem #{(V,n)} phase plane breathing with #{z(t)}.}
 }
 \figure{
-\shadertoy{iTime-2.2}\verb>>>|
-// Live GPU 3D rotating Morris-Lecar bursting orbit in (z, n, V) (FNIP fnip-0122)
-// Ermentrout-Terman (5.2)-(5.3), Table 5.1 with g_KCa = 0.25, k_Ca = 1.0.
+\shadertoy{iTime-2.2 iTime-resume}\verb>>>|
+// 3D rotating Morris-Lecar square-wave bursting manifold & orbit in (z, n, V) (FNIP fnip-0122)
+// Exact 120-knot adaptive periodic orbit + 3D critical manifold S_0 + floor projection.
 
 float th(float x) { x = clamp(x, -15.0, 15.0); float e = exp(2.0 * x); return (e - 1.0) / (e + 1.0); }
 float ch(float x) { x = clamp(x, -15.0, 15.0); float e = exp(x); return 0.5 * (e + 1.0 / e); }
 
 float segDist(vec2 p, vec2 a, vec2 b) {
     vec2 pa = p - a, ba = b - a;
-    float h = clamp(dot(pa, ba) / max(dot(ba, ba), 1e-6), 0.0, 1.0);
+    float h = clamp(dot(pa, ba) / max(dot(ba, ba), 1e-8), 0.0, 1.0);
     return length(pa - ba * h);
 }
 
@@ -251,31 +509,150 @@ void overBlend(inout vec3 col, inout float alpha, vec3 c, float a) {
     alpha = a + alpha * (1.0 - a);
 }
 
-float minf(float V) { return 0.5 * (1.0 + th((V + 1.2) / 18.0)); }
-float ninf(float V) { return 0.5 * (1.0 + th((V - 12.0) / 17.4)); }
-float taun(float V) { return 1.0 / ch((V - 12.0) / 34.8); }
-
-vec3 bRhs(vec3 y) {
-    float V = y.x, n = y.y, ca = y.z;
-    float ICa = 4.0 * minf(V) * (V - 120.0);
-    float z = ca / (ca + 1.0);
-    float IKCa = 0.25 * z * (V + 84.0);
-    float dV = 45.0 - 2.0 * (V + 60.0) - 8.0 * n * (V + 84.0) - ICa - IKCa;
-    float dn = 4.6 * (ninf(V) - n) / taun(V);
-    float dca = 0.1 * (-0.02 * ICa - ca);
-    return vec3(dV, dn, dca);
+// N = 120
+vec4 getBurst(int i){
+  if(i<=59){
+    if(i<=29){
+      if(i<=14){
+        if(i<=7){
+          if(i<=3){
+            if(i==0)return vec4(0.0000,-28.6944,0.0092,0.3487); if(i==1)return vec4(0.1395,-25.8840,0.0125,0.3631); if(i==2)return vec4(0.1777,-21.9919,0.0184,0.3791); return vec4(0.1880,-17.6522,0.0267,0.3898);
+          }else{
+            if(i==4)return vec4(0.1918,-13.5659,0.0362,0.3974); if(i==5)return vec4(0.1940,-9.2431,0.0483,0.4041); if(i==6)return vec4(0.1953,-5.0394,0.0624,0.4099); return vec4(0.1961,-1.1512,0.0785,0.4150);
+          }
+        }else{
+          if(i<=11){
+            if(i==8)return vec4(0.1970,3.6745,0.1045,0.4213); if(i==9)return vec4(0.1974,6.2909,0.1228,0.4249); if(i==10)return vec4(0.1983,11.2090,0.1717,0.4326); return vec4(0.1987,13.1795,0.2012,0.4366);
+          }else{
+            if(i==12)return vec4(0.1991,14.6631,0.2325,0.4406); if(i==13)return vec4(0.1996,15.6117,0.2641,0.4446); return vec4(0.2004,15.9690,0.3228,0.4524);
+          }
+        }
+      }else{
+        if(i<=22){
+          if(i<=18){
+            if(i==15)return vec4(0.2009,15.4935,0.3479,0.4563); if(i==16)return vec4(0.2017,13.6212,0.3861,0.4637); if(i==17)return vec4(0.2030,9.5617,0.4106,0.4740); return vec4(0.2039,6.5872,0.4068,0.4802);
+          }else{
+            if(i==19)return vec4(0.2052,2.1897,0.3785,0.4883); if(i==20)return vec4(0.2060,-0.6055,0.3498,0.4928); if(i==21)return vec4(0.2069,-3.2673,0.3168,0.4965); return vec4(0.2077,-5.7815,0.2821,0.4996);
+          }
+        }else{
+          if(i<=26){
+            if(i==23)return vec4(0.2086,-8.1268,0.2475,0.5021); if(i==24)return vec4(0.2094,-10.2748,0.2146,0.5041); if(i==25)return vec4(0.2107,-13.0689,0.1700,0.5063); return vec4(0.2116,-14.6237,0.1444,0.5073);
+          }else{
+            if(i==27)return vec4(0.2133,-17.0070,0.1032,0.5088); if(i==28)return vec4(0.2155,-18.8215,0.0688,0.5098); return vec4(0.2219,-19.7998,0.0311,0.5115);
+          }
+        }
+      }
+    }else{
+      if(i<=44){
+        if(i<=37){
+          if(i<=33){
+            if(i==30)return vec4(0.2309,-15.4058,0.0334,0.5155); if(i==31)return vec4(0.2339,-11.2012,0.0440,0.5191); if(i==32)return vec4(0.2356,-6.8389,0.0576,0.5226); return vec4(0.2369,-1.7007,0.0778,0.5267);
+          }else{
+            if(i==34)return vec4(0.2378,2.8606,0.1017,0.5303); if(i==35)return vec4(0.2382,5.3762,0.1185,0.5325); if(i==36)return vec4(0.2386,7.8945,0.1392,0.5347); return vec4(0.2395,12.2974,0.1916,0.5396);
+          }
+        }else{
+          if(i<=41){
+            if(i==38)return vec4(0.2399,13.9023,0.2216,0.5421); if(i==39)return vec4(0.2403,15.0023,0.2525,0.5446); if(i==40)return vec4(0.2412,15.6838,0.3111,0.5496); return vec4(0.2416,15.3561,0.3367,0.5520);
+          }else{
+            if(i==42)return vec4(0.2425,13.7204,0.3767,0.5567); if(i==43)return vec4(0.2433,11.2584,0.3998,0.5612); return vec4(0.2446,6.9537,0.4037,0.5674);
+          }
+        }
+      }else{
+        if(i<=52){
+          if(i<=48){
+            if(i==45)return vec4(0.2459,2.5902,0.3786,0.5727); if(i==46)return vec4(0.2468,-0.2057,0.3513,0.5756); if(i==47)return vec4(0.2476,-2.8823,0.3193,0.5780); return vec4(0.2485,-5.4262,0.2852,0.5800);
+          }else{
+            if(i==49)return vec4(0.2494,-7.8177,0.2509,0.5815); if(i==50)return vec4(0.2506,-11.0581,0.2021,0.5832); if(i==51)return vec4(0.2515,-12.9467,0.1728,0.5839); return vec4(0.2528,-15.3325,0.1349,0.5846);
+          }
+        }else{
+          if(i<=56){
+            if(i==53)return vec4(0.2541,-17.1888,0.1044,0.5849); if(i==54)return vec4(0.2562,-19.2735,0.0687,0.5849); if(i==55)return vec4(0.2609,-21.0716,0.0334,0.5841); return vec4(0.2790,-17.8306,0.0276,0.5813);
+          }else{
+            if(i==57)return vec4(0.2841,-13.4220,0.0381,0.5829); if(i==58)return vec4(0.2867,-8.4807,0.0524,0.5854); return vec4(0.2880,-4.2468,0.0676,0.5877);
+          }
+        }
+      }
+    }
+  }else{
+    if(i<=89){
+      if(i<=74){
+        if(i<=67){
+          if(i<=63){
+            if(i==60)return vec4(0.2888,-0.3652,0.0847,0.5898); if(i==61)return vec4(0.2897,4.3484,0.1121,0.5925); if(i==62)return vec4(0.2901,6.8421,0.1311,0.5941); return vec4(0.2906,9.2442,0.1539,0.5958);
+          }else{
+            if(i==64)return vec4(0.2914,13.1588,0.2092,0.5993); if(i==65)return vec4(0.2918,14.4476,0.2395,0.6011); if(i==66)return vec4(0.2923,15.2284,0.2697,0.6029); return vec4(0.2931,15.3574,0.3251,0.6065);
+          }
+        }else{
+          if(i<=71){
+            if(i==68)return vec4(0.2940,13.9816,0.3678,0.6100); if(i==69)return vec4(0.2948,11.6752,0.3941,0.6133); if(i==70)return vec4(0.2961,7.4654,0.4026,0.6179); return vec4(0.2970,4.5509,0.3908,0.6206);
+          }else{
+            if(i==72)return vec4(0.2983,0.3016,0.3551,0.6240); if(i==73)return vec4(0.2991,-2.3990,0.3241,0.6258); return vec4(0.3000,-4.9771,0.2905,0.6272);
+          }
+        }
+      }else{
+        if(i<=82){
+          if(i<=78){
+            if(i==75)return vec4(0.3009,-7.4151,0.2562,0.6284); if(i==76)return vec4(0.3017,-9.6862,0.2229,0.6292); if(i==77)return vec4(0.3026,-11.7604,0.1918,0.6297); return vec4(0.3039,-14.4500,0.1504,0.6301);
+          }else{
+            if(i==79)return vec4(0.3052,-16.6094,0.1165,0.6302); if(i==80)return vec4(0.3069,-18.7259,0.0825,0.6300); if(i==81)return vec4(0.3099,-20.8598,0.0472,0.6292); return vec4(0.3343,-22.3767,0.0188,0.6185);
+          }
+        }else{
+          if(i<=86){
+            if(i==83)return vec4(0.3674,-18.5639,0.0261,0.6074); if(i==84)return vec4(0.3738,-14.0055,0.0367,0.6080); if(i==85)return vec4(0.3764,-9.7068,0.0488,0.6096); return vec4(0.3781,-4.5555,0.0666,0.6118);
+          }else{
+            if(i==87)return vec4(0.3790,-0.7895,0.0830,0.6136); if(i==88)return vec4(0.3798,3.8258,0.1091,0.6158); return vec4(0.3803,6.3017,0.1272,0.6172);
+          }
+        }
+      }
+    }else{
+      if(i<=104){
+        if(i<=97){
+          if(i<=93){
+            if(i==90)return vec4(0.3811,10.9195,0.1746,0.6201); if(i==91)return vec4(0.3815,12.7613,0.2030,0.6217); if(i==92)return vec4(0.3820,14.1461,0.2329,0.6232); return vec4(0.3824,15.0298,0.2631,0.6248);
+          }else{
+            if(i==94)return vec4(0.3833,15.3502,0.3191,0.6279); if(i==95)return vec4(0.3841,14.1161,0.3631,0.6309); if(i==96)return vec4(0.3850,11.8959,0.3911,0.6338); return vec4(0.3863,7.7395,0.4020,0.6378);
+          }
+        }else{
+          if(i<=101){
+            if(i==98)return vec4(0.3871,4.8322,0.3916,0.6402); if(i==99)return vec4(0.3884,0.5759,0.3573,0.6432); if(i==100)return vec4(0.3893,-2.1356,0.3268,0.6448); return vec4(0.3901,-4.7289,0.2934,0.6461);
+          }else{
+            if(i==102)return vec4(0.3910,-7.1873,0.2592,0.6470); if(i==103)return vec4(0.3918,-9.4850,0.2258,0.6477); return vec4(0.3927,-11.5914,0.1944,0.6481);
+          }
+        }
+      }else{
+        if(i<=112){
+          if(i<=108){
+            if(i==105)return vec4(0.3940,-14.3373,0.1526,0.6484); if(i==106)return vec4(0.3953,-16.5565,0.1182,0.6484); if(i==107)return vec4(0.3970,-18.7497,0.0835,0.6481); return vec4(0.3996,-20.7717,0.0511,0.6472);
+          }else{
+            if(i==109)return vec4(0.4124,-23.1220,0.0183,0.6410); if(i==110)return vec4(0.4464,-26.7714,0.0121,0.6214); if(i==111)return vec4(0.4695,-30.5581,0.0078,0.6044); return vec4(0.5013,-33.4701,0.0054,0.5779);
+          }
+        }else{
+          if(i<=116){
+            if(i==113)return vec4(0.5425,-34.1549,0.0049,0.5423); if(i==114)return vec4(0.5863,-33.8364,0.0051,0.5059); if(i==115)return vec4(0.6335,-33.2749,0.0054,0.4700); return vec4(0.6871,-32.5871,0.0059,0.4344);
+          }else{
+            if(i==117)return vec4(0.7524,-31.7446,0.0065,0.3998); if(i==118)return vec4(0.8438,-30.5941,0.0074,0.3674); return vec4(1.0000,-28.6944,0.0092,0.3487);
+          }
+        }
+      }
+    }
+  }
 }
 
-vec3 rk4B(vec3 y, float dt) {
-    vec3 k1 = bRhs(y);
-    vec3 k2 = bRhs(y + 0.5 * dt * k1);
-    vec3 k3 = bRhs(y + 0.5 * dt * k2);
-    vec3 k4 = bRhs(y + dt * k3);
-    return y + (dt / 6.0) * (k1 + 2.0 * k2 + 2.0 * k3 + k4);
+float minfB(float V) { return 0.5 * (1.0 + th((V + 1.2) / 18.0)); }
+float ninfB(float V) { return 0.5 * (1.0 + th((V - 12.0) / 17.4)); }
+
+float zEq(float V) {
+    float ICa = 4.0 * minfB(V) * (V - 120.0);
+    float IK  = 8.0 * ninfB(V) * (V + 84.0);
+    float IL  = 2.0 * (V + 60.0);
+    return (45.0 - IL - IK - ICa) / (0.25 * (V + 84.0));
 }
 
-vec2 proj(vec3 q, float az, float el) {
-    // q in [-1, 1]^3: x=z, y=n, z=V (up)
+vec3 normState(float z, float n, float V) {
+    return vec3((z - 0.498) / 0.175, (n - 0.21) / 0.225, (V + 9.0) / 27.5);
+}
+
+vec3 proj3(vec3 q, float az, float el) {
     float ca = cos(az), sa = sin(az);
     float ce = cos(el), se = sin(el);
     float x1 =  ca * q.x + sa * q.y;
@@ -283,13 +660,8 @@ vec2 proj(vec3 q, float az, float el) {
     float z1 = q.z;
     float yr = ce * y1 + se * z1;
     float zr = -se * y1 + ce * z1;
-    float persp = 3.2 / (3.2 - 0.55 * yr);
-    return vec2(x1, zr) * persp * 0.31;
-}
-
-vec3 normState(vec3 y) {
-    float z = y.z / (y.z + 1.0);
-    return vec3((z - 0.498) / 0.17, (y.y - 0.21) / 0.22, (y.x + 9.0) / 27.0);
+    float persp = 3.25 / (3.25 - 0.52 * yr);
+    return vec3(vec2(x1, zr) * persp * 0.315, yr);
 }
 
 void mainImage(out vec4 fragColor, in vec2 fragCoord) {
@@ -300,72 +672,136 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord) {
     vec3 col = vec3(0.0);
     float alpha = 0.0;
 
-    vec3 boxC  = vec3(0.49, 0.53, 0.58);
-    vec3 lowC  = vec3(0.22, 0.42, 0.72);
-    vec3 highC = vec3(0.11, 0.66, 0.56);
-    vec3 dotC  = vec3(0.88, 0.48, 0.16);
+    vec3 boxC   = vec3(0.47, 0.51, 0.56);
+    vec3 manC   = vec3(0.38, 0.43, 0.52);
+    vec3 lowC   = vec3(0.22, 0.42, 0.74);
+    vec3 highC  = vec3(0.11, 0.64, 0.56);
+    vec3 dotC   = vec3(0.88, 0.48, 0.14);
 
-    float az = 0.55 + iTime * 0.45;
+    float az = 0.58 + iTime * 0.40;
     float el = 0.42;
+    float sHead = mod(iTime / 6.2, 1.0);
 
-    // 3D bounding cube edges
+    // Early reject empty canvas margins outside the projected cube (cuts >55% of pixels to 0 work!)
+    if (abs(p.x) > 0.56 || abs(p.y) > 0.48) {
+        fragColor = vec4(0.0);
+        return;
+    }
+
+    // 3D bounding cube wireframe
     vec3 c000 = vec3(-1.0, -1.0, -1.0), c100 = vec3( 1.0, -1.0, -1.0);
     vec3 c010 = vec3(-1.0,  1.0, -1.0), c110 = vec3( 1.0,  1.0, -1.0);
     vec3 c001 = vec3(-1.0, -1.0,  1.0), c101 = vec3( 1.0, -1.0,  1.0);
     vec3 c011 = vec3(-1.0,  1.0,  1.0), c111 = vec3( 1.0,  1.0,  1.0);
     float dBox = 10.0;
-    dBox = min(dBox, segDist(p, proj(c000, az, el), proj(c100, az, el)));
-    dBox = min(dBox, segDist(p, proj(c100, az, el), proj(c110, az, el)));
-    dBox = min(dBox, segDist(p, proj(c110, az, el), proj(c010, az, el)));
-    dBox = min(dBox, segDist(p, proj(c010, az, el), proj(c000, az, el)));
-    dBox = min(dBox, segDist(p, proj(c001, az, el), proj(c101, az, el)));
-    dBox = min(dBox, segDist(p, proj(c101, az, el), proj(c111, az, el)));
-    dBox = min(dBox, segDist(p, proj(c111, az, el), proj(c011, az, el)));
-    dBox = min(dBox, segDist(p, proj(c011, az, el), proj(c001, az, el)));
-    dBox = min(dBox, segDist(p, proj(c000, az, el), proj(c001, az, el)));
-    dBox = min(dBox, segDist(p, proj(c100, az, el), proj(c101, az, el)));
-    dBox = min(dBox, segDist(p, proj(c110, az, el), proj(c111, az, el)));
-    dBox = min(dBox, segDist(p, proj(c010, az, el), proj(c011, az, el)));
-    overBlend(col, alpha, boxC, 0.38 * smoothstep(0.0045, 0.0015, dBox));
+    dBox = min(dBox, segDist(p, proj3(c000, az, el).xy, proj3(c100, az, el).xy));
+    dBox = min(dBox, segDist(p, proj3(c100, az, el).xy, proj3(c110, az, el).xy));
+    dBox = min(dBox, segDist(p, proj3(c110, az, el).xy, proj3(c010, az, el).xy));
+    dBox = min(dBox, segDist(p, proj3(c010, az, el).xy, proj3(c000, az, el).xy));
+    dBox = min(dBox, segDist(p, proj3(c001, az, el).xy, proj3(c101, az, el).xy));
+    dBox = min(dBox, segDist(p, proj3(c101, az, el).xy, proj3(c111, az, el).xy));
+    dBox = min(dBox, segDist(p, proj3(c111, az, el).xy, proj3(c011, az, el).xy));
+    dBox = min(dBox, segDist(p, proj3(c011, az, el).xy, proj3(c001, az, el).xy));
+    dBox = min(dBox, segDist(p, proj3(c000, az, el).xy, proj3(c001, az, el).xy));
+    dBox = min(dBox, segDist(p, proj3(c100, az, el).xy, proj3(c101, az, el).xy));
+    dBox = min(dBox, segDist(p, proj3(c110, az, el).xy, proj3(c111, az, el).xy));
+    dBox = min(dBox, segDist(p, proj3(c010, az, el).xy, proj3(c011, az, el).xy));
+    overBlend(col, alpha, boxC, 0.34 * smoothstep(0.0042, 0.0014, dBox));
 
-    // Emphasized axis corner triad from (-1,-1,-1)
-    vec2 aO = proj(c000, az, el);
-    overBlend(col, alpha, vec3(0.84, 0.44, 0.22), 0.72 * smoothstep(0.006, 0.002, segDist(p, aO, proj(c100, az, el))));
-    overBlend(col, alpha, vec3(0.55, 0.38, 0.80), 0.72 * smoothstep(0.006, 0.002, segDist(p, aO, proj(c010, az, el))));
-    overBlend(col, alpha, vec3(0.11, 0.58, 0.55), 0.72 * smoothstep(0.006, 0.002, segDist(p, aO, proj(c001, az, el))));
+    // Emphasized axis corner triad from (-1,-1,-1): z (amber), n (violet), V (teal)
+    vec2 aO = proj3(c000, az, el).xy;
+    overBlend(col, alpha, vec3(0.86, 0.46, 0.16), 0.75 * smoothstep(0.006, 0.002, segDist(p, aO, proj3(c100, az, el).xy)));
+    overBlend(col, alpha, vec3(0.54, 0.36, 0.80), 0.75 * smoothstep(0.006, 0.002, segDist(p, aO, proj3(c010, az, el).xy)));
+    overBlend(col, alpha, vec3(0.11, 0.58, 0.55), 0.75 * smoothstep(0.006, 0.002, segDist(p, aO, proj3(c001, az, el).xy)));
 
-    // Live 3D RK4 bursting orbit (N = 1440 for tight closure & smooth crests)
-    float T = 46.59;
-    float dt = T / 1440.0;
-    float tHead = mod(iTime * 7.5, T);
-    vec3 y = vec3(-20.3907, 0.0213, 0.6222);
-    vec3 yHead = y;
-    float dLo = 10.0, dHi = 10.0;
-    vec2 prevP = proj(normState(y), az, el);
-    for (int i = 0; i < 1440; i++) {
-        float ti = float(i) * dt;
-        vec3 yn = rk4B(y, dt);
-        vec2 curP = proj(normState(yn), az, el);
-        float d = segDist(p, prevP, curP);
-        if (0.5 * (y.x + yn.x) > -10.0) dHi = min(dHi, d);
+    // 3D critical manifold S_0 = (z_eq(V), n_inf(V), V) clipped to cube z in [0.32, 0.67]
+    // Split into lower+middle (V in [-36, -18]) and upper (V in [3.35, 4.90]) so the upper branch passes through H.
+    float dManS = 10.0, dManU = 10.0;
+    vec3 mPrev = normState(zEq(-36.0), ninfB(-36.0), -36.0);
+    vec2 mp0 = proj3(mPrev, az, el).xy;
+    for (int i = 1; i <= 36; i++) {
+        float V1 = -36.0 + float(i) * (18.0 / 36.0);
+        float z1 = zEq(V1);
+        vec3 mCur = normState(z1, ninfB(V1), V1);
+        vec2 mp1 = proj3(mCur, az, el).xy;
+        if (abs(mCur.x) <= 1.02 && abs(mPrev.x) <= 1.02) {
+            float d = segDist(p, mp0, mp1);
+            if (V1 <= -28.865) {
+                dManS = min(dManS, d);
+            } else if (step(0.45, fract(float(i) * 0.5)) > 0.5) {
+                dManU = min(dManU, d);
+            }
+        }
+        mPrev = mCur; mp0 = mp1;
+    }
+    vec3 uPrev = normState(zEq(3.35), ninfB(3.35), 3.35);
+    vec2 up0 = proj3(uPrev, az, el).xy;
+    for (int i = 1; i <= 28; i++) {
+        float V1 = 3.35 + float(i) * (1.55 / 28.0);
+        float z1 = zEq(V1);
+        vec3 uCur = normState(z1, ninfB(V1), V1);
+        vec2 up1 = proj3(uCur, az, el).xy;
+        if (abs(uCur.x) <= 1.02 && abs(uPrev.x) <= 1.02) {
+            float d = segDist(p, up0, up1);
+            if (z1 <= 0.4810) {
+                dManS = min(dManS, d);
+            } else if (step(0.50, fract(float(i) * 0.5)) > 0.5) {
+                dManU = min(dManU, d);
+            }
+        }
+        uPrev = uCur; up0 = up1;
+    }
+    overBlend(col, alpha, manC, 0.62 * smoothstep(0.0055, 0.0018, dManS));
+    overBlend(col, alpha, manC, 0.48 * smoothstep(0.0050, 0.0018, dManU));
+
+    // 3D SN & H markers on critical manifold
+    vec2 sn3 = proj3(normState(0.3672, ninfB(-28.8646), -28.8646), az, el).xy;
+    vec2 h3  = proj3(normState(0.4810, ninfB(  4.2507),   4.2507), az, el).xy;
+    overBlend(col, alpha, dotC, 0.85 * smoothstep(0.005, 0.0016, abs(length(p - sn3) - 0.014)));
+    overBlend(col, alpha, dotC, 0.85 * smoothstep(0.005, 0.0016, abs(length(p - h3)  - 0.014)));
+
+    // 120-knot adaptive 3D orbit + floor (z, n) shadow + concise glowing comet tail
+    float dFloor = 10.0, dLo = 10.0, dHi = 10.0, dTail = 10.0;
+    vec4 prev = getBurst(0);
+    vec4 head = prev;
+    vec3 q0 = normState(prev.w, prev.z, prev.y);
+    vec2 pp0 = proj3(q0, az, el).xy;
+    vec2 fp0 = proj3(vec3(q0.x, q0.y, -1.0), az, el).xy;
+
+    for (int i = 1; i < 120; i++) {
+        vec4 nxt = getBurst(i);
+        vec3 q1 = normState(nxt.w, nxt.z, nxt.y);
+        vec2 pp1 = proj3(q1, az, el).xy;
+        vec2 fp1 = proj3(vec3(q1.x, q1.y, -1.0), az, el).xy;
+        dFloor = min(dFloor, segDist(p, fp0, fp1));
+        float d = segDist(p, pp0, pp1);
+        if (0.5 * (prev.y + nxt.y) > -12.0) dHi = min(dHi, d);
         else dLo = min(dLo, d);
-        if (ti <= tHead && tHead < ti + dt) yHead = mix(y, yn, (tHead - ti) / dt);
-        prevP = curP;
-        y = yn;
+        float age = mod(sHead - nxt.x + 1.0, 1.0);
+        if (age < 0.035) dTail = min(dTail, d);
+        if (prev.x <= sHead && nxt.x >= sHead) {
+            float f = clamp((sHead - prev.x) / max(nxt.x - prev.x, 1e-5), 0.0, 1.0);
+            head = mix(prev, nxt, f);
+        }
+        prev = nxt; pp0 = pp1; fp0 = fp1;
     }
 
-    overBlend(col, alpha, lowC,  0.88 * smoothstep(0.0070, 0.0024, dLo));
-    overBlend(col, alpha, highC, 0.96 * smoothstep(0.0072, 0.0024, dHi));
+    overBlend(col, alpha, boxC,  0.22 * smoothstep(0.0048, 0.0016, dFloor));
+    overBlend(col, alpha, lowC,  0.86 * smoothstep(0.0068, 0.0022, dLo));
+    overBlend(col, alpha, highC, 0.90 * smoothstep(0.0068, 0.0022, dHi));
+    overBlend(col, alpha, dotC,  0.72 * smoothstep(0.0095, 0.0030, dTail));
 
-    // Luminous head bead
-    vec2 hp = proj(normState(yHead), az, el);
-    overBlend(col, alpha, dotC, 0.34 * exp(-dot(p - hp, p - hp) * 650.0));
-    overBlend(col, alpha, dotC, 0.98 * smoothstep(0.020, 0.011, length(p - hp)));
+    vec3 qH = normState(head.w, head.z, head.y);
+    vec2 hp = proj3(qH, az, el).xy;
+    vec2 hFloor = proj3(vec3(qH.x, qH.y, -1.0), az, el).xy;
+    overBlend(col, alpha, dotC, 0.28 * smoothstep(0.004, 0.0014, segDist(p, hp, hFloor)));
+    overBlend(col, alpha, dotC, 0.34 * exp(-dot(p - hp, p - hp) * 700.0));
+    overBlend(col, alpha, dotC, 0.98 * smoothstep(0.019, 0.011, length(p - hp)));
 
     fragColor = vec4(col, alpha);
 }
 >>>
-\figcaption{Hover to rotate the same live #{3}D bursting orbit in #{(z,n,V)} space (orange #{z}-axis, violet #{n}-axis, teal #{V}-axis), colored blue below #{V=-10} and teal above.}
+\figcaption{Hover to continue rotating the three-dimensional periodic bursting orbit in #{(z,n,V)} (#{k_{\mathrm{Ca}}=1}, #{g_{\mathrm{KCa}}=0.25}) together with the three-dimensional critical manifold #{S_{0}} (open rings at #{\mathrm{SN}} and #{\mathrm{H}}), floor #{(z,n)} projection, and highlighted active phase.}
 }
 }
 

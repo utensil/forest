@@ -47,19 +47,17 @@ Pot all at #{4.0} across five competing object–rotation pairs
 \webonly{
 \figure{
 \shadertoy{iTime-3.6}\verb>>>|
-// Planar Monty lateral-voting schematic (FNIP fnip-0214)
-// Left: rotated Pot (90 deg CCW) with 3 sensor patches and vote pulses.
-// Right: live max-evidence bars (teal = displaced voting, amber = bag-of-features).
+// Planar Monty lateral-voting schematic with true e = 0 bar baseline (FNIP fnip-0214)
+// Left: rotated Pot (90 deg CCW), 3 sensor patches, displaced vote pulses, and N_eps search ball.
+// Right: max-evidence bars strictly anchored at e = 0 (positive up, negative down).
+
+float th(float x) { x = clamp(x, -15.0, 15.0); float e = exp(2.0 * x); return (e - 1.0) / (e + 1.0); }
+float ch(float x) { x = clamp(x, -15.0, 15.0); float e = exp(x); return 0.5 * (e + 1.0 / e); }
 
 float segDist(vec2 p, vec2 a, vec2 b) {
     vec2 pa = p - a, ba = b - a;
-    float h = clamp(dot(pa, ba) / max(dot(ba, ba), 1e-6), 0.0, 1.0);
+    float h = clamp(dot(pa, ba) / max(dot(ba, ba), 1e-8), 0.0, 1.0);
     return length(pa - ba * h);
-}
-
-float boxDist(vec2 p, vec2 c, vec2 b) {
-    vec2 d = abs(p - c) - b;
-    return length(max(d, 0.0)) + min(max(d.x, d.y), 0.0);
 }
 
 void overBlend(inout vec3 col, inout float alpha, vec3 c, float a) {
@@ -68,14 +66,16 @@ void overBlend(inout vec3 col, inout float alpha, vec3 c, float a) {
     alpha = a + alpha * (1.0 - a);
 }
 
+float boxDist(vec2 p, vec2 c, vec2 b) {
+    vec2 d = abs(p - c) - b;
+    return length(max(d, 0.0)) + min(max(d.x, d.y), 0.0);
+}
+
 float dashSeg(vec2 p, vec2 a, vec2 b, float period, float duty) {
     vec2 ba = b - a;
-    float len = length(ba);
-    vec2 dir = ba / max(len, 1e-5);
+    vec2 dir = ba / max(length(ba), 1e-5);
     float proj = dot(p - a, dir);
-    float d = segDist(p, a, b);
-    float m = step(fract(proj / period), duty);
-    return smoothstep(0.0055, 0.0022, d) * m;
+    return smoothstep(0.0052, 0.0020, segDist(p, a, b)) * step(fract(proj / period), duty);
 }
 
 void mainImage(out vec4 fragColor, in vec2 fragCoord) {
@@ -86,50 +86,51 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord) {
     vec3 col = vec3(0.0);
     float alpha = 0.0;
 
-    // Palette (high contrast on both light and dark themes)
-    vec3 axisC  = vec3(0.49, 0.53, 0.58);
+    vec3 axisC  = vec3(0.47, 0.51, 0.56);
     vec3 tealC  = vec3(0.11, 0.58, 0.55);
-    vec3 amberC = vec3(0.87, 0.52, 0.14);
+    vec3 negC   = vec3(0.76, 0.28, 0.32);
+    vec3 amberC = vec3(0.86, 0.48, 0.14);
     vec3 sm1C   = vec3(0.90, 0.48, 0.10);
     vec3 sm2C   = vec3(0.54, 0.30, 0.80);
     vec3 sm3C   = vec3(0.22, 0.48, 0.86);
 
-    // Cycle time in [0, 6]:
-    //  [0.0, 1.2): pre-vote tie
-    //  [1.2, 3.6): votes travel from SM2/SM3 into SM1; bars separate
-    //  [3.6, 6.0): hold consensus on (Pot, 90 deg)
     float tc = mod(iTime, 6.0);
-    float voteProg = clamp((tc - 1.2) / 1.8, 0.0, 1.0);
+    float voteProg = clamp((tc - 1.0) / 1.9, 0.0, 1.0);
     float sVote = smoothstep(0.0, 1.0, voteProg);
     float settle = smoothstep(2.6, 3.6, tc);
 
-    // ---- LEFT PANEL: Rotated Pot (90 deg CCW) ----
+    // ---- LEFT PANEL: Rotated Pot (90 deg CCW) + displaced search ball N_eps ----
     vec2 orig = vec2(-0.44, -0.02);
-    float sc = 0.17;
+    float sc = 0.175;
     vec2 sm1 = orig + vec2(0.0, 1.45) * sc;
     vec2 sm2 = orig + vec2(-1.45, 0.0) * sc;
     vec2 sm3 = orig + vec2(1.0, 0.0) * sc;
 
-    // Square body fill & stroke
     float dBox = boxDist(p, orig, vec2(sc));
     overBlend(col, alpha, axisC, 0.10 * smoothstep(0.004, -0.004, dBox));
-    overBlend(col, alpha, axisC, 0.85 * smoothstep(0.007, 0.0025, abs(dBox)));
+    overBlend(col, alpha, axisC, 0.85 * smoothstep(0.0068, 0.0022, abs(dBox)));
 
-    // Faint ghost of Vase opposite knob at (+1.45, 0) fading away during voting
+    // Epsilon search ball N_eps around SM1 (radius 0.25 * sc) glowing as votes land
+    float epsR = 0.25 * sc;
+    float dEps = length(p - sm1) - epsR;
+    overBlend(col, alpha, tealC, (0.10 + 0.16 * settle) * smoothstep(0.004, -0.004, dEps));
+    overBlend(col, alpha, tealC, (0.45 + 0.38 * settle) * smoothstep(0.0048, 0.0016, abs(dEps)));
+
+    // Faint ghost of Vase opposite knob at (+1.45, 0) fading out under displaced voting
     float ghostAlpha = (1.0 - sVote) * 0.48;
     float dGhostStem = segDist(p, orig + vec2(sc, 0.0), orig + vec2(1.45 * sc, 0.0));
     float dGhostKnob = length(p - (orig + vec2(1.45 * sc, 0.0))) - 0.022;
-    overBlend(col, alpha, amberC, ghostAlpha * smoothstep(0.0055, 0.002, dGhostStem));
-    overBlend(col, alpha, amberC, ghostAlpha * smoothstep(0.0055, 0.002, abs(dGhostKnob)));
+    overBlend(col, alpha, amberC, ghostAlpha * smoothstep(0.0052, 0.0018, dGhostStem));
+    overBlend(col, alpha, amberC, ghostAlpha * smoothstep(0.0052, 0.0018, abs(dGhostKnob)));
 
     // True Pot stems and knobs
     float dSt1 = segDist(p, orig + vec2(0.0, sc), sm1);
     float dSt2 = segDist(p, orig + vec2(-sc, 0.0), sm2);
     overBlend(col, alpha, tealC, 0.90 * smoothstep(0.0065, 0.0022, min(dSt1, dSt2)));
-    overBlend(col, alpha, tealC, 0.92 * smoothstep(0.004, -0.004, length(p - sm1) - 0.025));
-    overBlend(col, alpha, tealC, 0.92 * smoothstep(0.004, -0.004, length(p - sm2) - 0.025));
+    overBlend(col, alpha, tealC, 0.92 * smoothstep(0.004, -0.004, length(p - sm1) - 0.024));
+    overBlend(col, alpha, tealC, 0.92 * smoothstep(0.004, -0.004, length(p - sm2) - 0.024));
 
-    // Instantaneous displacement vectors into SM1
+    // Displacement vectors into SM1
     overBlend(col, alpha, sm2C, 0.72 * dashSeg(p, sm2, sm1, 0.032, 0.55));
     overBlend(col, alpha, sm3C, 0.72 * dashSeg(p, sm3, sm1, 0.032, 0.55));
 
@@ -137,17 +138,17 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord) {
     if (voteProg > 0.0 && voteProg < 1.0) {
         vec2 q2 = mix(sm2, sm1, sVote);
         vec2 q3 = mix(sm3, sm1, sVote);
-        overBlend(col, alpha, sm2C, 0.95 * smoothstep(0.020, 0.004, length(p - q2)));
-        overBlend(col, alpha, sm3C, 0.95 * smoothstep(0.020, 0.004, length(p - q3)));
-        overBlend(col, alpha, sm2C, 0.28 * exp(-dot(p - q2, p - q2) * 520.0));
-        overBlend(col, alpha, sm3C, 0.28 * exp(-dot(p - q3, p - q3) * 520.0));
+        overBlend(col, alpha, sm2C, 0.95 * smoothstep(0.019, 0.004, length(p - q2)));
+        overBlend(col, alpha, sm3C, 0.95 * smoothstep(0.019, 0.004, length(p - q3)));
+        overBlend(col, alpha, sm2C, 0.28 * exp(-dot(p - q2, p - q2) * 550.0));
+        overBlend(col, alpha, sm3C, 0.28 * exp(-dot(p - q3, p - q3) * 550.0));
     }
 
-    // Consensus ring around SM1 once votes arrive
+    // Expanding consensus ring on SM1
     if (settle > 0.0) {
-        float rRing = 0.040 + 0.028 * smoothstep(2.6, 4.4, tc);
+        float rRing = epsR + 0.030 * smoothstep(2.6, 4.4, tc);
         float aRing = settle * (1.0 - 0.55 * smoothstep(3.4, 6.0, tc));
-        overBlend(col, alpha, tealC, 0.65 * aRing * smoothstep(0.0055, 0.002, abs(length(p - sm1) - rRing)));
+        overBlend(col, alpha, tealC, 0.65 * aRing * smoothstep(0.0052, 0.0018, abs(length(p - sm1) - rRing)));
     }
 
     // Three sensor patch markers
@@ -155,70 +156,59 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord) {
     overBlend(col, alpha, sm2C, 0.98 * smoothstep(0.003, -0.003, length(p - sm2) - 0.015));
     overBlend(col, alpha, sm3C, 0.98 * smoothstep(0.003, -0.003, length(p - sm3) - 0.015));
 
-    // ---- RIGHT PANEL: Max evidence bars (e in [-1, 4.5]) ----
-    vec2 bx0 = vec2(0.04, -0.30);
-    float bw = 0.72, bh = 0.62;
-    vec2 bx1 = bx0 + vec2(bw, 0.0);
-    vec2 by1 = bx0 + vec2(0.0, bh);
+    // ---- RIGHT PANEL: Evidence bars strictly anchored at e = 0 (range [-1.4, 4.5]) ----
+    vec2 bx0 = vec2(0.05, -0.34);
+    float bw = 0.72, bh = 0.68;
+    float eMin = -1.4, eSpan = 5.9;
+    float yZero = bx0.y + ((0.0 - eMin) / eSpan) * bh;
+    float yNeg1 = bx0.y + ((-1.0 - eMin) / eSpan) * bh;
+    float yTwo  = bx0.y + ((2.0 - eMin) / eSpan) * bh;
+    float yFour = bx0.y + ((4.0 - eMin) / eSpan) * bh;
 
-    // Axes and e=0 dashed baseline
-    overBlend(col, alpha, axisC, 0.90 * smoothstep(0.0055, 0.002, segDist(p, bx0, bx1)));
-    overBlend(col, alpha, axisC, 0.90 * smoothstep(0.0055, 0.002, segDist(p, bx0, by1)));
-    float yZero = bx0.y + (1.0 / 5.5) * bh;
-    overBlend(col, alpha, axisC, 0.45 * dashSeg(p, vec2(bx0.x, yZero), vec2(bx1.x, yZero), 0.032, 0.5));
-    float yTwo = bx0.y + (3.0 / 5.5) * bh;
-    float yFour = bx0.y + (5.0 / 5.5) * bh;
-    overBlend(col, alpha, axisC, 0.25 * dashSeg(p, vec2(bx0.x, yTwo), vec2(bx1.x, yTwo), 0.032, 0.45));
-    overBlend(col, alpha, axisC, 0.25 * dashSeg(p, vec2(bx0.x, yFour), vec2(bx1.x, yFour), 0.032, 0.45));
+    // Reference gridlines at e = -1, 2, 4 and solid e = 0 zero-axis
+    overBlend(col, alpha, axisC, 0.26 * dashSeg(p, vec2(bx0.x, yNeg1), vec2(bx0.x + bw, yNeg1), 0.032, 0.45));
+    overBlend(col, alpha, axisC, 0.26 * dashSeg(p, vec2(bx0.x, yTwo),  vec2(bx0.x + bw, yTwo),  0.032, 0.45));
+    overBlend(col, alpha, axisC, 0.26 * dashSeg(p, vec2(bx0.x, yFour), vec2(bx0.x + bw, yFour), 0.032, 0.45));
+    overBlend(col, alpha, axisC, 0.90 * smoothstep(0.0055, 0.0020, segDist(p, vec2(bx0.x, yZero), vec2(bx0.x + bw, yZero))));
+    overBlend(col, alpha, axisC, 0.90 * smoothstep(0.0055, 0.0020, segDist(p, bx0, bx0 + vec2(0.0, bh))));
 
-    // Exact computed values from monty_voting.py:
-    //   Pre-vote (t=0):   Can 1.0, Mug 2.0, Vase 2.0, Pot 2.0
-    //   Displaced vote:   Can -1.0, Mug 2.0, Vase 2.0, Pot 4.0
-    //   Bag-of-features:  Can 1.0, Mug 4.0, Vase 4.0, Pot 4.0
-    float d0 = mix(1.0, -1.0, sVote); float b0 = mix(1.0, 1.0, sVote);
-    float d1 = mix(2.0,  2.0, sVote); float b1 = mix(2.0, 4.0, sVote);
-    float d2 = mix(2.0,  2.0, sVote); float b2 = mix(2.0, 4.0, sVote);
+    // Exact computed values from monty_voting.py
+    float d0 = mix(1.0, -1.0, sVote); float b0 = 1.0;
+    float d1 = 2.0;                   float b1 = mix(2.0, 4.0, sVote);
+    float d2 = 2.0;                   float b2 = mix(2.0, 4.0, sVote);
     float d3 = mix(2.0,  4.0, sVote); float b3 = mix(2.0, 4.0, sVote);
 
     float barW = 0.031;
-    // Unrolled loop (GLSL ES 1.00 safe)
-    float valsD, valsB;
     for (int i = 0; i < 4; i++) {
-        if (i == 0) { valsD = d0; valsB = b0; }
-        else if (i == 1) { valsD = d1; valsB = b1; }
-        else if (i == 2) { valsD = d2; valsB = b2; }
-        else { valsD = d3; valsB = b3; }
+        float valsD = (i == 0) ? d0 : (i == 1 ? d1 : (i == 2 ? d2 : d3));
+        float valsB = (i == 0) ? b0 : (i == 1 ? b1 : (i == 2 ? b2 : b3));
 
         float xc = bx0.x + 0.11 + float(i) * 0.17;
-        float hD = max(0.004, (valsD + 1.0) / 5.5 * bh);
-        float hB = max(0.004, (valsB + 1.0) / 5.5 * bh);
+        float yD = bx0.y + ((valsD - eMin) / eSpan) * bh;
+        float yB = bx0.y + ((valsB - eMin) / eSpan) * bh;
 
-        vec2 cD = vec2(xc - 0.036, bx0.y + 0.5 * hD);
-        vec2 cB = vec2(xc + 0.036, bx0.y + 0.5 * hB);
+        float hD = max(0.003, abs(yD - yZero));
+        float hB = max(0.003, abs(yB - yZero));
+        vec2 cD = vec2(xc - 0.036, 0.5 * (yZero + yD));
+        vec2 cB = vec2(xc + 0.036, 0.5 * (yZero + yB));
 
         float boxD = boxDist(p, cD, vec2(barW, 0.5 * hD));
         float boxB = boxDist(p, cB, vec2(barW, 0.5 * hB));
 
-        overBlend(col, alpha, tealC,  (i == 3 ? 0.96 : 0.80) * smoothstep(0.003, -0.003, boxD));
-        overBlend(col, alpha, amberC, 0.72 * smoothstep(0.003, -0.003, boxB));
+        vec3 colD = valsD < 0.0 ? negC : tealC;
+        overBlend(col, alpha, colD,   (i == 3 ? 0.96 : 0.84) * smoothstep(0.003, -0.003, boxD));
+        overBlend(col, alpha, amberC, 0.76 * smoothstep(0.003, -0.003, boxB));
 
-        // Snug highlight outline on winning displaced Pot bar once consensus settles
-        if (i == 3 && settle > 0.0 && p.y >= bx0.y) {
+        if (i == 3 && settle > 0.0) {
             overBlend(col, alpha, tealC, 0.92 * settle * smoothstep(0.006, 0.0018, abs(boxD - 0.002)));
         }
-
-        // Small object ticks below x-axis
-        overBlend(col, alpha, axisC, 0.8 * smoothstep(0.005, 0.002, segDist(p, vec2(xc, bx0.y), vec2(xc, bx0.y - 0.018))));
+        overBlend(col, alpha, axisC, 0.80 * smoothstep(0.005, 0.002, segDist(p, vec2(xc, yZero), vec2(xc, yZero - 0.016))));
     }
-
-    // Compact legend swatches (top of right panel)
-    overBlend(col, alpha, tealC, 0.92 * smoothstep(0.003, -0.003, boxDist(p, vec2(bx0.x + 0.06, bx0.y + bh + 0.055), vec2(0.025, 0.015))));
-    overBlend(col, alpha, amberC, 0.78 * smoothstep(0.003, -0.003, boxDist(p, vec2(bx0.x + 0.34, bx0.y + bh + 0.055), vec2(0.025, 0.015))));
 
     fragColor = vec4(col, alpha);
 }
 >>>
-\figcaption{Hover to animate one lateral-voting cycle from the pre-vote tie (#{t=0}) through the arrival of displacement-transformed votes from #{\mathrm{SM}_{2}} (violet) and #{\mathrm{SM}_{3}} (blue) into #{\mathrm{SM}_{1}} (orange). Teal bars (displaced voting) isolate \strong{Pot} at #{e=4.0} (#{R=90^{\circ}}); amber bars (bag-of-features) leave Mug, Vase, and Pot tied at #{4.0}. Horizontal dashes mark #{e=0,2,4}.}
+\figcaption{Hover to play from #{t=0} (unhover to pause). Left: rotated Pot (#{90^{\circ}} CCW) with displacement-transformed vote pulses from #{\mathrm{SM}_{2}} (violet) and #{\mathrm{SM}_{3}} (blue) arriving inside the #{\varepsilon}-search ball #{\mathcal{N}_{\varepsilon}} around #{\mathrm{SM}_{1}} (orange) while the opposite-knob Vase ghost fades. Right: max evidence anchored at the solid #{e=0} baseline (teal/crimson: displaced voting, isolating Pot at #{4.0} and penalizing Can to #{-1.0}; amber: bag-of-features tie at #{4.0}; dashed gridlines at #{e=-1,2,4}).}
 }
 }
 
@@ -241,33 +231,35 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord) {
 % Right panel: Object max-evidence comparison (displaced vs bag-of-features)
 \begin{scope}[shift={(4.0,-1.15)}]
   \node[font=\sffamily\footnotesize\bfseries] at (2.4,3.4) {Max evidence after 1 voting step};
-  \draw[->] (0,0) -- (4.8,0) node[right] {object};
-  \draw[->] (0,0) -- (0,2.85) node[above] {$e$};
-  \draw[gray!50,dashed] (0,0.49) -- (4.7,0.49);
-  \node[left,font=\sffamily\scriptsize] at (0,0.0) {$-1.0$};
+  \draw[->] (0,0.49) -- (4.8,0.49) node[right] {object};
+  \draw[->] (0,-0.15) -- (0,2.85) node[above] {$e$};
+  \draw[gray!35,dashed] (0,0.00) -- (4.7,0.00);
+  \draw[gray!35,dashed] (0,1.47) -- (4.7,1.47);
+  \draw[gray!35,dashed] (0,2.45) -- (4.7,2.45);
+  \node[left,font=\sffamily\scriptsize] at (0,0.00) {$-1.0$};
   \node[left,font=\sffamily\scriptsize] at (0,0.49) {$0.0$};
   \node[left,font=\sffamily\scriptsize] at (0,1.47) {$2.0$};
   \node[left,font=\sffamily\scriptsize] at (0,2.45) {$4.0$};
-  \fill[teal!70!black] (0.41,0) rectangle (0.63,0.00);
-  \fill[orange!80!black!70] (0.67,0) rectangle (0.89,0.98);
-  \node[below] at (0.65,0) {Can};
-  \node[above,font=\sffamily\tiny,teal!60!black] at (0.49,0.00) {-1.0};
-  \node[above,font=\sffamily\tiny,orange!70!black] at (0.81,0.98) {1.0};
-  \fill[teal!70!black] (1.51,0) rectangle (1.73,1.47);
-  \fill[orange!80!black!70] (1.77,0) rectangle (1.99,2.45);
-  \node[below] at (1.75,0) {Mug};
-  \node[above,font=\sffamily\tiny,teal!60!black] at (1.59,1.47) {2.0};
-  \node[above,font=\sffamily\tiny,orange!70!black] at (1.91,2.45) {4.0};
-  \fill[teal!70!black] (2.61,0) rectangle (2.83,1.47);
-  \fill[orange!80!black!70] (2.87,0) rectangle (3.09,2.45);
-  \node[below] at (2.85,0) {Vase};
-  \node[above,font=\sffamily\tiny,teal!60!black] at (2.69,1.47) {2.0};
-  \node[above,font=\sffamily\tiny,orange!70!black] at (3.01,2.45) {4.0};
-  \fill[teal!70!black] (3.71,0) rectangle (3.93,2.45);
-  \fill[orange!80!black!70] (3.97,0) rectangle (4.19,2.45);
-  \node[below] at (3.95,0) {Pot};
-  \node[above,font=\sffamily\tiny,teal!60!black] at (3.79,2.45) {4.0};
-  \node[above,font=\sffamily\tiny,orange!70!black] at (4.11,2.45) {4.0};
+  \fill[red!65!black!75] (0.41,0.49) rectangle (0.63,0.00);
+  \fill[orange!80!black!70] (0.67,0.49) rectangle (0.89,0.98);
+  \node[below] at (0.65,-0.22) {Can};
+  \node[below,font=\sffamily\tiny,red!65!black] at (0.48,0.00) {$-1.0$};
+  \node[above,font=\sffamily\tiny,orange!70!black] at (0.82,0.98) {$1.0$};
+  \fill[teal!70!black] (1.51,0.49) rectangle (1.73,1.47);
+  \fill[orange!80!black!70] (1.77,0.49) rectangle (1.99,2.45);
+  \node[below] at (1.75,-0.22) {Mug};
+  \node[above,font=\sffamily\tiny,teal!60!black] at (1.58,1.47) {$2.0$};
+  \node[above,font=\sffamily\tiny,orange!70!black] at (1.92,2.45) {$4.0$};
+  \fill[teal!70!black] (2.61,0.49) rectangle (2.83,1.47);
+  \fill[orange!80!black!70] (2.87,0.49) rectangle (3.09,2.45);
+  \node[below] at (2.85,-0.22) {Vase};
+  \node[above,font=\sffamily\tiny,teal!60!black] at (2.68,1.47) {$2.0$};
+  \node[above,font=\sffamily\tiny,orange!70!black] at (3.02,2.45) {$4.0$};
+  \fill[teal!70!black] (3.71,0.49) rectangle (3.93,2.45);
+  \fill[orange!80!black!70] (3.97,0.49) rectangle (4.19,2.45);
+  \node[below] at (3.95,-0.22) {Pot};
+  \node[above,font=\sffamily\tiny,teal!60!black] at (3.78,2.45) {$4.0$};
+  \node[above,font=\sffamily\tiny,orange!70!black] at (4.12,2.45) {$4.0$};
   \fill[teal!70!black] (0.55,2.95) rectangle (0.78,3.13); \node[right,font=\sffamily\scriptsize] at (0.80,3.04) {displaced};
   \fill[orange!80!black!70] (2.35,2.95) rectangle (2.58,3.13); \node[right,font=\sffamily\scriptsize] at (2.60,3.04) {bag-of-features};
 \end{scope}
