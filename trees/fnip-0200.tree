@@ -58,7 +58,224 @@ different points of its own flow when the pulse arrived.}
 \end{scope}
 \end{tikzpicture}}
 
-\webonly{\<html:img>[src]{/forest/images/fnip/wc-ongoing-stim.svg}[alt]{Animated Wilson-Cowan bistable phase plane and traces split by an identical pulse}[class]{fnip-anim}}
+\webonly{
+\figure{
+\shadertoy{iTime-3.2}\verb>>>|
+// Wilson-Cowan bistable phase plane & identical-pulse splitting (Cowan et al. 2016, eq. 7).
+// Hover to continue animation (t in [0, 220] ms looped over 8 s).
+
+float wcSig(float x) {
+    return 1.0 / (1.0 + exp(-clamp(x, -30.0, 30.0)));
+}
+
+float wcF(float x, float a, float th) {
+    return wcSig(a * (x - th)) - wcSig(-a * th);
+}
+
+vec2 wcVel(vec2 y, float hE) {
+    float E = y.x;
+    float I = y.y;
+    float uE = 12.0 * E - 4.0 * I + hE;
+    float uI = 13.0 * E - 11.0 * I;
+    float dE = (-E + (1.0 - E) * wcF(uE, 1.2, 2.8)) / 10.0;
+    float dI = (-I + (1.0 - I) * wcF(uI, 1.0, 4.0)) / 10.0;
+    return vec2(dE, dI);
+}
+
+vec2 wcRk2(vec2 y, float hE, float dt) {
+    vec2 k1 = wcVel(y, hE);
+    vec2 k2 = wcVel(y + 0.5 * dt * k1, hE);
+    return y + dt * k2;
+}
+
+float pulseDrive(float t) {
+    return (t >= 15.0 && t <= 30.0) ? 0.85 : 0.0;
+}
+
+float segDist(vec2 p, vec2 a, vec2 b) {
+    vec2 pa = p - a, ba = b - a;
+    float h = clamp(dot(pa, ba) / max(dot(ba, ba), 1e-8), 0.0, 1.0);
+    return length(pa - ba * h);
+}
+
+void overBlend(inout vec3 col, inout float alpha, vec3 c, float a) {
+    col = c * a + col * (1.0 - a);
+    alpha = a + alpha * (1.0 - a);
+}
+
+void mainImage(out vec4 fragColor, in vec2 fragCoord) {
+    vec2 uv = fragCoord / iResolution.xy; // [0,1]x[0,1], 16:9
+    float tCur = mod(iTime * 27.5, 220.0); // 8 s per 220 ms loop
+    float hNow = pulseDrive(tCur);
+
+    vec3 col = vec3(0.0);
+    float alpha = 0.0;
+
+    vec3 axisCol = vec3(0.49, 0.53, 0.57);
+    vec3 subCol = vec3(0.129, 0.569, 0.549); // teal #21918c
+    vec3 supCol = vec3(0.769, 0.353, 0.702); // magenta #c45ab3
+    vec2 hiEq = vec2(0.4625, 0.2434);
+    vec2 sadEq = vec2(0.1780, 0.0628);
+
+    // Left panel: phase plane (E, I) in uv.x in [0.05, 0.47], uv.y in [0.12, 0.88]
+    vec2 pMin = vec2(0.05, 0.12);
+    vec2 pMax = vec2(0.47, 0.88);
+    vec2 eMax = vec2(0.56, 0.42);
+    if (uv.x >= pMin.x && uv.x <= pMax.x && uv.y >= pMin.y && uv.y <= pMax.y) {
+        vec2 loc = (uv - pMin) / (pMax - pMin);
+        vec2 st = loc * eMax;
+
+        // Basin-of-attraction shading at instantaneous drive hNow
+        vec2 q = st;
+        for (int i = 0; i < 42; i++) {
+            q = wcRk2(q, hNow, 3.0);
+        }
+        float inHigh = smoothstep(0.18, 0.32, q.x);
+        vec3 basinTint = mix(subCol, supCol, inHigh);
+        overBlend(col, alpha, basinTint, mix(0.08, 0.14, inHigh));
+
+        // Subtle stream/speed lines via short arrow-direction modulus
+        vec2 v = wcVel(st, hNow);
+        float vn = length(v);
+        float flowBand = 0.5 + 0.5 * sin(dot(st, normalize(v + vec2(1e-6))) * 95.0 - tCur * 0.12);
+        overBlend(col, alpha, mix(subCol, supCol, inHigh), 0.045 * smoothstep(0.75, 1.0, flowBand) * smoothstep(0.002, 0.015, vn));
+
+        // Instantaneous nullclines dE/dt = 0 and dI/dt = 0
+        float dE = abs(v.x);
+        float dI = abs(v.y);
+        float eNull = 1.0 - smoothstep(0.0004, 0.0013, dE);
+        float iNull = 1.0 - smoothstep(0.0003, 0.0010, dI);
+        overBlend(col, alpha, vec3(0.82, 0.48, 0.18), 0.48 * eNull);
+        overBlend(col, alpha, axisCol, 0.42 * iNull);
+
+        // Live trajectories (sub: (0.02, 0.01), sup: (0.08, 0.01))
+        vec2 s0 = vec2(0.02, 0.01);
+        vec2 s1 = vec2(0.08, 0.01);
+        float dSub = 10.0, dSup = 10.0;
+        float dSubFull = 10.0, dSupFull = 10.0;
+        vec2 subCur = s0, supCur = s1;
+        float dt = 220.0 / 88.0;
+        for (int i = 0; i < 88; i++) {
+            float ti = float(i) * dt;
+            float hi = pulseDrive(ti + 0.5 * dt);
+            vec2 n0 = wcRk2(s0, hi, dt);
+            vec2 n1 = wcRk2(s1, hi, dt);
+            vec2 p0 = (s0 / eMax) * (pMax - pMin) + pMin;
+            vec2 p1 = (n0 / eMax) * (pMax - pMin) + pMin;
+            vec2 q0 = (s1 / eMax) * (pMax - pMin) + pMin;
+            vec2 q1 = (n1 / eMax) * (pMax - pMin) + pMin;
+            float aspectD0 = segDist(uv * vec2(16.0, 9.0), p0 * vec2(16.0, 9.0), p1 * vec2(16.0, 9.0));
+            float aspectD1 = segDist(uv * vec2(16.0, 9.0), q0 * vec2(16.0, 9.0), q1 * vec2(16.0, 9.0));
+            dSubFull = min(dSubFull, aspectD0);
+            dSupFull = min(dSupFull, aspectD1);
+            if (ti <= tCur) {
+                dSub = min(dSub, aspectD0);
+                dSup = min(dSup, aspectD1);
+                subCur = n0;
+                supCur = n1;
+            }
+            s0 = n0;
+            s1 = n1;
+        }
+        overBlend(col, alpha, subCol, 0.28 * (1.0 - smoothstep(0.035, 0.065, dSubFull)));
+        overBlend(col, alpha, supCol, 0.28 * (1.0 - smoothstep(0.035, 0.065, dSupFull)));
+        overBlend(col, alpha, subCol, 0.95 * (1.0 - smoothstep(0.045, 0.085, dSub)));
+        overBlend(col, alpha, supCol, 0.95 * (1.0 - smoothstep(0.045, 0.085, dSup)));
+
+        // Unforced equilibria markers (low, saddle open ring, high)
+        vec2 aspect = vec2(16.0, 9.0);
+        vec2 lowP = pMin * aspect;
+        vec2 sadP = ((sadEq / eMax) * (pMax - pMin) + pMin) * aspect;
+        vec2 hiP  = ((hiEq  / eMax) * (pMax - pMin) + pMin) * aspect;
+        vec2 uvA = uv * aspect;
+        overBlend(col, alpha, axisCol, 1.0 - smoothstep(0.08, 0.12, length(uvA - lowP)));
+        overBlend(col, alpha, axisCol, 1.0 - smoothstep(0.08, 0.12, length(uvA - hiP)));
+        float rs = length(uvA - sadP);
+        overBlend(col, alpha, axisCol, smoothstep(0.06, 0.085, rs) * (1.0 - smoothstep(0.115, 0.14, rs)));
+
+        // Moving state beads
+        vec2 c0 = ((subCur / eMax) * (pMax - pMin) + pMin) * aspect;
+        vec2 c1 = ((supCur / eMax) * (pMax - pMin) + pMin) * aspect;
+        overBlend(col, alpha, subCol, 1.0 - smoothstep(0.13, 0.18, length(uvA - c0)));
+        overBlend(col, alpha, supCol, 1.0 - smoothstep(0.13, 0.18, length(uvA - c1)));
+    }
+
+    // Left axes
+    vec2 uvA = uv * vec2(16.0, 9.0);
+    float dAxL = min(
+        segDist(uvA, vec2(0.05, 0.12) * vec2(16.0, 9.0), vec2(0.47, 0.12) * vec2(16.0, 9.0)),
+        segDist(uvA, vec2(0.05, 0.12) * vec2(16.0, 9.0), vec2(0.05, 0.88) * vec2(16.0, 9.0))
+    );
+    overBlend(col, alpha, axisCol, 0.85 * (1.0 - smoothstep(0.02, 0.045, dAxL)));
+
+    // Right panel: E(t) trace split under identical 15-30 ms pulse
+    vec2 tMin = vec2(0.54, 0.12);
+    vec2 tMax = vec2(0.96, 0.88);
+    if (uv.x >= tMin.x && uv.x <= tMax.x && uv.y >= tMin.y && uv.y <= tMax.y) {
+        float tPix = (uv.x - tMin.x) / (tMax.x - tMin.x) * 220.0;
+        // Pulse band
+        if (tPix >= 15.0 && tPix <= 30.0) {
+            overBlend(col, alpha, vec3(0.82, 0.48, 0.18), 0.18 + 0.14 * float(hNow > 0.0));
+        }
+        // Scanline cursor
+        float curX = tMin.x + (tCur / 220.0) * (tMax.x - tMin.x);
+        float dCur = abs(uv.x - curX) * 16.0;
+        overBlend(col, alpha, axisCol, 0.35 * (1.0 - smoothstep(0.015, 0.04, dCur)));
+
+        // Integrate traces live
+        vec2 s0 = vec2(0.02, 0.01);
+        vec2 s1 = vec2(0.08, 0.01);
+        float dSub = 10.0, dSup = 10.0;
+        float dSubF = 10.0, dSupF = 10.0;
+        vec2 subCur = s0, supCur = s1;
+        float dt = 220.0 / 88.0;
+        for (int i = 0; i < 88; i++) {
+            float ti = float(i) * dt;
+            float tn = ti + dt;
+            float hi = pulseDrive(ti + 0.5 * dt);
+            vec2 n0 = wcRk2(s0, hi, dt);
+            vec2 n1 = wcRk2(s1, hi, dt);
+            vec2 p0 = vec2(tMin.x + ti / 220.0 * (tMax.x - tMin.x), tMin.y + s0.x / 0.56 * (tMax.y - tMin.y)) * vec2(16.0, 9.0);
+            vec2 p1 = vec2(tMin.x + tn / 220.0 * (tMax.x - tMin.x), tMin.y + n0.x / 0.56 * (tMax.y - tMin.y)) * vec2(16.0, 9.0);
+            vec2 q0 = vec2(tMin.x + ti / 220.0 * (tMax.x - tMin.x), tMin.y + s1.x / 0.56 * (tMax.y - tMin.y)) * vec2(16.0, 9.0);
+            vec2 q1 = vec2(tMin.x + tn / 220.0 * (tMax.x - tMin.x), tMin.y + n1.x / 0.56 * (tMax.y - tMin.y)) * vec2(16.0, 9.0);
+            float a0 = segDist(uvA, p0, p1);
+            float a1 = segDist(uvA, q0, q1);
+            dSubF = min(dSubF, a0);
+            dSupF = min(dSupF, a1);
+            if (ti <= tCur) {
+                dSub = min(dSub, a0);
+                dSup = min(dSup, a1);
+                subCur = n0;
+                supCur = n1;
+            }
+            s0 = n0;
+            s1 = n1;
+        }
+        overBlend(col, alpha, subCol, 0.25 * (1.0 - smoothstep(0.035, 0.065, dSubF)));
+        overBlend(col, alpha, supCol, 0.25 * (1.0 - smoothstep(0.035, 0.065, dSupF)));
+        overBlend(col, alpha, subCol, 0.95 * (1.0 - smoothstep(0.045, 0.085, dSub)));
+        overBlend(col, alpha, supCol, 0.95 * (1.0 - smoothstep(0.045, 0.085, dSup)));
+
+        vec2 c0 = vec2(tMin.x + tCur / 220.0 * (tMax.x - tMin.x), tMin.y + subCur.x / 0.56 * (tMax.y - tMin.y)) * vec2(16.0, 9.0);
+        vec2 c1 = vec2(tMin.x + tCur / 220.0 * (tMax.x - tMin.x), tMin.y + supCur.x / 0.56 * (tMax.y - tMin.y)) * vec2(16.0, 9.0);
+        overBlend(col, alpha, subCol, 1.0 - smoothstep(0.13, 0.18, length(uvA - c0)));
+        overBlend(col, alpha, supCol, 1.0 - smoothstep(0.13, 0.18, length(uvA - c1)));
+    }
+
+    // Right axes
+    float dAxR = min(
+        segDist(uvA, vec2(0.54, 0.12) * vec2(16.0, 9.0), vec2(0.96, 0.12) * vec2(16.0, 9.0)),
+        segDist(uvA, vec2(0.54, 0.12) * vec2(16.0, 9.0), vec2(0.54, 0.88) * vec2(16.0, 9.0))
+    );
+    overBlend(col, alpha, axisCol, 0.85 * (1.0 - smoothstep(0.02, 0.045, dAxR)));
+
+    fragColor = vec4(col, alpha);
+}
+>>>
+\figcaption{Live GPU Wilson–Cowan phase plane: basin-of-attraction shading (teal: #{E_{\mathrm{low}}}, magenta: #{E_{\mathrm{high}}}), nullclines (amber: #{\dot E=0}, gray: #{\dot I=0}), and both pulse-split trajectories; hover to continue animation.}
+}
+}
 
 \p{In both panels, the dotted curve starts at #{(0.02,0.01)} and
 relaxes to #{E_{\mathrm{low}}}; the solid curve starts at

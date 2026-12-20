@@ -111,7 +111,217 @@ measurement noise).}
 \end{scope}
 \end{tikzpicture}}
 
-\webonly{\<html:img>[src]{/forest/images/fnip/obs-kalman-filter.svg}[alt]{Animated Kalman filter reconstructing hidden inhibitory coordinate I from noisy excitatory observations E}[class]{fnip-anim}}
+\webonly{
+\figure{
+\shadertoy{iTime-2.2}\verb>>>|
+// Live GPU Wilson-Cowan oscillator + Extended Kalman Filter reconstructing
+// hidden inhibitory state I from noisy excitatory readout y = E + v.
+// Hover to continue animation (t in [0, 200] ms looped over 8 s).
+
+float wcSig(float x) {
+    return 1.0 / (1.0 + exp(-clamp(x, -30.0, 30.0)));
+}
+
+float wcF(float x, float a, float th) {
+    return wcSig(a * (x - th)) - wcSig(-a * th);
+}
+
+float wcDF(float x, float a, float th) {
+    float s = wcSig(a * (x - th));
+    return a * s * (1.0 - s);
+}
+
+vec2 oscVel(vec2 y) {
+    float E = y.x, I = y.y;
+    float uE = 16.0 * E - 12.0 * I + 1.25;
+    float uI = 15.0 * E - 3.0 * I;
+    return vec2(
+        (-E + (1.0 - E) * wcF(uE, 1.3, 4.0)) / 10.0,
+        (-I + (1.0 - I) * wcF(uI, 2.0, 3.7)) / 10.0
+    );
+}
+
+mat2 oscJac(vec2 y) {
+    float E = y.x, I = y.y;
+    float uE = 16.0 * E - 12.0 * I + 1.25;
+    float uI = 15.0 * E - 3.0 * I;
+    float fE = wcF(uE, 1.3, 4.0), dfE = wcDF(uE, 1.3, 4.0);
+    float fI = wcF(uI, 2.0, 3.7), dfI = wcDF(uI, 2.0, 3.7);
+    float a = (-1.0 - fE + (1.0 - E) * 16.0 * dfE) / 10.0;
+    float b = (-(1.0 - E) * 12.0 * dfE) / 10.0;
+    float c = ((1.0 - I) * 15.0 * dfI) / 10.0;
+    float d = (-1.0 - fI - (1.0 - I) * 3.0 * dfI) / 10.0;
+    return mat2(a, c, b, d); // column-major
+}
+
+mat2 tr2(mat2 m) {
+    return mat2(m[0][0], m[1][0], m[0][1], m[1][1]);
+}
+
+vec2 oscRk2(vec2 y, float dt) {
+    vec2 k1 = oscVel(y);
+    return y + dt * oscVel(y + 0.5 * dt * k1);
+}
+
+float hashNoise(float k) {
+    // Box-Muller-like deterministic zero-mean noise ~ N(0, 1)
+    float u1 = max(fract(sin(k * 12.9898 + 1.23) * 43758.5453), 1e-4);
+    float u2 = fract(sin(k * 78.233 + 4.56) * 24634.6345);
+    return clamp(sqrt(-2.0 * log(u1)) * cos(6.2831853 * u2), -2.5, 2.5);
+}
+
+float segDist(vec2 p, vec2 a, vec2 b) {
+    vec2 pa = p - a, ba = b - a;
+    float h = clamp(dot(pa, ba) / max(dot(ba, ba), 1e-8), 0.0, 1.0);
+    return length(pa - ba * h);
+}
+
+void overBlend(inout vec3 col, inout float alpha, vec3 c, float a) {
+    col = c * a + col * (1.0 - a);
+    alpha = a + alpha * (1.0 - a);
+}
+
+void mainImage(out vec4 fragColor, in vec2 fragCoord) {
+    vec2 uv = fragCoord / iResolution.xy;
+    vec2 aspect = vec2(16.0, 9.0);
+    vec2 uvA = uv * aspect;
+    float tCur = mod(iTime * 25.0, 200.0);
+
+    vec3 col = vec3(0.0);
+    float alpha = 0.0;
+
+    vec3 axisCol = vec3(0.49, 0.53, 0.57);
+    vec3 trueCol = vec3(0.129, 0.569, 0.549); // teal #21918c
+    vec3 estCol  = vec3(0.769, 0.353, 0.702); // magenta #c45ab3
+
+    vec2 pMin = vec2(0.05, 0.12), pMax = vec2(0.47, 0.88);
+    vec2 sMax = vec2(0.36, 0.40);
+    vec2 tMin = vec2(0.54, 0.12), tMax = vec2(0.96, 0.88);
+
+    // Subtle coordinate grid in left panel (clean monograph aesthetic)
+    if (uv.x >= pMin.x && uv.x <= pMax.x && uv.y >= pMin.y && uv.y <= pMax.y) {
+        vec2 st = ((uv - pMin) / (pMax - pMin)) * sMax;
+        float gx = 1.0 - smoothstep(0.001, 0.003, abs(fract(st.x / 0.1 + 0.5) - 0.5) * 0.1);
+        float gy = 1.0 - smoothstep(0.001, 0.003, abs(fract(st.y / 0.1 + 0.5) - 0.5) * 0.1);
+        overBlend(col, alpha, axisCol, 0.10 * max(gx, gy));
+    }
+
+    // Live simulation of true oscillator, EKF (observing y = E + noise), and open-loop prediction
+    vec2 xt = vec2(0.109, 0.025); // on limit cycle
+    vec2 xh = vec2(0.05, 0.35);
+    vec2 xo = vec2(0.05, 0.35);
+    mat2 P = mat2(0.05, 0.0, 0.0, 0.05);
+    float R = 0.03 * 0.03;
+    mat2 Q = mat2(1e-4, 0.0, 0.0, 1e-4);
+    float dt = 200.0 / 160.0;
+
+    float dT_p = 10.0, dE_p = 10.0;
+    float dT_t = 10.0, dE_t = 10.0, dO_t = 10.0;
+    float dT_tf = 10.0, dO_tf = 10.0;
+    vec2 xtCur = xt, xhCur = xh;
+    mat2 Pcur = P;
+
+    for (int i = 0; i < 160; i++) {
+        float ti = float(i) * dt;
+        float tn = ti + dt;
+        vec2 xtN = oscRk2(xt, dt);
+        vec2 xoN = oscRk2(xo, dt);
+
+        // EKF predict
+        vec2 xp = oscRk2(xh, dt);
+        mat2 J = oscJac(xh);
+        mat2 F = mat2(1.0) + dt * J;
+        mat2 Pp = F * P * tr2(F) + Q;
+
+        // Noisy excitatory-only measurement y = E + v
+        float yMeas = xtN.x + 0.03 * hashNoise(float(i));
+        float S = Pp[0][0] + R;
+        vec2 K = vec2(Pp[0][0], Pp[0][1]) / S;
+        vec2 xhN = clamp(xp + K * (yMeas - xp.x), vec2(0.0), vec2(1.0));
+        mat2 IKC = mat2(1.0 - K.x, -K.y, 0.0, 1.0);
+        mat2 PN = IKC * Pp;
+
+        // Left panel distances
+        vec2 lp0 = (xt / sMax) * (pMax - pMin) + pMin;
+        vec2 lp1 = (xtN / sMax) * (pMax - pMin) + pMin;
+        vec2 le0 = (xh / sMax) * (pMax - pMin) + pMin;
+        vec2 le1 = (xhN / sMax) * (pMax - pMin) + pMin;
+        // Right panel (I vs t) distances
+        vec2 rp0 = vec2(tMin.x + ti / 200.0 * (tMax.x - tMin.x), tMin.y + xt.y / sMax.y * (tMax.y - tMin.y));
+        vec2 rp1 = vec2(tMin.x + tn / 200.0 * (tMax.x - tMin.x), tMin.y + xtN.y / sMax.y * (tMax.y - tMin.y));
+        vec2 re0 = vec2(tMin.x + ti / 200.0 * (tMax.x - tMin.x), tMin.y + xh.y / sMax.y * (tMax.y - tMin.y));
+        vec2 re1 = vec2(tMin.x + tn / 200.0 * (tMax.x - tMin.x), tMin.y + xhN.y / sMax.y * (tMax.y - tMin.y));
+        vec2 ro0 = vec2(tMin.x + ti / 200.0 * (tMax.x - tMin.x), tMin.y + xo.y / sMax.y * (tMax.y - tMin.y));
+        vec2 ro1 = vec2(tMin.x + tn / 200.0 * (tMax.x - tMin.x), tMin.y + xoN.y / sMax.y * (tMax.y - tMin.y));
+
+        dT_tf = min(dT_tf, segDist(uvA, rp0 * aspect, rp1 * aspect));
+        dO_tf = min(dO_tf, segDist(uvA, ro0 * aspect, ro1 * aspect));
+        if (ti <= tCur) {
+            dT_p = min(dT_p, segDist(uvA, lp0 * aspect, lp1 * aspect));
+            dE_p = min(dE_p, segDist(uvA, le0 * aspect, le1 * aspect));
+            dT_t = min(dT_t, segDist(uvA, rp0 * aspect, rp1 * aspect));
+            dE_t = min(dE_t, segDist(uvA, re0 * aspect, re1 * aspect));
+            dO_t = min(dO_t, segDist(uvA, ro0 * aspect, ro1 * aspect));
+            xtCur = xtN;
+            xhCur = xhN;
+            Pcur = PN;
+        }
+        xt = xtN; xh = xhN; xo = xoN; P = PN;
+    }
+
+    // Draw trajectories
+    overBlend(col, alpha, axisCol, 0.25 * (1.0 - smoothstep(0.03, 0.055, dO_tf)));
+    overBlend(col, alpha, trueCol, 0.24 * (1.0 - smoothstep(0.035, 0.065, dT_tf)));
+    overBlend(col, alpha, axisCol, 0.55 * (1.0 - smoothstep(0.03, 0.06, dO_t)));
+    overBlend(col, alpha, trueCol, 0.95 * (1.0 - smoothstep(0.045, 0.085, dT_p)));
+    overBlend(col, alpha, estCol,  0.95 * (1.0 - smoothstep(0.045, 0.085, dE_p)));
+    overBlend(col, alpha, trueCol, 0.95 * (1.0 - smoothstep(0.045, 0.085, dT_t)));
+    overBlend(col, alpha, estCol,  0.95 * (1.0 - smoothstep(0.045, 0.085, dE_t)));
+
+    // Shrinking covariance ellipse around (E_hat, I_hat) in left panel (1.5-sigma)
+    if (uv.x >= pMin.x && uv.x <= pMax.x && uv.y >= pMin.y && uv.y <= pMax.y) {
+        vec2 st = ((uv - pMin) / (pMax - pMin)) * sMax;
+        vec2 diff = st - xhCur;
+        float det = max(Pcur[0][0] * Pcur[1][1] - Pcur[0][1] * Pcur[1][0], 1e-9);
+        float m2 = (Pcur[1][1] * diff.x * diff.x - 2.0 * Pcur[0][1] * diff.x * diff.y + Pcur[0][0] * diff.y * diff.y) / det;
+        float fillE = 1.0 - smoothstep(2.0, 2.5, m2);
+        float ringE = smoothstep(1.8, 2.15, m2) * (1.0 - smoothstep(2.35, 2.7, m2));
+        overBlend(col, alpha, estCol, 0.16 * fillE + 0.65 * ringE);
+    }
+
+    // Scanline cursor clipped cleanly to right panel
+    float curX = tMin.x + (tCur / 200.0) * (tMax.x - tMin.x);
+    if (uv.y >= tMin.y && uv.y <= tMax.y) {
+        overBlend(col, alpha, axisCol, 0.35 * (1.0 - smoothstep(0.015, 0.04, abs(uv.x - curX) * 16.0)));
+    }
+
+    // Moving beads
+    vec2 lcT = ((xtCur / sMax) * (pMax - pMin) + pMin) * aspect;
+    vec2 lcE = ((xhCur / sMax) * (pMax - pMin) + pMin) * aspect;
+    vec2 rcT = vec2(curX, tMin.y + xtCur.y / sMax.y * (tMax.y - tMin.y)) * aspect;
+    vec2 rcE = vec2(curX, tMin.y + xhCur.y / sMax.y * (tMax.y - tMin.y)) * aspect;
+    overBlend(col, alpha, trueCol, 1.0 - smoothstep(0.13, 0.18, length(uvA - lcT)));
+    overBlend(col, alpha, estCol,  1.0 - smoothstep(0.13, 0.18, length(uvA - lcE)));
+    overBlend(col, alpha, trueCol, 1.0 - smoothstep(0.13, 0.18, length(uvA - rcT)));
+    overBlend(col, alpha, estCol,  1.0 - smoothstep(0.13, 0.18, length(uvA - rcE)));
+
+    // Axes
+    float dAxL = min(
+        segDist(uvA, vec2(0.05, 0.12) * aspect, vec2(0.47, 0.12) * aspect),
+        segDist(uvA, vec2(0.05, 0.12) * aspect, vec2(0.05, 0.88) * aspect)
+    );
+    float dAxR = min(
+        segDist(uvA, vec2(0.54, 0.12) * aspect, vec2(0.96, 0.12) * aspect),
+        segDist(uvA, vec2(0.54, 0.12) * aspect, vec2(0.54, 0.88) * aspect)
+    );
+    overBlend(col, alpha, axisCol, 0.85 * (1.0 - smoothstep(0.02, 0.045, min(dAxL, dAxR))));
+
+    fragColor = vec4(col, alpha);
+}
+>>>
+\figcaption{Live GPU extended Kalman filter on the oscillatory Wilson–Cowan circuit: true trajectory (teal), excitatory-only EKF estimate with contracting #{1.5\sigma} covariance ellipse (magenta), and unguided open-loop drift (gray); hover to continue animation.}
+}
+}
 
 \p{Solid curves show the true oscillator, dashed curves show the
 extended Kalman filter estimate, light dots in the left panel
