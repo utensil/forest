@@ -190,8 +190,8 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord) {
         else { valsD = d3; valsB = b3; }
 
         float xc = bx0.x + 0.11 + float(i) * 0.17;
-        float hD = max(0.012, (valsD + 1.0) / 5.5 * bh);
-        float hB = max(0.012, (valsB + 1.0) / 5.5 * bh);
+        float hD = max(0.004, (valsD + 1.0) / 5.5 * bh);
+        float hB = max(0.004, (valsB + 1.0) / 5.5 * bh);
 
         vec2 cD = vec2(xc - 0.036, bx0.y + 0.5 * hD);
         vec2 cB = vec2(xc + 0.036, bx0.y + 0.5 * hB);
@@ -202,9 +202,9 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord) {
         overBlend(col, alpha, tealC,  (i == 3 ? 0.96 : 0.80) * smoothstep(0.003, -0.003, boxD));
         overBlend(col, alpha, amberC, 0.72 * smoothstep(0.003, -0.003, boxB));
 
-        // Highlight outline on winning displaced Pot bar once consensus settles (keep above axis)
+        // Snug highlight outline on winning displaced Pot bar once consensus settles
         if (i == 3 && settle > 0.0 && p.y >= bx0.y) {
-            overBlend(col, alpha, tealC, 0.90 * settle * smoothstep(0.007, 0.002, abs(boxD - 0.007)));
+            overBlend(col, alpha, tealC, 0.92 * settle * smoothstep(0.006, 0.0018, abs(boxD - 0.002)));
         }
 
         // Small object ticks below x-axis
@@ -235,8 +235,8 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord) {
   \fill[orange!85!black] (0,1.45) circle (2.2pt) node[above=4pt] {$\mathrm{SM}_1$};
   \fill[violet!80!black] (-1.45,0) circle (2.2pt) node[left=4pt] {$\mathrm{SM}_2$};
   \fill[blue!70!black] (1.0,0) circle (2.2pt) node[right=4pt] {$\mathrm{SM}_3$};
-  \draw[->,violet!80!black,dashed,line width=0.8pt] (-1.40,0.08) -- (-0.08,1.38) node[midway,above left=2pt] {${}^B d_{2\to 1}$};
-  \draw[->,blue!70!black,dashed,line width=0.8pt] (0.94,0.08) -- (0.08,1.38) node[midway,above right=2pt] {${}^B d_{3\to 1}$};
+  \draw[->,violet!80!black,dashed,line width=0.8pt] (-1.40,0.08) -- (-0.08,1.38) node[midway,above left=6pt,fill=white,inner sep=1pt] {${}^B d_{2\to 1}$};
+  \draw[->,blue!70!black,dashed,line width=0.8pt] (0.94,0.08) -- (0.08,1.38) node[midway,above right=6pt,fill=white,inner sep=1pt] {${}^B d_{3\to 1}$};
 \end{scope}
 % Right panel: Object max-evidence comparison (displaced vs bag-of-features)
 \begin{scope}[shift={(4.0,-1.15)}]
@@ -251,23 +251,23 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord) {
   \fill[teal!70!black] (0.41,0) rectangle (0.63,0.00);
   \fill[orange!80!black!70] (0.67,0) rectangle (0.89,0.98);
   \node[below] at (0.65,0) {Can};
-  \node[above,font=\sffamily\tiny,teal!60!black] at (0.52,0.00) {-1.0};
-  \node[above,font=\sffamily\tiny,orange!70!black] at (0.78,0.98) {1.0};
+  \node[above,font=\sffamily\tiny,teal!60!black] at (0.49,0.00) {-1.0};
+  \node[above,font=\sffamily\tiny,orange!70!black] at (0.81,0.98) {1.0};
   \fill[teal!70!black] (1.51,0) rectangle (1.73,1.47);
   \fill[orange!80!black!70] (1.77,0) rectangle (1.99,2.45);
   \node[below] at (1.75,0) {Mug};
-  \node[above,font=\sffamily\tiny,teal!60!black] at (1.62,1.47) {2.0};
-  \node[above,font=\sffamily\tiny,orange!70!black] at (1.88,2.45) {4.0};
+  \node[above,font=\sffamily\tiny,teal!60!black] at (1.59,1.47) {2.0};
+  \node[above,font=\sffamily\tiny,orange!70!black] at (1.91,2.45) {4.0};
   \fill[teal!70!black] (2.61,0) rectangle (2.83,1.47);
   \fill[orange!80!black!70] (2.87,0) rectangle (3.09,2.45);
   \node[below] at (2.85,0) {Vase};
-  \node[above,font=\sffamily\tiny,teal!60!black] at (2.72,1.47) {2.0};
-  \node[above,font=\sffamily\tiny,orange!70!black] at (2.98,2.45) {4.0};
+  \node[above,font=\sffamily\tiny,teal!60!black] at (2.69,1.47) {2.0};
+  \node[above,font=\sffamily\tiny,orange!70!black] at (3.01,2.45) {4.0};
   \fill[teal!70!black] (3.71,0) rectangle (3.93,2.45);
   \fill[orange!80!black!70] (3.97,0) rectangle (4.19,2.45);
   \node[below] at (3.95,0) {Pot};
-  \node[above,font=\sffamily\tiny,teal!60!black] at (3.82,2.45) {4.0};
-  \node[above,font=\sffamily\tiny,orange!70!black] at (4.08,2.45) {4.0};
+  \node[above,font=\sffamily\tiny,teal!60!black] at (3.79,2.45) {4.0};
+  \node[above,font=\sffamily\tiny,orange!70!black] at (4.11,2.45) {4.0};
   \fill[teal!70!black] (0.55,2.95) rectangle (0.78,3.13); \node[right,font=\sffamily\scriptsize] at (0.80,3.04) {displaced};
   \fill[orange!80!black!70] (2.35,2.95) rectangle (2.58,3.13); \node[right,font=\sffamily\scriptsize] at (2.60,3.04) {bag-of-features};
 \end{scope}

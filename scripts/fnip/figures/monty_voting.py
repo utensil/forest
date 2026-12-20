@@ -12,12 +12,12 @@ arXiv:2412.18354, Sec. 10.2) across four objects sharing an identical
   3: Pot  (2 adjacent knobs at +x, +y)
 
 Compares three inference regimes on a true Pot rotated by 90 deg CCW:
-  1. Single LM (sequential walk over 5 steps): ambiguous until it visits
-     both knobs (takes 4+ steps).
+  1. Single LM (sequential walk of 4 observations, steps 0-3): ambiguous
+     until it visits both knobs (resolves Pot at step 3).
   2. Three LMs with displacement-transformed lateral voting (1 step):
      immediately isolates (Pot, R=90 deg).
   3. Three LMs with bag-of-features voting (displacement omitted):
-     cannot separate Vase from Pot, and leaves rotation ambiguous.
+     ties Mug, Vase, and Pot at 4.0 across 5 object-pose pairs.
 
 Usage:
   uv run --with numpy python scripts/fnip/figures/monty_voting.py --check
@@ -270,8 +270,8 @@ def emit_tikz():
         r"  \fill[violet!80!black] (-1.45,0) circle (2.2pt) node[left=4pt] {$\mathrm{SM}_2$};",
         r"  \fill[blue!70!black] (1.0,0) circle (2.2pt) node[right=4pt] {$\mathrm{SM}_3$};",
         r"  % Instantaneous displacement vectors into SM1",
-        r"  \draw[->,violet!80!black,dashed,line width=0.8pt] (-1.40,0.08) -- (-0.08,1.38) node[midway,above left=2pt] {${}^B d_{2\to 1}$};",
-        r"  \draw[->,blue!70!black,dashed,line width=0.8pt] (0.94,0.08) -- (0.08,1.38) node[midway,above right=2pt] {${}^B d_{3\to 1}$};",
+        r"  \draw[->,violet!80!black,dashed,line width=0.8pt] (-1.40,0.08) -- (-0.08,1.38) node[midway,above left=6pt,fill=white,inner sep=1pt] {${}^B d_{2\to 1}$};",
+        r"  \draw[->,blue!70!black,dashed,line width=0.8pt] (0.94,0.08) -- (0.08,1.38) node[midway,above right=6pt,fill=white,inner sep=1pt] {${}^B d_{3\to 1}$};",
         r"\end{scope}",
         r"% Right panel: Object max-evidence comparison (displaced vs bag-of-features)",
         r"\begin{scope}[shift={(4.0,-1.15)}]",
@@ -294,8 +294,8 @@ def emit_tikz():
         lines.append(f"  \\fill[teal!70!black] ({xc-0.24:.2f},0) rectangle ({xc-0.02:.2f},{yv:.2f});")
         lines.append(f"  \\fill[orange!80!black!70] ({xc+0.02:.2f},0) rectangle ({xc+0.24:.2f},{yb:.2f});")
         lines.append(f"  \\node[below] at ({xc:.2f},0) {{{name}}};")
-        lines.append(f"  \\node[above,font=\\sffamily\\tiny,teal!60!black] at ({xc-0.13:.2f},{yv:.2f}) {{{sv[name]:.1f}}};")
-        lines.append(f"  \\node[above,font=\\sffamily\\tiny,orange!70!black] at ({xc+0.13:.2f},{yb:.2f}) {{{sb[name]:.1f}}};")
+        lines.append(f"  \\node[above,font=\\sffamily\\tiny,teal!60!black] at ({xc-0.16:.2f},{yv:.2f}) {{{sv[name]:.1f}}};")
+        lines.append(f"  \\node[above,font=\\sffamily\\tiny,orange!70!black] at ({xc+0.16:.2f},{yb:.2f}) {{{sb[name]:.1f}}};")
     lines.append(r"  \fill[teal!70!black] (0.55,2.95) rectangle (0.78,3.13); \node[right,font=\sffamily\scriptsize] at (0.80,3.04) {displaced};")
     lines.append(r"  \fill[orange!80!black!70] (2.35,2.95) rectangle (2.58,3.13); \node[right,font=\sffamily\scriptsize] at (2.60,3.04) {bag-of-features};")
     lines.append(r"\end{scope}")
