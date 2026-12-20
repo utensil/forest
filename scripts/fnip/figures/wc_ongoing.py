@@ -221,7 +221,7 @@ def emit_ongoing_tikz():
         sep_pts.append((0.5 * (lo + hi), iv))
 
     lines = [
-        r"\begin{tikzpicture}[line cap=round,font=\footnotesize]",
+        r"\begin{tikzpicture}[line cap=round,line join=round,font=\footnotesize]",
         r"  \useasboundingbox (-0.75,-0.55) rectangle (9.80,3.15);",
         # Left panel: phase plane (E, I)
         r"\begin{scope}",
@@ -341,7 +341,7 @@ def emit_kalman_tikz():
         return " ".join(f"({x:.3f},{y:.3f})" for x, y in pts)
 
     lines = [
-        r"\begin{tikzpicture}[line cap=round,font=\footnotesize]",
+        r"\begin{tikzpicture}[line cap=round,line join=round,font=\footnotesize]",
         r"  \useasboundingbox (-0.75,-0.55) rectangle (9.80,3.05);",
         # Left: observed E(t)
         r"\begin{scope}",
@@ -403,11 +403,11 @@ def write_svg_kalman(path):
         f'<text x="41" y="{py(0.2)+4:.1f}" text-anchor="end">0.2</text><text x="41" y="{py(0.4)+4:.1f}" text-anchor="end">0.4</text>',
         f'<text x="{tx(100):.1f}" y="223" text-anchor="middle">100</text><text x="{tx(200):.1f}" y="223" text-anchor="middle">200</text>',
         f'<text x="345" y="{iy(0.2)+4:.1f}" text-anchor="end">0.2</text><text x="345" y="{iy(0.4)+4:.1f}" text-anchor="end">0.4</text>',
-        f'<path d="{pth([px(e) for e in Xt[:,0]], [py(i) for i in Xt[:,1]])}" fill="none" stroke="{true_c}" stroke-width="2.0"/>',
-        f'<path d="{pth([px(e) for e in Xh[:,0]], [py(i) for i in Xh[:,1]])}" fill="none" stroke="{est_c}" stroke-width="1.9" stroke-dasharray="5,3"/>',
-        f'<path d="{pth([tx(t) for t in ts], [iy(i) for i in Xo[:,1]])}" fill="none" stroke="{axis_c}" stroke-width="1.2" stroke-dasharray="2,3"/>',
-        f'<path d="{pth([tx(t) for t in ts], [iy(i) for i in Xt[:,1]])}" fill="none" stroke="{true_c}" stroke-width="2.0"/>',
-        f'<path d="{pth([tx(t) for t in ts], [iy(i) for i in Xh[:,1]])}" fill="none" stroke="{est_c}" stroke-width="1.9" stroke-dasharray="5,3"/>',
+        f'<path d="{pth([px(e) for e in Xt[:,0]], [py(i) for i in Xt[:,1]])}" fill="none" stroke="{true_c}" stroke-width="2.0" stroke-linejoin="round"/>',
+        f'<path d="{pth([px(e) for e in Xh[:,0]], [py(i) for i in Xh[:,1]])}" fill="none" stroke="{est_c}" stroke-width="1.9" stroke-dasharray="5,3" stroke-linejoin="round"/>',
+        f'<path d="{pth([tx(t) for t in ts], [iy(i) for i in Xo[:,1]])}" fill="none" stroke="{axis_c}" stroke-width="1.2" stroke-dasharray="2,3" stroke-linejoin="round"/>',
+        f'<path d="{pth([tx(t) for t in ts], [iy(i) for i in Xt[:,1]])}" fill="none" stroke="{true_c}" stroke-width="2.0" stroke-linejoin="round"/>',
+        f'<path d="{pth([tx(t) for t in ts], [iy(i) for i in Xh[:,1]])}" fill="none" stroke="{est_c}" stroke-width="1.9" stroke-dasharray="5,3" stroke-linejoin="round"/>',
         f'<circle cx="{px(Xt[0,0]):.1f}" cy="{py(Xt[0,1]):.1f}" r="4.6" fill="{true_c}" stroke="#57606a" stroke-width="1.1">'
         f'<animate attributeName="cx" values="{";".join(f"{px(Xt[i,0]):.1f}" for i in idxs)}" keyTimes="{kt}" dur="{dur}" repeatCount="indefinite"/>'
         f'<animate attributeName="cy" values="{";".join(f"{py(Xt[i,1]):.1f}" for i in idxs)}" keyTimes="{kt}" dur="{dur}" repeatCount="indefinite"/></circle>',
