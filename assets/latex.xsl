@@ -134,6 +134,10 @@
 
   <xsl:template match="f:taxon[text()='Notation']">
     <xsl:text>notation</xsl:text>
+  </xsl:template>
+
+  <xsl:template match="f:taxon[text()='Algorithm']">
+    <xsl:text>algorithm</xsl:text>
   </xsl:template> 
   
   <xsl:template match="f:tree[f:frontmatter/f:taxon[text()='Proof']]">

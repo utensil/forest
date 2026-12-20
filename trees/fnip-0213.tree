@@ -1,0 +1,57 @@
+\import{fnip-macros}
+\meta{agent-authored}{true}
+\tag{fnip}
+\taxon{Algorithm}
+\title{Evidence-based sensorimotor step with lateral voting}
+\date{2026-12-19}
+
+\p{The procedure below distills one inference cycle of an
+evidence-based learning module into self-contained pseudocode
+matching \ref{fnip-0212}
+(\citet{§10.2, pp. 23–24}{clay2024thousand};
+\citet{§3.3, §3.5, pp. 8–12}{leadholm2025thousand}).}
+
+\def\alg/input[x]{\textbf{Input:} \x \\ }
+\def\alg/inputc[x]{\phantom{\textbf{Input:}} \x \\ }
+\def\alg/param[x]{\textbf{Parameters:} \x \\ }
+\def\alg/output[x]{\textbf{Output:} \x \\ }
+
+\card{Algorithm}{Evidence-based step with lateral voting}{
+\minialg{
+\alg/input{$\mathcal{M}$, finite set of object graph memories}
+\alg/inputc{$\mathcal{H}_{t-1}^{l}$, prior hypotheses for each LM $l=1,\dots,L$}
+\alg/inputc{$\phi_{t}^{l}=({}^{B}x_{t}^{l},{}^{B}_{S}R_{t}^{l},n_{t}^{l})$, current CMP messages}
+\alg/param{$\varepsilon>0$, neighbor search radius; $\sigma_{\mathrm{v}}>0$, vote kernel width}
+\alg/output{updated hypotheses $\mathcal{H}_{t}^{l}$ and top pose $(m^{*},R^{*})$ per LM}
+\begin{algorithmic}
+    \Procedure{MontyVoteStep}{$\mathcal{M},\{\mathcal{H}_{t-1}^{l}\},\{\phi_{t}^{l}\};\varepsilon,\sigma_{\mathrm{v}}$}
+        \For{$l = 1,\dots,L$} \Comment{1. local displacement and match}
+            \State ${}^{B}v_{t}^{l} \gets {}^{B}x_{t}^{l} - {}^{B}x_{t-1}^{l}$
+            \For{$(m_{k},R_{k},x_{k},e_{k}) \in \mathcal{H}_{t-1}^{l}$}
+                \State $x_{k} \gets x_{k} + R_{k}^{-1}\,{}^{B}v_{t}^{l}$
+                \State $e_{k} \gets e_{k} + \max_{i\in\mathcal{N}_{\varepsilon}(x_{k};\mathcal{M}_{m_{k}})} \bigl(\Delta e^{R}(R_{k}^{-1}\,{}^{B}_{S}R_{t}^{l},R_{i}) + \Delta e^{n}(n_{t}^{l},n_{i})\bigr)$
+            \EndFor
+            \State $\widetilde{\mathcal{H}}_{t}^{l} \gets \text{copy}(\mathcal{H}_{t}^{l})$ \Comment{snapshot before voting}
+        \EndFor
+        \For{each ordered pair $(\hat l, l')$ with $\hat l\neq l'$} \Comment{2. synchronous lateral vote}
+            \State $\tilde e \gets \mathrm{Normalize}_{[-1,1]}\bigl(\{e_{j}:j\in\widetilde{\mathcal{H}}_{t}^{\hat l}\}\bigr)$
+            \State ${}^{B}d_{t} \gets {}^{B}x_{t}^{l'} - {}^{B}x_{t}^{\hat l}$
+            \For{$(m_{k},R_{k},x_{k},e_{k}) \in \mathcal{H}_{t}^{l'}$}
+                \State $V \gets \{(\hat x_{j},\tilde e_{j}) : \hat x_{j}=x_{j}+R_{j}^{-1}\,{}^{B}d_{t},\; m_{j}=m_{k},\; R_{j}=R_{k},\; j\in\widetilde{\mathcal{H}}_{t}^{\hat l}\}$
+                \State $e_{k} \gets e_{k} + \mathrm{KernelMatch}(x_{k}, V; \varepsilon, \sigma_{\mathrm{v}})$
+            \EndFor
+        \EndFor
+        \State \textbf{return} $\{\mathcal{H}_{t}^{l}\}$ and $\arg\max_{(m_{k},R_{k})} e_{k}$ for each $l$
+    \EndProcedure
+\end{algorithmic}
+}
+}
+
+\p{If the neighbor set #{\mathcal{N}_{\varepsilon}} is empty, the
+local update applies a fixed negative pose penalty; similarly, a
+missing vote match contributes a fixed penalty so incompatible
+object–rotation hypotheses decay rather than drift unchecked.
+Because the shift #{R_{j}^{-1}{}^{B}d_{t}} depends on the sender’s
+hypothesized rotation #{R_{j}}, voting tests geometric
+consistency rather than a mere bag of co-occurring features
+(\citet{§3.5, p. 12}{leadholm2025thousand}).}
