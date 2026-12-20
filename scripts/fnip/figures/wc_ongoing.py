@@ -1,4 +1,4 @@
-"""Computed figures and SMIL-animated SVGs for Wilson-Cowan ongoing dynamics
+"""Computed figures for Wilson-Cowan ongoing dynamics
 and partial-observability Kalman filtering (fnip-0200, fnip-0204).
 
 Wilson-Cowan (1972) / Cowan-Neuman-van Drongelen (2016), eq. (7):
@@ -11,8 +11,6 @@ Usage:
   uv run --with numpy --with scipy python scripts/fnip/figures/wc_ongoing.py --check
   uv run --with numpy --with scipy python scripts/fnip/figures/wc_ongoing.py --fig ongoing
   uv run --with numpy --with scipy python scripts/fnip/figures/wc_ongoing.py --fig kalman
-  uv run --with numpy --with scipy python scripts/fnip/figures/wc_ongoing.py --svg-ongoing assets/images/fnip/wc-ongoing-stim.svg
-  uv run --with numpy --with scipy python scripts/fnip/figures/wc_ongoing.py --svg-kalman assets/images/fnip/obs-kalman-filter.svg
 """
 
 import argparse
@@ -258,79 +256,6 @@ def emit_ongoing_tikz():
     sys.stdout.write("\n".join(lines) + "\n")
 
 
-def write_svg_ongoing(path):
-    eqs, ts, sub, sup, _ = simulate_ongoing_ensemble()
-    def px(e): return 48.0 + e / 0.55 * 240.0
-    def py(i): return 208.0 - i / 0.45 * 165.0
-    def tx(t): return 352.0 + t / 220.0 * 265.0
-    def ey(e): return 208.0 - e / 0.55 * 165.0
-    def pth(xs, ys, k=2): return "M" + " L".join(f"{x:.1f},{y:.1f}" for x, y in list(zip(xs, ys))[::k])
-
-    idxs = list(range(0, len(ts), 4))
-    if idxs[-1] != len(ts) - 1: idxs.append(len(ts) - 1)
-    kt = ";".join(f"{ts[i]/220.0:.4f}" for i in idxs)
-    dur = "8s"
-    axis_c = "#7b848e"
-    sub_c, sup_c = "#21918c", "#c45ab3"
-
-    # Approximate separatrix for SVG backdrop
-    sep_pts = []
-    for iv in np.linspace(0.0, 0.28, 17):
-        lo, hi = 0.0, 0.45
-        for _ in range(16):
-            mid = 0.5 * (lo + hi)
-            s = solve_ivp(wc_rhs, (0.0, 180.0), [mid, iv], args=(WC_BI,), method="RK45", rtol=1e-6, atol=1e-8)
-            if s.y[0, -1] > eqs[1][0]: hi = mid
-            else: lo = mid
-        sep_pts.append((0.5 * (lo + hi), iv))
-
-    parts = [
-        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 650 250" width="650" height="250" role="img" aria-label="Animated Wilson-Cowan bistable phase plane and voltage traces under identical brief pulse">',
-        f'<g font-family="ui-sans-serif,system-ui,sans-serif" font-size="11" fill="{axis_c}">',
-        '<text x="168" y="20" text-anchor="middle" font-weight="600">Phase plane (E, I)</text>',
-        '<text x="484" y="20" text-anchor="middle" font-weight="600">Identical pulse (t = 15–30 ms)</text>',
-        # Pulse shade
-        f'<rect x="{tx(PULSE_T0):.1f}" y="43" width="{tx(PULSE_T0+PULSE_DT)-tx(PULSE_T0):.1f}" height="165" fill="{axis_c}" opacity="0.18"/>',
-        # Axes
-        f'<line x1="48" y1="208" x2="296" y2="208" stroke="{axis_c}"/><line x1="48" y1="208" x2="48" y2="38" stroke="{axis_c}"/>',
-        '<text x="301" y="212">E</text><text x="44" y="33" text-anchor="middle">I</text>',
-        f'<line x1="352" y1="208" x2="625" y2="208" stroke="{axis_c}"/><line x1="352" y1="208" x2="352" y2="38" stroke="{axis_c}"/>',
-        '<text x="630" y="212">t</text><text x="348" y="33" text-anchor="middle">E</text>',
-        f'<text x="{px(0.2):.1f}" y="223" text-anchor="middle">0.2</text><text x="{px(0.4):.1f}" y="223" text-anchor="middle">0.4</text>',
-        f'<text x="41" y="{py(0.2)+4:.1f}" text-anchor="end">0.2</text><text x="41" y="{py(0.4)+4:.1f}" text-anchor="end">0.4</text>',
-        f'<text x="{tx(100):.1f}" y="223" text-anchor="middle">100</text><text x="{tx(200):.1f}" y="223" text-anchor="middle">200</text>',
-        f'<text x="345" y="{ey(0.2)+4:.1f}" text-anchor="end">0.2</text><text x="345" y="{ey(0.4)+4:.1f}" text-anchor="end">0.4</text>',
-        # Separatrix & fixed points
-        f'<path d="{pth([px(p[0]) for p in sep_pts], [py(p[1]) for p in sep_pts], k=1)}" fill="none" stroke="{axis_c}" stroke-width="1.2" stroke-dasharray="5,4"/>',
-        f'<circle cx="{px(eqs[0][0]):.1f}" cy="{py(eqs[0][1]):.1f}" r="3.2" fill="{axis_c}"/>',
-        f'<circle cx="{px(eqs[1][0]):.1f}" cy="{py(eqs[1][1]):.1f}" r="3.2" fill="none" stroke="{axis_c}" stroke-width="1.4"/>',
-        f'<circle cx="{px(eqs[2][0]):.1f}" cy="{py(eqs[2][1]):.1f}" r="3.2" fill="{axis_c}"/>',
-        # Trajectories
-        f'<path d="{pth([px(e) for e in sub.y[0]], [py(i) for i in sub.y[1]])}" fill="none" stroke="{sub_c}" stroke-width="1.9" stroke-dasharray="5,3"/>',
-        f'<path d="{pth([px(e) for e in sup.y[0]], [py(i) for i in sup.y[1]])}" fill="none" stroke="{sup_c}" stroke-width="2.0"/>',
-        f'<path d="{pth([tx(t) for t in ts], [ey(e) for e in sub.y[0]])}" fill="none" stroke="{sub_c}" stroke-width="1.9" stroke-dasharray="5,3"/>',
-        f'<path d="{pth([tx(t) for t in ts], [ey(e) for e in sup.y[0]])}" fill="none" stroke="{sup_c}" stroke-width="2.0"/>',
-        # Moving dots
-        f'<circle cx="{px(sub.y[0,0]):.1f}" cy="{py(sub.y[1,0]):.1f}" r="4.6" fill="{sub_c}" stroke="#57606a" stroke-width="1.1">'
-        f'<animate attributeName="cx" values="{";".join(f"{px(sub.y[0,i]):.1f}" for i in idxs)}" keyTimes="{kt}" dur="{dur}" repeatCount="indefinite"/>'
-        f'<animate attributeName="cy" values="{";".join(f"{py(sub.y[1,i]):.1f}" for i in idxs)}" keyTimes="{kt}" dur="{dur}" repeatCount="indefinite"/></circle>',
-        f'<circle cx="{px(sup.y[0,0]):.1f}" cy="{py(sup.y[1,0]):.1f}" r="4.6" fill="{sup_c}" stroke="#57606a" stroke-width="1.1">'
-        f'<animate attributeName="cx" values="{";".join(f"{px(sup.y[0,i]):.1f}" for i in idxs)}" keyTimes="{kt}" dur="{dur}" repeatCount="indefinite"/>'
-        f'<animate attributeName="cy" values="{";".join(f"{py(sup.y[1,i]):.1f}" for i in idxs)}" keyTimes="{kt}" dur="{dur}" repeatCount="indefinite"/></circle>',
-        f'<circle cx="{tx(0):.1f}" cy="{ey(sub.y[0,0]):.1f}" r="4.6" fill="{sub_c}" stroke="#57606a" stroke-width="1.1">'
-        f'<animate attributeName="cx" values="{";".join(f"{tx(ts[i]):.1f}" for i in idxs)}" keyTimes="{kt}" dur="{dur}" repeatCount="indefinite"/>'
-        f'<animate attributeName="cy" values="{";".join(f"{ey(sub.y[0,i]):.1f}" for i in idxs)}" keyTimes="{kt}" dur="{dur}" repeatCount="indefinite"/></circle>',
-        f'<circle cx="{tx(0):.1f}" cy="{ey(sup.y[0,0]):.1f}" r="4.6" fill="{sup_c}" stroke="#57606a" stroke-width="1.1">'
-        f'<animate attributeName="cx" values="{";".join(f"{tx(ts[i]):.1f}" for i in idxs)}" keyTimes="{kt}" dur="{dur}" repeatCount="indefinite"/>'
-        f'<animate attributeName="cy" values="{";".join(f"{ey(sup.y[0,i]):.1f}" for i in idxs)}" keyTimes="{kt}" dur="{dur}" repeatCount="indefinite"/></circle>',
-        '<text x="325" y="242" text-anchor="middle" font-size="10">Same brief pulse, two nearby initial states: dashed teal returns low, solid magenta latches high across the separatrix.</text>',
-        '</g></svg>\n',
-    ]
-    with open(path, "w") as f:
-        f.write("\n".join(parts))
-    print(f"wrote {path}", file=sys.stderr)
-
-
 def emit_kalman_tikz():
     ts, Xt, Yo, Xh, Xo, _, _ = simulate_kalman()
     def tx(t): return t / 200.0 * 4.3
@@ -375,78 +300,19 @@ def emit_kalman_tikz():
     sys.stdout.write("\n".join(lines) + "\n")
 
 
-def write_svg_kalman(path):
-    ts, Xt, Yo, Xh, Xo, _, _ = simulate_kalman()
-    def px(e): return 48.0 + e / 0.55 * 240.0
-    def py(i): return 208.0 - i / 0.50 * 165.0
-    def tx(t): return 352.0 + t / 200.0 * 265.0
-    def iy(v): return 208.0 - v / 0.50 * 165.0
-    def pth(xs, ys, k=2): return "M" + " L".join(f"{x:.1f},{y:.1f}" for x, y in list(zip(xs, ys))[::k])
-
-    idxs = list(range(0, len(ts), 4))
-    if idxs[-1] != len(ts) - 1: idxs.append(len(ts) - 1)
-    kt = ";".join(f"{ts[i]/200.0:.4f}" for i in idxs)
-    dur = "8s"
-    axis_c = "#7b848e"
-    true_c, est_c = "#21918c", "#c45ab3"
-
-    parts = [
-        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 650 250" width="650" height="250" role="img" aria-label="Animated Kalman filter reconstructing hidden inhibitory state I from noisy observations of E">',
-        f'<g font-family="ui-sans-serif,system-ui,sans-serif" font-size="11" fill="{axis_c}">',
-        '<text x="168" y="20" text-anchor="middle" font-weight="600">State space (E, I)</text>',
-        '<text x="484" y="20" text-anchor="middle" font-weight="600">Hidden I(t) from noisy y = E + noise</text>',
-        f'<line x1="48" y1="208" x2="296" y2="208" stroke="{axis_c}"/><line x1="48" y1="208" x2="48" y2="38" stroke="{axis_c}"/>',
-        '<text x="301" y="212">E</text><text x="44" y="33" text-anchor="middle">I</text>',
-        f'<line x1="352" y1="208" x2="625" y2="208" stroke="{axis_c}"/><line x1="352" y1="208" x2="352" y2="38" stroke="{axis_c}"/>',
-        '<text x="630" y="212">t</text><text x="348" y="33" text-anchor="middle">I</text>',
-        f'<text x="{px(0.2):.1f}" y="223" text-anchor="middle">0.2</text><text x="{px(0.4):.1f}" y="223" text-anchor="middle">0.4</text>',
-        f'<text x="41" y="{py(0.2)+4:.1f}" text-anchor="end">0.2</text><text x="41" y="{py(0.4)+4:.1f}" text-anchor="end">0.4</text>',
-        f'<text x="{tx(100):.1f}" y="223" text-anchor="middle">100</text><text x="{tx(200):.1f}" y="223" text-anchor="middle">200</text>',
-        f'<text x="345" y="{iy(0.2)+4:.1f}" text-anchor="end">0.2</text><text x="345" y="{iy(0.4)+4:.1f}" text-anchor="end">0.4</text>',
-        f'<path d="{pth([px(e) for e in Xt[:,0]], [py(i) for i in Xt[:,1]])}" fill="none" stroke="{true_c}" stroke-width="2.0" stroke-linejoin="round"/>',
-        f'<path d="{pth([px(e) for e in Xh[:,0]], [py(i) for i in Xh[:,1]])}" fill="none" stroke="{est_c}" stroke-width="1.9" stroke-dasharray="5,3" stroke-linejoin="round"/>',
-        f'<path d="{pth([tx(t) for t in ts], [iy(i) for i in Xo[:,1]])}" fill="none" stroke="{axis_c}" stroke-width="1.2" stroke-dasharray="2,3" stroke-linejoin="round"/>',
-        f'<path d="{pth([tx(t) for t in ts], [iy(i) for i in Xt[:,1]])}" fill="none" stroke="{true_c}" stroke-width="2.0" stroke-linejoin="round"/>',
-        f'<path d="{pth([tx(t) for t in ts], [iy(i) for i in Xh[:,1]])}" fill="none" stroke="{est_c}" stroke-width="1.9" stroke-dasharray="5,3" stroke-linejoin="round"/>',
-        f'<circle cx="{px(Xt[0,0]):.1f}" cy="{py(Xt[0,1]):.1f}" r="4.6" fill="{true_c}" stroke="#57606a" stroke-width="1.1">'
-        f'<animate attributeName="cx" values="{";".join(f"{px(Xt[i,0]):.1f}" for i in idxs)}" keyTimes="{kt}" dur="{dur}" repeatCount="indefinite"/>'
-        f'<animate attributeName="cy" values="{";".join(f"{py(Xt[i,1]):.1f}" for i in idxs)}" keyTimes="{kt}" dur="{dur}" repeatCount="indefinite"/></circle>',
-        f'<circle cx="{px(Xh[0,0]):.1f}" cy="{py(Xh[0,1]):.1f}" r="4.6" fill="{est_c}" stroke="#57606a" stroke-width="1.1">'
-        f'<animate attributeName="cx" values="{";".join(f"{px(Xh[i,0]):.1f}" for i in idxs)}" keyTimes="{kt}" dur="{dur}" repeatCount="indefinite"/>'
-        f'<animate attributeName="cy" values="{";".join(f"{py(Xh[i,1]):.1f}" for i in idxs)}" keyTimes="{kt}" dur="{dur}" repeatCount="indefinite"/></circle>',
-        f'<circle cx="{tx(0):.1f}" cy="{iy(Xt[0,1]):.1f}" r="4.6" fill="{true_c}" stroke="#57606a" stroke-width="1.1">'
-        f'<animate attributeName="cx" values="{";".join(f"{tx(ts[i]):.1f}" for i in idxs)}" keyTimes="{kt}" dur="{dur}" repeatCount="indefinite"/>'
-        f'<animate attributeName="cy" values="{";".join(f"{iy(Xt[i,1]):.1f}" for i in idxs)}" keyTimes="{kt}" dur="{dur}" repeatCount="indefinite"/></circle>',
-        f'<circle cx="{tx(0):.1f}" cy="{iy(Xh[0,1]):.1f}" r="4.6" fill="{est_c}" stroke="#57606a" stroke-width="1.1">'
-        f'<animate attributeName="cx" values="{";".join(f"{tx(ts[i]):.1f}" for i in idxs)}" keyTimes="{kt}" dur="{dur}" repeatCount="indefinite"/>'
-        f'<animate attributeName="cy" values="{";".join(f"{iy(Xh[i,1]):.1f}" for i in idxs)}" keyTimes="{kt}" dur="{dur}" repeatCount="indefinite"/></circle>',
-        '<text x="325" y="242" text-anchor="middle" font-size="10">Solid teal = true oscillator; dashed magenta = Kalman estimate (observes only E); dotted gray = open-loop prediction.</text>',
-        '</g></svg>\n',
-    ]
-    with open(path, "w") as f:
-        f.write("\n".join(parts))
-    print(f"wrote {path}", file=sys.stderr)
-
-
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true")
     ap.add_argument("--fig", choices=["ongoing", "kalman"])
-    ap.add_argument("--svg-ongoing")
-    ap.add_argument("--svg-kalman")
     args = ap.parse_args()
     if args.check:
         run_check()
-    if args.svg_ongoing:
-        write_svg_ongoing(args.svg_ongoing)
-    if args.svg_kalman:
-        write_svg_kalman(args.svg_kalman)
     if args.fig == "ongoing":
         emit_ongoing_tikz()
     elif args.fig == "kalman":
         emit_kalman_tikz()
-    elif not (args.check or args.svg_ongoing or args.svg_kalman):
-        ap.error("specify --check, --fig, --svg-ongoing, or --svg-kalman")
+    elif not args.check:
+        ap.error("specify --check or --fig")
 
 
 if __name__ == "__main__":
