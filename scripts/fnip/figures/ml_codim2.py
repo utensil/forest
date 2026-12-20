@@ -1,12 +1,11 @@
 #!/usr/bin/env python3
-"""Computed Ch. 5 bifurcation figures and step-vs-ramp animation for Morris-Lecar
+"""Computed Ch. 5 bifurcation figures and step-vs-ramp traces for Morris-Lecar
 (Ermentrout-Terman (3.1), Table 3.1 Hopf and SNLC columns).
 
 Modes:
   --fig hopf_bif    One-parameter Hopf-column bifurcation diagram (fnip-0101)
   --fig codim2      Two-parameter Bautin (Hopf col) & BT (SNLC col) curves (fnip-0109)
   --fig stepramp    Step vs. slow-ramp voltage traces at I_app = 60 -> 85 (fnip-0111)
-  --svg-stepramp P  Animated SVG comparing step and ramp in real model time (fnip-0111)
   --check           Run numerical checks on all landmarks and protocols
 """
 
@@ -312,54 +311,6 @@ def emit_stepramp():
     sys.stdout.write("\n".join(lines) + "\n")
 
 
-def write_svg_stepramp(path):
-    """Animated SVG comparing step (fires) vs 500 ms ramp (stays subthreshold) in real model time."""
-    sol_rest = solve_ivp(rhs_ml, (0, 500), [-36.0, 0.07], args=(60.0, HOPF_COL), method="DOP853", rtol=1e-9, atol=1e-11)
-    y0 = sol_rest.y[:, -1]
-    t_eval = np.linspace(0, 500, 251)
-    s_step = solve_ivp(rhs_ml, (0, 500), y0, args=(lambda t: 60.0 if t < 20.0 else 85.0, HOPF_COL),
-                       method="DOP853", rtol=1e-9, atol=1e-11, max_step=0.5, t_eval=t_eval)
-    s_ramp = solve_ivp(rhs_ml, (0, 500), y0, args=(lambda t: 60.0 + 25.0 * min(1.0, t / 500.0), HOPF_COL),
-                       method="DOP853", rtol=1e-9, atol=1e-11, max_step=1.0, t_eval=t_eval)
-    def tx(t): return 52.0 + (t / 500.0) * 560.0
-    def vy(v): return 208.0 - (v + 58.0) / 100.0 * 165.0
-    def pth(ts, vs): return "M" + " L".join(f"{tx(t):.1f},{vy(v):.1f}" for t, v in zip(ts, vs))
-    step_k = 3
-    idxs = list(range(0, len(t_eval), step_k))
-    if idxs[-1] != len(t_eval) - 1: idxs.append(len(t_eval) - 1)
-    kt = ";".join(f"{t_eval[i] / 500.0:.4f}" for i in idxs)
-    cxs = ";".join(f"{tx(t_eval[i]):.1f}" for i in idxs)
-    cy_s = ";".join(f"{vy(s_step.y[0, i]):.1f}" for i in idxs)
-    cy_r = ";".join(f"{vy(s_ramp.y[0, i]):.1f}" for i in idxs)
-    axis_c = "#7b848e"
-    dur = "8s"
-    parts = [
-        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 650 250" width="650" height="250" role="img" aria-label="Morris-Lecar step versus slow ramp protocol ending at I_app = 85">',
-        f'<g font-family="ui-sans-serif,system-ui,sans-serif" font-size="11" fill="{axis_c}">',
-        '<text x="325" y="18" text-anchor="middle" font-weight="600">Step vs. 500 ms ramp, both ending at I<tspan dy="3" font-size="8">app</tspan><tspan dy="-3"> = 85 (Hopf column)</tspan></text>',
-        f'<line x1="52" y1="208" x2="622" y2="208" stroke="{axis_c}" stroke-width="1"/>',
-        f'<line x1="52" y1="208" x2="52" y2="38" stroke="{axis_c}" stroke-width="1"/>',
-        '<text x="627" y="212">t</text><text x="48" y="32" text-anchor="middle">V</text>',
-    ]
-    for tv in (0, 100, 200, 300, 400, 500):
-        parts.append(f'<text x="{tx(tv):.1f}" y="224" text-anchor="middle">{tv}</text>')
-    for vv in (-40, -20, 0, 20):
-        parts.append(f'<text x="44" y="{vy(vv)+4:.1f}" text-anchor="end">{vv}</text>')
-    parts.append(f'<path d="{pth(t_eval, s_step.y[0])}" fill="none" stroke="#c45ab3" stroke-width="2.0"/>')
-    parts.append(f'<path d="{pth(t_eval, s_ramp.y[0])}" fill="none" stroke="#21918c" stroke-width="2.0" stroke-dasharray="6,4"/>')
-    parts.append(f'<circle cx="{tx(0):.1f}" cy="{vy(s_step.y[0,0]):.1f}" r="5" fill="#c45ab3" stroke="#57606a" stroke-width="1.2">'
-                 f'<animate attributeName="cx" values="{cxs}" keyTimes="{kt}" dur="{dur}" repeatCount="indefinite"/>'
-                 f'<animate attributeName="cy" values="{cy_s}" keyTimes="{kt}" dur="{dur}" repeatCount="indefinite"/></circle>')
-    parts.append(f'<circle cx="{tx(0):.1f}" cy="{vy(s_ramp.y[0,0]):.1f}" r="5" fill="#21918c" stroke="#57606a" stroke-width="1.2">'
-                 f'<animate attributeName="cx" values="{cxs}" keyTimes="{kt}" dur="{dur}" repeatCount="indefinite"/>'
-                 f'<animate attributeName="cy" values="{cy_r}" keyTimes="{kt}" dur="{dur}" repeatCount="indefinite"/></circle>')
-    parts.append('<text x="330" y="242" text-anchor="middle" font-size="10">Solid magenta = step at t = 20 ms (fires); dashed teal = 500 ms linear ramp (stays subthreshold).</text>')
-    parts.append('</g></svg>\n')
-    with open(path, "w") as f:
-        f.write("\n".join(parts))
-    print(f"wrote {path}", file=sys.stderr)
-
-
 def emit_hopf_bif():
     """Computed Hopf-column equilibrium branch + stable periodic-orbit V_min/V_max envelope (phi=0.04)."""
     # Equilibrium curve I(V)
@@ -374,14 +325,14 @@ def emit_hopf_bif():
     eq_m = [p for p in eq_pts if 93.86 <= p[0] <= 212.02]
     eq_r = [p for p in eq_pts if p[0] >= 212.02]
 
-    # Stable cycle continuation down from 150 and up from 150
+    # Stable cycle continuation down from 150 and up from 150 (long burn-in near fold knees)
     def cont(Is):
         y = [0.0, 0.3]
         out = []
         for I in Is:
-            sol = solve_ivp(rhs_ml, (0, 550), y, args=(I, HOPF_COL), method="DOP853", rtol=1e-7, atol=1e-9, max_step=0.5)
+            sol = solve_ivp(rhs_ml, (0, 1500), y, args=(I, HOPF_COL), method="DOP853", rtol=1e-8, atol=1e-10, max_step=0.5)
             y = sol.y[:, -1]
-            tail = sol.y[0, sol.t > 320]
+            tail = sol.y[0, sol.t > 1200]
             if float(tail.max() - tail.min()) > 5.0:
                 out.append((I, float(tail.min()), float(tail.max())))
             else:
@@ -421,21 +372,18 @@ def emit_hopf_bif():
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--fig", choices=["codim2", "stepramp", "hopf_bif"])
-    ap.add_argument("--svg-stepramp")
     ap.add_argument("--check", action="store_true")
     args = ap.parse_args()
     if args.check:
         run_check()
-    if args.svg_stepramp:
-        write_svg_stepramp(args.svg_stepramp)
     if args.fig == "codim2":
         emit_codim2()
     elif args.fig == "stepramp":
         emit_stepramp()
     elif args.fig == "hopf_bif":
         emit_hopf_bif()
-    elif not (args.check or args.svg_stepramp):
-        ap.error("specify --fig, --svg-stepramp, or --check")
+    elif not args.check:
+        ap.error("specify --fig or --check")
 
 
 if __name__ == "__main__":
