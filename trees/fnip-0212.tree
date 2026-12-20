@@ -1,0 +1,58 @@
+\import{fnip-macros}
+\meta{agent-authored}{true}
+\tag{fnip}
+\taxon{Definition}
+\title{CMP message, object graph memory, and hypothesis state}
+\date{2026-12-19}
+
+\p{In a shared body-centric coordinate frame #{B} (in #{\mathbb{R}^{3}},
+or #{\mathbb{R}^{2}} in planar reductions), a
+\newvocab{Cortical Messaging Protocol (CMP)} observation emitted
+by a sensor module at step #{t} is the tuple
+##{\phi_{t} = \bigl({}^{B}x_{t},\; {}^{B}_{S}R_{t},\; n_{t}\bigr),}
+where #{{}^{B}x_{t}} is the patch location,
+#{{}^{B}_{S}R_{t}\in\mathrm{SO}(d)} is the local surface-patch
+orientation, and #{n_{t}} collects pose-independent features such
+as color or principal curvature magnitude
+(\citet{§3.2, Eq. (1), p. 7}{leadholm2025thousand}).}
+
+\p{A \newvocab{learning module (LM)} stores each known object
+#{m} as a finite \newvocab{graph memory}
+##{\mathcal{M}_{m}
+  = \bigl\{\bigl({}^{M}x_{i},\; {}^{M}_{S}R_{i},\; n_{i}\bigr)\bigr\}_{i=1}^{N_{m}}}
+in object-centric coordinates #{M}
+(\citet{§3.2, Eq. (2), p. 7}{leadholm2025thousand}). During
+inference, LM #{l} maintains #{K} hypotheses
+##{\mathcal{H}_{t}^{l}
+  = \bigl\{\bigl(m_{k},\; {}^{B}_{M}R_{k},\; {}^{M}x_{k,t},\; e_{k,t}\bigr)\bigr\}_{k=1}^{K},}
+pairing an object identity #{m_{k}}, a hypothesized object rotation
+#{{}^{B}_{M}R_{k}}, an inferred location #{{}^{M}x_{k,t}}, and a
+real-valued \newvocab{evidence score} #{e_{k,t}\in\mathbb{R}}
+(\citet{§3.3, Eq. (3), p. 8}{leadholm2025thousand}).}
+
+\p{Given a body-frame step displacement
+#{{}^{B}v_{t}={}^{B}x_{t}-{}^{B}x_{t-1}}, each hypothesis moves to
+#{{}^{M}x_{k,t}={}^{M}x_{k,t-1}+({}^{B}_{M}R_{k})^{-1}{}^{B}v_{t}}
+and checks stored points inside the #{\varepsilon}-ball
+#{\mathcal{N}_{\varepsilon}({}^{M}x_{k,t};\mathcal{M}_{m_{k}})}
+(\citet{§3.3, Eq. (4), pp. 8–9}{leadholm2025thousand}). Evidence
+updates split asymmetrically into a signed pose term and a
+non-negative feature term:
+##{\Delta e_{k,t} = \Delta e_{k,t}^{R} + \Delta e_{k,t}^{n},
+  \qquad \Delta e_{k,t}^{n}\ge 0,}
+so among matched points only a mismatch in local pose can lower
+evidence (and empty neighborhoods apply a negative pose penalty),
+eliminating incompatible hypotheses
+(\citet{§3.3, Eqs. (5)–(6), p. 9}{leadholm2025thousand}).}
+
+\p{For \newvocab{lateral voting} from LM #{\hat l} to LM #{l'},
+sender #{\hat l} normalizes its evidence scores
+#{\{e_{k,t}\}} into #{[-1,1]} and shifts each hypothesis location
+by the instantaneous sensor separation
+#{{}^{B}d_{t}={}^{B}x_{t}^{l'}-{}^{B}x_{t}^{\hat l}}:
+##{{}^{M}\hat x_{k,t}
+  = {}^{M}x_{k,t} + \bigl({}^{B}_{M}R_{k}\bigr)^{-1}{}^{B}d_{t}.}
+Receiver #{l'} matches those shifted vote locations against its
+own hypotheses by spatial proximity
+(\citet{§10.2, p. 23}{clay2024thousand};
+\citet{§3.5, p. 12}{leadholm2025thousand}).}
