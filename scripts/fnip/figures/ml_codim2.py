@@ -325,15 +325,18 @@ def emit_hopf_bif():
     eq_m = [p for p in eq_pts if 93.86 <= p[0] <= 212.02]
     eq_r = [p for p in eq_pts if p[0] >= 212.02]
 
-    # Stable cycle continuation down from 150 and up from 150 (long burn-in near fold knees)
+    # Stable cycle continuation down from 150 and up from 150 (long burn-in + steady-state check near fold knees)
     def cont(Is):
         y = [0.0, 0.3]
         out = []
         for I in Is:
-            sol = solve_ivp(rhs_ml, (0, 1500), y, args=(I, HOPF_COL), method="DOP853", rtol=1e-8, atol=1e-10, max_step=0.5)
+            sol = solve_ivp(rhs_ml, (0, 4000), y, args=(I, HOPF_COL), method="DOP853", rtol=1e-8, atol=1e-10, max_step=0.5)
             y = sol.y[:, -1]
-            tail = sol.y[0, sol.t > 1200]
-            if float(tail.max() - tail.min()) > 5.0:
+            prev = sol.y[0, (sol.t > 3000) & (sol.t <= 3500)]
+            tail = sol.y[0, sol.t > 3500]
+            amp_prev = float(prev.max() - prev.min())
+            amp_tail = float(tail.max() - tail.min())
+            if amp_tail > 5.0 and abs(amp_tail - amp_prev) < 0.5:
                 out.append((I, float(tail.min()), float(tail.max())))
             else:
                 break
