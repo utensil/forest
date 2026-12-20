@@ -346,10 +346,11 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord) {
             if (getBurst(mid).x <= sPix) loP = mid;
             else hiP = mid;
         }
-        for (int dk = -4; dk <= 4; dk++) {
+        for (int dk = -18; dk <= 18; dk++) {
             int k0 = loP + dk;
             if (k0 >= 0 && k0 < 119) {
                 vec4 q0 = getBurst(k0), q1 = getBurst(k0 + 1);
+                if (q1.x < sPix - 0.025 || q0.x > sPix + 0.025) continue;
                 vec2 aT = toTV(q0.x, q0.y, oRT, szRT), bT = toTV(q1.x, q1.y, oRT, szRT);
                 dTV_f = min(dTV_f, segDist(p, aT, bT));
                 if (q0.x <= sCur) {
@@ -491,7 +492,7 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord) {
 \figure{
 \shadertoy{iTime-2.2 iTime-resume}\verb>>>|
 // 3D rotating Morris-Lecar square-wave bursting manifold & orbit in (z, n, V) (FNIP fnip-0122)
-// Exact 112-knot adaptive periodic orbit + 3D critical manifold S_0 + floor projection.
+// Exact 120-knot adaptive periodic orbit + 3D critical manifold S_0 + floor projection.
 
 float th(float x) { x = clamp(x, -15.0, 15.0); float e = exp(2.0 * x); return (e - 1.0) / (e + 1.0); }
 float ch(float x) { x = clamp(x, -15.0, 15.0); float e = exp(x); return 0.5 * (e + 1.0 / e); }
@@ -714,23 +715,41 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord) {
     overBlend(col, alpha, vec3(0.11, 0.58, 0.55), 0.75 * smoothstep(0.006, 0.002, segDist(p, aO, proj3(c001, az, el).xy)));
 
     // 3D critical manifold S_0 = (z_eq(V), n_inf(V), V) clipped to cube z in [0.32, 0.67]
+    // Split into lower+middle (V in [-36, -18]) and upper (V in [3.35, 4.90]) so the upper branch passes through H.
     float dManS = 10.0, dManU = 10.0;
     vec3 mPrev = normState(zEq(-36.0), ninfB(-36.0), -36.0);
     vec2 mp0 = proj3(mPrev, az, el).xy;
-    for (int i = 1; i <= 54; i++) {
-        float V1 = -36.0 + float(i) * (50.0 / 54.0);
+    for (int i = 1; i <= 36; i++) {
+        float V1 = -36.0 + float(i) * (18.0 / 36.0);
         float z1 = zEq(V1);
         vec3 mCur = normState(z1, ninfB(V1), V1);
         vec2 mp1 = proj3(mCur, az, el).xy;
         if (abs(mCur.x) <= 1.02 && abs(mPrev.x) <= 1.02) {
             float d = segDist(p, mp0, mp1);
-            if (V1 <= -28.865 || (V1 >= 4.251 && z1 <= 0.481)) {
+            if (V1 <= -28.865) {
                 dManS = min(dManS, d);
             } else if (step(0.45, fract(float(i) * 0.5)) > 0.5) {
                 dManU = min(dManU, d);
             }
         }
         mPrev = mCur; mp0 = mp1;
+    }
+    vec3 uPrev = normState(zEq(3.35), ninfB(3.35), 3.35);
+    vec2 up0 = proj3(uPrev, az, el).xy;
+    for (int i = 1; i <= 28; i++) {
+        float V1 = 3.35 + float(i) * (1.55 / 28.0);
+        float z1 = zEq(V1);
+        vec3 uCur = normState(z1, ninfB(V1), V1);
+        vec2 up1 = proj3(uCur, az, el).xy;
+        if (abs(uCur.x) <= 1.02 && abs(uPrev.x) <= 1.02) {
+            float d = segDist(p, up0, up1);
+            if (z1 <= 0.4810) {
+                dManS = min(dManS, d);
+            } else if (step(0.50, fract(float(i) * 0.5)) > 0.5) {
+                dManU = min(dManU, d);
+            }
+        }
+        uPrev = uCur; up0 = up1;
     }
     overBlend(col, alpha, manC, 0.62 * smoothstep(0.0055, 0.0018, dManS));
     overBlend(col, alpha, manC, 0.48 * smoothstep(0.0050, 0.0018, dManU));

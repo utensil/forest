@@ -34,7 +34,7 @@ measurement noise).}
 
 % generator: scripts/fnip/figures/wc_ongoing.py --fig kalman
 \texfig{\begin{tikzpicture}[line cap=round,line join=round,font=\footnotesize]
-  \useasboundingbox (-0.75,-0.55) rectangle (9.80,3.30);
+  \useasboundingbox (-0.75,-0.55) rectangle (10.15,3.30);
 \begin{scope}
   \draw[->] (0,0) -- (4.50,0) node[right] {$t$};
   \draw[->] (0,0) -- (0,2.70) node[above] {$E$};
@@ -624,7 +624,7 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord) {
                     float lo0 = clamp(s0.w - sig0, 0.0, 0.40), loM = clamp(sm.w - sigM, 0.0, 0.40);
                     dTubeEdge = min(dTubeEdge, segDist(p, toTI(u0, hi0, oR, sz), toTI(um, hiM, oR, sz)));
                     dTubeEdge = min(dTubeEdge, segDist(p, toTI(u0, lo0, oR, sz), toTI(um, loM, oR, sz)));
-                    if (dk == 0 && uPix <= um && p.y >= oR.y && p.y <= oR.y + sz.y) {
+                    if (dk == 0 && p.x >= oR.x && p.x <= oR.x + sz.x && uPix <= um && p.y >= oR.y && p.y <= oR.y + sz.y) {
                         float ff = clamp((uPix - u0) / max(um - u0, 1e-5), 0.0, 1.0);
                         float iMid = mix(s0.w, sm.w, ff);
                         float sMid = mix(sig0, sigM, ff);

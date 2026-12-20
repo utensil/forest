@@ -149,7 +149,7 @@ def burst_knots():
     t_seg = t[i0 : i1 + 1] - t[i0]
     T = float(t_seg[-1])
     V_seg, n_seg, z_seg = V[i0 : i1 + 1], n[i0 : i1 + 1], z[i0 : i1 + 1]
-    # Arc-length adaptive selection in 3D (V, n, z) + t -> 112 knots with exact periodic closure
+    # Arc-length adaptive selection in 3D (V, n, z) + t -> 120 knots with exact periodic closure
     tn = t_seg / T
     Vn = (V_seg - V_seg.min()) / (V_seg.max() - V_seg.min())
     nn = (n_seg - n_seg.min()) / (n_seg.max() - n_seg.min())
