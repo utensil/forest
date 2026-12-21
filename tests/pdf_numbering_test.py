@@ -350,7 +350,7 @@ class PdfPartTopLevelTest(unittest.TestCase):
         self.assertIn("\\markboth{}{}", self.tex)
         self.assertIn("\\markboth{Introduction}{Introduction}", self.tex)
         self.assertIn("\\markboth{Limitations}{Limitations}", self.tex)
-        for warning in ("undefined", "multiply defined", "duplicate destination"):
+        for warning in ("undefined", "multiply defined", "duplicate destination", "failed to patch"):
             self.assertNotIn(warning, self.log.lower())
 
 

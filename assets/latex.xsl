@@ -415,7 +415,7 @@
   </xsl:template> -->
 
   <xsl:template match="f:ref">
-    <xsl:variable name="target" select="key('pdf-tree-by-uri', @display-uri)[not(ancestor::f:backmatter)][1]" />
+    <xsl:variable name="target" select="key('pdf-tree-by-uri', @display-uri)[parent::f:tree[ancestor::f:tree] and not(ancestor::f:backmatter)][1]" />
     <xsl:choose>
       <xsl:when test="$target[ancestor-or-self::f:tree[@numbered='false' or @toc='false'] and f:taxon and not(f:taxon='Proof')]">
         <xsl:text>\hyperref[</xsl:text>
@@ -463,12 +463,12 @@
   </xsl:template>
   
   <xsl:template match="f:link[@type='local']">
-    <xsl:variable name="target" select="key('pdf-tree-by-uri', @display-uri)[not(ancestor::f:backmatter)][1]" />
+    <xsl:variable name="target" select="key('pdf-tree-by-uri', @display-uri)[parent::f:tree[ancestor::f:tree] and not(ancestor::f:backmatter)][1]" />
     <xsl:variable name="ref-target" select="key('pdf-tree-by-uri', @display-uri)[ancestor::f:backmatter and f:taxon='Reference'][1]" />
     <xsl:choose>
       <xsl:when test="$target">
         <xsl:variable name="target-depth" select="count($target/parent::f:tree/ancestor::f:tree)" />
-        <xsl:variable name="is-bare-section-ref" select="boolean(f:contextual-number) and normalize-space(translate(text()[1], '&#160;', ' ')) = '§'" />
+        <xsl:variable name="is-bare-section-ref" select="boolean(f:contextual-number) and count(node()) = 2 and normalize-space(translate(text()[1], '&#160;', ' ')) = '§'" />
         <xsl:text>\hyperref[</xsl:text>
         <xsl:value-of select="@display-uri" />
         <xsl:text>]{</xsl:text>
