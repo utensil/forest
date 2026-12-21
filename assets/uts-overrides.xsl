@@ -13,9 +13,19 @@
         <xsl:apply-templates select="html:span[@class='translation-section-title']/node()" />
     </xsl:template>
 
-    <!-- AGENT-NOTE: Keep the taxon and contextual number inside one link, including address fallbacks. -->
+    <!-- AGENT-NOTE: Keep the taxon and contextual number inside one link, matching Part/Chapter/unnumbered titles. -->
     <xsl:template
         match="fr:link[@href][fr:contextual-number][not(parent::html:span[@class='link-reference-full'])]">
+        <xsl:variable name="target-tree" select="key('tree-with-uri', fr:contextual-number[1]/@uri)[1]" />
+        <xsl:variable name="is-bare-section-ref"
+            select="normalize-space(translate(text()[1], '&#160;', ' ')) = '§'" />
+        <xsl:variable name="target-unit">
+            <xsl:if test="$target-tree">
+                <xsl:call-template name="structural-unit">
+                    <xsl:with-param name="node" select="$target-tree" />
+                </xsl:call-template>
+            </xsl:if>
+        </xsl:variable>
         <span class="link {@type}">
             <a href="{@href}">
                 <xsl:attribute name="title">
@@ -26,7 +36,22 @@
                         <xsl:text>]</xsl:text>
                     </xsl:if>
                 </xsl:attribute>
-                <xsl:apply-templates />
+                <xsl:choose>
+                    <xsl:when test="$target-tree and $is-bare-section-ref and not($target-tree/fr:frontmatter/fr:taxon) and $target-tree/ancestor-or-self::fr:tree[@numbered='false' or @toc='false'] and $target-tree/fr:frontmatter/fr:title">
+                        <xsl:apply-templates select="$target-tree/fr:frontmatter/fr:title" />
+                    </xsl:when>
+                    <xsl:when test="$target-tree and $is-bare-section-ref and not($target-tree/fr:frontmatter/fr:taxon) and $target-unit = 'part'">
+                        <xsl:text>Part&#160;</xsl:text>
+                        <xsl:apply-templates select="fr:contextual-number" />
+                    </xsl:when>
+                    <xsl:when test="$target-tree and $is-bare-section-ref and not($target-tree/fr:frontmatter/fr:taxon) and $target-unit = 'chapter'">
+                        <xsl:text>Chapter&#160;</xsl:text>
+                        <xsl:apply-templates select="fr:contextual-number" />
+                    </xsl:when>
+                    <xsl:otherwise>
+                        <xsl:apply-templates />
+                    </xsl:otherwise>
+                </xsl:choose>
             </a>
         </span>
     </xsl:template>

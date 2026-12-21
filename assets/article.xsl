@@ -80,10 +80,10 @@
 
     <xsl:choose>
       <xsl:when test="$top-level = 'part'">
-        <xsl:text>\pagenumbering{Alph}\maketitle\pagenumbering{roman}\setcounter{tocdepth}{1}\tableofcontents\clearpage\pagenumbering{arabic}</xsl:text>
+        <xsl:text>\pagenumbering{Alph}\maketitle\pagenumbering{roman}\setcounter{tocdepth}{1}\tableofcontents\clearpage\pagenumbering{arabic}\markboth{}{}</xsl:text>
       </xsl:when>
       <xsl:when test="$top-level = 'chapter'">
-        <xsl:text>\pagenumbering{Alph}\maketitle\pagenumbering{roman}\setcounter{tocdepth}{2}\tableofcontents\clearpage\pagenumbering{arabic}</xsl:text>
+        <xsl:text>\pagenumbering{Alph}\maketitle\pagenumbering{roman}\setcounter{tocdepth}{2}\tableofcontents\clearpage\pagenumbering{arabic}\markboth{}{}</xsl:text>
       </xsl:when>
       <xsl:otherwise>
         <xsl:text>\maketitle</xsl:text>
@@ -123,7 +123,11 @@
           <xsl:when test="$rank = 0">
             <xsl:text>\part*{</xsl:text>
             <xsl:call-template name="section-title" />
-            <xsl:text>}\phantomsection</xsl:text>
+            <xsl:text>}\phantomsection\markboth{</xsl:text>
+            <xsl:call-template name="plain-section-title" />
+            <xsl:text>}{</xsl:text>
+            <xsl:call-template name="plain-section-title" />
+            <xsl:text>}</xsl:text>
             <xsl:if test="$in-toc">
               <xsl:text>\addcontentsline{toc}{part}{</xsl:text>
               <xsl:call-template name="plain-section-title" />
@@ -133,7 +137,11 @@
           <xsl:when test="$rank = 1">
             <xsl:text>\chapter*{</xsl:text>
             <xsl:call-template name="section-title" />
-            <xsl:text>}\phantomsection</xsl:text>
+            <xsl:text>}\phantomsection\markboth{</xsl:text>
+            <xsl:call-template name="plain-section-title" />
+            <xsl:text>}{</xsl:text>
+            <xsl:call-template name="plain-section-title" />
+            <xsl:text>}</xsl:text>
             <xsl:if test="$in-toc">
               <xsl:text>\addcontentsline{toc}{chapter}{</xsl:text>
               <xsl:call-template name="plain-section-title" />
@@ -179,6 +187,10 @@
             <xsl:call-template name="plain-section-title" />
             <xsl:text>}]{</xsl:text>
             <xsl:call-template name="section-title" />
+            <xsl:text>}\markboth{</xsl:text>
+            <xsl:call-template name="plain-section-title" />
+            <xsl:text>}{</xsl:text>
+            <xsl:call-template name="plain-section-title" />
             <xsl:text>}\forestsetformulasection{part}</xsl:text>
           </xsl:when>
           <xsl:when test="$rank = 1">

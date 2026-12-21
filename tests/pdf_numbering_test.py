@@ -243,7 +243,11 @@ class PdfPartTopLevelTest(unittest.TestCase):
             '<f:ref display-uri="ch1"/>; '
             '<f:ref display-uri="ch3"/>; '
             '<f:ref display-uri="sec1"/>; '
-            '<f:link type="local" display-uri="thm1">Theorem <f:contextual-number/></f:link>.'
+            '<f:link type="local" display-uri="thm1">Theorem <f:contextual-number/></f:link>; '
+            '<f:link type="local" display-uri="lim">§ <f:contextual-number/></f:link>; '
+            '<f:link type="local" display-uri="p1">§ <f:contextual-number/></f:link>; '
+            '<f:link type="local" display-uri="ch3">§ <f:contextual-number/></f:link>; '
+            '<f:link type="local" display-uri="conj0">Conjecture <f:contextual-number/></f:link>.'
             "</html:p>"
         )
         fixture = (
@@ -252,7 +256,15 @@ class PdfPartTopLevelTest(unittest.TestCase):
             "<f:frontmatter><f:title>Part book fixture</f:title>"
             '<f:meta name="top-level">part</f:meta></f:frontmatter>'
             "<f:mainmatter>"
-            + tree("front", "Introduction", numbered="false", body=tree("lim", "Limitations", body="<html:p>Limits.</html:p>"))
+            + tree(
+                "front",
+                "Introduction",
+                numbered="false",
+                body=(
+                    tree("lim", "Limitations", body="<html:p>Limits.</html:p>")
+                    + tree("conj0", "Open Axis", "Conjecture", body="<html:p>Axis.</html:p>")
+                ),
+            )
             + tree(
                 "p1",
                 "Foundations",
@@ -330,7 +342,14 @@ class PdfPartTopLevelTest(unittest.TestCase):
         self.assertIn("Part I", self.pdf_text)
         self.assertIn("Part II", self.pdf_text)
         self.assertIn("Theorem 1.1.1.1 (Deep Claim)", self.pdf_text)
-        self.assertIn("Refs: Limitations; Part I; Part II; Chapter 1; Chapter 3; Section 1.1; Theorem 1.1.1.1.", self.pdf_text)
+        self.assertIn(
+            "Refs: Limitations; Part I; Part II; Chapter 1; Chapter 3; Section 1.1; "
+            "Theorem 1.1.1.1; Limitations; Part I; Chapter 3; Conjecture (Open Axis).",
+            self.pdf_text,
+        )
+        self.assertIn("\\markboth{}{}", self.tex)
+        self.assertIn("\\markboth{Introduction}{Introduction}", self.tex)
+        self.assertIn("\\markboth{Limitations}{Limitations}", self.tex)
         for warning in ("undefined", "multiply defined", "duplicate destination"):
             self.assertNotIn(warning, self.log.lower())
 

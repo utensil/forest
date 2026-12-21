@@ -2,9 +2,13 @@
 \usepackage{fontspec} % requires xelatex
 \input{preamble}
 
-% AGENT-NOTE: Keep Part intro prose and diagrams on the Part opener page instead of an empty break.
+% AGENT-NOTE: Keep Part intro prose and diagrams on the Part opener page instead of an empty break,
+% and widen book TOC number boxes so 3-digit chapter/section numbers do not collide with titles.
 \makeatletter
 \patchcmd{\part}{\null\vfil}{\vspace*{1.5\baselineskip}}{}{\PackageWarningNoLine{a_book}{Failed to patch \string\part}}
+\patchcmd{\l@chapter}{\setlength\@tempdima{1.5em}}{\setlength\@tempdima{2.5em}}{}{\PackageWarningNoLine{a_book}{Failed to patch \string\l@chapter}}
+\renewcommand*\l@section{\@dottedtocline{1}{2.5em}{3.2em}}
+\renewcommand*\l@subsection{\@dottedtocline{2}{5.7em}{3.8em}}
 \renewcommand{\@endpart}{%
 	\par\nobreak
 	\vspace{1\baselineskip}%
