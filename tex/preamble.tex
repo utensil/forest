@@ -32,7 +32,15 @@
 % \usepackage[skip=3.3ex]{parskip}
 
 % https://tex.stackexchange.com/a/364574/75671
-\newcommand{\subsubsubsection}[1]{\paragraph{#1}\mbox{}\\}
+% AGENT-NOTE: Starred variants keep unnumbered deep headings from printing '*' as titles.
+\makeatletter
+\newcommand{\forest@subsubsubsection@star}[1]{\paragraph*{#1}\mbox{}\par\nobreak}
+\newcommand{\forest@subsubsubsection@nostar}[1]{\paragraph{#1}\mbox{}\par\nobreak}
+\newcommand{\subsubsubsection}{\@ifstar{\forest@subsubsubsection@star}{\forest@subsubsubsection@nostar}}
+\newcommand{\forest@subsubsubsubsection@star}[1]{\subparagraph*{#1}\mbox{}\par\nobreak}
+\newcommand{\forest@subsubsubsubsection@nostar}[1]{\subparagraph{#1}\mbox{}\par\nobreak}
+\newcommand{\subsubsubsubsection}{\@ifstar{\forest@subsubsubsubsection@star}{\forest@subsubsubsubsection@nostar}}
+\makeatother
 
 %% Typesetting
 

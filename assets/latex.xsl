@@ -150,7 +150,7 @@
   <xsl:template match="f:tree[f:frontmatter/f:taxon[not(text()='Proof' or (ancestor::f:backmatter))]]">
     <!-- AGENT-NOTE: Cards use LaTeX structural counters; Lean markers continue below long titles. -->
     <xsl:choose>
-      <xsl:when test="@numbered='false'">
+      <xsl:when test="ancestor-or-self::f:tree[@numbered='false' or @toc='false']">
         <xsl:text>\forestunnumberedcard{}</xsl:text>
       </xsl:when>
       <xsl:otherwise>
@@ -184,12 +184,23 @@
 
   <xsl:template name="step-card-counter">
     <xsl:variable name="depth" select="count(ancestor::f:tree)" />
+    <xsl:variable name="offset">
+      <xsl:choose>
+        <xsl:when test="$top-level = 'part'">-1</xsl:when>
+        <xsl:when test="$top-level = 'chapter'">0</xsl:when>
+        <xsl:otherwise>1</xsl:otherwise>
+      </xsl:choose>
+    </xsl:variable>
+    <xsl:variable name="rank" select="$depth + number($offset)" />
     <xsl:text>\foreststepcard{</xsl:text>
     <xsl:choose>
-      <xsl:when test="$depth = 1">section</xsl:when>
-      <xsl:when test="$depth = 2">subsection</xsl:when>
-      <xsl:when test="$depth = 3">subsubsection</xsl:when>
-      <xsl:otherwise>paragraph</xsl:otherwise>
+      <xsl:when test="$rank = 0">part</xsl:when>
+      <xsl:when test="$rank = 1">chapter</xsl:when>
+      <xsl:when test="$rank = 2">section</xsl:when>
+      <xsl:when test="$rank = 3">subsection</xsl:when>
+      <xsl:when test="$rank = 4">subsubsection</xsl:when>
+      <xsl:when test="$rank = 5">paragraph</xsl:when>
+      <xsl:otherwise>subparagraph</xsl:otherwise>
     </xsl:choose>
     <xsl:text>}</xsl:text>
   </xsl:template>
@@ -403,7 +414,7 @@
   <xsl:template match="f:ref">
     <xsl:variable name="target" select="//f:tree/f:frontmatter[f:display-uri/text()=current()/@display-uri and not(ancestor::f:backmatter)]" />
     <xsl:choose>
-      <xsl:when test="$target[parent::f:tree[@numbered='false'] and f:taxon and not(f:taxon='Proof')]">
+      <xsl:when test="$target[ancestor-or-self::f:tree[@numbered='false' or @toc='false'] and f:taxon and not(f:taxon='Proof')]">
         <xsl:text>\hyperref[</xsl:text>
         <xsl:value-of select="@display-uri" />
         <xsl:text>]{</xsl:text>
@@ -413,6 +424,15 @@
           <xsl:apply-templates select="$target[1]/f:title" />
           <xsl:text>)</xsl:text>
         </xsl:if>
+        <xsl:text>}</xsl:text>
+      </xsl:when>
+      <xsl:when test="$target[ancestor-or-self::f:tree[@numbered='false' or @toc='false'] and not(f:taxon)]">
+        <xsl:text>\hyperref[</xsl:text>
+        <xsl:value-of select="@display-uri" />
+        <xsl:text>]{</xsl:text>
+        <xsl:for-each select="$target[1]/f:title">
+          <xsl:call-template name="plain-section-title" />
+        </xsl:for-each>
         <xsl:text>}</xsl:text>
       </xsl:when>
       <xsl:when test="$target">

@@ -170,7 +170,15 @@
             <xsl:text>]</xsl:text>
         </a>
         <!-- uts-begin -->
-        <div class="link-buttons">
+        <xsl:variable name="has-buttons"
+            select="boolean((../fr:display-uri = /fr:tree/fr:frontmatter/fr:display-uri) or ../fr:meta[@name='pdf' or @name='lean' or @name='lean-tauceti' or @name='lean-connes'])" />
+        <div>
+            <xsl:attribute name="class">
+                <xsl:text>link-buttons</xsl:text>
+                <xsl:if test="$has-buttons">
+                    <xsl:text> has-link-buttons</xsl:text>
+                </xsl:if>
+            </xsl:attribute>
             <!-- : Add the source link to the source of the tree, only works for my own forest -->
             <xsl:if test="../fr:display-uri=/fr:tree/fr:frontmatter/fr:display-uri">
                 <xsl:choose>
@@ -240,8 +248,335 @@
     <!-- uts-end -->
 
 
+    <!-- AGENT-NOTE: Map root \meta{top-level} (part|chapter|section) to web structural units, numbering, and refs. -->
+    <xsl:template name="structural-unit">
+        <xsl:param name="node" select="." />
+        <xsl:if test="not($node/fr:frontmatter/fr:taxon) and $node/ancestor::fr:tree and not($node/ancestor::fr:backmatter)">
+            <xsl:variable name="depth" select="count($node/ancestor::fr:tree)" />
+            <xsl:variable name="offset">
+                <xsl:choose>
+                    <xsl:when test="$top-level = 'part'">-1</xsl:when>
+                    <xsl:when test="$top-level = 'chapter'">0</xsl:when>
+                    <xsl:otherwise>1</xsl:otherwise>
+                </xsl:choose>
+            </xsl:variable>
+            <xsl:variable name="rank" select="$depth + number($offset)" />
+            <xsl:choose>
+                <xsl:when test="$rank = 0">part</xsl:when>
+                <xsl:when test="$rank = 1">chapter</xsl:when>
+                <xsl:when test="$rank = 2">section</xsl:when>
+                <xsl:when test="$rank = 3">subsection</xsl:when>
+                <xsl:when test="$rank = 4">subsubsection</xsl:when>
+                <xsl:when test="$rank = 5">paragraph</xsl:when>
+                <xsl:otherwise>subparagraph</xsl:otherwise>
+            </xsl:choose>
+        </xsl:if>
+    </xsl:template>
+
+    <xsl:template name="chapter-number-in-part">
+        <!-- Context: a depth-2 tree (child of a depth-1 Part). O(chapters) via preceding-sibling instead of O(all-nodes) level="any". -->
+        <xsl:value-of
+            select="1 + count(preceding-sibling::fr:tree[not(@toc='false' or @numbered='false')]) + count(../parent::fr:tree/preceding-sibling::fr:tree[not(@toc='false' or @numbered='false')]/fr:mainmatter/fr:tree[not(@toc='false' or @numbered='false')])" />
+    </xsl:template>
+
+    <xsl:template name="tree-number-string">
+        <xsl:choose>
+            <xsl:when test="$top-level = 'part'">
+                <xsl:variable name="depth" select="count(ancestor::fr:tree)" />
+                <xsl:choose>
+                    <xsl:when test="$depth = 1">
+                        <xsl:number format="I"
+                            count="fr:tree[not(@toc='false' or @numbered='false')]"
+                            level="single" />
+                    </xsl:when>
+                    <xsl:when test="$depth = 2">
+                        <xsl:call-template name="chapter-number-in-part" />
+                    </xsl:when>
+                    <xsl:otherwise>
+                        <xsl:for-each select="ancestor::fr:tree[count(ancestor::fr:tree) = 2]">
+                            <xsl:call-template name="chapter-number-in-part" />
+                        </xsl:for-each>
+                        <xsl:text>.</xsl:text>
+                        <xsl:number format="1.1" level="multiple"
+                            from="/fr:tree/fr:mainmatter/fr:tree/fr:mainmatter/fr:tree"
+                            count="fr:tree[ancestor::fr:tree[ancestor::fr:tree[ancestor::fr:tree]] and not(@toc='false' or @numbered='false')]" />
+                    </xsl:otherwise>
+                </xsl:choose>
+            </xsl:when>
+            <xsl:otherwise>
+                <xsl:number format="1.1"
+                    count="fr:tree[ancestor::fr:tree and (not(@toc='false' or @numbered='false'))]"
+                    level="multiple" />
+            </xsl:otherwise>
+        </xsl:choose>
+    </xsl:template>
+
+    <xsl:template match="fr:tree" mode="tree-taxon-with-number">
+        <xsl:param name="suffix" select="''" />
+        <xsl:param name="taxon" select="fr:frontmatter/fr:taxon" />
+        <xsl:param name="number" select="fr:frontmatter/fr:number" />
+        <xsl:param name="fallback-number" />
+        <xsl:param name="in-backmatter" select="ancestor::fr:backmatter" />
+
+        <xsl:variable name="tree-is-root" select="not(parent::*)" />
+        <xsl:variable name="depth" select="count(ancestor::fr:tree)" />
+        <xsl:variable name="structural-unit">
+            <xsl:call-template name="structural-unit" />
+        </xsl:variable>
+
+        <xsl:variable name="explicitly-unnumbered"
+            select="boolean(ancestor-or-self::fr:tree[@numbered='false' or @toc='false'])" />
+        <!-- In book modes (part/chapter), keep web numbering 1-to-1 with PDF counters (never implicitly unnumber). -->
+        <xsl:variable name="implicitly-unnumbered"
+            select="$top-level = 'section' and count(../fr:tree) = 1 and not(count(fr:mainmatter/fr:tree) &gt; 1)" />
+
+        <xsl:variable name="should-number"
+            select="$number != '' or (not($in-backmatter) and not($tree-is-root) and not($explicitly-unnumbered) and not($implicitly-unnumbered))" />
+
+        <xsl:variable name="effective-taxon">
+            <xsl:choose>
+                <xsl:when test="$taxon != ''">
+                    <xsl:value-of select="$taxon" />
+                </xsl:when>
+                <xsl:when test="$should-number and not($in-backmatter) and $structural-unit = 'part'">
+                    <xsl:text>Part</xsl:text>
+                </xsl:when>
+                <xsl:when test="$should-number and not($in-backmatter) and $structural-unit = 'chapter'">
+                    <xsl:text>Chapter</xsl:text>
+                </xsl:when>
+            </xsl:choose>
+        </xsl:variable>
+
+        <xsl:if test="$effective-taxon != ''">
+            <xsl:value-of select="$effective-taxon" />
+            <xsl:if test="$should-number or $fallback-number != ''">
+                <xsl:text>&#160;</xsl:text>
+            </xsl:if>
+        </xsl:if>
+
+        <xsl:choose>
+            <xsl:when test="$should-number">
+                <xsl:choose>
+                    <xsl:when test="$number != ''">
+                        <xsl:value-of select="$number" />
+                    </xsl:when>
+                    <xsl:otherwise>
+                        <xsl:call-template name="tree-number-string" />
+                    </xsl:otherwise>
+                </xsl:choose>
+            </xsl:when>
+            <xsl:when test="$fallback-number != ''">
+                <xsl:value-of select="$fallback-number" />
+            </xsl:when>
+        </xsl:choose>
+
+        <xsl:if test="$effective-taxon != '' or $fallback-number != '' or $should-number">
+            <xsl:value-of select="$suffix" />
+        </xsl:if>
+    </xsl:template>
+
+    <xsl:template match="fr:tree" mode="contextual-number">
+        <xsl:param name="suffix" select="''" />
+        <xsl:param name="number" select="fr:frontmatter/fr:number" />
+        <xsl:param name="fallback-number" />
+        <xsl:param name="in-backmatter" select="ancestor::fr:backmatter" />
+
+        <xsl:variable name="tree-is-root" select="not(parent::*)" />
+        <xsl:variable name="structural-unit">
+            <xsl:call-template name="structural-unit" />
+        </xsl:variable>
+        <xsl:variable name="explicitly-unnumbered"
+            select="boolean(ancestor-or-self::fr:tree[@numbered='false' or @toc='false'])" />
+        <xsl:variable name="implicitly-unnumbered"
+            select="$top-level = 'section' and count(../fr:tree) = 1 and not(count(fr:mainmatter/fr:tree) &gt; 1)" />
+
+        <xsl:variable name="should-number"
+            select="$number != '' or (not($in-backmatter) and not($tree-is-root) and not($explicitly-unnumbered) and not($implicitly-unnumbered))" />
+
+        <xsl:choose>
+            <xsl:when test="$should-number">
+                <xsl:choose>
+                    <xsl:when test="$number != ''">
+                        <xsl:value-of select="$number" />
+                    </xsl:when>
+                    <xsl:otherwise>
+                        <xsl:call-template name="tree-number-string" />
+                    </xsl:otherwise>
+                </xsl:choose>
+            </xsl:when>
+            <xsl:when test="$fallback-number != ''">
+                <xsl:value-of select="$fallback-number" />
+            </xsl:when>
+        </xsl:choose>
+
+        <xsl:if test="$fallback-number != '' or $should-number">
+            <xsl:value-of select="$suffix" />
+        </xsl:if>
+    </xsl:template>
+
+    <xsl:template match="fr:ref">
+        <xsl:variable name="target-tree" select="key('tree-with-uri', current()/@uri)[1]" />
+        <xsl:variable name="fallback-number">
+            <xsl:text>[</xsl:text>
+            <xsl:value-of select="@uri" />
+            <xsl:text>]</xsl:text>
+        </xsl:variable>
+
+        <xsl:variable name="target-unit">
+            <xsl:if test="$target-tree">
+                <xsl:call-template name="structural-unit">
+                    <xsl:with-param name="node" select="$target-tree" />
+                </xsl:call-template>
+            </xsl:if>
+        </xsl:variable>
+
+        <xsl:variable name="taxon">
+            <xsl:choose>
+                <xsl:when test="@taxon">
+                    <xsl:value-of select="@taxon" />
+                </xsl:when>
+                <xsl:when test="$target-tree/fr:frontmatter/fr:taxon">
+                    <xsl:value-of select="$target-tree/fr:frontmatter/fr:taxon" />
+                </xsl:when>
+                <xsl:when test="$target-unit = 'part'">
+                    <xsl:text>Part</xsl:text>
+                </xsl:when>
+                <xsl:when test="$target-unit = 'chapter'">
+                    <xsl:text>Chapter</xsl:text>
+                </xsl:when>
+                <xsl:otherwise>
+                    <xsl:text>§</xsl:text>
+                </xsl:otherwise>
+            </xsl:choose>
+        </xsl:variable>
+
+        <a class="link local">
+            <xsl:attribute name="href">
+                <xsl:choose>
+                    <xsl:when test="$target-tree">
+                        <xsl:text>#</xsl:text>
+                        <xsl:value-of select="generate-id($target-tree)" />
+                    </xsl:when>
+                    <xsl:otherwise>
+                        <xsl:value-of select="@href" />
+                    </xsl:otherwise>
+                </xsl:choose>
+            </xsl:attribute>
+
+            <xsl:choose>
+                <xsl:when test="$target-tree and not(@taxon) and not($target-tree/fr:frontmatter/fr:taxon) and $target-tree/ancestor-or-self::fr:tree[@numbered='false' or @toc='false'] and $target-tree/fr:frontmatter/fr:title">
+                    <xsl:apply-templates select="$target-tree/fr:frontmatter/fr:title" />
+                </xsl:when>
+                <xsl:when test="$target-tree">
+                    <xsl:apply-templates select="$target-tree" mode="tree-taxon-with-number">
+                        <xsl:with-param name="in-backmatter" select="boolean(ancestor::fr:backmatter)" />
+                        <xsl:with-param name="number" select="@number" />
+                        <xsl:with-param name="fallback-number" select="$fallback-number" />
+                        <xsl:with-param name="taxon" select="$taxon" />
+                    </xsl:apply-templates>
+                </xsl:when>
+                <xsl:otherwise>
+                    <xsl:value-of select="$taxon" />
+                    <xsl:text>&#160;</xsl:text>
+                    <xsl:choose>
+                        <xsl:when test="@number">
+                            <xsl:value-of select="@number" />
+                        </xsl:when>
+                        <xsl:otherwise>
+                            <xsl:value-of select="$fallback-number" />
+                        </xsl:otherwise>
+                    </xsl:choose>
+                </xsl:otherwise>
+            </xsl:choose>
+        </a>
+    </xsl:template>
+
+    <!-- AGENT-NOTE: Emit static classes and data-expanded to avoid CSS :has() scans on large trees. -->
+    <xsl:template match="fr:tree[fr:mainmatter[*] or not(@hidden-when-empty = 'true')]">
+        <xsl:variable name="structural-unit">
+            <xsl:call-template name="structural-unit" />
+        </xsl:variable>
+        <xsl:variable name="is-agent-authored"
+            select="boolean(fr:frontmatter/fr:display-uri and fr:frontmatter/fr:meta[@name='agent-authored'][not(normalize-space(.)='false')])" />
+        <xsl:variable name="is-leaf"
+            select="not(fr:mainmatter//fr:tree[fr:mainmatter[*] or not(@hidden-when-empty = 'true')])" />
+        <section>
+            <xsl:attribute name="lang">
+                <xsl:choose>
+                    <xsl:when test="fr:frontmatter/fr:meta[@name='lang']">
+                        <xsl:value-of select="fr:frontmatter/fr:meta[@name='lang']" />
+                    </xsl:when>
+                    <xsl:otherwise>en</xsl:otherwise>
+                </xsl:choose>
+            </xsl:attribute>
+
+            <xsl:attribute name="class">
+                <xsl:text>block</xsl:text>
+                <xsl:if test="@show-metadata = 'false'">
+                    <xsl:text> hide-metadata</xsl:text>
+                </xsl:if>
+                <xsl:if test="$is-agent-authored">
+                    <xsl:text> agent-authored</xsl:text>
+                </xsl:if>
+                <xsl:if test="$is-leaf">
+                    <xsl:text> leaf-block</xsl:text>
+                </xsl:if>
+                <xsl:if test="$structural-unit != ''">
+                    <xsl:text> structural-block</xsl:text>
+                </xsl:if>
+            </xsl:attribute>
+
+            <xsl:if test="fr:frontmatter/fr:taxon">
+                <xsl:attribute name="data-taxon">
+                    <xsl:value-of select="fr:frontmatter/fr:taxon" />
+                </xsl:attribute>
+            </xsl:if>
+            <xsl:if test="$structural-unit != ''">
+                <xsl:attribute name="data-structural-unit">
+                    <xsl:value-of select="$structural-unit" />
+                </xsl:attribute>
+            </xsl:if>
+            <xsl:if test="not(@show-heading='false')">
+                <xsl:attribute name="data-expanded">
+                    <xsl:choose>
+                        <xsl:when test="@expanded = 'false'">false</xsl:when>
+                        <xsl:otherwise>true</xsl:otherwise>
+                    </xsl:choose>
+                </xsl:attribute>
+            </xsl:if>
+
+            <xsl:choose>
+                <xsl:when test="not(@show-heading='false')">
+                    <details id="{generate-id(.)}">
+                        <xsl:if test="not(@expanded = 'false')">
+                            <xsl:attribute name="open">open</xsl:attribute>
+                        </xsl:if>
+                        <summary>
+                            <xsl:apply-templates select="fr:frontmatter" />
+                        </summary>
+                        <xsl:apply-templates select="fr:mainmatter" />
+                        <xsl:apply-templates select="fr:frontmatter/fr:meta[@name='bibtex']" />
+                    </details>
+                </xsl:when>
+                <xsl:otherwise>
+                    <xsl:apply-templates select="fr:mainmatter" />
+                </xsl:otherwise>
+            </xsl:choose>
+        </section>
+
+        <xsl:apply-templates select="fr:backmatter" />
+    </xsl:template>
+
     <xsl:template match="fr:tree" mode="toc">
+        <xsl:variable name="structural-unit">
+            <xsl:call-template name="structural-unit" />
+        </xsl:variable>
         <li>
+            <xsl:if test="$structural-unit != ''">
+                <xsl:attribute name="data-structural-unit">
+                    <xsl:value-of select="$structural-unit" />
+                </xsl:attribute>
+            </xsl:if>
             <xsl:for-each select="fr:frontmatter">
                 <a class="bullet">
                     <xsl:choose>
