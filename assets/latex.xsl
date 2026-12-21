@@ -150,7 +150,7 @@
   <xsl:template match="f:tree[f:frontmatter/f:taxon[not(text()='Proof' or (ancestor::f:backmatter))]]">
     <!-- AGENT-NOTE: Cards use LaTeX structural counters; Lean markers continue below long titles. -->
     <xsl:choose>
-      <xsl:when test="ancestor-or-self::f:tree[@numbered='false']">
+      <xsl:when test="ancestor-or-self::f:tree[@numbered='false' or @toc='false']">
         <xsl:text>\forestunnumberedcard{}</xsl:text>
       </xsl:when>
       <xsl:otherwise>
@@ -414,7 +414,7 @@
   <xsl:template match="f:ref">
     <xsl:variable name="target" select="//f:tree/f:frontmatter[f:display-uri/text()=current()/@display-uri and not(ancestor::f:backmatter)]" />
     <xsl:choose>
-      <xsl:when test="$target[ancestor-or-self::f:tree[@numbered='false'] and f:taxon and not(f:taxon='Proof')]">
+      <xsl:when test="$target[ancestor-or-self::f:tree[@numbered='false' or @toc='false'] and f:taxon and not(f:taxon='Proof')]">
         <xsl:text>\hyperref[</xsl:text>
         <xsl:value-of select="@display-uri" />
         <xsl:text>]{</xsl:text>
@@ -426,7 +426,7 @@
         </xsl:if>
         <xsl:text>}</xsl:text>
       </xsl:when>
-      <xsl:when test="$target[ancestor-or-self::f:tree[@numbered='false'] and not(f:taxon)]">
+      <xsl:when test="$target[ancestor-or-self::f:tree[@numbered='false' or @toc='false'] and not(f:taxon)]">
         <xsl:text>\hyperref[</xsl:text>
         <xsl:value-of select="@display-uri" />
         <xsl:text>]{</xsl:text>

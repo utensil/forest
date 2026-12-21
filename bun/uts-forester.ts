@@ -230,34 +230,48 @@ document.addEventListener('DOMContentLoaded', () => {
         return false
     }
 
-    const openAllDetailsAbove = (el: Element | null) => {
+    const openAllDetailsAbove = (el: Element | null): boolean => {
+        let didOpen = false
         let cur = el
         while (cur) {
             if (cur.tagName === 'DETAILS') {
                 const details = cur as HTMLDetailsElement
                 if (!details.open) {
                     details.open = true
+                    const section = details.parentElement
+                    if (section && section.tagName === 'SECTION') {
+                        section.dataset.expanded = 'true'
+                    }
+                    didOpen = true
                 }
             }
             cur = cur.parentElement
         }
+        return didOpen
     }
 
-    const openTargetByHash = (hash: string) => {
+    const openTargetByHash = (hash: string, shouldScroll = false) => {
         if (!hash || hash.length < 2 || !hash.startsWith('#')) return
-        const id = decodeURIComponent(hash.slice(1))
+        let id: string
+        try {
+            id = decodeURIComponent(hash.slice(1))
+        } catch {
+            return
+        }
         const target = document.getElementById(id)
-        if (target) {
-            openAllDetailsAbove(target)
+        if (!target) return
+        const didOpen = openAllDetailsAbove(target)
+        if (shouldScroll && didOpen) {
+            target.scrollIntoView()
         }
     }
 
     if (window.location.hash) {
-        openTargetByHash(window.location.hash)
+        openTargetByHash(window.location.hash, true)
     }
 
     window.addEventListener('hashchange', () => {
-        openTargetByHash(window.location.hash)
+        openTargetByHash(window.location.hash, true)
     })
 
     document.addEventListener('click', (event) => {

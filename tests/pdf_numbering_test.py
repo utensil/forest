@@ -21,8 +21,13 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def tree(address, title, taxon="", numbered="", body="", meta=""):
-    attribute = f' numbered="{numbered}"' if numbered else ""
+def tree(address, title, taxon="", numbered="", toc="", body="", meta=""):
+    attrs = []
+    if numbered:
+        attrs.append(f'numbered="{numbered}"')
+    if toc:
+        attrs.append(f'toc="{toc}"')
+    attribute = (" " + " ".join(attrs)) if attrs else ""
     taxon_xml = f"<f:taxon>{taxon}</f:taxon>" if taxon else ""
     return (
         f"<f:tree{attribute}><f:frontmatter><f:title>{title}</f:title>"
@@ -166,8 +171,10 @@ class PdfChapterTopLevelTest(unittest.TestCase):
             + tree(
                 "ch1",
                 "Foundations",
+                meta='<f:meta name="lean">Nat.add_comm</f:meta>',
                 body=(
-                    tree("thm1", "Main Claim", "Theorem", body="<html:p>Claim body.</html:p>")
+                    tree("toc-off", "Hidden Note", toc="false", body="<html:p>Hidden.</html:p>")
+                    + tree("thm1", "Main Claim", "Theorem", body="<html:p>Claim body.</html:p>")
                     + tree("sec1", "Details", body=tree("sub1", "Deep", body=tree("lem1", "Deep Lemma", "Lemma", body="<html:p>Proof.</html:p>")))
                 ),
             )
@@ -202,7 +209,8 @@ class PdfChapterTopLevelTest(unittest.TestCase):
         self.assertIn("\\input{a_book}", self.tex)
         self.assertIn("\\chapter*{Introduction}", self.tex)
         self.assertIn("\\section*{Scope}", self.tex)
-        self.assertIn("\\chapter{Foundations}", self.tex)
+        self.assertIn("\\chapter[{Foundations}]{Foundations", self.tex)
+        self.assertIn("\\section*{Hidden Note}", self.tex)
         for address, number in {
             "ch1": "1",
             "thm1": "1.1",
@@ -303,8 +311,8 @@ class PdfPartTopLevelTest(unittest.TestCase):
         self.assertIn("\\input{a_book}", self.tex)
         self.assertIn("\\part*{Introduction}", self.tex)
         self.assertIn("\\chapter*{Limitations}", self.tex)
-        self.assertIn("\\part{Foundations}", self.tex)
-        self.assertIn("\\part{Solo Part}", self.tex)
+        self.assertIn("\\part[{Foundations}]{Foundations}", self.tex)
+        self.assertIn("\\part[{Solo Part}]{Solo Part}", self.tex)
         for address, number in {
             "p1": "I",
             "ch1": "1",
@@ -370,7 +378,7 @@ class PdfInvalidTopLevelAndBookXslTest(unittest.TestCase):
             self.assertEqual(res.returncode, 0, res.stderr)
             tex = tex_path.read_text()
             self.assertIn("\\input{a_book}", tex)
-            self.assertIn("\\chapter{First}", tex)
+            self.assertIn("\\chapter[{First}]{First}", tex)
 
 
 if __name__ == "__main__":

@@ -854,7 +854,7 @@ nav#toc li.active {
     z-index: 2;
 }
 
-/* AGENT-NOTE: Avoid full-document ancestor hover repaints on multi-thousand-tree suites; keep hover feedback on leaf/taxon cards. */
+/* AGENT-NOTE: Avoid ancestor hover repaints on structural wrappers; keep hover on leaf/taxon cards. */
 article > section.block:hover,
 article section.block.structural-block:not(.leaf-block):hover {
     background-color: transparent;
@@ -972,10 +972,6 @@ summary header h1 .link-buttons.has-link-buttons {
 
 .meta-lean-list {
     box-sizing: border-box;
-    position: absolute;
-    inset-inline-end: 0;
-    top: 100%;
-    z-index: 20;
     display: none;
     visibility: hidden;
     width: max-content;
@@ -1382,15 +1378,15 @@ section.agent-authored > details > summary > header > h1 {
     overflow-wrap: anywhere;
 }
 
-/* AGENT-NOTE: Skip layout and paint for off-screen open leaf transcluded blocks using static XSLT classes (no CSS :has() scans). */
-article section.block.leaf-block[data-expanded="true"],
+/* AGENT-NOTE: Skip layout/paint for off-screen open nested leaves via static classes (no :has()). */
+article section.block section.block.leaf-block[data-expanded="true"],
 footer section.block.leaf-block[data-expanded="true"] {
     content-visibility: auto;
     contain-intrinsic-block-size: auto 240px;
 }
 
 @media print {
-    article section.block.leaf-block[data-expanded="true"],
+    article section.block section.block.leaf-block[data-expanded="true"],
     footer section.block.leaf-block[data-expanded="true"] {
         content-visibility: visible;
     }

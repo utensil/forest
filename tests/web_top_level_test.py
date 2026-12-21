@@ -156,13 +156,25 @@ class WebTopLevelXsltTest(unittest.TestCase):
                     "intro-0001",
                     "Introduction",
                     numbered="false",
-                    body="<html:p>Intro.</html:p>",
+                    body=(
+                        tree_xml("rem-unnum", "Aside", taxon="Remark", body="<html:p>Aside.</html:p>")
+                        + tree_xml("toc-off", "Hidden Note", toc="false", body="<html:p>Hidden.</html:p>")
+                    ),
                 )
                 + tree_xml(
                     "ch-0001",
                     "First Chapter",
                     body=(
-                        tree_xml("sec-0001", "Opening", body="<html:p>Refs: <fr:ref uri=\"intro-0001\" href=\"/forest/intro-0001/\"/>, <fr:ref uri=\"ch-0001\" href=\"/forest/ch-0001/\"/>.</html:p>")
+                        tree_xml(
+                            "sec-0001",
+                            "Opening",
+                            body=(
+                                '<html:p>Refs: <fr:ref uri="intro-0001" href="/forest/intro-0001/"/>, '
+                                '<fr:ref uri="toc-off" href="/forest/toc-off/"/>, '
+                                '<fr:ref uri="rem-unnum" href="/forest/rem-unnum/"/>, '
+                                '<fr:ref uri="ch-0001" href="/forest/ch-0001/"/>.</html:p>'
+                            ),
+                        )
                         + tree_xml("thm-0001", "Main Result", taxon="Theorem", body="<html:p>Proof.</html:p>")
                     ),
                 )
@@ -177,6 +189,8 @@ class WebTopLevelXsltTest(unittest.TestCase):
         self.assertIn("1.1.\xa0</span>Opening", html)
         self.assertIn("Theorem\xa01.2.\xa0</span>Main Result", html)
         self.assertIn(">Introduction</a>", html)
+        self.assertIn(">Hidden Note</a>", html)
+        self.assertIn(">Remark\xa0[rem-unnum]</a>", html)
         self.assertIn(">Chapter\xa01</a>", html)
 
     def test_part_mode_continuous_chapters_and_single_chapter_part(self):

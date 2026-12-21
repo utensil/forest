@@ -464,7 +464,7 @@
             </xsl:attribute>
 
             <xsl:choose>
-                <xsl:when test="$target-tree and not(@taxon) and $target-tree/ancestor-or-self::fr:tree[@numbered='false'] and $target-tree/fr:frontmatter/fr:title">
+                <xsl:when test="$target-tree and not(@taxon) and not($target-tree/fr:frontmatter/fr:taxon) and $target-tree/ancestor-or-self::fr:tree[@numbered='false' or @toc='false'] and $target-tree/fr:frontmatter/fr:title">
                     <xsl:apply-templates select="$target-tree/fr:frontmatter/fr:title" />
                 </xsl:when>
                 <xsl:when test="$target-tree">
@@ -491,7 +491,7 @@
         </a>
     </xsl:template>
 
-    <!-- AGENT-NOTE: Emit static structural/performance classes and data-expanded to eliminate CSS :has() scans on large trees. -->
+    <!-- AGENT-NOTE: Emit static classes and data-expanded to avoid CSS :has() scans on large trees. -->
     <xsl:template match="fr:tree[fr:mainmatter[*] or not(@hidden-when-empty = 'true')]">
         <xsl:variable name="structural-unit">
             <xsl:call-template name="structural-unit" />

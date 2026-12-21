@@ -114,7 +114,7 @@
       </xsl:choose>
     </xsl:variable>
     <xsl:variable name="rank" select="$level + number($offset)" />
-    <xsl:variable name="unnumbered" select="boolean(ancestor::f:tree[@numbered='false'])" />
+    <xsl:variable name="unnumbered" select="boolean(ancestor::f:tree[@numbered='false' or @toc='false'])" />
     <xsl:variable name="in-toc" select="not(ancestor::f:tree[@toc='false'])" />
 
     <xsl:choose>
@@ -175,27 +175,37 @@
       <xsl:otherwise>
         <xsl:choose>
           <xsl:when test="$rank = 0">
-            <xsl:text>\part{</xsl:text>
+            <xsl:text>\part[{</xsl:text>
+            <xsl:call-template name="plain-section-title" />
+            <xsl:text>}]{</xsl:text>
             <xsl:call-template name="section-title" />
             <xsl:text>}\forestsetformulasection{part}</xsl:text>
           </xsl:when>
           <xsl:when test="$rank = 1">
-            <xsl:text>\chapter{</xsl:text>
+            <xsl:text>\chapter[{</xsl:text>
+            <xsl:call-template name="plain-section-title" />
+            <xsl:text>}]{</xsl:text>
             <xsl:call-template name="section-title" />
             <xsl:text>}\forestsetformulasection{chapter}</xsl:text>
           </xsl:when>
           <xsl:when test="$rank = 2">
-            <xsl:text>\section{</xsl:text>
+            <xsl:text>\section[{</xsl:text>
+            <xsl:call-template name="plain-section-title" />
+            <xsl:text>}]{</xsl:text>
             <xsl:call-template name="section-title" />
             <xsl:text>}\forestsetformulasection{section}</xsl:text>
           </xsl:when>
           <xsl:when test="$rank = 3">
-            <xsl:text>\subsection{</xsl:text>
+            <xsl:text>\subsection[{</xsl:text>
+            <xsl:call-template name="plain-section-title" />
+            <xsl:text>}]{</xsl:text>
             <xsl:call-template name="section-title" />
             <xsl:text>}\forestsetformulasection{subsection}</xsl:text>
           </xsl:when>
           <xsl:when test="$rank = 4">
-            <xsl:text>\subsubsection{</xsl:text>
+            <xsl:text>\subsubsection[{</xsl:text>
+            <xsl:call-template name="plain-section-title" />
+            <xsl:text>}]{</xsl:text>
             <xsl:call-template name="section-title" />
             <xsl:text>}\forestsetformulasection{subsubsection}</xsl:text>
           </xsl:when>
