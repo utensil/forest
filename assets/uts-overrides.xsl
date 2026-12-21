@@ -13,9 +13,20 @@
         <xsl:apply-templates select="html:span[@class='translation-section-title']/node()" />
     </xsl:template>
 
-    <!-- AGENT-NOTE: Keep the taxon and contextual number inside one link, including address fallbacks. -->
+    <!-- AGENT-NOTE: Keep the taxon and contextual number inside one link, matching Part/Chapter/unnumbered titles. -->
     <xsl:template
         match="fr:link[@href][fr:contextual-number][not(parent::html:span[@class='link-reference-full'])]">
+        <xsl:variable name="in-backmatter" select="boolean(ancestor::fr:backmatter)" />
+        <xsl:variable name="target-tree" select="key('tree-with-uri', fr:contextual-number[1]/@uri)[1]" />
+        <xsl:variable name="is-bare-section-ref"
+            select="count(node()) = 2 and normalize-space(translate(text()[1], '&#160;', ' ')) = '§'" />
+        <xsl:variable name="target-unit">
+            <xsl:if test="$target-tree">
+                <xsl:call-template name="structural-unit">
+                    <xsl:with-param name="node" select="$target-tree" />
+                </xsl:call-template>
+            </xsl:if>
+        </xsl:variable>
         <span class="link {@type}">
             <a href="{@href}">
                 <xsl:attribute name="title">
@@ -26,7 +37,30 @@
                         <xsl:text>]</xsl:text>
                     </xsl:if>
                 </xsl:attribute>
-                <xsl:apply-templates />
+                <xsl:choose>
+                    <xsl:when test="$target-tree and not($in-backmatter) and $target-tree/ancestor-or-self::fr:tree[@numbered='false' or @toc='false'] and $target-tree/fr:frontmatter/fr:taxon and not($target-tree/fr:frontmatter/fr:taxon = 'Proof')">
+                        <xsl:value-of select="$target-tree/fr:frontmatter/fr:taxon" />
+                        <xsl:if test="$target-tree/fr:frontmatter/fr:title">
+                            <xsl:text> (</xsl:text>
+                            <xsl:apply-templates select="$target-tree/fr:frontmatter/fr:title" />
+                            <xsl:text>)</xsl:text>
+                        </xsl:if>
+                    </xsl:when>
+                    <xsl:when test="$target-tree and not($in-backmatter) and $is-bare-section-ref and not($target-tree/fr:frontmatter/fr:taxon) and $target-tree/ancestor-or-self::fr:tree[@numbered='false' or @toc='false'] and $target-tree/fr:frontmatter/fr:title">
+                        <xsl:apply-templates select="$target-tree/fr:frontmatter/fr:title" />
+                    </xsl:when>
+                    <xsl:when test="$target-tree and not($in-backmatter) and $is-bare-section-ref and not($target-tree/fr:frontmatter/fr:taxon) and $target-unit = 'part'">
+                        <xsl:text>Part&#160;</xsl:text>
+                        <xsl:apply-templates select="fr:contextual-number" />
+                    </xsl:when>
+                    <xsl:when test="$target-tree and not($in-backmatter) and $is-bare-section-ref and not($target-tree/fr:frontmatter/fr:taxon) and $target-unit = 'chapter'">
+                        <xsl:text>Chapter&#160;</xsl:text>
+                        <xsl:apply-templates select="fr:contextual-number" />
+                    </xsl:when>
+                    <xsl:otherwise>
+                        <xsl:apply-templates />
+                    </xsl:otherwise>
+                </xsl:choose>
             </a>
         </span>
     </xsl:template>
@@ -415,6 +449,7 @@
     </xsl:template>
 
     <xsl:template match="fr:ref">
+        <xsl:variable name="in-backmatter" select="boolean(ancestor::fr:backmatter)" />
         <xsl:variable name="target-tree" select="key('tree-with-uri', current()/@uri)[1]" />
         <xsl:variable name="fallback-number">
             <xsl:text>[</xsl:text>
@@ -438,10 +473,10 @@
                 <xsl:when test="$target-tree/fr:frontmatter/fr:taxon">
                     <xsl:value-of select="$target-tree/fr:frontmatter/fr:taxon" />
                 </xsl:when>
-                <xsl:when test="$target-unit = 'part'">
+                <xsl:when test="not($in-backmatter) and $target-unit = 'part'">
                     <xsl:text>Part</xsl:text>
                 </xsl:when>
-                <xsl:when test="$target-unit = 'chapter'">
+                <xsl:when test="not($in-backmatter) and $target-unit = 'chapter'">
                     <xsl:text>Chapter</xsl:text>
                 </xsl:when>
                 <xsl:otherwise>
@@ -464,12 +499,20 @@
             </xsl:attribute>
 
             <xsl:choose>
-                <xsl:when test="$target-tree and not(@taxon) and not($target-tree/fr:frontmatter/fr:taxon) and $target-tree/ancestor-or-self::fr:tree[@numbered='false' or @toc='false'] and $target-tree/fr:frontmatter/fr:title">
+                <xsl:when test="$target-tree and not($in-backmatter) and $target-tree/ancestor-or-self::fr:tree[@numbered='false' or @toc='false'] and $target-tree/fr:frontmatter/fr:taxon and not($target-tree/fr:frontmatter/fr:taxon = 'Proof')">
+                    <xsl:value-of select="$target-tree/fr:frontmatter/fr:taxon" />
+                    <xsl:if test="$target-tree/fr:frontmatter/fr:title">
+                        <xsl:text> (</xsl:text>
+                        <xsl:apply-templates select="$target-tree/fr:frontmatter/fr:title" />
+                        <xsl:text>)</xsl:text>
+                    </xsl:if>
+                </xsl:when>
+                <xsl:when test="$target-tree and not($in-backmatter) and not(@taxon) and not($target-tree/fr:frontmatter/fr:taxon) and $target-tree/ancestor-or-self::fr:tree[@numbered='false' or @toc='false'] and $target-tree/fr:frontmatter/fr:title">
                     <xsl:apply-templates select="$target-tree/fr:frontmatter/fr:title" />
                 </xsl:when>
                 <xsl:when test="$target-tree">
                     <xsl:apply-templates select="$target-tree" mode="tree-taxon-with-number">
-                        <xsl:with-param name="in-backmatter" select="boolean(ancestor::fr:backmatter)" />
+                        <xsl:with-param name="in-backmatter" select="$in-backmatter" />
                         <xsl:with-param name="number" select="@number" />
                         <xsl:with-param name="fallback-number" select="$fallback-number" />
                         <xsl:with-param name="taxon" select="$taxon" />

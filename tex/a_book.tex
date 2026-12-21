@@ -1,17 +1,27 @@
 \documentclass[a4paper,oneside,openany]{book}
 \usepackage{fontspec} % requires xelatex
+\usepackage{xpatch}
+
+% AGENT-NOTE: Bind Part number to Part title before hyperref wraps \@part.
+\makeatletter
+\patchcmd{\@part}{\par\vskip 20\p@}{\par\nobreak\vskip 20\p@}{}{\PackageWarningNoLine{a_book}{Failed to patch \string\@part}}
+\makeatother
+
 \input{preamble}
 
-% AGENT-NOTE: Keep Part intro prose and diagrams on the Part opener page instead of an empty break.
+% AGENT-NOTE: Keep Part number, title, and divider bound together on the Part opener page while allowing
+% oversized diagrams to break after the divider, and widen book TOC widths for 3-digit chapters/sections.
 \makeatletter
-\patchcmd{\part}{\null\vfil}{\vspace*{1.5\baselineskip}}{}{\PackageWarningNoLine{a_book}{Failed to patch \string\part}}
+\patchcmd{\part}{\null\vfil}{\vspace*{1\baselineskip}}{}{\PackageWarningNoLine{a_book}{Failed to patch \string\part}}
+\patchcmd{\l@chapter}{\setlength\@tempdima{1.5em}}{\setlength\@tempdima{2.5em}}{}{\PackageWarningNoLine{a_book}{Failed to patch \string\l@chapter}}
+\renewcommand*\l@section{\@dottedtocline{1}{2.5em}{3.2em}}
+\renewcommand*\l@subsection{\@dottedtocline{2}{5.7em}{3.8em}}
 \renewcommand{\@endpart}{%
 	\par\nobreak
 	\vspace{1\baselineskip}%
 	\noindent\rule{\textwidth}{0.4pt}%
-	\par\nobreak
-	\vspace{1.5\baselineskip}%
+	\par
+	\vspace{1.2\baselineskip}%
 	\@afterindentfalse
-	\@afterheading
 }
 \makeatother

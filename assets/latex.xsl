@@ -4,6 +4,9 @@
                 xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
                 xmlns:html="http://www.w3.org/1999/xhtml"
                 xmlns:f="http://www.forester-notes.org">
+
+  <!-- AGENT-NOTE: Index tree frontmatters by display-uri so local ref/link resolution stays O(1) on large trees. -->
+  <xsl:key name="pdf-tree-by-uri" match="f:tree/f:frontmatter" use="f:display-uri" />
   
   <xsl:template match="/f:tree/f:backmatter//f:tree[f:frontmatter/f:taxon[text()='Reference']]">
     <xsl:apply-templates select="f:frontmatter/f:meta[@name='bibtex']" />
@@ -412,7 +415,7 @@
   </xsl:template> -->
 
   <xsl:template match="f:ref">
-    <xsl:variable name="target" select="//f:tree/f:frontmatter[f:display-uri/text()=current()/@display-uri and not(ancestor::f:backmatter)]" />
+    <xsl:variable name="target" select="key('pdf-tree-by-uri', @display-uri)[parent::f:tree[ancestor::f:tree] and not(ancestor::f:backmatter)][1]" />
     <xsl:choose>
       <xsl:when test="$target[ancestor-or-self::f:tree[@numbered='false' or @toc='false'] and f:taxon and not(f:taxon='Proof')]">
         <xsl:text>\hyperref[</xsl:text>
@@ -460,15 +463,46 @@
   </xsl:template>
   
   <xsl:template match="f:link[@type='local']">
+    <xsl:variable name="target" select="key('pdf-tree-by-uri', @display-uri)[parent::f:tree[ancestor::f:tree] and not(ancestor::f:backmatter)][1]" />
+    <xsl:variable name="ref-target" select="key('pdf-tree-by-uri', @display-uri)[ancestor::f:backmatter and f:taxon='Reference'][1]" />
     <xsl:choose>
-      <xsl:when test="//f:tree/f:frontmatter[f:display-uri/text()=current()/@display-uri and not(ancestor::f:backmatter)]">
+      <xsl:when test="$target">
+        <xsl:variable name="target-depth" select="count($target/parent::f:tree/ancestor::f:tree)" />
+        <xsl:variable name="is-bare-section-ref" select="boolean(f:contextual-number) and count(node()) = 2 and normalize-space(translate(text()[1], '&#160;', ' ')) = '§'" />
         <xsl:text>\hyperref[</xsl:text>
         <xsl:value-of select="@display-uri" />
         <xsl:text>]{</xsl:text>
-        <xsl:apply-templates />
+        <xsl:choose>
+          <xsl:when test="f:contextual-number and $target[ancestor-or-self::f:tree[@numbered='false' or @toc='false'] and f:taxon and not(f:taxon='Proof')]">
+            <xsl:value-of select="$target/f:taxon" />
+            <xsl:if test="$target/f:title">
+              <xsl:text> (</xsl:text>
+              <xsl:apply-templates select="$target/f:title" />
+              <xsl:text>)</xsl:text>
+            </xsl:if>
+          </xsl:when>
+          <xsl:when test="f:contextual-number and $target[ancestor-or-self::f:tree[@numbered='false' or @toc='false'] and not(f:taxon)] and $target/f:title">
+            <xsl:for-each select="$target/f:title">
+              <xsl:call-template name="plain-section-title" />
+            </xsl:for-each>
+          </xsl:when>
+          <xsl:when test="$is-bare-section-ref and not($target/f:taxon) and $top-level = 'part' and $target-depth = 1">
+            <xsl:text>Part~\ref*{</xsl:text>
+            <xsl:value-of select="@display-uri" />
+            <xsl:text>}</xsl:text>
+          </xsl:when>
+          <xsl:when test="$is-bare-section-ref and not($target/f:taxon) and (($top-level = 'part' and $target-depth = 2) or ($top-level = 'chapter' and $target-depth = 1))">
+            <xsl:text>Chapter~\ref*{</xsl:text>
+            <xsl:value-of select="@display-uri" />
+            <xsl:text>}</xsl:text>
+          </xsl:when>
+          <xsl:otherwise>
+            <xsl:apply-templates />
+          </xsl:otherwise>
+        </xsl:choose>
         <xsl:text>}</xsl:text>
       </xsl:when>
-      <xsl:when test="/f:tree/f:backmatter//f:tree/f:frontmatter[f:taxon/text()='Reference' and f:display-uri/text()=current()/@display-uri]">
+      <xsl:when test="$ref-target">
         <!-- AGENT-NOTE: Named theorem-title citations need a continuation line before the hyperlink box. -->
         <xsl:if test="ancestor::f:title and ancestor::f:tree[parent::f:mainmatter]/f:frontmatter/f:taxon and ../preceding-sibling::node()[normalize-space()]">
           <xsl:text>\protect\newline</xsl:text>

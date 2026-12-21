@@ -188,7 +188,7 @@ class WebTopLevelXsltTest(unittest.TestCase):
         self.assertIn("Theorem\xa01.2.\xa0</span>Main Result", html)
         self.assertIn(">Introduction</a>", html)
         self.assertIn(">Hidden Note</a>", html)
-        self.assertIn(">Remark\xa0[rem-unnum]</a>", html)
+        self.assertIn(">Remark (Aside)</a>", html)
         self.assertIn(">Chapter\xa01</a>", html)
 
     def test_part_mode_continuous_chapters_and_single_chapter_part(self):
@@ -202,7 +202,10 @@ class WebTopLevelXsltTest(unittest.TestCase):
                     "intro-0000",
                     "Introduction",
                     numbered="false",
-                    body=tree_xml("lim-0000", "Limitations", body="<html:p>Limits.</html:p>"),
+                    body=(
+                        tree_xml("lim-0000", "Limitations", body="<html:p>Limits.</html:p>")
+                        + tree_xml("conj-0000", "Open Axis", taxon="Conjecture", body="<html:p>Axis.</html:p>")
+                    ),
                 )
                 + tree_xml(
                     "part-0001",
@@ -241,7 +244,11 @@ class WebTopLevelXsltTest(unittest.TestCase):
                             '<fr:ref uri="ch-0001" href="/forest/ch-0001/"/>; '
                             '<fr:ref uri="ch-0003" href="/forest/ch-0003/"/>; '
                             '<fr:ref uri="sec-0001" href="/forest/sec-0001/"/>; '
-                            '<fr:ref uri="thm-0001" href="/forest/thm-0001/"/>.'
+                            '<fr:ref uri="thm-0001" href="/forest/thm-0001/"/>; '
+                            '<fr:link href="/forest/lim-0000/" type="local" display-uri="lim-0000">§ <fr:contextual-number uri="lim-0000" display-uri="lim-0000"/></fr:link>; '
+                            '<fr:link href="/forest/part-0001/" type="local" display-uri="part-0001">§ <fr:contextual-number uri="part-0001" display-uri="part-0001"/></fr:link>; '
+                            '<fr:link href="/forest/ch-0003/" type="local" display-uri="ch-0003">§ <fr:contextual-number uri="ch-0003" display-uri="ch-0003"/></fr:link>; '
+                            '<fr:link href="/forest/conj-0000/" type="local" display-uri="conj-0000">Conjecture <fr:contextual-number uri="conj-0000" display-uri="conj-0000"/></fr:link>.'
                             "</html:p>"
                         ),
                     ),
@@ -264,7 +271,7 @@ class WebTopLevelXsltTest(unittest.TestCase):
         self.assertIn("Part\xa0II.\xa0</span>Solo Part", html)
         # Single-chapter Part must still number its chapter continuously as Chapter 3.
         self.assertIn("Chapter\xa03.\xa0</span>Single Chapter", html)
-        # Cross-references must match PDF labels 1-to-1.
+        # Cross-references (both legacy fr:ref and Forester 5 fr:link/contextual-number) must match PDF labels 1-to-1.
         self.assertIn(">Limitations</a>", html)
         self.assertIn(">Part\xa0I</a>", html)
         self.assertIn(">Part\xa0II</a>", html)
@@ -272,6 +279,13 @@ class WebTopLevelXsltTest(unittest.TestCase):
         self.assertIn(">Chapter\xa03</a>", html)
         self.assertIn(">§\xa01.1</a>", html)
         self.assertIn(">Theorem\xa01.1.1.1</a>", html)
+        self.assertIn('href="/forest/lim-0000/" title=" [lim-0000]">Limitations</a>', html)
+        self.assertIn('href="/forest/part-0001/" title=" [part-0001]">Part\xa0I</a>', html)
+        self.assertIn('href="/forest/ch-0003/" title=" [ch-0003]">Chapter\xa03</a>', html)
+        self.assertIn('href="/forest/conj-0000/" title=" [conj-0000]">Conjecture (Open Axis)</a>', html)
+        self.assertNotIn("§\xa0I</a>", html)
+        self.assertNotIn("§\xa03</a>", html)
+        self.assertNotIn("Conjecture\xa0[conj-0000]</a>", html)
 
     def test_invalid_top_level_fails_fast(self):
         xml = tree_xml("bad-0001", "Bad", root=True, top_level="volume", body="<html:p>x</html:p>")

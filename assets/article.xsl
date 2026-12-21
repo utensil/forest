@@ -80,10 +80,10 @@
 
     <xsl:choose>
       <xsl:when test="$top-level = 'part'">
-        <xsl:text>\pagenumbering{Alph}\maketitle\pagenumbering{roman}\setcounter{tocdepth}{1}\tableofcontents\clearpage\pagenumbering{arabic}</xsl:text>
+        <xsl:text>\pagenumbering{Alph}\maketitle\pagenumbering{roman}\setcounter{tocdepth}{1}\tableofcontents\clearpage\pagenumbering{arabic}\markboth{}{}</xsl:text>
       </xsl:when>
       <xsl:when test="$top-level = 'chapter'">
-        <xsl:text>\pagenumbering{Alph}\maketitle\pagenumbering{roman}\setcounter{tocdepth}{2}\tableofcontents\clearpage\pagenumbering{arabic}</xsl:text>
+        <xsl:text>\pagenumbering{Alph}\maketitle\pagenumbering{roman}\setcounter{tocdepth}{2}\tableofcontents\clearpage\pagenumbering{arabic}\markboth{}{}</xsl:text>
       </xsl:when>
       <xsl:otherwise>
         <xsl:text>\maketitle</xsl:text>
@@ -123,7 +123,11 @@
           <xsl:when test="$rank = 0">
             <xsl:text>\part*{</xsl:text>
             <xsl:call-template name="section-title" />
-            <xsl:text>}\phantomsection</xsl:text>
+            <xsl:text>}\phantomsection\markboth{</xsl:text>
+            <xsl:call-template name="running-header-title" />
+            <xsl:text>}{</xsl:text>
+            <xsl:call-template name="running-header-title" />
+            <xsl:text>}</xsl:text>
             <xsl:if test="$in-toc">
               <xsl:text>\addcontentsline{toc}{part}{</xsl:text>
               <xsl:call-template name="plain-section-title" />
@@ -133,7 +137,11 @@
           <xsl:when test="$rank = 1">
             <xsl:text>\chapter*{</xsl:text>
             <xsl:call-template name="section-title" />
-            <xsl:text>}\phantomsection</xsl:text>
+            <xsl:text>}\phantomsection\markboth{</xsl:text>
+            <xsl:call-template name="running-header-title" />
+            <xsl:text>}{</xsl:text>
+            <xsl:call-template name="running-header-title" />
+            <xsl:text>}</xsl:text>
             <xsl:if test="$in-toc">
               <xsl:text>\addcontentsline{toc}{chapter}{</xsl:text>
               <xsl:call-template name="plain-section-title" />
@@ -233,6 +241,36 @@
         <xsl:apply-templates />
       </xsl:otherwise>
     </xsl:choose>
+  </xsl:template>
+
+  <!-- AGENT-NOTE: Strip fragile links, citations, code listings, and index marks in running headers. -->
+  <xsl:template name="running-header-title">
+    <xsl:choose>
+      <xsl:when test="html:span[@class='translation-section-title']">
+        <xsl:apply-templates select="html:span[@class='translation-section-title']/node()" mode="running-header" />
+      </xsl:when>
+      <xsl:otherwise>
+        <xsl:apply-templates mode="running-header" />
+      </xsl:otherwise>
+    </xsl:choose>
+  </xsl:template>
+
+  <xsl:template match="f:tex" mode="running-header">
+    <xsl:apply-templates select="." />
+  </xsl:template>
+
+  <xsl:template match="html:code" mode="running-header">
+    <xsl:text>\texttt{</xsl:text>
+    <xsl:value-of select="." />
+    <xsl:text>}</xsl:text>
+  </xsl:template>
+
+  <xsl:template match="f:link | f:ref | html:span" mode="running-header">
+    <xsl:apply-templates mode="running-header" />
+  </xsl:template>
+
+  <xsl:template match="text()" mode="running-header">
+    <xsl:value-of select="." />
   </xsl:template>
 
   <!-- AGENT-NOTE: Untyped note trees still carry Lean metadata and need a PDF-visible marker row. -->
