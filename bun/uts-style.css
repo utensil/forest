@@ -139,15 +139,13 @@ body {
     font-family: var(--muse);
 }
 
-/* AGENT-NOTE: Keep the provenance watermark subtle, legible, and clear of note text at all widths without pushing body content below the triangle. */
-section:has(> details > summary > header .agent-authored-watermark) {
+/* AGENT-NOTE: Keep the provenance watermark subtle, legible, and clear of note text without expensive CSS :has() scans. */
+section.agent-authored {
     position: relative;
     --uts-wm-size: 6.375rem;
 }
 
-section:has(
-        > details[open] > summary > header .agent-authored-watermark
-    )::before {
+section.agent-authored[data-expanded="true"]::before {
     content: "";
     float: right;
     width: var(--uts-wm-size);
@@ -159,33 +157,25 @@ section:has(
     pointer-events: none;
 }
 
-section:has(> details[open] > summary > header .agent-authored-watermark)
-    > details
-    > summary
-    > header {
+section.agent-authored[data-expanded="true"] > details > summary > header {
     display: block;
     min-height: 0;
     margin-bottom: 0.45em;
     padding-inline-end: 0;
 }
 
-section:has(> details[open] > summary > header .agent-authored-watermark)
-    > details
-    > section.block {
+section.agent-authored[data-expanded="true"] > details > section.block {
     clear: right;
 }
 
-section:has(> details:not([open]) > summary > header .agent-authored-watermark)
-    > details
-    > summary
-    > header {
+section.agent-authored[data-expanded="false"] > details > summary > header {
     display: block;
     min-height: 0;
     padding-inline-end: max(0px, calc(7.4rem - var(--uts-wm-pad-end, 0px)));
 }
 
-section:has(> details:not([open]) > summary > header .agent-authored-watermark)
-    > details:not([open])
+section.agent-authored[data-expanded="false"]
+    > details
     > summary
     > header
     .agent-authored-watermark {
@@ -196,8 +186,8 @@ section:has(> details:not([open]) > summary > header .agent-authored-watermark)
     clip-path: none;
 }
 
-section:has(> details:not([open]) > summary > header .agent-authored-watermark)
-    > details:not([open])
+section.agent-authored[data-expanded="false"]
+    > details
     > summary
     > header
     .agent-authored-watermark-label {
@@ -248,16 +238,11 @@ section:has(> details:not([open]) > summary > header .agent-authored-watermark)
 }
 
 @media only screen and (max-width: 450px) {
-    section:has(> details > summary > header .agent-authored-watermark) {
+    section.agent-authored {
         --uts-wm-size: 5.15rem;
     }
 
-    section:has(
-            > details:not([open]) > summary > header .agent-authored-watermark
-        )
-        > details
-        > summary
-        > header {
+    section.agent-authored[data-expanded="false"] > details > summary > header {
         padding-inline-end: max(0px, calc(6.25rem - var(--uts-wm-pad-end, 0px)));
     }
 
@@ -288,7 +273,7 @@ section:has(> details:not([open]) > summary > header .agent-authored-watermark)
 @media screen {
     body {
         margin-top: 2em;
-        transition: ease all .2s;
+        transition: none;
     }
 
     #grid-wrapper {
@@ -313,7 +298,7 @@ section:has(> details:not([open]) > summary > header .agent-authored-watermark)
 @media only screen and (min-width: 160ex) {
     body {
         margin-top: 2em;
-        transition: ease all .2s;
+        transition: none;
     }
 
     #grid-wrapper {
@@ -869,8 +854,64 @@ nav#toc li.active {
     z-index: 2;
 }
 
+/* AGENT-NOTE: Avoid full-document ancestor hover repaints on multi-thousand-tree suites; keep hover feedback on leaf/taxon cards. */
+article > section.block:hover,
+article section.block.structural-block:not(.leaf-block):hover {
+    background-color: transparent;
+}
+
+/* AGENT-NOTE: Distinct typographic hierarchy for top-level part and chapter units. */
+section[data-structural-unit="part"] {
+    margin-top: 2em;
+    padding-top: 0.75em;
+    border-top: 2px solid color-mix(in srgb, var(--uts-outline) 65%, transparent);
+}
+
+section[data-structural-unit="part"] > details > summary > header > h1 {
+    font-size: 1.55em;
+    line-height: 1.25;
+}
+
+section[data-structural-unit="part"] > details > summary > header > h1 > .taxon {
+    color: var(--uts-text-gentle) !important;
+    letter-spacing: 0.03em;
+}
+
+section[data-structural-unit="chapter"] {
+    margin-top: 1.25em;
+}
+
+section[data-structural-unit="chapter"] > details > summary > header > h1 {
+    font-size: 1.3em;
+    line-height: 1.25;
+}
+
+section[data-structural-unit="section"] > details > summary > header > h1 {
+    font-size: 1.12em;
+}
+
+nav#toc li[data-structural-unit="part"] {
+    margin-top: 0.7em;
+    padding-top: 0.45em;
+    border-top: 1px solid color-mix(in srgb, var(--uts-outline) 45%, transparent);
+}
+
+nav#toc li[data-structural-unit="part"]:first-child {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: none;
+}
+
+nav#toc li[data-structural-unit="part"] > span.link.local {
+    font-weight: 700;
+}
+
+nav#toc li[data-structural-unit="chapter"] > span.link.local {
+    font-weight: 600;
+}
+
 /* AGENT-NOTE: Floated note controls must contribute to heading height without clearing the outer corner watermark float. */
-summary header h1 .link-buttons:has(.link-button, .meta-lean) {
+summary header h1 .link-buttons.has-link-buttons {
     display: flow-root;
 }
 
@@ -931,6 +972,10 @@ summary header h1 .link-buttons:has(.link-button, .meta-lean) {
 
 .meta-lean-list {
     box-sizing: border-box;
+    position: absolute;
+    inset-inline-end: 0;
+    top: 100%;
+    z-index: 20;
     display: none;
     visibility: hidden;
     width: max-content;
@@ -965,12 +1010,6 @@ summary header h1 .link-buttons:has(.link-button, .meta-lean) {
 .meta-lean:hover .meta-lean-symbol,
 .meta-lean:focus-within .meta-lean-symbol {
     display: none;
-}
-
-/* AGENT-NOTE: Keep the expanded marker list in flow and clear card content below it. */
-details:has(> summary .meta-lean:hover) > summary + *,
-details:has(> summary .meta-lean:focus-within) > summary + * {
-    clear: both;
 }
 
 .related {
@@ -1339,31 +1378,20 @@ a {
 }
 
 /* AGENT-NOTE: Numbered taxon prefixes may contain nonbreaking spaces. */
-section:has(> details > summary > header .agent-authored-watermark)
-    > details
-    > summary
-    > header
-    > h1 {
+section.agent-authored > details > summary > header > h1 {
     overflow-wrap: anywhere;
 }
 
-/* AGENT-NOTE: Skip layout and paint for off-screen open leaf transcluded blocks without breaking nested TOC anchor jumps or inflating collapsed details. */
-article
-    section.block
-    section.block:not(:has(section.block)):not(:has(> details:not([open]))),
-footer section.block:not(:has(section.block)):not(:has(> details:not([open]))) {
+/* AGENT-NOTE: Skip layout and paint for off-screen open leaf transcluded blocks using static XSLT classes (no CSS :has() scans). */
+article section.block.leaf-block[data-expanded="true"],
+footer section.block.leaf-block[data-expanded="true"] {
     content-visibility: auto;
     contain-intrinsic-block-size: auto 240px;
 }
 
 @media print {
-    article
-        section.block
-        section.block:not(:has(section.block)):not(:has(> details:not([open]))),
-    footer
-        section.block:not(:has(section.block)):not(
-            :has(> details:not([open]))
-        ) {
+    article section.block.leaf-block[data-expanded="true"],
+    footer section.block.leaf-block[data-expanded="true"] {
         content-visibility: visible;
     }
 }

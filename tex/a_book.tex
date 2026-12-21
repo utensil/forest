@@ -1,3 +1,17 @@
-\documentclass[a4paper]{book}
+\documentclass[a4paper,oneside,openany]{book}
 \usepackage{fontspec} % requires xelatex
 \input{preamble}
+
+% AGENT-NOTE: Keep Part intro prose and diagrams on the Part opener page instead of an empty break.
+\makeatletter
+\patchcmd{\part}{\null\vfil}{\vspace*{1.5\baselineskip}}{}{}
+\renewcommand{\@endpart}{%
+	\par\nobreak
+	\vspace{1\baselineskip}%
+	\noindent\rule{\textwidth}{0.4pt}%
+	\par\nobreak
+	\vspace{1.5\baselineskip}%
+	\@afterindentfalse
+	\@afterheading
+}
+\makeatother

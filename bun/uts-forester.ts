@@ -218,6 +218,59 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
+    // AGENT-NOTE: Keep collapsed <details> subtrees out of IntersectionObserver and sync data-expanded in O(1).
+    const isHiddenInsideClosedDetails = (el: Element): boolean => {
+        let cur = el.parentElement
+        while (cur) {
+            if (cur.tagName === 'DETAILS' && !(cur as HTMLDetailsElement).open) {
+                return true
+            }
+            cur = cur.parentElement
+        }
+        return false
+    }
+
+    const openAllDetailsAbove = (el: Element | null) => {
+        let cur = el
+        while (cur) {
+            if (cur.tagName === 'DETAILS') {
+                const details = cur as HTMLDetailsElement
+                if (!details.open) {
+                    details.open = true
+                }
+            }
+            cur = cur.parentElement
+        }
+    }
+
+    const openTargetByHash = (hash: string) => {
+        if (!hash || hash.length < 2 || !hash.startsWith('#')) return
+        const id = decodeURIComponent(hash.slice(1))
+        const target = document.getElementById(id)
+        if (target) {
+            openAllDetailsAbove(target)
+        }
+    }
+
+    if (window.location.hash) {
+        openTargetByHash(window.location.hash)
+    }
+
+    window.addEventListener('hashchange', () => {
+        openTargetByHash(window.location.hash)
+    })
+
+    document.addEventListener('click', (event) => {
+        const target = event.target
+        if (!(target instanceof Element)) return
+        const anchor = target.closest('a[href^="#"]')
+        if (!(anchor instanceof HTMLAnchorElement)) return
+        const href = anchor.getAttribute('href')
+        if (href && href.length > 1) {
+            openTargetByHash(href)
+        }
+    })
+
     let pendingTocScrollTarget: HTMLElement | null = null
     let tocScrollRaf = 0
     const scheduleTocScroll = (target: HTMLElement) => {
@@ -231,6 +284,8 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         })
     }
+
+    const observedLeaves = new Set<Element>()
 
     const content_out_of_sight_observer = new IntersectionObserver(
         (entries) => {
@@ -290,15 +345,42 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     })
 
-    // Track only leaf TOC sections that have an `id` applied
-    for (const section of document.querySelectorAll(
-        'article section > details[id]',
-    )) {
-        const id = section.getAttribute('id')
-        if (id && tocLeafById.get(id)) {
-            observer.observe(section)
+    const syncObservedLeavesIn = (root: ParentNode, open: boolean) => {
+        for (const details of root.querySelectorAll('section > details[id]')) {
+            const id = details.getAttribute('id')
+            if (!id || !tocLeafById.get(id)) continue
+            if (open && !isHiddenInsideClosedDetails(details)) {
+                if (!observedLeaves.has(details)) {
+                    observedLeaves.add(details)
+                    observer.observe(details)
+                }
+            } else if (observedLeaves.delete(details)) {
+                observer.unobserve(details)
+            }
         }
     }
+
+    // Track only visible leaf TOC sections (skipping anything inside collapsed <details>)
+    const article = document.querySelector('article')
+    if (article) {
+        syncObservedLeavesIn(article, true)
+    }
+
+    document.addEventListener(
+        'toggle',
+        (event) => {
+            const details = event.target
+            if (!(details instanceof HTMLDetailsElement)) return
+            const section = details.parentElement
+            if (section && section.tagName === 'SECTION') {
+                section.dataset.expanded = details.open ? 'true' : 'false'
+            }
+            if (details.closest('article')) {
+                syncObservedLeavesIn(details, details.open)
+            }
+        },
+        true,
+    )
 })
 
 // Important to be first in the DOM, before the page body is parsed.

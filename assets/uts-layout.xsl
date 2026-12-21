@@ -10,10 +10,29 @@
     <!-- AGENT-NOTE: The renderer supplies a hash of this layout and the paired UI assets. -->
     <xsl:param name="ui_asset_revision" select="'unversioned'" />
 
+    <!-- AGENT-NOTE: Root \meta{top-level} chooses part, chapter, or section (default). -->
+    <xsl:variable name="raw-top-level"
+        select="normalize-space(translate(/fr:tree/fr:frontmatter/fr:meta[@name='top-level'][1], 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'))" />
+    <xsl:variable name="top-level">
+        <xsl:choose>
+            <xsl:when test="$raw-top-level != ''">
+                <xsl:value-of select="$raw-top-level" />
+            </xsl:when>
+            <xsl:otherwise>section</xsl:otherwise>
+        </xsl:choose>
+    </xsl:variable>
+
     <!-- The following is based on
     https://git.sr.ht/~jonsterling/forester-base-theme/tree/main/item/tree.xsl -->
     <!-- All modifications should mark with comments: uts-begin/uts-end -->
     <xsl:template match="/">
+        <xsl:if test="not($top-level = 'section' or $top-level = 'chapter' or $top-level = 'part')">
+            <xsl:message terminate="yes">
+                <xsl:text>Unsupported top-level structural unit: </xsl:text>
+                <xsl:value-of select="$top-level" />
+                <xsl:text> (expected part, chapter, or section)</xsl:text>
+            </xsl:message>
+        </xsl:if>
         <html xmlns="http://www.w3.org/1999/xhtml" data-base-url="{/fr:tree/@base-url}">
             <head>
                 <meta name="viewport" content="width=device-width" />
@@ -126,12 +145,12 @@
                 </header>
 
                 <div id="grid-wrapper">
-                    <article>
+                    <article data-top-level="{$top-level}">
                         <xsl:apply-templates select="fr:tree" />
                     </article>
                     <xsl:if
                         test="fr:tree/fr:mainmatter/fr:tree[not(@toc='false')] and not(/fr:tree/fr:frontmatter/fr:meta[@name = 'toc']/.='false')">
-                        <nav id="toc">
+                        <nav id="toc" data-top-level="{$top-level}">
                             <div class="block">
                                 <h1>Table of Contents</h1>
                                 <xsl:apply-templates select="fr:tree/fr:mainmatter" mode="toc" />
