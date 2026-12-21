@@ -222,7 +222,10 @@ document.addEventListener('DOMContentLoaded', () => {
     const isHiddenInsideClosedDetails = (el: Element): boolean => {
         let cur = el.parentElement
         while (cur) {
-            if (cur.tagName === 'DETAILS' && !(cur as HTMLDetailsElement).open) {
+            if (
+                cur.tagName === 'DETAILS' &&
+                !(cur as HTMLDetailsElement).open
+            ) {
                 return true
             }
             cur = cur.parentElement

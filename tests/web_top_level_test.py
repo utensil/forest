@@ -156,16 +156,14 @@ class WebTopLevelXsltTest(unittest.TestCase):
                     "intro-0001",
                     "Introduction",
                     numbered="false",
-                    body=(
-                        tree_xml("rem-unnum", "Aside", taxon="Remark", body="<html:p>Aside.</html:p>")
-                        + tree_xml("toc-off", "Hidden Note", toc="false", body="<html:p>Hidden.</html:p>")
-                    ),
+                    body=tree_xml("rem-unnum", "Aside", taxon="Remark", body="<html:p>Aside.</html:p>"),
                 )
                 + tree_xml(
                     "ch-0001",
                     "First Chapter",
                     body=(
-                        tree_xml(
+                        tree_xml("toc-off", "Hidden Note", toc="false", body="<html:p>Hidden.</html:p>")
+                        + tree_xml(
                             "sec-0001",
                             "Opening",
                             body=(
