@@ -1,0 +1,108 @@
+\import{fgap-macros}
+\meta{agent-authored}{true}
+\taxon{Proposition}
+\title{Rotation-gauge covariance, bivector connection, and covariant curvature}
+\tag{fgap}
+\tag{math}
+\tag{clifford-algebra}
+\tag{lie-groups}
+\date{2026-12-23}
+
+\p{Let #{R(x) \in \operatorname{Spin}_0(1, 3) \subset \mathrm{Cl}^0(1, 3)}
+be a smooth local Lorentz rotor field (#{R \widetilde{R} = 1}) acting on
+multivector fields by #{M \mapsto M' = R M \widetilde{R}}, on spinor
+fields by #{\psi \mapsto \psi' = R \psi}, and on the position-gauge map by
+#{\bar{h}'(a) = R\, \bar{h}(a)\, \widetilde{R}}
+\citet{sec. 3.2}{lasenby1998gravity} \citet{sec. 13.4}{doran2003geometric}.
+Introduce a bivector-valued linear field
+#{\Omega(a; x) \in \Lambda^2 \mathbb{R}^{1, 3}} transforming under
+position remappings as #{\Omega'(a; x') = \Omega(\underline{f}^{-1}(a); x)}
+and under local Lorentz rotations as
+##{
+\Omega'(a) = R\, \Omega(a)\, \widetilde{R} - 2 (a \cdot \nabla R) \widetilde{R}.
+}
+Then:}
+
+\ol{
+  \li{\strong{Covariant derivatives.} For any covariant vector argument
+  #{a' = R a \widetilde{R}}, the adjoint satisfies
+  #{\underline{h}'(a') = \underline{h}(a)}, and the directional operators
+  ##{
+  \begin{aligned}
+  \mathcal{D}_a M &:= \underline{h}(a) \cdot \nabla M + \Omega(\underline{h}(a)) \times M, \\
+  \mathcal{D}_a \psi &:= \underline{h}(a) \cdot \nabla \psi + \frac{1}{2} \Omega(\underline{h}(a)) \psi
+  \end{aligned}
+  }
+  are covariant under both position remappings and local Lorentz rotations:
+  #{\mathcal{D}'_{a'} M' = R (\mathcal{D}_a M) \widetilde{R}} and
+  #{\mathcal{D}'_{a'} \psi' = R (\mathcal{D}_a \psi)}.}
+  \li{\strong{Curvature bivector from commutator.} Defining the raw
+  field strength on constant vectors #{a, b} by
+  ##{
+  R(a \wedge b) := a \cdot \nabla \Omega(b) - b \cdot \nabla \Omega(a) + \Omega(a) \times \Omega(b)
+  }
+  and #{\mathcal{R}(a \wedge b) := R(\underline{h}(a) \wedge \underline{h}(b))},
+  the spinor commutator obeys
+  ##{
+  [\mathcal{D}_a, \mathcal{D}_b]\, \psi
+  = \frac{1}{2} \mathcal{R}(a \wedge b)\, \psi + \mathcal{D}_{c(a, b)} \psi,
+  }
+  with commutator vector
+  ##{
+  c(a, b) := \underline{h}^{-1}\bigl(\underline{h}(a) \cdot \nabla \underline{h}(b) - \underline{h}(b) \cdot \nabla \underline{h}(a)\bigr),
+  }
+  and #{\mathcal{R}'(a' \wedge b') = R\, \mathcal{R}(a \wedge b)\, \widetilde{R}}.}
+}
+
+\proof{
+\p{\strong{Part 1.} Under a position remapping,
+#{\Omega'(\underline{h}'(a); x') = \Omega(\underline{h}(a); x)} by
+\ref{fgap-006C}, so position covariance follows immediately. Under a local
+rotor #{R(x)}, invariance of the scalar product under #{R(\,\cdot\,)\widetilde{R}}
+gives
+##{
+\underline{h}'(a') \cdot b
+= a' \cdot (R\, \bar{h}(b)\, \widetilde{R})
+= a \cdot \bar{h}(b)
+= \underline{h}(a) \cdot b,
+}
+so #{\underline{h}'(a') = \underline{h}(a)}. Differentiating
+#{R \widetilde{R} = 1} gives
+#{R (u \cdot \nabla \widetilde{R}) = -(u \cdot \nabla R) \widetilde{R}},
+which is a bivector because it equals minus its reverse. Setting
+#{u := \underline{h}(a)}, direct expansion gives
+##{
+\begin{aligned}
+u \cdot \nabla \psi' + \frac{1}{2} \Omega'(u) \psi'
+&= (u \cdot \nabla R) \psi + R (u \cdot \nabla \psi) \\
+&\quad + \frac{1}{2} R \Omega(u) \psi - (u \cdot \nabla R) \psi
+= R (\mathcal{D}_a \psi).
+\end{aligned}
+}
+For multivectors #{M' = R M \widetilde{R}}, the product rule adds
+#{2 \bigl((u \cdot \nabla R) \widetilde{R}\bigr) \times M'}, which
+cancels the inhomogeneous term in #{\Omega'(u) \times M'}, giving
+#{\mathcal{D}'_{a'} M' = R (\mathcal{D}_a M) \widetilde{R}}.}
+
+\p{\strong{Part 2.} On spinors, writing #{u := \underline{h}(a)},
+#{v := \underline{h}(b)}, and #{w := u \cdot \nabla v - v \cdot \nabla u},
+expanding #{[\mathcal{D}_a, \mathcal{D}_b]\, \psi} cancels all
+second-order derivatives of #{\psi} and yields
+##{
+[\mathcal{D}_a, \mathcal{D}_b]\, \psi
+= w \cdot \nabla \psi
++ \frac{1}{2}\Bigl(u \cdot \nabla\bigl(\Omega(v)\bigr) - v \cdot \nabla\bigl(\Omega(u)\bigr)\Bigr)\psi
++ \frac{1}{4}[\Omega(u), \Omega(v)]\,\psi.
+}
+Applying the product rule
+##{
+u \cdot \nabla\bigl(\Omega(v)\bigr) - v \cdot \nabla\bigl(\Omega(u)\bigr)
+= (u \cdot \nabla \Omega)(v) - (v \cdot \nabla \Omega)(u) + \Omega(w),
+}
+recognizing #{\tfrac{1}{2}[\Omega(u), \Omega(v)] = \Omega(u) \times \Omega(v)},
+and grouping #{w \cdot \nabla \psi + \tfrac{1}{2}\Omega(w)\psi = \mathcal{D}_{\underline{h}^{-1}(w)} \psi}
+yields the displayed commutator identity. Because both
+#{[\mathcal{D}'_{a'}, \mathcal{D}'_{b'}]\, \psi'} and
+#{\mathcal{D}'_{c'(a', b')} \psi'} transform covariantly under #{R} on
+spinors, #{\mathcal{R}'(a' \wedge b') = R\, \mathcal{R}(a \wedge b)\, \widetilde{R}}.}
+}
