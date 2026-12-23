@@ -1,0 +1,96 @@
+\import{fsip-macros}
+\meta{agent-authored}{true}
+\taxon{Example}
+\title{Alcubierre warp shell and static traversable wormhole throat}
+\tag{fsip}
+\tag{math}
+\tag{string-theory}
+\tag{geometric-algebra}
+\date{2026-12-24}
+
+\p{Specialize \ref{fsip-003T} to #{D = 4} spacetime dimensions
+\citet{sec. II.C}{alcubierre2021warp} \citet{sec. II}{lobo2007exotic}:}
+
+\p{\strong{Alcubierre warp bubble.} Choose a smooth radial profile
+#{f(r_s)} equal to #{1} inside a bubble of radius #{R} around trajectory
+#{x_s(t)} (with distance #{r_s} from #{(x_s(t), 0, 0)}) and dropping rapidly to
+#{0} outside, with shift #{\beta = v_s(t)\, f(r_s)} (#{v_s = \dot{x}_s}).
+By \ref{fsip-003T}, the Eulerian energy density is everywhere non-positive:
+##{
+\rho = -\frac{v_s^2}{32\pi G_N}\,\frac{y^2 + z^2}{r_s^2}\,\bigl(f'(r_s)\bigr)^2 \le 0,
+}
+vanishing inside the flat interior (#{\beta = v_s}), outside the flat exterior
+(#{\beta = 0}), and along the axis of motion #{y = z = 0}, while concentrating
+in a toroidal negative-energy belt around the bubble wall where the averaged
+longitudinal null density equals #{4\rho < 0}
+\citet{sec. II.C}{alcubierre2021warp}.}
+
+\p{\strong{Morris–Thorne traversable wormhole.} Setting #{D = 4} in part 2 of
+\ref{fsip-003T} gives the throat null stress-energy
+##{
+\gaT(k) \cdot k\big|_{r = r_0} = \rho + p_r\big|_{r = r_0}
+= \frac{b'(r_0) - 1}{8\pi G_N r_0^2} < 0,
+}
+for any flared throat obeying #{b(r_0) = r_0} and #{b'(r_0) < 1} (for example,
+the Ellis–Bronnikov profile #{b(r) = r_0^2 / r} has #{b'(r_0) = -1}, giving
+#{\rho + p_r|_{r = r_0} = -1 / (4\pi G_N r_0^2) < 0}
+\citet{sec. II}{lobo2007exotic}).}
+
+\texfig{\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily,
+  solidc/.style={draw=black,line width=0.95pt},
+  ray/.style={draw=black!80,line width=0.72pt,-{Stealth[length=1.45mm]}},
+  dashc/.style={draw=black!55,line width=0.55pt,densely dashed},
+  arr/.style={-{Stealth[length=1.6mm]},line width=0.72pt},
+  lab/.style={font=\sffamily\scriptsize,inner sep=1.4pt},
+  hdr/.style={font=\sffamily\footnotesize\bfseries,align=center}]
+\path (0,-0.08) (11.2,4.90);
+% Left panel: Null congruence focusing vs throat defocusing
+\node[hdr] at (2.70,4.66) {Null congruence: focusing vs. throat flare};
+% Top sub-diagram: NEC focusing
+\node[lab] at (2.70,4.22) {NEC ($\mathsf{T}(k)\cdot k \ge 0$): focusing ($\theta < 0$)};
+\draw[ray] (0.45,3.82) .. controls (2.05,3.82) and (3.20,3.62) .. (4.30,3.34);
+\draw[ray] (0.45,3.34) -- (4.28,3.34);
+\draw[ray] (0.45,2.86) .. controls (2.05,2.86) and (3.20,3.06) .. (4.30,3.34);
+\fill[black] (4.38,3.34) circle (0.06);
+\node[lab,right] at (4.48,3.34) {focus};
+% Bottom sub-diagram: Wormhole throat flare-out
+\node[lab] at (2.70,2.44) {Flared throat ($r = r_0$): defocusing ($\mathsf{T}(k)\cdot k < 0$)};
+\draw[solidc] plot[smooth,tension=0.72] coordinates {(0.55,2.10) (2.68,1.66) (4.80,2.10)};
+\draw[solidc] plot[smooth,tension=0.72] coordinates {(0.55,0.70) (2.68,1.14) (4.80,0.70)};
+\draw[dashc] (2.68,0.66) -- (2.68,2.14);
+\draw[ray] (0.72,1.80) .. controls (2.10,1.42) and (3.26,1.42) .. (4.68,1.82);
+\draw[ray] (0.72,1.00) .. controls (2.10,1.38) and (3.26,1.38) .. (4.68,0.98);
+\node[lab] at (2.68,0.46) {throat $r = r_0$};
+\node[lab] at (2.70,0.14) {$\rho + p_r|_{r_0} = (b'(r_0) - 1)/(8\pi G_N r_0^2) < 0$};
+% Vertical divider (stops cleanly below panel headers)
+\draw[dashc] (5.58,0.34) -- (5.58,4.42);
+% Right panel: Alcubierre warp bubble longitudinal cross-section
+\node[hdr] at (8.45,4.66) {Alcubierre warp bubble (longitudinal slice)};
+% Shaded upper and lower toroidal wall crescents (y^2+z^2 > 0)
+\begin{scope}
+  \clip (5.90,2.54) rectangle (10.95,4.10);
+  \fill[black!16] (8.45,2.54) circle (1.34);
+  \fill[white] (8.45,2.54) circle (0.82);
+\end{scope}
+\begin{scope}
+  \clip (5.90,0.98) rectangle (10.95,2.54);
+  \fill[black!16] (8.45,2.54) circle (1.34);
+  \fill[white] (8.45,2.54) circle (0.82);
+\end{scope}
+% White horizontal band along axis of motion (where y=z=0 => rho=0)
+\fill[white] (7.02,2.28) rectangle (9.88,2.80);
+% Bubble wall boundaries
+\draw[solidc] (8.45,2.54) circle (1.34);
+\draw[solidc] (8.45,2.54) circle (0.82);
+% Flat interior & motion arrow
+\node[lab] at (8.45,2.80) {flat interior};
+\draw[arr] (7.92,2.52) -- (8.98,2.52);
+\node[lab] at (8.45,2.24) {$\beta = v_s$};
+% Exterior label and wall callouts strictly inside right panel and outside rings
+\node[lab] at (8.45,0.82) {flat exterior ($\beta = 0$)};
+\node[lab] at (6.64,4.06) {toroidal wall};
+\draw[arr] (6.94,3.90) -- (7.50,3.50);
+\node[lab] at (10.22,4.06) {$\rho < 0$};
+\draw[arr] (9.98,3.92) -- (9.42,3.50);
+\node[lab] at (8.45,0.14) {Wall: $\rho = -|\nabla_\perp\beta|^2 / (32\pi G_N) < 0$};
+\end{tikzpicture}}
