@@ -1,0 +1,68 @@
+\import{fsip-macros}
+\meta{agent-authored}{true}
+\taxon{Theorem}
+\title{Orbital stability in general spatial dimension d}
+\tag{fsip}
+\tag{math}
+\tag{string-theory}
+\tag{geometric-algebra}
+\date{2026-12-24}
+
+\p{Consider a particle of mass #{m > 0} moving in #{\mathbb{R}^d \setminus \{0\}}
+under an attractive radial harmonic potential #{V(r) = m \Phi(r)} from
+\ref{fsip-002A} (#{c_1 > 0}). Among all spatial dimensions #{d \ge 3} (for
+which #{V(r) \to 0} as #{r \to \infty} after setting #{c_0 = 0}), stable
+circular and perturbed bound orbits with nonzero angular momentum exist
+\strong{if and only if #{d = 3}} (Ehrenfest's theorem). By contrast, in
+#{d = 1, 2} the potential diverges as #{r \to \infty}, so every trajectory is
+permanently bound with no finite escape energy
+\citet{sec. II}{tegmark1997dimensionality} \citet{ch. 6}{doran2003geometric}.}
+
+\proof{
+\p{Newton's equation #{m \ddot{x} = -\nabla_d V(r) = -V'(r)\hat{r}} implies
+that the angular-momentum bivector #{L := m\, x \wedge \dot{x} \in \bigwedge^2 \mathbb{R}^d}
+is conserved in every dimension #{d \ge 2}, since
+##{
+\dot{L} = m\,\dot{x} \wedge \dot{x} + m\, x \wedge \ddot{x}
+= -V'(r)\, x \wedge \hat{r} = 0.
+}
+Inside Euclidean #{\Cl(d, 0)}, the reversion scalar of the 2-blade #{L} is
+##{
+|L|^2 := L \tilde{L} = -L^2 = m^2\bigl(|x|^2 |\dot{x}|^2 - (x \cdot \dot{x})^2\bigr)
+= m^2 r^2\bigl(|\dot{x}|^2 - \dot{r}^2\bigr) \ge 0.
+}}
+
+\p{Substituting #{|\dot{x}|^2 = \dot{r}^2 + |L|^2 / (m^2 r^2)} into the total
+energy #{E = \frac{1}{2} m |\dot{x}|^2 + V(r)} reduces the radial dynamics to
+the one-dimensional conservation law #{E = \frac{1}{2} m \dot{r}^2 + V_e(r)}
+with effective radial potential
+##{
+V_e(r) := \frac{|L|^2}{2 m r^2} + V(r).
+}}
+
+\p{For #{d \ge 3} with #{V(r) = -\kappa / r^{d - 2}} (#{\kappa := m c_1 / (d - 2) > 0})
+and #{|L| > 0}, differentiating gives
+##{
+V_e'(r) = -\frac{|L|^2}{m r^3} + \frac{(d - 2)\kappa}{r^{d - 1}},
+\qquad
+V_e''(r) = \frac{3 |L|^2}{m r^4} - \frac{(d - 1)(d - 2)\kappa}{r^d}.
+}
+At #{d = 4}, #{V_e(r) = (\frac{|L|^2}{2 m} - \kappa) / r^2} has no isolated
+critical point (it is strictly monotonic whenever #{|L|^2 \neq 2 m \kappa} and
+identically zero if #{|L|^2 = 2 m \kappa}), so no stable circular orbit exists.}
+
+\p{For #{d = 3} or #{d \ge 5}, a unique critical radius #{r_0 > 0} solves
+#{V_e'(r_0) = 0}, obeying #{(d - 2)\kappa = (|L|^2 / m)\, r_0^{d - 4}}.
+Substituting this identity into #{V_e''(r_0)} yields
+##{
+V_e''(r_0)
+= \frac{3 |L|^2}{m r_0^4} - \frac{(d - 1)|L|^2}{m r_0^4}
+= \frac{(4 - d)\, |L|^2}{m r_0^4}.
+}
+Thus #{V_e''(r_0) > 0} (a strict local minimum guaranteeing Lyapunov-stable
+circular and perturbed bound orbits with escape threshold #{E = 0}) holds if
+and only if #{d = 3}, whereas for every #{d \ge 5}, #{V_e''(r_0) < 0} is an
+unstable maximum. For #{d = 1, 2}, \ref{fsip-002A} gives #{V(r) \to +\infty} as
+#{r \to \infty}, binding every finite-energy trajectory without an escape
+threshold.}
+}
