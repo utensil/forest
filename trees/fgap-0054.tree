@@ -1,0 +1,108 @@
+\import{fgap-macros}
+\meta{agent-authored}{true}
+\taxon{Proposition}
+\title{Blade squares, bivector Spin algebras, and reversion-odd dimension}
+\tag{fgap}
+\tag{math}
+\tag{clifford-algebra}
+\tag{lie-groups}
+\date{2026-12-23}
+
+\p{Let #{\mathrm{Cl}(p, q)} be a non-degenerate \vocabk{real Clifford
+algebra}{fgap-0053} of dimension #{n = p + q \ge 2}, with orthonormal
+generators #{e_1, \dots, e_n}.}
+
+\ol{
+  \li{\strong{Blade-square formula.} Every basis #{k}-blade #{e_I}
+  containing #{r} negative-square generators satisfies
+  ##{
+  e_I^2 = (-1)^{k(k - 1)/2 + r}.
+  }}
+  \li{\strong{Bivector Spin Lie algebra.} Under the commutator bracket
+  #{[x, y] := x y - y x}, the bivector subspace #{\Lambda^2 \mathbb{R}^{p, q}}
+  is a real Lie subalgebra of dimension #{\binom{n}{2}}, and the adjoint map
+  ##{
+  \phi : \Lambda^2 \mathbb{R}^{p, q} \longrightarrow \mathfrak{so}(p, q),
+  \qquad
+  \phi(B)(v) := [B, v],
+  }
+  is a Lie algebra isomorphism \citet{ch. 16}{porteous1995clifford}.}
+  \li{\strong{Reversion-odd Lie algebra and dimension.} The reversion-odd
+  subspace
+  ##{
+  \mathfrak{g}^-(p, q)
+  := \{x \in \mathrm{Cl}(p, q) : \tilde{x} = -x\}
+  = \bigoplus_{k \equiv 2, 3 \pmod 4} \Lambda^k \mathbb{R}^{p, q}
+  }
+  is a real Lie subalgebra containing #{\Lambda^2 \mathbb{R}^{p, q}}, with
+  real dimension
+  ##{
+  \dim_{\mathbb{R}} \mathfrak{g}^-(p, q)
+  = \sum_{k \equiv 2, 3 \pmod 4} \binom{n}{k}
+  = 2^{n - 1} - 2^{(n - 1)/2} \cos\left(\frac{\pi (n - 1)}{4}\right).
+  }}
+}
+
+\proof{
+\p{\strong{Part 1.} Write #{e_I = e_{a_1} \cdots e_{a_k}}. Moving the second
+copy of #{e_{a_1}} past #{k - 1} distinct anticommuting generators, then
+#{e_{a_2}} past #{k - 2} generators, and so on requires #{k(k - 1) / 2}
+sign changes, leaving the product of the #{k} individual squares:
+##{
+e_I^2 = (-1)^{k(k - 1)/2} e_{a_1}^2 \cdots e_{a_k}^2 = (-1)^{k(k - 1)/2 + r}.
+}}
+
+\p{\strong{Part 2.} First check commutator closure on basis bivectors
+#{e_a e_b} and #{e_c e_d} (#{a < b}, #{c < d}). If #{\{a, b\}} and
+#{\{c, d\}} are equal or disjoint, the two bivectors commute (moving two
+generators past two yields #{(-1)^4 = +1}). If they share one index, say
+#{b = c} with #{a, b, d} distinct, anticommutation gives
+##{
+[e_a e_b, e_b e_d]
+= e_a e_b^2 e_d - e_b e_d e_a e_b
+= 2 \eta_{b b}\, e_a e_d \in \Lambda^2 \mathbb{R}^{p, q},
+}
+where #{\eta_{a b} := \eta(e_a, e_b)}. Hence #{\Lambda^2 \mathbb{R}^{p, q}}
+is a real Lie subalgebra of dimension #{\binom{n}{2}}.}
+
+\p{On the half-bivector basis #{\tfrac{1}{2} e_a e_b} (#{a < b}) and any
+basis vector #{e_c}, direct anticommutation gives
+##{
+\phi\bigl(\tfrac{1}{2} e_a e_b\bigr)(e_c)
+= \bigl[\tfrac{1}{2} e_a e_b, e_c\bigr]
+= \eta_{b c} e_a - \eta_{a c} e_b
+=: E_{a b}(e_c).
+}
+Each #{E_{a b}} satisfies
+#{\eta(E_{a b} u, v) + \eta(u, E_{a b} v) = 0}, and the #{\binom{n}{2}}
+maps #{E_{a b}} form a basis of #{\mathfrak{so}(p, q)}, so #{\phi} is a
+linear isomorphism. Since #{[B_1, B_2] \in \Lambda^2 \mathbb{R}^{p, q}},
+the associative Jacobi identity yields
+##{
+\phi([B_1, B_2])(v)
+= [[B_1, B_2], v]
+= [B_1, [B_2, v]] - [B_2, [B_1, v]]
+= \bigl[\phi(B_1), \phi(B_2)\bigr]\,(v),
+}
+confirming that #{\phi} is a Lie algebra isomorphism.}
+
+\p{\strong{Part 3.} Because reversion reverses products, any
+#{x, y \in \mathfrak{g}^-(p, q)} obey
+##{
+\widetilde{[x, y]} = \tilde{y}\tilde{x} - \tilde{x}\tilde{y} = y x - x y = -[x, y],
+}
+establishing Lie closure. On a #{k}-blade, #{\tilde{e}_I = -e_I} holds
+precisely when #{k \equiv 2, 3 \pmod 4}. Filtering #{(1 + x)^n} by fourth
+roots of unity #{\zeta \in \{1, -1, i, -i\}} with weights
+#{\zeta^{-2} + \zeta^{-3}} (namely #{2, 0, -1 + i, -1 - i}) gives
+##{
+\begin{aligned}
+\dim_{\mathbb{R}} \mathfrak{g}^-(p, q)
+&= \frac{1}{4}\Bigl(2 \cdot 2^n + (-1 + i)(1 + i)^n + (-1 - i)(1 - i)^n\Bigr) \\
+&= 2^{n - 1} - \frac{1}{2}\operatorname{Re}\Bigl((1 - i)(1 + i)^n\Bigr) \\
+&= 2^{n - 1} - 2^{(n - 1)/2} \cos\left(\frac{\pi (n - 1)}{4}\right),
+\end{aligned}
+}
+by writing #{1 - i = 2^{1/2} e^{-i \pi / 4}} and
+#{(1 + i)^n = 2^{n / 2} e^{i n \pi / 4}}.}
+}
