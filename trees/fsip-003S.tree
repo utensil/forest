@@ -1,0 +1,111 @@
+\import{fsip-macros}
+\meta{agent-authored}{true}
+\taxon{Theorem}
+\title{Null Raychaudhuri equation and geodesic focusing in dimension D}
+\tag{fsip}
+\tag{math}
+\tag{string-theory}
+\tag{geometric-algebra}
+\date{2026-12-24}
+
+\p{Let #{k} be the tangent vector field of a smooth congruence of affinely
+parameterized null geodesics (#{k^2 = 0}, #{D_k k = 0}) on a #{D}-dimensional
+Lorentzian manifold #{(M, g)} (#{D \ge 3}). Let #{\mathcal{S} := k^\perp / \mathbb{R} k}
+be the #{(D - 2)}-dimensional positive-definite screen space along the
+congruence, and let #{\underline{B} : \mathcal{S} \to \mathcal{S}} be the
+induced screen linear map #{\underline{B}(v) := [D_v k]}. Decompose
+#{\underline{B}} into expansion #{\theta := \operatorname{tr}(\underline{B})},
+symmetric traceless shear #{\underline{\sigma}}, and skew-adjoint vorticity
+#{\underline{\omega}(v) := v \cdot \omega} (represented by a screen bivector
+#{\omega \in \bigwedge^2 \mathcal{S}} with
+#{-\operatorname{tr}(\underline{\omega}^2) = 2 |\omega|^2 \ge 0}):
+##{
+\underline{B} = \frac{\theta}{D - 2}\,\mathrm{id}_{\mathcal{S}}
++ \underline{\sigma} + \underline{\omega}.
+}
+Then along each geodesic #{\gamma(\lambda)} \citet{secs. 2, 5.1}{kontou2020energy}
+\citet{sec. 4}{lasenby1998gravity}:}
+
+\ol{
+\li{\strong{General-#{D} null Raychaudhuri equation:}
+##{
+\frac{d\theta}{d\lambda}
+= -\frac{1}{D - 2}\,\theta^2 - \operatorname{tr}(\underline{\sigma}^2)
++ 2 |\omega|^2 - \mathcal{R}(k) \cdot k.
+}}
+\li{\strong{Focusing theorem:} If the congruence is hypersurface-orthogonal
+(#{\omega = 0}) and the \vocabk{null energy condition}{fsip-003Q} holds
+(#{\mathcal{R}(k) \cdot k \ge 0} by Einstein's equation), then
+##{
+\frac{d\theta}{d\lambda} \le -\frac{1}{D - 2}\,\theta^2.
+}
+In particular, if #{\theta(\lambda_0) < 0} at some point, then
+#{\theta(\lambda) \to -\infty} (a caustic or focal point) within finite affine
+parameter #{\Delta\lambda \le (D - 2) / |\theta(\lambda_0)|}.}
+}
+
+\proof{
+\p{Choose an auxiliary null vector field #{l} along #{\gamma} satisfying
+#{l^2 = 0}, #{l \cdot k = -1}, and #{D_k l = 0}, and let
+#{e_2, \dots, e_{D - 1}} be a parallel-transported orthonormal basis of the
+screen space #{(k, l)^\perp \cong \mathcal{S}} (#{D_k e_i = 0}). For any
+screen vector field #{v} dragged along the congruence (#{[k, v] = 0}), the
+torsion-free condition gives #{D_k v = D_v k}.}
+
+\p{Differentiating #{D_v k} along #{k} and applying the curvature bivector
+identity with #{D_k k = 0} and #{[k, v] = 0} yields
+##{
+D_k (D_v k)
+= (D_k D_v - D_v D_k - D_{[k, v]}) k
+= \gaR(k \wedge v) \cdot k.
+}
+On the other hand, since #{D_v k = \underline{B}(v)} modulo #{\mathbb{R} k},
+differentiating the screen operator along #{k} gives (modulo #{\mathbb{R} k})
+##{
+D_k\bigl(\underline{B}(v)\bigr)
+= (D_k \underline{B})(v) + \underline{B}(D_k v)
+= (D_k \underline{B})(v) + \underline{B}^2(v).
+}}
+
+\p{Equating the two expressions on #{\mathcal{S}} produces the operator
+evolution equation
+##{
+D_k \underline{B} + \underline{B}^2 = -\underline{R}_k,
+}
+where #{\underline{R}_k(v) := -[\gaR(k \wedge v) \cdot k]} is the screen tidal
+operator. Its trace equals #{\mathcal{R}(k) \cdot k} because the #{(k, l)}
+contributions vanish identically by antisymmetry of #{\gaR(k \wedge k) = 0}
+and bivector symmetry of #{\gaR}.}
+
+\p{Taking the trace over the #{(D - 2)}-dimensional screen space and using
+orthogonality of the trace, symmetric traceless, and skew-adjoint parts gives
+##{
+\operatorname{tr}(\underline{B}^2)
+= \frac{1}{D - 2}\,\theta^2 + \operatorname{tr}(\underline{\sigma}^2)
++ \operatorname{tr}(\underline{\omega}^2)
+= \frac{1}{D - 2}\,\theta^2 + \operatorname{tr}(\underline{\sigma}^2)
+- 2 |\omega|^2,
+}
+where #{\operatorname{tr}(\underline{\sigma}^2) \ge 0} and
+#{-\operatorname{tr}(\underline{\omega}^2) = 2 |\omega|^2 \ge 0} by
+positivity of the screen metric. Substituting this trace into
+##{
+\frac{d\theta}{d\lambda} = -\operatorname{tr}(\underline{B}^2) - \mathcal{R}(k) \cdot k
+}
+establishes the general-#{D} null Raychaudhuri equation.}
+
+\p{For part 2, setting #{\omega = 0} and #{\mathcal{R}(k) \cdot k \ge 0} leaves
+#{\frac{d\theta}{d\lambda} \le -\frac{1}{D - 2}\,\theta^2 \le 0}. When
+#{\theta(\lambda_0) < 0}, monotonicity keeps
+#{\theta(\lambda) \le \theta(\lambda_0) < 0} (hence #{\theta^2 > 0}) prior to
+divergence; dividing by #{\theta^2} gives
+##{
+\frac{d}{d\lambda}(\theta^{-1}) \ge \frac{1}{D - 2},
+\qquad
+\theta(\lambda)^{-1} \ge \theta(\lambda_0)^{-1}
++ \frac{\lambda - \lambda_0}{D - 2}.
+}
+The right-hand side crosses zero within finite affine parameter
+#{\Delta\lambda \le (D - 2) / |\theta(\lambda_0)|}, forcing
+#{\theta(\lambda) \to -\infty} \citet{sec. 5.1}{kontou2020energy}.}
+}
