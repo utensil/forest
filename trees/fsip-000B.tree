@@ -1,0 +1,135 @@
+\import{fsip-macros}
+\meta{agent-authored}{true}
+\taxon{Definition}
+\title{Conformal gauge, boundary conditions, and oscillator modes}
+\tag{fsip}
+\tag{math}
+\tag{string-theory}
+\tag{geometric-algebra}
+\date{2026-12-23}
+
+\p{Let #{(X, \underline{h})} be a worldsheet configuration for the
+\vocabk{auxiliary-metric action}{fsip-000A} #{S_P} in dimension #{D \ge 2}.
+The \newvocab{worldsheet stress-energy function} is the symmetric linear map
+#{\gaT : T\Sigma \to T\Sigma} obtained from varying #{S_P} with respect to
+#{\overline{h}}; on any local worldsheet basis #{e_\alpha} with auxiliary
+metric #{\gamma_{\alpha\beta} := \underline{h}^{-1}(e_\alpha)\cdot\underline{h}^{-1}(e_\beta)},
+##{
+\gaT(e_\alpha) \cdot e_\beta
+:= -\frac{2}{T}\det(\underline{h})
+\frac{\delta S_P}{\delta \gamma^{\alpha\beta}}
+= X_\alpha \cdot X_\beta
+- \frac{1}{2}\gamma_{\alpha\beta}
+\bigl(\gamma^{\rho\lambda} X_\rho \cdot X_\lambda\bigr).
+}
+Using two worldsheet diffeomorphisms and one local Weyl rescaling locally fixes
+the \newvocab{conformal gauge} #{\underline{h} = \mathrm{id}} (flat auxiliary
+metric #{\gamma_{\tau\tau} = -1}, #{\gamma_{\sigma\sigma} = +1},
+#{\gamma_{\tau\sigma} = 0}), in which the Euler–Lagrange equation and
+#{\gaT = 0} constraints become
+##{
+(\partial_\tau^2 - \partial_\sigma^2) X = 0,
+\qquad
+X_\tau^2 + X_\sigma^2 = 0,
+\qquad
+X_\tau \cdot X_\sigma = 0
+}
+\citet{sec. 1.3.2}{tong2009string}.}
+
+\p{For a closed string (#{\sigma \sim \sigma + 2\pi}), periodicity requires
+#{X(\tau, \sigma + 2\pi) = X(\tau, \sigma)}. For an open string
+(#{\sigma \in [0, \pi]}), vanishing of the boundary variation
+#{\int d\tau \, (\delta X \cdot X_\sigma)\big|_0^\pi = 0} selects,
+independently in each target direction #{e_\mu}, either a
+\newvocab{Neumann boundary condition}
+##{
+e_\mu \cdot X_\sigma(\tau, \sigma_b) = 0
+\qquad (\sigma_b \in \{0, \pi\}),
+}
+leaving the endpoint free along #{e_\mu}, or a \newvocab{Dirichlet boundary
+condition}
+##{
+e_\mu \cdot \delta X(\tau, \sigma_b) = 0
+\qquad (\sigma_b \in \{0, \pi\}),
+}
+anchoring the endpoint to a fixed hyperplane orthogonal to #{e_\mu}
+\citet{ch. 3, pp. 50-52}{tong2009string}.}
+
+\texfig{\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily,
+  outline/.style={draw=black,line width=0.65pt},
+  sep/.style={draw=black!55,line width=0.5pt,densely dashed},
+  vec/.style={-{Stealth[length=2.0mm]},line width=0.75pt},
+  lab/.style={font=\sffamily\scriptsize,inner sep=1.5pt},
+  hdr/.style={font=\sffamily\footnotesize\bfseries,align=center}]
+\path (0,-0.25) (11.2,4.45);
+% Left panel: closed-string cylinder with tangent bivector
+\node[hdr] at (2.40,4.15) {Closed string ($\sigma \sim \sigma + 2\pi$)};
+\draw[outline] (0.95,0.90) ellipse (0.65 and 0.25);
+\draw[outline] (0.95,3.10) ellipse (0.65 and 0.25);
+\draw[outline] (0.30,0.90) -- (0.30,3.10);
+\draw[outline] (1.60,0.90) -- (1.60,3.10);
+\draw[vec] (0.12,1.35) -- (0.12,2.65);
+\node[lab,left] at (0.08,2.00) {$\tau$};
+\draw[vec] (0.58,0.46) to[bend right=18] (1.32,0.46);
+\node[lab,below] at (0.95,0.32) {$\sigma$};
+% Embedding arrow and tangent bivector parallelogram
+\draw[vec] (1.76,2.05) to[bend left=12] node[lab,above] {$X(\tau,\sigma)$} (2.70,2.05);
+\fill[black!10] (3.15,1.25) -- (4.40,1.50) -- (4.70,2.70) -- (3.45,2.45) -- cycle;
+\draw[outline] (3.15,1.25) -- (4.40,1.50) -- (4.70,2.70) -- (3.45,2.45) -- cycle;
+\draw[vec] (3.15,1.25) -- (3.45,2.45);
+\draw[vec] (3.15,1.25) -- (4.40,1.50);
+\node[lab,left] at (3.20,2.05) {$X_\tau$};
+\node[lab,below] at (3.88,1.28) {$X_\sigma$};
+\node[lab] at (3.92,1.98) {$B$};
+\node[lab,above] at (4.05,2.82) {$B = X_\tau \wedge X_\sigma$};
+\node[lab] at (3.72,0.68) {$\mathbb{R}^{D-1,1} \subset \mathrm{Cl}(D-1,1)$};
+% Divider (generous clearance on both sides)
+\draw[sep] (5.65,0.15) -- (5.65,4.25);
+% Right panel: open-string strip Neumann vs Dirichlet
+\node[hdr] at (8.55,4.15) {Open string ($\sigma \in [0,\pi]$)};
+% Neumann strip
+\fill[black!5] (6.30,0.95) rectangle (8.05,3.25);
+\draw[outline] (6.30,0.95) -- (6.30,3.25);
+\draw[outline] (8.05,0.95) -- (8.05,3.25);
+\draw[sep] (6.30,0.95) -- (8.05,0.95);
+\draw[sep] (6.30,3.25) -- (8.05,3.25);
+\node[lab] at (7.18,2.32) {Neumann};
+\node[lab] at (7.18,1.88) {$e_\mu \cdot X_\sigma = 0$};
+\node[lab,below] at (6.30,0.88) {$0$};
+\node[lab,below] at (8.05,0.88) {$\pi$};
+\node[lab] at (7.18,0.40) {free endpoints};
+% Dirichlet strip anchored on fixed hyperplanes
+\fill[black!5] (9.10,0.95) rectangle (10.85,3.25);
+\draw[outline,line width=1.15pt] (9.10,0.75) -- (9.10,3.45);
+\draw[outline,line width=1.15pt] (10.85,0.75) -- (10.85,3.45);
+\draw[sep] (9.10,0.95) -- (10.85,0.95);
+\draw[sep] (9.10,3.25) -- (10.85,3.25);
+\node[lab] at (9.98,2.32) {Dirichlet};
+\node[lab] at (9.98,1.88) {$e_\mu \cdot \delta X = 0$};
+\node[lab,below] at (9.10,0.68) {hyperplane};
+\node[lab,below] at (10.85,0.68) {hyperplane};
+\node[lab] at (9.98,0.18) {anchored endpoints};
+\end{tikzpicture}}
+
+\p{With center-of-mass position #{x_0}, total momentum #{p}, and skew-adjoint
+real phase operator #{J} (#{J^2 = -\mathrm{id}}, #{J^\dagger = -J}; textbook
+correspondence #{J \leftrightarrow i}), the general closed-string solution of
+#{(\partial_\tau^2 - \partial_\sigma^2) X = 0} splits into right- and
+left-moving oscillator modes commuting with #{J} (valued in
+#{\mathbb{R}^{D-1,1}\otimes\Cl(0,1)} classically and promoted to #{J}-linear
+operators upon quantization):
+##{
+X(\tau, \sigma) = x_0 + \regge p \tau
++ \sqrt{\frac{\regge}{2}} \sum_{n \neq 0} \frac{J}{n}
+\Bigl( \alpha_n e^{-n(\tau - \sigma)J} + \tilde{\alpha}_n e^{-n(\tau + \sigma)J} \Bigr),
+}
+where reality of #{X} imposes #{\alpha_{-n} = \alpha_n^\dagger} and
+#{\tilde{\alpha}_{-n} = \tilde{\alpha}_n^\dagger} \citet{sec. 1.4}{tong2009string}.
+For an open string with all-Neumann endpoints, setting #{\tilde{\alpha}_n = \alpha_n}
+combines the two chiral exponentials via #{e^{n\sigma J} + e^{-n\sigma J} = 2\cos(n\sigma)},
+yielding the mode expansion
+##{
+X(\tau, \sigma) = x_0 + 2\regge p \tau
++ \sqrt{2\regge} \sum_{n \neq 0} \frac{J}{n} \alpha_n e^{-n\tau J}\cos(n\sigma)
+}
+\citet{ch. 3, p. 52}{tong2009string}.}
