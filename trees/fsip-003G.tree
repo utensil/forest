@@ -1,0 +1,104 @@
+\import{fsip-macros}
+\meta{agent-authored}{true}
+\taxon{Example}
+\title{Exponential redshift down a warped deformed-conifold throat}
+\tag{fsip}
+\tag{math}
+\tag{string-theory}
+\tag{geometric-algebra}
+\date{2026-12-24}
+
+\p{Specialize the [warped throat](fsip-003F) to Type IIB superstring theory on
+#{M^{3, 1} \times X_6} (#{d = 4, k = 6}) containing a local
+[deformed conifold](fsip-003B) throat \citet{sec. 5}{klebanov2000supergravity}
+embedded inside a compact 6-manifold and threaded by quantized Ramond–Ramond
+3-form flux #{M \in \mathbb{Z}_{> 0}} on the compact #{S^3} (#{A}-cycle) and
+Neveu–Schwarz 3-form flux #{K \in \mathbb{Z}_{> 0}} on the dual 3-cycle
+(#{B}-cycle) \citet{sec. 3}{giddings2001hierarchies}.}
+
+\p{While the local Klebanov–Strassler supergravity solution
+\citet{sec. 5}{klebanov2000supergravity} replaces the conifold apex with a
+smooth finite #{S^3} tip, embedding the throat in a compact Calabi–Yau
+orientifold fixes the deformation modulus #{\varepsilon} dynamically in terms
+of the flux quanta and string coupling #{g_s}, yielding an exponentially small
+minimum [warp factor](fsip-003F) at the rounded #{S^3} tip
+\citet{sec. 3}{giddings2001hierarchies}:
+##{
+e^{A_0} \sim \exp\left(-\frac{2\pi K}{3 g_s M}\right).
+}
+Even modest integer fluxes (for instance #{K / (g_s M) \approx 16}) generate a
+gravitational redshift hierarchy #{e^{A_0} \lesssim 10^{-14}} without requiring
+exponentially large coordinate volume in the internal space.}
+
+\texfig{\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily,
+  solidc/.style={draw=black,line width=0.95pt},
+  thin/.style={draw=black!65,line width=0.65pt},
+  dashc/.style={draw=black!55,line width=0.55pt,densely dashed},
+  arr/.style={-{Stealth[length=1.65mm]},line width=0.7pt},
+  darr/.style={{Stealth[length=1.45mm]}-{Stealth[length=1.45mm]},line width=0.68pt},
+  lab/.style={font=\sffamily\scriptsize,inner sep=1.4pt},
+  hdr/.style={font=\sffamily\footnotesize\bfseries,align=center}]
+\path (0,-0.08) (11.2,4.90);
+% Left panel: Real conifold transition in R^8
+\node[hdr] at (2.68,4.66) {Real conifold transition in $\mathbb{R}^8$};
+% Stage 1: Deformed conifold (x centered at 0.95)
+\node[lab] at (0.95,4.10) {Deformed $\mathcal{C}_\varepsilon$};
+\draw[solidc] plot[smooth,tension=0.75] coordinates {(0.42,3.62) (0.72,2.60) (0.42,1.58)};
+\draw[solidc] plot[smooth,tension=0.75] coordinates {(1.48,3.62) (1.18,2.60) (1.48,1.58)};
+\fill[black!12] (0.95,2.60) ellipse (0.23 and 0.10);
+\draw[solidc] (0.95,2.60) ellipse (0.23 and 0.10);
+\node[lab] at (0.95,1.22) {smooth $S^3$};
+\node[lab] at (0.95,0.80) {$|u|^2-|v|^2=\varepsilon$};
+% Arrow 1 <-> 2
+\draw[darr] (1.42,2.60) -- (1.96,2.60);
+% Stage 2: Singular cone (x centered at 2.68)
+\node[lab] at (2.68,4.10) {Cone $\mathcal{C}_0$};
+\draw[solidc] (2.14,3.62) -- (2.68,2.60) -- (2.14,1.58);
+\draw[solidc] (3.22,3.62) -- (2.68,2.60) -- (3.22,1.58);
+\fill[black] (2.68,2.60) circle (0.055);
+\node[lab] at (2.68,1.22) {apex ($W=0$)};
+\node[lab] at (2.68,0.80) {base $T^{1,1}$};
+% Arrow 2 <-> 3
+\draw[darr] (3.36,2.60) -- (3.86,2.60);
+% Stage 3: Small resolution (x centered at 4.50)
+\node[lab] at (4.50,4.10) {Resolved $\tilde{\mathcal{C}}_+$};
+\draw[solidc] (4.02,3.62) -- (4.28,2.60) -- (4.02,1.58);
+\draw[solidc] (4.98,3.62) -- (4.72,2.60) -- (4.98,1.58);
+\draw[line width=1.6pt] (4.28,2.60) -- (4.72,2.60);
+\fill[black] (4.28,2.60) circle (0.045) (4.72,2.60) circle (0.045);
+\node[lab] at (4.50,1.22) {blown-up $S^2$};
+\node[lab] at (4.50,0.80) {$W|_\Pi = 0$};
+\node[lab] at (2.72,0.18) {$\Delta h^{1,1} = R,\;\; \Delta h^{2,1} = -(P - R),\;\; \Delta\chi = 2P$};
+% Divider
+\draw[dashc] (5.58,0.34) -- (5.58,4.72);
+% Right panel: Compact bulk attached to a deeply warped throat
+\node[hdr] at (8.42,4.66) {Compact bulk and warped throat};
+% Shaded bulk + throat silhouette
+\fill[black!5]
+  plot[smooth,tension=0.72] coordinates {(7.55,3.16) (6.95,3.52) (6.18,3.26) (5.96,2.56) (6.18,1.86) (6.95,1.60) (7.55,1.96)}
+  -- plot[smooth,tension=0.72] coordinates {(7.55,1.96) (8.45,2.14) (9.55,2.28) (10.38,2.42) (10.52,2.56) (10.38,2.70) (9.55,2.84) (8.45,2.98) (7.55,3.16)}
+  -- cycle;
+\draw[solidc] plot[smooth,tension=0.72] coordinates {(7.55,3.16) (6.95,3.52) (6.18,3.26) (5.96,2.56) (6.18,1.86) (6.95,1.60) (7.55,1.96)};
+\draw[solidc] plot[smooth,tension=0.72] coordinates {(7.55,3.16) (8.45,2.98) (9.55,2.84) (10.38,2.70) (10.52,2.56) (10.38,2.42) (9.55,2.28) (8.45,2.14) (7.55,1.96)};
+% Cross-section rings along the throat
+\draw[thin] (8.15,3.04) arc[start angle=90,end angle=270,x radius=0.12,y radius=0.48];
+\draw[dashc] (8.15,2.08) arc[start angle=-90,end angle=90,x radius=0.12,y radius=0.48];
+\draw[thin] (9.25,2.88) arc[start angle=90,end angle=270,x radius=0.10,y radius=0.32];
+\draw[dashc] (9.25,2.24) arc[start angle=-90,end angle=90,x radius=0.10,y radius=0.32];
+\fill[black] (10.52,2.56) circle (0.055);
+% Labels strictly outside silhouette
+\node[lab] at (6.72,2.56) {bulk};
+\node[lab,above] at (6.78,3.62) {$e^A \simeq 1$};
+\node[lab,above] at (9.15,3.28) {warped throat};
+\node[lab,above] at (10.45,2.88) {$S^3$ tip};
+\draw[arr] (7.55,1.42) -- (10.35,1.42);
+\node[lab,below] at (8.95,1.34) {redshift $e^{A(y)}$ decreases};
+\node[lab] at (8.42,0.18) {Tip hierarchy: $e^{A_0} \sim \exp(-2\pi K / (3 g_s M))$};
+\end{tikzpicture}}
+
+\p{Because proper lengths along #{M^{3, 1}} are rescaled by #{e^{A(y)}} while
+proper lengths along #{X_6} are rescaled by #{e^{-A(y)}}, an internal throat of
+modest topological size hosts a deep region whose local energy scale is
+exponentially redshifted relative to the compact bulk
+\citet{sec. 5}{klebanov2000supergravity}
+\citet{sec. 3}{giddings2001hierarchies}.}
