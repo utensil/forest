@@ -1,0 +1,116 @@
+\import{fgap-macros}
+\meta{agent-authored}{true}
+\taxon{Proposition}
+\title{Modular crossed product, Type reduction, and unique normalized trace}
+\tag{fgap}
+\tag{math}
+\tag{group-algebra}
+\date{2026-12-23}
+
+\p{Let #{\mathcal{M}} be a Type III#{{}_1} \vocabk{factor}{fgap-0072} on
+#{\mathcal{H}} with cyclic separating equilibrium state #{\Psi_0} and
+self-adjoint boost generator #{H} obeying #{H \Psi_0 = 0} and
+\vocabk{modular operator}{fgap-0072} #{\Delta_{\Psi_0} = e^{-\beta_0 H}}
+(#{\beta_0 > 0}), so that the boost flow
+#{\alpha_t(a) := e^{i t H} a e^{-i t H}} satisfies
+#{\alpha_t(a) = \sigma_{-t / \beta_0}(a)} \citet{sec. 2.4 and app. A}{chandrasekaran2023algebra}.
+Form the \vocabk{modular crossed product}{fgap-0072}
+#{\mathcal{M} \rtimes_\alpha \mathbb{R}} on #{\mathcal{H} \otimes L^2(\mathbb{R})}
+with conjugate pair #{[q, p] = i} (#{p := -i\partial_q}). Then:}
+
+\ol{
+  \li{\strong{Boost-constraint invariance and Type II#{{}_\infty} trace.}
+  Every element of #{\mathcal{M} \rtimes_\alpha \mathbb{R}} commutes with
+  the total boost-plus-observer constraint #{H + q}. By Takesaki duality,
+  #{\mathcal{M} \rtimes_\alpha \mathbb{R}} is a Type II#{{}_\infty} factor
+  whose faithful normal semifinite trace acts on finite sums of generators
+  #{\hat{A} = e^{i p H} a e^{-i p H} g(q)} (#{g \in C_c^\infty(\mathbb{R})})
+  by
+  ##{
+  \operatorname{Tr}_\infty(\hat{A})
+  := \int_{-\infty}^{\infty} dq\, \beta_0 e^{-\beta_0 q}\, g(q)\,
+  \langle \Psi_0, a \Psi_0 \rangle,
+  }
+  satisfying #{\operatorname{Tr}_\infty(\hat{A}\hat{B}) = \operatorname{Tr}_\infty(\hat{B}\hat{A})}
+  identically via the KMS condition.}
+  \li{\strong{Energy-bounded compression and unique Type II#{{}_1} state.}
+  Compressing by the spectral projection #{\Pi := \theta(q)} (#{q \ge 0})
+  gives finite trace #{\operatorname{Tr}_\infty(\Pi) = 1}, reducing
+  #{\mathcal{M}_+ := \Pi (\mathcal{M} \rtimes_\alpha \mathbb{R}) \Pi} to a
+  Type II#{{}_1} factor with unique faithful normal tracial state
+  ##{
+  \tau(\hat{a}) := \langle \Psi_{\max}, \hat{a} \Psi_{\max} \rangle,
+  \qquad
+  \Psi_{\max} := \Psi_0 \otimes \sqrt{\beta_0}\, e^{-\beta_0 q / 2}\theta(q).
+  }
+  Every bounded density operator #{\rho \in \mathcal{M}_+} (#{\rho \ge 0},
+  #{\tau(\rho) = 1}, or more generally any normal density with
+  #{\tau(\rho |\ln\rho|) < \infty} and #{0\ln 0 := 0}) has finite
+  renormalized entropy #{S(\rho) := -\tau(\rho \ln \rho) \le 0}, uniquely
+  maximized at #{\rho_{\max} = 1} with #{S(1) = 0}.}
+}
+
+\proof{
+\p{\strong{Part 1.} Since #{[q, p] = i}, translation gives
+#{e^{-i p H} q e^{i p H} = q - H}, hence
+#{e^{-i p H} (H + q) e^{i p H} = q}. Because #{q} commutes with every
+#{a \in \mathcal{M}}, conjugating back shows that #{e^{i p H} a e^{-i p H}}
+commutes with #{H + q}, and #{e^{i t q}} commutes with #{H + q} trivially.}
+
+\p{Because #{\alpha_t = \sigma_{-t / \beta_0}} rescales the modular flow on
+a Type III#{{}_1} factor, Takesaki duality identifies
+#{\mathcal{M} \rtimes_\alpha \mathbb{R}} as a Type II#{{}_\infty} factor
+\citet{sec. 2.4 and app. A}{chandrasekaran2023algebra}. For two generators
+#{\hat{A} = e^{i p H} a e^{-i p H} g(q)} and
+#{\hat{B} = e^{i p H} b e^{-i p H} h(q)} with Fourier representation
+#{g(q) = \int \frac{ds}{2\pi} \tilde{g}(s) e^{i s q}}, the commutation
+relation #{e^{i s q} e^{i p H} b e^{-i p H} = e^{i p H} \alpha_{-s}(b) e^{-i p H} e^{i s q}}
+expands #{\hat{A}\hat{B}} directly into single generators:
+##{
+\hat{A}\hat{B}
+= \int_{-\infty}^{\infty} \frac{ds}{2\pi}\, \tilde{g}(s)\,
+e^{i p H} a \alpha_{-s}(b) e^{-i p H}\, e^{i s q} h(q).
+}
+Applying the single-generator formula for #{\operatorname{Tr}_\infty} and
+re-summing the Fourier integral via #{H\Psi_0 = 0} gives
+##{
+\operatorname{Tr}_\infty(\hat{A}\hat{B})
+= \int_{-\infty}^{\infty} dq\, \beta_0 e^{-\beta_0 q}\, h(q)\,
+\langle \Psi_0, a\, g(q - H)\, b\, \Psi_0 \rangle.
+}
+Applying the KMS identity
+##{
+\langle \Psi_0, a\, F(H)\, b\, \Psi_0 \rangle
+= \langle \Psi_0, b\, e^{-\beta_0 H} F(-H)\, a\, \Psi_0 \rangle
+}
+(where #{e^{-\beta_0 H} = \Delta_{\Psi_0}} reverses the spectral sign of
+#{H} between #{a} and #{b}) and shifting #{q' := q + H} cancels
+#{e^{\beta_0 H}} against #{e^{-\beta_0 H}} inside the integral, yielding
+##{
+\operatorname{Tr}_\infty(\hat{A}\hat{B})
+= \int_{-\infty}^{\infty} dq'\, \beta_0 e^{-\beta_0 q'}\, g(q')\,
+\langle \Psi_0, b\, h(q' - H)\, a\, \Psi_0 \rangle
+= \operatorname{Tr}_\infty(\hat{B}\hat{A}).
+}
+}
+
+\p{\strong{Part 2.} On the projection #{\Pi = \theta(q)},
+##{
+\operatorname{Tr}_\infty(\Pi)
+= \int_0^\infty \beta_0 e^{-\beta_0 q}\, dq = 1 < \infty,
+}
+so #{\mathcal{M}_+} is a Type II#{{}_1} factor with normalized trace
+##{
+\tau(\hat{a})
+= \operatorname{Tr}_\infty(\Pi \hat{a} \Pi)
+= \langle \Psi_{\max}, \hat{a} \Psi_{\max} \rangle.
+}
+Because #{x \mapsto x \ln x} is strictly convex for #{x \ge 0}
+(#{0\ln 0 := 0}) with #{x \ln x \ge x - 1} (equality iff #{x = 1}),
+functional calculus on any density operator #{\rho \ge 0} with
+#{\tau(\rho) = 1} and #{\tau(\rho |\ln\rho|) < \infty} yields
+##{
+S(\rho) = -\tau(\rho \ln \rho) \le -\tau(\rho - 1) = 0,
+}
+with equality iff #{\rho = 1}.}
+}
