@@ -1,0 +1,126 @@
+\import{fsip-macros}
+\meta{agent-authored}{true}
+\taxon{Discussion}
+\title{Conformal maps on the Euclidean plane via real Cl(2,0)}
+\tag{fsip}
+\tag{math}
+\tag{string-theory}
+\tag{geometric-algebra}
+\date{2026-12-23}
+
+\p{Wick-rotating the closed-string cylinder #{\tau \mapsto -\tau_E J} yields a
+Euclidean worldsheet with real orthonormal basis #{e_1, e_2} in
+#{\mathbb{R}^{2,0} \subset \Cl(2,0)} (#{e_1^2 = e_2^2 = +1},
+#{e_1 e_2 = -e_2 e_1}) \citet{sec. 4.0.1}{tong2009string}. Its real volume
+pseudoscalar #{I_2 := e_1 e_2} satisfies #{I_2^2 = -1} and spans the
+commutative even subalgebra #{\Cl^+(2,0) = \operatorname{span}_{\mathbb{R}}\{1, I_2\} \cong \Cl(0,1)}
+\citet{sec. 6.3}{doran2003geometric}. Every point #{x = x_1 e_1 + x_2 e_2} corresponds uniquely to the even element
+##{
+\begin{aligned}
+w &:= e_1 x = x_1 + x_2 I_2 \in \Cl^+(2,0), \\
+\bar{w} &:= x e_1 = x_1 - x_2 I_2, \qquad w\bar{w} = x^2 = |w|^2.
+\end{aligned}
+}
+In standard literature, #{I_2} corresponds to #{i} and #{w} corresponds to the
+complex coordinate #{z = x_1 + i x_2}.}
+
+\p{Mapping the Euclidean cylinder #{(\tau_E, \sigma \sim \sigma + 2\pi)} to the
+punctured plane #{\mathbb{R}^{2,0} \setminus \{0\}} via the exponential radial
+map #{w = e^{\tau_E + \sigma I_2} \in \Cl^+(2,0)} sends infinite past
+#{\tau_E \to -\infty} to the origin #{w = 0}, equal-time circles to concentric
+circles of radius #{e^{\tau_E}}, and time ordering to radial ordering
+\citet{sec. 4.5.1}{tong2009string}. On the real Fock space #{(\mathcal{H}, J)}
+of [conformal-gauge oscillators](fsip-000B), the even subalgebra #{\Cl^+(2,0)}
+acts by identifying #{I_2 \mapsto J} so that #{I_2} and #{J} share one module
+action without producing zero divisors.}
+
+\p{Analyticity on #{\mathbb{R}^{2,0}} requires no postulated complex plane:
+the real vector derivative #{\nabla := e_1\partial_1 + e_2\partial_2} acting on
+a #{\Cl^+(2,0)}-valued function #{f = u + v I_2} gives
+##{
+\nabla f = (\partial_1 u - \partial_2 v) e_1 + (\partial_2 u + \partial_1 v) e_2,
+}
+so #{\nabla f = 0} is literally the Cauchy–Riemann system
+\citet{sec. 6.3}{doran2003geometric}. In particular,
+##{
+e_1 \nabla = \partial_1 + I_2\partial_2 = 2\partial_{\bar{w}},
+\qquad
+\partial_w := \frac{1}{2}(\partial_1 - I_2\partial_2),
+}
+with #{\partial_w(w^n) = n w^{n-1}}. For a positively oriented closed loop with
+tangent vector element #{d\ell = e_1 dx_1 + e_2 dx_2}, the real geometric-algebra
+Cauchy integral theorem #{\oint_{\partial\Sigma} d\ell \, f(x) = 0} holds for
+every function annihilated by #{\nabla}. Multiplying on the left by #{e_1}
+yields the commuting even contour element
+##{
+dw := e_1 d\ell = dx_1 + I_2 dx_2 \in \Cl^+(2,0),
+\qquad
+\oint_{|w|=1} \frac{dw}{w} = 2\pi I_2,
+}
+which commutes cleanly inside nested contour deformations
+\citet{sec. 6.4}{doran2003geometric}.}
+
+\texfig{\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily,
+  outline/.style={draw=black,line width=0.65pt},
+  sep/.style={draw=black!55,line width=0.5pt,densely dashed},
+  vec/.style={-{Stealth[length=2.0mm]},line width=0.72pt},
+  arr/.style={-{Stealth[length=1.45mm]},line width=0.55pt},
+  lead/.style={draw=black!65,line width=0.45pt},
+  lab/.style={font=\sffamily\scriptsize,inner sep=1.5pt},
+  hdr/.style={font=\sffamily\footnotesize\bfseries,align=center}]
+\path (0,-0.10) (11.2,4.05);
+% Left panel: radial map cylinder -> punctured Cl(2,0) plane
+\node[hdr] at (2.45,3.82) {Radial map $w = e^{\tau_E + \sigma I_2} \in \mathrm{Cl}^+(2,0)$};
+% Small cylinder on far left
+\draw[outline] (0.78,1.02) ellipse (0.44 and 0.17);
+\draw[outline] (0.78,2.68) ellipse (0.44 and 0.17);
+\draw[outline] (0.34,1.02) -- (0.34,2.68);
+\draw[outline] (1.22,1.02) -- (1.22,2.68);
+\draw[vec] (0.14,1.38) -- (0.14,2.34);
+\node[lab,left] at (0.10,1.86) {$\tau_E$};
+\node[lab,below] at (0.78,0.78) {$\sigma$};
+% Clean short mapping arrow
+\draw[vec] (1.48,1.88) to[bend left=12] node[lab,above] {$w$} (2.28,1.88);
+% Punctured R^{2,0} plane with concentric circles
+\draw[vec] (2.56,1.86) -- (4.94,1.86);
+\draw[vec] (3.75,0.68) -- (3.75,3.12);
+\node[lab,right] at (4.94,1.86) {$e_1$};
+\node[lab,above] at (3.75,3.12) {$e_2$};
+\draw[outline] (3.75,1.86) circle (0.48);
+\draw[outline] (3.75,1.86) circle (0.92);
+\fill[black] (3.75,1.86) circle (0.04);
+\node[lab] at (4.22,2.36) {$I_2$};
+\node[lab] at (3.75,0.24) {$\mathbb{R}^{2,0}\setminus\{0\}$};
+% Divider
+\draw[sep] (5.52,0.12) -- (5.52,3.90);
+% Right panel: nested commuting contour deformation in Cl^+(2,0)
+\node[hdr] at (8.38,3.82) {Contour deformation ($\oint dw_y \oint_{C(y)} dw_x$)};
+% Outer dashed circle |w_x| > |w_y| (CCW arrow at top)
+\draw[outline,densely dashed] (8.35,1.94) circle (1.16);
+\draw[arr] (8.42,3.10) -- (8.26,3.10);
+% Solid circle |w_y| (CCW arrow at bottom)
+\draw[outline] (8.35,1.94) circle (0.78);
+\draw[arr] (8.28,1.16) -- (8.44,1.16);
+% Inner dashed circle |w_x| < |w_y| (CW arrow for -oint at top)
+\draw[outline,densely dashed] (8.35,1.94) circle (0.40);
+\draw[arr] (8.28,2.34) -- (8.44,2.34);
+% Point w_y and small CCW loop C(y) strictly inside annulus
+\fill[black] (9.13,1.94) circle (0.05);
+\draw[outline,line width=0.92pt] (9.13,1.94) circle (0.24);
+\draw[arr] (9.18,2.18) -- (9.06,2.18);
+% Non-overlapping labels cleanly outside outer dashed circle
+\node[lab,above left] at (7.28,2.92) {$|w_x| > |w_y|$};
+\node[lab,left] at (7.02,1.94) {$dw_y$};
+\draw[lead] (7.06,1.94) -- (7.55,1.94);
+\node[lab,below left] at (7.28,0.96) {$|w_x| < |w_y|$};
+\draw[arr,line width=0.45pt] (7.32,1.08) -- (8.02,1.68);
+\node[lab,above right] at (9.74,2.52) {$dw_x$};
+\draw[lead] (9.72,2.50) -- (9.29,2.12);
+\node[lab,right] at (9.80,1.94) {$C(y)$};
+\draw[lead] (9.77,1.94) -- (9.39,1.94);
+\node[lab] at (8.38,0.22) {$\oint_{|w_x|>|w_y|} - \oint_{|w_x|<|w_y|} = \oint dw_y \oint_{C(y)} dw_x$};
+\end{tikzpicture}}
+
+\p{How do we formalize analytic conformal fields, their short-distance singular
+products, and the conformal energy-momentum generator inside #{\Cl(2,0)} so
+that radial contour deformation recovers the full quantum Virasoro symmetry?}

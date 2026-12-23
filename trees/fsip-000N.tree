@@ -1,0 +1,79 @@
+\import{fsip-macros}
+\meta{agent-authored}{true}
+\taxon{Theorem}
+\title{The Virasoro algebra from the stress-tensor OPE}
+\tag{fsip}
+\tag{math}
+\tag{string-theory}
+\tag{geometric-algebra}
+\date{2026-12-23}
+
+\p{Let #{T(w)} be the monogenic \vocabk{stress-energy field}{fsip-000L} of a
+two-dimensional conformal field theory of central charge #{c \in \mathbb{R}} on
+#{\mathbb{R}^{2,0}\setminus\{0\} \subset \Cl(2,0)}, expanded in Laurent modes
+##{
+T(w) = \sum_{n \in \mathbb{Z}} L_n w^{-n-2},
+\qquad
+L_m := \frac{1}{2\pi I_2} \oint_{|w|=r} dw \, w^{m+1} T(w),
+}
+with commuting even contour element #{dw = e_1 d\ell \in \Cl^+(2,0)}. Then the
+modes #{L_m} satisfy the Virasoro Lie algebra #{\vir}:
+##{
+[L_m, L_n] = (m - n) L_{m+n} + \frac{c}{12}\, m(m^2 - 1)\,\delta_{m+n, 0}
+}
+for all #{m, n \in \mathbb{Z}} \citet{sec. 4.5.2}{tong2009string}
+\citet{sec. 1.4}{polchinski1994what}.}
+
+\proof{
+\p{Express the commutator #{[L_m, L_n] = L_m L_n - L_n L_m} as a difference of
+radially ordered nested contours in #{\Cl^+(2,0)}:}
+
+\p{##{
+\begin{aligned}
+[L_m, L_n] = \left(\frac{1}{2\pi I_2}\right)^2
+&\left( \oint_{|w_1| > |w_2|} - \oint_{|w_1| < |w_2|} \right)
+dw_1 \, dw_2 \\
+&\times w_1^{m+1} w_2^{n+1} \mathcal{R}\bigl(T(w_1) T(w_2)\bigr).
+\end{aligned}
+}
+Because #{dw_1, dw_2 \in \Cl^+(2,0)} commute with each other and with every
+#{\Cl^+(2,0)}-valued field, holding #{w_2} fixed and deforming the #{w_1}-contour
+across #{|w_1| = |w_2|} collapses the difference into a single positively
+oriented loop #{C(w_2)} around #{w_2} \citet{sec. 6.4}{doran2003geometric}:
+##{
+[L_m, L_n] = \frac{1}{2\pi I_2} \oint dw_2 \, w_2^{n+1}
+\left[ \frac{1}{2\pi I_2} \oint_{C(w_2)} dw_1 \, w_1^{m+1} T(w_1) T(w_2) \right].
+}}
+
+\p{Insert the singular [stress-energy OPE](fsip-000L) and expand #{w_1^{m+1}}
+about #{w_2} in powers of #{\epsilon := w_1 - w_2}:
+##{
+\begin{aligned}
+w_1^{m+1} &= w_2^{m+1} + (m+1) w_2^m \epsilon
++ \frac{(m+1)m}{2} w_2^{m-1}\epsilon^2 \\
+&\quad + \frac{(m+1)m(m-1)}{6} w_2^{m-2}\epsilon^3 + O(\epsilon^4).
+\end{aligned}
+}
+By the real geometric-algebra Cauchy integral formula
+#{\frac{1}{2\pi I_2}\oint_{C(w_2)} \epsilon^{-k} dw_1 = \delta_{k,1}}
+\citet{sec. 6.4}{doran2003geometric}, only the #{\epsilon^{-1}} residue
+survives in the inner integral, yielding
+##{
+\frac{c}{2}\frac{m(m^2 - 1)}{6} w_2^{m-2}
++ 2(m+1) w_2^m T(w_2)
++ w_2^{m+1} \partial_{w_2} T(w_2).
+}}
+
+\p{Multiply by #{w_2^{n+1}} and integrate around the origin. Integrating the
+third term by parts on the closed loop replaces
+#{w_2^{m+n+2}\partial_{w_2}T(w_2)} by #{-(m+n+2) w_2^{m+n+1} T(w_2)}, so the
+two #{T(w_2)} terms combine with coefficient
+#{2(m+1) - (m+n+2) = m - n}. Thus
+##{
+\begin{aligned}
+[L_m, L_n] &= \frac{1}{2\pi I_2}\oint dw_2
+\left[ \frac{c}{12} m(m^2 - 1) w_2^{m+n-1} + (m - n) w_2^{m+n+1} T(w_2) \right] \\
+&= \frac{c}{12}\, m(m^2 - 1)\,\delta_{m+n,0} + (m - n) L_{m+n}.
+\end{aligned}
+}}
+}
