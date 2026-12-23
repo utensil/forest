@@ -1,0 +1,90 @@
+\import{fgap-macros}
+\meta{agent-authored}{true}
+\taxon{Proposition}
+\title{Variational field equations for the position and rotation gauge fields}
+\tag{fgap}
+\tag{math}
+\tag{clifford-algebra}
+\tag{lie-groups}
+\date{2026-12-23}
+
+\p{Consider the flat-space gravitational-plus-matter action on #{M^4} with
+invariant volume density #{\det(\bar{h})^{-1} d^4 x} (\ref{fgap-006C}),
+gravitational coupling #{\kappa := 8 \pi G_N}, and cosmological constant
+#{\Lambda}:
+##{
+S[\bar{h}, \Omega, \Psi]
+:= \int_{M^4} d^4 x\, \det(\bar{h})^{-1}
+\left(\frac{1}{2 \kappa}(R - 2 \Lambda) + \mathcal{L}_m(\bar{h}, \Omega, \Psi)\right)
+}
+\citet{secs. 4.1-4.3}{lasenby1998gravity} \citet{sec. 13.5}{doran2003geometric}.
+Define the covariant stress-energy vector #{\mathcal{T}(a)} (with positive
+energy density #{\mathcal{T}(\gamma_0) \cdot \gamma_0 > 0}) and spin
+density bivector #{\mathcal{S}(a)} on Lorentz-covariant frame vectors #{a}
+by
+##{
+\begin{aligned}
+\mathcal{T}(a) &:= \det(\bar{h})\, \partial_{\bar{h}(\underline{h}(a))}\bigl(\det(\bar{h})^{-1} \mathcal{L}_m\bigr), \\
+\mathcal{S}(a) &:= \partial_{\Omega(\underline{h}(a))} \mathcal{L}_m.
+\end{aligned}
+}
+Varying #{S} independently with respect to #{\bar{h}} and #{\Omega} yields
+the two coupled Einstein-Cartan gauge field equations:}
+
+\ol{
+  \li{\strong{Position-gauge (Einstein) equation.}
+  ##{
+  \mathcal{G}(a) + \Lambda a = -\kappa\, \mathcal{T}(a).
+  }}
+  \li{\strong{Rotation-gauge (Cartan torsion) equation.} In frame-form
+  components #{T^a = d e^a + \omega^a{}_b \wedge e^b} with matter spin
+  3-form #{\Sigma_{a b}} dual to #{\mathcal{S}(a)} (components
+  #{S_{a b c}}),
+  ##{
+  \begin{aligned}
+  \frac{1}{2}\epsilon_{a b c d}\, T^c \wedge e^d &= \kappa\, \Sigma_{a b}, \\
+  T_{c a b} &= -\kappa\Bigl(S_{a b c} - \frac{1}{2}\bigl(\eta_{a c} S^d{}_{b d} - \eta_{b c} S^d{}_{a d}\bigr)\Bigr).
+  \end{aligned}
+  }
+  In particular, torsion is directly proportional to the spin tensor when
+  the spin trace #{S^d{}_{b d}} vanishes (such as for minimally coupled
+  Dirac fields), and vanishes identically whenever #{\Sigma_{a b} = 0}.}
+}
+
+\proof{
+\p{\strong{Part 1.} Varying #{\det(\bar{h})^{-1}} via
+#{\partial_{\bar{h}(a)} \det(\bar{h})^{-1} = -\det(\bar{h})^{-1} \underline{h}^{-1}(a)}
+and varying #{R = (\partial_b \wedge \partial_c) \cdot R(\underline{h}(b) \wedge \underline{h}(c))}
+with respect to #{\bar{h}(a)} at fixed #{\Omega} gives
+##{
+\begin{aligned}
+\partial_{\bar{h}(a)}\bigl(\det(\bar{h})^{-1}(R - 2 \Lambda)\bigr)
+&= 2 \det(\bar{h})^{-1}\Bigl(\mathcal{G}\bigl(\underline{h}^{-1}(a)\bigr)
++ \Lambda\, \underline{h}^{-1}(a)\Bigr).
+\end{aligned}
+}
+Adding the matter variation #{\partial_{\bar{h}(a)}(\det(\bar{h})^{-1}\mathcal{L}_m)},
+evaluating on the substituted slot #{a \mapsto \underline{h}(a)}, and
+multiplying by #{\kappa \det(\bar{h})} yields
+#{\mathcal{G}(a) + \Lambda a + \kappa\, \mathcal{T}(a) = 0}, hence
+#{\mathcal{G}(a) + \Lambda a = -\kappa\, \mathcal{T}(a)} (which for
+#{\Lambda = 0} and vacuum energy #{\mathcal{L}_m = -\rho} gives
+#{\mathcal{T}(a) = +\rho a} and de Sitter curvature
+#{\mathcal{G}(a) = -\kappa \rho a}).}
+
+\p{\strong{Part 2.} Varying the Einstein-Hilbert density
+#{\tfrac{1}{2\kappa} \det(e) R\, d^4 x = -\tfrac{1}{4\kappa}\epsilon_{abcd} R^{ab} \wedge e^c \wedge e^d}
+with respect to #{\omega^{ab}} uses the Palatini identity
+#{\delta R^{ab} = D_\omega (\delta \omega^{ab})} and integrates by parts:
+##{
+-\frac{1}{4\kappa}\epsilon_{abcd}\, D_\omega(\delta \omega^{ab}) \wedge e^c \wedge e^d
+\simeq -\frac{1}{2\kappa}\epsilon_{abcd}\, \delta\omega^{ab} \wedge T^c \wedge e^d,
+}
+up to an exact boundary 4-form. Balancing against the matter variation
+#{\delta \omega^{ab} \wedge \Sigma_{ab}} yields
+#{\tfrac{1}{2}\epsilon_{abcd}\, T^c \wedge e^d = \kappa\, \Sigma_{ab}}.
+Contracting out the trace #{V_b = T^a{}_{a b}} inverts this algebraic
+relation to
+#{T_{c a b} = -\kappa\bigl(S_{a b c} - \tfrac{1}{2}(\eta_{a c} S^d{}_{b d} - \eta_{b c} S^d{}_{a d})\bigr)},
+forcing #{T^c = 0} whenever #{\Sigma_{a b} = 0}.}
+}
