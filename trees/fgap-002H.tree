@@ -1,0 +1,107 @@
+\import{fgap-macros}
+\meta{agent-authored}{true}
+\taxon{Theorem}
+\title{Blade-square and Killing-signature bound for reversion-odd Clifford Lie algebras}
+\tag{fgap}
+\tag{math}
+\tag{clifford-algebra}
+\tag{lie-groups}
+\date{2026-12-23}
+
+\p{Let #{\mathrm{Cl}(p, q)} be a non-degenerate real Clifford algebra of
+dimension #{n = p + q \ge 2} with reversion involution #{x \mapsto \tilde{x}}
+\citet{sec. 4.1}{doran2003geometric}, and define the reversion-odd subspace
+##{
+\mathfrak{g}^-(p, q)
+:= \{x \in \mathrm{Cl}(p, q) : \tilde{x} = -x\}
+= \bigoplus_{k \equiv 2, 3 \pmod 4} \Lambda^k \mathbb{R}^{p, q}.
+}}
+
+\ol{
+  \li{#{\mathfrak{g}^-(p, q)} is a real Lie subalgebra of #{\mathrm{Cl}(p, q)}
+  under the commutator bracket #{[x, y] = xy - yx}.}
+  \li{Let #{L_z(w) := z w} denote left multiplication on #{\mathrm{Cl}(p, q)},
+  and let #{(n_+, n_-)} be the signature of the real associative trace form
+  #{(x, y) \mapsto \operatorname{Tr}(L_{xy})} on #{\mathfrak{g}^-(p, q)},
+  counting orthogonal basis blades with #{e_I^2 = +1} (#{n_+}) and
+  #{e_I^2 = -1} (#{n_-}). If #{q = 0}, then #{n_+ = 0}. If #{q \ge 1}, then
+  ##{
+  n_- - n_+ = -2^{(n - 1) / 2} \cos\left(\frac{\pi (p - q - 1)}{4}\right),
+  }
+  yielding the sharp imbalance bound
+  ##{
+  |n_- - n_+| \le 2^{\lfloor (n - 1) / 2 \rfloor}.
+  }}
+  \li{For all #{n \ge 4} with #{n \not\equiv 3 \pmod 4}, #{\mathfrak{g}^-(p, q)}
+  has trivial center and its Killing-form signature equals #{(n_+, n_-)}. For
+  #{n = 2} or #{n \equiv 3 \pmod 4}, the 1-dimensional pseudoscalar subspace
+  #{\Lambda^n \mathbb{R}^{p, q} \subset \mathfrak{g}^-(p, q)} is central and
+  contributes one zero Killing eigenvalue.}
+}
+
+\proof{
+\p{\strong{Step 1 (Lie closure).} Reversion is an anti-involution
+(#{\widetilde{xy} = \tilde{y}\tilde{x}}). For #{x, y \in \mathfrak{g}^-(p, q)},
+##{
+\widetilde{[x, y]}
+= \tilde{y}\tilde{x} - \tilde{x}\tilde{y}
+= (-y)(-x) - (-x)(-y)
+= -[x, y],
+}
+so #{[x, y] \in \mathfrak{g}^-(p, q)}. Since #{\tilde{e}_I = (-1)^{k(k-1)/2} e_I}
+on each #{k}-blade #{e_I}, the reversion-odd grades are #{k \equiv 2, 3 \pmod 4}.}
+
+\p{\strong{Step 2 (Blade-square signature).} Fix an orthogonal basis of
+#{\mathbb{R}^{p, q}} with #{p} positive-square and #{q} negative-square
+vectors. A basis blade #{e_I} of grade #{k \equiv 2, 3 \pmod 4} containing
+#{r} negative-square generators satisfies
+##{
+e_I^2 = (-1)^{k(k-1)/2} (-1)^r = (-1)^{r + 1}.
+}
+Distinct basis blades are orthogonal under the associative trace form, with
+#{e_I^2 = -1} for even #{r} and #{e_I^2 = +1} for odd #{r}. When #{q = 0},
+every blade has #{r = 0}, giving #{n_+ = 0}.}
+
+\p{For #{q \ge 1}, set #{P(x) := (1 + x)^p (1 - x)^q}, whose #{x^k}-coefficient
+is the exact grade-#{k} contribution to #{n_- - n_+}. Filtering grades
+#{k \equiv 2, 3 \pmod 4} by fourth roots of unity #{\zeta \in \{1, -1, i, -i\}}
+uses weights #{\zeta^{-2} + \zeta^{-3}}: #{+2} at #{1}, #{0} at #{-1},
+#{-1 + i} at #{i}, and #{-1 - i} at #{-i}. Since #{P(1) = 0} for #{q \ge 1}
+and the #{-1} weight vanishes identically even when #{p = 0},
+##{
+\begin{aligned}
+n_- - n_+
+&= \frac{1}{4}\Bigl((-1 + i) P(i) + (-1 - i) P(-i)\Bigr) \\
+&= -\frac{1}{2}\operatorname{Re}\Bigl((1 - i)(1 + i)^p (1 - i)^q\Bigr) \\
+&= -2^{(n - 1) / 2} \cos\left(\frac{\pi (p - q - 1)}{4}\right).
+\end{aligned}
+}}
+
+\p{If #{n = 2m} is even, #{p - q - 1} is odd, so
+#{|\cos(\pi(p - q - 1)/4)| = 2^{-1/2}} and
+#{|n_- - n_+| = 2^{m - 1} = 2^{\lfloor (n - 1) / 2 \rfloor}}. If #{n = 2m + 1}
+is odd, #{2^{(n - 1) / 2} = 2^m = 2^{\lfloor (n - 1) / 2 \rfloor}} and
+#{|\cos(\cdot)| \le 1}, giving the sharp bound.}
+
+\p{\strong{Step 3 (Killing-form signature).} For basis blades
+#{e_I, e_J \in \mathfrak{g}^-(p, q)}, either #{[e_I, e_J] = 0} or
+#{[e_I, e_J] = 2 e_I e_J} with #{\operatorname{ad}_{e_I}^2(e_J) = 4 e_I^2 e_J}.
+For #{I \neq K}, #{\operatorname{ad}_{e_I}\operatorname{ad}_{e_K}(e_J)} is
+a scalar multiple of #{e_I e_K e_J} and never proportional to #{e_J}. Hence
+the basis blades diagonalize the Killing form #{\kappa} with
+##{
+\kappa(e_I, e_I) = 4 c_I \, e_I^2,
+}
+where #{c_I \ge 0} counts the basis blades in #{\mathfrak{g}^-(p, q)}
+anticommuting with #{e_I}.}
+
+\p{Every blade of grade #{1 \le k \le n - 1} anticommutes with a bivector
+#{e_a e_b \in \Lambda^2 \subset \mathfrak{g}^-(p, q)} choosing #{a \in I}
+and #{b \notin I}, so #{c_I > 0}. The pseudoscalar #{e_{1 \cdots n}} lies in
+#{\mathfrak{g}^-(p, q)} only for #{n \equiv 2, 3 \pmod 4}. When
+#{n \equiv 3 \pmod 4} or #{n = 2} (#{\Lambda^3 = 0}), #{e_{1 \cdots n}} is
+central (#{c_I = 0}) and gives one zero Killing eigenvalue. When
+#{n \equiv 2 \pmod 4} with #{n \ge 6}, #{\Lambda^3 \subset \mathfrak{g}^-(p, q)}
+is non-empty and anticommutes with #{e_{1 \cdots n}}, so #{c_I > 0} on every
+basis blade and the Killing signature equals #{(n_+, n_-)}.}
+}
