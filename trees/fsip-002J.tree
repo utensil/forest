@@ -1,0 +1,97 @@
+\import{fsip-macros}
+\meta{agent-authored}{true}
+\taxon{Example}
+\title{Witten's 5-dimensional Bubble of Nothing}
+\tag{fsip}
+\tag{math}
+\tag{string-theory}
+\tag{geometric-algebra}
+\date{2026-12-24}
+
+\p{Specialize \ref{fsip-002I} to #{d = 4}, yielding Witten's 5-dimensional
+Bubble of Nothing decaying the Kaluza–Klein vacuum #{\mathbb{R}^{3, 1} \times S^1}
+of circle radius #{R} \citet{sec. 2.1}{garciaetxebarria2020nothing}.}
+
+\p{At #{d = 4}, #{f(r) = 1 - R_0^2 / r^2} and #{f'(R_0) = 2 / R_0}. The cigar
+regularity condition #{\Delta y = 4\pi R_0 / (4 - 2) = 2\pi R_0} locks the
+initial bubble radius directly to the asymptotic circle radius: #{R_0 = R}. The
+resulting smooth 5-dimensional metric is
+##{
+g = -r^2\, d\tau^2 + \frac{dr^2}{1 - R^2 / r^2}
++ r^2\cosh^2\tau\, g_{S^2} + \left(1 - \frac{R^2}{r^2}\right) dy^2.
+}
+At #{\tau = 0}, a spherical hole of radius #{R} appears in 3-dimensional space
+(where the #{S^1} fiber pinches smoothly to zero) and its hyperbolic boundary
+#{x_b(t) = \sqrt{R^2 + t^2}} expands in the asymptotic flat coordinates with
+constant proper acceleration #{a = 1 / R}, asymptotically approaching the speed
+of light.}
+
+\texfig{\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily,
+  axis/.style={-{Stealth[length=1.8mm]},line width=0.65pt},
+  solidc/.style={draw=black,line width=1.05pt},
+  dashc/.style={draw=black,line width=0.85pt,densely dashed},
+  dotc/.style={draw=black!75,line width=0.85pt,dotted},
+  sep/.style={draw=black!55,line width=0.5pt,densely dashed},
+  ringf/.style={draw=black,line width=0.8pt},
+  ringb/.style={draw=black!55,line width=0.65pt,densely dashed},
+  lab/.style={font=\sffamily\scriptsize,inner sep=1.5pt},
+  hdr/.style={font=\sffamily\footnotesize\bfseries,align=center}]
+\path (0,-0.08) (11.2,4.96);
+% Left panel: Effective radial potential V_e(r)
+\node[hdr] at (2.75,4.72) {Effective radial potential $V_e(r)$};
+\draw[axis] (0.78,2.24) -- (5.05,2.24);
+\draw[axis] (0.78,0.62) -- (0.78,4.02);
+\node[lab,right] at (5.08,2.24) {$r$};
+\node[lab,above] at (0.78,4.06) {$V_e$};
+% d=3 stable potential well
+\draw[solidc] plot[smooth,tension=0.7] coordinates {(1.16,3.86) (1.42,2.78) (1.72,2.04) (2.35,1.22) (3.25,1.52) (4.25,1.88) (4.92,2.04)};
+\fill[black] (2.35,1.22) circle (0.055);
+\draw[sep] (2.35,1.22) -- (2.35,2.24);
+\node[lab,above] at (2.35,2.30) {$r_0$};
+\node[lab] at (3.85,1.18) {$d = 3$ (stable)};
+% d=4 monotonic collapse (|L|^2 < 2 m kappa)
+\draw[dashc] plot[smooth,tension=0.7] coordinates {(1.12,0.74) (1.45,1.38) (2.05,1.84) (3.10,2.08) (4.92,2.18)};
+\node[lab,right] at (1.58,0.78) {$d = 4$ (collapse)};
+% d=5 unstable barrier
+\draw[dotc] plot[smooth,tension=0.7] coordinates {(1.28,0.72) (1.58,2.24) (2.15,3.26) (2.95,2.98) (4.05,2.56) (4.92,2.38)};
+\node[lab,above] at (3.65,3.44) {$d = 5$ (unstable)};
+\node[lab] at (2.75,0.16) {$V_e''(r_0) = (4 - d)|L|^2 / (m r_0^4)$};
+% Divider
+\draw[sep] (5.58,0.24) -- (5.58,4.76);
+% Right panel: Smooth cigar geometry of Bubble of Nothing
+\node[hdr] at (8.45,4.72) {Bubble of Nothing smooth cigar};
+% Shaded cigar interior
+\fill[black!5]
+  plot[smooth,tension=0.75] coordinates {(6.58,2.28) (6.95,2.92) (7.85,3.24) (9.20,3.34) (10.55,3.36)}
+  -- (10.55,1.20)
+  -- plot[smooth,tension=0.75] coordinates {(10.55,1.20) (9.20,1.22) (7.85,1.32) (6.95,1.64) (6.58,2.28)}
+  -- cycle;
+% Cigar boundary curves
+\draw[solidc] plot[smooth,tension=0.75] coordinates {(6.58,2.28) (6.95,2.92) (7.85,3.24) (9.20,3.34) (10.55,3.36)};
+\draw[solidc] plot[smooth,tension=0.75] coordinates {(6.58,2.28) (6.95,1.64) (7.85,1.32) (9.20,1.22) (10.55,1.20)};
+% S^1 fiber ellipses along the cigar (front solid, back dashed)
+\draw[ringf] (7.45,3.12) arc[start angle=90,end angle=270,x radius=0.18,y radius=0.84];
+\draw[ringb] (7.45,1.44) arc[start angle=-90,end angle=90,x radius=0.18,y radius=0.84];
+\draw[ringf] (8.95,3.33) arc[start angle=90,end angle=270,x radius=0.21,y radius=1.05];
+\draw[ringb] (8.95,1.23) arc[start angle=-90,end angle=90,x radius=0.21,y radius=1.05];
+\draw[ringf] (10.55,3.36) arc[start angle=90,end angle=270,x radius=0.22,y radius=1.08];
+\draw[ringf] (10.55,1.20) arc[start angle=-90,end angle=90,x radius=0.22,y radius=1.08];
+% Nose point r = R_0
+\fill[black] (6.58,2.28) circle (0.06);
+\draw[sep] (6.58,0.94) -- (6.58,2.28);
+\node[lab] at (6.58,0.74) {$r = R_0$};
+\node[lab,left] at (6.46,2.28) {cap};
+% Labels outside cigar
+\node[lab,above] at (10.45,3.44) {$S^1(R)$};
+\draw[axis,line width=0.8pt] (7.10,3.92) -- (9.65,3.92);
+\node[lab,above] at (8.38,3.96) {wall expansion: $v(\tau) = \tanh\tau \to 1$};
+\draw[axis,line width=0.6pt] (7.22,0.74) -- (7.86,0.74);
+\node[lab,right] at (7.92,0.74) {$r \to \infty$ (asymptotic $M^d \times S^1$)};
+\node[lab] at (8.45,0.16) {Regularity: $\Delta y = 4\pi R_0 / (d - 2)$};
+\end{tikzpicture}}
+
+\p{From the 4-dimensional perspective, the interior #{x^2 - t^2 < R^2} is
+not filled with matter or a singularity—it is absent from the manifold
+altogether, illustrating how a compactified extra dimension can terminate
+smoothly via higher-dimensional cobordism
+\citet{sec. 2.1}{garciaetxebarria2020nothing}.}

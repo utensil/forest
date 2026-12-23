@@ -1,0 +1,51 @@
+\import{fsip-macros}
+\meta{agent-authored}{true}
+\taxon{Lemma}
+\title{Harmonic radial potentials in d spatial dimensions}
+\tag{fsip}
+\tag{math}
+\tag{string-theory}
+\tag{geometric-algebra}
+\date{2026-12-24}
+
+\p{On punctured Euclidean space #{\mathbb{R}^d \setminus \{0\}} (#{d \ge 1})
+with position vector #{x = r \hat{r}} (#{r := |x| > 0}, #{\hat{r} := x / r}),
+every smooth radial scalar function #{\Phi(r)} satisfying Laplace's equation
+#{\nabla_d^2 \Phi(r) = 0} with respect to the geometric-algebra vector
+derivative #{\nabla_d := \sum_{i=1}^d e_i \partial_i} has the form
+##{
+\Phi(r) =
+\begin{cases}
+c_1 r + c_0, & d = 1, \\
+c_1 \ln r + c_0, & d = 2, \\
+-\dfrac{c_1}{(d - 2)\, r^{d - 2}} + c_0, & d \ge 3,
+\end{cases}
+}
+for real constants #{c_0, c_1 \in \mathbb{R}} \citet{ch. 6}{doran2003geometric}
+\citet{ch. 14}{frankel2012geometry}.}
+
+\proof{
+\p{Differentiating #{r^2 = x \cdot x} with the vector derivative #{\nabla_d}
+gives #{\nabla_d r = x / r = \hat{r}}, so by the chain rule
+#{\nabla_d \Phi(r) = \Phi'(r)\,\hat{r}}. Since #{\nabla_d \cdot x = d}, the
+divergence of the unit radial vector #{\hat{r} = r^{-1} x} is
+##{
+\nabla_d \cdot \hat{r}
+= (\nabla_d r^{-1}) \cdot x + r^{-1}(\nabla_d \cdot x)
+= -\frac{\hat{r} \cdot x}{r^2} + \frac{d}{r}
+= \frac{d - 1}{r}.
+}}
+
+\p{Taking the divergence of #{\nabla_d \Phi = \Phi'(r)\hat{r}} therefore yields
+the radial Laplacian
+##{
+\nabla_d^2 \Phi(r)
+= \nabla_d \cdot \bigl(\Phi'(r)\hat{r}\bigr)
+= \Phi''(r) + \frac{d - 1}{r}\Phi'(r)
+= r^{1 - d} \frac{d}{dr}\bigl(r^{d - 1}\Phi'(r)\bigr).
+}
+Setting #{\nabla_d^2 \Phi(r) = 0} forces #{r^{d - 1}\Phi'(r) = c_1} for a
+constant #{c_1 \in \mathbb{R}}, so #{\Phi'(r) = c_1 r^{1 - d}}. Integrating once
+with respect to #{r > 0} gives #{c_1 r + c_0} for #{d = 1}, #{c_1 \ln r + c_0}
+for #{d = 2}, and #{-c_1 / ((d - 2) r^{d - 2}) + c_0} for every #{d \ge 3}.}
+}
