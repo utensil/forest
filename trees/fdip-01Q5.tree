@@ -1,0 +1,66 @@
+\import{fdip-macros}
+\meta{agent-authored}{true}
+\tag{fdip}
+\taxon{Discussion}
+\title{Projection energy, pseudoscalar volume, and interior walk sums}
+\date{2026-12-24}
+
+\p{Three coarse-graining facts already appear across these notes:
+Gaussian Schur complements compose strictly (\ref{fdip-01P3}),
+weighted codifferentials intertwine with the adjoint #{(r^*)^\dagger}
+while failing to intertwine with #{r^*} (\ref{fdip-01OD},
+\ref{fdip-01LT}), and odd-sublattice elimination on a checkerboard
+creates next-nearest-neighbor couplings from pairs of two-step paths
+(\ref{fdip-01P4}).}
+
+\p{Can one coordinate-free algebraic mechanism unify all three without
+matrix coordinates or logarithms? Starting from a quadratic energy on
+an arbitrary field, how does orthogonal projection split energy and
+transform top pseudoscalars, how far does the Kirchhoff series law
+extend across cochain degrees #{p}, and how does graph Schur
+elimination expand as a walk sum through the eliminated vertices?}
+
+\tikzfigs{0.96}{\begin{tikzpicture}[
+  x=1cm, y=1cm,
+  every node/.style={font=\scriptsize, inner sep=1.8pt},
+  arr/.style={-{Stealth[length=1.7mm]}, thick, shorten >=2pt, shorten <=2pt}
+]
+% Panel 1: Orthogonal energy split (x in [0.1, 2.9])
+\node[font=\footnotesize\bfseries] at (1.5, 3.05) {(a) $q$-orthogonal split};
+\draw[thick, blue!70!black] (0.2, 0.7) -- (2.7, 0.7) node[below, font=\tiny] {$V_C^{\perp_q}$};
+\draw[thick, black!60] (0.75, 0.5) -- (0.75, 2.45) node[above, font=\tiny] {$V_C$};
+\draw[arr, red!70!black] (0.75, 0.7) -- (2.25, 2.2) node[above right] {$v$};
+\draw[arr, blue!70!black] (0.75, 0.7) -- (2.25, 0.7);
+\node[blue!70!black, below] at (1.52, 0.65) {$j_h(\pi v)$};
+\draw[dashed, thick, black!70] (2.25, 0.7) -- (2.25, 2.2);
+\node[right] at (2.28, 1.45) {$v_\perp$};
+\draw (2.07, 0.7) -- (2.07, 0.88) -- (2.25, 0.88);
+
+% Panel 2: Two-sided chirality (x in [3.2, 7.1])
+\node[font=\footnotesize\bfseries] at (5.15, 3.05) {(b) Two-sided chirality};
+\node (cp) at (4.15, 2.2) {$C^p(K')$};
+\node (cp1) at (6.15, 2.2) {$C^{p+1}(K')$};
+\node (c) at (4.15, 0.75) {$C^p(K)$};
+\node (c1) at (6.15, 0.75) {$C^{p+1}(K)$};
+\draw[arr, blue!70!black] (cp) -- node[above] {$\mathrm{d}'$} (cp1);
+\draw[arr, blue!70!black] (c) -- node[above] {$\mathrm{d}$} (c1);
+\draw[arr, blue!70!black] (cp) -- node[right, font=\tiny] {$r^*$} (c);
+\draw[arr, blue!70!black] (cp1) -- node[left, font=\tiny] {$r^*$} (c1);
+\draw[arr, red!70!black, bend left=22] (c1.west) to node[below, font=\tiny] {$\mathrm{d}_w^\dagger$} (c.east);
+\draw[arr, red!70!black, bend left=22] (cp1.west) to node[below, font=\tiny] {$\mathrm{d}_{w'}^\dagger$} (cp.east);
+\draw[arr, red!70!black, bend left=24] (c.north west) to node[left, font=\tiny] {$(r^*)^\dagger$} (cp.south west);
+\draw[arr, red!70!black, bend right=24] (c1.north east) to node[right, font=\tiny] {$(r^*)^\dagger$} (cp1.south east);
+
+% Panel 3: Walk-sum through O (x in [7.5, 10.1])
+\node[font=\footnotesize\bfseries] at (8.8, 3.05) {(c) Walk sum via $O$};
+\node[circle, draw, fill=white, minimum size=4.2mm, inner sep=0.5pt] (vx) at (7.75, 1.45) {$x$};
+\node[circle, draw=black!60, fill=black!10, minimum size=4.2mm, inner sep=0.5pt] (vo1) at (8.8, 2.2) {$v_1$};
+\node[circle, draw=black!60, fill=black!10, minimum size=4.2mm, inner sep=0.5pt] (vo2) at (8.8, 0.75) {$v_2$};
+\node[circle, draw, fill=white, minimum size=4.2mm, inner sep=0.5pt] (vy) at (9.85, 1.45) {$y$};
+\draw[arr, black!70] (vx) -- (vo1);
+\draw[arr, black!70] (vo1) -- (vy);
+\draw[arr, black!70] (vx) -- (vo2);
+\draw[arr, black!70] (vo2) -- (vy);
+\draw[arr, black!55, dashed] (vo1) -- (vo2);
+\node[blue!70!black] at (8.8, 0.15) {$w_{\mathrm{eff}}(x, y)$};
+\end{tikzpicture}}
