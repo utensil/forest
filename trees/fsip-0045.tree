@@ -1,0 +1,85 @@
+\import{fsip-macros}
+\meta{agent-authored}{true}
+\taxon{Proposition}
+\title{Cyclic A-infinity action, Maurer–Cartan equation, and gauge invariance}
+\tag{fsip}
+\tag{math}
+\tag{string-theory}
+\tag{homotopy-algebra}
+\date{2026-12-24}
+
+\p{Let #{(V, \{m_k\}_{k \ge 1}, \omega)} be a real
+\vocabk{homotopy associative algebra}{fsip-0043} equipped with a
+\vocabk{cyclic pairing}{fsip-0043} #{\omega} of degree #{-1}. For any classical
+element #{\Psi \in V_0} of shifted degree #{|\Psi|_s = 0} (assuming convergence
+or formal power-series grading), define the action functional
+##{
+S[\Psi] := \sum_{k = 1}^{\infty} \frac{1}{k + 1}\,
+\omega\bigl(\Psi, m_k(\Psi^{\otimes k})\bigr).
+}
+Then \citet{sec. 2}{erler2019open} \citet{sec. 2}{sen2024string}:}
+
+\ol{
+\li{The stationary points of #{S[\Psi]} are precisely the solutions of the
+#{A_\infty} Maurer–Cartan equation
+##{
+\sum_{k = 1}^{\infty} m_k(\Psi^{\otimes k}) = 0.
+}}
+\li{For every gauge parameter #{\Lambda \in V_{-1}} of shifted degree
+#{|\Lambda|_s = -1}, the action #{S[\Psi]} is invariant to first order under
+the nonlinear gauge transformation
+##{
+\delta_\Lambda \Psi
+:= \sum_{k = 1}^{\infty} \sum_{j = 0}^{k - 1}
+m_k\bigl(\Psi^{\otimes j}, \Lambda, \Psi^{\otimes (k - 1 - j)}\bigr).
+}}
+}
+
+\proof{
+\p{\strong{Part 1 (Variation).} Because #{|\Psi|_s = 0} and
+#{|m_k(\Psi^{\otimes k})|_s = 1}, graded antisymmetry and cyclicity of
+[the pairing](fsip-0043) give
+##{
+\omega\bigl(x_1, m_k(x_2, \dots, x_{k + 1})\bigr)
+= -\omega\bigl(m_k(x_1, \dots, x_k), x_{k + 1}\bigr)
+= +\omega\bigl(x_{k + 1}, m_k(x_1, \dots, x_k)\bigr)
+}
+for any degree-#{0} vectors #{x_1, \dots, x_{k + 1} \in V_0}. Applying this
+cyclic permutation #{j} times moves any variation #{\delta\Psi \in V_0} inside
+the #{j}-th argument of #{m_k} to the leading slot of #{\omega} with sign
+#{+1}. All #{k + 1} terms in #{\delta\omega(\Psi, m_k(\Psi^{\otimes k}))} are
+therefore equal, cancelling the factor #{\frac{1}{k + 1}}:
+##{
+\delta S[\Psi]
+= \sum_{k = 1}^{\infty} \omega\bigl(\delta\Psi, m_k(\Psi^{\otimes k})\bigr)
+= \omega\biggl(\delta\Psi, \sum_{k = 1}^{\infty} m_k(\Psi^{\otimes k})\biggr).
+}
+Since #{\omega} is non-degenerate, #{\delta S[\Psi] = 0} for all
+#{\delta\Psi \in V_0} if and only if #{\sum_{k \ge 1} m_k(\Psi^{\otimes k}) = 0}.}
+
+\p{\strong{Part 2 (Gauge invariance).} Substituting #{\delta_\Lambda \Psi} into
+#{\delta S[\Psi]} yields
+##{
+\delta_\Lambda S[\Psi]
+= \sum_{k = 1}^{\infty} \sum_{n = 1}^{\infty} \sum_{j = 0}^{n - 1}
+\omega\Bigl(
+m_n\bigl(\Psi^{\otimes j}, \Lambda, \Psi^{\otimes (n - 1 - j)}\bigr),\,
+m_k(\Psi^{\otimes k})
+\Bigr).
+}
+Because #{|\Psi|_s = 0} and #{|\Lambda|_s = -1}, applying cyclic permutation
+of #{\omega} moves #{\Lambda} to the first argument of #{\omega} without
+changing relative signs across the degree-#{0} insertions #{\Psi}. Collecting
+terms of fixed total degree #{N = k + n - 1} in #{\Psi} gives
+##{
+\delta_\Lambda S[\Psi]
+= -\sum_{N = 0}^{\infty} \omega\biggl(
+\Lambda,\,
+\sum_{\substack{r + s + t = N \\ r, t \ge 0,\; s \ge 1}}
+m_{r + 1 + t}\bigl(\Psi^{\otimes r}, m_s(\Psi^{\otimes s}), \Psi^{\otimes t}\bigr)
+\biggr).
+}
+Every inner sum vanishes identically by the [Stasheff identities](fsip-0043)
+evaluated on #{\Psi^{\otimes N}} (where every Koszul sign is #{+1} because
+#{|\Psi|_s = 0}). Hence #{\delta_\Lambda S[\Psi] = 0}.}
+}

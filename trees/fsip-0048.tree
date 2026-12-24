@@ -1,0 +1,101 @@
+\import{fsip-macros}
+\meta{agent-authored}{true}
+\taxon{Example}
+\title{Level-zero tachyon potential from cubic open string field theory}
+\tag{fsip}
+\tag{math}
+\tag{string-theory}
+\tag{homotopy-algebra}
+\date{2026-12-24}
+
+\p{Truncate the [open string field](fsip-0047) on a space-filling bosonic
+#{D25}-brane to its lowest-mass mode at level #{0}:
+##{
+\Psi = t\, c_1 |0\rangle \qquad (t \in \mathbb{R}),
+}
+where #{c_1 |0\rangle} has ghost number #{1} and satisfies
+#{Q_B (c_1 |0\rangle) = -c_0 c_1 |0\rangle} from the #{L_0 = -1} tachyon
+eigenvalue of the [BRST charge](fsip-000T) \citet{sec. 1.2}{erler2019open}.}
+
+\p{Using the standard BPZ normalization #{\langle 0 | c_{-1} c_0 c_1 | 0 \rangle = 1},
+the kinetic term gives #{\int \Psi \ast Q_B \Psi = -t^2}. Evaluating the
+three-string conformal gluing map of the [midpoint star product](fsip-0047) on
+three tachyon insertions yields the universal conformal factor
+##{
+K_0 := \frac{3\sqrt{3}}{4}, \qquad
+\int \Psi \ast \Psi \ast \Psi = K_0^3\, t^3.
+}}
+
+\p{Setting #{g_o = 1} (in units of #{\regge = 1}), the static level-0 potential
+#{V(t) = -S[t\, c_1 |0\rangle]} is
+##{
+V(t) = -\frac{1}{2}\, t^2 + \frac{1}{3}\, K_0^3\, t^3.
+}}
+
+\p{Its nontrivial stationary point occurs at #{V'(t_*) = -t_* + K_0^3 t_*^2 = 0},
+giving
+##{
+t_* = K_0^{-3} = \frac{64\sqrt{3}}{243}, \qquad
+V(t_*) = -\frac{1}{6}\, K_0^{-6} = -\frac{2048}{59049}.
+}
+Comparing against the exact brane tension #{T = \frac{1}{2\pi^2}} predicted by
+Sen's first conjecture (\ref{fsip-0021}) gives
+##{
+\frac{V(t_*)}{-T} = \frac{4096\pi^2}{59049} \approx 0.6846,
+}
+recovering 68.5 percent of the exact vacuum energy already at level #{0}
+\citet{sec. 1.2}{erler2019open}.}
+
+\texfig{\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily,
+  edge/.style={draw=black,line width=0.88pt},
+  dashc/.style={draw=black!55,line width=0.55pt,densely dashed},
+  str/.style={draw=black,line width=0.95pt},
+  arr/.style={-{Stealth[length=1.5mm]},line width=0.72pt},
+  lab/.style={font=\sffamily\scriptsize,inner sep=1.4pt},
+  hdr/.style={font=\sffamily\footnotesize\bfseries,align=center}]
+\path (0,-0.10) (11.2,4.85);
+% Left panel: Stasheff associahedron pentagon (K4)
+\node[hdr] at (2.75,4.62) {Stasheff pentagon ($n = 4$ inputs)};
+\coordinate (V1) at (2.75,3.70);
+\coordinate (V2) at (4.15,2.65);
+\coordinate (V3) at (3.62,0.95);
+\coordinate (V4) at (1.88,0.95);
+\coordinate (V5) at (1.35,2.65);
+\fill[black!7] (V1) -- (V2) -- (V3) -- (V4) -- (V5) -- cycle;
+\draw[edge] (V1) -- (V2) -- (V3) -- (V4) -- (V5) -- cycle;
+\fill[black] (V1) circle (0.065);
+\fill[black] (V2) circle (0.065);
+\fill[black] (V3) circle (0.065);
+\fill[black] (V4) circle (0.065);
+\fill[black] (V5) circle (0.065);
+\node[lab,above=3pt] at (V1) {$((ab)c)d$};
+\node[lab,right=4pt] at (V2) {$(a(bc))d$};
+\node[lab,below=4pt] at (V3) {$a((bc)d)$};
+\node[lab,below=4pt] at (V4) {$a(b(cd))$};
+\node[lab,left=4pt] at (V5) {$(ab)(cd)$};
+\node[lab,align=center] at (2.75,2.22) {ternary homotopy\\$m_3$ fills face};
+\node[lab] at (2.75,0.18) {edges: $m_2$ reassociations};
+% Vertical divider
+\draw[dashc] (5.58,0.30) -- (5.58,4.40);
+% Right panel: Midpoint gluing of 3 open strings
+\node[hdr] at (8.45,4.62) {Midpoint gluing: $\int \Psi \ast \Psi \ast \Psi$};
+\coordinate (M) at (8.45,2.30);
+% Three glued half-string rays at 90, 210, 330 degrees
+\coordinate (A) at (8.45,3.85);
+\coordinate (B) at (7.10,1.52);
+\coordinate (C) at (9.80,1.52);
+% Draw double-line glued half-string strips with small offsets
+\draw[str] (8.36,2.35) -- (8.36,3.85);
+\draw[str] (8.54,2.35) -- (8.54,3.85);
+\draw[str] (8.36,2.24) -- (7.06,1.49);
+\draw[str] (8.45,2.14) -- (7.15,1.39);
+\draw[str] (8.54,2.24) -- (9.84,1.49);
+\draw[str] (8.45,2.14) -- (9.75,1.39);
+\fill[black] (M) circle (0.075);
+% Labels in unobstructed sectors between the three rays
+\node[lab,align=center] at (7.05,3.25) {string $\Psi_1$\\(left/right halves)};
+\node[lab,align=center] at (9.85,3.25) {string $\Psi_2$\\(glued at $M$)};
+\node[lab,align=center] at (8.45,0.92) {string $\Psi_3$};
+\node[lab,above right=1pt] at (8.56,2.36) {$M$};
+\node[lab] at (8.45,0.18) {right half of $\Psi_i$ glued to left half of $\Psi_{i+1}$};
+\end{tikzpicture}}
