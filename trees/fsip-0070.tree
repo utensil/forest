@@ -1,0 +1,118 @@
+\import{fsip-macros}
+\meta{agent-authored}{true}
+\taxon{Example}
+\title{Schwarzschild negative heat capacity versus anti-de Sitter thermal transition}
+\tag{fsip}
+\tag{math}
+\tag{string-theory}
+\tag{geometric-algebra}
+\date{2026-12-24}
+
+\p{Evaluate \ref{fsip-006Z} in four-dimensional flat space and in global
+five-dimensional anti-de Sitter space:}
+
+\ol{
+\li{\strong{Four-dimensional Schwarzschild black hole (#{D = 4}):} With
+#{\Omega_2 = 4\pi}, the horizon radius is #{r_h = 2 G_4 M}, the Hawking
+temperature is #{T_H = (8\pi G_4 M)^{-1}}, and the Bekenstein–Hawking entropy
+is #{S = \pi r_h^2 / G_4 = 4\pi G_4 M^2}. The heat capacity evaluates to
+##{
+C_V = \frac{dM}{dT_H} = -\frac{M}{T_H} = -8\pi G_4 M^2 < 0,
+}
+so a Schwarzschild black hole in asymptotically flat space cannot equilibrate
+with an infinite thermal bath \citet{sec. 7}{carroll1997notes}
+\citet{sec. 11.1}{ramallo2013introduction}.}
+\li{\strong{Global #{\mathrm{AdS}_5} black hole (#{d = 4}):} Setting #{d = 4}
+in \ref{fsip-006Z} gives #{T_H(r_h) = \frac{2 r_h^2 + L^2}{2\pi L^2 r_h}},
+which attains its minimum #{T_0 = \sqrt{2} / (\pi L)} at
+#{r_0 = L / \sqrt{2}}. For every temperature #{T > T_0}, two spherical black
+holes exist: a small unstable branch (#{0 < r_h < L / \sqrt{2}}, #{C_V < 0})
+and a large locally stable branch (#{r_h > L / \sqrt{2}}, #{C_V > 0}).
+Evaluating the Helmholtz free energy relative to thermal #{\mathrm{AdS}_{d + 1}}
+in general dimension #{d \ge 3} (with #{\Omega_3 = 2\pi^2} at #{d = 4}),
+##{
+F = M - T_H S
+= \frac{\Omega_{d - 1} r_h^{d - 2}}{16\pi G_{d + 1}}\Bigl(1 - \frac{r_h^2}{L^2}\Bigr),
+}
+shows that #{F} switches sign from positive to negative at #{r_h = L} (where
+#{T = 3 / (2\pi L) > T_0} at #{d = 4}), marking the Hawking–Page global
+thermodynamic transition on the positive-heat-capacity branch
+\citet{sec. 2.1}{harlow2018tasi}.}
+}
+
+\p{The planar black-brane slicing and the global #{\mathrm{AdS}_5} temperature
+curve illustrate both mechanisms side by side: while a planar horizon carries
+strictly positive specific heat at every temperature, a spherical horizon in
+global anti-de Sitter space transitions across #{r_h = L / \sqrt{2}} from
+flat-space-like negative heat capacity to thermodynamically stable positive
+heat capacity.}
+
+\figure{
+\texfig{
+\begin{tikzpicture}[>=stealth, line cap=round, line join=round, scale=0.84]
+  % Left panel: Poincare AdS_{d+1} planar black brane
+  \begin{scope}[shift={(0,0)}]
+    \node[font=\footnotesize\bfseries] at (2.45, 4.55) {Planar $\mathrm{AdS}_{d + 1}$ black brane};
+
+    % Bulk shaded region between boundary z=0 (y=3.60) and horizon z=z_h (y=1.25)
+    \fill[blue!8] (0.55, 1.25) rectangle (4.35, 3.60);
+    % Behind-horizon region
+    \fill[gray!16] (0.55, 0.72) rectangle (4.35, 1.25);
+
+    % Conformal boundary z = 0
+    \draw[very thick, blue!75!black] (0.55, 3.60) -- (4.35, 3.60);
+    \node[font=\scriptsize, blue!75!black, above] at (2.45, 3.64) {conformal boundary $z = 0$};
+
+    % Planar horizon z = z_h
+    \draw[very thick, red!75!black] (0.55, 1.25) -- (4.35, 1.25);
+    \node[font=\scriptsize, red!75!black] at (2.45, 0.98) {horizon $z = z_h$, $f(z_h) = 0$};
+
+    % Radial z-axis pointing downward on the left
+    \draw[thick, black!75, ->] (0.20, 3.60) -- (0.20, 0.85);
+    \node[font=\scriptsize, left] at (0.14, 2.30) {$z$};
+
+    % Stacked bulk formulas strictly inside box
+    \node[font=\scriptsize, black!80] at (2.45, 3.12) {exterior bulk $0 < z < z_h$};
+    \node[font=\scriptsize, black!75] at (2.45, 2.48) {$T_H = \frac{d}{4\pi z_h}$};
+    \node[font=\scriptsize, black!75] at (2.45, 1.78) {$s = \frac{1}{4 G_{d + 1}}(L / z_h)^{d - 1}$};
+
+    % Footer
+    \node[font=\scriptsize, black!70] at (2.45, -0.05) {asymptotic frame $\bar{h}(a) \to (z / L)\, a$};
+  \end{scope}
+
+  % Right panel: Global AdS_5 black-hole temperature T_H(r_h)
+  \begin{scope}[shift={(5.85, 0)}]
+    \node[font=\footnotesize\bfseries] at (2.80, 4.55) {Global $\mathrm{AdS}_5$ heat capacity};
+
+    % Axes
+    \draw[thick, black!75, ->] (0.60, 0.85) -- (5.15, 0.85) node[font=\scriptsize, right] {$r_h / L$};
+    \draw[thick, black!75, ->] (0.60, 0.85) -- (0.60, 3.92) node[font=\scriptsize, left] {$T_H$};
+
+    % Small branch (C_V < 0): x in [0.22, 0.7071]
+    \draw[very thick, red!75!black, dashed, domain=0.22:0.7071, samples=40]
+      plot ({0.60 + 1.95*\x}, {0.85 + 0.82*(\x + 0.5/\x)});
+    % Large branch (C_V > 0): x in [0.7071, 2.12]
+    \draw[very thick, teal!75!black, domain=0.7071:2.12, samples=40]
+      plot ({0.60 + 1.95*\x}, {0.85 + 0.82*(\x + 0.5/\x)});
+
+    % Minimum dot and vertical guide
+    \draw[thin, dotted, black!60] (1.979, 0.85) -- (1.979, 2.010);
+    \fill[black!85] (1.979, 2.010) circle (2.0pt);
+    \node[font=\scriptsize, below] at (1.979, 0.78) {$1 / \sqrt{2}$};
+
+    % Branch annotations strictly clear of curves and each other
+    \node[font=\scriptsize, red!75!black, right] at (1.30, 3.25) {small ($C_V < 0$)};
+    \node[font=\scriptsize, teal!75!black, below right] at (3.00, 2.15) {large ($C_V > 0$)};
+
+    % Footer well below x-axis tick
+    \node[font=\scriptsize, black!70] at (2.85, -0.05) {turning point $r_h = L / \sqrt{2}$};
+  \end{scope}
+\end{tikzpicture}
+}
+\figcaption{Left: Poincaré slice of a planar #{\mathrm{AdS}_{d + 1}} black
+brane separating the conformal boundary #{z = 0} from the planar horizon
+#{z = z_h} (#{f(z_h) = 0}). Right: Hawking temperature #{T_H(r_h)} of global
+#{\mathrm{AdS}_5} black holes exhibiting the minimum at #{r_h = L / \sqrt{2}}
+that separates the small unstable branch (#{C_V < 0}, dashed) from the large
+locally stable branch (#{C_V > 0}, solid).}
+}
