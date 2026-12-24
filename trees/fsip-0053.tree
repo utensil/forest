@@ -1,0 +1,138 @@
+\import{fsip-macros}
+\meta{agent-authored}{true}
+\taxon{Example}
+\title{Minkowski-to-anti-de Sitter quenching threshold in 4 dimensions}
+\tag{fsip}
+\tag{math}
+\tag{string-theory}
+\tag{geometric-algebra}
+\date{2026-12-24}
+
+\p{Specialize \ref{fsip-0052} to #{D = 4}, where #{\kappa = 8\pi G_N},
+#{\Lambda_- = -3 / L^2}, and #{\Delta V = 3 / (\kappa L^2)}
+\citet{sec. A2}{espinosa2018gravitational}. The critical quenching tension becomes
+##{
+\sigma_c = \frac{1}{4\pi G_N L}
+= \sqrt{\frac{|\Lambda_-|}{48\pi^2 G_N^2}}
+= \sqrt{\frac{\Delta V}{6\pi G_N}}
+= \sqrt{\frac{4\,\Delta V}{3\kappa}}.
+}}
+
+\p{Evaluating the 4-dimensional Euclidean Einstein–Hilbert action plus
+Gibbons–Hawking–York and wall contributions for a thin sphere of radius #{R}
+gives the subtracted bounce functional
+##{
+B(R) = 2\pi^2 R^3 \sigma
+- \frac{4\pi^2 L^2}{\kappa}
+\biggl[\biggl(1 + \frac{R^2}{L^2}\biggr)^{3 / 2}
+- 1 - \frac{3 R^2}{2 L^2}\biggr].
+}
+Differentiating with respect to #{R} confirms directly that #{B'(R) = 0}
+reproduces the junction equation #{\sqrt{R^{-2} + L^{-2}} - R^{-1} = \kappa\sigma / 2}
+with exact saddle radius #{R = 2 x L / (1 - x^2)} for
+#{x := \sigma / \sigma_c \in (0, 1)}.}
+
+\p{Substituting #{R = 2 x L / (1 - x^2)} and comparing against the flat-space
+action #{S_0 = \frac{27\pi^2 \sigma^4}{2(\Delta V)^3}} of \ref{fsip-0051}
+yields the exact Coleman–De Luccia gravitational enhancement factor
+##{
+S_E = \frac{S_0}{\bigl(1 - (\sigma / \sigma_c)^2\bigr)^2}.
+}
+As #{\sigma \to 0}, #{S_E \to S_0} smoothly; as #{\sigma \to \sigma_c^-},
+#{S_E \to +\infty}, stabilizing Minkowski space completely against
+gravitational decay.}
+
+\figure{
+\texfig{
+\begin{tikzpicture}[>=stealth, line cap=round, line join=round, scale=0.80]
+  % Left panel: Codimension-1 wall Sigma separating M^- and M^+
+  \begin{scope}[shift={(0,0)}]
+    \node[font=\footnotesize\bfseries] at (2.20, 4.42) {Thin-shell interface $\Sigma$};
+    % Shaded M^- and M^+ regions
+    \fill[blue!7] (0.15, 0.35) -- (2.15, 0.35) .. controls (1.85, 1.55) and (2.45, 2.75) .. (2.10, 3.85) -- (0.15, 3.85) -- cycle;
+    \fill[orange!8] (2.15, 0.35) .. controls (1.85, 1.55) and (2.45, 2.75) .. (2.10, 3.85) -- (4.25, 3.85) -- (4.25, 0.35) -- cycle;
+
+    % Interface curve Sigma
+    \draw[very thick, red!75!black] (2.15, 0.35) .. controls (1.85, 1.55) and (2.45, 2.75) .. (2.10, 3.85);
+    \node[font=\small\bfseries, red!75!black] at (2.52, 3.55) {$\Sigma$};
+
+    % Region labels (placed in opposite clean quadrants)
+    \node[font=\small, blue!70!black] at (0.98, 1.48) {$\mathcal{M}^-$};
+    \node[font=\scriptsize, blue!60!black] at (0.98, 1.05) {$(\Lambda_-, \underline{\mathsf{K}}^-)$};
+    \node[font=\small, orange!75!black] at (3.42, 3.25) {$\mathcal{M}^+$};
+    \node[font=\scriptsize, orange!65!black] at (3.42, 2.82) {$(\Lambda_+, \underline{\mathsf{K}}^+)$};
+
+    % Unit normal n and tangential vector a at midpoint (2.15, 2.12)
+    \fill[black] (2.15, 2.12) circle (1.8pt);
+    \draw[thick, ->, black] (2.15, 2.12) -- (3.12, 1.98);
+    \node[font=\small, below] at (2.82, 1.94) {$n$};
+    \draw[thick, ->, blue!70!black] (2.15, 2.12) -- (2.28, 3.05);
+    \node[font=\scriptsize, blue!70!black, left] at (2.12, 2.88) {$a \in T\Sigma$};
+
+    % Junction callout below
+    \node[font=\scriptsize, black!80] at (2.20, 0.0) {$[\underline{\mathsf{K}}(a)] - [K]\,a = -8\pi G_N \epsilon\,\mathsf{S}(a)$};
+  \end{scope}
+
+  % Right panel: Plot of S_E / S_0 = (1 - x^2)^{-2}
+  \begin{scope}[shift={(5.45, 0)}]
+    \node[font=\footnotesize\bfseries] at (2.55, 4.42) {Gravitational quenching ($D = 4$)};
+
+    % Axes: origin at (0.55, 0.65), x-axis length 3.9 (x=1 at 3.85), y-axis tip at 3.88
+    \draw[thick, ->] (0.55, 0.65) -- (4.55, 0.65) node[right, font=\scriptsize] {$\sigma / \sigma_c$};
+    \draw[thick, ->] (0.55, 0.65) -- (0.55, 3.88) node[right, font=\scriptsize] {$S_E / S_0$};
+
+    % Ticks on x-axis: 0, 0.5, 1
+    \draw (0.55, 0.58) -- (0.55, 0.72);
+    \node[font=\scriptsize, below] at (0.55, 0.55) {$0$};
+    \draw (2.20, 0.58) -- (2.20, 0.72);
+    \node[font=\scriptsize, below] at (2.20, 0.55) {$0.5$};
+    \draw (3.85, 0.58) -- (3.85, 0.72);
+    \node[font=\scriptsize, below] at (3.85, 0.55) {$1$};
+
+    % Tick on y-axis: y=1 at 0.65 + 0.30 = 0.95, y=5 at 0.65 + 1.50 = 2.15, y=10 at 0.65 + 3.00 = 3.65
+    \draw (0.48, 0.95) -- (0.62, 0.95);
+    \node[font=\scriptsize, left] at (0.46, 0.95) {$1$};
+    \draw (0.48, 2.15) -- (0.62, 2.15);
+    \node[font=\scriptsize, left] at (0.46, 2.15) {$5$};
+    \draw (0.48, 3.65) -- (0.62, 3.65);
+    \node[font=\scriptsize, left] at (0.46, 3.65) {$10$};
+
+    % Horizontal reference line at y = 1
+    \draw[dotted, black!55] (0.55, 0.95) -- (3.85, 0.95);
+
+    % Shaded quenched region x >= 1
+    \fill[red!7] (3.85, 0.65) rectangle (4.42, 3.78);
+    \draw[thick, dashed, red!75!black] (3.85, 0.65) -- (3.85, 3.82);
+    \node[font=\scriptsize, red!75!black, rotate=90] at (4.16, 2.25) {quenched};
+
+    % Exact curve y = (1 - x^2)^{-2} plotted up to x = 0.825 (y = 9.804)
+    % Mapping: X = 0.55 + 3.30 * x, Y = 0.65 + 0.30 * (1 - x^2)^{-2}
+    \draw[very thick, blue!75!black, smooth] plot coordinates {
+      (0.550, 0.950)
+      (0.880, 0.956)
+      (1.210, 0.976)
+      (1.540, 1.012)
+      (1.870, 1.075)
+      (2.200, 1.183)
+      (2.530, 1.382)
+      (2.695, 1.549)
+      (2.860, 1.803)
+      (3.025, 2.221)
+      (3.124, 2.607)
+      (3.190, 2.965)
+      (3.273, 3.591)
+    };
+
+    % Clean curve label in upper-left white space
+    \node[font=\scriptsize, blue!75!black] at (1.88, 2.78) {$(1 - x^2)^{-2}$};
+    \node[font=\scriptsize, black!70] at (2.45, 0.0) {asymptote at $\sigma = \sigma_c$};
+  \end{scope}
+\end{tikzpicture}
+}
+\figcaption{Left: a thin-shell interface #{\Sigma} separating adjacent vacua
+#{\mathcal{M}^\pm} with unit normal #{n}, tangential frame vector
+#{a \in T\Sigma}, and extrinsic-curvature jump #{[\gaK]} sourcing surface
+stress #{\gaS}. Right: the 4-dimensional Minkowski-to-anti-de Sitter bounce
+action ratio #{S_E / S_0 = (1 - (\sigma / \sigma_c)^2)^{-2}}, diverging as
+#{\sigma \to \sigma_c^-} and quenching decay for #{\sigma \ge \sigma_c}.}
+}
