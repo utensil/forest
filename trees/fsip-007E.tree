@@ -1,0 +1,75 @@
+\import{fsip-macros}
+\meta{agent-authored}{true}
+\taxon{Proposition}
+\title{Code-dimension ceiling and breakdown of reconstruction under truncation}
+\tag{fsip}
+\tag{math}
+\tag{string-theory}
+\tag{geometric-algebra}
+\date{2026-12-24}
+
+\p{Let #{\mathcal{H} = \mathcal{H}_1 \otimes_J \dots \otimes_J \mathcal{H}_n}
+be a finite-dimensional #{n}-factor \vocabk{Cl(0, 1)-module Hilbert space}{fsip-0077}
+containing a \vocabk{code subspace}{fsip-007B} #{\mathcal{H}_C \subset \mathcal{H}}
+of dimension #{d_C := \dim_J \mathcal{H}_C \ge 1}. Suppose the full logical
+algebra #{\mathcal{M} = \mathcal{L}_J(\mathcal{H}_C)} admits exact
+\vocabk{erasure recovery}{fsip-007B} against the erasure of any #{k} boundary
+factors (#{1 \le 2 k \le n}) \citet{secs. 3.2, 5.3}{almheiri2014bulk}
+\citet{sec. 4.3}{harlow2018tasi}.}
+
+\ol{
+\li{\strong{Redundancy dimension ceiling:} For every partition of the #{n}
+boundary factors into three disjoint subsets #{A, B, E} with #{|A| = |B| = k}
+and #{|E| = n - 2 k} (taking #{\dim_J \mathcal{H}_E = 1} when #{E = \emptyset}),
+the code dimension obeys the exact upper bound
+##{
+\dim_J \mathcal{H}_C \le \dim_J \mathcal{H}_E.
+}
+In particular, when every factor has uniform dimension #{q},
+#{\dim_J \mathcal{H}_C \le q^{n - 2 k}}.}
+\li{\strong{Collapse under boundary truncation:} If boundary degrees of freedom
+are truncated so that some subset #{E} of size #{n - 2 k} satisfies
+#{\dim_J \mathcal{H}_E < \dim_J \mathcal{H}_C}, then exact erasure recovery of
+#{\mathcal{L}_J(\mathcal{H}_C)} against arbitrary #{k}-factor erasures is
+mathematically impossible.}
+}
+
+\proof{
+\p{Introduce an auxiliary #{\Cl(0, 1)}-module reference space #{\mathcal{H}_R}
+with #{\dim_J \mathcal{H}_R = d_C} and orthonormal basis #{|1\rangle_R, \dots, |d_C\rangle_R},
+and form the pure maximally entangled state on
+#{\mathcal{H}_R \otimes_J \mathcal{H}_A \otimes_J \mathcal{H}_B \otimes_J \mathcal{H}_E}:
+##{
+|\Psi\rangle := \frac{1}{\sqrt{d_C}} \sum_{i = 1}^{d_C} |i\rangle_R \otimes_J |\tilde{i}\rangle_{A B E},
+}
+where #{|\tilde{i}\rangle} is an orthonormal basis of #{\mathcal{H}_C}. Since
+#{\rho_R = d_C^{-1} \mathrm{id}_R}, the reference entropy is #{S(R) = \ln d_C}.}
+
+\p{Because #{\mathcal{M} = \mathcal{L}_J(\mathcal{H}_C)} is a single factor
+recoverable on #{B \cup E} after erasing #{A}, and its commutant
+#{\mathcal{M}' = \Cl(0, 1)\,\mathrm{id}} is trivially recoverable on #{A},
+complementary recovery holds across #{(B \cup E, A)}. By \ref{fsip-007D}, every
+code basis state factors via a local unitary #{U_{B E}} as
+##{
+|\tilde{i}\rangle = (U_{B E} \otimes_J \mathrm{id}_A)(|i\rangle \otimes_J |\chi\rangle),
+\qquad
+\operatorname{tr}_{J, B E}\bigl(|\tilde{i}\rangle\langle\tilde{i'}|\bigr)
+= \delta_{i i'}\, \rho_A,
+}
+where #{\rho_A := \operatorname{tr}_{J, B_2 E_2}(|\chi\rangle\langle\chi|)}.
+Hence #{\rho_{R A} = \rho_R \otimes_J \rho_A} and #{S(R A) = S(R) + S(A)}.
+Symmetrically, recoverability on #{A \cup E} after erasing #{B} forces
+#{S(R B) = S(R) + S(B)}.}
+
+\p{Since #{|\Psi\rangle} is pure on #{R \cup A \cup B \cup E}, complementary
+subsystems have equal entropies: #{S(R A) = S(B E)} and #{S(R B) = S(A E)}.
+Applying subadditivity #{S(B E) \le S(B) + S(E)} and #{S(A E) \le S(A) + S(E)}
+to the sum of the two decoupling identities yields
+##{
+2 S(R) + S(A) + S(B)
+= S(B E) + S(A E)
+\le S(A) + S(B) + 2 S(E).
+}
+Canceling #{S(A) + S(B)} leaves #{\ln d_C = S(R) \le S(E) \le \ln(\dim_J \mathcal{H}_E)},
+proving Part 1. Part 2 is the direct contrapositive of Part 1.}
+}
