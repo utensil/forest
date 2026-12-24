@@ -1,0 +1,152 @@
+\import{fsip-macros}
+\meta{agent-authored}{true}
+\taxon{Example}
+\title{Refractive slow-light shell in flat spacetime}
+\tag{fsip}
+\tag{math}
+\tag{string-theory}
+\tag{geometric-algebra}
+\date{2026-12-24}
+
+\p{In flat Minkowski space #{\mathbb{R}^{D - 1, 1} \subset \Cl(D - 1, 1)}
+(#{D \ge 3}) with radial coordinate #{r = |\mathbf{x}|}, consider a static
+spherical refractive shell #{R_1 \le r \le R_2} defined by the isotropic
+[effective frame outermorphism](fsip-005Q)
+#{\underline{h}_e^{-1}(u^0 e_0 + \mathbf{u}) := c_e(r)\, u^0 e_0 + \mathbf{u}}
+with effective line element #{d\tilde{s}^2 = -c_e(r)^2 d t^2 + d\mathbf{x}^2}
+\citet{sec. 2.10.2}{barcelo2005analogue}.}
+
+\p{Choose the #{C^1}-smooth radial speed profile
+##{
+c_e(r) :=
+\begin{cases}
+c_0, & r \notin [R_1, R_2], \\
+c_0 \cos^2 \theta(r) + c_1 \sin^2 \theta(r), & r \in [R_1, R_2],
+\end{cases}
+}
+where #{\theta(r) := \frac{\pi (r - R_1)}{R_2 - R_1}} and #{0 < c_1 < c_0 < 1}
+(so #{c_e(r)} reaches its minimum #{c_1} at the midpoint #{r = \frac{1}{2}(R_1 + R_2)}
+and matches #{c_0} with zero first derivative at #{r = R_1, R_2}).}
+
+\p{\strong{Cone nesting and exact transit delay.} Because
+#{0 < c_1 \le c_e(r) \le c_0 < 1} everywhere, any nonzero #{\tilde{g}}-causal
+vector #{u = u^0 e_0 + \mathbf{u}} satisfies #{|\mathbf{u}| \le c_e(r) |u^0| < |u^0|},
+so #{g(u, u) = -(u^0)^2 + |\mathbf{u}|^2 < 0}: [strictly nested causal cones](fsip-005Q)
+hold globally (taking #{c_0 = 1} yields strict nesting on the open shell
+#{(R_1, R_2)} and weak nesting outside). By \ref{fsip-005S}, every flat time
+slice #{\Sigma_\tau = \{t = \tau\}} remains a Cauchy hypersurface of
+#{\tilde{g}}.}
+
+\p{For a radial #{\tilde{g}}-null ray (#{d r / d t = c_e(r)}), substituting
+#{u = \tan \theta} over each symmetric half of #{[0, \pi]} gives the exact
+shell traversal time
+##{
+T_e = \int_{R_1}^{R_2} \frac{d r}{c_e(r)}
+= \frac{2 (R_2 - R_1)}{\pi} \int_0^\infty \frac{d u}{c_0 + c_1 u^2}
+= \frac{R_2 - R_1}{\sqrt{c_0 c_1}}.
+}
+Relative to a uniform #{c_0} medium, the shell introduces the exact positive
+coordinate transit delay
+##{
+\Delta t = (R_2 - R_1)\biggl(\frac{1}{\sqrt{c_0 c_1}} - \frac{1}{c_0}\biggr) > 0,
+}
+which grows arbitrarily large as #{c_1 \to 0^+} without creating any ambient
+causal pathology.}
+
+\figure{
+\texfig{
+\begin{tikzpicture}[>=stealth, line cap=round, line join=round, scale=0.84]
+  % Left panel: Nested cones in refractive slow-light shell
+  \begin{scope}[shift={(0,0)}]
+    \node[font=\footnotesize\bfseries] at (2.35, 4.28) {Nested cones in slow-light shell};
+
+    % Shaded refractive shell R1 <= r <= R2
+    \fill[orange!14] (1.65, 0.72) rectangle (3.35, 3.55);
+    \draw[dashed, orange!70!black, thin] (1.65, 0.72) -- (1.65, 3.55);
+    \draw[dashed, orange!70!black, thin] (3.35, 0.72) -- (3.35, 3.55);
+
+    % Axes
+    \draw[->, black!75] (0.35, 0.72) -- (4.55, 0.72);
+    \draw[->, black!75] (0.45, 0.60) -- (0.45, 3.70);
+    \node[font=\scriptsize, black!80] at (4.70, 0.72) {$r$};
+    \node[font=\scriptsize, black!80] at (0.45, 3.88) {$t$};
+    \node[font=\scriptsize, orange!75!black] at (1.65, 0.45) {$R_1$};
+    \node[font=\scriptsize, orange!75!black] at (3.35, 0.45) {$R_2$};
+
+    % Shared Cauchy slice Sigma_tau
+    \draw[thick, teal!75!black] (0.55, 1.48) -- (4.35, 1.48);
+    \node[font=\scriptsize, teal!75!black] at (4.62, 1.48) {$\Sigma_\tau$};
+
+    % Left outside cone at (1.05, 1.48)
+    \fill[black!10] (1.05, 1.48) -- (0.60, 2.08) -- (1.50, 2.08) -- cycle;
+    \draw[thick, black!55] (0.60, 2.08) -- (1.05, 1.48) -- (1.50, 2.08);
+    \fill[blue!18] (1.05, 1.48) -- (0.72, 2.12) -- (1.38, 2.12) -- cycle;
+    \draw[thick, blue!70!black] (0.72, 2.12) -- (1.05, 1.48) -- (1.38, 2.12);
+    \fill[black!80] (1.05, 1.48) circle (1.6pt);
+
+    % Center shell cone at (2.50, 1.48) - sharply narrowed
+    \fill[black!10] (2.50, 1.48) -- (1.92, 2.25) -- (3.08, 2.25) -- cycle;
+    \draw[thick, black!55] (1.92, 2.25) -- (2.50, 1.48) -- (3.08, 2.25);
+    \fill[blue!22] (2.50, 1.48) -- (2.28, 2.40) -- (2.72, 2.40) -- cycle;
+    \draw[very thick, blue!70!black] (2.28, 2.40) -- (2.50, 1.48) -- (2.72, 2.40);
+    \fill[black!80] (2.50, 1.48) circle (1.6pt);
+
+    % Right outside cone at (3.92, 1.48)
+    \fill[black!10] (3.92, 1.48) -- (3.47, 2.08) -- (4.37, 2.08) -- cycle;
+    \draw[thick, black!55] (3.47, 2.08) -- (3.92, 1.48) -- (4.37, 2.08);
+    \fill[blue!18] (3.92, 1.48) -- (3.59, 2.12) -- (4.25, 2.12) -- cycle;
+    \draw[thick, blue!70!black] (3.59, 2.12) -- (3.92, 1.48) -- (4.25, 2.12);
+    \fill[black!80] (3.92, 1.48) circle (1.6pt);
+
+    % Labels strictly clear of rays
+    \node[font=\scriptsize, blue!70!black] at (2.50, 2.75) {$\mathcal{C}(\tilde{g})$};
+    \node[font=\scriptsize, black!65] at (2.50, 3.22) {$\mathcal{C}(g)$};
+    \node[font=\scriptsize, black!70] at (2.45, 0.04) {strict nesting ($c_1 \le c_e < 1$)};
+  \end{scope}
+
+  % Right panel: Radial acoustic cones tipping across sonic horizon |v_0| = c_s
+  \begin{scope}[shift={(5.60, 0)}]
+    \node[font=\footnotesize\bfseries] at (2.35, 4.28) {Acoustic horizon tipping};
+
+    % Trapped interior shading r < r_h
+    \fill[red!8] (0.45, 0.72) rectangle (2.35, 3.55);
+
+    % Axes
+    \draw[->, black!75] (0.35, 0.72) -- (4.55, 0.72);
+    \draw[->, black!75] (0.45, 0.60) -- (0.45, 3.70);
+    \node[font=\scriptsize, black!80] at (4.70, 0.72) {$r$};
+    \node[font=\scriptsize, black!80] at (0.45, 3.88) {$t$};
+
+    % Sonic horizon line |v_0| = c_s
+    \draw[very thick, dashed, red!75!black] (2.35, 0.72) -- (2.35, 3.55);
+    \node[font=\scriptsize, red!75!black] at (2.35, 3.78) {$|v_0| = c_s$};
+
+    % Subsonic cone (r > r_h) at (3.70, 1.45): outward ray moves right
+    \fill[blue!20] (3.70, 1.45) -- (3.12, 2.30) -- (4.08, 2.30) -- cycle;
+    \draw[very thick, blue!70!black] (3.12, 2.30) -- (3.70, 1.45) -- (4.08, 2.30);
+    \fill[black!80] (3.70, 1.45) circle (1.6pt);
+
+    % Horizon cone (r = r_h) at (2.35, 1.45): outward ray strictly vertical
+    \fill[blue!20] (2.35, 1.45) -- (1.62, 2.30) -- (2.35, 2.30) -- cycle;
+    \draw[very thick, blue!70!black] (1.62, 2.30) -- (2.35, 1.45) -- (2.35, 2.30);
+    \fill[black!80] (2.35, 1.45) circle (1.6pt);
+
+    % Supersonic trapped cone (r < r_h) at (1.35, 1.45): both rays tip inward
+    \fill[blue!20] (1.35, 1.45) -- (0.62, 2.30) -- (1.08, 2.30) -- cycle;
+    \draw[very thick, blue!70!black] (0.62, 2.30) -- (1.35, 1.45) -- (1.08, 2.30);
+    \fill[black!80] (1.35, 1.45) circle (1.6pt);
+
+    % Region labels in clean white space
+    \node[font=\scriptsize, red!70!black] at (1.35, 2.88) {trapped};
+    \node[font=\scriptsize, black!65] at (3.55, 2.88) {subsonic};
+    \node[font=\scriptsize, black!70] at (2.45, 0.04) {inward flow $v_r < 0$};
+  \end{scope}
+\end{tikzpicture}
+}
+\figcaption{Left: spatial cross-section of a smooth refractive slow-light shell
+#{R_1 \le r \le R_2} showing ambient null cones #{\mathcal{C}(g)} (gray)
+strictly enclosing narrowed effective cones #{\mathcal{C}(\tilde{g})} (blue)
+along a shared Cauchy slice #{\Sigma_\tau}. Right: radial acoustic light cones
+tipping inward under inward flow #{v_r < 0} and becoming tangent to the vertical
+sonic horizon #{|v_0| = c_s}.}
+}
