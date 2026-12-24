@@ -11,7 +11,7 @@
 \p{Let #{G} be a compact connected Lie group broken spontaneously to a closed
 subgroup #{H \subset G} with \vocabk{vacuum manifold}{fsip-005C}
 #{\mathcal{V} = G / H} and basepoint #{x_0 = e H \in \mathcal{V}}
-\citet{secs. 4.1, 4.2}{bucher1991alice}:}
+\citet{sec. 4.1}{hatcher2002algebraic} \citet{secs. 4.1, 4.2}{bucher1991alice}:}
 
 \ol{
 \li{Every based loop #{\gamma \in \pi_1(\mathcal{V}, x_0)} induces a group
@@ -20,18 +20,21 @@ by parallel transport along #{\gamma}, defining a canonical group action
 #{\pi_1(\mathcal{V}, x_0) \curvearrowright \pi_2(\mathcal{V}, x_0)}.}
 \li{Whenever #{G} is simply connected (#{\pi_1(G) = \pi_2(G) = 0}), under the
 \vocabk{connecting homomorphism}{fsip-005C} isomorphisms
-#{\pi_1(\mathcal{V}) \cong \pi_0(H)} and #{\pi_2(\mathcal{V}) \cong \pi_1(H_0)}
-(where #{H_0 \subset H} is the identity component), the action of a connected
-component #{[h] \in \pi_0(H)} on #{\alpha \in \pi_1(H_0)} is given by group
-conjugation:
+#{\partial : \pi_1(\mathcal{V}) \xrightarrow{\sim} \pi_0(H)} (defined via
+#{\partial([\gamma]) := [\tilde{\gamma}(1)^{-1}]} so #{\partial} is a group
+homomorphism) and #{\pi_2(\mathcal{V}) \cong \pi_1(H_0)} (where #{H_0 \subset H}
+is the identity component), the action of #{[h] \in \pi_0(H)} on
+#{\alpha \in \pi_1(H_0)} is given by group conjugation:
 ##{
 [h] \cdot [\alpha] = \bigl[h\,\alpha\,h^{-1}\bigr].
 }}
-\li{Consequently, if #{H} is disconnected (#{\pi_0(H) \neq 1}) and some
-#{h \in H} conjugates the unbroken generators of #{\pi_1(H_0)} nontrivially,
-then parallel transporting a pointlike monopole around the corresponding
-codimension-2 string defect alters its homotopy class in #{\pi_2(\mathcal{V})},
-obstructing any globally invariant local sign assignment for magnetic charge.}
+\li{Consequently, pulling back along the asymptotic order-parameter map from a
+defect-excised spatial complement #{M \to \mathcal{V}}, if #{H} is disconnected
+(#{\pi_0(H) \neq 1}) and some #{h \in H} conjugates the generators of
+#{\pi_1(H_0)} nontrivially, then transporting a pointlike monopole around the
+corresponding codimension-2 string defect alters its class in
+#{\pi_2(\mathcal{V})}, obstructing any globally invariant local sign for
+magnetic charge.}
 }
 
 \proof{
@@ -43,19 +46,32 @@ radial ray from #{\partial I^2} inward along #{\gamma(t)}.}
 
 \p{This annular homotopy defines a well-defined automorphism #{\gamma_*([f])}
 depending only on the homotopy classes of #{\gamma} and #{f}, obeying
-#{(\gamma_1 \cdot \gamma_2)_* = (\gamma_1)_* \circ (\gamma_2)_*}.}
+#{(\gamma_1 \cdot \gamma_2)_* = (\gamma_1)_* \circ (\gamma_2)_*}. In TauCeti,
+this general basepoint-change automorphism and its functoriality are formalized
+in \leanref/tauceti{TauCeti.homotopyGroupMulEquivOfPath},
+\leanref/tauceti{TauCeti.homotopyGroupMulEquivOfPath_trans}, and
+\leanref/tauceti{TauCeti.homotopyGroupMulEquivOfPath_congr} (partial
+correspondence: the principal-bundle conjugation formula below remains
+informal).}
 
-\p{\strong{Part 2 (Lift to #{H}).} Because #{H \hookrightarrow G \to \mathcal{V}}
-is a principal #{H}-bundle, lift #{\gamma} to a path #{\tilde{\gamma} : [0, 1] \to G}
-from #{e} to #{h \in H}, whose component #{[h] \in \pi_0(H)} equals
-#{\partial([\gamma])}. Similarly, lift #{f} to #{\tilde{f} : I^2 \to G} sending
-three sides of #{I^2} to #{e} and the bottom edge to a loop #{\alpha} in #{H_0}
-representing #{\partial([f]) \in \pi_1(H_0)}.}
+\p{\strong{Part 2 (Right-principal lift to #{H}).} In the right principal
+#{H}-bundle #{p : G \to G / H} (#{p(g) = g H}), lift #{\gamma} to a path
+#{\tilde{\gamma} : [0, 1] \to G} with #{\tilde{\gamma}(0) = e} and
+#{\tilde{\gamma}(1) = h^{-1} \in H}, so #{\partial([\gamma]) = [h] \in \pi_0(H)}.
+Lift #{f} to #{\tilde{f} : I^2 \to G} sending three edges of #{I^2} to #{e} and
+the bottom edge to a loop #{\alpha(s) \in H_0} representing
+#{\partial([f]) \in \pi_1(H_0)}.}
 
-\p{Multiplying #{\tilde{f}} on the left by #{h} and pasting the lifted annular
-path #{\tilde{\gamma}} around the boundary conjugates the bottom-edge loop
-#{\alpha} to #{h\,\alpha\,h^{-1} \in H_0} while preserving the projection to
-#{\mathcal{V}}. Hence #{\partial(\gamma_*([f])) = [h\,\alpha\,h^{-1}]}.}
+\p{Because right multiplication by #{H} preserves every fiber of #{p}, the map
+#{\tilde{f}' := \tilde{f}\, h^{-1}} projects to #{f} on the inner square, sends
+three sides to #{h^{-1}}, and sends the bottom edge to #{\alpha(s)\, h^{-1}}.}
+
+\p{On the outer annulus, lift the three radial sides by #{\tilde{\gamma}(t)}
+(reaching #{e} at #{t = 0}) and the bottom collar strip by
+#{\tilde{\gamma}(t)\, h\,\alpha(s)\, h^{-1}} (matching #{\alpha(s)\, h^{-1}}
+at #{t = 1} and #{\tilde{\gamma}(t)} at #{s = 0, 1}). This lifts
+#{\gamma_*(f)} continuously to #{G} with outer bottom-edge loop
+#{h\,\alpha(s)\, h^{-1} \in H_0}, giving #{\partial(\gamma_*([f])) = [h\,\alpha\,h^{-1}]}.}
 
 \p{\strong{Part 3 (Obstruction to global sign).} When a codimension-2 string
 carries holonomy #{[\gamma] \in \pi_1(\mathcal{V})} with
