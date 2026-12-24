@@ -1,0 +1,122 @@
+\import{fdip-macros}
+\meta{agent-authored}{true}
+\tag{fdip}
+\taxon{Theorem}
+\title{Exact coupling-space Hessian signature and Lorentzianity of spanning-forest polynomials}
+\date{2026-12-24}
+
+\p{Let #{K = (V, E)} be a finite graph with #{|V| = n} vertices and
+#{|E| = m} edges, let #{F} be any ordered field (for instance #{\QQ}),
+and write #{F_+ := \{c \in F : c > 0\}}. Let #{L_w \preceq 0} be the
+negative-semidefinite \vocabk{weighted graph Laplacian}{fdip-0007}.}
+
+\ol{
+\li{\strong{Spanning-tree polynomial (#{n \ge 3}, connected).}
+Assume #{K} is connected with #{n \ge 3} vertices (degree
+#{d = n - 1 \ge 2}). The homogeneous Kirchhoff polynomial
+##{T_K(w) := \sum_{T} \prod_{e \in T} w_e \in F\lbrack w_1, \dots, w_m \rbrack,}
+summed over spanning trees #{T}, is \vocabk{Lorentzian}{fdip-01Q1}
+over #{F}. At every #{w \in F_+^E}, its Hessian
+#{H_T(w) := \nabla^2 T_K(w)} of rank #{r := \operatorname{rk} H_T(w)}
+has exact signature #{(1, r - 1)} (one positive square, #{r - 1}
+negative squares, and #{m - r} zeros), satisfying
+##{w^\top H_T(w) w = (n - 1)(n - 2) T_K(w) > 0.}
+Its nullspace #{\ker H_T(w)} is spanned by self-loop basis vectors and
+parallel-edge differences #{e_1 - e_2}. Cut-edges never drop Hessian
+rank for #{n \ge 3}, so #{H_T(w)} has full rank #{m} for every
+connected simple loopless graph with #{n \ge 3}. (At #{n = 2},
+#{T_K} has degree #{1} and #{H_T \equiv 0}.)}
+
+\li{\strong{Rooted spanning-forest polynomial (#{n \ge 2}, connectivity not required).}
+For any finite graph #{K} with #{n \ge 2} vertices, the degree-#{n}
+homogeneous \vocabk{rooted spanning forest}{fdip-005V} polynomial
+##{P_K(w_0, w) := \det(w_0 \bbI - L_w)
+= \sum_{(F, R)} w_0^{|R|} \prod_{e \in F} w_e}
+is \vocabk{Lorentzian}{fdip-01Q1} over #{F}. At every
+#{(w_0, w) \in F_+^{1 + m}}, its Hessian
+#{H_P(w_0, w) := \nabla^2 P_K(w_0, w)} of rank
+#{r' := \operatorname{rk} H_P(w_0, w)} has exact signature
+#{(1, r' - 1)}, with nullspace
+##{\ker H_P(w_0, w) = \{0\} \times \operatorname{span}\{\text{self-loops},\, e_1 - e_2\}}
+(so #{r' - 1} equals the number of distinct non-loop edges), and
+satisfies
+##{(w_0, w)^\top H_P(w_0, w)(w_0, w) = n(n - 1) P_K(w_0, w) > 0,}
+yielding the reversed Cauchy–Schwarz inequality
+##{(u^\top H_P v)^2 \ge (u^\top H_P u)(v^\top H_P v)}
+whenever #{u^\top H_P u > 0}.}
+}
+
+\proof{
+\p{For item 1, delete one root vertex #{v_0} to form the reduced
+incidence matrix #{B_0} with columns #{b_e \in \ZZ^{n - 1}}. By
+\ref{fdip-005V}, #{T_K(w) = \det(B_0 W B_0^\top)} with
+#{W = \operatorname{diag}(w)}. Set #{G := (B_0 W B_0^\top)^{-1}}
+(positive definite over #{F}), #{a_e := b_e^\top G b_e}, and
+#{S_{ef} := (b_e^\top G b_f)^2}.}
+
+\p{Differentiating twice via Jacobi's formula yields
+##{T_K(w)^{-1} H_T(w) = a a^\top - S,
+\qquad
+S w = a,
+\qquad
+a^\top w = n - 1,}
+holding for both #{e \ne f} and #{e = f} (since #{a_e^2 = S_{ee}}).
+For #{v \in F^E}, put #{X(v) := \sum_e v_e b_e b_e^\top}. Writing
+#{G = P^\top D P} over #{F} with diagonal #{D > 0} gives
+##{v^\top S v = \trace\bigl((G X(v))^2\bigr)
+= \sum_{i, j} D_i D_j (P X(v) P^\top)_{ij}^2 \ge 0,}
+vanishing iff #{X(v) = 0}.}
+
+\p{Split #{v = \alpha w + u} with #{u^\top a = 0}; then
+##{v^\top H_T(w) v = T_K(w)\bigl(\alpha^2 (n - 1)(n - 2) - u^\top S u\bigr).}
+For #{n \ge 3}, #{(n - 1)(n - 2) > 0} gives exact signature
+#{(1, r - 1)}. If #{v \in \ker H_T(w)}, then #{w^\top H_T v = 0}
+forces #{a^\top v = 0}, so #{v^\top H_T v = 0} forces #{X(v) = 0}.
+Off-diagonal entries of #{X(v)} give #{\sum_{e = (i, j)} v_e = 0} for
+all distinct #{i, j \ne v_0}, after which diagonal entries force
+#{\sum_{e = (i, v_0)} v_e = 0}. Hence #{\ker H_T(w)} is spanned by
+self-loops and parallel-edge differences #{e_1 - e_2}.}
+
+\p{M-convexity of #{\operatorname{supp}(T_K)} is symmetric (strong)
+graphic-matroid basis exchange. For any #{(d - 2)}-fold multi-index
+#{\alpha}, if #{\alpha} repeats an edge or contains a cycle then
+#{\partial^\alpha T_K \equiv 0}; otherwise
+#{\partial^\alpha T_K = T_{K/\alpha}} on a connected #{3}-vertex
+graph, whose Hessian has signature #{(1, r_\alpha - 1)}. Thus #{T_K}
+is Lorentzian over #{F}.}
+
+\p{For item 2, form #{\widehat{K} = K * \{v_*\}} on #{n + 1 \ge 3}
+vertices (\ref{fdip-005V}), and set #{J(u_0, u) := (u_0 \mathbf{1}_n, u)}.
+M-convexity of
+##{\operatorname{supp}(P_K) = \{(n - |A|, \mathbf{1}_A) : A \subseteq E \text{ acyclic}\}}
+follows from graphic-matroid augmentation and strong exchange on
+#{\widehat{K}}. Pullback
+#{H_P(w_0, w) = J^\top H_{T_{\widehat{K}}}(w_0 \mathbf{1}_n, w) J}
+preserves at-most-one positive square, while Euler's identity
+#{(w_0, w)^\top H_P (w_0, w) = n(n - 1) P_K > 0} gives signature
+#{(1, r' - 1)} and reversed Cauchy–Schwarz.}
+
+\p{If #{(u_0, u) \in \ker H_P}, then #{(w_0, w)^\top H_P (u_0, u) = 0}
+gives #{\widehat{a}^\top J(u_0, u) = 0}, forcing
+#{J(u_0, u) \in \ker H_{T_{\widehat{K}}}} by item 1. Since the #{n}
+cone edges are pairwise non-parallel non-loops, #{u_0 = 0} and #{u}
+lies in #{\operatorname{span}\{\text{self-loops}, e_1 - e_2\}}.}
+
+\p{For any #{(n - 2)}-fold partial
+#{Q_2 := \frac{1}{k!} \partial_{w_0}^k \partial_A P_K}
+(#{k + |A| = n - 2}), #{Q_2 \equiv 0} if #{A} repeats an edge or
+has a cycle. Otherwise #{K / A} has #{n' = k + 2} vertices with
+component sizes #{c_1, \dots, c_{n'} \ge 1}. Put
+#{C := \operatorname{diag}(c_1, \dots, c_{n'})},
+#{\Delta_w := -L_w(K / A)}, and #{M(w) := C^{-1} \Delta_w}; then
+#{\partial_A P_K = \det(w_0 C + \Delta_w)}. Completing the square
+in #{w_0} yields
+##{\frac{Q_2(w_0, w)}{\det C}
+= \frac{n'(n' - 1)}{2}\Bigl(w_0 + \frac{\trace M}{n'}\Bigr)^2
+- \frac{1}{2}\trace(B^2),}
+where #{B := M - (\trace M / n') \bbI_{n'}} satisfies
+#{C B = (C B)^\top}. Hence
+##{\trace(B^2) = \sum_{i, j} c_i^{-1} c_j^{-1} (C B)_{ij}^2 \ge 0}
+over #{F}, so #{Q_2} has at most one positive square and #{P_K} is
+Lorentzian over #{F} (\citek{brandenhuh2020lorentzian}).}
+}
