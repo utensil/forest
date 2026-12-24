@@ -1,0 +1,141 @@
+\import{fsip-macros}
+\meta{agent-authored}{true}
+\taxon{Example}
+\title{Divergent received energy along a blueshifted worldline}
+\tag{fsip}
+\tag{math}
+\tag{string-theory}
+\tag{geometric-algebra}
+\date{2026-12-24}
+
+\p{Evaluate \ref{fsip-0067} explicitly on the subextremal four-dimensional
+Reissner–Nordström spacetime in geometric units (#{G_N = 1}, #{0 < |Q| < M}),
+whose radial lapse factor is \citet{sec. 7}{carroll1997notes}
+##{
+f(r) = 1 - \frac{2 M}{r} + \frac{Q^2}{r^2}
+= \frac{(r - r_+)(r - r_-)}{r^2},
+\qquad
+r_\pm := M \pm \sqrt{M^2 - Q^2}.
+}
+Differentiating at the inner horizon #{r = r_-} gives
+#{f'(r_-) = (r_- - r_+) / r_-^2 < 0}, fixing the exact positive inner surface
+gravity
+##{
+\kappa_-
+= \frac{1}{2}|f'(r_-)|
+= \frac{r_+ - r_-}{2 r_-^2}
+= \frac{\sqrt{M^2 - Q^2}}{r_-^2} > 0.
+}}
+
+\p{\strong{Exponential energy pile-up.} Suppose an exterior emitter staying at
+large constant radius #{r_0 \gg r_+} radiates steadily at constant proper power
+#{P_e} toward the black hole for all advanced time #{v \ge v_0}. By
+\ref{fsip-0067}, as an infalling observer approaches the future inner Cauchy
+horizon #{H^+} (#{r = r_-}, #{V = 0}) with finite positive Kruskal rate
+#{c_V := (d V / d \tau_o)|_{V = 0} > 0}, the instantaneous received power
+grows as
+##{
+P_o(v)
+\approx P_e\biggl(\frac{c_V}{\kappa_-}\biggr)^2 e^{2 \kappa_- v},
+}
+and the cumulative received energy up to advanced time #{v} satisfies
+##{
+E_o(v)
+= \int_{v_0}^{v} P_o\, d \tau_o
+= \int_{v_0}^{v} P_e \frac{d v'}{d \tau_o}\, d v'
+\approx \frac{P_e\, c_V}{\kappa_-^2}\bigl(e^{\kappa_- v} - e^{\kappa_- v_0}\bigr),
+}
+diverging exponentially as #{v \to +\infty}. Even an arbitrarily weak steady
+radiation stream (or small ambient perturbations) therefore piles up to
+divergent classical energy density right along the inner Cauchy horizon #{H^+},
+preventing any smooth classical continuation across #{r = r_-} once
+gravitational backreaction is included \citet{sec. 4}{etesi2002non}.}
+
+\p{Notice that the two growth factors in #{P_o(v)} play complementary roles:
+one factor #{e^{\kappa_- v}} arises from individual photon frequency blueshift
+#{\omega_o / \omega_e}, while the second factor #{e^{\kappa_- v}} arises from
+compressing an infinite interval of exterior emission time #{d v} into a finite
+interval of observer proper time #{d \tau_o} approaching #{V = 0}.}
+
+\figure{
+\texfig{
+\begin{tikzpicture}[>=stealth, line cap=round, line join=round, scale=0.84]
+  % Left panel: Kerr/RN-style conformal diagram: gamma in I^-(p), p beyond H^+(S)
+  % H^+(S) is exact -45 deg null line x + y = 5.45 from i^+ = (3.55, 1.90) up-left to (1.45, 4.00)
+  \begin{scope}[shift={(0,0)}]
+    \node[font=\footnotesize\bfseries] at (2.30, 4.42) {Past-contained infinite worldline};
+
+    % Shaded I^-(p) wedge from p = (2.75, 3.70) with exact +-45 deg null boundaries
+    % Left boundary: y - x = 0.95 -> hits x=0.65 at y=1.60; Right boundary: x + y = 6.45 -> hits x=4.25 at y=2.20
+    \fill[blue!8] (2.75, 3.70) -- (0.65, 1.60) -- (0.65, 0.72) -- (4.25, 0.72) -- (4.25, 2.20) -- cycle;
+    \draw[thick, dashed, blue!60!black] (2.75, 3.70) -- (0.65, 1.60);
+    \draw[thick, dashed, blue!60!black] (2.75, 3.70) -- (4.25, 2.20);
+
+    % Spacelike hypersurface S along y = 0.72
+    \draw[very thick, teal!75!black] (0.65, 0.72) -- (4.10, 0.72);
+    \node[font=\scriptsize, teal!75!black] at (4.35, 0.72) {$S$};
+
+    % Future Cauchy horizon H^+(S): exact -45 deg red dashed line x + y = 5.45 from (3.55, 1.90) to (1.45, 4.00)
+    \draw[very thick, dashed, red!75!black] (3.55, 1.90) -- (1.45, 4.00);
+    \node[font=\scriptsize, red!75!black] at (1.02, 3.55) {$H^+(S)$};
+
+    % Future-inextendible infinite-proper-time curve gamma from q=(3.10, 0.72) to i^+=(3.55, 1.90)
+    \draw[very thick, orange!85!black, ->] (3.10, 0.72) .. controls (3.34, 1.15) and (3.48, 1.52) .. (3.53, 1.83);
+    \fill[orange!85!black] (3.10, 0.72) circle (2.2pt);
+    \node[font=\scriptsize, orange!85!black] at (3.10, 0.44) {$q$};
+    \node[font=\scriptsize, orange!85!black] at (3.75, 1.25) {$\gamma$};
+
+    % Open circle at ideal future infinity i^+ = (3.55, 1.90)
+    \fill[white] (3.55, 1.90) circle (2.6pt);
+    \draw[thick, red!75!black] (3.55, 1.90) circle (2.6pt);
+    \node[font=\scriptsize, red!75!black] at (3.92, 1.90) {$i^+$};
+
+    % Event p = (2.75, 3.70) strictly above H^+(S) (x + y = 6.45 > 5.45)
+    \fill[blue!75!black] (2.75, 3.70) circle (2.4pt);
+    \node[font=\scriptsize, blue!75!black] at (3.02, 3.80) {$p$};
+    \node[font=\scriptsize, blue!65!black] at (1.92, 1.85) {$I^-(p)$};
+
+    \node[font=\scriptsize, black!70] at (2.45, 0.04) {$\gamma \subset I^-(p)$ forces $p$ beyond $H^+(S)$};
+  \end{scope}
+
+  % Right panel: Parallel ingoing null wavefronts (slope -1) piling up below H^+(S)
+  \begin{scope}[shift={(5.55, 0)}]
+    \node[font=\footnotesize\bfseries] at (2.35, 4.42) {Inner-horizon wavefront pile-up};
+
+    % Future Cauchy horizon H^+(S): exact -45 deg line x + y = 5.45 from (3.55, 1.90) to (1.45, 4.00)
+    \draw[very thick, dashed, red!75!black] (3.55, 1.90) -- (1.45, 4.00);
+    \node[font=\scriptsize, red!75!black] at (1.02, 3.60) {$H^+(S)$};
+
+    % Exterior emitter worldline gamma rising toward i^+ = (3.55, 1.90)
+    \draw[very thick, black!70] (3.15, 0.72) .. controls (3.35, 1.15) and (3.48, 1.52) .. (3.53, 1.84);
+    \fill[white] (3.55, 1.90) circle (2.4pt);
+    \draw[thick, red!75!black] (3.55, 1.90) circle (2.4pt);
+    \node[font=\scriptsize, black!75] at (3.72, 1.12) {$\gamma$};
+
+    % Exponentially piling-up -45 deg ingoing null wavefronts (slope -1, parallel to H^+(S))
+    % Constant c = x + y increasing toward 5.45: c = 4.15, 4.65, 5.00, 5.22, 5.36
+    \draw[thick, orange!80!black] (3.23, 0.92) -- (1.60, 2.55);
+    \draw[thick, orange!80!black] (3.37, 1.28) -- (1.72, 2.93);
+    \draw[thick, orange!80!black] (3.46, 1.54) -- (1.82, 3.18);
+    \draw[thick, orange!80!black] (3.51, 1.71) -- (1.90, 3.32);
+    \draw[thick, orange!80!black] (3.53, 1.83) -- (1.98, 3.38);
+
+    % Infalling observer worldline gamma_o crossing all wavefronts and H^+(S) at (2.45, 3.00)
+    \draw[very thick, blue!75!black, ->] (1.65, 0.72) .. controls (1.95, 1.55) and (2.25, 2.40) .. (2.58, 3.62);
+    \node[font=\scriptsize, blue!75!black] at (1.55, 1.48) {$\gamma_o$};
+
+    % Blueshift annotation cleanly in upper-right white space above H^+(S)
+    \node[font=\scriptsize, orange!80!black] at (3.78, 3.45) {$\omega_o / \omega_e \sim e^{\kappa_- v}$};
+    \node[font=\scriptsize, black!70] at (2.45, 0.04) {flux $P_o \propto e^{2\kappa_- v}$ diverges at $H^+(S)$};
+  \end{scope}
+\end{tikzpicture}
+}
+\figcaption{Left: conformal causal diagram of a future-inextendible
+infinite-proper-time worldline #{\gamma} starting at #{q \in S} and approaching
+future timelike infinity #{i^+} inside #{I^-(p)}, forcing the past-enclosing
+event #{p} to lie beyond the future Cauchy horizon #{H^+(S)}. Right: ingoing
+null wavefronts emitted along #{\gamma} propagate parallel to #{H^+(S)} and
+pile up exponentially as #{v \to +\infty}, producing divergent blueshift
+#{\omega_o / \omega_e \sim e^{\kappa_- v}} and divergent energy flux for any
+infalling observer #{\gamma_o} crossing #{H^+(S)}.}
+}
