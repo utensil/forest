@@ -1,0 +1,154 @@
+\import{fdip-macros}
+\meta{agent-authored}{true}
+\tag{fdip}
+\taxon{Theorem}
+\title{External-angle Gauss–Bonnet and intrinsic subdivision invariance}
+\date{2026-12-24}
+
+\p{Let #{(M,\ell)} be a finite piecewise-Euclidean polytopal complex
+(#{\dim M=n\ge 0}, with or without boundary, no orientation required).
+For incident #{Q\subseteq F} and #{p\in\operatorname{relint}(Q)}, let
+#{Q_F^\perp} be the orthogonal complement of #{\operatorname{aff}(Q)}
+in #{\operatorname{aff}(F)}. The outward normal cone
+##{N_F(Q):=\bigl\{u\in Q_F^\perp : \langle u,x-p\rangle\le 0\text{ on }F\bigr\}}
+has \em{normalized external solid angle} #{0<\beta(Q,F)\le 1}
+(full sphere #{1}, #{\beta(F,F):=1}, #{\beta(Q,F)=\tfrac{1}{2}} on
+facets). With #{\operatorname{vol}_0(v):=1}, define for #{0\le j\le n}
+##{\kappa_j(M,\ell)
+:=\sum_{Q\in M_j}\operatorname{vol}_j(Q)
+\sum_{F\supseteq Q}(-1)^{\dim F-j}\,\beta(Q,F),}
+and at each vertex #{v\in M_0} set
+##{\kappa_v:=\sum_{k=0}^n(-1)^k\sum_{\substack{F\in M_k\\ F\ni v}}\beta(v,F).}
+Then (\citek{banchoff1970critical},
+\citek{cheegermullerschrader1984curvature},
+\citet{Definition 3.9, Theorems 3.10 and 3.12}{izmestiev2025discrete}):}
+
+\ol{
+\li{\strong{Exact finite Gauss–Bonnet.} Since #{\sum_{v\in F_0}\beta(v,F)=1}
+on every convex polytope #{F},
+##{\kappa_0(M,\ell)=\sum_{v\in M_0}\kappa_v=\chi(M)}
+identically at finite scale, matching #{r^{-1}\sdim\ker D_{M,U}} under
+the hypotheses of \ref{fdip-01M1}.}
+\li{\strong{Extrinsic Banchoff averaging.} For any piecewise-linear
+isometric realization #{M\hookrightarrow\RR^N} with height
+#{h_\xi(x):=\langle\xi,x\rangle},
+##{\mathbb{E}_{\xi\in S^{N-1}}\bigl\lbrack\kappa_v(h_\xi)\bigr\rbrack=\kappa_v,}
+independent of #{N} and of the realization.}
+\li{\strong{Intrinsic subdivision invariance.} For any isometric
+polyhedral subdivision #{\rho:(M',\ell')\to(M,\ell)} (no ambient
+embedding required),
+##{\kappa_j(M',\ell')=\kappa_j(M,\ell)\qquad(0\le j\le n),}
+contrasting with #{\rho^*\delta'_{w'}\ne\delta_w\rho^*} (\ref{fdip-01LT},
+\ref{fdip-01N1} Item 2).}
+\li{\strong{Polyhedral manifold specialization.} If #{(M,\ell)} is a
+Euclidean polyhedral #{n}-manifold (#{n\ge 2}) with dihedral angles
+#{\theta(Q,T)}, set the radian cone-angle deficits
+##{\varepsilon_Q:=2\pi-\sum_{T\supset Q}\theta(Q,T),\qquad
+\varepsilon_Q^{\partial}:=\pi-\sum_{T\supset Q}\theta(Q,T).}
+Then
+##{\begin{aligned}
+2\pi\,\kappa_{n-2}(M,\ell)
+&=\sum_{Q\in M_{n-2}^{\circ}}\varepsilon_Q\,\operatorname{vol}_{n-2}(Q)\\
+&\qquad+\sum_{Q\subset\partial M}\varepsilon_Q^{\partial}\,\operatorname{vol}_{n-2}(Q),
+\end{aligned}}
+so at #{n=2} both interior and boundary radian deficits equal
+#{2\pi\kappa_v} (recovering boundary turning angles and, for #{n\ge 2},
+Gibbons–Hawking–York hinge terms). If #{M} is closed, #{\kappa_v=0} at
+every flat vertex and at every vertex for odd #{n}.}
+}
+
+\proof{
+\p{\strong{Item 1.} Swapping sums and using #{\sum_{v\in F_0}\beta(v,F)=1}
+gives
+##{\kappa_0(M,\ell)
+=\sum_{F\in M}(-1)^{\dim F}\sum_{v\in F_0}\beta(v,F)
+=\chi(M).}}
+
+\p{\strong{Item 2.} On #{F\subset\RR^N}, #{\langle\xi,\cdot\rangle}
+peaks uniquely at #{v} iff the projection of #{\xi} onto
+#{\operatorname{aff}(F)} lies in the interior of #{N_F(v)}. Orthogonal
+factorization of the standard Gaussian #{\gamma_N} along
+#{\operatorname{aff}(F)\oplus\operatorname{aff}(F)^\perp} gives
+probability #{\beta(v,F)}; summing over #{F\ni v} proves Item 2.}
+
+\p{\strong{Item 3.} For #{Q'\in M'_j}, let #{C(Q')\in M} be its minimal
+coarse carrier. Fix #{F\in M} (#{\dim F=k}) containing #{C(Q')}, and
+let #{S_F(Q')} be the fine cells #{F'\subseteq F} with #{Q'\subseteq F'}
+and interior inside #{\operatorname{relint}(F)}. We show
+##{\begin{aligned}
+\sum_{F'\in S_F(Q')}&(-1)^{\dim F'-j}\,\beta(Q',F')\\
+&=\begin{cases}
+(-1)^{k-j}\,\beta(C(Q'),F) & \text{if }\dim C(Q')=j,\\
+0 & \text{if }\dim C(Q')>j.
+\end{cases}
+\end{aligned}}}
+
+\p{At #{k=j}, #{S_F(Q')=\{Q'\}} is immediate. For #{k>j}, pick
+#{p\in\operatorname{relint}(Q')} inside #{\operatorname{aff}(F)} with
+normal slice #{W:=(Q')_F^\perp\cong\RR^{k-j}}. Take a small convex
+polytope #{B\subset W} around #{0} so #{p+B} meets only fine cells
+containing #{Q'}, and set #{P:=F\cap(p+B)} and #{P_{F'}:=F'\cap(p+B)}.
+Their relative interiors partition the interior of #{P}, so
+##{\sum_{F'\in S_F(Q')}(-1)^{\dim F'-j}
+=\chi(P)-\chi(\partial P)=(-1)^{k-j}.}}
+
+\p{For generic #{\xi\in S_W} and small #{\varepsilon>0}, set
+##{L_{\xi,\varepsilon}
+:=\bigl\{x\in p+W : \langle\xi,x-p\rangle=\varepsilon\bigr\}.}
+Then #{\langle\xi,x-p\rangle\le 0} on #{F'} iff #{P_{F'}} misses
+#{L_{\xi,\varepsilon}}. The remaining cells #{S_F^+(Q';\xi)} partition
+the interior of #{U_{\xi,\varepsilon}:=P\cap L_{\xi,\varepsilon}} via
+slices of dimension #{\dim F'-j-1} when nonempty, giving
+##{\sum_{F'\in S_F^+(Q';\xi)}(-1)^{\dim F'-j}
+=\begin{cases}
+0 & \text{if }U_{\xi,\varepsilon}=\emptyset,\\
+(-1)^{k-j} & \text{if }U_{\xi,\varepsilon}\ne\emptyset.
+\end{cases}}}
+
+\p{Subtracting leaves #{(-1)^{k-j}} iff #{U_{\xi,\varepsilon}=\emptyset}.
+For #{\dim C(Q')=j}, this holds iff #{\xi\in N_F(C(Q'))}; for
+#{\dim C(Q')>j}, #{P} contains a segment through #{p} along
+#{\operatorname{aff}(C(Q'))}, so #{U_{\xi,\varepsilon}\ne\emptyset}
+generically. Averaging over #{\xi} using the Gaussian measure
+#{\beta(Q',F')} of #{N_{F'}(Q')\oplus(F')_F^\perp} proves the cell
+identity; summing over #{F} and #{Q'} gives Item 3.}
+
+\p{\strong{Item 4.} Along #{Q\in M_{n-2}}, #{\beta(Q,Q)=1},
+#{\beta(Q,E)=\tfrac{1}{2}}, and
+##{\beta(Q,T)=\frac{1}{2}-\frac{\theta(Q,T)}{2\pi}.}
+An interior link is a polygon (#{m_Q} facets, #{m_Q} top cells), giving
+#{\varepsilon_Q/(2\pi)}; a boundary link is a path (#{m_Q+1} facets,
+#{m_Q} top cells), giving #{\varepsilon_Q^{\partial}/(2\pi)}.}
+
+\p{For closed #{M}, set #{H_\xi^-(v):=\{x : \langle\xi,x-v\rangle\le 0\}}.
+By induction on #{k=\dim F}, any convex #{k}-polytope #{F}, vertex
+#{v\in F_0}, and generic #{\xi\in\operatorname{aff}(F)} satisfy
+##{\sum_{\substack{v\in G\subseteq F\\ G\subseteq H_\xi^-(v)}}(-1)^{\dim G}
+=\begin{cases}
+1 & \text{if }-\xi\in N_F(v),\\
+0 & \text{otherwise.}
+\end{cases}}}
+
+\p{Base #{k=0} is trivial. For #{k\ge 1}, slicing off #{v} yields the
+convex vertex figure #{V}. Faces #{G\supsetneq\{v\}} correspond to
+faces #{\sigma_G} of #{V} with #{\langle\xi,\cdot\rangle}-maximum #{u}
+in #{V_0\cap H_\xi^-(v)}:
+##{\begin{aligned}
+\sum_{\substack{v\in G\subseteq F\\ G\subseteq H_\xi^-(v)}}(-1)^{\dim G}
+&=1-\sum_{u\in V_0\cap H_\xi^-(v)}
+\sum_{\substack{u\in\sigma\subseteq V\\ \sigma\subseteq H_\xi^-(u)}}(-1)^{\dim\sigma}.
+\end{aligned}}
+By induction, only the unique minimum #{u_{\min}} of #{V} contributes
+#{1}; it lies outside #{H_\xi^-(v)} (leaving #{1}) iff
+#{-\xi\in N_F(v)}.}
+
+\p{Integrating over #{\xi\in S^{k-1}} gives
+##{\sum_{v\in G\subseteq F}(-1)^{\dim G}\,\beta(v,G)=\beta(v,F).}
+In a closed #{n}-manifold, #{\operatorname{Lk}(G)\cong S^{n-1-\dim G}}
+(#{\dim G<n}), so
+##{\sum_{F\supseteq G}(-1)^{\dim F}=(-1)^n.}
+Swapping sums gives #{\kappa_v=(-1)^n\kappa_v}, forcing #{\kappa_v=0}
+for odd #{n}. A flat vertex lies in the interior of a local convex
+#{n}-polytope, so the local cell identity of Item 3 at #{j=0}
+gives #{\kappa_v=0}.}
+}
