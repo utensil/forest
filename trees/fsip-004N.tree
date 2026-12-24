@@ -1,0 +1,157 @@
+\import{fsip-macros}
+\meta{agent-authored}{true}
+\taxon{Example}
+\title{Exact radius deformation of the compactified free boson}
+\tag{fsip}
+\tag{math}
+\tag{string-theory}
+\tag{homotopy-algebra}
+\date{2026-12-24}
+
+\p{Consider a closed bosonic string compactified on a circle #{S^1(R)} of radius
+#{R} as in \ref{fsip-001O}, with real left-moving and right-moving worldsheet
+coordinates #{\sigma^\pm = \tau \pm \sigma}, compact momenta
+#{p_L = \frac{n}{R} + \frac{w R}{\regge}} and
+#{p_R = \frac{n}{R} - \frac{w R}{\regge}}, and mass-squared spectrum
+##{
+M^2(R) = \frac{n^2}{R^2} + \frac{w^2 R^2}{\regge^2}
++ \frac{2}{\regge}(N_L + N_R - 2).
+}
+Varying the compactification radius smoothly by #{R \mapsto R + \delta R}
+shifts every momentum-winding state by
+##{
+\delta M^2
+= \biggl(-\frac{2 n^2}{R^2} + \frac{2 w^2 R^2}{\regge^2}\biggr)
+\frac{\delta R}{R}
+= -2\, p_L p_R\, \frac{\delta R}{R}.
+}}
+
+\p{Applying \ref{fsip-004M} to this circle background
+\citet{secs. 5.6, 9.3.4}{sen2024string}, the geometric deformation is generated
+algebraically by an exactly marginal solution of the Maurer–Cartan equation of
+\ref{fsip-004G},
+##{
+\Phi_0(\lambda)
+= \lambda\, \Phi_1 + \lambda^2 \Phi_2 + O(\lambda^3),
+\qquad
+\Phi_1 := c_L c_R\, \partial_+ X^{D - 1}\, \partial_- X^{D - 1}\, |0\rangle
+}
+(written in standard holomorphic worldsheet coordinates as
+#{c \bar{c}\, \partial X \bar{\partial} X\, |0\rangle}), where
+#{\ell_1(\Phi_1) = Q_B \Phi_1 = 0} because #{\partial_+ X^{D - 1} \partial_- X^{D - 1}}
+is a primary field of conformal weight #{(1, 1)}. By \ref{fsip-004M}, shifting
+around #{\Phi_0(\lambda)} replaces #{Q_B} by the nilpotent shifted kinetic
+operator
+##{
+\begin{aligned}
+\ell_1^{\Phi_0}(A)
+&= Q_B A + \lambda\, \ell_2(\Phi_1, A) \\
+&\quad + \lambda^2 \biggl(\ell_2(\Phi_2, A)
++ \frac{1}{2}\ell_3(\Phi_1, \Phi_1, A)\biggr) + O(\lambda^3).
+\end{aligned}
+}}
+
+\p{Evaluating the leading bracket #{\ell_2(\Phi_1, A)} on a zero-mode state
+#{|n, w\rangle} extracts the zero-mode eigenvalue of
+#{\partial_+ X^{D - 1} \partial_- X^{D - 1}}, which is strictly proportional to
+#{p_L p_R}. Thus the first-order mass shift induced by #{\ell_1^{\Phi_0}}
+reproduces #{\delta M^2 = -2\, p_L p_R\, \frac{\delta R}{R}} with
+#{\delta R / R \propto \lambda}, while higher brackets
+#{\ell_{m + 1}(\Phi_0^{\odot m}, A)} and higher-order corrections
+#{\Phi_2, \Phi_3, \dots} systematically assemble the exact finite-radius
+spectrum #{M^2(R + \Delta R)} \citet{secs. 5.6, 9.3.4}{sen2024string}.}
+
+\figure{
+\texfig{
+\begin{tikzpicture}[>=stealth, line cap=round, line join=round, scale=0.88]
+  % Left panel: M_{0,4} decomposition into s, t, u plumbing channels and central V_{0,4}
+  \begin{scope}[shift={(0,0)}]
+    \node[font=\footnotesize\bfseries] at (2.25, 4.30) {Moduli space $\mathcal{M}_{0,4}$};
+    % Outer circle representing M_{0,4}
+    \draw[thick, black!65] (2.25, 2.15) circle (1.82);
+
+    % Three shaded plumbing-channel regions around punctures at 90, 210, 330 deg
+    \fill[blue!10] (2.25, 3.22) circle (0.58);
+    \draw[thick, blue!65!black] (2.25, 3.22) circle (0.58);
+    \fill[blue!70!black] (2.25, 3.42) circle (1.8pt);
+    \node[font=\small, blue!70!black] at (2.25, 2.98) {$s$};
+
+    \fill[blue!10] (1.27, 1.54) circle (0.58);
+    \draw[thick, blue!65!black] (1.27, 1.54) circle (0.58);
+    \fill[blue!70!black] (1.10, 1.42) circle (1.8pt);
+    \node[font=\small, blue!70!black] at (1.44, 1.66) {$t$};
+
+    \fill[blue!10] (3.23, 1.54) circle (0.58);
+    \draw[thick, blue!65!black] (3.23, 1.54) circle (0.58);
+    \fill[blue!70!black] (3.40, 1.42) circle (1.8pt);
+    \node[font=\small, blue!70!black] at (3.06, 1.66) {$u$};
+
+    % Central elementary 4-string vertex region V_{0,4}
+    \node[font=\small\bfseries, red!70!black] at (2.25, 2.15) {$\mathcal{V}_{0,4}$};
+    \node[font=\scriptsize, black!70] at (2.25, 0.04) {channels $s,t,u$ and vertex $\mathcal{V}_{0,4}$};
+  \end{scope}
+
+  % Right panel: Twisted L_infinity bracket expansion
+  \begin{scope}[shift={(5.30, 0)}]
+    \node[font=\footnotesize\bfseries] at (2.90, 4.30) {Twisted bracket $\ell_n^{\Phi_0}$};
+
+    % LHS: shifted vertex
+    \fill[red!15] (0.55, 2.55) circle (0.35);
+    \draw[thick, red!70!black] (0.55, 2.55) circle (0.35);
+    \node[font=\scriptsize, red!70!black] at (0.55, 2.55) {$\ell_n^{\Phi_0}$};
+    \draw[thick] (0.55, 2.90) -- (0.55, 3.42);
+    \draw[thick] (0.28, 2.34) -- (-0.10, 1.98);
+    \draw[thick] (0.82, 2.34) -- (1.20, 1.98);
+    \node[font=\scriptsize] at (0.55, 1.98) {$\cdots$};
+
+    \node[font=\small] at (1.50, 2.55) {$=$};
+
+    % Term m=0
+    \fill[blue!10] (2.25, 2.55) circle (0.31);
+    \draw[thick, blue!65!black] (2.25, 2.55) circle (0.31);
+    \node[font=\scriptsize, blue!65!black] at (2.25, 2.55) {$\ell_n$};
+    \draw[thick] (2.25, 2.86) -- (2.25, 3.38);
+    \draw[thick] (2.00, 2.37) -- (1.68, 2.00);
+    \draw[thick] (2.50, 2.37) -- (2.82, 2.00);
+    \node[font=\scriptsize] at (2.25, 2.00) {$\cdots$};
+
+    \node[font=\small] at (3.08, 2.55) {$+$};
+
+    % Term m=1
+    \fill[blue!10] (3.85, 2.55) circle (0.35);
+    \draw[thick, blue!65!black] (3.85, 2.55) circle (0.35);
+    \node[font=\scriptsize, blue!65!black] at (3.85, 2.55) {$\ell_{n+1}$};
+    \draw[thick] (3.85, 2.90) -- (3.85, 3.38);
+    \draw[thick] (3.57, 2.34) -- (3.26, 2.00);
+    \draw[thick] (4.13, 2.34) -- (4.44, 2.00);
+    \node[font=\scriptsize] at (3.85, 2.00) {$\cdots$};
+    \draw[thick, dashed, red!70!black] (4.13, 2.75) -- (4.58, 3.14);
+    \fill[red!70!black] (4.58, 3.14) circle (2.0pt);
+    \node[font=\scriptsize, red!70!black, above] at (4.58, 3.18) {$\Phi_0$};
+
+    % Term m=2 (lower row with generous clearance)
+    \node[font=\small] at (1.58, 0.85) {$+\,\tfrac{1}{2!}$};
+    \fill[blue!10] (2.62, 0.85) circle (0.36);
+    \draw[thick, blue!65!black] (2.62, 0.85) circle (0.36);
+    \node[font=\scriptsize, blue!65!black] at (2.62, 0.85) {$\ell_{n+2}$};
+    \draw[thick] (2.62, 1.21) -- (2.62, 1.58);
+    \draw[thick] (2.32, 0.65) -- (2.00, 0.34);
+    \draw[thick] (2.92, 0.65) -- (3.24, 0.34);
+    \node[font=\scriptsize] at (2.62, 0.34) {$\cdots$};
+    \draw[thick, dashed, red!70!black] (2.93, 1.03) -- (3.42, 1.36);
+    \fill[red!70!black] (3.42, 1.36) circle (2.0pt);
+    \node[font=\scriptsize, red!70!black, right] at (3.46, 1.38) {$\Phi_0$};
+    \draw[thick, dashed, red!70!black] (2.98, 0.84) -- (3.54, 0.84);
+    \fill[red!70!black] (3.54, 0.84) circle (2.0pt);
+    \node[font=\scriptsize, red!70!black, right] at (3.58, 0.84) {$\Phi_0$};
+    \node[font=\small] at (4.72, 0.85) {$+\,\cdots$};
+  \end{scope}
+\end{tikzpicture}
+}
+\figcaption{Left: decomposition of the 4-punctured sphere moduli space
+#{\mathcal{M}_{0, 4}} into three plumbing-channel regions (#{s}, #{t}, #{u})
+surrounding the central elementary 4-string vertex #{\mathcal{V}_{0, 4}}.
+Right: graphical expansion of the twisted #{L_\infty} bracket
+#{\ell_n^{\Phi_0}} as a weighted sum over elementary brackets with
+#{m = 0, 1, 2, \dots} background insertions #{\Phi_0}.}
+}

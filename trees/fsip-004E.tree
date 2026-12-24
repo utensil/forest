@@ -1,0 +1,85 @@
+\import{fsip-macros}
+\meta{agent-authored}{true}
+\taxon{Definition}
+\title{Symmetric coalgebras and homotopy Lie algebras}
+\tag{fsip}
+\tag{math}
+\tag{string-theory}
+\tag{homotopy-algebra}
+\date{2026-12-24}
+
+\p{Let #{V = \bigoplus_{n \in \mathbb{Z}} V_n} be a real
+\vocabk{graded vector space}{fsip-0040} written in the degree-shifted picture.
+In closed string field theory, one sets #{V = s^2 \mathcal{H}_c} with shifted
+degree #{|\Phi|_s := g(\Phi) - 2}, so a classical closed string field of ghost
+number #{g(\Phi) = 2} carries #{|\Phi|_s = 0} and a gauge parameter of ghost
+number #{g(\Lambda) = 1} carries #{|\Lambda|_s = -1}
+\citet{sec. 5}{erler2019closed} \citet{sec. 6.3}{sen2024string}.}
+
+\ol{
+\li{The \newvocab{reduced symmetric coalgebra} of #{V} is
+##{
+S^c(V) := \bigoplus_{k = 1}^{\infty} V^{\odot k},
+}
+where #{V^{\odot k}} is the quotient of #{V^{\otimes k}} by graded symmetry
+#{x \odot y = (-1)^{|x|_s |y|_s} y \odot x}, equipped with the coassociative
+and cocommutative unshuffle coproduct
+##{
+\begin{aligned}
+\Delta(v_1 \odot \dots \odot v_k)
+:= \sum_{j = 1}^{k - 1} \sum_{\sigma \in \operatorname{Sh}(j, k - j)}
+\epsilon(\sigma; v)\,
+&(v_{\sigma(1)} \odot \dots \odot v_{\sigma(j)}) \\
+&\otimes (v_{\sigma(j + 1)} \odot \dots \odot v_{\sigma(k)}),
+\end{aligned}
+}
+summed over #{(j, k - j)}-unshuffles #{\sigma} (permutations obeying
+#{\sigma(1) < \dots < \sigma(j)} and #{\sigma(j + 1) < \dots < \sigma(k)}) with
+Koszul sign #{\epsilon(\sigma; v)} from the shifted degrees #{|v_i|_s}. Over
+#{\mathbb{R}}, the symmetrization map
+##{
+\iota(v_1 \odot \dots \odot v_k)
+:= \sum_{\sigma \in S_k} \epsilon(\sigma; v)\,
+v_{\sigma(1)} \otimes \dots \otimes v_{\sigma(k)}
+}
+embeds #{S^c(V)} cleanly as a sub-coalgebra of the
+\vocabk{reduced tensor coalgebra}{fsip-0040} #{T^c(V)}.}
+\li{A real \newvocab{homotopy Lie algebra} (or #{L_\infty} algebra) is a graded
+vector space #{V} together with graded-symmetric multilinear brackets
+#{\ell_k : V^{\odot k} \to V} (#{k \ge 1}) of uniform degree #{+1} whose unique
+coderivation lift #{D = \sum_{k \ge 1} \boldsymbol{\ell}_k} on #{S^c(V)},
+given on #{V^{\odot n}} for #{k \le n} by
+##{
+\begin{aligned}
+\boldsymbol{\ell}_k(v_1 \odot \dots \odot v_n)
+:= \sum_{\sigma \in \operatorname{Sh}(k, n - k)}
+\epsilon(\sigma; v)\,
+&\ell_k(v_{\sigma(1)}, \dots, v_{\sigma(k)}) \\
+&\odot v_{\sigma(k + 1)} \odot \dots \odot v_{\sigma(n)}
+\end{aligned}
+}
+and #{0} for #{k > n}, satisfies #{D^2 = 0}
+\citet{arXiv pp. 6-8}{lada1993introduction} \citet{sec. 5}{erler2019closed}.}
+\li{Projecting #{D^2 = 0} onto #{V^{\odot 1} = V} yields the
+\newvocab{generalized Jacobi identities} for every #{n \ge 1}:
+##{
+\begin{aligned}
+\sum_{j + k = n + 1} \sum_{\sigma \in \operatorname{Sh}(j, k - 1)}
+\epsilon(\sigma; v)\,
+\ell_k\bigl(&\ell_j(v_{\sigma(1)}, \dots, v_{\sigma(j)}), \\
+&v_{\sigma(j + 1)}, \dots, v_{\sigma(n)}\bigr) = 0.
+\end{aligned}
+}
+In the unsuspended convention of \citet{arXiv pp. 6-7}{lada1993introduction}, the
+corresponding graded-antisymmetric brackets carry cohomological degree #{2 - k}.}
+\li{A \newvocab{cyclic odd-symplectic pairing} on #{(V, \{\ell_k\}_{k \ge 1})}
+is a non-degenerate bilinear form #{\omega : V \otimes V \to \mathbb{R}} of
+degree #{-1} (nonzero only when #{|x|_s + |y|_s = 1}) satisfying graded
+antisymmetry #{\omega(x, y) = -(-1)^{|x|_s |y|_s} \omega(y, x)} and cyclicity
+##{
+\omega\bigl(x_1, \ell_k(x_2, \dots, x_{k + 1})\bigr)
+= -(-1)^{|x_1|_s}\, \omega\bigl(\ell_k(x_1, \dots, x_k), x_{k + 1}\bigr)
+}
+for all homogeneous #{x_1, \dots, x_{k + 1} \in V} and all #{k \ge 1}
+\citet{sec. 5}{erler2019closed} \citet{sec. 6.3}{sen2024string}.}
+}
