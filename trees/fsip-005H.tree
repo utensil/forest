@@ -1,0 +1,114 @@
+\import{fsip-macros}
+\meta{agent-authored}{true}
+\taxon{Example}
+\title{Monopole sign inversion through a closed charge-conjugating ring}
+\tag{fsip}
+\tag{math}
+\tag{string-theory}
+\tag{geometric-algebra}
+\date{2026-12-24}
+
+\p{Compute the non-Abelian holonomy action of \ref{fsip-005E} explicitly for
+#{G = \operatorname{Spin}(3)} broken to the double cover
+#{\operatorname{Pin}(2) \subset \operatorname{Spin}(3)}
+(equivalently #{\operatorname{SO}(3) \to \operatorname{O}(2)}) in #{\Cl(3, 0)}
+\citet{secs. 2, 4.2, 4.3}{bucher1991alice}. The identity component is
+#{H_0 = \operatorname{Spin}(2) = \{\exp(\frac{1}{2}\theta \hat{B})\}} with
+#{\pi_1(H_0) \cong \mathbb{Z}}, while the disconnected component consists of
+#{\pi}-rotors #{R_\perp} orthogonal to #{\hat{B}} satisfying
+#{R_\perp \hat{B} \tilde{R}_\perp = -\hat{B}}.}
+
+\p{By \ref{fsip-005E}, conjugating a closed loop
+#{\alpha(s) = \exp(2\pi n s\, \hat{B})} (#{s \in [0, 1]}, #{n \in \mathbb{Z}},
+with #{\alpha(0) = \alpha(1) = 1}) in #{\operatorname{Spin}(2)} by the
+[linking holonomy](fsip-005G) #{R_\perp} gives
+##{
+R_\perp\, \exp(2\pi n s\, \hat{B})\, \tilde{R}_\perp
+= \exp\bigl(-2\pi n s\, \hat{B}\bigr),
+}
+so the nontrivial generator of #{\pi_1(\mathbb{R}P^2) \cong \mathbb{Z}_2} acts
+on #{\pi_2(\mathbb{R}P^2) \cong \mathbb{Z}} by exact sign inversion
+#{n \mapsto -n}.}
+
+\p{\strong{Flux conservation and Cheshire charge transfer.} Start with a
+charge-neutral closed [charge-conjugating ring](fsip-005G) and a magnetic
+monopole of charge #{+q} below it inside a large enclosing sphere #{S^2}, whose
+total magnetic flux is #{+q}. Transport the monopole smoothly upward through
+the interior of the ring. Because its trajectory links the ring once, the
+unbroken #{\operatorname{Spin}(2)} generator reverses relative to the distant
+basepoint, so the emerging monopole carries local charge #{-q}.}
+
+\p{Continuous deformation of the field inside #{S^2} cannot change the homotopy
+class on the distant boundary #{S^2}, where the total flux remains #{+q}.
+Subtracting the local monopole charge #{-q} shows that the closed ring has
+acquired [delocalized loop charge](fsip-005G)
+##{
+Q_r = (+q) - (-q) = +2 q,
+}
+stored topologically in the twisted gauge field threading the ring rather than
+on any local segment of the core \citet{sec. 4.3}{bucher1991alice}.}
+
+\figure{
+\texfig{
+\begin{tikzpicture}[>=stealth, line cap=round, line join=round, scale=0.84]
+  % Left panel: Genuine Hopf link (Lk = +-1) of U_g(M_{D-p-1}) and W(C_p)
+  \begin{scope}[shift={(0,0)}]
+    \node[font=\footnotesize\bfseries] at (2.25, 4.35) {Topological linking};
+
+    % Charged loop W(C_p) centered left at (1.55, 2.15), rx=1.20, ry=0.72
+    \draw[very thick, orange!80!black] (1.55, 2.15) ellipse (1.20 and 0.72);
+
+    % Deformed symmetry surface U_g(M') (dashed), centered right at (2.85, 2.15), rx=1.18, ry=1.35
+    \draw[thick, dashed, blue!45] (2.85, 2.15) ellipse (1.18 and 1.35);
+
+    % Symmetry surface U_g(M) centered right at (2.80, 2.15), rx=0.88, ry=1.18
+    % Two intersections with orange ellipse at approx (2.15, 2.77) [top] and (2.15, 1.53) [bottom]
+    % At TOP crossing: Blue goes OVER Orange (mask orange then draw blue)
+    \draw[white, line width=4.8pt] (2.00, 2.65) .. controls (2.12, 2.86) and (2.26, 3.00) .. (2.40, 3.12);
+    \draw[very thick, blue!70!black] (2.80, 2.15) ellipse (0.88 and 1.18);
+
+    % At BOTTOM crossing: Orange goes OVER Blue (and over dashed blue)
+    \draw[white, line width=4.8pt] (1.50, 1.43) .. controls (1.92, 1.43) and (2.28, 1.54) .. (2.52, 1.72);
+    \draw[very thick, orange!80!black] (1.35, 1.44) arc (-100:-20:1.20 and 0.72);
+
+    % Labels cleanly outside curves
+    \node[font=\scriptsize, orange!80!black] at (0.72, 1.05) {$W(C_p)$};
+    \node[font=\scriptsize, blue!70!black] at (3.68, 3.65) {$U_g(M_{D-p-1})$};
+    \node[font=\scriptsize, black!70] at (2.25, 0.04) {Hopf linking ($\operatorname{Lk} = \pm 1$)};
+  \end{scope}
+
+  % Right panel: Monopole passing through closed Alice ring with enclosing S^2
+  \begin{scope}[shift={(5.45, 0)}]
+    \node[font=\footnotesize\bfseries] at (2.45, 4.35) {Charge-conjugating ring};
+
+    % Enclosing sphere S^2 (dashed circle)
+    \draw[thick, dashed, black!50] (2.45, 2.15) circle (1.72);
+    \node[font=\scriptsize, black!65] at (3.92, 3.55) {$S^2$};
+
+    % Back half of Alice ring
+    \draw[very thick, red!75!black] (1.55, 2.15) arc (180:0:0.90 and 0.34);
+
+    % Monopole worldline passing up through the ring (arrow stops cleanly below upper dot)
+    \draw[very thick, blue!70!black, ->] (2.45, 0.95) -- (2.45, 3.24);
+    \fill[blue!75!black] (2.45, 0.95) circle (2.4pt);
+    \fill[blue!75!black] (2.45, 3.40) circle (2.4pt);
+
+    % White mask & front half of Alice ring passing OVER worldline
+    \draw[white, line width=4.5pt] (2.25, 1.81) -- (2.65, 1.81);
+    \draw[very thick, red!75!black] (1.55, 2.15) arc (180:360:0.90 and 0.34);
+
+    % Charge labels in clean white regions
+    \node[font=\scriptsize, blue!75!black, left] at (2.30, 1.05) {$+q$};
+    \node[font=\scriptsize, blue!75!black, left] at (2.30, 3.32) {$-q$};
+    \node[font=\scriptsize, red!75!black] at (3.42, 1.52) {$+2q$};
+    \node[font=\scriptsize, black!70] at (2.45, 0.04) {total flux on $S^2$: $(-q)+(+2q)=+q$};
+  \end{scope}
+\end{tikzpicture}
+}
+\figcaption{Left: a codimension-#{(p + 1)} topological symmetry operator
+#{U_g(M_{D - p - 1})} linking a #{p}-dimensional charged operator #{W(C_p)} and
+deforming freely (dashed) without altering correlation functions. Right: a
+magnetic monopole of charge #{+q} passing through a closed charge-conjugating
+ring reverses local charge to #{-q} while transferring #{+2 q} delocalized loop
+charge to the ring so total flux on an enclosing sphere #{S^2} is conserved.}
+}
