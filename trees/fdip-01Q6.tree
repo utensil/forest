@@ -1,0 +1,96 @@
+\import{fdip-macros}
+\meta{agent-authored}{true}
+\tag{fdip}
+\taxon{Theorem}
+\title{Nearest-point energy projection and Clifford pseudoscalar chain rule}
+\date{2026-12-24}
+
+\p{Let #{(V, q)} be a finite-dimensional quadratic space over a field
+#{k} of characteristic different from #{2}, with symmetric bilinear
+polar form
+##{b_q(u, v) := \frac{1}{2}\bigl(q(u + v) - q(u) - q(v)\bigr).}
+Let #{\pi : V \to V_S} be a linear surjection with kernel
+#{V_C := \ker \pi} (#{\dim V_S = n_S}, #{\dim V_C = n_C},
+#{n = n_S + n_C}). Assume only that the eliminated restriction
+#{q_C := q|_{V_C}} is nondegenerate (#{q} itself may be degenerate).
+Let #{j_h : V_S \to V} be the unique harmonic extension satisfying
+#{\pi \circ j_h = \bbI_{V_S}} and #{\im(j_h) = V_C^{\perp_q}}, and
+define the coarse form #{q_S(u) := q(j_h u)}.}
+
+\ol{
+\li{\strong{Pythagorean energy split and tower monotonicity (allowing singular #{q}).}
+#{V = V_C^{\perp_q} \oplus V_C} holds unconditionally, #{\pi}
+restricts to an isomorphism
+#{\operatorname{rad}(q) \xrightarrow{\sim} \operatorname{rad}(q_S)},
+and every #{v \in V} decomposes uniquely as
+#{v = j_h(\pi v) + v_\perp} (#{v_\perp \in V_C}) with
+##{q(v) = q_S(\pi v) + q_C(v_\perp).}
+Over an ordered field with #{q \succeq 0} and #{q_C \succ 0},
+#{j_h(u)} uniquely minimizes #{q(v)} over #{\pi(v) = u}. Moreover, for
+any two-step coarse-graining tower
+#{V \xrightarrow{\pi_2} V_1 \xrightarrow{\pi_1} V_0} with
+positive-definite eliminated fibers, coarse energies satisfy
+#{q_{V_0}(\pi_1 \pi_2 v) \le q_{V_1}(\pi_2 v) \le q(v)}, so the
+residual energies satisfy
+##{0 \le q(v) - q_{V_1}(\pi_2 v) \le q(v) - q_{V_0}(\pi_1 \pi_2 v)}
+(nonincreasing under refinement toward #{V} and nondecreasing under
+coarsening).}
+
+\li{\strong{Basis-free pseudoscalar volume and Clifford signed-discriminant law.}
+For any linear section #{s_0 : V_S \to V}, the unipotent shear
+#{U(s_0(u) + w) := j_h(u) + w} satisfies #{(U - \bbI)^2 = 0} and hence
+#{\Lambda^n U = \bbI} on #{\Lambda^n V}. Thus
+##{\begin{aligned}
+\Phi : \Lambda^{n_S} V_S \otimes \Lambda^{n_C} V_C &\xrightarrow{\sim} \Lambda^n V, \\
+I_S \otimes I_C &\longmapsto s_0(I_S) \wedge I_C = j_h(I_S) \wedge I_C
+\end{aligned}}
+is canonical and independent of #{s_0}. Under the Gram-determinant pairing
+##{\langle u_1 \wedge \cdots \wedge u_n,\; v_1 \wedge \cdots \wedge v_n \rangle_{\Lambda^n q} := \det\bigl(b_q(u_i, v_j)\bigr),}
+any nonzero pseudoscalars #{I_S \in \Lambda^{n_S} V_S},
+#{I_C \in \Lambda^{n_C} V_C}, and #{I := \Phi(I_S \otimes I_C)} obey
+##{\langle I, I \rangle_{\Lambda^n q}
+= \langle I_S, I_S \rangle_{\Lambda^{n_S} q_S}\,
+  \langle I_C, I_C \rangle_{\Lambda^{n_C} q_C}}
+for all #{q} (both sides zero when #{q} is degenerate). In the
+\vocabk{Clifford algebra}{ca-0006} #{\operatorname{Cl}(V, q)} (with
+#{u^2 = +q(u)}), orthogonality #{j_h(V_S) \perp_q V_C} yields
+#{I = j_h(I_S) I_C} and
+##{I^2 = \bigl(j_h(I_S) I_C\bigr)^2 = (-1)^{n_S n_C} \bigl(j_h(I_S)\bigr)^2 I_C^2.}
+Whenever #{q} (equivalently #{q_S}) is nondegenerate, bare determinant
+classes obey #{d(q) = d(q_S) d(q_C)}, and the signed discriminants
+#{\delta(q) := (-1)^{n(n - 1)/2} d(q)} (\ref{fdip-0044}) obey
+##{\delta(q) = (-1)^{n_S n_C}\,\delta(q_S)\,\delta(q_C).}}
+}
+
+\proof{
+\p{For item 1, nondegeneracy of #{q_C} makes #{b_{q_C} : V_C \to V_C^\vee}
+an isomorphism, so #{V_C \cap V_C^{\perp_q} = 0} and
+#{\dim V_C^{\perp_q} \ge \dim V - \dim V_C = n_S}, giving
+#{V = V_C^{\perp_q} \oplus V_C}. Thus #{\pi} restricts to an
+isomorphism #{V_C^{\perp_q} \xrightarrow{\sim} V_S} with inverse
+#{j_h}, mapping #{\operatorname{rad}(q) \subseteq V_C^{\perp_q}} onto
+#{\operatorname{rad}(q_S)}. Orthogonality yields
+#{q(v) = q_S(\pi v) + q_C(v_\perp)}. Over an ordered field with
+#{q_C \succ 0}, applying the split to #{\pi_2} and then to #{\pi_1}
+gives
+##{q(v) - q_{V_0}(\pi_1 \pi_2 v) = \bigl(q(v) - q_{V_1}(\pi_2 v)\bigr) + \bigl(q_{V_1}(\pi_2 v) - q_{V_0}(\pi_1 \pi_2 v)\bigr)}
+with both summands nonnegative, proving tower monotonicity.}
+
+\p{For item 2, #{U = \bbI + (j_h - s_0) \circ \pi} has
+#{\im(j_h - s_0) \subseteq \ker \pi}, so #{(U - \bbI)^2 = 0}. Hence
+#{\Lambda^n U = \bbI} and #{s_0(I_S) \wedge I_C = j_h(I_S) \wedge I_C}.
+Since #{j_h(V_S) \perp_q V_C}, the Gram matrix of a split basis is
+block-diagonal, factoring the exterior Gram determinant across the two
+summands.}
+
+\p{In #{\operatorname{Cl}(V, q)}, orthogonal vectors anticommute;
+choosing orthogonal bases of #{j_h(V_S)} and #{V_C} (existing over
+#{\operatorname{char} k \ne 2} even when #{q} is degenerate) sends
+#{j_h(I_S) \wedge I_C} to #{j_h(I_S) I_C}. Passing the #{n_S} vectors
+of #{j_h(I_S)} past the #{n_C} vectors of #{I_C} yields
+#{j_h(I_S) I_C = (-1)^{n_S n_C} I_C j_h(I_S)}, so
+#{I^2 = (-1)^{n_S n_C}(j_h(I_S))^2 I_C^2}. For nondegenerate #{q},
+the square class of #{I^2} is #{\delta(q)} (since
+#{\binom{n}{2} - \binom{n_S}{2} - \binom{n_C}{2} = n_S n_C}), proving
+#{\delta(q) = (-1)^{n_S n_C} \delta(q_S) \delta(q_C)}.}
+}
