@@ -1,0 +1,105 @@
+\import{fdip-macros}
+\meta{agent-authored}{true}
+\tag{fdip}
+\taxon{Proposition}
+\title{Field-general holonomy rank obstruction and involutive-field Hermitian pairings}
+\date{2026-12-24}
+
+\p{Let #{K} be a finite connected cellular complex, #{k} a field,
+#{V} a #{k}-vector space of rank #{r \ge 1}, and
+#{U : K_1 \to \mathrm{GL}_k(V)} a #{1}-cochain
+\vocabk{connection}{fdip-006D} with twisted coboundary
+##{(\extd_U f)(e) := f(v_+) - U(e) f(v_-)}
+on each oriented edge #{e = (v_- \to v_+)}. Fix a base vertex
+#{v_0 \in K_0} and let #{H_U \le \mathrm{GL}_k(V)} be its
+loop-holonomy group.}
+
+\ol{
+\li{\strong{General-rank holonomy obstruction.}
+#{\ker \extd_U \cong V^{H_U}} (\ref{fdip-006F}), so
+##{\operatorname{rk} \extd_U = r |K_0| - \dim_k V^{H_U}.}
+This rank strictly exceeds #{r(|K_0| - 1)} whenever #{H_U} acts
+nontrivially on #{V}, and attains full rank #{r |K_0|} iff
+#{V^{H_U} = 0}. When #{U} is flat on every #{2}-cell,
+#{\ker \extd_U = H^0(K; \mathcal{L}_U)} for the flat local system
+#{\mathcal{L}_U}.}
+
+\li{\strong{Unicyclic coboundary determinant.}
+On a connected unicyclic graph (#{|K_1| = |K_0|}) with cycle holonomy
+#{u \in \mathrm{GL}_k(V)}, counting bases give
+##{\det \extd_U = \alpha \det(\bbI_V - u)}
+for a nonzero scalar #{\alpha \in k^\times} (with #{\alpha = \pm 1}
+when every vertex has in-degree #{1}). Hence #{\det \extd_U = 0} iff
+#{1} is an eigenvalue of #{u}.}
+
+\li{\strong{Involutive-field pairings and invariant Laplacian determinant.}
+Let #{(k, \sigma)} be a field with involution #{a \mapsto \bar{a}}
+(including #{\sigma = \mathrm{id}_k}), #{H_F} a rank-#{r}
+nondegenerate #{\sigma}-Hermitian fiber, #{U : K_1 \to \mathrm{U}(H_F)}
+unitary, and #{w(c) \in (k^\sigma)^\times} invertible weights. The
+nondegenerate pairing
+##{\langle f, g \rangle_w := \sum_c w(c) \langle f(c), g(c) \rangle_{H_F}}
+defines the self-adjoint twisted Laplacian
+#{\Delta_U := \extd_U^\dagger \extd_U} (matching #{+L_\theta} of
+\ref{fdip-006G} at #{w_v = 1} and #{-L_w} of the
+\vocabk{weighted graph Laplacian}{fdip-0007} when #{U} is trivial).
+On any connected unicyclic graph, the endomorphism determinant
+##{\det(\Delta_U)
+= \Bigl(\prod_{e \in K_1} w_e\Bigr)^r
+  \Bigl(\prod_{v \in K_0} w_v^{-1}\Bigr)^r
+  \det(\bbI_{H_F} - u)\,\sigma\bigl(\det(\bbI_{H_F} - u)\bigr)}
+is basis-, orientation-, and gauge-invariant (\citek{kenyon2011spanning}).
+At #{r = 1}, it reduces to
+##{\det(\Delta_U) = \Bigl(\prod_{e \in K_1} w_e\Bigr)\Bigl(\prod_{v \in K_0} w_v^{-1}\Bigr)(1 - u)\,\sigma(1 - u),}
+which equals #{N_{k/k^\sigma}(1 - u)} times the weight ratio when
+#{\sigma \ne \mathrm{id}_k} and #{(1 - u)^2} times the weight ratio
+when #{\sigma = \mathrm{id}_k}, vanishing iff #{u = 1} and
+specializing to \ref{fdip-006G}.}
+
+\li{\strong{Isotropy over finite fields versus ordered-field positivity.}
+Over finite fields, #{\ker \Delta_U} can strictly exceed
+#{\ker \extd_U}: on #{2} vertices joined by #{6} parallel edges over
+#{\FF_9} (with Frobenius involution #{\sigma(a) = a^3}, or equally
+#{\sigma = \mathrm{id}}), #{r = 1}, unit weights, and
+#{U = (1, 1, 1, -1, -1, -1)}, one has #{\ker \extd_U = 0} yet
+#{\Delta_U \equiv 0}. Whenever #{k^\sigma = F} is ordered, #{k = F} or
+#{k = F(\sqrt{-d})} (#{d > 0}), #{H_F} is positive definite, and
+#{w(c) > 0}, one has #{\ker \Delta_U = \ker \extd_U} without appeal to
+#{\CC}.}
+}
+
+\proof{
+\p{Item 1 follows from \ref{fdip-006F}: trivializing #{U} on a
+spanning tree #{T \subset K_1} makes #{f \in \ker \extd_U} constant
+along #{T} with value #{f(v_0) \in V^{H_U}}.}
+
+\p{For item 2, trimming pendant leaves extracts block-triangular
+factors #{+\bbI_V} (outward) or #{-U(e)} (inward). On the cycle #{C},
+reversing #{e = (v_- \to v_+)} to #{\bar{e} = (v_+ \to v_-)} with
+#{U(\bar{e}) = U(e)^{-1}} multiplies #{\det \extd_U} by
+#{(-1)^r (\det U(e))^{-1}}.}
+
+\p{Once #{C} is directed cyclically, every vertex has in-degree #{1},
+so vertex gauge changes preserve #{\det \extd_U}; spanning-tree gauge
+then gives #{\pm \det(\bbI_V - u)}. Restoring original orientations
+yields #{\det \extd_U = \alpha \det(\bbI_V - u)} with
+#{\alpha = \pm \prod_{e \in S} \det U(e)}, where #{S} comprises the
+inward leaves and cycle edges opposite the cyclic orientation.}
+
+\p{For item 3, fix a basis of #{H_F} with Gram matrix #{G_F}.
+Unitarity #{U(e)^* G_F U(e) = G_F} gives #{\alpha \sigma(\alpha) = 1}.
+Since #{|K_1| = |K_0|}, #{(\det G_F)^{|K_0|}} cancels between
+#{M_0 = W_0 \otimes G_F} and #{M_1 = W_1 \otimes G_F}:
+##{\det(\Delta_U) = \det(M_0^{-1} \extd_U^* M_1 \extd_U)
+= \Bigl(\prod_{e} w_e\Bigr)^r \Bigl(\prod_{v} w_v^{-1}\Bigr)^r
+  \det(\extd_U)\,\sigma(\det(\extd_U)).}
+Substituting item 2 yields the invariant determinant. At #{r = 1},
+#{(1 - u)\,\sigma(1 - u) = 0 \iff u = 1} since #{k} is a field.}
+
+\p{For item 4, on the #{6}-edge #{\FF_9} example each edge gives
+#{f_1 \mp f_0}, so #{\ker \extd_U = 0} (as #{2 \ne 0} in #{\FF_9})
+while #{\Delta_U = \operatorname{diag}(6, 6) \equiv 0 \pmod 3}. In the
+ordered-field case, #{\Delta_U f = 0} forces
+#{\langle \extd_U f, \extd_U f \rangle_w = 0} and hence
+#{\extd_U f = 0}.}
+}

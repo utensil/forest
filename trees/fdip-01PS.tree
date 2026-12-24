@@ -1,0 +1,72 @@
+\import{fdip-macros}
+\meta{agent-authored}{true}
+\tag{fdip}
+\taxon{Theorem}
+\title{Integral cokernel defect conservation and spanning-forest product law}
+\date{2026-12-24}
+
+\p{Let #{(K, w)} be a finite graph with integral edge weights
+#{w_e \in \ZZ_{\ge 0}} and integral mass #{m^2 \in \ZZ_{>0}} (without
+requiring #{K} to be connected). Let #{L_w \preceq 0} be the
+negative-semidefinite \vocabk{weighted graph Laplacian}{fdip-0007},
+and set #{Q := m^2 \bbI - L_w : L \to L^\vee} (as in the
+[Gaussian induced action](fdip-005R)) on #{L = \ZZ^{K_0}}.
+Alternatively, let #{m = 0}, assume the positive-weight support
+subgraph with edges #{w_e > 0} is connected, pick a root #{v_0 \in K_0},
+and take the reduced operator #{(-L_w)_0} on #{L_0 = \ZZ^{K_0 \setminus \{v_0\}}}.}
+
+\p{Decompose the finite abelian cokernel into its primary parts,
+##{\begin{aligned}
+M(Q) &:= L^\vee / Q(L) \cong \bigoplus_{p} M_p(Q), \\
+\ell_p(Q) &:= \operatorname{length}_{\ZZ_p}(M_p(Q)) = v_p(\det Q),
+\end{aligned}}
+indexed by primes #{p}. Then:}
+
+\ol{
+\li{\strong{Finiteness and bad-prime characterization.}
+#{\ell_p(Q) = 0} for all but finitely many primes #{p}, and
+#{\ell_p(Q) > 0} if and only if #{\ker(Q \bmod p) \ne 0} over
+#{\FF_p}. (At #{p = 2}, this is the kernel of the symmetric bilinear
+pairing rather than the quadratic-form radical.)}
+
+\li{\strong{Global defect conservation.}
+The local #{p}-adic defect lengths satisfy the exact product law
+##{\prod_{p} p^{\ell_p(Q)}
+= \det Q
+= \sum_{(F, R)} m^{2|R|} \prod_{e \in F} w_e,}
+equivalently
+##{|\det Q|_\infty \prod_p |\det Q|_p = 1,}
+summed over all rooted spanning forests #{(F, R)} of #{K} (\ref{fdip-005V}).
+When #{m = 0} with connected positive-weight support,
+##{\prod_{p} p^{\ell_p((-L_w)_0)}
+= \det((-L_w)_0)
+= \sum_{T} \prod_{e \in T} w_e,}
+summed over spanning trees #{T}, and #{M((-L_w)_0)} is the critical
+group of #{(K, w)}.}
+}
+
+\proof{
+\p{Since #{Q} is positive definite over #{\QQ}, #{\det Q > 0}. Over
+the principal ideal domain #{\ZZ}, Smith normal form yields unimodular
+#{U, V \in \mathrm{GL}_n(\ZZ)} (#{n = |K_0|}) with
+#{U Q V = \operatorname{diag}(d_1, \dots, d_n)} and
+#{d_1 \mid d_2 \mid \cdots \mid d_n}. Thus
+##{M(Q) \cong \bigoplus_{i=1}^n \ZZ / d_i \ZZ,
+\qquad
+|M(Q)| = \prod_{i=1}^n d_i = \det Q.}
+}
+
+\p{By primary decomposition, #{|M_p(Q)| = p^{\ell_p(Q)}} with
+#{\ell_p(Q) = \sum_{i=1}^n v_p(d_i) = v_p(\det Q)}. Hence
+#{\ell_p(Q) = 0} whenever #{p \nmid \det Q}, and
+##{\ell_p(Q) > 0 \iff p \mid \det Q \iff \ker(Q \bmod p) \ne 0,}
+proving item 1.}
+
+\p{Multiplying #{|M_p(Q)|} over all primes gives
+#{\prod_p p^{\ell_p(Q)} = \det Q}. By \ref{fdip-005V}
+(\citek{chaiken1982minors}, \citek{kenyon2011spanning}), #{\det Q}
+equals the weighted sum over rooted spanning forests. For #{m = 0}
+with connected positive-weight support, #{(-L_w)_0} is positive
+definite with determinant equal to the spanning-tree sum, and the
+same Smith-normal-form argument applies.}
+}
