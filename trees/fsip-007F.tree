@@ -1,0 +1,116 @@
+\import{fsip-macros}
+\meta{agent-authored}{true}
+\taxon{Example}
+\title{Collapse of three-qutrit reconstruction under boundary truncation}
+\tag{fsip}
+\tag{math}
+\tag{string-theory}
+\tag{geometric-algebra}
+\date{2026-12-24}
+
+\p{Apply \ref{fsip-007E} to the three-qutrit holographic code of
+\ref{fsip-007C} (#{n = 3}, #{k = 1}, #{d_C = 3}) before and after truncating
+one boundary factor \citet{secs. 3.1, 5.3}{almheiri2014bulk}:}
+
+\ol{
+\li{\strong{Intact three-qutrit ceiling:} With three intact boundary qutrits
+of dimension #{3} each, every partition into #{A, B, E} of size #{1} has
+#{\dim_J \mathcal{H}_E = 3}, so \ref{fsip-007E} saturates at
+#{d_C = 3 \le 3^{3 - 2} = 3}. Any single erased factor is protected and every
+logical operator admits exact two-factor reconstruction.}
+\li{\strong{Truncating the third factor:} Project #{\mathcal{H}_3} onto the
+one-dimensional subspace #{\operatorname{span}_{\Cl(0, 1)}\{|0\rangle_3\}}
+(#{\dim_J \mathcal{H}_3 = 1}), leaving the projected boundary code states on
+#{\mathcal{H}_1 \otimes_J \mathcal{H}_2}:
+##{
+|\hat{i}\rangle_{12}
+:= \sqrt{3}\, (\mathrm{id}_{12} \otimes_J \langle 0|_3) |\tilde{i}\rangle
+= |i,\, 2 i \pmod 3\rangle_{12}
+\qquad (i \in \{0, 1, 2\}),
+}
+obtained from the unique term #{j + 2 i \equiv 0 \pmod 3} (#{j \equiv i \pmod 3}).
+Now #{\dim_J \mathcal{H}_E = \dim_J \mathcal{H}_3 = 1 < 3 = d_C}, breaching
+\ref{fsip-007E}. Explicitly, the reduced density operator of #{|\hat{i}\rangle_{12}}
+on factor #{1} is the pure projector #{|i\rangle\langle i|_1}, which depends
+directly on #{i}: erasing factor #{2} exposes the logical label #{i} to factor
+#{1}, while any logical shift operator #{\tilde{X}|\hat{i}\rangle = |\hat{i} + 1\rangle}
+fails to commute with the single-site clock operator #{Z_1}, which acts as
+##{
+Z_1 |\hat{i}\rangle = \exp\Bigl(\frac{2\pi}{3}\, I_0 i\Bigr) |\hat{i}\rangle,
+}
+destroying single-site erasure protection immediately.}
+}
+
+\figure{
+\texfig{
+\begin{tikzpicture}[>=stealth, line cap=round, line join=round, scale=0.82]
+  % Left panel: AdS hyperbolic disk with 3 boundary regions R1, R2, R3
+  \begin{scope}[shift={(0,0)}]
+    \node[font=\footnotesize\bfseries] at (2.25, 4.45) {Entanglement wedges};
+
+    \def\cx{2.25}
+    \def\cy{2.18}
+    \def\R{1.54}
+
+    \fill[blue!6] (\cx, \cy) circle (\R);
+
+    \draw[very thick, teal!75!black] ({\cx + \R*cos(30)}, {\cy + \R*sin(30)}) arc (30:150:\R);
+    \draw[very thick, orange!80!black] ({\cx + \R*cos(150)}, {\cy + \R*sin(150)}) arc (150:270:\R);
+    \draw[very thick, violet!75!black] ({\cx + \R*cos(270)}, {\cy + \R*sin(270)}) arc (270:390:\R);
+
+    % Orthogonal hyperbolic geodesics: d = 2*R = 3.08, r_g = sqrt(3)*R = 2.6674
+    \draw[thick, teal!75!black]
+      ({\cx + 2.6674*cos(240)}, {\cy + 3.08 + 2.6674*sin(240)})
+      arc (240:300:2.6674);
+    \draw[thick, orange!80!black]
+      ({\cx + 3.08*cos(210) + 2.6674*cos(0)}, {\cy + 3.08*sin(210) + 2.6674*sin(0)})
+      arc (0:60:2.6674);
+    \draw[thick, violet!75!black]
+      ({\cx + 3.08*cos(330) + 2.6674*cos(120)}, {\cy + 3.08*sin(330) + 2.6674*sin(120)})
+      arc (120:180:2.6674);
+
+    \fill[red!80!black] (\cx, \cy) circle (2.2pt);
+    \node[font=\scriptsize\bfseries, red!80!black, right] at ({\cx + 0.08}, {\cy + 0.02}) {$x$};
+
+    \node[font=\scriptsize\bfseries, teal!75!black] at (\cx, {\cy + \R + 0.24}) {$R_1$};
+    \node[font=\scriptsize\bfseries, orange!80!black] at ({\cx - \R*0.92 - 0.22}, {\cy - \R*0.52}) {$R_2$};
+    \node[font=\scriptsize\bfseries, violet!75!black] at ({\cx + \R*0.92 + 0.22}, {\cy - \R*0.52}) {$R_3$};
+    \node[font=\scriptsize, teal!75!black] at (\cx, {\cy + 0.90}) {$\gamma_{R_1}$};
+    \node[font=\scriptsize, black!70] at (\cx, 0.08) {$x \in W(R_i \cup R_j)$, $x \notin W(R_i)$};
+  \end{scope}
+
+  % Right panel: Intact 3-factor code vs truncated boundary failure
+  \begin{scope}[shift={(5.30, 0)}]
+    \node[font=\footnotesize\bfseries] at (3.45, 4.45) {Code protection vs. truncation};
+
+    % Top box
+    \draw[thick, rounded corners=4pt, fill=teal!10, draw=teal!75!black]
+      (0.10, 2.55) rectangle (6.80, 3.88);
+    \node[font=\scriptsize\bfseries, teal!80!black] at (3.45, 3.58) {Intact code: $\mathcal{H}_C \hookrightarrow \mathcal{H}_1 \otimes_J \mathcal{H}_2 \otimes_J \mathcal{H}_3$};
+    \node[font=\scriptsize, black!80] at (3.45, 3.19) {$\dim_J \mathcal{H}_C = 3$, redundancy holds};
+    \node[font=\scriptsize, teal!80!black] at (3.45, 2.81) {any 2 factors recover bulk algebra $\mathcal{M}$};
+
+    % Down arrow indicating truncation
+    \draw[very thick, red!75!black, ->] (3.45, 2.50) -- (3.45, 1.92);
+    \node[font=\scriptsize, red!75!black, right] at (3.60, 2.21) {truncate $\mathcal{H}_3$ to $1$D};
+
+    % Bottom box
+    \draw[thick, rounded corners=4pt, fill=red!8, draw=red!75!black]
+      (0.10, 0.55) rectangle (6.80, 1.88);
+    \node[font=\scriptsize\bfseries, red!80!black] at (3.45, 1.58) {Truncated: $\mathcal{H}_1 \otimes_J \mathcal{H}_2$ ($\dim_J = 9$)};
+    \node[font=\scriptsize, black!80] at (3.45, 1.19) {1-site erasure leaves $\dim_J = 3$};
+    \node[font=\scriptsize, red!80!black] at (3.45, 0.81) {ceiling breached: erasure recovery fails};
+
+    % Footer
+    \node[font=\scriptsize, black!70] at (3.45, 0.08) {$\mathrm{Cl}(0, 1)$-module redundancy ceiling};
+  \end{scope}
+\end{tikzpicture}
+}
+\figcaption{Left: constant-time #{\mathrm{AdS}} hyperbolic disk partitioned
+into three boundary intervals #{R_1, R_2, R_3} with minimal geodesics
+#{\gamma_{R_i}}; the central point #{x} lies inside every two-interval
+entanglement wedge #{W(R_i \cup R_j)} but outside every single wedge
+#{W(R_i)}. Right: intact three-qutrit #{\Cl(0, 1)}-module encoding saturating
+the redundancy ceiling versus immediate collapse of erasure recovery after
+truncating #{\mathcal{H}_3} to one dimension.}
+}

@@ -1,0 +1,156 @@
+\import{fsip-macros}
+\meta{agent-authored}{true}
+\taxon{Theorem}
+\title{Operator-algebra quantum error correction and algebraic area-entropy formula}
+\tag{fsip}
+\tag{math}
+\tag{string-theory}
+\tag{geometric-algebra}
+\date{2026-12-24}
+
+\p{Let #{\mathcal{H} = \mathcal{H}_A \otimes_J \mathcal{H}_{\bar A}} be a
+finite-dimensional \vocabk{Cl(0, 1)-module Hilbert space}{fsip-0077}, let
+#{\mathcal{H}_C \subset \mathcal{H}} be a \vocabk{code subspace}{fsip-007B},
+and let #{\mathcal{M} \subset \mathcal{L}_J(\mathcal{H}_C)} be a
+\vocabk{logical operator algebra}{fsip-007B}. By the finite-dimensional
+von Neumann algebra decomposition, #{\mathcal{H}_C} splits orthogonally into
+sector factors
+##{
+\mathcal{H}_C \cong \bigoplus_{\alpha}
+\bigl(\mathcal{H}_{a_\alpha} \otimes_J \mathcal{H}_{\bar a_\alpha}\bigr)
+}
+such that
+##{
+\begin{aligned}
+\mathcal{M} &= \bigoplus_{\alpha}
+\bigl(\mathcal{L}_J(\mathcal{H}_{a_\alpha}) \otimes_J \mathrm{id}_{\bar a_\alpha}\bigr), \\
+\mathcal{M}' &= \bigoplus_{\alpha}
+\bigl(\mathrm{id}_{a_\alpha} \otimes_J \mathcal{L}_J(\mathcal{H}_{\bar a_\alpha})\bigr),
+\end{aligned}
+}
+and #{\mathcal{Z}(\mathcal{M}) = \bigoplus_\alpha \lambda_\alpha\, \mathrm{id}_{a_\alpha \bar a_\alpha}}
+\citet{sec. 5.3, Theorem 5.1}{harlow2018tasi}. Then the following conditions
+are equivalent \citet{sec. 5.3, Theorem 5.2}{harlow2018tasi}:}
+
+\ol{
+\li{\strong{Complementary recovery:} #{\mathcal{M}} admits
+\vocabk{erasure recovery}{fsip-007B} on #{A} and #{\mathcal{M}'} admits
+erasure recovery on #{\bar A}.}
+\li{\strong{Factorized boundary encoding:} There exist orthogonal
+decompositions
+##{
+\begin{aligned}
+\mathcal{H}_A &= \bigoplus_{\alpha}
+\bigl(\mathcal{H}_{A_1^\alpha} \otimes_J \mathcal{H}_{A_2^\alpha}\bigr)
+\oplus \mathcal{H}_{A_3}, \\
+\mathcal{H}_{\bar A} &= \bigoplus_{\alpha}
+\bigl(\mathcal{H}_{\bar A_1^\alpha} \otimes_J \mathcal{H}_{\bar A_2^\alpha}\bigr)
+\oplus \mathcal{H}_{\bar A_3},
+\end{aligned}
+}
+with #{\dim_J \mathcal{H}_{A_1^\alpha} = \dim_J \mathcal{H}_{a_\alpha}} and
+#{\dim_J \mathcal{H}_{\bar A_1^\alpha} = \dim_J \mathcal{H}_{\bar a_\alpha}},
+local #{\Cl(0, 1)}-unitaries #{U_A, U_{\bar A}}, and fixed normalized states
+#{|\chi_\alpha\rangle \in \mathcal{H}_{A_2^\alpha} \otimes_J \mathcal{H}_{\bar A_2^\alpha}}
+such that every orthonormal code basis vector #{|\alpha, i, j\rangle} obeys
+##{
+|\alpha, i, j\rangle
+= (U_A \otimes_J U_{\bar A})\bigl(|\alpha, i\rangle_{A_1^\alpha}
+\otimes_J |\alpha, j\rangle_{\bar A_1^\alpha}
+\otimes_J |\chi_\alpha\rangle_{A_2^\alpha \bar A_2^\alpha}\bigr).
+}
+}
+\li{\strong{Algebraic area-entropy formula:} There exists a central operator
+#{\mathcal{L}_A \in \mathcal{Z}(\mathcal{M})} such that for every density
+operator #{\tilde{\rho}} on #{\mathcal{H}_C} (with diagonal block weights
+#{p_\alpha} and reduced factor states #{\tilde{\rho}_{a_\alpha}},
+#{\tilde{\rho}_{\bar a_\alpha}}), the boundary entropies obey
+##{
+\begin{aligned}
+S(\rho_A) &= \operatorname{tr}_J(\tilde{\rho}\, \mathcal{L}_A) + S(\tilde{\rho}, \mathcal{M}), \\
+S(\rho_{\bar A}) &= \operatorname{tr}_J(\tilde{\rho}\, \mathcal{L}_A) + S(\tilde{\rho}, \mathcal{M}'),
+\end{aligned}
+}
+where the algebraic bulk entropy is
+##{
+S(\tilde{\rho}, \mathcal{M})
+:= \sum_{\alpha} p_\alpha S(\tilde{\rho}_{a_\alpha})
+- \sum_{\alpha} p_\alpha \ln p_\alpha.
+}
+}
+}
+
+\proof{
+\p{We prove #{(1) \Rightarrow (2) \Rightarrow (3)} and #{(2) \Rightarrow (1)}
+directly over #{\Cl(0, 1)}-modules; the converse #{(3) \Rightarrow (1)} via
+relative-entropy equality and Petz recovery is invoked from
+\citet{sec. 5.3, Theorem 5.2}{harlow2018tasi}.}
+
+\p{\strong{#{(1) \Rightarrow (2)}:} Let #{P_\alpha \in \mathcal{Z}(\mathcal{M})}
+be the orthogonal projector onto sector #{\alpha}. Because
+#{P_\alpha \in \mathcal{M} \cap \mathcal{M}'}, complementary recovery yields
+boundary operators #{O_A^\alpha} and #{O_{\bar A}^\alpha} implementing
+#{P_\alpha} on #{\mathcal{H}_C}. For states in distinct sectors
+#{\alpha \neq \beta},
+##{
+\langle \beta, i', j' | (O_A \otimes_J \mathrm{id}_{\bar A}) | \alpha, i, j \rangle
+= \langle \beta, i', j' | (O_A O_A^\alpha \otimes_J \mathrm{id}_{\bar A}) | \alpha, i, j \rangle
+= 0
+}
+for every #{O_A \in \mathcal{L}_J(\mathcal{H}_A)} whenever #{O_{\bar A}^\beta}
+acts on #{\bar A}, forcing the reduced-state support subspaces
+#{\mathcal{H}_{A^\alpha} \subset \mathcal{H}_A} and
+#{\mathcal{H}_{\bar A^\alpha} \subset \mathcal{H}_{\bar A}} to be pairwise
+orthogonal across #{\alpha}.}
+
+\p{Within each sector #{\alpha}, the full matrix-free endomorphism algebra
+#{\mathcal{L}_J(\mathcal{H}_{a_\alpha})} acts on #{\mathcal{H}_{A^\alpha}} by
+boundary operators whose commutant acts on a multiplicity space
+#{\mathcal{H}_{A_2^\alpha}}, yielding an isomorphism
+##{
+\mathcal{H}_{A^\alpha} \cong \mathcal{H}_{A_1^\alpha} \otimes_J \mathcal{H}_{A_2^\alpha},
+\qquad
+\mathcal{H}_{\bar A^\alpha} \cong \mathcal{H}_{\bar A_1^\alpha} \otimes_J \mathcal{H}_{\bar A_2^\alpha}.
+}
+Applying the corresponding local unitaries #{U_A^\dagger \otimes_J U_{\bar A}^\dagger}
+and acting with sector shift operators between #{i} and #{j} forces the
+remaining factor #{|\chi_\alpha\rangle} in
+#{\mathcal{H}_{A_2^\alpha} \otimes_J \mathcal{H}_{\bar A_2^\alpha}} to be
+independent of #{(i, j)} \citet{sec. 5.3}{harlow2018tasi}.}
+
+\p{\strong{#{(2) \Rightarrow (1)}:} Given the factorized encoding, any
+#{\tilde{O} = \bigoplus_\alpha (\tilde{O}_{a_\alpha} \otimes_J \mathrm{id}_{\bar a_\alpha})}
+in #{\mathcal{M}} is implemented on #{\mathcal{H}_C} by
+##{
+O_A := U_A \biggl[\bigoplus_{\alpha}
+\bigl(\tilde{O}_{a_\alpha} \otimes_J \mathrm{id}_{A_2^\alpha}\bigr)
+\oplus 0_{A_3}\biggr] U_A^\dagger,
+}
+and symmetrically for #{\mathcal{M}'} on #{\bar A}.}
+
+\p{\strong{#{(2) \Rightarrow (3)}:} For any code state #{\tilde{\rho}} on
+#{\mathcal{H}_C}, tracing out #{\mathcal{H}_{\bar A}} annihilates every
+cross-sector block #{\alpha \neq \beta} by orthogonality of the subspaces
+#{\mathcal{H}_{\bar A^\alpha}}, yielding
+##{
+U_A^\dagger \rho_A U_A
+= \bigoplus_{\alpha} p_\alpha\bigl(\tilde{\rho}_{a_\alpha} \otimes_J \chi_{A_2^\alpha}\bigr),
+\qquad
+\chi_{A_2^\alpha} := \operatorname{tr}_{J, \bar A_2^\alpha}\bigl(|\chi_\alpha\rangle\langle\chi_\alpha|\bigr).
+}
+By unitary invariance, block orthogonality, and additivity of von Neumann
+entropy on #{\Cl(0, 1)}-tensor products,
+##{
+S(\rho_A)
+= \sum_{\alpha} p_\alpha\bigl(S(\chi_{A_2^\alpha}) + S(\tilde{\rho}_{a_\alpha}) - \ln p_\alpha\bigr)
+= \operatorname{tr}_J(\tilde{\rho}\, \mathcal{L}_A) + S(\tilde{\rho}, \mathcal{M}),
+}
+where the central area operator is
+##{
+\mathcal{L}_A := \bigoplus_{\alpha} S(\chi_{A_2^\alpha})\,\mathrm{id}_{a_\alpha \bar a_\alpha}
+\in \mathcal{Z}(\mathcal{M}).
+}
+Since #{|\chi_\alpha\rangle} is pure across #{A_2^\alpha} and #{\bar A_2^\alpha},
+#{S(\chi_{\bar A_2^\alpha}) = S(\chi_{A_2^\alpha})}, yielding the identical
+#{\mathcal{L}_A} in #{S(\rho_{\bar A})} \citet{sec. 5.3, Theorem 5.2}{harlow2018tasi}.}
+}

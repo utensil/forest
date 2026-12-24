@@ -1,0 +1,65 @@
+\import{fsip-macros}
+\meta{agent-authored}{true}
+\taxon{Example}
+\title{Three-qutrit erasure code as a finite holographic toy model}
+\tag{fsip}
+\tag{math}
+\tag{string-theory}
+\tag{geometric-algebra}
+\date{2026-12-24}
+
+\p{Construct an explicit three-factor [code subspace](fsip-007B) inside
+#{\mathcal{H} = \mathcal{H}_1 \otimes_J \mathcal{H}_2 \otimes_J \mathcal{H}_3},
+where each factor #{\mathcal{H}_a} is a three-dimensional
+[Cl(0, 1)-module Hilbert space](fsip-0077) with orthonormal basis
+#{|0\rangle, |1\rangle, |2\rangle} (indexed modulo #{3})
+\citet{sec. 3.1}{almheiri2014bulk} \citet{sec. 4.2}{harlow2018tasi}:}
+
+\ol{
+\li{\strong{Code basis and #{\Cl(0, 1)}-linear Pauli operators:} Define the
+three orthonormal encoded states #{\mathcal{H}_C := \operatorname{span}_{\Cl(0, 1)}\{|\tilde{0}\rangle, |\tilde{1}\rangle, |\tilde{2}\rangle\}}
+by
+##{
+|\tilde{i}\rangle
+:= \frac{1}{\sqrt{3}} \sum_{j = 0}^{2} |j,\, j + i,\, j + 2 i\rangle
+\qquad (i \in \{0, 1, 2\}, \text{ modulo } 3).
+}
+On each single qutrit factor, define the #{\Cl(0, 1)}-linear shift and clock
+unitaries
+##{
+X |j\rangle := |j + 1 \pmod 3\rangle,
+\qquad
+Z |j\rangle := \exp\Bigl(\frac{2\pi}{3}\, I_0 j\Bigr) |j\rangle,
+}
+using the Clifford generator #{I_0 \in \Cl(0, 1)} (#{I_0^2 = -1}), which obey
+#{X^3 = Z^3 = \mathrm{id}} and #{Z X = \exp\bigl(\frac{2\pi}{3} I_0\bigr) X Z}.}
+\li{\strong{Exact two-party erasure recovery:} Define the real permutation
+unitary #{U_{12}} on #{\mathcal{H}_1 \otimes_J \mathcal{H}_2} by
+#{U_{12} |a, b\rangle := |b - a,\, 2 b - a\rangle \pmod{3}} (invertible since
+#{(-1)(2) - (1)(-1) \equiv 2 \pmod{3}}). Acting on any code basis state gives
+##{
+(U_{12} \otimes_J \mathrm{id}_3) |\tilde{i}\rangle
+= |i\rangle_1 \otimes_J |\chi\rangle_{23},
+\qquad
+|\chi\rangle_{23} := \frac{1}{\sqrt{3}} \sum_{k = 0}^{2} |k, k\rangle_{23},
+}
+because #{(j + i) - j = i} and #{2(j + i) - j = j + 2 i}. For any logical
+operator #{\tilde{O} \in \mathcal{L}_J(\mathcal{H}_C)}, the two-factor
+operator #{O_{12} := U_{12}^\dagger (O_1 \otimes_J \mathrm{id}_2) U_{12}}
+(where #{O_1} acts on #{|i\rangle_1} with the same coefficients as #{\tilde{O}}
+on #{|\tilde{i}\rangle}) satisfies #{(O_{12} \otimes_J \mathrm{id}_3)|\tilde{\psi}\rangle = \tilde{O}|\tilde{\psi}\rangle}
+for every #{|\tilde{\psi}\rangle \in \mathcal{H}_C}
+\citet{sec. 3.1}{almheiri2014bulk} \citet{sec. 4.2}{harlow2018tasi}.}
+\li{\strong{Cyclic redundancy and resolution of the locality paradox:} By
+analogous permutations #{U_{23}|b, c\rangle := |c - b,\, 2 b - c\rangle} and
+#{U_{31}|c, a\rangle := |a - c,\, 2 a - c\rangle} (all modulo #{3}), the
+entire logical algebra #{\mathcal{L}_J(\mathcal{H}_C)} admits exact
+[erasure recovery](fsip-007B) on #{R_1 \cup R_2}, #{R_2 \cup R_3}, and
+#{R_3 \cup R_1}, while the reduced density operator of every encoded state on
+any single factor #{R_a} is maximally mixed (#{\rho_a = \frac{1}{3}\mathrm{id}}).
+Because #{O_{12}}, #{O_{23}}, and #{O_{31}} are distinct boundary operators
+that agree only upon restriction to #{\mathcal{H}_C}, nontrivial logical
+operators commute with every single-site operator inside #{\mathcal{H}_C}
+without violating Schur's lemma on #{\mathcal{H}}
+\citet{sec. 3.1}{almheiri2014bulk} \citet{sec. 4.2}{harlow2018tasi}.}
+}
