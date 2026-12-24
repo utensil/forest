@@ -1,0 +1,143 @@
+\import{fsip-macros}
+\meta{agent-authored}{true}
+\taxon{Theorem}
+\title{Algebraic background shifts via twisted L-infinity brackets}
+\tag{fsip}
+\tag{math}
+\tag{string-theory}
+\tag{homotopy-algebra}
+\date{2026-12-24}
+
+\p{Let #{(V, \{\ell_k\}_{k \ge 1})} be a real
+\vocabk{homotopy Lie algebra}{fsip-004E} with nilpotent degree-#{+1}
+coderivation #{D = \sum_{k \ge 1} \boldsymbol{\ell}_k} on #{S^c(V)}. Pass to
+the unreduced completed symmetric coalgebra
+##{
+\widehat{S}^c(V) := \mathbb{R} \oplus \prod_{k = 1}^{\infty} V^{\odot k}
+}
+equipped with the unreduced unshuffle coproduct #{\bar{\Delta}} (allowing
+empty left or right factors, so #{\bar{\Delta}(1) = 1 \otimes 1}), and extend
+#{D} by #{D(1) := 0}. Given any degree-#{0} element #{\Phi_0 \in V_0} (under
+formal or filtered convergence), define the group-like exponential
+##{
+e^{\Phi_0} := \sum_{m = 0}^{\infty} \frac{1}{m!}\, \Phi_0^{\odot m}
+\in \widehat{S}^c(V),
+}
+the shift map #{\tau_{\Phi_0}(X) := e^{\Phi_0} \odot X}, and the conjugated
+operator #{D^{\Phi_0} := \tau_{-\Phi_0} \circ D \circ \tau_{\Phi_0}}
+\citet{sec. 5}{erler2019closed} \citet{secs. 5.6, 6.3, 9.3}{sen2024string}.
+Then:}
+
+\ol{
+\li{The shift map #{\tau_{\Phi_0}} is a coalgebra automorphism of
+#{\widehat{S}^c(V)} with inverse #{\tau_{-\Phi_0}}, and #{D^{\Phi_0}} is a
+degree-#{+1} coderivation obeying #{(D^{\Phi_0})^2 = 0} with #{0}-ary
+curvature element
+##{
+\ell_0^{\Phi_0} := D^{\Phi_0}(1)
+= \sum_{k = 1}^{\infty} \frac{1}{k!}\, \ell_k(\Phi_0^{\odot k}) \in V_1.
+}}
+\li{The operator #{D^{\Phi_0}} preserves the reduced coalgebra #{S^c(V)}—hence
+defines an uncurved real #{L_\infty} algebra on #{V}—if and only if
+#{\ell_0^{\Phi_0} = 0}, that is, #{\Phi_0} solves the Maurer–Cartan equation of
+\ref{fsip-004G}.}
+\li{Whenever #{\ell_0^{\Phi_0} = 0}, the twisted #{L_\infty} brackets
+#{\ell_n^{\Phi_0} := \pi_1 \circ D^{\Phi_0}\big|_{V^{\odot n}}} (#{n \ge 1})
+are given explicitly by
+##{
+\ell_n^{\Phi_0}(A_1, \dots, A_n)
+= \sum_{m = 0}^{\infty} \frac{1}{m!}\,
+\ell_{m + n}\bigl(\Phi_0^{\odot m}, A_1, \dots, A_n\bigr),
+}
+and in particular the shifted kinetic operator
+##{
+\ell_1^{\Phi_0}(A)
+= \ell_1(A) + \sum_{m = 1}^{\infty} \frac{1}{m!}\,
+\ell_{m + 1}\bigl(\Phi_0^{\odot m}, A\bigr)
+}
+is nilpotent: #{(\ell_1^{\Phi_0})^2 = 0}.}
+}
+
+\proof{
+\p{\strong{Part 1 (Coalgebra automorphism and curvature).} Since
+#{|\Phi_0|_s = 0}, every #{(j, n - j)}-unshuffle of #{\Phi_0^{\odot n}} carries
+Koszul sign #{+1} and there are #{\binom{n}{j}} such unshuffles. Applying the
+unreduced coproduct gives
+##{
+\bar{\Delta}\bigl(e^{\Phi_0}\bigr)
+= \sum_{n = 0}^{\infty} \frac{1}{n!} \sum_{j = 0}^{n} \binom{n}{j}\,
+\Phi_0^{\odot j} \otimes \Phi_0^{\odot (n - j)}
+= e^{\Phi_0} \otimes e^{\Phi_0}.
+}}
+
+\p{Because #{\widehat{S}^c(V)} with #{\odot} and #{\bar{\Delta}} is a graded
+cocommutative bialgebra,
+##{
+\bar{\Delta}\bigl(\tau_{\Phi_0}(X)\bigr)
+= \bar{\Delta}\bigl(e^{\Phi_0}\bigr) \odot \bar{\Delta}(X)
+= (\tau_{\Phi_0} \otimes \tau_{\Phi_0})\bar{\Delta}(X).
+}
+Moreover #{\tau_{-\Phi_0} \circ \tau_{\Phi_0}(X) = X}, since
+#{e^{-\Phi_0} \odot e^{\Phi_0} = 1}. Conjugating #{D} by the coalgebra
+automorphism #{\tau_{\Phi_0}} therefore yields a degree-#{+1} coderivation
+#{D^{\Phi_0}} obeying
+##{
+(D^{\Phi_0})^2 = \tau_{-\Phi_0} \circ D^2 \circ \tau_{\Phi_0} = 0.
+}}
+
+\p{To compute #{\ell_0^{\Phi_0} = D^{\Phi_0}(1)}, evaluate #{\boldsymbol{\ell}_k}
+on #{\Phi_0^{\odot n}} (#{n \ge k}): there are #{\binom{n}{k}} unshuffles of
+sign #{+1}, so
+##{
+\begin{aligned}
+D\bigl(e^{\Phi_0}\bigr)
+&= \sum_{k = 1}^{\infty} \sum_{n = k}^{\infty} \frac{1}{n!}\binom{n}{k}\,
+\ell_k(\Phi_0^{\odot k}) \odot \Phi_0^{\odot (n - k)} \\
+&= \biggl(\sum_{k = 1}^{\infty} \frac{1}{k!}\, \ell_k(\Phi_0^{\odot k})\biggr)
+\odot e^{\Phi_0}.
+\end{aligned}
+}
+Applying #{\tau_{-\Phi_0}} multiplies by #{e^{-\Phi_0}} and cancels
+#{e^{\Phi_0}}, giving
+##{
+D^{\Phi_0}(1) = \sum_{k = 1}^{\infty} \frac{1}{k!}\, \ell_k(\Phi_0^{\odot k})
+= \ell_0^{\Phi_0} \in V_1.
+}}
+
+\p{\strong{Part 2 (Reduction to #{S^c(V)}).} On #{\widehat{S}^c(V)}, any
+coderivation #{D'} is uniquely determined by its projection onto #{V^{\odot 1}}
+acting on #{\mathbb{R} \oplus S^c(V)}; its #{0}-ary Taylor coefficient is
+#{\ell'_0 = \pi_1(D'(1))}. On #{X \in V^{\odot n}} (#{n \ge 1}), the #{0}-ary
+piece adds #{\ell'_0 \odot X \in V^{\odot (n + 1)}} while the #{k \ge 1} pieces
+map #{V^{\odot n}} into #{S^c(V)}. Thus #{D^{\Phi_0}} restricts to an uncurved
+coderivation on #{S^c(V)} if and only if #{\ell_0^{\Phi_0} = 0}.}
+
+\p{\strong{Part 3 (Twisted brackets).} Fix #{n \ge 1} and
+#{A_1 \odot \dots \odot A_n \in V^{\odot n}}. Expanding
+##{
+\tau_{\Phi_0}(A_1 \odot \dots \odot A_n)
+= \sum_{r = 0}^{\infty} \frac{1}{r!}\,
+\Phi_0^{\odot r} \odot A_1 \odot \dots \odot A_n
+}
+and applying #{D = \sum_{s \ge 1} \boldsymbol{\ell}_s}, collect every term in
+which #{\ell_s} consumes all #{n} inputs #{A_1, \dots, A_n} together with #{m}
+copies of #{\Phi_0} (#{s = m + n}), leaving #{p = r - m} untouched copies of
+#{\Phi_0}.}
+
+\p{Because #{|\Phi_0|_s = 0}, there are #{\binom{m + p}{m}} such unshuffles,
+each carrying sign #{+1}, and the combinatorial factor simplifies to
+#{\frac{1}{(m + p)!}\binom{m + p}{m} = \frac{1}{m!\, p!}}. Summing over
+#{p \ge 0} yields
+##{
+\sum_{m = 0}^{\infty} \frac{1}{m!}\,
+\ell_{m + n}\bigl(\Phi_0^{\odot m}, A_1, \dots, A_n\bigr) \odot e^{\Phi_0}.
+}}
+
+\p{Every remaining term leaves at least one #{A_i} outside the bracket, so
+multiplying by #{e^{-\Phi_0}} via #{\tau_{-\Phi_0}} places it in
+#{\bigoplus_{j \ge 2} V^{\odot j}}, which #{\pi_1} annihilates. Projecting
+onto #{V^{\odot 1}} therefore recovers the exact twisted bracket formula.
+Evaluating the #{n = 1} [generalized Jacobi identity](fsip-004E) of the uncurved
+#{L_\infty} algebra #{(V, \{\ell_n^{\Phi_0}\}_{n \ge 1})} gives
+#{(\ell_1^{\Phi_0})^2 = 0}.}
+}

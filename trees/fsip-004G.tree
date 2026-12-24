@@ -1,0 +1,97 @@
+\import{fsip-macros}
+\meta{agent-authored}{true}
+\taxon{Proposition}
+\title{Closed-string Maurer–Cartan equation and cyclic L-infinity gauge symmetry}
+\tag{fsip}
+\tag{math}
+\tag{string-theory}
+\tag{homotopy-algebra}
+\date{2026-12-24}
+
+\p{Let #{(V, \{\ell_k\}_{k \ge 1}, \omega)} be a real
+\vocabk{homotopy Lie algebra}{fsip-004E} equipped with a
+\vocabk{cyclic odd-symplectic pairing}{fsip-004E} #{\omega} of degree #{-1}.
+For any classical closed string field #{\Phi \in V_0} of shifted degree
+#{|\Phi|_s = 0} (assuming convergence or formal power-series grading), define
+the classical action
+##{
+S[\Phi] := \sum_{k = 1}^{\infty} \frac{1}{(k + 1)!}\,
+\omega\bigl(\Phi, \ell_k(\Phi^{\odot k})\bigr).
+}
+Then \citet{sec. 5}{erler2019closed} \citet{sec. 6.3}{sen2024string}
+\citet{sec. 4.3}{zwiebach1993closed}:}
+
+\ol{
+\li{The stationary points of #{S[\Phi]} are precisely the solutions of the
+#{L_\infty} Maurer–Cartan equation
+##{
+\sum_{k = 1}^{\infty} \frac{1}{k!}\, \ell_k(\Phi^{\odot k}) = 0.
+}}
+\li{For every gauge parameter #{\Lambda \in V_{-1}} of shifted degree
+#{|\Lambda|_s = -1}, the action #{S[\Phi]} is invariant to first order under
+the nonlinear gauge transformation
+##{
+\delta_\Lambda \Phi
+:= \sum_{n = 0}^{\infty} \frac{1}{n!}\,
+\ell_{n + 1}\bigl(\Phi^{\odot n}, \Lambda\bigr).
+}}
+}
+
+\proof{
+\p{\strong{Part 1 (Variation).} Since #{|\Phi|_s = 0} and
+#{|\ell_k(\Phi^{\odot k})|_s = 1}, graded symmetry of #{\ell_k} makes all #{k}
+terms in #{\delta\bigl(\ell_k(\Phi^{\odot k})\bigr)} equal to
+#{\ell_k(\delta\Phi, \Phi^{\odot (k - 1)})}. Applying [cyclicity](fsip-004E)
+and graded antisymmetry of #{\omega} on degree-#{0} arguments gives
+##{
+\omega\bigl(\Phi, \ell_k(\delta\Phi, \Phi^{\odot (k - 1)})\bigr)
+= -\omega\bigl(\ell_k(\Phi^{\odot k}), \delta\Phi\bigr)
+= +\omega\bigl(\delta\Phi, \ell_k(\Phi^{\odot k})\bigr).
+}
+Adding the variation of the leading slot #{\Phi} yields #{k + 1} identical
+terms, cancelling one factor of #{k + 1} from #{\frac{1}{(k + 1)!}}:
+##{
+\delta S[\Phi]
+= \sum_{k = 1}^{\infty} \frac{1}{k!}\,
+\omega\bigl(\delta\Phi, \ell_k(\Phi^{\odot k})\bigr)
+= \omega\biggl(\delta\Phi,
+\sum_{k = 1}^{\infty} \frac{1}{k!}\, \ell_k(\Phi^{\odot k})\biggr).
+}
+By non-degeneracy of #{\omega}, #{\delta S[\Phi] = 0} for all
+#{\delta\Phi \in V_0} if and only if
+#{\sum_{k \ge 1} \frac{1}{k!} \ell_k(\Phi^{\odot k}) = 0}.}
+
+\p{\strong{Part 2 (Gauge invariance).} Substituting #{\delta_\Lambda \Phi} into
+#{\delta S[\Phi]} gives
+##{
+\delta_\Lambda S[\Phi]
+= \sum_{k = 1}^{\infty} \sum_{n = 0}^{\infty} \frac{1}{k!\, n!}\,
+\omega\Bigl(\ell_{n + 1}\bigl(\Phi^{\odot n}, \Lambda\bigr),\,
+\ell_k(\Phi^{\odot k})\Bigr).
+}
+Because #{|\Phi|_s = 0}, graded symmetry of #{\ell_{n + 1}} moves #{\Lambda} to
+the leading argument with sign #{+1}. Applying [cyclicity](fsip-004E) with
+#{x_1 = \Lambda} (#{|x_1|_s = -1}) introduces the sign #{-(-1)^{-1} = +1}, and
+moving #{\ell_k(\Phi^{\odot k})} (degree #{+1}) past #{n} degree-#{0} copies of
+#{\Phi} inside #{\ell_{n + 1}} again introduces #{+1}:
+##{
+\omega\Bigl(\ell_{n + 1}\bigl(\Lambda, \Phi^{\odot n}\bigr),\,
+\ell_k(\Phi^{\odot k})\Bigr)
+= +\omega\Bigl(\Lambda,\,
+\ell_{n + 1}\bigl(\ell_k(\Phi^{\odot k}), \Phi^{\odot n}\bigr)\Bigr).
+}}
+
+\p{Collecting terms of fixed total degree #{N = k + n \ge 1} in #{\Phi} and
+writing #{\frac{1}{k!\,(N - k)!} = \frac{1}{N!}\binom{N}{k}} yields
+##{
+\delta_\Lambda S[\Phi]
+= \sum_{N = 1}^{\infty} \frac{1}{N!}\, \omega\biggl(\Lambda,\,
+\sum_{k = 1}^{N} \binom{N}{k}\,
+\ell_{N - k + 1}\bigl(\ell_k(\Phi^{\odot k}), \Phi^{\odot (N - k)}\bigr)
+\biggr).
+}
+For #{N} identical degree-#{0} inputs #{\Phi}, every #{(k, N - k)}-unshuffle
+carries Koszul sign #{+1} and there are #{\binom{N}{k}} of them, so the inner
+sum is the #{N}-th [generalized Jacobi identity](fsip-004E) evaluated on
+#{\Phi^{\odot N}} and vanishes identically. Hence #{\delta_\Lambda S[\Phi] = 0}.}
+}
