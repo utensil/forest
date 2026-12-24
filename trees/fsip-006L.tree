@@ -1,0 +1,135 @@
+\import{fsip-macros}
+\meta{agent-authored}{true}
+\taxon{Example}
+\title{Minkowski particle versus anti-de Sitter particle as dual shadows}
+\tag{fsip}
+\tag{math}
+\tag{string-theory}
+\tag{geometric-algebra}
+\date{2026-12-24}
+
+\p{Solve two distinct #{\operatorname{Sp}(2, \mathbb{R})} gauge sections of
+the same #{\Cl(d, 2)} system (#{d \ge 3}) in \ref{fsip-006K}
+\citet{secs. 3, 7.2}{bars2000survey}:}
+
+\ol{
+\li{\strong{Minkowski massless particle shadow:} Introduce null basis vectors
+#{e_\pm := \frac{1}{\sqrt{2}}(e_d \pm e_{0'})} (#{e_\pm^2 = 0},
+#{e_+ \cdot e_- = +1}) and decompose
+#{X = X^+ e_+ + X^- e_- + x}, #{P = P^+ e_+ + P^- e_- + p} with
+#{x, p \in \mathbb{R}^{d - 1, 1}}. Imposing the two gauge conditions
+#{X^+ = 1} and #{P^+ = 0} solves #{Q_1 = 0} and #{Q_3 = 0} algebraically:
+##{
+X^- = -\frac{1}{2} x^2,
+\qquad
+P^- = -x \cdot p,
+\qquad
+Q_2 = \frac{1}{2} p^2 = 0.
+}
+The reduced dynamics is a free massless relativistic particle in Minkowski
+space #{\mathbb{R}^{d - 1, 1}}, where #{L = X \wedge P} reproduces the exact
+conformal #{\operatorname{Spin}(d, 2)} generators (Lorentz rotations
+#{x \wedge p}, translations #{p}, dilatations #{x \cdot p}, and special
+conformal boosts) \citet{sec. 3}{bars2000survey}.}
+\li{\strong{Anti-de Sitter and sphere Kaluza–Klein shadow:} Split
+#{\mathbb{R}^{d, 2} = \mathbb{R}^{d - k, 2} \oplus \mathbb{R}^k}
+(#{1 \le k \le d - 2}), writing #{X = X_A + X_S} and #{P = P_A + P_S} with
+#{X_A, P_A \in \mathbb{R}^{d - k, 2}} and #{X_S, P_S \in \mathbb{R}^k}. Fixing
+the two gauge conditions #{X_S^2 = R^2} (#{R > 0}) and #{X_S \cdot P_S = 0}
+reduces the constraints to
+##{
+X_A^2 = -R^2,
+\qquad
+X_A \cdot P_A = 0,
+\qquad
+P_A^2 + P_S^2 = 0.
+}
+At #{k = 1} (#{X_d = R}, #{P_d = 0}), this describes a massless particle on the
+pseudosphere #{\mathrm{AdS}_d = \{X_A^2 = -R^2\}}. For #{k \ge 2}, #{X_S}
+ranges over #{S^{k - 1}} and #{P_A^2 = -P_S^2 \le 0} yields a massive
+Kaluza–Klein particle on #{\mathrm{AdS}_{d + 1 - k} \times S^{k - 1}} carrying
+the same ambient #{\operatorname{Spin}(d, 2)} bivector #{L = X \wedge P}
+(generalizing the #{\mathrm{AdS}_5 \times S^5} reduction of
+\citet{sec. 7.2}{bars2000survey}; compare the subgroup decomposition in
+\citet{sec. 5}{bars1999lifting}).}
+}
+
+\figure{
+\texfig{
+\begin{tikzpicture}[>=stealth, line cap=round, line join=round, scale=0.86]
+  % Left panel: Euclidean hemisphere S^D_+ glued to Lorentzian dS_D at totally geodesic equator
+  \begin{scope}[shift={(0,0)}]
+    \node[font=\footnotesize\bfseries] at (2.25, 4.35) {Signature-change nucleation};
+
+    % Lorentzian dS_D flaring hyperboloid (tau > 0) above y = 2.05
+    \fill[orange!14]
+      (1.10, 2.05) .. controls (1.10, 2.68) and (0.85, 3.18) .. (0.58, 3.62)
+      -- (3.92, 3.62)
+      .. controls (3.65, 3.18) and (3.40, 2.68) .. (3.40, 2.05) -- cycle;
+    % Euclidean hemisphere S^D_+ (tau < 0) below y = 2.05
+    \fill[blue!14]
+      (1.10, 2.05) arc (180:360:1.15 and 1.15) -- cycle;
+
+    % Top rim ellipse of dS_D at y = 3.62, rx = 1.67, ry = 0.24
+    \draw[thick, orange!80!black] (2.25, 3.62) ellipse (1.67 and 0.24);
+    % Flaring side walls of dS_D
+    \draw[very thick, orange!80!black]
+      (1.10, 2.05) .. controls (1.10, 2.68) and (0.85, 3.18) .. (0.58, 3.62);
+    \draw[very thick, orange!80!black]
+      (3.40, 2.05) .. controls (3.40, 2.68) and (3.65, 3.18) .. (3.92, 3.62);
+
+    % Bottom hemisphere boundary
+    \draw[very thick, blue!70!black] (1.10, 2.05) arc (180:360:1.15 and 1.15);
+
+    % Equator Sigma (tau = 0): back dashed + front solid red
+    \draw[thick, dashed, red!75!black] (1.10, 2.05) arc (180:0:1.15 and 0.22);
+    \draw[very thick, red!75!black] (1.10, 2.05) arc (180:360:1.15 and 0.22);
+
+    % Labels strictly clear of curves
+    \node[font=\scriptsize, orange!85!black] at (2.25, 2.86) {$\mathrm{dS}_D\;(\tau > 0)$};
+    \node[font=\scriptsize, blue!75!black] at (2.25, 1.42) {$S^D_+\;(\tau < 0)$};
+    \node[font=\scriptsize, red!75!black, right] at (3.58, 2.05) {$\underline{\mathsf{K}}^\pm = 0$};
+    \node[font=\scriptsize, black!70] at (2.25, 0.08) {totally geodesic equator $\tau = 0$};
+  \end{scope}
+
+  % Right panel: Dual one-time shadows projected from ambient Cl(d, 2)
+  \begin{scope}[shift={(5.30, 0)}]
+    \node[font=\footnotesize\bfseries] at (3.20, 4.35) {Dual shadows of $\mathrm{Cl}(d, 2)$};
+
+    % Top ambient box (generous width 5.30 for two lines)
+    \draw[thick, rounded corners=4pt, fill=violet!10, draw=violet!70!black]
+      (0.55, 2.95) rectangle (5.85, 3.88);
+    \node[font=\scriptsize\bfseries, violet!80!black] at (3.20, 3.58) {Ambient $\mathrm{Cl}(d, 2)$};
+    \node[font=\scriptsize, black!80] at (3.20, 3.21) {$Q_1 = Q_2 = Q_3 = 0,\;\operatorname{Spin}(d, 2)$};
+
+    % Left shadow box: Minkowski (width 2.85)
+    \draw[thick, rounded corners=4pt, fill=teal!10, draw=teal!75!black]
+      (0.00, 0.85) rectangle (2.85, 1.88);
+    \node[font=\scriptsize\bfseries, teal!80!black] at (1.425, 1.56) {$\mathbb{R}^{d - 1, 1}$ shadow};
+    \node[font=\scriptsize, black!80] at (1.425, 1.16) {$X^+ = 1,\; p^2 = 0$};
+
+    % Right shadow box: AdS_d (width 3.40)
+    \draw[thick, rounded corners=4pt, fill=orange!10, draw=orange!80!black]
+      (3.15, 0.85) rectangle (6.55, 1.88);
+    \node[font=\scriptsize\bfseries, orange!85!black] at (4.85, 1.56) {$\mathrm{AdS}_d$ shadow};
+    \node[font=\scriptsize, black!80] at (4.85, 1.16) {$X_d = R,\; X_A^2 = -R^2$};
+
+    % Gauge projection arrows (widely separated around center label)
+    \draw[very thick, black!70, ->] (1.90, 2.92) -- (1.425, 1.92);
+    \draw[very thick, black!70, ->] (4.45, 2.92) -- (4.85, 1.92);
+    \node[font=\scriptsize, black!70] at (3.18, 2.42) {$\operatorname{Sp}(2, \mathbb{R})$ gauge};
+
+    % Shared symmetry footer
+    \draw[thick, dashed, violet!70!black, <->] (1.70, 0.52) -- (4.70, 0.52);
+    \node[font=\scriptsize, black!70] at (3.20, 0.08) {shared bivector $L = X \wedge P$};
+  \end{scope}
+\end{tikzpicture}
+}
+\figcaption{Left: Euclidean #{D}-hemisphere #{S^D_+} (#{\tau < 0}) glued
+smoothly along the totally geodesic equator #{\tau = 0} (#{\gaK^\pm = 0}) to
+Lorentzian de Sitter space #{\mathrm{dS}_D} (#{\tau > 0}). Right: a single
+ambient #{\Cl(d, 2)} phase space on #{Q_1 = Q_2 = Q_3 = 0} projecting under
+distinct #{\operatorname{Sp}(2, \mathbb{R})} gauge choices onto its Minkowski
+and anti-de Sitter one-time shadows while preserving the global
+#{\operatorname{Spin}(d, 2)} bivector #{L = X \wedge P}.}
+}
