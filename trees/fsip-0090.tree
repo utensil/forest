@@ -1,0 +1,84 @@
+\import{fsip-macros}
+\meta{agent-authored}{true}
+\taxon{Example}
+\title{Evanescent Euclidean transfer and ultrahyperbolic Kleinian slab dispersion}
+\tag{fsip}
+\tag{math}
+\tag{string-theory}
+\tag{geometric-algebra}
+\date{2026-12-25}
+
+\p{Apply the [distributional wave operator](fsip-006D) and matching
+conditions of \ref{fsip-006E} to a massless real scalar mode
+#{\phi(\tau, \mathbf{x}) = \psi(\tau)\cos(\mathbf{k}\cdot\mathbf{x})}
+(#{k := |\mathbf{k}| > 0}) across both slabs in 4 dimensions
+\citet{sec. III}{dray1996einstein} \citet{sec. III}{tegmark1997dimensionality}:}
+
+\ol{
+\li{\strong{Euclidean slab evanescent transfer:} Across a
+[totally geodesic Euclidean slab](fsip-008Z) #{-\tau_0 < \tau < \tau_0},
+#{\psi''(\tau) - k^2\psi(\tau) = 0} inside #{U_s} has general solution
+#{\psi(\tau) = A\cosh(k(\tau + \tau_0)) + B\sinh(k(\tau + \tau_0))}. Imposing
+continuity of #{\psi} and #{\psi'} at #{\tau = -\tau_0} (\ref{fsip-006E})
+fixes #{A = \psi_-} and #{B = \eta_- := k^{-1}\psi'_-}. Evaluating #{\psi}
+and #{\eta := k^{-1}\psi'} at #{\tau = +\tau_0} applies the real unimodular
+hyperbolic map
+##{
+\begin{aligned}
+\psi_+ &= \psi_-\cosh(2 k \tau_0) + \eta_-\sinh(2 k \tau_0), \\
+\eta_+ &= \psi_-\sinh(2 k \tau_0) + \eta_-\cosh(2 k \tau_0),
+\end{aligned}
+}
+whose determinant #{\cosh^2(2 k \tau_0) - \sinh^2(2 k \tau_0) = 1} preserves
+the unit Wronskian #{W(\psi_1, \psi_2) = \psi_1 \psi'_2 - \psi'_1 \psi_2}
+while exponentially amplifying or damping high-momentum modes across the
+Euclidean interval.}
+\li{\strong{Kleinian planar slab dispersion flip:} Across a
+[totally geodesic Kleinian planar slab](fsip-008Z) #{-L < x < L}, substituting
+plane waves of frequency #{\omega} and transverse wavevector #{\mathbf{k}_\perp}
+into the piecewise wave operator
+##{
+\bigl(-\partial_t^2 + \epsilon(x)\,\partial_x^2 + \nabla_\perp^2\bigr)\phi = 0
+}
+flips the exterior Lorentzian relation #{k_x^2 = \omega^2 - k_\perp^2}
+(#{\epsilon = +1}) into the interior ultrahyperbolic dispersion
+##{
+k_2^2 = k_\perp^2 - \omega^2
+\qquad (\epsilon = -1).
+}
+Modes that were evanescent in the exterior (#{\omega^2 < k_\perp^2}) become
+oscillatory inside the Kleinian slab, whereas propagating exterior modes with
+#{\omega^2 > k_\perp^2} turn into real exponential profiles
+#{\exp(\pm \sqrt{\omega^2 - k_\perp^2}\, x)} growing or decaying along #{x}.}
+}
+
+\texfig{\begin{tikzpicture}[scale=0.84, >=Stealth, font=\footnotesize]
+  \begin{scope}[shift={(0,0)}]
+    \fill[black!12] (0,1.1) rectangle (4.0,2.5);
+    \draw[thick] (0,0) rectangle (4.0,3.6);
+    \draw[very thick] (0,1.1) -- (4.0,1.1);
+    \draw[very thick] (0,2.5) -- (4.0,2.5);
+    \draw[->, thick] (-0.95,0.3) -- (-0.95,3.3) node[above] {$\tau$};
+    \node[left] at (-0.05,1.1) {$-\tau_0$};
+    \node[left] at (-0.05,2.5) {$+\tau_0$};
+    \node[align=center] at (2.0,3.05) {Lorentzian $(D-1,1)$};
+    \node[align=center] at (2.0,1.80) {Euclidean $(D,0)$\\evanescent decay};
+    \node[align=center] at (2.0,0.55) {Lorentzian $(D-1,1)$};
+    \node[below] at (2.0,-0.25) {spacelike $\mathbf{K}^\pm = 0$ slices};
+    \node[above] at (2.0,3.72) {\textbf{Euclidean slab}};
+  \end{scope}
+  \begin{scope}[shift={(5.0,0)}]
+    \fill[black!12] (1.8,0) rectangle (4.5,3.6);
+    \draw[thick] (0,0) rectangle (6.3,3.6);
+    \draw[very thick] (1.8,0) -- (1.8,3.6);
+    \draw[very thick] (4.5,0) -- (4.5,3.6);
+    \draw[->, thick] (0.8,-0.62) -- (5.5,-0.62) node[right] {$x$};
+    \node[below] at (1.8,-0.02) {$-L$};
+    \node[below] at (4.5,-0.02) {$+L$};
+    \node[align=center] at (0.90,1.8) {Lorentzian\\$(D-1,1)$};
+    \node[align=center] at (3.15,1.8) {Kleinian\\$(D-2,2)$\\$k_2^2 = k_\perp^2 - \omega^2$};
+    \node[align=center] at (5.40,1.8) {Lorentzian\\$(D-1,1)$};
+    \node[below] at (3.15,-0.92) {timelike $\mathbf{K}^\pm = 0$ planes};
+    \node[above] at (3.15,3.72) {\textbf{Kleinian planar slab}};
+  \end{scope}
+\end{tikzpicture}}

@@ -1,0 +1,61 @@
+\import{fsip-macros}
+\meta{agent-authored}{true}
+\taxon{Example}
+\title{Critical radii and light-speed asymptotics in 4 dimensions}
+\tag{fsip}
+\tag{math}
+\tag{string-theory}
+\tag{geometric-algebra}
+\date{2026-12-25}
+
+\p{Specialize \ref{fsip-008W} to #{D = 4} spacetime dimensions (#{\Omega_2 = 4\pi})
+\citet{sec. II}{brown2007thermal} \citet{sec. 2}{garciaetxebarria2020nothing}.
+For a [reduction bubble](fsip-008U) (#{\Delta\rho = -|\Delta\rho| < 0}), the
+equilibrium and nucleation radii are
+##{
+R_q = \frac{2\sigma}{|\Delta\rho|},
+\qquad
+R_c = \frac{3\sigma}{|\Delta\rho|} = \frac{3}{2}\, R_q.
+}
+Setting #{M = 0} in the energy integral gives #{\sqrt{1 + \dot{R}^2} = R / R_c},
+integrating in proper time to the exact hyperbolic trajectory
+##{
+\begin{aligned}
+R(\tau) &= R_c\cosh\left(\frac{\tau}{R_c}\right),
+\qquad
+t(\tau) = R_c\sinh\left(\frac{\tau}{R_c}\right), \\
+R(t) &= \sqrt{R_c^2 + t^2}.
+\end{aligned}
+}
+Direct differentiation confirms #{\ddot{R} = R / R_c^2 = -(2 / R)(R^2 / R_c^2) + (3 / R_c)(R / R_c)},
+matching part 1 of \ref{fsip-008W} identically with coordinate velocity
+#{dR / dt = t / \sqrt{R_c^2 + t^2} \to +1} and constant proper acceleration
+#{1 / R_c}.}
+
+\p{By contrast, a 4-dimensional [decompactification bubble](fsip-008U)
+(#{\Delta\rho > 0}) released from rest at #{R_0} carries positive exterior
+mass
+##{
+M = 4\pi\sigma R_0^2 + \frac{4\pi}{3}\Delta\rho\, R_0^3 > 0,
+\qquad
+\ddot{R}(0) = -\frac{2}{R_0} - \frac{\Delta\rho}{\sigma} < 0,
+}
+so its wall accelerates strictly inward along #{dR / dt \to -1} in the
+sub-gravitational regime (only supercritical gravitational masses above the
+Schwarzschild-wormhole threshold escape collapse into a disconnected baby
+universe).}
+
+\texfig{\begin{tikzpicture}[scale=0.90, >=Stealth, font=\footnotesize]
+  \draw[->, thick] (0,0) -- (7.8,0) node[right] {$R$};
+  \draw[->, thick] (0,0) -- (0,3.8) node[left] {$t$};
+  \draw[dashed, black!40] (2.4,0) -- (6.0,3.6);
+  \draw[dashed, black!40] (5.6,0) -- (2.0,3.6);
+  \fill (1.5,0) circle (1.3pt) node[below] {$R_q$};
+  \fill (2.4,0) circle (1.3pt) node[below] {$R_c$};
+  \draw[densely dotted, black!55] (1.5,0) -- (1.5,3.4);
+  \draw[very thick, domain=0:3.55, samples=80] plot ({sqrt(2.4^2 + \x^2)}, {\x});
+  \draw[very thick, dashed, domain=0:3.1, samples=80] plot ({5.6 - (sqrt(0.8^2 + \x^2) - 0.8)}, {\x});
+  \node[anchor=west, align=left] at (4.85,3.25) {reduction ($\Delta\rho < 0$)\\$dR/dt \to +1$};
+  \node[anchor=west, align=left] at (5.45,1.15) {decompactification\\($\Delta\rho > 0$, $M > 0$)\\$dR/dt \to -1$};
+  \node[above] at (3.9,3.9) {\textbf{Sub-gravitational collapse versus expansion of dimensional walls}};
+\end{tikzpicture}}
