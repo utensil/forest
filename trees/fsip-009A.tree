@@ -8,7 +8,7 @@
 \tag{geometric-algebra}
 \date{2026-12-25}
 
-\p{Let target #{S} be a finite-dimensional
+\p{Let #{S} be a finite-dimensional
 \vocabk{Cl(0, 1)-module Hilbert space}{fsip-0077} of dimension #{d_S}, ground
 degeneracy #{g < d_S}, and strictly positive ground energy #{E_0 > 0}
 initialized in a full-rank state #{\rho_S}, relaxing the canonical
@@ -22,12 +22,16 @@ trivial kernel (#{\ker\rho_B = \{0\}}) on any separable Hilbert space
 #{U} on #{\mathcal{H}_S \otimes_J \mathcal{H}_B} can reduce the excited-space
 error probability #{\varepsilon} identically to zero.}
 \li{\strong{Exact microcanonical #{C_V < 0} cooling:} Conversely, coupling
-#{S} with finite work #{w_0 > 0} to a
-\vocabk{microcanonical negative-heat-capacity sink}{fsip-0098} satisfying
-#{d_S I(E_b) \le g I(E_b + w_0)} admits a global energy-conserving unitary #{U}
-achieving exact ground-space cooling (#{\varepsilon = 0}) into a
-\vocabk{zero-point ground domain}{fsip-0098} in finite interaction time while
-preserving #{E_0 > 0}.}
+#{S} with a translation-invariant work weight #{\mathcal{H}_W} (\ref{fsip-0072})
+and finite work bound #{w_0 > 0} to a
+\vocabk{microcanonical negative-heat-capacity sink}{fsip-0098} satisfying the
+energy-shell growth condition #{d_S I(E) \le g I(E + w_0)} for all
+#{E \le E_b} admits a global energy-conserving unitary #{\widetilde{U}} on
+#{\mathcal{H}_S \otimes_J \mathcal{H}_B \otimes_J \mathcal{H}_W} achieving exact
+ground-space cooling (#{\varepsilon = 0}, #{S(\rho_S') \le \ln g}) into a
+\vocabk{zero-point ground domain}{fsip-0098} with work draw at most #{w_0} while
+preserving #{E_0 > 0}. Whenever #{g = 1} (or #{d_S I(E) \le I(E + w_0)} for all
+#{E \le E_b}), the cooled state is strictly pure (#{S(\rho_S') = 0}).}
 }
 
 \proof{
@@ -46,26 +50,51 @@ Thus exact #{\varepsilon = 0} is strictly impossible for any full-rank bath,
 even when #{\dim_J \mathcal{H}_B = \infty}.}
 
 \p{\strong{Part 2.} For a microcanonical #{C_V < 0} sink supported on
-#{\mathcal{H}_B^{\le E_b}}, the joint support subspace
-#{V_0 := \mathcal{H}_S \otimes_J \mathcal{H}_B^{\le E_b}} and the
-energy-accessible ground-target subspace
-#{W_0 := \mathcal{H}_S^0 \otimes_J \mathcal{H}_B^{\le E_b + w_0}} satisfy
+#{\mathcal{H}_B^{\le E_b}}, enumerate an energy eigenbasis
+#{\{|v_k\rangle\}_{k = 1}^{d_S I(E_b)}} of
+#{V_0 := \mathcal{H}_S \otimes_J \mathcal{H}_B^{\le E_b}} in non-decreasing
+order of bath energy #{E_B(v_k)}, and enumerate an energy eigenbasis
+#{\{|w_k\rangle\}_{k = 1}^{g I(E_b + w_0)}} of
+#{W_0 := \mathcal{H}_S^0 \otimes_J \mathcal{H}_B^{\le E_b + w_0}} in
+non-decreasing order of bath energy #{E_B(w_k)}. For every #{k} with bath
+energy #{E := E_B(v_k) \le E_b}, the rank bound
 ##{
-\dim_J V_0 = d_S I(E_b) \le g I(E_b + w_0) = \dim_J W_0.
+k \le d_S I(E) \le g I(E + w_0)
 }
-Choosing an isometric linear injection #{U_0 : V_0 \hookrightarrow W_0}
-ensures #{U_0(\operatorname{supp}(\rho_S \otimes_J \rho_B)) \subseteq W_0}.}
+ensures that the #{k}-th cooled-ground basis state satisfies
+#{E_B(w_k) \le E + w_0}. Defining the isometric injection
+#{U_0 |v_k\rangle := |w_k\rangle} therefore maps #{V_0 \hookrightarrow W_0}
+with bath-energy increase at most #{w_0} on every eigenstate.}
 
 \p{Because both #{V_0^\perp} and #{(U_0 V_0)^\perp} are countably
-infinite-dimensional separable #{\Cl(0, 1)}-module Hilbert spaces, there exists
-a unitary bijection #{U_1 : V_0^\perp \xrightarrow{\sim} (U_0 V_0)^\perp}. The
-orthogonal sum #{U := U_0 \oplus U_1} is a global unitary on
-#{\mathcal{H}_S \otimes_J \mathcal{H}_B} satisfying
+infinite-dimensional separable #{\Cl(0, 1)}-module Hilbert spaces spanned by
+energy eigenstates of #{H_S + H_B}, choose an eigenbasis bijection
+#{U_1 : V_0^\perp \xrightarrow{\sim} (U_0 V_0)^\perp} and lift
+#{U := U_0 \oplus U_1} to the total space
+#{\mathcal{H}_S \otimes_J \mathcal{H}_B \otimes_J \mathcal{H}_W} via weight
+translations #{T_W(\Delta E)}:
 ##{
-\operatorname{tr}_J\Bigl((P_\perp \otimes_J \mathrm{id}_B)\, U(\rho_S \otimes_J \rho_B) U^\dagger\Bigr) = 0,
-\qquad
-\operatorname{tr}_J(\rho_S' H_S) = E_0 > 0,
+\begin{aligned}
+\widetilde{U}\, \bigl(|e\rangle \otimes_J |w\rangle\bigr)
+&:= \bigl(U |e\rangle\bigr) \otimes_J \bigl|w + E(e) - E(U e)\bigr\rangle, \\
+E(w_k) - E(v_k)
+&\le E_B(w_k) - E_B(v_k) \le w_0.
+\end{aligned}
 }
-yielding exact #{\varepsilon = 0} while keeping target energy at the exact
-quantum ground floor #{E_0 > 0} \citet{supp. sec. II.D}{masanes2017general}.}
+By construction, #{\widetilde{U}} is unitary, commutes identically with
+#{H_S + H_B + H_W}, and draws at most #{w_0} from the weight on every support
+state #{|v_k\rangle} (since #{E_S(v_k) \ge E_0 = E_S(w_k)}).}
+
+\p{Tracing out #{B} and #{W} yields
+##{
+\begin{aligned}
+\operatorname{tr}_J\Bigl((P_\perp \otimes_J \mathrm{id}_{BW})\,
+\widetilde{U}(\rho_S \otimes_J \rho_B \otimes_J \rho_W)\widetilde{U}^\dagger\Bigr) &= 0, \\
+\operatorname{tr}_J(\rho_S' H_S) &= E_0 > 0,
+\end{aligned}
+}
+establishing #{\varepsilon = 0} and #{S(\rho_S') \le \ln g} (and exact purity
+#{S(\rho_S') = 0} when #{g = 1} or when #{W_0} is restricted to a single
+ground ray under #{d_S I(E) \le I(E + w_0)})
+\citet{supp. sec. II.D}{masanes2017general}.}
 }

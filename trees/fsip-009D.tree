@@ -25,7 +25,8 @@ with logical representatives #{\bar{X} = X^{\otimes 5}} and
 #{\bar{X}\bar{Z} = -\bar{Z}\bar{X}}.}
 
 \p{Because the code has distance #{d = 3}, any 2 erased boundary qubits can be
-avoided by multiplying logical operators by stabilizers; for example, erasing
+avoided by multiplying logical operators by stabilizers. Using the
+#{\Cl(0, 1)}-module Pauli product #{Z X = I_0 Y} (and #{X^2 = I}), erasing
 qubits 1 and 4 leaves the equivalent 3-qubit representative
 ##{
 \bar{X}' := S_1 \bar{X} = I \otimes (I_0 Y) \otimes (I_0 Y) \otimes I \otimes X
@@ -34,28 +35,32 @@ qubits 1 and 4 leaves the equivalent 3-qubit representative
 acting trivially on the erased pair (matching \ref{fsip-007E} with
 #{|E| = 5 - 4 = 1} and #{\dim_J \mathcal{H}_C = 2 \le 2^1}). Every 3-qubit
 boundary subset therefore reconstructs the bulk logical algebra exactly.
-However, applying a [rank-K boundary truncation](fsip-009C) that deletes 3
-boundary legs leaves at most 2 physical qubits (#{K = 2^2 = 4} across two
-complementary regions of size 2), violating the 3-leg greedy pushing threshold
-and destroying bulk reconstruction at the center.}
+However, applying a [rank-K boundary truncation](fsip-009C) that deletes 3 of
+the 5 boundary legs leaves only 2 physical qubits (#{K = 2^2 = 4}), whose
+reduced density operator is maximally mixed and independent of the encoded
+bulk state, violating the 3-leg recovery threshold and destroying bulk
+reconstruction at the center.}
 
 \texfig{\begin{tikzpicture}[scale=0.88, >=Stealth, font=\footnotesize]
-  \fill[black!14] (0,0) -- (3.2,1.1) arc (19:-55:3.38) -- cycle;
+  \fill[black!14] (0,0) -- (126:3.35) arc (126:-90:3.35) -- cycle;
   \foreach \k in {0,1,2,3,4} {
-    \coordinate (C\k) at ({90 + 72*\k}:0.85);
-    \coordinate (M\k) at ({90 + 72*\k}:1.95);
+    \coordinate (C\k) at ({90 - 72*\k}:0.82);
+    \coordinate (M\k) at ({90 - 72*\k}:1.92);
+  }
+  \foreach \k in {0,1,2,3,4} {
+    \draw[thick] (C\k) -- (M\k);
+    \draw[thick] (M\k) -- ({90 - 72*\k - 27}:3.12);
+    \draw[thick] (M\k) -- ({90 - 72*\k - 9}:3.16);
+    \draw[thick] (M\k) -- ({90 - 72*\k + 9}:3.16);
+    \draw[thick] (M\k) -- ({90 - 72*\k + 27}:3.12);
   }
   \draw[very thick, fill=white] (C0)--(C1)--(C2)--(C3)--(C4)--cycle;
   \foreach \k in {0,1,2,3,4} {
-    \draw[thick] (C\k) -- (M\k);
-    \filldraw[fill=white, thick] (M\k) circle (3.2pt);
-    \draw[thick] (M\k) -- ({90 + 72*\k - 22}:3.1);
-    \draw[thick] (M\k) -- ({90 + 72*\k}:3.15);
-    \draw[thick] (M\k) -- ({90 + 72*\k + 22}:3.1);
+    \filldraw[fill=white, thick] (M\k) circle (3.4pt);
   }
   \fill (0,0) circle (2.8pt);
   \node[below=5pt] at (0,-0.02) {bulk};
-  \node[anchor=west, align=left] at (3.35,0.2) {truncated boundary\\sector (wedge fails)};
-  \node[anchor=east, align=right] at (-3.3,0.4) {retained boundary\\legs};
-  \node[above] at (0,3.38) {\textbf{6-leg perfect-tensor tiling and boundary truncation}};
+  \node[anchor=west, align=left] at (3.45,0.45) {truncated boundary\\sector (3 of 5 branches,\\central wedge fails)};
+  \node[anchor=east, align=right] at (-3.45,0.15) {retained boundary\\legs (2 branches)};
+  \node[above] at (0,3.45) {\textbf{6-leg perfect-tensor tiling ($N_\partial(1)=20$) and boundary truncation}};
 \end{tikzpicture}}
