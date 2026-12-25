@@ -1,0 +1,100 @@
+\import{fsip-macros}
+\meta{agent-authored}{true}
+\taxon{Proposition}
+\title{Classical flat moduli, off-diagonal stiffness, and infinite-N brane necessity}
+\tag{fsip}
+\tag{math}
+\tag{string-theory}
+\tag{geometric-algebra}
+\date{2026-12-25}
+
+\p{In the \vocabk{matrix-quantum-mechanics brane model}{fsip-009G} on
+#{\mathcal{H}_N} (#{d \ge 2}, compact radius #{R_{11} > 0}), relaxing finite
+rank only in Part 3 via the \vocabk{large-N operator limit}{fsip-009G}
+\citet{secs. 4, 8}{banks1997matrix}
+\citet{secs. III.A, IV.A.1, V.B, V.C.2}{taylor2001matrix}:}
+
+\ol{
+\li{\strong{Classical flat directions and quadratic stiffness:} The
+\vocabk{commutator potential}{fsip-009G} vanishes identically along the
+\vocabk{commuting moduli space}{fsip-009G} #{[X_I, X_K] = 0}, while every
+transverse off-diagonal fluctuation #{\delta X_I^{ab}} (#{a \neq b}) acquires
+strictly positive squared oscillation frequency
+##{
+\omega_{ab}^2 = R_{11}\bigl|\vec{x}^{(a)} - \vec{x}^{(b)}\bigr|^2,
+}
+reducing to squared stretched-string mass #{m_{ab}^2 = |\vec{x}^{(a)} - \vec{x}^{(b)}|^2}
+in natural units #{R_{11} = 1}.}
+\li{\strong{Bosonic confinement versus supersymmetric flat directions:}
+Integrating out the massive off-diagonal modes at one loop generates a
+linearly confining effective potential #{V_1(\vec{x})} proportional to
+#{\sum_{a < b} \omega_{ab}} in the purely bosonic model, whereas unbroken
+supersymmetry cancels the bosonic and fermionic zero-point energies
+identically, keeping the flat valleys exact at one loop.}
+\li{\strong{Infinite-rank necessity for extended membrane charges:} For every
+finite #{N}, #{\operatorname{tr}_J([X_I, X_K]) = 0} forbids any non-vanishing
+central membrane charge #{[X_1, X_2] = c I_0\,\mathrm{id}} (#{c \neq 0});
+extended non-compact brane charges exist strictly in the #{N \to \infty}
+operator limit.}
+}
+
+\proof{
+\p{\strong{Part 1.} Because
+##{
+V(X) = \frac{1}{4}\sum_{I, K} \bigl\|[X_I, X_K]\bigr\|_2^2 \ge 0,
+}
+#{V(X) = 0} holds if and only if #{[X_I, X_K] = 0} for all #{I, K}. Choosing
+a simultaneous eigenbasis #{|a\rangle} of commuting #{\bar{X}_I} with
+eigenvalues #{x_I^{(a)}} and writing #{\Delta_I^{ab} := x_I^{(a)} - x_I^{(b)}},
+the first-order commutator has off-diagonal entries
+##{
+C_{IK}^{ab}
+:= \bigl([\bar{X}_I, \delta X_K] + [\delta X_I, \bar{X}_K]\bigr)^{ab}
+= \Delta_I^{ab}\delta X_K^{ab} - \Delta_K^{ab}\delta X_I^{ab}.
+}
+Squaring and imposing gauge-orthogonal transversality
+#{\sum_I \Delta_I^{ab}\delta X_I^{ab} = 0} eliminates the cross term, yielding
+##{
+\begin{aligned}
+V^{(2)}
+&= \frac{1}{2}\sum_{a \neq b} \bigl|\vec{x}^{(a)} - \vec{x}^{(b)}\bigr|^2
+\sum_I \bigl|\delta X_I^{ab}\bigr|_J^2
+= \sum_{a < b} \bigl|\vec{x}^{(a)} - \vec{x}^{(b)}\bigr|^2
+\sum_I \bigl|\delta X_I^{ab}\bigr|_J^2, \\
+T &= \frac{1}{2 R_{11}}\sum_{a \neq b}\sum_I \bigl|\delta\dot{X}_I^{ab}\bigr|_J^2
+= \frac{1}{R_{11}}\sum_{a < b}\sum_I \bigl|\delta\dot{X}_I^{ab}\bigr|_J^2.
+\end{aligned}
+}
+Matching the quadratic Lagrangian #{T - V^{(2)}} for each real component of
+#{\delta X_I^{ab}} (#{a < b}) against a harmonic oscillator
+#{\frac{1}{2} M_0 \dot{q}^2 - \frac{1}{2} M_0 \omega_{ab}^2 q^2} with inertia
+#{M_0 = 2 / R_{11}} establishes #{\omega_{ab}^2 = R_{11} |\vec{x}^{(a)} - \vec{x}^{(b)}|^2}.}
+
+\p{\strong{Part 2.} Each off-diagonal #{\Cl(0, 1)}-valued transverse mode
+#{\delta X_I^{ab}} (#{a < b}) comprises 2 real harmonic oscillators of
+frequency #{\omega_{ab}}, each contributing zero-point energy
+#{+\frac{1}{2}\omega_{ab}}. Summing across all #{d - 1} transverse
+polarizations yields the linearly confining bosonic one-loop potential
+##{
+V_1(\vec{x}) = (d - 1)\sum_{a < b} \omega_{ab}
+= (d - 1)\sqrt{R_{11}}\sum_{a < b} \bigl|\vec{x}^{(a)} - \vec{x}^{(b)}\bigr|
+}
+\citet{sec. III.A}{taylor2001matrix}. In the supersymmetric matrix model
+(#{d = 9}), these #{2(d - 1) = 16} real bosonic transverse oscillators cancel
+identically against 16 real Majorana fermionic oscillators of equal frequency
+#{\omega_{ab}} (exact zero-point cancellation, analogous to \ref{fsip-001T}),
+preserving the flat commuting directions \citet{sec. IV.A.1}{taylor2001matrix}.}
+
+\p{\strong{Part 3.} On any finite-dimensional #{\Cl(0, 1)}-module
+#{\mathcal{H}_N}, cyclicity of the reduced trace (corresponding in formal
+libraries to Mathlib's \code{LinearMap.trace_mul_comm}) gives
+##{
+\operatorname{tr}_J([X_1, X_2])
+= \operatorname{tr}_J(X_1 X_2) - \operatorname{tr}_J(X_2 X_1) = 0,
+}
+whereas #{\operatorname{tr}_J(c I_0\,\mathrm{id}) = N c I_0 \neq 0} for
+#{c \neq 0}. Hence canonical membrane commutation relations
+#{[X_1, X_2] = c I_0\,\mathrm{id}} can be realized only by unbounded operators
+on an infinite-dimensional Hilbert space (#{N \to \infty})
+\citet{secs. V.B, V.C.2}{taylor2001matrix} \citet{sec. 8}{banks1997matrix}.}
+}
