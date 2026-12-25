@@ -1,0 +1,75 @@
+\import{fsip-macros}
+\meta{agent-authored}{true}
+\taxon{Example}
+\title{Two-hypothesis epistemic probe under a finite viability deadline}
+\tag{fsip}
+\tag{math}
+\tag{dynamical-systems}
+\date{2026-12-25}
+
+\p{Consider a [belief-space partially observable process](fsip-00AS) with two
+candidate macro-law hypotheses #{\Theta = \{\theta_1, \theta_2\}} parameterized
+by scalar belief #{b := \mathbb{P}(\theta = \theta_1) \in [0, 1]} and remaining
+viability margin #{T - t > 0} \citet{sec. II}{lauri2022pomdp}. Two irreversible
+commitment actions #{u_1, u_2} require transit duration #{\Delta t_c > 0} and
+yield viability payoff #{1} if matched to the true hypothesis and #{0}
+otherwise, giving immediate commitment value #{\max(b, 1 - b)}.}
+
+\p{A third, state-preserving action—the epistemic probe #{u_p}—incurs cost
+#{c_p > 0}, consumes duration #{\Delta t_p > 0}, and returns a binary
+observation of accuracy #{q \in (\frac{1}{2}, 1)}
+(#{O(y_i \mid \theta_i, u_p) = q}). The marginal observation probabilities and
+Bayesian posteriors are
+##{
+\begin{aligned}
+P(y_1 \mid b) &= q b + (1 - q)(1 - b), &
+b'(y_1) &= \frac{q b}{P(y_1 \mid b)}, \\
+P(y_2 \mid b) &= (1 - q) b + q(1 - b), &
+b'(y_2) &= \frac{(1 - q) b}{P(y_2 \mid b)}.
+\end{aligned}
+}
+Whenever #{b \in [1 - q, q]}, we have #{b'(y_1) \ge \frac{1}{2}} (selecting
+#{u_1}) and #{b'(y_2) \le \frac{1}{2}} (selecting #{u_2}), so the expected
+post-probe commitment return collapses identically to
+##{
+P(y_1 \mid b)\, b'(y_1) + P(y_2 \mid b)\bigl(1 - b'(y_2)\bigr)
+= q b + q(1 - b) = q.
+}
+Outside #{[1 - q, q]}, both posteriors fall on the same side of #{\frac{1}{2}}
+(yielding #{V_p(b) = 1 - b - c_p < 1 - b} for #{b < 1 - q} and
+#{V_p(b) = b - c_p < b} for #{b > q}), so probing never improves on immediate
+commitment there. In the single-probe deadline window
+#{\Delta t_p + \Delta t_c \le T - t < 2\Delta t_p + \Delta t_c} (allowing at
+most one probe before commitment), maximizing across all three actions gives
+the exact piecewise-linear convex value function on all of #{[0, 1]}:
+##{
+V(b) = \max\bigl(b,\; 1 - b,\; q - c_p\bigr)
+}
+(whereas #{T - t \ge 2\Delta t_p + \Delta t_c} permits iterated probing with
+strictly higher multi-step value via #{\mathcal{T}_B}).}
+
+\p{When #{c_p < q - \frac{1}{2}}, probing is strictly optimal on the open
+interval #{(1 - q + c_p,\, q - c_p)}; for concrete benchmark parameters
+#{q = 4 / 5} and #{c_p = 1 / 20} (#{q - c_p = 3 / 4}), probing dominates on
+#{(1 / 4,\, 3 / 4)} with peak net gain #{V(1 / 2) - 1 / 2 = 1 / 4}. The instant
+remaining margin drops below #{\Delta t_p + \Delta t_c}, however, probing
+cannot finish before deadline #{T}, and the optimal exploration interval
+collapses abruptly to #{\emptyset}.}
+
+\texfig{\begin{tikzpicture}[scale=0.88, >=Stealth, font=\footnotesize]
+  \fill[black!10] (1.4,0) rectangle (4.2,2.25);
+  \draw[->, thick] (0,0) -- (6.1,0) node[right] {$b$};
+  \draw[->, thick] (0,0) -- (0,3.3) node[left] {$V(b)$};
+  \draw[thick, dashed] (0,3.0) -- (2.8,1.5) -- (5.6,3.0);
+  \draw[very thick] (0,3.0) -- (1.4,2.25) -- (4.2,2.25) -- (5.6,3.0);
+  \draw[densely dotted] (1.4,0) -- (1.4,2.25);
+  \draw[densely dotted] (4.2,0) -- (4.2,2.25);
+  \node[below] at (0,0) {$0$};
+  \node[below, font=\scriptsize] at (1.4,0) {$1-q+c_p$};
+  \node[below, font=\scriptsize] at (4.2,0) {$q-c_p$};
+  \node[below] at (5.6,0) {$1$};
+  \node[align=center] at (2.8,0.82) {probe $u_p$\\interval};
+  \node[above] at (2.8,2.32) {$q - c_p$};
+  \node[anchor=west, align=left] at (5.8,1.65) {collapses to $\emptyset$\\if $T-t < \Delta t_p + \Delta t_c$};
+  \node[above] at (3.2,3.42) {\textbf{Exact convex POMDP value $V(b)$ ($q = 4/5$, $c_p = 1/20$)}};
+\end{tikzpicture}}

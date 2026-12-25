@@ -1,0 +1,80 @@
+\import{fsip-macros}
+\meta{agent-authored}{true}
+\taxon{Example}
+\title{Hopf stability threshold and absorbing collapse in a renewable commons}
+\tag{fsip}
+\tag{math}
+\tag{dynamical-systems}
+\date{2026-12-25}
+
+\p{Linearize the [renewable-margin commons system](fsip-00AW) at its unique
+interior equilibrium #{(n_0, x_0) \in (0, 1)^2} via #{n = n_0 + \eta_n},
+#{x = x_0 + \eta_x} (compare the timescale-dependent stability analysis in
+\citet{pp. 3-5}{tilman2020evolutionary}). Using #{1 - n_0 - h(1 - x_0) = 0}
+gives the tangent linear system
+##{
+\begin{aligned}
+\dot{\eta}_n &= -\varepsilon_n n_0\,\eta_n + \varepsilon_n n_0 h\,\eta_x, \\
+\dot{\eta}_x &= -a x_0(1 - x_0)\,\eta_n + b x_0(1 - x_0)\,\eta_x,
+\end{aligned}
+}
+whose linearized operator #{L_0} has exact trace, determinant, and
+characteristic polynomial
+##{
+\begin{aligned}
+\operatorname{tr}(L_0) &= b x_0 (1 - x_0) - \varepsilon_n n_0, \\
+\det(L_0) &= \varepsilon_n n_0 x_0 (1 - x_0)(h a - b) > 0, \\
+\lambda^2 - \operatorname{tr}(L_0)\,\lambda + \det(L_0) &= 0.
+\end{aligned}
+}}
+
+\p{When peer imitation reinforces defection (#{b > 0}) while environmental
+feedback dominates (#{h a > b}), the real part
+#{\frac{1}{2}\operatorname{tr}(L_0)} vanishes at the exact Hopf bifurcation
+threshold
+##{
+\begin{aligned}
+\varepsilon_n^* &:= \frac{b x_0 (1 - x_0)}{n_0} > 0, \\
+\omega_H &:= \sqrt{\det(L_0)\big|_{\varepsilon_n = \varepsilon_n^*}}
+= x_0(1 - x_0)\sqrt{b(h a - b)}.
+\end{aligned}
+}
+For concrete parameters #{n_0 = 1 / 2}, #{h = 2}, #{a = 1}, and #{b = 1}
+(giving #{x_0 = 3 / 4}), we obtain #{\varepsilon_n^* = 3 / 8} and
+#{\omega_H = 3 / 16}. Fast margin recovery (#{\varepsilon_n > 3 / 8}) makes
+#{(n_0, x_0)} asymptotically stable; moderately slow recovery (#{\varepsilon_n}
+just below #{3 / 8}) flips #{\operatorname{tr}(L_0) > 0} through a
+supercritical Hopf bifurcation (first Lyapunov coefficient #{\ell_1 = -16 / 3 < 0}),
+sustaining stable limit-cycle oscillations of leading frequency #{\omega_H},
+whereas sufficiently slow recovery destroys the cycle globally and sends even
+near-equilibrium perturbations to collapse (compare
+\citet{p. 7, fig. 4d}{tilman2020evolutionary}).}
+
+\p{At the same benchmark parameters, the critical restraint threshold sits at
+#{x_* := x_0 - (a / b) n_0 = 1 / 4}, strictly below #{1 - 1 / h = 1 / 2}, and
+at the collapsed corner #{(n, x) = (0, 0)} the tangent eigenvalues are
+#{-\varepsilon_n(h - 1) = -\varepsilon_n < 0} and
+#{a n_0 - b x_0 = -1 / 4 < 0}. Every initial state with restraint #{x < 1 / 4}
+therefore enters an absorbing collapse strip sending #{(n(t), x(t)) \to (0, 0)}
+monotonically.}
+
+\texfig{\begin{tikzpicture}[scale=0.90, >=Stealth, font=\footnotesize]
+  \draw[->, thick] (0,0) -- (4.8,0) node[right] {$x$};
+  \draw[->, thick] (0,0) -- (0,3.5) node[left] {$n$};
+  \draw[thick] (0,0) rectangle (4.2,3.1);
+  \node[below] at (0,0) {$0$};
+  \node[below] at (4.2,0) {$1$};
+  \node[left] at (0,3.1) {$1$};
+  \draw[densely dotted] (1.05,0) -- (1.05,3.1);
+  \node[below] at (1.05,0) {$x_*$};
+  \fill (3.15,1.55) circle (2.2pt);
+  \node[below=2pt, font=\scriptsize] at (3.15,1.55) {$(x_0, n_0)$};
+  \draw[->, very thick] (3.92,2.35) to[out=220,in=40] (3.28,1.68);
+  \node[anchor=west] at (4.38,2.45) {stable ($\varepsilon_n > \varepsilon_n^*$)};
+  \draw[thick, dashed] (3.15,1.55) ellipse (0.78 and 0.68);
+  \node[anchor=west] at (4.38,1.55) {Hopf cycle ($\varepsilon_n < \varepsilon_n^*$)};
+  \draw[->, thick] (0.90,1.45) to[out=225,in=70] (0.14,0.14);
+  \node[anchor=west, font=\scriptsize] at (1.18,0.34) {collapse $(x, n) \to (0, 0)$};
+  \draw[->, thin] (1.14,0.34) -- (0.34,0.38);
+  \node[above] at (2.7,3.62) {\textbf{Renewable-margin commons phase plane ($n_0 = 1/2$, $h = 2$)}};
+\end{tikzpicture}}
