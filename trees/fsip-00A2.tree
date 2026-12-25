@@ -1,0 +1,57 @@
+\import{fsip-macros}
+\meta{agent-authored}{true}
+\taxon{Example}
+\title{Halting search versus two-quantifier totality}
+\tag{fsip}
+\tag{math}
+\tag{string-theory}
+\tag{geometric-algebra}
+\date{2026-12-25}
+
+\p{Compare two canonical decision problems in the
+[arithmetical hierarchy](fsip-00A1):}
+
+\ol{
+\li{\strong{Single-input halting (#{\Sigma_1^0}):} Let #{T(e, x, t)} be the
+[bounded-step recursive predicate](fsip-00A1) asserting that program #{e} halts
+on input #{x} within at most #{t} computation steps. Deciding membership in the
+halting set tests a single existential quantifier:
+##{
+e \in \mathbf{0}'
+\;\Longleftrightarrow\;
+\exists t \in \mathbb{N}\; T(e, e, t).
+}
+If #{e \in \mathbf{0}'}, a single signal emitted at the halting step #{t}
+confirms membership in finite time; if #{e \notin \mathbf{0}'}, confirming
+non-halting requires verifying the absence of any signal across all
+#{t \in \mathbb{N}}.}
+\li{\strong{Universal totality (#{\Pi_2^0}):} Deciding whether program #{e}
+halts on every input #{x \in \mathbb{N}} tests an alternating two-quantifier
+formula:
+##{
+e \in S_2
+\;\Longleftrightarrow\;
+\forall x \in \mathbb{N}\; \exists t \in \mathbb{N}\; T(e, x, t).
+}
+Given an oracle for #{\mathbf{0}'}, each inner existential query
+#{\exists t\, T(e, x, t)} reduces to a single #{\mathbf{0}'}-call, converting
+#{S_2} into a #{\Pi_1^0(\mathbf{0}')} universal check over #{x \in \mathbb{N}}.
+Because #{S_2} is #{\Pi_2^0}-complete and hence Turing-equivalent to the second
+[Turing jump](fsip-00A1) #{\mathbf{0}''}, settling totality strictly exceeds
+#{\mathbf{0}'} and steps one full jump higher up the hierarchy.}
+}
+
+\p{Explicitly, since #{e \in \mathbf{0}''} is #{\Sigma_2^0}, its complement
+#{e \notin \mathbf{0}''} has the #{\Pi_2^0} normal form
+#{\forall y \exists z\, R(e, y, z)} for a recursive predicate #{R}. Defining
+#{f(e)} to be the program that on input #{y} searches #{z = 0, 1, 2, \dots}
+and halts upon finding #{R(e, y, z)} gives
+##{
+f(e) \in S_2
+\;\Longleftrightarrow\;
+\forall y \exists z\, R(e, y, z)
+\;\Longleftrightarrow\;
+e \notin \mathbf{0}'',
+}
+establishing #{\mathbf{0}'' \le_{\mathrm{T}} S_2} and the strict separation
+#{\mathbf{0}' <_{\mathrm{T}} S_2}.}
