@@ -1,0 +1,60 @@
+\import{fsip-macros}
+\meta{agent-authored}{true}
+\taxon{Example}
+\title{Bistable separatrix switching and absorbing lock-in branches}
+\tag{fsip}
+\tag{math}
+\tag{dynamical-systems}
+\date{2026-12-25}
+
+\p{Couple the subsystem evolution of \ref{fsip-00AF} to ambient degradation on
+#{K := [\phi_0, 1] \times [0, 1]} via
+##{
+\dot{\phi} = -\alpha\phi + \beta\sigma u,
+\qquad
+\varepsilon\dot{\sigma} = \gamma\sigma(1 - \sigma) - \delta\sigma(1 - \phi),
+\qquad
+u \in [0, u_m],
+}
+with #{\delta > \gamma > 0} and #{M := \beta u_m / \alpha > 1} (which implies
+#{M\delta > \gamma}) \citet{secs. 1.1, 2.5}{aubin1999viability}. At maximum
+control #{u = u_m}, the interior nullclines #{\phi = M\sigma} and
+#{\gamma(1 - \sigma) = \delta(1 - \phi)} intersect uniquely at the interior
+equilibrium
+##{
+\phi^* = \frac{\delta - \gamma}{\delta - \gamma / M} \in (0, 1),
+\qquad
+\sigma^* = \frac{\phi^*}{M} = \frac{\delta - \gamma}{M\delta - \gamma} \in (0, 1),
+}
+assumed to lie above the persistence floor (#{\phi_0 < \phi^*}). Linearizing
+#{\phi = \phi^* + \eta_\phi}, #{\sigma = \sigma^* + \eta_\sigma} gives the
+tangent system
+##{
+\begin{aligned}
+\dot{\eta}_\phi &= -\alpha\eta_\phi + \alpha M\eta_\sigma, \\
+\varepsilon\dot{\eta}_\sigma &= \delta\sigma^*\eta_\phi - \gamma\sigma^*\eta_\sigma,
+\end{aligned}
+}
+whose linearized operator #{L^*} has strictly negative determinant
+##{
+\det(L^*)
+= -\frac{\alpha}{\varepsilon}\,\sigma^*\bigl(M\delta - \gamma\bigr) < 0,
+}
+so #{L^*} has one positive and one negative real eigenvalue for every
+#{\varepsilon > 0}. Thus #{(\phi^*, \sigma^*)} is a hyperbolic saddle whose
+one-dimensional stable manifold #{W^s(\phi^*, \sigma^*)} forms a separatrix
+dividing initial states that collapse toward the invariant lower edge
+#{\sigma = 0} (where #{\dot{\phi} = -\alpha\phi < 0} forces exit from #{K})
+from those that enter the sustained upper domain (where the corner #{(1, 1)} is
+held invariant by interior control #{u = u_m / M \in (0, u_m)}).}
+
+\p{For concrete parameters #{M = 2}, #{\gamma = 1}, and #{\delta = 2} (with
+#{\phi_0 < 2 / 3}), the saddle sits at #{(\phi^*, \sigma^*) = (2 / 3, 1 / 3)}.
+Any reusable constructor configuration #{\sigma_c > \sigma^*} carries
+#{(\phi, \sigma_c)} across the separatrix into the sustained domain #{G} (a
+[constructor-possible task](fsip-00AI) \citet{sec. 1.1}{deutsch2012constructor}).
+Conversely, if a subsystem commits to a closed assembly branch
+#{H \subset \mathcal{G}} whose maximum buildable capability is capped at
+#{\sigma_H < \sigma^*} (for instance #{\sigma_H = 1 / 4 < 1 / 3}), then
+#{(\phi_0, \sigma_0) \notin \mathcal{V}_K(H)} even when
+#{(\phi_0, \sigma_0) \in \mathcal{V}_K}, creating irreversible branch lock-in.}

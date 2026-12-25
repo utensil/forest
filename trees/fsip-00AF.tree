@@ -1,0 +1,90 @@
+\import{fsip-macros}
+\meta{agent-authored}{true}
+\taxon{Example}
+\title{Passive horizon freeze-out and an exact two-variable viability kernel}
+\tag{fsip}
+\tag{math}
+\tag{dynamical-systems}
+\date{2026-12-25}
+
+\p{As a concrete prototype of passive cosmological decay
+\citet{secs. 2-3}{krauss1999life} inside a [Marchaud differential inclusion](fsip-00AE),
+consider #{x = (\phi, \sigma)} on the closed box
+#{K := [\phi_0, 1] \times [0, 1]} (#{0 < \phi_0 < 1}) governed by
+##{
+\dot{\phi} = -\alpha\phi + \beta\sigma u,
+\qquad
+\varepsilon\dot{\sigma} = \gamma\sigma(1 - \sigma),
+\qquad
+u \in [0, u_m],
+}
+with #{\alpha, \beta, \gamma, \varepsilon, u_m > 0}, maximum replenishment
+#{M := \beta u_m / \alpha > \phi_0}, threshold capability
+#{\sigma_T := \phi_0 / M \in (0, 1)}, and timescale ratio
+#{\lambda := \varepsilon\alpha / \gamma > 0}
+\citet{secs. 1.1, 2.3}{aubin1999viability}. Along the top edge #{\phi = 1}, the
+control #{u = 0 \in [0, u_m]} yields #{\dot{\phi} = -\alpha < 0}, so no
+trajectory is forced out through #{\phi = 1}; along the left edge
+#{\sigma = 0}, #{\dot{\sigma} = 0} and #{\dot{\phi} = -\alpha\phi < 0} drive
+every state below #{\phi_0} in finite time.}
+
+\p{Under passive drift (#{u \equiv 0}), #{\phi(t) = \phi(0) e^{-\alpha t}}
+exits #{K} at finite time #{t_e = \alpha^{-1}\ln(\phi(0)/\phi_0)}. At maximum
+control #{u \equiv u_m} with #{\lambda = 1}, dividing #{\dot{\phi}} by
+#{\dot{\sigma}} yields the linear first-order differential equation
+##{
+\frac{d\phi}{d\sigma} + \frac{\phi}{\sigma(1 - \sigma)}
+= \frac{M}{1 - \sigma},
+\qquad
+\frac{d}{d\sigma}\left(\frac{\sigma}{1 - \sigma}\,\phi\right)
+= \frac{M\sigma}{(1 - \sigma)^2},
+}
+using the integrating factor #{\mu(\sigma) = \sigma / (1 - \sigma)}.
+Applying the elementary antiderivative
+##{
+\int \frac{\sigma}{(1 - \sigma)^2}\, d\sigma
+= \frac{1}{1 - \sigma} + \ln(1 - \sigma)
+}
+and integrating backward from the lower-edge tangency point
+#{(\phi_0, \sigma_T)} (where #{\dot{\phi} = 0} and #{\phi_*'(\sigma_T) = 0})
+yields the exact closed-form boundary of the [viability kernel](fsip-00AE):
+##{
+\phi_*(\sigma)
+= \frac{1 - \sigma}{\sigma}\left[
+\frac{\sigma_T}{1 - \sigma_T}\,\phi_0
++ M\left(\frac{1}{1 - \sigma} - \frac{1}{1 - \sigma_T}
++ \ln\frac{1 - \sigma}{1 - \sigma_T}\right)\right]
+}
+for #{\sigma_{\min} \le \sigma \le \sigma_T}, where #{\sigma_{\min} \in (0, \sigma_T)}
+is the unique solution of #{\phi_*(\sigma_{\min}) = 1} (since
+#{\phi_*(\sigma) \to +\infty} as #{\sigma \to 0^+}). Hence
+#{\mathcal{V}_K} consists of all #{(\phi, \sigma) \in K} with either
+#{\sigma \ge \sigma_T} or both #{\sigma_{\min} \le \sigma \le \sigma_T} and
+#{\phi \ge \phi_*(\sigma)}.}
+
+\p{For #{\phi_0 = 0.4}, #{M = 1}, and #{\sigma_T = 0.4}, evaluating directly
+gives #{\phi_*(0.25) \approx 0.4694 > \phi_0} and #{\sigma_{\min} \approx 0.1049},
+exhibiting a nonempty doomed region #{K \setminus \mathcal{V}_K} beneath
+#{\phi_*}. On the interior #{\operatorname{int}(\mathcal{V}_K)}, the
+[regulation map](fsip-00AE) equals the full interval #{R_K(x) = [0, u_m]},
+whereas along the lower barrier #{\phi = \phi_*(\sigma)} it collapses to the
+singleton #{\{u_m\}}.}
+
+\texfig{\begin{tikzpicture}[scale=0.90, >=Stealth, font=\footnotesize]
+  \fill[black!12] (0.55,4.0) -- plot[domain=0.55:2.4, samples=60] (\x, {1.6 + 2.4*(2.4-\x)^2/(1.85^2)}) -- (6.0,1.6) -- (6.0,4.0) -- cycle;
+  \draw[thick] (0,1.6) rectangle (6.0,4.0);
+  \draw[->, thick] (0,0.8) -- (6.5,0.8) node[right] {$\sigma$};
+  \draw[->, thick] (0,0.8) -- (0,4.35) node[left] {$\phi$};
+  \draw[very thick, domain=0.55:2.4, samples=60] plot (\x, {1.6 + 2.4*(2.4-\x)^2/(1.85^2)});
+  \fill (2.4,1.6) circle (1.8pt) node[below] {$\sigma_T$};
+  \node[left] at (0,1.6) {$\phi_0$};
+  \node[left] at (0,4.0) {$1$};
+  \node[below] at (6.0,0.8) {$1$};
+  \node[align=center] at (4.35,3.25) {viability kernel $\mathcal{V}_K$\\$R_K(x) = [0, u_m]$};
+  \node[align=center, font=\scriptsize] at (0.68,2.15) {doomed\\$K\setminus\mathcal{V}_K$};
+  \draw[->, thick, dashed] (1.25,2.45) to[out=-30,in=115] (1.85,1.02);
+  \node[anchor=west] at (2.45,1.08) {passive $u \equiv 0$ exits $K$};
+  \draw[->, very thick] (2.6,2.2) to[out=20,in=190] (5.3,2.75);
+  \node[anchor=north] at (4.45,2.25) {viable control};
+  \node[above] at (3.0,4.45) {\textbf{Exact two-variable viability kernel ($\lambda = 1$)}};
+\end{tikzpicture}}
