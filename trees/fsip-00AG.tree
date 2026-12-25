@@ -1,0 +1,78 @@
+\import{fsip-macros}
+\meta{agent-authored}{true}
+\taxon{Theorem}
+\title{Tangential viability characterization and non-deterministic necessity}
+\tag{fsip}
+\tag{math}
+\tag{dynamical-systems}
+\date{2026-12-25}
+
+\p{Let #{\dot{x} \in \widetilde{F}(x) = \{f(x, u) : u \in U(x)\}} be a
+\vocabk{Marchaud differential inclusion}{fsip-00AE} on a closed domain
+#{K \subset \mathbb{R}^n}, where the single-valued case is developed in
+\citet{secs. 1.3, 2.3}{aubin1999viability} and the Hamilton–Jacobi level-set
+formulation in \citet{secs. IV, V-B}{bansal2017reachability}:}
+
+\ol{
+\li{\strong{Tangential viability characterization:} The
+\vocabk{viability kernel}{fsip-00AE} #{\mathcal{V}_K} is the largest closed
+subset #{D \subseteq K} obeying the tangential condition
+##{
+\widetilde{F}(x) \cap T_D(x) \neq \emptyset
+\qquad \text{for every } x \in D,
+}
+where #{T_D(x)} is the \vocabk{Bouligand contingent cone}{fsip-00AE}.
+Equivalently, in the Hamilton–Jacobi reachability formulation
+\citet{secs. IV, V-B}{bansal2017reachability}, finite-horizon unsafe backward
+reachable tubes are zero sublevel sets #{G(t, x) \le 0} of the viscosity
+solution, so the complementary safe domain (converging to #{\mathcal{V}_K} as
+#{t \to -\infty}) is the positive superlevel set.}
+\li{\strong{Structural necessity without determinism:} Assume #{0 \in U(x)} for
+every #{x \in K} and suppose the passive drift #{u \equiv 0} exits #{K} in
+finite time from every #{x_0 \in \mathcal{V}_K}. Then every persistent
+trajectory strictly requires active feedback #{u(t) \in R_K(x(t))} for almost
+every #{t \ge 0} (the \vocabk{regulation map}{fsip-00AE}) without staying
+identically at #{u \equiv 0}, yet at every interior point
+#{x \in \operatorname{int}(\mathcal{V}_K)} the contingent cone and regulation
+map expand to the full admissible spaces
+##{
+T_{\mathcal{V}_K}(x) = \mathbb{R}^n
+\qquad \Longrightarrow \qquad
+R_K(x) = U(x),
+}
+leaving a strictly multi-valued choice of viable controls whenever
+#{|U(x)| \ge 2}.}
+}
+
+\proof{
+\p{\strong{Part 1.} By the set-valued Viability Theorem for Marchaud
+differential inclusions (extending the single-valued Nagumo–Aubin theorem and
+viability-kernel characterization of \citet{secs. 1.3, 2.3}{aubin1999viability}),
+a closed subset #{D \subseteq K} is viable under #{\widetilde{F}} if and only
+if #{\widetilde{F}(x) \cap T_D(x) \neq \emptyset} at every #{x \in D}, and
+#{\mathcal{V}_K} is the unique maximal closed viable subset of #{K}. The
+complementary sublevel-set viscosity characterization of unsafe backward
+reachable tubes follows from \citet{secs. IV, V-B}{bansal2017reachability}.}
+
+\p{\strong{Part 2.} Let #{x(\cdot)} be an absolutely continuous solution with
+#{x(t) \in K} for all #{t \ge 0}. For every #{t \ge 0}, the time-shifted tail
+#{s \mapsto x(t + s)} also stays in #{K}, so #{x(t) \in \mathcal{V}_K}. At
+every differentiability time #{t} (hence almost everywhere),
+#{x(t + h) \in \mathcal{V}_K} for all #{h > 0} gives
+##{
+\frac{\operatorname{dist}\bigl(x(t) + h\dot{x}(t),\, \mathcal{V}_K\bigr)}{h}
+\le \frac{\|x(t) + h\dot{x}(t) - x(t + h)\|}{h} \longrightarrow 0
+}
+as #{h \to 0^+}, so #{\dot{x}(t) = f(x(t), u(t)) \in T_{\mathcal{V}_K}(x(t))} and thus
+#{u(t) \in R_K(x(t))} almost everywhere. Because passive drift #{u \equiv 0}
+exits #{K} in finite time from every #{x_0 \in \mathcal{V}_K}, no persistent
+trajectory can keep #{u \equiv 0} almost everywhere.}
+
+\p{At any interior point #{x \in \operatorname{int}(\mathcal{V}_K)}, there
+exists #{\delta > 0} such that the open ball #{B_\delta(x) \subset \mathcal{V}_K}.
+For every velocity vector #{v \in \mathbb{R}^n} and sufficiently small
+#{h > 0}, #{x + h v \in B_\delta(x) \subset \mathcal{V}_K}, so
+#{\operatorname{dist}(x + h v, \mathcal{V}_K) = 0} and hence
+#{T_{\mathcal{V}_K}(x) = \mathbb{R}^n}. Thus #{f(x, u) \in T_{\mathcal{V}_K}(x)}
+holds for every #{u \in U(x)}, giving #{R_K(x) = U(x)} identically.}
+}
