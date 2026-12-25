@@ -1,0 +1,94 @@
+\import{fsip-macros}
+\meta{agent-authored}{true}
+\taxon{Theorem}
+\title{Exact relativistic computability ceiling and relativized incompleteness}
+\tag{fsip}
+\tag{math}
+\tag{string-theory}
+\tag{geometric-algebra}
+\date{2026-12-25}
+
+\p{Consider an \vocabk{idealized infinite-proper-time oracle spacetime}{fsip-00A4}
+#{(M, g)} relaxing \ref{fsip-0066} and \ref{fsip-0067} via #{\Lambda_b = \infty}
+\citet{sec. 4}{etesi2002non} \citet{thms. A, C}{welch2006extent}:}
+
+\ol{
+\li{\strong{Single and finitely nested horizons:} A single past-contained
+infinite-proper-time event decides every \vocabk{halting predicate}{fsip-00A1}
+(#{\Sigma_1^0}, oracle #{\mathbf{0}'}), and finitely nested chains of #{k}
+such events decide the level-#{k} \vocabk{arithmetical hierarchy}{fsip-00A1}
+#{\Sigma_k^0}.}
+\li{\strong{Welch's hyperarithmetical and ordinal ceiling:} Across all
+Hausdorff paracompact spacetimes admitting ideal infinite-proper-time protocols,
+every hyperarithmetical predicate (#{\Delta_1^1}) is decidable (Theorem A of
+\citet{thm. A}{welch2006extent}), yet for any fixed spacetime #{(M, g)} the
+decidable sets are bounded strictly above by a countable ordinal stage
+#{\alpha(M) < \omega_1} (Theorem C of \citet{thm. C}{welch2006extent}).}
+\li{\strong{Relativized diagonalization and incompleteness:} For every fixed
+oracle #{X \subseteq \mathbb{N}} (including any fixed spacetime oracle), the
+\vocabk{Turing jump}{fsip-00A1} #{X'} is strictly undecidable relative to #{X},
+and every consistent recursively enumerable extension of Peano arithmetic
+relativized to #{X} remains formally incomplete.}
+}
+
+\proof{
+\p{\strong{Part 1.} To decide any #{\Sigma_1^0} predicate
+#{\exists t\, R(n, t)} on a single past-contained infinite-proper-time emitter
+#{\gamma_e \subset I^-(p)}, program the emitter to test #{R(n, 0), R(n, 1), \dots}
+sequentially at unit proper-time intervals and emit a single confirmation
+pulse toward #{p} if and only if some #{t} satisfies #{R(n, t)}. Because
+#{\gamma_e} completes all infinitely many steps inside #{I^-(p)}, the observer
+at #{p} receives a pulse if and only if #{\exists t\, R(n, t)} holds, deciding
+#{\mathbf{0}'} in finite observer proper time \citet{sec. 4}{etesi2002non}.}
+
+\p{By induction on #{k}, feeding the output of a level-#{(k - 1)} horizon
+observer into a #{k}-th infinite-proper-time emitter decides the iterated jump
+##{
+\bigl(\mathbf{0}^{(k - 1)}\bigr)' = \mathbf{0}^{(k)},
+}
+and hence decides every #{\Sigma_k^0} predicate.}
+
+\p{\strong{Part 2.} Extending finite nesting to transfinite computable stages
+below #{\omega_1^c} invokes Theorem A of \citet{thm. A}{welch2006extent},
+showing every #{\Delta_1^1} set is decidable in a suitable idealized oracle
+spacetime.}
+
+\p{Conversely, any connected Hausdorff paracompact manifold #{M} is
+second-countable and admits a countable open basis #{\{U_m\}_{m \in \mathbb{N}}}.
+Along any strictly ascending well-ordered chain of causal pasts
+#{I^-(p_\beta) \subsetneq I^-(p_{\beta + 1})}, picking a basis element
+##{
+U_{m(\beta)} \subseteq I^-(p_{\beta + 1}) \setminus I^-(p_\beta)
+}
+injects the chain's ordinal length into #{\mathbb{N}}, bounding every protocol
+stage in #{M} strictly below a countable ordinal #{\alpha(M) < \omega_1}
+\citet{thm. C}{welch2006extent}.}
+
+\p{\strong{Part 3.} Suppose for contradiction that #{X'} is computable from
+oracle #{X}. Then the diagonal partial function
+##{
+g(e) :=
+\begin{cases}
+\text{diverge}, & \text{if } e \in X', \\
+0, & \text{if } e \notin X',
+\end{cases}
+}
+is #{X}-computable, so #{g = \phi_{e_0}^X} for some index #{e_0 \in \mathbb{N}}.
+Evaluating at #{e = e_0} yields
+##{
+e_0 \in X'
+\;\Longleftrightarrow\;
+\phi_{e_0}^X(e_0)\downarrow
+\;\Longleftrightarrow\;
+g(e_0)\downarrow
+\;\Longleftrightarrow\;
+e_0 \notin X',
+}
+a contradiction. Now let #{T} be any consistent #{X}-recursively enumerable
+extension of Peano arithmetic proving every true halting statement
+#{\phi_e^X(e)\downarrow}. If #{T} were complete, an #{X}-oracle machine could
+decide #{e \in X'} by enumerating theorems of #{T} until either
+#{\phi_e^X(e)\downarrow} or #{\neg(\phi_e^X(e)\downarrow)} appeared—contradicting
+the undecidability of #{X'}. Hence #{T} leaves some true sentence
+#{e_1 \notin X'} unprovable (relativized Gödel–Rosser incompleteness).}
+}
