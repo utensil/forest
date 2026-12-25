@@ -1,0 +1,68 @@
+\import{fsip-macros}
+\meta{agent-authored}{true}
+\taxon{Example}
+\title{Partial sector attenuation versus complete orthogonal erasure}
+\tag{fsip}
+\tag{math}
+\tag{string-theory}
+\tag{geometric-algebra}
+\date{2026-12-25}
+
+\p{Specialize \ref{fsip-009W} to a three-sector decomposition
+#{\mathcal{H} = \mathcal{H}_{\omega_1} \oplus \mathcal{H}_{\omega_2} \oplus \mathcal{H}_{\omega_3}}
+with initial state #{\rho_0 = |\psi_0\rangle\langle\psi_0|} in
+#{\mathcal{H}_{\omega_1}} subjected to an external sector-leaking interaction
+##{
+\mathcal{E}_\eta(\rho)
+:= (1 - \eta)\, P_{\omega_1} \rho P_{\omega_1}
++ \eta\, V \rho V^\dagger,
+\qquad
+\eta \in [0, 1],
+}
+where #{V} maps #{\mathcal{H}_{\omega_1}} isometrically into
+#{\mathcal{H}_{\omega_2}} (outside #{\mathcal{A}})
+\citet{pp. 2-5}{giulini2007superselection}.}
+
+\p{For every partial leakage #{0 \le \eta < 1}, since #{P_{\omega_1} V = 0}
+(orthogonal destination sector #{\mathcal{H}_{\omega_2}}), the surviving
+#{\mathcal{H}_{\omega_1}}-weight is
+##{
+p_s(\eta)
+:= \operatorname{tr}_J\bigl(P_{\omega_1} \mathcal{E}_\eta(\rho_0)\bigr)
+= (1 - \eta)\operatorname{tr}_J(\rho_0)
+= 1 - \eta > 0.
+}
+Applying the projective filter #{P_{\omega_1} \in \mathcal{A}} therefore
+heralds exact conditional restoration of #{|\psi_0\rangle} with optimal success
+probability #{1 - \eta}:
+##{
+\rho_1
+:= \frac{P_{\omega_1}\mathcal{E}_\eta(\rho_0) P_{\omega_1}}{p_s(\eta)}
+= \frac{(1 - \eta)|\psi_0\rangle\langle\psi_0|}{1 - \eta}
+= |\psi_0\rangle\langle\psi_0|.
+}
+At complete orthogonal erasure (#{\eta = 1}), however, #{p_s(1) = 0} and the
+state #{\mathcal{E}_1(\rho_0) = V\rho_0 V^\dagger} is supported strictly inside
+#{\mathcal{H}_{\omega_2}}, so no #{\mathcal{A}}-respecting instrument can
+recover #{|\psi_0\rangle} with nonzero probability.}
+
+\texfig{\begin{tikzpicture}[scale=0.84, >=Stealth, font=\footnotesize]
+  \fill[black!6] (0,0) rectangle (3.2,2.6);
+  \fill[black!12] (3.6,0) rectangle (6.8,2.6);
+  \fill[black!18] (7.2,0) rectangle (10.4,2.6);
+  \draw[thick] (0,0) rectangle (3.2,2.6);
+  \draw[thick] (3.6,0) rectangle (6.8,2.6);
+  \draw[thick] (7.2,0) rectangle (10.4,2.6);
+  \node[above] at (1.6,2.65) {$\mathcal{H}_{\omega_1}$};
+  \node[above] at (5.2,2.65) {$\mathcal{H}_{\omega_2}$};
+  \node[above] at (8.8,2.65) {$\mathcal{H}_{\omega_3}$};
+  \draw[->, very thick, dashed] (2.0,2.75) to[bend left=24] node[above] {$\mathcal{E}_\eta$ ($\eta < 1$)} (4.8,2.75);
+  \fill (1.6,1.9) circle (2pt);
+  \node[align=center] at (1.6,1.05) {$P_{\omega_1}|\psi\rangle \neq 0$\\prob. $\|P_{\omega_1}|\psi\rangle\|_J^2 > 0$};
+  \fill (5.2,1.9) circle (2pt);
+  \node[align=center] at (5.2,1.05) {heralded recovery\\restores $\mathcal{H}_{\omega_1}$};
+  \fill (8.8,1.9) circle (2pt);
+  \node[align=center] at (8.8,1.05) {$P_{\omega_1}|\psi'\rangle = 0$\\prob. $0$ in $\mathcal{A}$};
+  \node[below] at (5.2,-0.18) {$\mathcal{H} = \mathcal{H}_{\omega_1} \oplus \mathcal{H}_{\omega_2} \oplus \mathcal{H}_{\omega_3}$, $\quad  P_\omega \in \mathcal{A}\cap\mathcal{A}'$};
+  \node[above] at (5.2,3.62) {\textbf{Superselection sector projection: heralded recovery versus erasure}};
+\end{tikzpicture}}
