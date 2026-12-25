@@ -1,0 +1,119 @@
+\import{fsip-macros}
+\meta{agent-authored}{true}
+\taxon{Example}
+\title{Trapping horizon expansion and shift-wall decoupling in a refractive shell}
+\tag{fsip}
+\tag{math}
+\tag{string-theory}
+\tag{geometric-algebra}
+\date{2026-12-25}
+
+\p{Consider a 4-dimensional [nested slow-light domain](fsip-0087) around a
+central mass #{M_0} (ambient Schwarzschild radius #{r_s = 2 G_N M_0}) whose
+smooth refractive shell rises from #{n = 1} outside to a constant interior
+index #{n_0 \gg 1} (#{c_e = 1 / n_0}) in a medium comoving with the
+freely-falling Painlevé–Gullstrand radial inflow
+#{u_f = \partial_t - v_e(r)\partial_r}
+\citet{secs. 2.8, 3.1.1, 3.2.8}{barcelo2005analogue}
+\citet{sec. IV}{alcubierre2021warp}. (By contrast, a static refractive shell
+held at fixed #{r} preserves radial null speed
+#{|dr/dt_S| = (1 - r_s/r)/n_0 > 0} for all #{r > r_s} and does not expand the
+horizon beyond #{r_s}.)}
+
+\p{With radial free-fall speed #{v_e(r) = \sqrt{2 G_N M_0 / r} = \sqrt{r_s / r}},
+the comoving effective metric reads
+#{d\tilde{s}^2 = -c_e^2 dt^2 + (dr + v_e(r)\,dt)^2 + r^2 d\Omega_2^2}, so
+outward radial #{\mathcal{C}_e^+}-null rays obey #{dr/dt = c_e - v_e(r)}.
+Setting #{v_e(r_*) = c_e = 1 / n_0} places the
+[effective trapping radius](fsip-0087) at
+##{
+\sqrt{\frac{r_s}{r_*}} = \frac{1}{n_0}
+\quad\Longrightarrow\quad
+r_* = n_0^2 r_s \gg r_s.
+}
+Raising #{n_0} by a factor of #{10^3} expands the one-way trapping sphere for
+#{\mathcal{C}_e^+}-confined excitations by a factor of #{10^6}, while ambient
+#{g}-null rays still escape freely from every #{r > r_s}.}
+
+\p{Independently, if a condensate-coupled warp frame with shift profile
+#{\beta^x = v_s f(r_s)} (#{f = 1} inside, #{f = 0} outside) traverses the slow
+shell at shift speed #{v_s > c_e = 1 / n_0}, the leading wall crosses the
+[condensate-coupled warp-slippage boundary](fsip-0087) and forms an effective
+acoustic horizon at #{f_H = 1 - c_e / v_s \in (0, 1)}: forward interior
+#{\mathcal{C}_e^+}-rays (with comoving speed #{dx'/dt = +c_e} at #{f = 1}) are
+arrested asymptotically at #{f_H} and cannot reach the outer leading wall to
+sustain the shift profile.}
+
+\texfig{\begin{tikzpicture}[scale=0.88, >=Stealth, font=\scriptsize]
+  \begin{scope}[xshift=0cm]
+    \fill[black!12] (0,0) rectangle (2.15,2.75);
+    \fill[black!4] (2.15,0) rectangle (4.35,2.75);
+    \draw[->, thick] (0,0) -- (5.85,0) node[right, font=\footnotesize] {$r$};
+    \draw[->, thick] (0,0) -- (0,3.50) node[left, font=\footnotesize] {$t$};
+    \draw[very thick] (2.15,0) -- (2.15,2.75);
+    \draw[thick, dashed] (4.35,0) -- (4.35,2.75);
+    \node[below, font=\footnotesize] at (2.15,-0.04) {$r_*$};
+    \node[below, font=\footnotesize] at (4.35,-0.04) {shell};
+    \node[align=center] at (1.07,3.12) {trapped\\$r < r_*$};
+    \node[align=center] at (3.25,3.12) {slow shell\\$c_e = 1/n_0$};
+    \node[align=center] at (5.12,3.12) {ext.\\$n=1$};
+    \coordinate (C1) at (1.15,0.52);
+    \fill (C1) circle (1.2pt);
+    \fill[black!28] (C1) -- ++(-0.62,0.78) -- ++(0.42,0) -- cycle;
+    \draw[thick] (C1) -- ++(-0.62,0.78);
+    \draw[thick] (C1) -- ++(-0.20,0.78);
+    \draw[dashed, thick] (C1) -- ++(-0.88,0.78);
+    \draw[dashed, thick] (C1) -- ++(0.26,0.78);
+    \node[above] at (1.02,1.42) {$\mathcal{C}_e^+$ inward};
+    \coordinate (C2) at (2.15,0.52);
+    \fill (C2) circle (1.2pt);
+    \fill[black!28] (C2) -- ++(-0.46,0.78) -- ++(0.46,0) -- cycle;
+    \draw[thick] (C2) -- ++(-0.46,0.78);
+    \draw[thick] (C2) -- ++(0.0,0.78);
+    \draw[dashed, thick] (C2) -- ++(-0.66,0.78);
+    \draw[dashed, thick] (C2) -- ++(0.36,0.78);
+    \coordinate (C3) at (3.42,0.52);
+    \fill (C3) circle (1.2pt);
+    \fill[black!28] (C3) -- ++(-0.34,0.78) -- ++(0.50,0) -- cycle;
+    \draw[thick] (C3) -- ++(-0.34,0.78);
+    \draw[thick] (C3) -- ++(0.16,0.78);
+    \draw[dashed, thick] (C3) -- ++(-0.60,0.78);
+    \draw[dashed, thick] (C3) -- ++(0.48,0.78);
+    \node[above] at (3.42,1.42) {$\mathcal{C}_e^+ \subsetneq \mathcal{C}_1^+$};
+    \coordinate (C4) at (5.12,0.52);
+    \fill (C4) circle (1.2pt);
+    \draw[thick] (C4) -- ++(-0.52,0.78);
+    \draw[thick] (C4) -- ++(0.52,0.78);
+    \node[above] at (5.12,1.42) {$\mathcal{C}_1^+$};
+    \node[above, font=\footnotesize] at (2.92,3.62) {\textbf{(a) PG trapping ($r_* = n_0^2 r_s$)}};
+  \end{scope}
+  \begin{scope}[xshift=7.05cm]
+    \fill[black!4] (0,0) rectangle (2.05,2.75);
+    \fill[black!12] (2.05,0) rectangle (3.95,2.75);
+    \draw[->, thick] (0,0) -- (5.75,0) node[right, font=\footnotesize] {$x'$};
+    \draw[->, thick] (0,0) -- (0,3.50) node[left, font=\footnotesize] {$t$};
+    \draw[thick, dashed] (2.05,0) -- (2.05,2.75);
+    \draw[very thick] (3.02,0) -- (3.02,2.75);
+    \draw[thick, dashed] (3.95,0) -- (3.95,2.75);
+    \node[below, font=\footnotesize] at (1.02,-0.04) {$f=1$};
+    \node[below, font=\footnotesize] at (3.02,-0.04) {$f_H$};
+    \node[below, font=\footnotesize] at (4.85,-0.04) {$f=0$};
+    \node[align=center] at (1.02,3.12) {interior\\$f=1$};
+    \node[align=center] at (3.00,3.12) {leading\\wall};
+    \node[align=center] at (4.85,3.12) {front\\medium};
+    \draw[very thick, ->] (0.45,0.45) .. controls (1.75,1.02) and (2.74,1.52) .. (2.94,2.45);
+    \node[align=center] at (1.02,1.82) {blocked\\$\mathcal{C}_e^+$ ray};
+    \coordinate (H1) at (3.02,0.48);
+    \fill (H1) circle (1.2pt);
+    \fill[black!28] (H1) -- ++(-0.46,0.76) -- ++(0.46,0) -- cycle;
+    \draw[thick] (H1) -- ++(-0.46,0.76);
+    \draw[thick] (H1) -- ++(0.0,0.76);
+    \coordinate (H2) at (4.98,0.48);
+    \fill (H2) circle (1.2pt);
+    \fill[black!28] (H2) -- ++(-0.68,0.76) -- ++(0.38,0) -- cycle;
+    \draw[thick] (H2) -- ++(-0.68,0.76);
+    \draw[thick] (H2) -- ++(-0.30,0.76);
+    \node[above] at (4.96,1.42) {$dx'/dt<0$};
+    \node[above, font=\footnotesize] at (2.88,3.62) {\textbf{(b) Warp wall ($f_H = 1 - c_e/v_s$)}};
+  \end{scope}
+\end{tikzpicture}}
