@@ -1,0 +1,57 @@
+\import{fsip-macros}
+\meta{agent-authored}{true}
+\taxon{Example}
+\title{Coupled dual-cone dispersion branches and intermediate infrared speed}
+\tag{fsip}
+\tag{math}
+\tag{string-theory}
+\tag{geometric-algebra}
+\date{2026-12-25}
+
+\p{On the flat anisotropic two-speed frame of \ref{fsip-0061} with ambient
+speed #{c_1 = 1} and fast-sector speed #{c_2 = \alpha > 1} (sharing the flat
+temporal coordinate #{t}), substitute plane waves
+#{\phi_j(t, \mathbf{x}) = A_j \cos(\omega t - \mathbf{k} \cdot \mathbf{x})}
+into the [coupled dual-cone system](fsip-0081)
+\citet{secs. 4.5, 5.3}{schmidtmay2016bimetric}. Nontrivial solutions satisfy
+the real characteristic polynomial
+##{
+\bigl(\omega^2 - c_1^2 k^2 - m_1^2\bigr)
+\bigl(\omega^2 - c_2^2 k^2 - m_2^2\bigr) - \lambda_m^2 = 0,
+}
+where #{k := |\mathbf{k}|}. Solving the quadratic in #{\omega^2} yields two
+real nonnegative dispersion branches #{\omega_\pm^2(k)} whenever
+#{|\lambda_m| \le m_1 m_2}.}
+
+\p{At the critical mass-canceling limit #{\lambda_m \to m_1 m_2^-}, the
+zero-momentum roots separate into a gapped upper branch
+#{\omega_+(0) = \sqrt{m_1^2 + m_2^2}} and a gapless lower branch
+#{\omega_-(0) = 0}. Expanding the characteristic polynomial to order #{k^2}
+near #{k = 0} gives
+##{
+\omega_-^2(k) = c_0^2 k^2 + O(k^4),
+\qquad
+c_0 := \sqrt{\frac{m_2^2 c_1^2 + m_1^2 c_2^2}{m_1^2 + m_2^2}} \in (c_1, c_2).
+}
+Because #{c_0^2} is a strictly weighted mean of #{c_1^2} and #{c_2^2}, long
+wavelengths on the lower branch propagate faster than the ambient speed
+#{c_1 = 1}. By contrast, as #{k \to \infty}, the constant term #{\lambda_m^2}
+becomes negligible relative to #{(c_2^2 - c_1^2) k^2}, so the two branches
+decouple smoothly onto the ultraviolet asymptotes #{\omega_+(k) \sim c_2 k}
+and #{\omega_-(k) \sim c_1 k} with group speed #{v_g^-(k) \to c_1}.}
+
+\texfig{\begin{tikzpicture}[scale=0.92, >=Stealth, font=\footnotesize]
+  \draw[->, thick] (0,0) -- (7.4,0) node[right] {$k$};
+  \draw[->, thick] (0,0) -- (0,3.9) node[left] {$\omega$};
+  \draw[dashed, black!50] (0,0) -- (3.9,3.7);
+  \draw[dashed, black!50] (0,0) -- (6.8,3.2);
+  \draw[densely dotted, thick, black!75] (0,0) -- node[above, sloped, pos=0.72, inner sep=2pt] {IR slope $c_0$} (4.5,3.15);
+  \draw[very thick, domain=0:3.35, samples=80] plot (\x, {sqrt(1.15^2 + (0.95*\x)^2 + 0.15*\x)});
+  \draw[very thick, domain=0:6.8, samples=80] plot (\x, {0.47*\x + 0.42*tanh(0.45*\x)});
+  \node[left] at (0,1.15) {$\sqrt{m_1^2+m_2^2}$};
+  \fill (0,1.15) circle (1.4pt);
+  \node[anchor=west] at (3.48,3.62) {$\omega_+(k) \sim c_2 k$};
+  \node[anchor=west] at (6.85,3.42) {$\omega_-(k) \sim c_1 k$};
+  \node[anchor=north west] at (1.55,0.72) {$c_0 = \sqrt{(m_2^2 c_1^2 + m_1^2 c_2^2)/(m_1^2 + m_2^2)} \in (c_1, c_2)$};
+  \node[above] at (3.7,3.95) {\textbf{Coupled dual-cone dispersion branches ($\lambda_m \to m_1 m_2^-$)}};
+\end{tikzpicture}}
