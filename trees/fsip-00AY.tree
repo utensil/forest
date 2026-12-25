@@ -1,0 +1,74 @@
+\import{fsip-macros}
+\meta{agent-authored}{true}
+\taxon{Proposition}
+\title{Commons collapse threshold and arrival-order viability asymmetry}
+\tag{fsip}
+\tag{math}
+\tag{dynamical-systems}
+\date{2026-12-25}
+
+\p{Under the \vocabk{renewable-margin commons system}{fsip-00AW} (with
+#{h a > b > 0}) and \vocabk{preemptive kernel shrinkage}{fsip-00AW}
+\citet{pp. 3-5}{tilman2020evolutionary} \citet{sec. 2; pp. 15-19}{hanson2021loud}:}
+
+\ol{
+\li{\strong{Stability and Hopf threshold:} The unique interior equilibrium
+#{(n_0, x_0)} is locally asymptotically stable if and only if
+#{\varepsilon_n > \varepsilon_n^* = b x_0(1 - x_0) / n_0}, and loses stability
+via a Hopf bifurcation as #{\varepsilon_n} crosses #{\varepsilon_n^*} from
+above.}
+\li{\strong{Absorbing collapse under over-harvesting:} Whenever #{h > 1} and
+#{b x_0 > a n_0} (compatible with #{h a > b} since #{h x_0 = (h - 1) + n_0 > n_0}),
+the threshold #{x_* := x_0 - (a / b) n_0} lies strictly inside
+#{(0,\, 1 - 1 / h)}, and the collapsed corner #{(n, x) = (0, 0)} is locally
+asymptotically stable and every strip #{0 \le n \le 1}, #{0 \le x \le x_* - \eta} (#{0 < \eta < x_*})
+is forward-invariant and sends #{(n(t), x(t)) \to (0, 0)} monotonically.}
+\li{\strong{Arrival-order asymmetry:} If earlier persistent modifications
+shrink admissible controls monotonically #{U(t_2) \subsetneq U(t_1)} for
+#{t_2 > t_1}, then later arrivals inherit smaller viability kernels
+#{\mathcal{V}_K(t_2) \subseteq \mathcal{V}_K(t_1)}, with strict contraction
+whenever there exists #{x \in \partial\mathcal{V}_K(t_1)} satisfying
+#{R_K^{(1)}(x) \cap U(t_2) = \emptyset}.}
+}
+
+\proof{
+\p{\strong{Part 1.} From the tangent linear operator #{L_0} of \ref{fsip-00AX},
+##{
+\begin{aligned}
+\operatorname{tr}(L_0) &= b x_0(1 - x_0) - \varepsilon_n n_0, \\
+\det(L_0) &= \varepsilon_n n_0 x_0(1 - x_0)(h a - b) > 0.
+\end{aligned}
+}
+By the two-dimensional Routh–Hurwitz criterion, both eigenvalues have strictly
+negative real part if and only if #{\operatorname{tr}(L_0) < 0}, i.e.
+#{\varepsilon_n > \varepsilon_n^*}, and cross the imaginary axis transversely
+with nonzero speed #{\partial\operatorname{tr}(L_0) / \partial\varepsilon_n = -n_0 < 0}
+at #{\varepsilon_n = \varepsilon_n^*} \citet{pp. 3-4}{tilman2020evolutionary}.}
+
+\p{\strong{Part 2.} Substituting #{x_0 = 1 - (1 - n_0) / h} gives the exact
+identity
+##{
+x_* := x_0 - \frac{a}{b}\, n_0
+= \left(1 - \frac{1}{h}\right) - \frac{n_0(h a - b)}{h b}
+< 1 - \frac{1}{h},
+}
+with #{x_* > 0} because #{b x_0 > a n_0}. Fix any #{0 < \eta < x_*}. On the
+strip #{0 \le n \le 1}, #{0 \le x \le x_* - \eta}, both drift brackets remain
+strictly negative:
+##{
+\begin{aligned}
+1 - n - h(1 - x) &\le 1 - h(1 - x_*) - h\eta < 0, \\
+a(n_0 - n) + b(x - x_0) &\le a n_0 + b(x_* - x_0 - \eta) = -b\eta < 0,
+\end{aligned}
+}
+giving #{\dot{n} < 0} whenever #{n > 0} and #{\dot{x} < 0} whenever #{x > 0}.
+Hence the strip is forward-invariant and sends every trajectory monotonically to
+#{(0, 0)}.}
+
+\p{\strong{Part 3.} Monotonic inclusion
+#{\mathcal{V}_K(t_2) \subseteq \mathcal{V}_K(t_1)} follows directly from part 3
+of \ref{fsip-00AK}. If #{x \in \partial\mathcal{V}_K(t_1)} obeys
+#{R_K^{(1)}(x) \cap U(t_2) = \emptyset}, then no control in #{U(t_2)} satisfies
+the tangential condition of \ref{fsip-00AG} for #{\mathcal{V}_K(t_1)} at #{x},
+so #{x \notin \mathcal{V}_K(t_2)} and the contraction is strict.}
+}

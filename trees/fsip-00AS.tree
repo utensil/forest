@@ -1,0 +1,47 @@
+\import{fsip-macros}
+\meta{agent-authored}{true}
+\taxon{Definition}
+\title{Informational boundary, belief-space controlled process, and dual-control Bellman operator}
+\tag{fsip}
+\tag{math}
+\tag{dynamical-systems}
+\date{2026-12-25}
+
+\p{Motivated conceptually by physical informational boundaries
+\citet{secs. 2-3}{fields2022free} and adopting the finite-horizon belief-space
+formulation of \citet{sec. II}{lauri2022pomdp}:}
+
+\ol{
+\li{Let #{\mathcal{S} := \mathcal{X} \times \Theta} be a finite joint state
+space pairing dynamical state #{x \in \mathcal{X}} with an unknown static law
+parameter #{\theta \in \Theta}, let #{U} be a finite action space, and let
+#{Y} be a finite observation alphabet. An \newvocab{observation kernel} is a
+conditional probability distribution #{O(y \mid s', u)} giving the likelihood
+of receiving observation #{y \in Y} across the informational boundary after
+taking action #{u \in U} and reaching #{s' \in \mathcal{S}}.}
+\li{A \newvocab{belief-space partially observable process} is the tuple
+#{(\mathcal{S}, U, Y, T_p, O, R)} with transition kernel #{T_p(s' \mid s, u)},
+bounded reward function #{R(s, u)} encoding viability inside #{K}
+(\vocabk{viability kernel}{fsip-00AE}), belief simplex #{\Delta(\mathcal{S})}
+of probability distributions on #{\mathcal{S}}, and Bayesian posterior update
+#{b_{t + 1} = b'(b_t, u, y) \in \Delta(\mathcal{S})} given by
+##{
+\begin{aligned}
+\bar{b}_u(s') &:= \sum_{s \in \mathcal{S}} T_p(s' \mid s, u)\, b_t(s), \\
+P(y \mid b_t, u) &:= \sum_{s' \in \mathcal{S}} O(y \mid s', u)\,\bar{b}_u(s'), \\
+b_{t + 1}(s') &= \frac{O(y \mid s', u)\,\bar{b}_u(s')}{P(y \mid b_t, u)},
+\end{aligned}
+}
+defined whenever #{P(y \mid b_t, u) > 0}.}
+\li{The \newvocab{dual-control Bellman operator} acting on value functions
+#{V : \Delta(\mathcal{S}) \to \mathbb{R}} is
+##{
+(\mathcal{T}_B V)(b)
+:= \max_{u \in U} \left[
+\mathbb{E}_{s \sim b}\bigl[R(s, u)\bigr]
++ \sum_{y \in Y} P(y \mid b, u)\, V\bigl(b'(b, u, y)\bigr)
+\right],
+}
+jointly optimizing immediate viability return and posterior belief sharpening
+\citet{sec. II}{lauri2022pomdp}.}
+}
