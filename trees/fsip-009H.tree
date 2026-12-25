@@ -1,0 +1,71 @@
+\import{fsip-macros}
+\meta{agent-authored}{true}
+\taxon{Example}
+\title{Off-diagonal string stiffness and the finite-N trace obstruction}
+\tag{fsip}
+\tag{math}
+\tag{string-theory}
+\tag{geometric-algebra}
+\date{2026-12-25}
+
+\p{Specialize the [matrix-quantum-mechanics brane model](fsip-009G) to #{N = 2}
+branes separated at positions #{\vec{x}^{(1)}, \vec{x}^{(2)} \in \mathbb{R}^d}
+with small off-diagonal fluctuations #{X_I = \bar{X}_I + \delta X_I}, where
+#{\bar{X}_I} acts diagonally with eigenvalues #{(x_I^{(1)}, x_I^{(2)})} and
+#{\delta X_I} maps orthogonally between the two eigenspaces
+\citet{sec. IV}{taylor2001matrix}.}
+
+\p{On the diagonal background, #{[\bar{X}_I, \bar{X}_J] = 0} gives
+#{V(\bar{X}) = 0} identically for all separations
+#{r_{12} := |\vec{x}^{(1)} - \vec{x}^{(2)}|}. Setting
+#{\Delta_I := x_I^{(1)} - x_I^{(2)}}, the first-order off-diagonal commutator
+has #{(1, 2)} entry
+##{
+C_{IJ}^{12}
+:= \bigl([\bar{X}_I, \delta X_J] + [\delta X_I, \bar{X}_J]\bigr)^{12}
+= \Delta_I\,\delta X_J^{12} - \Delta_J\,\delta X_I^{12}
+}
+and conjugate #{(2, 1)} entry #{C_{IJ}^{21} = -(C_{IJ}^{12})^\dagger}.
+Imposing gauge-orthogonal transversality #{\sum_I \Delta_I\,\delta X_I^{12} = 0}
+eliminates the cross term in the squared norm:
+##{
+\sum_{I, J} \bigl|C_{IJ}^{12}\bigr|_J^2
+= 2 r_{12}^2 \sum_{I = 1}^{d} \bigl|\delta X_I^{12}\bigr|_J^2.
+}}
+
+\p{Summing both #{(1, 2)} and #{(2, 1)} blocks inside the commutator potential
+#{V(X)} and comparing with the kinetic energy #{T} (setting #{R_{11} = 1}) gives
+##{
+\begin{aligned}
+T &= \sum_{I = 1}^{d} \bigl|\delta\dot{X}_I^{12}\bigr|_J^2, &
+V^{(2)} &= r_{12}^2 \sum_{I = 1}^{d} \bigl|\delta X_I^{12}\bigr|_J^2, \\
+m_{12}^2 &= \bigl|\vec{x}^{(1)} - \vec{x}^{(2)}\bigr|^2,
+\end{aligned}
+}
+matching the stretched open-string mass between two #{D0}-branes. Simultaneously,
+cyclicity of the finite-rank trace forces
+##{
+\operatorname{tr}_J([X_1, X_2])
+= \operatorname{tr}_J(X_1 X_2 - X_2 X_1) = 0
+\neq N c I_0 = \operatorname{tr}_J(c I_0\,\mathrm{id}),
+}
+ruling out any constant nonzero membrane charge #{[X_1, X_2] = c I_0\,\mathrm{id}}
+for every finite #{N}.}
+
+\texfig{\begin{tikzpicture}[scale=0.90, >=Stealth, font=\footnotesize]
+  \draw[->, thick] (0,0) -- (7.6,0) node[right] {$|\vec{x}^{(1)} - \vec{x}^{(2)}|$};
+  \draw[->, thick] (0,0) -- (0,3.3) node[left] {$V(X)$};
+  \draw[very thick] (0,0) -- (7.0,0);
+  \node[below] at (3.5,-0.12) {commuting valley $[X_I, X_J] = 0$, $V \equiv 0$};
+  \begin{scope}[shift={(1.8,0)}]
+    \draw[thick, dashed, domain=-1.1:1.1, samples=50] plot (\x, {0.9*\x*\x});
+    \fill (0,0) circle (1.5pt);
+    \node[above] at (0,1.25) {small separation};
+  \end{scope}
+  \begin{scope}[shift={(5.4,0)}]
+    \draw[very thick, domain=-0.85:0.85, samples=50] plot (\x, {3.6*\x*\x});
+    \fill (0,0) circle (1.5pt);
+    \node[above, align=center] at (0,2.65) {steep wall\\$m_{12}^2|\delta X^{12}|^2$};
+  \end{scope}
+  \node[above] at (3.8,3.85) {\textbf{Flat commuting moduli and transverse off-diagonal stiffness}};
+\end{tikzpicture}}

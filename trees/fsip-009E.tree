@@ -1,0 +1,82 @@
+\import{fsip-macros}
+\meta{agent-authored}{true}
+\taxon{Proposition}
+\title{Exponential boundary demand and deep-bulk wedge collapse under truncation}
+\tag{fsip}
+\tag{math}
+\tag{string-theory}
+\tag{geometric-algebra}
+\date{2026-12-25}
+
+\p{Consider a \vocabk{hyperbolic holographic tensor code}{fsip-009C} built from
+6-leg \vocabk{perfect tensors}{fsip-009C} (leg dimension #{q \ge 2}) tiling the
+hyperbolic pentagon network #{(5, 4)} to radial layer depth #{R \ge 1},
+relaxing infinite boundary rank from \ref{fsip-006P}
+\citet{secs. 3, 5}{pastawski2015happy} \citet{sec. 4.3}{harlow2018tasi}:}
+
+\ol{
+\li{\strong{Exponential perimeter and bulk growth:} Let #{N_\partial(R)} be the
+number of uncontracted boundary legs and #{N_b(R)} the number of protected bulk
+logical legs inside radius #{R}. Both grow exponentially with #{R} at rate
+#{\lambda_h^R} (#{\lambda_h = (3 + \sqrt{5})/2 > 1}), maintaining a fixed
+asymptotic code rate #{N_b(R) / N_\partial(R) \to 1 / \sqrt{5} < 1}.}
+\li{\strong{Deep-bulk collapse under boundary truncation:} Under any
+\vocabk{rank-K boundary truncation}{fsip-009C} with #{K < q^{N_b(R)}}, exact
+isometric recovery of the full bulk code subspace fails (\ref{fsip-007E});
+moreover, greedy wedge reconstruction fails first for the deepest central bulk
+tensors whose reconstruction requires connected boundary arcs exceeding half
+the perimeter.}
+}
+
+\proof{
+\p{\strong{Part 1.} In the unwrapped #{(5, 4)} pentagon tiling
+\citet{app. C.1}{pastawski2015happy}, each layer-#{r} tensor (#{r \ge 1})
+contracts either 1 or 2 legs with layer #{r - 1}, with zero lateral
+contractions inside layer #{r} because the dual graph is bipartite. Let
+#{a_r} and #{b_r} denote the counts of layer-#{r} tensors with 1 versus 2
+inward legs (#{a_1 = 5}, #{b_1 = 0}). Moving from layer #{r} to #{r + 1} obeys
+the linear recurrence
+##{
+a_{r + 1} = 2 a_r + b_r,
+\qquad
+b_{r + 1} = a_r + b_r,
+}
+with characteristic polynomial #{\lambda^2 - 3\lambda + 1 = 0}. Its dominant
+eigenvalue is #{\lambda_h = (3 + \sqrt{5}) / 2 = \varphi^2 \approx 2.618}
+(where #{\varphi = (1 + \sqrt{5}) / 2}), with eigenvector ratio
+#{b_r / a_r \to \lambda_h - 2 = \varphi^{-1}}.}
+
+\p{Each type-#{a} boundary tensor leaves #{5 - 1 = 4} uncontracted outward
+legs and each type-#{b} tensor leaves #{5 - 2 = 3} outward legs, so the
+boundary leg count and cumulative bulk count obey
+##{
+N_\partial(R) = 4 a_R + 3 b_R,
+\qquad
+N_b(R) = 1 + \sum_{r = 1}^{R} (a_r + b_r)
+\sim (a_R + b_R)\frac{\lambda_h}{\lambda_h - 1}.
+}
+Using #{a_R + b_R \sim a_R\,\varphi}, #{\lambda_h / (\lambda_h - 1) = \varphi},
+and #{4 + 3\varphi^{-1} = \sqrt{5}\,\varphi^2} gives the exact asymptotic code
+rate
+##{
+\lim_{R \to \infty} \frac{N_b(R)}{N_\partial(R)}
+= \frac{\varphi^2}{\sqrt{5}\,\varphi^2}
+= \frac{1}{\sqrt{5}} \approx 0.447 < 1,
+}
+matching the negative-curvature volume-to-area law of hyperbolic space
+\citet{sec. 3, app. C.1}{pastawski2015happy}.}
+
+\p{\strong{Part 2.} Because the bulk code subspace has dimension
+#{\dim_J \mathcal{H}_C = q^{N_b(R)}}, no #{\Cl(0, 1)}-linear isometry can map
+#{\mathcal{H}_C} into a truncated boundary space obeying
+##{
+K < q^{N_b(R)} \sim q^{N_\partial(R) / \sqrt{5}},
+}
+violating the exact recovery bound of \ref{fsip-007E}. By the greedy geodesic
+pushing algorithm of \citet{sec. 5.3}{pastawski2015happy}, each step pushes an
+operator across a 6-leg tensor only when at least 3 of its 5 planar legs lie
+inside the reconstructed wedge. Removing a contiguous boundary sector blocks
+greedy pushing inward along geodesics reaching the central tile first,
+collapsing deep-bulk reconstruction while shallow boundary-adjacent tiles
+remain locally recoverable.}
+}
