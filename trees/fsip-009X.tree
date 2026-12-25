@@ -1,0 +1,76 @@
+\import{fsip-macros}
+\meta{agent-authored}{true}
+\taxon{Example}
+\title{Partial sector attenuation versus complete orthogonal erasure}
+\tag{fsip}
+\tag{math}
+\tag{string-theory}
+\tag{geometric-algebra}
+\date{2026-12-25}
+
+\p{Specialize \ref{fsip-009W} to a three-sector decomposition
+#{\mathcal{H} = \mathcal{H}_{\omega_1} \oplus \mathcal{H}_{\omega_2} \oplus \mathcal{H}_{\omega_3}}
+with initial state #{\rho_0 = |\psi_0\rangle\langle\psi_0|} in
+#{\mathcal{H}_{\omega_1}} subjected to a globally trace-preserving
+sector-leaking channel (outside #{\mathcal{A}})
+##{
+\begin{aligned}
+\mathcal{E}_\eta(\rho)
+&:= (1 - \eta)\, P_{\omega_1} \rho P_{\omega_1}
++ \eta\, V P_{\omega_1} \rho P_{\omega_1} V^\dagger \\
+&\quad + P_{\omega_2} \rho P_{\omega_2}
++ P_{\omega_3} \rho P_{\omega_3},
+\qquad
+\eta \in [0, 1],
+\end{aligned}
+}
+where #{V} maps #{\mathcal{H}_{\omega_1}} isometrically into
+#{\mathcal{H}_{\omega_2}} (#{V^\dagger V = P_{\omega_1}},
+#{P_{\omega_1} V = 0}, leaving #{\mathcal{H}_{\omega_3}} as a decoupled
+spectator sector; compare the sector structure of
+\citet{pp. 2-5, 9}{giulini2007superselection}).}
+
+\p{Evaluating on #{\rho_0} gives the mixed post-leakage state
+#{\mathcal{E}_\eta(\rho_0) = (1 - \eta)|\psi_0\rangle\langle\psi_0| + \eta V\rho_0 V^\dagger}.
+For every partial leakage #{0 \le \eta < 1}, the surviving
+#{\mathcal{H}_{\omega_1}}-weight is
+##{
+p_s(\eta)
+:= \operatorname{tr}_J\bigl(P_{\omega_1} \mathcal{E}_\eta(\rho_0)\bigr)
+= (1 - \eta)\operatorname{tr}_J(\rho_0)
+= 1 - \eta > 0.
+}
+Applying the projective filter #{P_{\omega_1} \in \mathcal{A}} therefore
+heralds exact conditional restoration of #{\rho_0} with optimal success
+probability #{1 - \eta}:
+##{
+\rho_1
+:= \frac{P_{\omega_1}\mathcal{E}_\eta(\rho_0) P_{\omega_1}}{p_s(\eta)}
+= \frac{(1 - \eta)|\psi_0\rangle\langle\psi_0|}{1 - \eta}
+= |\psi_0\rangle\langle\psi_0|.
+}
+At complete orthogonal erasure (#{\eta = 1}), however, #{p_s(1) = 0} and the
+state #{\mathcal{E}_1(\rho_0) = V\rho_0 V^\dagger} is supported strictly inside
+#{\mathcal{H}_{\omega_2}}, so by part 3 of \ref{fsip-009W} no
+#{\mathcal{A}}-respecting instrument can recover #{|\psi_0\rangle} with nonzero
+probability.}
+
+\texfig{\begin{tikzpicture}[scale=0.78, >=Stealth, font=\footnotesize]
+  \fill[black!6] (0,0) rectangle (3.6,2.5);
+  \fill[black!12] (4.1,0) rectangle (7.7,2.5);
+  \fill[black!18] (8.2,0) rectangle (11.8,2.5);
+  \draw[thick] (0,0) rectangle (3.6,2.5);
+  \draw[thick] (4.1,0) rectangle (7.7,2.5);
+  \draw[thick] (8.2,0) rectangle (11.8,2.5);
+  \node[above] at (1.8,2.54) {$\mathcal{H}_{\omega_1}$ (source)};
+  \node[above] at (5.9,2.54) {$\mathcal{H}_{\omega_2}$ (leaked)};
+  \node[above] at (10.0,2.54) {$\mathcal{H}_{\omega_3}$ (spectator)};
+  \draw[->, very thick, dashed] (2.4,3.35) to[bend left=16] node[above] {leakage $\mathcal{E}_\eta$ ($0 < \eta \le 1$)} (5.3,3.35);
+  \fill (1.8,1.95) circle (2pt);
+  \node[align=center] at (1.8,1.02) {weight $1-\eta > 0$\\$P_{\omega_1}\in\mathcal{A}$ restores $\rho_0$\\(prob. $1-\eta$)};
+  \fill (5.9,1.95) circle (2pt);
+  \node[align=center] at (5.9,1.02) {weight $\eta$ in $\mathcal{H}_{\omega_2}$\\at $\eta=1$: $p_s = 0$\\(irreversible in $\mathcal{A}$)};
+  \node[align=center] at (10.0,1.25) {decoupled sector\\$P_{\omega_3}\mathcal{E}_\eta(\rho_0) = 0$};
+  \node[below] at (5.9,-0.18) {$\mathcal{H} = \mathcal{H}_{\omega_1} \oplus \mathcal{H}_{\omega_2} \oplus \mathcal{H}_{\omega_3}$, $\quad P_\omega \in \mathcal{A}\cap\mathcal{A}'$};
+  \node[above] at (5.9,4.28) {\textbf{Superselection sector projection: heralded recovery versus erasure}};
+\end{tikzpicture}}

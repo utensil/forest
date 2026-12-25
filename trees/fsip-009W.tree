@@ -1,0 +1,96 @@
+\import{fsip-macros}
+\meta{agent-authored}{true}
+\taxon{Proposition}
+\title{Sector-weight conservation and heralded restoration across superselection sectors}
+\tag{fsip}
+\tag{math}
+\tag{string-theory}
+\tag{geometric-algebra}
+\date{2026-12-25}
+
+\p{Let #{\mathcal{H} = \bigoplus_\omega \mathcal{H}_\omega} be a
+\vocabk{superselection-sector decomposition}{fsip-009U} for a finite-dimensional
+type-I observable algebra #{\mathcal{A} = \bigoplus_\omega \mathcal{L}_J(\mathcal{H}_\omega)}
+acting irreducibly on each finite-dimensional sector with central projections
+#{P_\omega \in \mathcal{A} \cap \mathcal{A}'} over a
+\vocabk{Cl(0, 1)-module Hilbert space}{fsip-0077} (extending the sector-operation
+framework of \citet{pp. 2-5, 9}{giulini2007superselection} to multi-Kraus
+heralded instruments):}
+
+\ol{
+\li{\strong{Deterministic sector-weight conservation:} Every
+#{\mathcal{A}}-respecting completely positive trace-preserving channel
+#{\mathcal{R}(\rho) = \sum_\alpha K_\alpha \rho K_\alpha^\dagger}
+(#{K_\alpha \in \mathcal{A}}, #{\sum_\alpha K_\alpha^\dagger K_\alpha = \mathrm{id}})
+strictly preserves every sector weight of any density operator #{\rho}:
+##{
+\operatorname{tr}_J\bigl(P_\omega \mathcal{R}(\rho)\bigr)
+= \operatorname{tr}_J(P_\omega \rho).
+}
+In particular, deterministic restoration of a state that has leaked out of
+#{\mathcal{H}_\omega} is impossible within #{\mathcal{A}}.}
+\li{\strong{Heralded recovery threshold:} Given any density operator #{\rho}
+on #{\mathcal{H}} and any desired pure state #{|\psi_0\rangle \in \mathcal{H}_\omega},
+there exists an #{\mathcal{A}}-respecting heralded success branch
+#{\Phi(\rho) = \sum_\alpha M_\alpha \rho M_\alpha^\dagger}
+(#{M_\alpha \in \mathcal{A}}, #{\sum_\alpha M_\alpha^\dagger M_\alpha \le \mathrm{id}})
+restoring #{|\psi_0\rangle\langle\psi_0|} with strictly positive success
+probability #{p_s := \operatorname{tr}_J(\Phi(\rho)) > 0} if and only if
+#{\operatorname{tr}_J(P_\omega \rho) > 0}; when nonzero, the optimal success
+probability equals #{\operatorname{tr}_J(P_\omega \rho)} (reducing to
+#{\|P_\omega |\psi\rangle\|_J^2} for pure #{\rho = |\psi\rangle\langle\psi|}).}
+\li{\strong{Irreversibility of orthogonal erasure:} Whenever
+#{\operatorname{tr}_J(P_\omega \rho) = 0} (equivalently #{P_\omega \rho P_\omega = 0}),
+exact restoration to #{\mathcal{H}_\omega} has probability zero under every
+#{\mathcal{A}}-respecting instrument.}
+}
+
+\proof{
+\p{\strong{Part 1.} Because #{P_\omega \in \mathcal{A}'} commutes with every
+#{K_\alpha \in \mathcal{A}}, cyclicity of #{\operatorname{tr}_J} gives
+##{
+\operatorname{tr}_J\bigl(P_\omega \mathcal{R}(\rho)\bigr)
+= \sum_\alpha \operatorname{tr}_J\bigl(K_\alpha^\dagger P_\omega K_\alpha \rho\bigr)
+= \operatorname{tr}_J\left(\sum_\alpha K_\alpha^\dagger K_\alpha P_\omega \rho\right)
+= \operatorname{tr}_J(P_\omega \rho).
+}}
+
+\p{\strong{Part 2.} Let #{\Phi(\rho) = \sum_\alpha M_\alpha \rho M_\alpha^\dagger}
+be any #{\mathcal{A}}-respecting trace-nonincreasing completely positive
+success branch (#{M_\alpha \in \mathcal{A}}, #{\sum_\alpha M_\alpha^\dagger M_\alpha \le \mathrm{id}})
+whose output is supported inside #{\mathcal{H}_\omega}, so that
+#{\Phi(\rho) = P_\omega \Phi(\rho) P_\omega}. Because every #{M_\alpha \in \mathcal{A}}
+commutes with the central projector #{P_\omega}, we obtain
+##{
+\begin{aligned}
+\Phi(\rho)
+&= \sum_\alpha P_\omega M_\alpha \rho M_\alpha^\dagger P_\omega
+= \sum_\alpha M_\alpha (P_\omega \rho P_\omega) M_\alpha^\dagger, \\
+p_s &= \operatorname{tr}_J\bigl(\Phi(\rho)\bigr)
+= \operatorname{tr}_J\left(\Bigl(\sum_\alpha M_\alpha^\dagger M_\alpha\Bigr) P_\omega \rho P_\omega\right)
+\le \operatorname{tr}_J(P_\omega \rho),
+\end{aligned}
+}
+using positivity of #{P_\omega \rho P_\omega} and the operator bound
+#{\sum_\alpha M_\alpha^\dagger M_\alpha \le \mathrm{id}}.}
+
+\p{Conversely, suppose #{\operatorname{tr}_J(P_\omega \rho) > 0}, and fix an
+orthonormal #{\Cl(0, 1)}-basis #{\{|\phi_j\rangle\}} of #{\mathcal{H}_\omega}.
+Because #{\mathcal{A} = \bigoplus_{\omega'} \mathcal{L}_J(\mathcal{H}_{\omega'})}
+acts irreducibly on #{\mathcal{H}_\omega}, the rank-1 operators
+#{M_j := |\psi_0\rangle\langle\phi_j| P_\omega} belong to #{\mathcal{A}} and
+obey #{\sum_j M_j^\dagger M_j = P_\omega \le \mathrm{id}}. Applying
+#{\Phi_*(\rho) := \sum_j M_j \rho M_j^\dagger} yields
+##{
+\Phi_*(\rho)
+= \sum_j \langle\phi_j, P_\omega \rho P_\omega \phi_j\rangle_J\, |\psi_0\rangle\langle\psi_0|
+= \operatorname{tr}_J(P_\omega \rho)\, |\psi_0\rangle\langle\psi_0|,
+}
+achieving exact restoration to #{|\psi_0\rangle\langle\psi_0|} with the exact
+upper bound #{p_s = \operatorname{tr}_J(P_\omega \rho) > 0} (which equals
+#{\|P_\omega |\psi\rangle\|_J^2} for pure #{\rho = |\psi\rangle\langle\psi|}).}
+
+\p{\strong{Part 3.} Setting #{\operatorname{tr}_J(P_\omega \rho) = 0} in the
+upper bound #{p_s \le \operatorname{tr}_J(P_\omega \rho)} forces #{p_s = 0}
+identically for every #{\mathcal{A}}-respecting instrument.}
+}
