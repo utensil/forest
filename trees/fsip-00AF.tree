@@ -22,8 +22,9 @@ with #{\alpha, \beta, \gamma, \varepsilon, u_m > 0}, maximum replenishment
 #{M := \beta u_m / \alpha > \phi_0}, threshold capability
 #{\sigma_T := \phi_0 / M \in (0, 1)}, and timescale ratio
 #{\lambda := \varepsilon\alpha / \gamma > 0}
-\citet{secs. 1.1, 2.3}{aubin1999viability}. Along the top edge #{\phi = 1}, the
-control #{u = 0 \in [0, u_m]} yields #{\dot{\phi} = -\alpha < 0}, so no
+(compare the single-valued viability-kernel constructions in
+\citet{secs. 1.1, 2.3}{aubin1999viability}). Along the top edge #{\phi = 1},
+the control #{u = 0 \in [0, u_m]} yields #{\dot{\phi} = -\alpha < 0}, so no
 trajectory is forced out through #{\phi = 1}; along the left edge
 #{\sigma = 0}, #{\dot{\sigma} = 0} and #{\dot{\phi} = -\alpha\phi < 0} drive
 every state below #{\phi_0} in finite time.}
@@ -70,21 +71,23 @@ exhibiting a nonempty doomed region #{K \setminus \mathcal{V}_K} beneath
 whereas along the lower barrier #{\phi = \phi_*(\sigma)} it collapses to the
 singleton #{\{u_m\}}.}
 
-\texfig{\begin{tikzpicture}[scale=0.90, >=Stealth, font=\footnotesize]
-  \fill[black!12] (0.55,4.0) -- plot[domain=0.55:2.4, samples=60] (\x, {1.6 + 2.4*(2.4-\x)^2/(1.85^2)}) -- (6.0,1.6) -- (6.0,4.0) -- cycle;
+\texfig{\begin{tikzpicture}[scale=0.88, >=Stealth, font=\footnotesize]
+  \fill[black!12] (0.6294,4.0) -- plot[domain=0.104905:0.4, samples=80] ({6*\x}, {4*((1-\x)/\x)*(0.266667 + 1/(1-\x) - 1.666667 + ln((1-\x)/0.6))}) -- (6.0,1.6) -- (6.0,4.0) -- cycle;
   \draw[thick] (0,1.6) rectangle (6.0,4.0);
-  \draw[->, thick] (0,0.8) -- (6.5,0.8) node[right] {$\sigma$};
-  \draw[->, thick] (0,0.8) -- (0,4.35) node[left] {$\phi$};
-  \draw[very thick, domain=0.55:2.4, samples=60] plot (\x, {1.6 + 2.4*(2.4-\x)^2/(1.85^2)});
+  \draw[->, thick] (0,0) -- (6.5,0) node[right] {$\sigma$};
+  \draw[->, thick] (0,0) -- (0,4.45) node[left] {$\phi$};
+  \draw[very thick, domain=0.104905:0.4, samples=80] plot ({6*\x}, {4*((1-\x)/\x)*(0.266667 + 1/(1-\x) - 1.666667 + ln((1-\x)/0.6))});
   \fill (2.4,1.6) circle (1.8pt) node[below] {$\sigma_T$};
+  \fill (0.6294,4.0) circle (1.5pt) node[above] {$\sigma_{\min}$};
+  \node[below left] at (0,0) {$0$};
   \node[left] at (0,1.6) {$\phi_0$};
   \node[left] at (0,4.0) {$1$};
-  \node[below] at (6.0,0.8) {$1$};
+  \node[below] at (6.0,0) {$1$};
   \node[align=center] at (4.35,3.25) {viability kernel $\mathcal{V}_K$\\$R_K(x) = [0, u_m]$};
-  \node[align=center, font=\scriptsize] at (0.68,2.15) {doomed\\$K\setminus\mathcal{V}_K$};
-  \draw[->, thick, dashed] (1.25,2.45) to[out=-30,in=115] (1.85,1.02);
-  \node[anchor=west] at (2.45,1.08) {passive $u \equiv 0$ exits $K$};
+  \node[align=center, font=\scriptsize] at (0.56,2.02) {doomed\\$K\setminus\mathcal{V}_K$};
+  \draw[->, thick, dashed] (1.18,2.28) to[out=-35,in=115] (1.85,0.65);
+  \node[anchor=west] at (2.15,0.62) {passive $u \equiv 0$ exits $K$};
   \draw[->, very thick] (2.6,2.2) to[out=20,in=190] (5.3,2.75);
   \node[anchor=north] at (4.45,2.25) {viable control};
-  \node[above] at (3.0,4.45) {\textbf{Exact two-variable viability kernel ($\lambda = 1$)}};
+  \node[above] at (3.25,4.55) {\textbf{Exact two-variable viability kernel ($\lambda = 1$, $\phi_0 = 0.4$, $M = 1$)}};
 \end{tikzpicture}}

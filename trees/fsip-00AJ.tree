@@ -17,7 +17,7 @@
 u \in [0, u_m],
 }
 with #{\delta > \gamma > 0} and #{M := \beta u_m / \alpha > 1} (which implies
-#{M\delta > \gamma}) \citet{secs. 1.1, 2.5}{aubin1999viability}. At maximum
+#{M\delta > \gamma}) \citet{secs. 1.1, 2.4}{aubin1999viability}. At maximum
 control #{u = u_m}, the interior nullclines #{\phi = M\sigma} and
 #{\gamma(1 - \sigma) = \delta(1 - \phi)} intersect uniquely at the interior
 equilibrium
@@ -26,35 +26,57 @@ equilibrium
 \qquad
 \sigma^* = \frac{\phi^*}{M} = \frac{\delta - \gamma}{M\delta - \gamma} \in (0, 1),
 }
-assumed to lie above the persistence floor (#{\phi_0 < \phi^*}). Linearizing
-#{\phi = \phi^* + \eta_\phi}, #{\sigma = \sigma^* + \eta_\sigma} gives the
-tangent system
+assumed to lie above the persistence floor (#{\phi_0 < \phi^*}).}
+
+\p{Linearizing #{\phi = \phi^* + \eta_\phi}, #{\sigma = \sigma^* + \eta_\sigma}
+gives the tangent system
 ##{
 \begin{aligned}
 \dot{\eta}_\phi &= -\alpha\eta_\phi + \alpha M\eta_\sigma, \\
 \varepsilon\dot{\eta}_\sigma &= \delta\sigma^*\eta_\phi - \gamma\sigma^*\eta_\sigma,
 \end{aligned}
 }
-whose linearized operator #{L^*} has strictly negative determinant
+whose linearized operator #{L^*} has trace
+#{\operatorname{tr}(L^*) = -\alpha - (\gamma / \varepsilon)\sigma^* < -\alpha}
+and strictly negative determinant
 ##{
 \det(L^*)
 = -\frac{\alpha}{\varepsilon}\,\sigma^*\bigl(M\delta - \gamma\bigr) < 0,
 }
-so #{L^*} has one positive and one negative real eigenvalue for every
-#{\varepsilon > 0}. Thus #{(\phi^*, \sigma^*)} is a hyperbolic saddle whose
-one-dimensional stable manifold #{W^s(\phi^*, \sigma^*)} forms a separatrix
-dividing initial states that collapse toward the invariant lower edge
-#{\sigma = 0} (where #{\dot{\phi} = -\alpha\phi < 0} forces exit from #{K})
-from those that enter the sustained upper domain (where the corner #{(1, 1)} is
-held invariant by interior control #{u = u_m / M \in (0, u_m)}).}
+so #{L^*} has eigenvalues #{\lambda_- < -\alpha < 0 < \lambda_+} for every
+#{\varepsilon > 0}. Because the #{u = u_m} system is cooperative, the stable
+eigenvector obeys #{d\sigma / d\phi = (\lambda_- + \alpha) / (\alpha M) < 0}:
+the one-dimensional separatrix #{W^s(\phi^*, \sigma^*)} has strictly negative
+slope across #{K}, separating initial states that collapse toward the invariant
+edge #{\sigma = 0} (where #{\dot{\phi} = -\alpha\phi < 0} forces exit from #{K})
+from those that enter the sustained upper domain (where #{(1, 1)} is held
+invariant by #{u = u_m / M \in (0, u_m)}).}
 
-\p{For concrete parameters #{M = 2}, #{\gamma = 1}, and #{\delta = 2} (with
-#{\phi_0 < 2 / 3}), the saddle sits at #{(\phi^*, \sigma^*) = (2 / 3, 1 / 3)}.
-Any reusable constructor configuration #{\sigma_c > \sigma^*} carries
-#{(\phi, \sigma_c)} across the separatrix into the sustained domain #{G} (a
-[constructor-possible task](fsip-00AI) \citet{sec. 1.1}{deutsch2012constructor}).
-Conversely, if a subsystem commits to a closed assembly branch
-#{H \subset \mathcal{G}} whose maximum buildable capability is capped at
-#{\sigma_H < \sigma^*} (for instance #{\sigma_H = 1 / 4 < 1 / 3}), then
-#{(\phi_0, \sigma_0) \notin \mathcal{V}_K(H)} even when
-#{(\phi_0, \sigma_0) \in \mathcal{V}_K}, creating irreversible branch lock-in.}
+\p{Define the upper-right quadrant above the saddle by
+##{
+Q_+ := \bigl\{(\phi, \sigma) \in K : \phi \ge \phi^*,\; \sigma \ge \sigma^*\bigr\}
+\setminus \{(\phi^*, \sigma^*)\}.
+}
+Along the edges of #{Q_+}, maximal control #{u = u_m} points strictly inward
+(#{\dot{\phi} > 0} on #{\phi = \phi^*}, #{\sigma > \sigma^*} and
+#{\dot{\sigma} > 0} on #{\sigma = \sigma^*}, #{\phi > \phi^*}), carrying every
+state in #{Q_+} strictly above #{W^s(\phi^*, \sigma^*)} into the sustained
+region #{G}, where a high-capability subsystem can hold its state and perform
+cyclic ambient-restoration [constructor-possible tasks](fsip-00AI)
+\citet{sec. 1.1}{deutsch2012constructor}.}
+
+\p{For #{M = 2}, #{\gamma = 1}, #{\delta = 2}, and #{\alpha = \varepsilon = 1}
+(with #{\phi_0 < 2 / 3}), the saddle sits at #{(\phi^*, \sigma^*) = (2 / 3, 1 / 3)}
+with stable-manifold slope #{d\sigma / d\phi \approx -0.4343}. Because this
+slope is negative, capability #{\sigma > \sigma^*} alone does not guarantee
+survival at depleted ambient margin—for instance #{(0.3, 0.36)} satisfies
+#{\sigma > 1 / 3} yet lies below #{W^s} and collapses to #{\sigma \to 0} even
+under #{u \equiv u_m}.}
+
+\p{Conversely, committing to a closed branch #{H \subset \mathcal{G}} capped at
+#{\sigma \le \sigma_H < \sigma^*} (such as #{\sigma_H = 1 / 4 < 1 / 3}) forces
+#{\dot{\phi} = 0} and #{\dot{\sigma} < 0} at every upper corner #{(M s, s)}
+with #{0 < s \le \sigma_H}, so every #{H}-constrained trajectory converges to
+#{(0, 0)} and exits #{K}: hence #{\mathcal{V}_K(H) = \emptyset}, leaving any
+initial state #{(\phi_i, \sigma_i) \in \mathcal{V}_K} locked out of
+persistence.}

@@ -1,7 +1,7 @@
 \import{fsip-macros}
 \meta{agent-authored}{true}
 \taxon{Definition}
-\title{Capture basin, reusable constructor task, assembly depth, and restricted lock-in}
+\title{Capture basin, reusable constructor task, assembly index, and restricted lock-in}
 \tag{fsip}
 \tag{math}
 \tag{dynamical-systems}
@@ -9,22 +9,25 @@
 
 \p{For a \vocabk{Marchaud differential inclusion}{fsip-00AE}
 #{\dot{x} \in \widetilde{F}(x)} on #{\mathcal{X} = \mathcal{B} \times \Sigma}
-with persistence domain #{K \subset \mathcal{X}}
-\citet{secs. 2.1, 2.5}{aubin1999viability}
-\citet{secs. 1.1-1.2}{deutsch2012constructor}
-\citet{pp. 1-4}{sharma2023assembly}:}
+with persistence domain #{K \subset \mathcal{X}} (extending the single-valued
+viable-capture basin of \citet{secs. 2.1, 2.4}{aubin1999viability},
+\citet{secs. 1.1-1.2}{deutsch2012constructor}, and
+\citet{pp. 321-323}{sharma2023assembly}):}
 
 \ol{
 \li{Given a goal subset #{G \subseteq K}, the \newvocab{capture basin}
-collects all states in #{K} from which at least one viable trajectory reaches
-#{G} in finite time without ever leaving #{K}:
+collects all states in #{K} from which at least one absolutely continuous
+solution #{x(\cdot)} reaches #{G} in finite time without ever leaving #{K}:
 ##{
 \begin{aligned}
-\operatorname{Capt}_{\widetilde{F}}(G, K) := \bigl\{x_0 \in K :\;& \exists\, T \ge 0,\; \exists\, x(\cdot),\; x(0) = x_0, \\
-&x(T) \in G,\; x(t) \in K\;\forall t \in [0, T]\bigr\}
+\operatorname{Capt}_{\widetilde{F}}(G, K)
+:= \bigl\{&x_0 \in K : \exists\, T \ge 0,\; \exists\, x(\cdot),\;
+\dot{x} \in \widetilde{F}(x), \\
+&x(0) = x_0,\; x(T) \in G,\;
+x(t) \in K\;\forall t \in [0, T]\bigr\}
 \end{aligned}
 }
-\citet{sec. 2.5}{aubin1999viability}.}
+(extending \citet{sec. 2.4}{aubin1999viability}).}
 \li{A macro-transformation #{\mathcal{T} : A \to B} (#{A, B \subset \mathcal{B}})
 is a \newvocab{constructor-possible task} via internal configuration
 #{\sigma_c \in \Sigma} if
@@ -35,12 +38,14 @@ A \times \{\sigma_c\}
 preserving reusability of #{\sigma_c} upon completion
 \citet{secs. 1.1-1.2}{deutsch2012constructor}
 \citet{secs. 2-3}{marletto2014constructor}.}
-\li{Over a directed acyclic assembly graph #{\mathcal{G} = (V, E(\phi))} whose
-vertices represent subsystem configurations in #{\Sigma} and whose edges depend
-on ambient moduli #{\phi}, the \newvocab{assembly depth} #{a(\sigma_c)} is the
-minimum length of a directed compositional chain from elementary states to
-#{\sigma_c}, with associated minimal build time #{\tau_b(a(\sigma_c)) > 0}
-\citet{pp. 1-4}{sharma2023assembly}.}
+\li{Adapting the combinatorial \newvocab{assembly index}
+\citet{pp. 321-323}{sharma2023assembly} to a moduli-dependent directed acyclic
+assembly graph #{\mathcal{G} = (V, E(\phi))} whose vertices represent subsystem
+configurations in #{\Sigma} and whose admissible assembly edges depend on
+ambient moduli #{\phi}, the assembly index #{a(\sigma_c)} is the minimum number
+of joining steps needed to build #{\sigma_c} from elementary building blocks
+(reusing already constructed intermediates), to which we associate a minimal
+physical build time #{\tau_b(a(\sigma_c)) > 0}.}
 \li{Given a closed subgraph (irreversible technological branch)
 #{H \subset \mathcal{G}} restricting available controls to
 #{\widetilde{F}_H \subseteq \widetilde{F}}, the

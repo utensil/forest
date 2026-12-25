@@ -11,24 +11,28 @@
 \vocabk{Marchaud differential inclusion}{fsip-00AE} on #{K \subset \mathcal{B} \times \Sigma}
 equipped with an assembly graph #{\mathcal{G} = (V, E(\phi))}, and let
 #{\widetilde{F}_0 \subseteq \widetilde{F}} denote the pre-assembly control
-dynamics prior to completing #{\sigma_c}
-\citet{secs. 2.1, 2.5}{aubin1999viability}
+dynamics available prior to completing #{\sigma_c}
+\citet{secs. 2.1, 2.4}{aubin1999viability}
 \citet{secs. 1.1-1.2}{deutsch2012constructor}
-\citet{pp. 1-4}{sharma2023assembly}:}
+\citet{pp. 321-323}{sharma2023assembly}:}
 
 \ol{
 \li{\strong{Composed constructor reachability:} From initial state
-#{x_0 = (\phi_0, \sigma_0) \in K}, realizing a
-\vocabk{constructor-possible task}{fsip-00AI} #{\mathcal{T} : A \to B} via
-constructor #{\sigma_c} while staying inside #{K} requires both iterated
-capture-basin membership and sufficient survival time before exit:
+#{x_0 = (\phi_i, \sigma_i) \in K}, first assembling #{\sigma_c} under
+#{\widetilde{F}_0} into #{A \times \{\sigma_c\}} and then executing a
+\vocabk{constructor-possible task}{fsip-00AI} #{\mathcal{T} : A \to B} under
+#{\widetilde{F}} while staying inside #{K} requires both two-stage
+capture-basin membership and sufficient pre-assembly survival time:
 ##{
-x_0 \in \operatorname{Capt}_{\widetilde{F}}\Bigl(
-\operatorname{Capt}_{\widetilde{F}}\bigl(B \times \{\sigma_c\}, K\bigr),\, K\Bigr),
-\qquad
-\tau_b\bigl(a(\sigma_c)\bigr) \le t_e(x_0),
+\begin{aligned}
+x_0 &\in \operatorname{Capt}_{\widetilde{F}_0}\Bigl(
+\bigl(A \times \{\sigma_c\}\bigr) \cap
+\operatorname{Capt}_{\widetilde{F}}\bigl(B \times \{\sigma_c\}, K\bigr),\, K\Bigr), \\
+\tau_b\bigl(a(\sigma_c)\bigr) &\le t_e(x_0),
+\end{aligned}
 }
-where #{t_e(x_0)} is the supremum of survival times in #{K} achievable under
+where #{a(\sigma_c)} is the \vocabk{assembly index}{fsip-00AI} and
+#{t_e(x_0)} is the supremum of survival times in #{K} achievable under
 #{\widetilde{F}_0} without yet possessing #{\sigma_c}.}
 \li{\strong{Irreversible branch lock-in:} If a trajectory enters a closed
 subgraph #{H \subset \mathcal{G}} whose
@@ -48,14 +52,18 @@ both capture basins and viability kernels contract monotonically:
 
 \proof{
 \p{\strong{Part 1.} Any viable trajectory #{x(\cdot)} starting at #{x_0} that
-first assembles #{\sigma_c} at some time #{T_1 \ge \tau_b(a(\sigma_c))} inside
-#{A \times \{\sigma_c\}} and then executes #{\mathcal{T}} into
-#{B \times \{\sigma_c\}} by time #{T_2 \ge T_1} satisfies
-#{x(T_1) \in \operatorname{Capt}_{\widetilde{F}}(B \times \{\sigma_c\}, K)}
-while remaining in #{K} on #{[0, T_1]}, placing #{x_0} in the iterated capture
-basin. Because the trajectory obeys #{\widetilde{F}_0} and stays inside #{K}
-throughout assembly #{[0, T_1]}, #{T_1 \le t_e(x_0)} forces
-#{\tau_b(a(\sigma_c)) \le t_e(x_0)}.}
+first evolves under #{\widetilde{F}_0} to assemble #{\sigma_c} at time
+#{T_1 \ge \tau_b(a(\sigma_c))} inside #{A \times \{\sigma_c\}} and then
+executes #{\mathcal{T}} under #{\widetilde{F}} into #{B \times \{\sigma_c\}} by
+time #{T_2 \ge T_1} satisfies
+##{
+x(T_1) \in \bigl(A \times \{\sigma_c\}\bigr)
+\cap \operatorname{Capt}_{\widetilde{F}}\bigl(B \times \{\sigma_c\}, K\bigr)
+}
+while remaining in #{K} throughout #{[0, T_1]}. Because the prefix
+#{x|_{[0, T_1]}} solves #{\dot{x} \in \widetilde{F}_0(x)}, this places #{x_0}
+in the outer #{\widetilde{F}_0}-capture basin, and staying inside #{K} on
+#{[0, T_1]} forces #{\tau_b(a(\sigma_c)) \le T_1 \le t_e(x_0)}.}
 
 \p{\strong{Part 2.} Because #{H} is closed under admissible transitions, no
 solution starting in #{H} can regain controls outside #{\widetilde{F}_H}. By
