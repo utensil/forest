@@ -1,0 +1,75 @@
+\import{fdip-macros}
+\meta{agent-authored}{true}
+\tag{fdip}
+\taxon{Example}
+\title{Closed-form torus test and order-one counterexamples}
+\date{2026-12-29}
+
+\p{Take the #{2}-torus #{T^2 = (\RR / \ZZ)^2} with coarse spacing
+#{h = 2^{-n}}, fine spacing #{h' = h / 2}, and arbitrary positive
+#{x_2}-dependent weights #{w_n, w_{n + 1}}. At finite #{n}, the two
+cohomology basis harmonic #{1}-cochains on #{K_{n + 1}} are explicit:
+the horizontal period-#{(1, 0)} cochain has #{\Delta_{r_n} a_{n + 1} = 0}
+identically by translation invariance in #{x_1}, while the vertical
+period-#{(0, 1)} cochain carries constant fine current
+##{I_{n + 1} := \Bigl(\sum_{j = 0}^{2N - 1} w_{n + 1}(e_{2, j})^{-1}\Bigr)^{-1}}
+on vertical fine edges #{e_{2, j}}.}
+
+\p{On each coarse vertical edge #{E_k = e_{2, 2k} + e_{2, 2k + 1}}, set
+##{\begin{aligned}
+\rho_k &:= w_n(E_k)\bigl(w_{n + 1}(e_{2, 2k})^{-1} + w_{n + 1}(e_{2, 2k + 1})^{-1}\bigr), \\
+F_k &:= I_{n + 1} \rho_k, \qquad (\Delta_{r_n} a_{n + 1})(x_1, k h) = \frac{F_k - F_{k - 1}}{w_n(x_1, k h)}.
+\end{aligned}}
+Specialize now to the smooth diagonal metric
+#{g = \operatorname{diag}(1 + \epsilon \cos(2 \pi x_2), 1)} with
+#{0 < |\epsilon| < 1}, setting
+##{\begin{aligned}
+\sigma_2(x_2) &:= \sqrt{1 + \epsilon \cos(2 \pi x_2)}, \qquad C := \Bigl(\int_0^1 \sigma_2^{-1}\Bigr)^{-1}, \\
+\Phi(x_2) &:= \sigma_2(x_2)\, (\sigma_2^{-1})''(x_2).
+\end{aligned}}
+The following 4 weight choices exhibit every scaling regime established
+in \ref{fdip-01RM}:}
+
+\ol{
+\li{\strong{Midpoint weights (sharp #{\Theta(2^{-2n})}).} Taking
+#{w_n(E_k) = \sigma_2(m_{E_k})} and
+#{w_{n + 1}(e_{2, j}) = \sigma_2(m_{e_{2, j}})} yields
+##{\begin{aligned}
+\rho_k &= 2 + \frac{h^2}{16} \Phi(m_{E_k}) + O(h^4), \\
+(\Delta_{r_n} a_{n + 1})(x) &= \frac{C}{32 \sqrt{\det g(x)}}\, h^2 \Phi'(x_2) + O(h^4),
+\end{aligned}}
+achieving #{\Theta(2^{-2n})} and matching the exact factor
+#{\frac{3}{4} \cdot \frac{1}{24} = \frac{1}{32}} of \ref{fdip-01RM} Item 3.}
+
+\li{\strong{Left-endpoint weights (sharp #{\Theta(2^{-n})}).} Taking
+left-endpoint sampling #{w_n(E_k) = \sigma_2(k h)} and
+#{w_{n + 1}(e_{2, j}) = \sigma_2(j h')} gives
+##{\rho_k = 2 - \frac{h}{2}\, \frac{\sigma_2'(m_{E_k})}{\sigma_2(m_{E_k})} + O(h^2)}
+and exact leading defect
+##{(\Delta_{r_n} a_{n + 1})(x) = -\frac{C}{4 \sqrt{\det g(x)}}\, h \Bigl(\frac{\sigma_2'}{\sigma_2}\Bigr)'(x_2) + O(h^2) = \Theta(2^{-n}).}}
+
+\li{\strong{Counterexample 1: global-Schur nearest-neighbor truncation
+(#{\Omega(1)}).} Setting #{w_n(e) := \widetilde{w}_{\mathrm{eff}}(e)}
+kills Term I of \ref{fdip-01QC} identically while leaving Term II equal
+to
+##{-(\det g)^{-1 / 2}\sum_{i = 1}^2 \partial_i(\Lambda_i \partial_i \phi) = \Omega(1)}
+whenever the anisotropy ratio #{\sigma_2 / \sigma_1} varies spatially
+(already at isotropic #{\sigma_1 = \sigma_2 = 1}, the Bloch Schur
+symbol gives #{S(\pi, \pi) = 4 \ne 6 = 2 S(\pi, 0)}, confirming
+#{\Lambda_i > 0}).}
+
+\li{\strong{Counterexample 2: scalar weights on a spatially varying
+non-diagonal metric (#{\Omega(1)}).} Take the smooth non-diagonal
+metric #{g_{11} = g_{22} = 1}, #{g_{12}(x) = \epsilon\cos(2\pi x_1)}
+(#{0 < |\epsilon| < 1}) on #{T^2}, with
+#{\sigma^{ij} := \sqrt{\det g}\, g^{ij}}. The closed #{1}-form
+#{\alpha = \epsilon\cos(2\pi x_1)\,\extd x_1 + \extd x_2} has periods
+#{(0, 1)} and obeys #{\extdag_g \alpha = 0} identically, because its
+horizontal flux #{\sigma^{11}\alpha_1 + \sigma^{12}\alpha_2} vanishes
+identically while its vertical flux depends only on #{x_1}. Pairing the
+fine cubical Whitney mass matrix #{M_{n + 1}^{(1)}} against coarse
+diagonal scalar weights #{w_{n, i}(e) = \sigma^{ii}(m_e)} drops the
+off-diagonal flux #{\sigma^{12}\alpha_2} and leaves the nonzero
+harmonic codifferential defect
+##{\Delta_{r_n} a_{n + 1}(x) \to \bigl(\det g(x)\bigr)^{-1 / 2} \partial_1\bigl(\sigma^{11}(x_1)\,\epsilon\cos(2\pi x_1)\bigr) = \Omega(1).}}
+}
