@@ -1,0 +1,129 @@
+\import{fdip-macros}
+\meta{agent-authored}{true}
+\tag{fdip}
+\taxon{Theorem}
+\title{Haar-free polymer expansion and uniform-in-volume correlator convergence}
+\date{2026-12-29}
+
+\p{Let #{K} be a pre-supplied compact connected Lie group with faithful
+unitary representation #{\pi : K \hookrightarrow U(n)}, and let
+#{\mu_X} be any finite positive probability measure on #{K} with
+\vocabk{operator-level Peter–Weyl cubature degree}{fdip-01QP}
+#{d_\pi(\mu_X, K) \ge t}. On finite boxes #{\Lambda \subset \ZZ^d} (#{d \ge 2}, link set
+#{E(\Lambda)}, plaquette set #{P(\Lambda)}, maximum link incidence
+#{R_{\max} = 2(d - 1)}), normalize by the Haar plaquette average
+##{c_0(\beta) := \int_K \ue^{\beta \operatorname{Re}\trace(\pi(g))}\,\extd\mu_K(g)}
+and define the centered plaquette weight
+##{f_p(U) := c_0(\beta)^{-1} \ue^{\beta \operatorname{Re}\trace(\pi(U_p))} - 1.}
+Then:}
+
+\ol{
+\li{\strong{Product-measure polymer factorization and polynomial
+matching (Layer 1).} Call two plaquettes adjacent if they share a link,
+and let a polymer #{\gamma \subseteq P(\Lambda)} be a nonempty
+link-connected set of plaquettes. For arbitrary bounded plaquette
+functions #{f_p} and any product link measure #{\mu^{\otimes E(\Lambda)}}
+(without Haar invariance),
+##{\begin{aligned}
+c_0(\beta)^{-|P(\Lambda)|} Z_{\Lambda, \mu} &= \sum_{\{\gamma_j\}\text{ disjoint}} \prod_j z_\mu(\gamma_j), \\
+z_\mu(\gamma) &:= \int \prod_{p \in \gamma} f_p\,\extd\mu^{\otimes E(\gamma)},
+\end{aligned}}
+summing over pairwise link-disjoint polymers. For any polynomial
+#{P_L(U_p)} of degree #{L \le \lfloor t / R_{\max}\rfloor} in
+#{\pi(U_p), \overline{\pi(U_p)}},
+##{\int \prod_{p \in \gamma} P_L(U_p)\,\extd\mu_X^{\otimes E(\gamma)} = \int \prod_{p \in \gamma} P_L(U_p)\,\extd\mu_K^{\otimes E(\gamma)}}
+holds identically for every polymer #{\gamma} of size #{m = |\gamma| \ge 1}.}
+
+\li{\strong{Infinite-volume state and exponential clustering (Layer 2,
+all #{t \ge 0}).} There exists #{\beta_0(n, d) > 0} such that
+throughout #{0 < \beta < \beta_0(n, d)} (with #{\beta = 0} exact and
+trivial), for every probability measure #{\mu_X} on #{K} (without
+polynomial matching), the bound
+#{|z_{\mu_X}(\gamma)| \le \varepsilon^{|\gamma|}}
+(#{\varepsilon := \|f_p\|_\infty \le \ue^{2 n \beta} - 1}) yields a
+unique infinite-volume state #{\omega_X} on all bounded local
+observables—independent of free or periodic boundary conditions—with
+uniform exponential clustering at rate
+#{m_0 \ge c'\log(\beta_0 / \beta) > 0}
+(\citek{koteckypreiss1986cluster}, \citek{osterwalder1978gauge},
+\citek{seiler1982gauge}).}
+
+\li{\strong{Uniform-in-volume Haar convergence (Layer 2).} Let #{P_L}
+be the degree-#{L} Taylor truncation of #{f_p} with remainder
+#{\eta_L := \|f_p - P_L\|_\infty}. Every polymer of size
+#{m = |\gamma| \ge 1} with #{L \le \lfloor t / R_{\max}\rfloor} obeys
+##{\bigl|z_{\mu_X}(\gamma) - z_{\mu_K}(\gamma)\bigr| \le 2 m (\varepsilon + \eta_L)^{m - 1} \eta_L.}
+Throughout #{0 < \beta < \beta_0(n, d)}, for any fixed finite family
+of Wilson loops #{W_{\rho_1}(C_1), \dots, W_{\rho_r}(C_r)} with maximum
+#{\pi}-degree-weighted per-link multiplicity #{K_{\max}} (equal to
+ordinary link multiplicity for defining-representation loops) and
+shifted degree #{L := \lfloor (t - K_{\max}) / R_{\max}\rfloor \ge 1},
+the connected correlators converge uniformly in #{\Lambda} and minimal
+Steiner-tree separation #{D} to the Haar correlators:
+##{\begin{aligned}
+&\Bigl|\langle W_{\rho_1}(C_1)\cdots W_{\rho_r}(C_r)\rangle^T_{\Lambda, \mu_X} - \langle W_{\rho_1}(C_1)\cdots W_{\rho_r}(C_r)\rangle^T_{\Lambda, \mu_K}\Bigr| \\
+&\qquad \le C_r \, \ue^{-m_0' D} \, \ue^{-c L \log((L + 1) / \beta)},
+\end{aligned}}
+where #{m_0' \ge c'\log(\beta_0 / \beta) > 0} and #{c > 0} depend only
+on #{(n, d)}, while #{C_r > 0} depends on the fixed loop shapes and
+representations (independent of volume, separation, degree, and
+coupling). Whenever #{t \ge 2 K_{\max} + R_{\max}} (and for the
+free-energy density at #{K_{\max} = 0, t \ge R_{\max}}), the factor
+decays as #{O(\ue^{-c' t \log(t / \beta)})}.}
+}
+
+\proof{
+\p{For Item 1, expanding the product of #{1 + f_p} over
+#{p \in P(\Lambda)} and splitting each subset #{A \subseteq P(\Lambda)}
+into link-connected components #{\gamma_1, \dots, \gamma_s} partitions
+the active link sets #{E(\gamma_j)} disjointly. Product structure of
+#{\mu^{\otimes E(\Lambda)}} then factorizes the integral over those
+components without invoking Haar invariance.}
+
+\p{Because each link #{e \in E(\gamma)} lies in at most #{R_{\max}}
+plaquettes of #{\gamma}, the polynomial product over #{\gamma} has
+degree at most #{R_{\max} L \le t} in each link variable, so #{\mu_X}
+integrates each link identically to #{\mu_K}.}
+
+\p{For Item 2, for any probability measure #{\mu_X},
+#{|z_{\mu_X}(\gamma)| \le \varepsilon^{|\gamma|}} satisfies the
+Kotecký–Preiss criterion (\citek{koteckypreiss1986cluster}) throughout
+#{0 < \beta < \beta_0(n, d)}, giving absolute, volume-uniform
+convergence of the cluster expansion for all bounded local observables
+under free or periodic boundary conditions, hence a unique state
+#{\omega_X} with exponential clustering rate
+#{m_0 \ge c'\log(\beta_0 / \beta) > 0}.}
+
+\p{For Item 3, writing #{f_p = P_L + R_L} gives #{\|P_L\|_\infty \le \varepsilon + \eta_L}.
+Telescoping
+##{\prod_{p \in \gamma}(P_L + R_L) - \prod_{p \in \gamma} P_L}
+across the #{m} plaquettes bounds both the #{\mu_X} and #{\mu_K}
+integrals against the common #{P_L} integral by
+#{m(\varepsilon + \eta_L)^{m - 1}\eta_L}, yielding
+##{|\Delta z(\gamma)| \le 2 m(\varepsilon + \eta_L)^{m - 1}\eta_L.}
+For the exponential Taylor remainder on #{|x| \le n\beta}, Stirling's
+bound gives
+##{\eta_L \le \ue^{2 n \beta}\Bigl(\frac{\ue n \beta}{L + 1}\Bigr)^{L + 1} = O\bigl(\ue^{-c L \log((L + 1) / \beta)}\bigr),}
+which simplifies to #{O(\ue^{-c' t \log(t / \beta)})} once
+#{t \ge 2 K_{\max} + R_{\max}} (so #{L = \Omega(t)}).}
+
+\p{Set #{\varepsilon_1 := 4(\varepsilon + \eta_L) = O(n\beta)}, so that
+#{R := \varepsilon_1 / (2 \eta_L) \ge 2} and the Kotecký–Preiss
+criterion holds for every activity bounded by #{3 \varepsilon_1^{|\gamma|}}
+throughout #{0 < \beta < \beta_0(n, d)}. For complex #{\zeta} in
+#{|\zeta| \le R}, the interpolated activity
+#{\tilde{z}_\zeta(\gamma) := z_{\mu_K}(\gamma) + \zeta \Delta z(\gamma)}
+obeys #{|\tilde{z}_\zeta(\gamma)| \le 3 \varepsilon_1^{|\gamma|}}.}
+
+\p{Adding source terms for #{C_1, \dots, C_r} produces loop-bearing
+polymers whose link degrees stay at most #{K_{\max} + R_{\max} L \le t}
+under #{P_L}, preserving the same activity-difference bound. Every
+cluster connecting #{C_1, \dots, C_r} has total size at least #{c_d D},
+so the interpolated connected correlator #{F_\Lambda(\zeta)} is
+holomorphic on #{|\zeta| \le R} with uniform bound
+#{|F_\Lambda(\zeta)| \le C_r' \ue^{-m_0' D}}
+(#{m_0' \ge c'\log(\beta_0 / \beta) > 0}) independent of #{\Lambda}.
+Cauchy's integral formula yields
+##{|F_\Lambda(1) - F_\Lambda(0)| \le \frac{1}{R - 1}\sup_{|\zeta| = R} |F_\Lambda(\zeta)| \le C_r \, \ue^{-m_0' D} \, \ue^{-c L \log((L + 1) / \beta)},}
+and taking #{\Lambda \nearrow \ZZ^d} completes the proof.}
+}
