@@ -1,0 +1,122 @@
+\import{fnip-macros}
+\meta{agent-authored}{true}
+\tag{fnip}
+\taxon{Theorem}
+\title{Weak-coupling phase reduction and synchrony stability}
+\date{2026-12-29}
+
+\p{Let #{\dot x = F(x)} with #{F\in C^{2}(\mathbb{R}^{n},\mathbb{R}^{n})}
+have a hyperbolically asymptotically stable limit cycle #{\gamma} of
+minimal period #{T>0}, radian frequency #{\omega=2\pi / T}, and
+\vocabk{infinitesimal phase response curve}{fnip-0218} #{Z(\theta)}.
+Consider two oscillators with #{C^{2}} coupling and optional frequency
+mismatch #{\omega_{2}-\omega_{1}=\varepsilon\delta}, written for
+identical oscillators (#{\delta=0}) as
+##{\dot x_{1} = F(x_{1}) + \varepsilon\,G(x_{1},x_{2}), \qquad
+   \dot x_{2} = F(x_{2}) + \varepsilon\,G(x_{2},x_{1}),}
+where #{0<\varepsilon\ll 1}. Define the interaction function
+##{H(\phi) = \frac{1}{2\pi}\int_{0}^{2\pi}
+   Z(\theta)\cdot G\bigl(\gamma(\theta),\,\gamma(\theta+\phi)\bigr)\,d\theta}
+and its odd part #{H_{o}(\phi) = \tfrac{1}{2}\bigl(H(\phi) - H(-\phi)\bigr)}.
+Then for sufficiently small #{\varepsilon > 0}:}
+
+\ol{
+\li{There is a smooth near-identity change of variables
+##{\theta_{i} = \omega t + \psi_{i} + \varepsilon w_{i}(\omega t,\psi_{1},\psi_{2})}
+whose transformed slow phases #{\psi_{1},\psi_{2}} satisfy
+##{\dot\psi_{1} = \varepsilon H(\psi_{2}-\psi_{1}) + O(\varepsilon^{2}), \qquad
+   \dot\psi_{2} = \varepsilon H(\psi_{1}-\psi_{2}) + O(\varepsilon^{2}).}
+Solutions #{\bar\psi_{i}} of the truncated averaged system
+#{\dot{\bar\psi}_{i}=\varepsilon H(\bar\psi_{j}-\bar\psi_{i})} track the
+raw phases #{\theta_{i}-\omega t} to #{O(\varepsilon)} on timescales of
+order #{1/\varepsilon}.}
+\li{The phase difference #{\phi = \psi_{2}-\psi_{1}} obeys
+##{\dot\phi = -2\varepsilon H_{o}(\phi) + O(\varepsilon^{2}).}
+Both synchrony (#{\phi=0}) and antiphase (#{\phi=\pi}) are zeros of
+#{H_{o}}. On the persisting attracting two-torus #{\mathbb{T}^{2}_{\varepsilon}},
+the full coupled system admits a nearby phase-locked periodic orbit
+(exact synchrony at #{\phi=0} by exchange symmetry) that is
+asymptotically stable as #{t\to\infty} if #{H'(\phi_{*})>0} and
+unstable if #{H'(\phi_{*})<0} (#{\phi_{*}\in\{0,\pi\}}).}
+\li{Under small frequency mismatch #{\omega_{2}-\omega_{1}=\varepsilon\delta},
+the slow difference obeys #{\dot\phi = \varepsilon(\delta - 2H_{o}(\phi)) + O(\varepsilon^{2})},
+so phase locking persists inside the Arnold tongue
+#{|\delta| < 2\max_{\phi}|H_{o}(\phi)|} at #{\phi} solving
+#{2H_{o}(\phi)=\delta} with #{H_{o}'(\phi)>0}.}
+}
+
+\proof{
+\p{For #{\varepsilon=0}, the product
+#{\mathbb{T}^{2}_{0}=\gamma\times\gamma} is a compact
+[normally hyperbolic](fnip-0164) attracting invariant two-torus
+(compare \ref{fnip-0170} and \ref{fnip-0121}). By Fenichel persistence,
+for sufficiently small #{\varepsilon>0} there is a nearby #{C^{2}}
+attracting invariant torus #{\mathbb{T}^{2}_{\varepsilon}} parametrized
+by raw phases #{(\theta_{1},\theta_{2})}, on which
+#{x_{i}=\gamma(\theta_{i})+O(\varepsilon)}
+(\citet{§8.3.1, p. 204}{ermentrout2010mathematical};
+\citet{§10.2.5, p. 405}{izhikevich2007dynamical}).}
+
+\p{Because #{\nabla_{x}\Theta(x)\cdot F(x)\equiv\omega} identically
+throughout #{\mathcal{B}(\gamma)}, the #{O(\varepsilon)} transverse
+displacement of #{x_{i}} from #{\gamma(\theta_{i})} contributes no
+#{O(\varepsilon)} error to #{\nabla\Theta(x_{i})\cdot F(x_{i})}. The
+chain rule #{\dot\theta_{i} = \nabla\Theta(x_{i})\cdot\dot x_{i}} then
+yields
+##{\dot\theta_{i} = \omega
+  + \varepsilon\,Z(\theta_{i})\cdot G\bigl(\gamma(\theta_{i}),\gamma(\theta_{j})\bigr)
+  + O(\varepsilon^{2}) \qquad (j\neq i).}
+Passing to the co-rotating frame #{\varphi_{i} = \theta_{i}-\omega t}
+gives #{\dot\varphi_{i} = \varepsilon\,f_{i}(\omega t,\varphi_{1},\varphi_{2}) + O(\varepsilon^{2})},
+where
+##{f_{i}(\tau,\varphi_{1},\varphi_{2})
+   = Z(\tau+\varphi_{i})\cdot G\bigl(\gamma(\tau+\varphi_{i}),\gamma(\tau+\varphi_{j})\bigr).}}
+
+\p{Each #{f_{i}} is #{2\pi}-periodic in #{\tau}. Substituting
+#{s = \tau+\varphi_{i}} gives its mean
+##{\frac{1}{2\pi}\int_{0}^{2\pi} f_{i}(\tau,\varphi_{1},\varphi_{2})\,d\tau
+   = H(\varphi_{j}-\varphi_{i}).}
+Let #{w_{i}(\tau,\psi_{1},\psi_{2})} be the unique zero-mean
+#{2\pi}-periodic antiderivative of
+#{\omega^{-1}\bigl(f_{i} - H(\psi_{j}-\psi_{i})\bigr)} in #{\tau}.
+Setting #{\varphi_{i}=\psi_{i}+\varepsilon w_{i}} cancels the oscillatory
+terms at order #{\varepsilon}, yielding the slow equations; Grönwall's
+inequality bounds #{\|\psi_{i}-\bar\psi_{i}\|=O(\varepsilon)} on
+#{O(1/\varepsilon)} intervals, proving item 1
+(\citet{§8.3.1, pp. 204–205, Eqs. (8.35)–(8.36)}{ermentrout2010mathematical};
+\citet{§10.2.5, p. 405, Eq. (10.11)}{izhikevich2007dynamical}).}
+
+\p{Subtracting the slow equations yields
+##{\dot\phi = \varepsilon\bigl(H(-\phi)-H(\phi)\bigr) + O(\varepsilon^{2})
+   = -2\varepsilon H_{o}(\phi) + O(\varepsilon^{2}),}
+with #{H_{o}(0)=H_{o}(\pi)=0} by oddness. Because #{H(\phi_{*})} need
+not vanish, the sum #{\psi_{1}+\psi_{2}} can drift linearly and shift
+the locked period from #{T}. To lift stability to a periodic orbit on
+the autonomous torus #{\mathbb{T}^{2}_{\varepsilon}}, eliminate #{t}
+using #{\theta_{1}} as independent variable
+(#{\dot\theta_{1}=\omega+O(\varepsilon)>0}).}
+
+\p{The raw difference #{\tilde\phi=\theta_{2}-\theta_{1}} then obeys a
+#{2\pi}-periodic scalar equation in #{\theta_{1}} with no explicit
+#{t}-dependence,
+##{\frac{d\tilde\phi}{d\theta_{1}}
+   = \frac{\varepsilon}{\omega}\bigl(f_{2}(\theta_{1},0,\tilde\phi) - f_{1}(\theta_{1},0,\tilde\phi)\bigr)
+   + O(\varepsilon^{2}).}
+Integrating over one cycle #{\theta_{1}\in[0,2\pi]} gives the Poincaré
+return map on the global transverse section #{\theta_{1}=0}:
+##{P_{\varepsilon}(\phi) = \phi - \frac{4\pi\varepsilon}{\omega}H_{o}(\phi) + O(\varepsilon^{2}),
+   \qquad
+   P_{\varepsilon}'(\phi_{*}) = 1 - \frac{4\pi\varepsilon}{\omega}H'(\phi_{*}) + O(\varepsilon^{2}),}
+using #{H_{o}'(\phi_{*}) = H'(\phi_{*})} at #{\phi_{*}\in\{0,\pi\}}.
+When #{H'(\phi_{*})\neq 0}, the implicit function theorem yields a
+unique nearby fixed point of #{P_{\varepsilon}} (exact synchrony at
+#{\phi_{*}=0} by exchange symmetry), asymptotically stable if
+#{H'(\phi_{*})>0} and unstable if #{H'(\phi_{*})<0}
+(\citet{§8.3.1, pp. 205–206}{ermentrout2010mathematical};
+\citet{§10.3, pp. 409–416}{izhikevich2007dynamical}).}
+
+\p{Adding a frequency mismatch #{\omega_{2}-\omega_{1}=\varepsilon\delta}
+adds #{\varepsilon\delta} to #{\dot\theta_{2}-\dot\theta_{1}}, replacing
+#{-2H_{o}(\phi)} by #{\delta - 2H_{o}(\phi)} in the Poincaré map and
+yielding item 3.}
+}

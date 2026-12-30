@@ -1,0 +1,98 @@
+\import{fnip-macros}
+\meta{agent-authored}{true}
+\tag{fnip}
+\taxon{Theorem}
+\title{Exact firing-rate closure for heterogeneous quadratic integrate-and-fire networks}
+\date{2026-12-29}
+
+\p{Rescaling time by the membrane time constant #{\tau_{m}} and shifting
+voltage to the saddle–node normal form of \ref{fnip-0092} casts an
+all-to-all ensemble of #{N} quadratic integrate-and-fire neurons into
+dimensionless form:
+##{\dot V_{j} = V_{j}^{2} + \eta_{j} + J\,r(t) + I(t)
+   \qquad (j = 1,\dots,N),}
+with spike reset in the symmetric limit #{V_{p} = -V_{r}\to\infty}. Here
+#{\eta_{j}} is quenched heterogeneity, #{I(t)} is common drive, #{J} is
+dimensionless pulse coupling, and #{r(t)} is the firing rate (physical
+rate #{r/\tau_{m}}). Suppose that as #{N\to\infty}, the quenched drives
+follow a Cauchy–Lorentz density of center #{\bar\eta} and half-width
+#{\Delta>0},
+##{g(\eta) = \frac{\Delta / \pi}{(\eta-\bar\eta)^{2}+\Delta^{2}}.}
+Then the continuity equation
+##{\partial_{t}\rho + \partial_{V}\bigl((V^{2}+\eta+Jr+I)\rho\bigr) = 0}
+leaves invariant the Lorentzian manifold
+##{\rho(V\mid\eta,t) = \frac{1}{\pi}\frac{a(\eta,t)}{(V-b(\eta,t))^{2}+a(\eta,t)^{2}}
+   \qquad (a(\eta,t)>0),}
+where #{b(\eta,t)} is the Cauchy principal-value mean potential. If
+#{w(\eta,t)=a+ib} extends continuously to #{\operatorname{Im}\eta \le 0}
+and holomorphically to #{\operatorname{Im}\eta < 0} with
+#{w(\eta,t)=o(|\eta|)} as #{|\eta|\to\infty}, then the population firing
+rate #{r(t)} and principal-value mean potential #{v(t)} satisfy the
+exact closed two-dimensional system
+##{\dot r = \frac{\Delta}{\pi} + 2rv, \qquad
+   \dot v = v^{2} + \bar\eta + J r + I(t) - \pi^{2}r^{2}.}
+Under #{V_{j}=\tan(\vartheta_{j} / 2)}, the complex variable
+#{W(t)=\pi r(t)+i\,v(t)} maps conformally onto the population Kuramoto
+order parameter
+##{\zeta(t) = \int_{-\infty}^{\infty} \int_{-\pi}^{\pi}
+   e^{i\vartheta}\tilde\rho(\vartheta\mid\eta,t)g(\eta)\,d\vartheta\,d\eta}
+via the Möbius relation
+##{\zeta(t) = \frac{1 - \overline{W(t)}}{1 + \overline{W(t)}}.}
+}
+
+\proof{
+\p{Write the Lorentzian density in partial fractions,
+##{\rho(V\mid\eta,t)
+  = \frac{1}{2\pi i}\left(\frac{1}{V - b - ia} - \frac{1}{V - b + ia}\right).}
+Substituting into the continuity equation with #{z_{\pm}=b\pm ia} and
+#{u=\eta+Jr+I} yields
+##{\partial_{t}\rho + \partial_{V}\bigl((V^{2}+u)\rho\bigr)
+  = \frac{1}{2\pi i}\left(
+    \frac{\dot z_{+} - (z_{+}^{2}+u)}{(V-z_{+})^{2}}
+    - \frac{\dot z_{-} - (z_{-}^{2}+u)}{(V-z_{-})^{2}}
+  \right),}
+where the constant terms from #{\partial_{V}(V)} cancel between the two
+poles. Equating the double-pole coefficients at #{V = b \pm ia} to zero
+gives #{\dot a = 2ab} and #{\dot b = b^{2} - a^{2} + u}, or equivalently
+##{\partial_{t}w = i\bigl(\eta + J r(t) + I(t) - w^{2}\bigr),
+   \qquad w = a + ib}
+(\citet{§II, pp. 2–3, Eqs. (5)–(10)}{montbrio2015macroscopic}). The
+probability flux through #{V\to+\infty} is #{a(\eta,t) / \pi}, and
+because #{\rho\sim a / (\pi V^{2})}, the symmetric cutoff
+#{V_{p}=-V_{r}\to\infty} selects the Cauchy principal value
+##{b(\eta,t) = \operatorname{p.v.}\int_{-\infty}^{\infty} V\rho(V\mid\eta,t)\,dV.}
+Integrating over #{\eta} gives
+##{r(t) = \frac{1}{\pi}\int_{-\infty}^{\infty} a(\eta,t)g(\eta)\,d\eta,
+   \qquad
+   v(t) = \int_{-\infty}^{\infty} b(\eta,t)g(\eta)\,d\eta}
+(\citet{§II, p. 3, Eq. (8)}{montbrio2015macroscopic}).}
+
+\p{Taking the real part of the Riccati equation gives
+#{\partial_{t}a = -\operatorname{Im}\eta + 2ab}. Along #{a=0},
+#{\partial_{t}a = -\operatorname{Im}\eta > 0} precisely when
+#{\operatorname{Im}\eta < 0}, so #{\operatorname{Re}w > 0} is
+positively invariant only in the lower half-plane. Closing the contour
+integral
+##{W(t) = \int_{-\infty}^{\infty} w(\eta,t)g(\eta)\,d\eta}
+in #{\operatorname{Im}\eta<0} picks up the single pole of #{g(\eta)} at
+#{\eta_{*}=\bar\eta - i\Delta}, giving #{W(t) = w(\bar\eta - i\Delta, t)}.
+Evaluating the Riccati equation at #{\eta_{*}} yields
+##{\dot W = \Delta + i\bigl(\bar\eta + Jr + I - W^{2}\bigr),}
+whose real and imaginary parts are the closed equations for #{r} and
+#{v} (\citet{§II, p. 3, Eqs. (11)–(12)}{montbrio2015macroscopic}).}
+
+\p{Under #{V=\tan(\vartheta / 2)}, the Lorentzian density becomes the
+Poisson kernel on #{S^{1}} with complex parameter
+#{\alpha(\eta,t)=(1-w)/(1+w)}, which is bounded (#{|\alpha|<1}) and
+holomorphic in #{\operatorname{Im}\eta<0}. Integrating #{e^{-i\vartheta}}
+against the Poisson kernel gives #{\overline{\zeta(\eta,t)}=\alpha(\eta,t)},
+and closing against #{g(\eta)} in #{\operatorname{Im}\eta<0} yields
+##{\overline{\zeta(t)} = \alpha(\bar\eta - i\Delta,t) = \frac{1 - W(t)}{1 + W(t)}.}
+Taking complex conjugates proves the Möbius relation
+(\citet{§II.E–F, pp. 5–6, Eqs. (15)–(18)}{montbrio2015macroscopic}).
+This establishes exact invariance of the Lorentzian manifold; global
+attractivity from general non-Lorentzian initial data in the
+#{\eta}-dependent theta-neuron system remains supported by numerics
+rather than proved by ansatz substitution
+(\citet{§II.E, p. 5}{montbrio2015macroscopic}).}
+}
