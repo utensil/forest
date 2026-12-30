@@ -225,10 +225,21 @@
     [kind]{qwire}
     [botlabel]{}
     [discard]{}
+    [unit]{}
     [start]{}
     [end]{}
     [skip]{}
-    [more]{, botlabel={\self#botlabel}, discard=\self#discard, start=\self#start, end=\self#end, skip={\self#skip}}
+    [more]{, botlabel={\self#botlabel}, discard=\self#discard, unit=\self#unit, start=\self#start, end=\self#end, skip={\self#skip}}
+  }
+}
+
+\def\grip/reflcut/new{
+  \patch{\grip/item/new}[self]{
+    [kind]{reflcut}
+    [from]{}
+    [to]{}
+    [row]{1}
+    [more]{, from=\self#from, to=\self#to, row=\self#row}
   }
 }
 
@@ -274,6 +285,12 @@
     [lhs]{\patch{\self#source}{[halo]{\self#halo}}}
     [eq]{\gripeq{\self#rule}{\self#scalar}}
     [draw]{\begin{gripstep}\self#lhs#draw \self#eq \self#target#draw\end{gripstep}}
+  }
+}
+
+\def\grip/ineq/new{
+  \patch{\grip/step/new}[self]{
+    [eq]{\gripgeq{\self#rule}{\self#scalar}}
   }
 }
 
@@ -417,6 +434,10 @@
 \def\grip/qwire/span[wire][start][end]{\patch{\wire}{[start]{\start}[end]{\end}}}
 \def\grip/qwire/skip[wire][skip]{\patch{\wire}{[skip]{\skip}}}
 \def\grip/qdiscard[wire][row]{\patch{\wire}{[discard]{\row}}}
+\def\grip/qunit[wire][row]{\patch{\wire}{[unit]{\row}}}
+\def\grip/reflcut[id][from][to][row][label]{
+  \patch{\grip/reflcut/new}{[id]{\id}[from]{\from}[to]{\to}[row]{\row}[label]{\label}}
+}
 \def\grip/cptp[id][from][to][row][label]{
   \patch{\grip/qbox/new}{[id]{\id}[from]{\from}[to]{\to}[row]{\row}[label]{\label}[role]{cptp}}
 }
@@ -448,6 +469,15 @@
 \def\grip/frame/halo[rows][halo][items]{\patch{\grip/frame/new}{[rows]{\rows}[halo]{\halo}[items]{\items}}}
 \def\grip/rewrite[source][rule][scalar][halo][items]{
   \patch{\grip/step/new}{
+    [source]{\source}
+    [rule]{\rule}
+    [scalar]{\scalar}
+    [halo]{\halo}
+    [target]{\patch{\source}{[items]{\items}[halo]{}[scalars]{\source#scalars \,\scalar}}}
+  }
+}
+\def\grip/ineq[source][rule][scalar][halo][items]{
+  \patch{\grip/ineq/new}{
     [source]{\source}
     [rule]{\rule}
     [scalar]{\scalar}

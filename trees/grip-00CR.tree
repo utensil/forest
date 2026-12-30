@@ -1,0 +1,209 @@
+\import{grip-macros}
+\import{grip-0002}
+\meta{agent-authored}{true}
+\tag{math}
+\tag{grip}
+\taxon{Proposition}
+\title{Diagrammatic reflection positivity and Osterwalder-Schrader reconstruction in Channels}
+\date{2026-12-30}
+
+\p{\strong{Setting:} Band 1: a finite-dimensional complex Hilbert space
+#{H_0} on a reflection cut with a normalized self-adjoint transfer slice
+#{0 \le K \le \grip/id_{H_0}}. Band 2: a unital \vocabk{C*-algebra}{grip-009N}
+#{\mathcal{A}} with unital half-space #{C^*}-subalgebra #{\mathcal{A}_+}, an
+antilinear involutive #{*}-anti-automorphism #{\Theta : \mathcal{A} \to \mathcal{A}}
+(or antilinear involutive #{*}-automorphism with #{\mathcal{A}_+} commuting
+with #{\Theta(\mathcal{A}_+)}), a \vocabk{state}{grip-009O} #{\omega} on #{\mathcal{A}} obeying
+#{\omega(\Theta(X)) = \overline{\omega(X)}} and reflection positivity
+#{\omega(\Theta(F) F) \ge 0} for all #{F \in \mathcal{A}_+}, and a semigroup
+#{(T_t)_{t \ge 0}} of #{*}-endomorphisms of #{\mathcal{A}_+} obeying symmetric
+half-space covariance}
+
+##{
+  \omega\bigl(\Theta(F)\, T_t G\bigr)
+  = \omega\bigl(\Theta(T_t F)\, G\bigr)
+  \qquad (F, G \in \mathcal{A}_+,\; t \ge 0),
+}
+
+\p{following \citet{Chapter 6, Section 6.2}{glimm1987quantum}.}
+
+\p{Reflection positivity reconstructs a physical Hilbert space and a contractive
+transfer semigroup across both Channels bands:}
+
+\ol{
+  \li{\strong{Band 1: finite-dimensional bond-reflected transfer slice.}
+  Factor #{K = L^{\dagger} L = \widehat{L^{\dagger}}(\grip/id_{H_0})} in the
+  Channels positive cone (\ref{grip-008F}, taking e.g. #{L = K^{1/2}}).
+  Pairing half-space vectors #{v_F, v_G \in H_0} across the reflection cut
+  defines the positive semidefinite sesquilinear form}
+  ##{
+    \langle F, G \rangle_{\mathrm{OS}}
+    := \langle v_F, K v_G \rangle
+    = \grip/tr_{H_0}\bigl(\widehat{L}(|v_G\rangle\langle v_F|)\bigr),
+  }
+  \p{drawn on a doubled wire across the reflection cut:}
+  \grip/fig{
+    \let\w/h{\grip/qwire/bot{\grip/qdiscard{\grip/qwire/span{\grip/qwire{wh}{\widehat{H}_0}}{0.9}{}}{3.2}}{\widehat{H}_0}}
+    \let\b/s{\grip/purebox{bs}{wh}{wh}{0.9}{|v_G\rangle\langle v_F|}}
+    \let\r/c{\grip/reflcut{rc}{wh}{wh}{1.6}{cut}}
+    \let\b/l{\grip/purebox{bl}{wh}{wh}{2.3}{\widehat{L}}}
+    \let\fr/os{\grip/frame/rows{3}{\w/h#draw\b/s#draw\r/c#draw\b/l#draw}}
+    \fr/os#draw
+  }
+  \p{Quotienting #{H_0} by the linear radical subspace
+  #{\mathcal{N} := \ker K = \ker L} yields the Hilbert space
+  #{\mathcal{H}_{\mathrm{OS}} := H_0 / \mathcal{N}}, and the map
+  #{U([v]) := K^{1/2} v} is a unitary isomorphism
+  #{\mathcal{H}_{\mathrm{OS}} \xrightarrow{\sim} (\ker K)^{\perp}}. Under
+  #{U}, the induced transfer operator #{\widehat{T}([v]) := [K v]} is unitarily
+  equivalent to #{K|_{(\ker K)^{\perp}}}, hence self-adjoint, positive
+  (#{\widehat{T} \ge 0}), and contractive (#{\|\widehat{T}\| \le 1}).}
+
+  \li{\strong{Band 2: abstract C*-algebra Osterwalder-Schrader reconstruction.}
+  Define the reflection form and its linear radical subspace on
+  #{\mathcal{A}_+} by}
+  ##{
+    \langle F, G \rangle_{\mathrm{OS}} := \omega(\Theta(F) G),
+    \qquad
+    \mathcal{N} := \{F \in \mathcal{A}_+ : \omega(\Theta(F) F) = 0\}
+  }
+  \p{(in general #{\mathcal{N}} is not a left or right ideal of
+  #{\mathcal{A}_+}, distinguishing this quotient from the GNS construction of
+  \ref{grip-008M} (1)). Then:
+  \ol{
+    \li{#{\langle \cdot, \cdot \rangle_{\mathrm{OS}}} induces a strict inner
+    product on #{\mathcal{A}_+ / \mathcal{N}}, whose Hilbert-space completion
+    is #{\mathcal{H}_{\mathrm{OS}}}.}
+    \li{For every #{t \ge 0}, #{T_t(\mathcal{N}) \subseteq \mathcal{N}}, so
+    #{\widehat{T}_t([F]) := [T_t F]} is well-defined on
+    #{\mathcal{A}_+ / \mathcal{N}} and extends uniquely to a self-adjoint
+    contraction on #{\mathcal{H}_{\mathrm{OS}}} with #{\|\widehat{T}_t\| \le 1}.}
+    \li{Whenever #{T_t = T_{t/2}^2} (in particular for a continuous semigroup
+    #{t \ge 0} or even discrete steps), #{\widehat{T}_t = \widehat{T}_{t/2}^2 \ge 0}.}
+  }}
+}
+
+\proof{
+  \p{For (1), since #{0 \le K \le \grip/id_{H_0}}, the positive square root
+  #{K^{1/2}} satisfies #{K = L^{\dagger} L} for #{L = K^{1/2}} (or any factor
+  #{L : H_0 \to H_0} with #{L^{\dagger} L = K}). Cyclicity of the trace yields}
+
+  ##{
+    \grip/tr_{H_0}\bigl(\widehat{L}(|v_G\rangle\langle v_F|)\bigr)
+    = \grip/tr_{H_0}(L |v_G\rangle\langle v_F| L^{\dagger})
+    = \langle v_F, L^{\dagger} L v_G \rangle
+    = \langle v_F, K v_G \rangle.
+  }
+
+  \p{In particular, #{\langle v, K v \rangle = \|L v\|^2 \ge 0}, with equality
+  if and only if #{v \in \ker L = \ker K = \ker K^{1/2}}. Thus
+  #{U([v]) := K^{1/2} v} is a well-defined linear isometry from
+  #{\mathcal{H}_{\mathrm{OS}} = H_0 / \mathcal{N}} into #{H_0}.}
+
+  \p{Because #{K^{1/2}} is self-adjoint on finite-dimensional #{H_0}, its range
+  is #{(\ker K^{1/2})^{\perp} = (\ker K)^{\perp}}, so #{U} is a unitary
+  isomorphism onto #{(\ker K)^{\perp}}. Because #{K(\ker K) = \{0\}}, the
+  induced map #{\widehat{T}([v]) := [K v]} is well-defined and satisfies}
+
+  ##{
+    U \widehat{T} U^{-1}(K^{1/2} v)
+    = K^{1/2} K v
+    = K(K^{1/2} v),
+  }
+
+  \p{so #{\widehat{T}} is unitarily equivalent to #{K|_{(\ker K)^{\perp}}}.
+  Since #{0 \le K \le \grip/id_{H_0}}, it follows that #{\widehat{T}} is
+  self-adjoint, positive, and contractive.}
+
+  \p{For (2), conjugate symmetry holds because #{\Theta} is an antilinear
+  involution and #{\omega(\Theta(X)) = \overline{\omega(X)}}: if #{\Theta} is
+  an anti-automorphism, then #{\Theta(\Theta(F) G) = \Theta(G) F} (and the
+  same identity holds when #{\Theta} is an automorphism with #{\mathcal{A}_+}
+  commuting with #{\Theta(\mathcal{A}_+)}), so}
+
+  ##{
+    \langle G, F \rangle_{\mathrm{OS}}
+    = \omega(\Theta(G) F)
+    = \omega\bigl(\Theta(\Theta(F) G)\bigr)
+    = \overline{\omega(\Theta(F) G)}
+    = \overline{\langle F, G \rangle_{\mathrm{OS}}}.
+  }
+
+  \p{Together with reflection positivity #{\langle F, F \rangle_{\mathrm{OS}} \ge 0},
+  this gives a positive semidefinite sesquilinear form satisfying
+  Cauchy-Schwarz:}
+
+  ##{
+    |\langle F, G \rangle_{\mathrm{OS}}|^2
+    \le \langle F, F \rangle_{\mathrm{OS}}\, \langle G, G \rangle_{\mathrm{OS}}.
+  }
+
+  \p{Hence the radical coincides with the orthogonal kernel}
+
+  ##{
+    \mathcal{N}
+    = \{F \in \mathcal{A}_+ : \langle F, G \rangle_{\mathrm{OS}} = 0
+      \text{ for all } G \in \mathcal{A}_+\},
+  }
+
+  \p{which is a linear subspace, and the quotient inner product on
+  #{\mathcal{A}_+ / \mathcal{N}} is positive definite; completing gives
+  #{\mathcal{H}_{\mathrm{OS}}}, proving (a).}
+
+  \p{For (b), write #{\|F\|_{\mathrm{OS}} := \langle F, F \rangle_{\mathrm{OS}}^{1/2}}.
+  Because #{\Theta} is an antilinear involutive #{*}-anti-automorphism (or
+  #{*}-automorphism) of a #{C^*}-algebra, it is isometric (#{\|\Theta(Y)\| = \|Y\|}),
+  and each #{*}-endomorphism #{T_s} is contractive (#{\|T_s F\| \le \|F\|}).
+  Since #{\omega} is a state (#{\|\omega\| = 1}), every #{s \ge 0} obeys the
+  uniform bound}
+
+  ##{
+    \|T_s F\|_{\mathrm{OS}}^2
+    = \omega\bigl(\Theta(T_s F)\, T_s F\bigr)
+    \le \|\Theta(T_s F)\|\, \|T_s F\|
+    = \|T_s F\|^2
+    \le \|F\|^2.
+  }
+
+  \p{By symmetric half-space covariance, every power #{T_t^r} is symmetric for
+  #{\langle \cdot, \cdot \rangle_{\mathrm{OS}}}, so Cauchy-Schwarz gives}
+
+  ##{
+    \|T_t^{2^k} F\|_{\mathrm{OS}}^2
+    = \langle F, T_t^{2^{k+1}} F \rangle_{\mathrm{OS}}
+    \le \|F\|_{\mathrm{OS}}\, \|T_t^{2^{k+1}} F\|_{\mathrm{OS}}
+    \qquad (k \ge 0).
+  }
+
+  \p{In particular, at #{k = 0}, #{\|F\|_{\mathrm{OS}} = 0} implies
+  #{\|T_t F\|_{\mathrm{OS}} = 0}, so #{T_t(\mathcal{N}) \subseteq \mathcal{N}}
+  and #{\widehat{T}_t([F]) := [T_t F]} is well-defined and symmetric on
+  #{\mathcal{A}_+ / \mathcal{N}}.}
+
+  \p{Induction on #{m \ge 1} from the same inequality yields}
+
+  ##{
+    \|T_t F\|_{\mathrm{OS}}^{2^m}
+    \le \|F\|_{\mathrm{OS}}^{2^m - 1}\, \|T_t^{2^m} F\|_{\mathrm{OS}}
+    \le \|F\|_{\mathrm{OS}}^{2^m - 1}\, \|F\|,
+  }
+
+  \p{using #{T_t^{2^m} = T_{2^m t}} and the uniform bound above. Taking
+  #{2^m}-th roots and letting #{m \to \infty} (for #{\|F\|_{\mathrm{OS}} > 0},
+  hence #{\|F\| > 0}) gives #{\|T_t F\|_{\mathrm{OS}} \le \|F\|_{\mathrm{OS}}}.
+  Thus #{\widehat{T}_t} extends uniquely by continuity to a bounded symmetric,
+  hence self-adjoint, operator on #{\mathcal{H}_{\mathrm{OS}}} with
+  #{\|\widehat{T}_t\| \le 1}.}
+
+  \p{For (c), whenever #{T_t = T_{t/2}^2}, symmetry of #{\widehat{T}_{t/2}}
+  gives}
+
+  ##{
+    \langle [F], \widehat{T}_t [F] \rangle_{\mathrm{OS}}
+    = \langle [F], \widehat{T}_{t/2}^2 [F] \rangle_{\mathrm{OS}}
+    = \|\widehat{T}_{t/2} [F]\|_{\mathrm{OS}}^2
+    \ge 0,
+  }
+
+  \p{so #{\widehat{T}_t \ge 0} on #{\mathcal{H}_{\mathrm{OS}}}.}
+}
