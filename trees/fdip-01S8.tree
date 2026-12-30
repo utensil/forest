@@ -1,119 +1,72 @@
 \import{fdip-macros}
 \meta{agent-authored}{true}
 \tag{fdip}
-\taxon{Theorem}
+\taxon{Lemma}
 \title{Finite-range #{2r}-local algebraic Poincaré lemma and equivariant descent}
-\date{2026-12-29}
+\date{2026-12-30}
 
-\p{Work strictly at Layer 1 for any finite cellular carrier #{K} with
-ordered link set #{\mathcal{E} = \{e_1 < \dots < e_M\}}, any finite
-group #{G_0}, and any Abelian group #{A} (specialized to #{P_E} over an
-ordered field #{(E, >)}, zero #{\CC}, zero square-root adjunctions).
-For each configuration #{U \in G_0^{\mathcal{E}}} and index #{j},
-define the truncated configuration #{U^{(<j)}} by
-#{(U^{(<j)})_k := U_k} for #{k < j} and #{:= 1} for #{k \ge j}, and for
-each #{T \subseteq \mathcal{E}} define #{U_T} by #{(U_T)_e := U_e}
-(#{e \in T}) and #{:= 1} (#{e \notin T}). Then:}
+\p{At Layer 1 on any finite cellular carrier #{K} with ordered link
+set #{\mathcal{E} = \{e_1 < \dots < e_M\}}, finite group #{G_0}, and
+Abelian group #{A} (such as #{P_E} over an ordered field #{(E, >)}),
+write #{U^{(<j)}} for #{U} reset to #{1} on indices #{k \ge j} and
+#{U_T} for #{U} reset to #{1} off #{T \subseteq \mathcal{E}}. Then:}
 
 \ol{
-\li{\strong{Exact subcomplex and gauge equivariance.} For every
-#{r \ge 0} and #{p \ge 0}, the coboundary preserves
-\vocabk{strict #{r}-locality}{fdip-01S5},
-##{\delta\bigl(C_r^p(\mathcal{X}_0; A)\bigr) \subseteq C_r^{p + 1}(\mathcal{X}_0; A),}
-and vertex gauge conjugation by #{G_0^V} preserves #{C_r^\bullet(\mathcal{X}_0; A)},
-defining local cohomology groups #{H_r^p(\mathcal{X}_0; A)} and
-#{H_r^p(\mathcal{X}_0; A)^{G_0^V}}.}
+\li{\strong{Equivariant subcomplex.} For every #{r, p \ge 0}, the
+coboundary #{\delta} and vertex gauge conjugation by #{G_0^V} preserve
+the \vocabk{strictly #{r}-local}{fdip-01S5} cochain groups
+#{C_r^p(\mathcal{X}_0; A)}, defining local cohomology
+#{H_r^p(\mathcal{X}_0; A)}.}
 
-\li{\strong{Explicit #{2r}-local cone homotopy and Boolean Möbius
-inversion.} Define the cone operators #{K_0} (on #{1}-cochains) and
-#{K_1} (on #{2}-cochains) by
+\li{\strong{#{2r}-local cone homotopy.} Define #{K_0} on #{1}-cochains
+and #{K_1} on #{2}-cochains by
 ##{\begin{aligned}
 (K_0 \nu)(U) &:= \prod_{j = 1}^M \nu\bigl(U^{(<j)};\, e_j : 1 \to U_{e_j}\bigr), \\
 (K_1 c)(U; e_i : u_i \to u_i') &:= c_\triangle\bigl(U^{(<i)};\, e_i : 1 \to u_i \to u_i'\bigr) \\
 &\times \prod_{j = i + 1}^M c_\square\bigl(U^{(<j)};\, e_i : u_i \to u_i',\; e_j : 1 \to U_{e_j}\bigr)^{-1}.
 \end{aligned}}
-Then #{K_0} maps #{Z_r^1(\mathcal{X}_0; A)} strictly into
-#{C_r^0(\mathcal{X}_0; A)} with #{\delta(K_0 \nu) = \nu}, and #{K_1}
-maps #{Z_r^2(\mathcal{X}_0; A)} into #{C_{2r}^1(\mathcal{X}_0; A)} with
-#{\delta(K_1 c) = c} identically (compare \citek{luscher1998abelian},
-\citek{kadohkikukawa2004finite}). In particular, the direct-limit
-cohomology vanishes: #{\varinjlim_r H_r^p(\mathcal{X}_0; A) = 1} for
-#{p = 1, 2}.}
+Then #{K_0 : Z_r^1 \to C_r^0} obeys #{\delta(K_0\nu) = \nu} and
+#{K_1 : Z_r^2 \to C_{2r}^1} obeys #{\delta(K_1 c) = c} (compare
+\citek{luscher1998abelian}, \citek{kadohkikukawa2004finite}), so
+#{\varinjlim_r H_r^p(\mathcal{X}_0; A) = 1} for #{p = 1, 2}.}
 
-\li{\strong{Exact equivariant local-descent obstruction.} For every
-#{R \ge 2r}, Item 2 gives the short exact sequence of #{G_0^V}-modules
-##{1 \longrightarrow A \longrightarrow C_R^0(\mathcal{X}_0; A) \xrightarrow{\;\delta\;} Z_R^1(\mathcal{X}_0; A) \longrightarrow 1.}
-Given any #{G_0^V}-invariant #{r}-local #{2}-cocycle
-#{c \in Z_r^2(\mathcal{X}_0; A)^{G_0^V}}, set #{\nu_0 := K_1 c \in C_{2r}^1},
-form the gauge defect
-#{\alpha(g) := (g \cdot \nu_0)\,\nu_0^{-1} \in Z_{2r}^1}, and lift via
-#{\beta(g) := K_0(\alpha(g)) \in C_{2r}^0} with quotient image
-#{\bar\beta(g) \in C_R^0 / A}. A #{G_0^V}-invariant #{R}-local
-primitive #{\nu \in C_R^1(\mathcal{X}_0; A)^{G_0^V}} solving
-#{\delta\nu = c} exists if and only if the #{1}-cohomology class
-##{\lbrack\bar\beta\rbrack \in H^1(G_0^V;\, C_R^0 / A) \cong H^1(G_0^V;\, Z_R^1)}
-vanishes. Its connecting image
-##{\lbrack\gamma\rbrack := \partial\lbrack\bar\beta\rbrack = \lbrack d_G \beta\rbrack \in H^2(G_0^V; A)}
-is a necessary (not in general sufficient) secondary obstruction; on
-proper admissible domains #{\mathcal{U} \subsetneq G_0^{\mathcal{E}}},
-admissibility holes additionally introduce global wrapping and
-topological-sector period obstructions.}
+\li{\strong{Equivariant descent class.} For #{R \ge 2r} and any
+#{G_0^V}-invariant #{c \in Z_r^2(\mathcal{X}_0; A)^{G_0^V}}, set
+#{\nu_0 := K_1 c}, #{\alpha(g) := (g \cdot \nu_0)\nu_0^{-1} \in Z_{2r}^1},
+and #{\beta(g) := K_0(\alpha(g)) \in C_{2r}^0} with quotient image
+#{\bar\beta(g) \in C_R^0 / A}. An invariant primitive
+#{\nu \in C_R^1(\mathcal{X}_0; A)^{G_0^V}} with #{\delta\nu = c}
+exists if and only if
+##{\lbrack\bar\beta\rbrack = 1 \in H^1(G_0^V;\, C_R^0 / A) \cong H^1(G_0^V;\, Z_R^1),}
+with secondary image
+#{\partial\lbrack\bar\beta\rbrack = \lbrack d_G\beta\rbrack \in H^2(G_0^V; A)}.}
 }
 
 \proof{
-\p{For Item 1, at #{p = 0}, in #{(\delta f)(U; e) = f(U')f(U)^{-1}}
-every factor #{f_S} with #{e \notin S} cancels, leaving only subsets
-#{S} with #{e \in S} and #{\operatorname{diam}(S) \le r}, all lying in
-#{B_r(e)}. At #{p = 1}, \ref{fdip-01S7} Item 1 forces
-#{(\delta\nu)(\square) = 1} whenever #{d_K(e_i, e_j) > r}.}
+\p{For Item 1, at #{p = 0} every factor #{f_S} with #{e \notin S}
+cancels in #{(\delta f)(U; e)}, leaving support in #{B_r(e)}; at
+#{p = 1} this is \ref{fdip-01S7} Item 1; for #{p \ge 2}, disconnected
+proximity components cancel pairwise on opposite boundary faces, and
+linkwise gauge conjugation preserves every #{B_r(e)}.}
 
-\p{For general #{p \ge 2}, if the #{r}-proximity graph on
-#{\operatorname{supp}(\sigma)} splits as #{S_1 \sqcup S_2} with
-#{d_K(S_1, S_2) > r}, every boundary face meeting both #{S_1} and
-#{S_2} remains disconnected and evaluates to #{1}, while opposite faces
-supported wholly in #{S_1} (or wholly in #{S_2}) differ only on a link
-in the opposite component outside the #{r}-neighborhood and cancel
-pairwise. Vertex gauge conjugation acts linkwise and preserves every
-ball #{B_r(e)}.}
-
-\p{For Item 2, for #{\nu \in Z_r^1}, #{\delta\nu = 1} gives
-##{\nu(U'^{(<j)}; e_j)\,\nu(U^{(<j)}; e_j)^{-1} = \nu(U^{(<j + 1)}; e_i)\,\nu(U^{(<j)}; e_i)^{-1}}
-for every #{j > i}, telescoping #{(K_0\nu)(U')(K_0\nu)(U)^{-1}} to
-#{\nu(U; e_i : u_i \to u_i')}. Set #{f := K_0\nu} and define the
-Boolean Möbius factors
-##{f_S(U) := \prod_{T \subseteq S} f(U_T)^{(-1)^{|S \setminus T|}} \qquad (S \subseteq \mathcal{E}),}
-so #{f(U) = \prod_{S \subseteq \mathcal{E}} f_S(U)} identically.}
-
-\p{If #{\operatorname{diam}(S) > r}, pick #{e_a, e_b \in S} with
-#{d_K(e_a, e_b) > r} and group subsets into quadruples
-#{\{T,\, T \cup \{e_a\},\, T \cup \{e_b\},\, T \cup \{e_a, e_b\}\}}
-over #{T \subseteq S \setminus \{e_a, e_b\}}. Each quadruple contributes
-(up to inversion by #{(-1)^{|S \setminus (T \cup \{e_a, e_b\})|}})
-##{\nu\bigl(U_{T \cup \{e_b\}};\, e_a : 1 \to U_{e_a}\bigr)\,\nu\bigl(U_T;\, e_a : 1 \to U_{e_a}\bigr)^{-1} = 1}
-since #{\delta f = \nu \in C_r^1} and #{e_b \notin B_r(e_a)}. Thus
-#{f_S \equiv 1} whenever #{\operatorname{diam}(S) > r}, proving
-#{K_0\nu \in C_r^0}.}
-
-\p{For #{c \in Z_r^2}, every factor #{c_\square} in #{K_1 c} with
-#{d_K(e_i, e_j) > r} equals #{1}; the surviving factors satisfy
+\p{For Item 2, standard cone telescoping gives #{\delta(K_0\nu) = \nu}
+on #{Z_r^1} and #{\delta(K_1 c) = c} on #{Z_r^2} (using
+#{\delta\nu = 1} and #{\delta c = 1}). For #{f := K_0\nu}, Boolean
+Möbius inversion
+##{f_S(U) := \prod_{T \subseteq S} f(U_T)^{(-1)^{|S \setminus T|}}}
+vanishes whenever #{e_a, e_b \in S} satisfy #{d_K(e_a, e_b) > r}, since
+grouping subsets into quadruples over #{T \subseteq S \setminus \{e_a, e_b\}}
+cancels #{\nu(U_{T \cup \{e_b\}}; e_a)\nu(U_T; e_a)^{-1} = 1}, giving
+#{K_0\nu \in C_r^0}. For #{K_1 c}, surviving #{c_\square} terms have
 #{e_j \in B_r(e_i)} and depend only on
-#{B_r(e_i) \cup B_r(e_j) \subseteq B_{2r}(e_i)} by the triangle
-inequality, giving #{K_1 c \in C_{2r}^1}. On any triangle or commuting
-square, the #{3}-cell cocycle identity #{\delta c = 1} across the
-cone prisms and cubes telescopes #{\delta(K_1 c)} back to #{c}, with
-the #{c_\square^{-1}} sign matching
-#{K_1(\delta\nu) = \nu \cdot \delta((K_0\nu)^{-1})}.}
+#{B_r(e_i) \cup B_r(e_j) \subseteq B_{2r}(e_i)}, giving
+#{K_1 c \in C_{2r}^1}.}
 
-\p{For Item 3, connectedness of #{\mathcal{X}_0} gives #{\ker \delta = A},
-while #{K_0} makes #{\delta : C_R^0 \to Z_R^1} surjective, yielding
-#{C_R^0 / A \cong Z_R^1}. Since #{g \cdot c = c}, #{\alpha(g)} lies in
-#{Z_{2r}^1 \subseteq Z_R^1} and defines a #{1}-cocycle of #{G_0^V}.}
-
-\p{Any other #{R}-local primitive of #{c} has the form
-#{\nu = \nu_0 \cdot \delta f} (#{f \in C_R^0}); it is #{G_0^V}-invariant
-iff #{\alpha(g) = \delta(f \cdot (g \cdot f)^{-1})}, equivalently
-#{\bar\beta(g) = \bar f \cdot (g \cdot \bar f)^{-1}} in #{C_R^0 / A},
-i.e. #{\lbrack\bar\beta\rbrack = 1} in #{H^1(G_0^V; C_R^0 / A)}. The
-long exact sequence in group cohomology maps #{\lbrack\bar\beta\rbrack}
-to the secondary class #{\partial\lbrack\bar\beta\rbrack \in H^2(G_0^V; A)}.}
+\p{For Item 3, connectedness gives #{\ker\delta = A} and #{K_0} makes
+#{\delta : C_R^0 \to Z_R^1} surjective, yielding
+#{1 \to A \to C_R^0 \to Z_R^1 \to 1}. Any other primitive
+#{\nu = \nu_0 \cdot \delta f} (#{f \in C_R^0}) is #{G_0^V}-invariant
+iff #{\bar\beta(g) = \bar f (g \cdot \bar f)^{-1}} in #{C_R^0 / A},
+and the long exact sequence maps #{\lbrack\bar\beta\rbrack} to
+#{\partial\lbrack\bar\beta\rbrack \in H^2(G_0^V; A)}.}
 }
