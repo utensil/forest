@@ -1,0 +1,88 @@
+\import{fsip-macros}
+\meta{agent-authored}{true}
+\taxon{Example}
+\title{Two-torus flux-deformed inversion and three-torus fiber inversion}
+\tag{fsip}
+\tag{math}
+\tag{string-theory}
+\tag{geometric-algebra}
+\date{2026-12-30}
+
+\p{Evaluate [toroidal Buscher inversion](fsip-00CO) on a flux-deformed square
+2-torus and on a flat special-Lagrangian 3-torus fibration
+\citet{sec. 2.4.1}{giveon1994target}
+\citet{sec. 2, eqs. (2.10)–(2.15)}{strominger1996mirror}:}
+
+\ol{
+\li{\strong{Square 2-torus with constant Kalb–Ramond flux:} On #{T^2} with
+#{\underline{g} = R^2\,\mathrm{id}} (#{R > 0}) and 2-form
+#{B = b\,e^1 \wedge e^2} (#{[b] = L^2}), the real operator
+#{\underline{E} = R^2\,\mathrm{id} + b\,J_2} (where #{J_2^2 = -\mathrm{id}})
+has determinant #{\det\underline{E} = R^4 + b^2 > 0} and inverse
+##{
+\underline{\tilde{E}}
+= (\regge)^2\,\underline{E}^{-1}
+= \frac{(\regge)^2}{R^4 + b^2}\bigl(R^2\,\mathrm{id} - b\,J_2\bigr).
+}
+Reading off the symmetric and skew-symmetric parts yields the exact dual radius
+and dual 2-form parameter
+##{
+\tilde{R} = \frac{\regge R}{\sqrt{R^4 + b^2}},
+\qquad
+\tilde{b} = -\frac{(\regge)^2 b}{R^4 + b^2}.
+}
+At zero flux (#{b = 0}), #{\tilde{R} = \regge / R \to +\infty} as
+#{R \to 0^+}. Whenever #{b \neq 0}, #{\tilde{R}(R)} attains a finite peak
+#{\tilde{R}_m = \regge / \sqrt{2 |b|}} at #{R = \sqrt{|b|}} (dimensionless peak
+#{\tilde{R}_m / \sqrt{\regge} = \sqrt{2}} at #{b / \regge = 0.25} and
+#{1 / \sqrt{2}} at #{b / \regge = 1}) before collapsing linearly as
+#{R \to 0^+}. Meanwhile, the dilaton shift
+##{
+\tilde{\Phi} = \Phi - \frac{1}{2}\ln\left(\frac{R^4 + b^2}{(\regge)^2}\right)
+}
+keeps the lower-dimensional coupling measure invariant:
+##{
+e^{-2\tilde{\Phi}}\sqrt{\det\underline{\tilde{g}}}
+= e^{-2\Phi}\frac{R^4 + b^2}{(\regge)^2}\cdot\frac{(\regge)^2 R^2}{R^4 + b^2}
+= e^{-2\Phi} R^2 = e^{-2\Phi}\sqrt{\det\underline{g}}.
+}}
+\li{\strong{Semi-flat 3-torus mirror fibration:} On a flat #{T^3} fiber of
+radius #{R} at #{B = 0}, fiberwise Buscher inversion sends fiber volume
+#{\operatorname{Vol}(T^3) = (2\pi R)^3} to
+#{\operatorname{Vol}(\tilde{T}^3) = (2\pi\regge / R)^3} with
+#{\tilde{\Phi} = \Phi - 3\ln(R / \sqrt{\regge})}, mapping shrinking fibers
+#{R \to 0^+} onto decompactifying mirror fibers
+\citet{sec. 2, eqs. (2.10)–(2.15)}{strominger1996mirror}.}
+}
+
+\texfig{\begin{tikzpicture}[scale=0.78, >=Stealth, font=\footnotesize]
+  % Exact plot of Rtilde/sqrt(alpha') = r / sqrt(r^4 + beta^2) vs r = R/sqrt(alpha') in [0.05, 3.0]
+  % Map r in [0, 3] -> x = 2.4 * r (0..7.2); y in [0, 2.5] -> v = 1.45 * y (0..3.625)
+  \draw[->, thick] (0,0) -- (7.55,0) node[right] {$R / \sqrt{\alpha'}$};
+  \draw[->, thick] (0,0) -- (0,3.85) node[above] {$\tilde{R} / \sqrt{\alpha'}$};
+  \draw (1.2,0) -- (1.2,-0.08) node[below] {$0.5$};
+  \draw (2.4,0) -- (2.4,-0.08) node[below] {$1.0$};
+  \draw (4.8,0) -- (4.8,-0.08) node[below] {$2.0$};
+  \draw (7.2,0) -- (7.2,-0.08) node[below] {$3.0$};
+  \draw (0,1.45) -- (-0.08,1.45) node[left] {$1.0$};
+  \draw (0,2.90) -- (-0.08,2.90) node[left] {$2.0$};
+  \draw[very thick] plot[smooth] coordinates {
+    (1.01,3.45) (1.20,2.90) (1.68,2.07) (2.40,1.45) (3.60,0.97) (4.80,0.73) (7.20,0.48)
+  };
+  \draw[thick, dashed] plot[smooth] coordinates {
+    (0.0,0.0) (0.36,0.87) (0.72,1.64) (1.20,2.05) (1.68,1.84) (2.40,1.41) (3.60,0.96) (4.80,0.72) (7.20,0.48)
+  };
+  \draw[thick, dotted] plot[smooth] coordinates {
+    (0.0,0.0) (0.72,0.43) (1.44,0.82) (2.40,1.03) (3.36,0.92) (4.80,0.70) (7.20,0.48)
+  };
+  \fill (1.20,2.05) circle (2.2pt);
+  \fill (2.40,1.03) circle (2.2pt);
+  \draw[thin, fill=white] (3.85,2.05) rectangle (8.95,3.62);
+  \draw[very thick] (4.05,3.30) -- (4.62,3.30);
+  \node[right, font=\scriptsize] at (4.68,3.30) {$b / \alpha' = 0$ (UV--IR blowup)};
+  \draw[thick, dashed] (4.05,2.82) -- (4.62,2.82);
+  \node[right, font=\scriptsize] at (4.68,2.82) {$b / \alpha' = 0.25$ (peak $\sqrt{2}$)};
+  \draw[thick, dotted] (4.05,2.34) -- (4.62,2.34);
+  \node[right, font=\scriptsize] at (4.68,2.34) {$b / \alpha' = 1.0$ (peak $1/\sqrt{2}$)};
+  \node[above] at (4.15,4.15) {\textbf{Flux-regularized $T^2$ Buscher inversion}};
+\end{tikzpicture}}

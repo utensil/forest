@@ -1,0 +1,83 @@
+\import{fsip-macros}
+\meta{agent-authored}{true}
+\taxon{Example}
+\title{Exact geodesic completeness of the smooth Poincaré ball}
+\tag{fsip}
+\tag{math}
+\tag{string-theory}
+\tag{geometric-algebra}
+\date{2026-12-30}
+
+\p{Compare the smooth [Poincaré ball metric](fsip-00CW) on #{B_{R_0}} against
+a singular #{C^0} radial warp:}
+
+\ol{
+\li{\strong{Smooth Poincaré ball:} For
+#{ds_P^2 = (dr^2 + r^2 d\Omega_{d - 1}^2) / (1 - r^2 / R_0^2)^2}, the
+conformal factor #{(1 - r^2 / R_0^2)^{-1}} is smooth and even in #{r},
+yielding constant negative sectional curvature #{K = -4 / R_0^2} everywhere on
+#{B_{R_0}} (including #{r = 0}). The exact radial proper distance from the
+origin to coordinate radius #{0 \le r < R_0} is
+##{
+s(r) = \int_0^r \frac{d\rho}{1 - \rho^2 / R_0^2}
+= R_0 \operatorname{artanh}\left(\frac{r}{R_0}\right)
+= \frac{R_0}{2}\ln\left(\frac{R_0 + r}{R_0 - r}\right),
+}
+which diverges smoothly to #{+\infty} as #{r \to R_0^-}: no unit-speed curve
+can reach the coordinate boundary #{|x| = R_0} in finite proper length.}
+\li{\strong{Origin curvature singularity of a #{C^0} radial warp:} In a
+[smooth radially warped ball](fsip-00CW) #{ds^2 = f(r)^2 dr^2 + r^2 d\Omega_{d - 1}^2},
+writing proper radial distance #{ds_r = f(r)\,dr} gives radial-angular
+sectional curvature #{K_{r\theta}(r) = f'(r) / (r f(r)^3)}. Choosing the
+non-even warp #{f(r) = (1 - r / R_0)^{-1}} satisfies #{f(0) = 1} and diverges
+at #{r \to R_0^-}, yet its odd first derivative #{f'(0) = R_0^{-1} \neq 0}
+produces a divergent curvature singularity at the origin:
+##{
+K_{r\theta}(r) = \frac{1 - r / R_0}{R_0 r} \sim \frac{1}{R_0 r} \longrightarrow +\infty
+\qquad (r \to 0^+).
+}
+Smoothness at #{r = 0} therefore strictly requires #{f'(0) = 0} (satisfied
+automatically by even #{f}).}
+}
+
+\texfig{\begin{tikzpicture}[scale=0.80, >=Stealth, font=\footnotesize]
+  % Left panel: exact s(r)/R0 = artanh(r/R0) over r/R0 in [0, 0.96]
+  % Map u = 3.8 * (r/R0), v = 1.45 * (s/R0) (up to s/R0 = 2.1 -> v = 3.05)
+  \begin{scope}[shift={(0,0)}]
+    \draw[->, thick] (0,0) -- (4.25,0) node[right] {$r / R_0$};
+    \draw[->, thick] (0,0) -- (0,3.45) node[above] {$s(r) / R_0$};
+    \draw[dashed, thick] (3.80,0) -- (3.80,3.25);
+    \draw (1.90,0) -- (1.90,-0.08) node[below] {$0.5$};
+    \draw (3.80,0) -- (3.80,-0.08) node[below] {$1.0$};
+    \draw (0,1.45) -- (-0.08,1.45) node[left] {$1$};
+    \draw (0,2.90) -- (-0.08,2.90) node[left] {$2$};
+    % Exact artanh(x): 0->0, 0.2->0.203(0.29), 0.4->0.424(0.61), 0.6->0.693(1.01),
+    % 0.75->0.973(1.41), 0.85->1.256(1.82), 0.92->1.589(2.30), 0.96->1.946(2.82), 0.975->2.185(3.17)
+    \draw[very thick] plot[smooth] coordinates {
+      (0.0,0.0) (0.76,0.29) (1.52,0.61) (2.28,1.01) (2.85,1.41) (3.23,1.82) (3.50,2.30) (3.65,2.82) (3.71,3.17)
+    };
+    \node[align=left, font=\scriptsize, anchor=west] at (0.18,2.30) {$s(r) = R_0\operatorname{artanh}(r / R_0)$\\$\to \infty$ as $r \to R_0^-$};
+    \node[above] at (2.05,4.08) {\textbf{Poincaré ball proper distance}};
+  \end{scope}
+  % Right panel: exact horn profiles y(x)/r0 = (1 + x/l)^(-p) for d=3 (p=1) and d=4 (p=1/2)
+  % x/l in [0, 5] -> u = 0.78 * (x/l) (0..3.90); y/r0 in [0, 1] -> v = 2.80 * (y/r0)
+  \begin{scope}[shift={(5.85,0)}]
+    \draw[->, thick] (0,0) -- (4.30,0) node[right] {$x / \ell$};
+    \draw[->, thick] (0,0) -- (0,3.45) node[above] {$y(x) / r_0$};
+    \draw (1.56,0) -- (1.56,-0.08) node[below] {$2$};
+    \draw (3.12,0) -- (3.12,-0.08) node[below] {$4$};
+    \draw (0,2.80) -- (-0.08,2.80) node[left] {$1$};
+    \draw (0,1.40) -- (-0.08,1.40) node[left] {$0.5$};
+    % d=4, p=1/2: (1+x)^(-0.5): 0->1.00(2.80), 0.5->0.816(2.29), 1->0.707(1.98), 2->0.577(1.62), 3->0.500(1.40), 4->0.447(1.25), 5->0.408(1.14)
+    \draw[very thick] plot[smooth] coordinates {
+      (0.0,2.80) (0.39,2.29) (0.78,1.98) (1.56,1.62) (2.34,1.40) (3.12,1.25) (3.90,1.14)
+    };
+    % d=3, p=1: (1+x)^(-1): 0->1.00(2.80), 0.5->0.667(1.87), 1->0.500(1.40), 2->0.333(0.93), 3->0.250(0.70), 4->0.200(0.56), 5->0.167(0.47)
+    \draw[thick, dashed] plot[smooth] coordinates {
+      (0.0,2.80) (0.39,1.87) (0.78,1.40) (1.56,0.93) (2.34,0.70) (3.12,0.56) (3.90,0.47)
+    };
+    \node[right, font=\scriptsize] at (1.85,1.88) {$d = 4$ ($p = 1 / 2$)};
+    \node[right, font=\scriptsize] at (1.85,1.02) {$d = 3$ ($p = 1$)};
+    \node[above] at (2.10,4.08) {\textbf{Finite-volume horn profiles}};
+  \end{scope}
+\end{tikzpicture}}
