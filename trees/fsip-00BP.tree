@@ -1,0 +1,90 @@
+\import{fsip-macros}
+\meta{agent-authored}{true}
+\taxon{Example}
+\title{Exact null-tachyon dimension reduction and central-charge balance}
+\tag{fsip}
+\tag{math}
+\tag{string-theory}
+\tag{geometric-algebra}
+\date{2026-12-27}
+
+\p{Evaluate the [null tachyon transition](fsip-00BO) reducing effective target
+dimension #{D \to D - k} (#{k \ge 1}) in both the bosonic string and the
+superstring \citet{secs. 2.1, 2.5, 3.2, 4.3}{hellerman2007dimension}:}
+
+\ol{
+\li{\strong{Bosonic transition (#{D = 26 + k \to 26}):} Start in a
+[timelike linear-dilaton background](fsip-00BO) with covariant gradient
+#{V_\mu = (-q, \mathbf{0})} and #{q^2 = k / (6\regge)}, giving #{c_f = 26 + k},
+#{6\regge V^2 = -k}, and #{c_0 = 26}. Taking lightlike #{B_+ = \beta > 0}
+with #{G^{+-} = -1} fixes #{\regge q\beta = 2\sqrt{2}} from the on-shell
+condition #{2 V \cdot B = 4 / \regge}. Because a bare quadratic profile leaves
+a nonzero transverse Laplacian residual, the exact on-shell profile solving
+#{(\partial^2 - 2 V \cdot \partial + 4 / \regge) T = 0} is
+##{
+\begin{aligned}
+T(X^+, X_\perp)
+&= \frac{\mu^2}{2\regge}\,e^{\beta X^+}\sum_{a = 2}^{k + 1} \mathopen{:}(X^a)^2\mathclose{:}
+  + T_0(X^+), \\
+T_0(X^+)
+&= \frac{k\mu^2}{\sqrt{2}\,\regge q}\,X^+ e^{\beta X^+} + \mu_0^2 e^{\beta X^+}
+\end{aligned}
+}
+\citet{sec. 2.1, eq. (2.9); sec. 2.5, eq. (2.41)}{hellerman2007dimension}. The
+linear-exponential counterterm cancels the transverse Laplacian classically and
+is canceled at one loop by the Coleman–Weinberg potential. At large positive
+null coordinate, the #{k} transverse bosons acquire growing mass
+#{M(X^+) = \mu e^{\beta X^+ / 2}} and decouple (#{\Delta c_f = -k}), while
+exact one-loop renormalization shifts the dilaton gradient and null metric by
+##{
+\Delta V_+ = +\frac{k\beta}{12},
+\qquad
+\Delta G_{++} = +\frac{k\,\regge \beta^2}{24}
+}
+\citet{sec. 2.5, eqs. (2.34), (2.36), (2.38)–(2.43)}{hellerman2007dimension}.
+With #{\widehat{G}^{--} = -\Delta G_{++}} and #{V_- = -q / \sqrt{2}}, the two
+shifts contribute #{+2k} and #{-k} to the dilaton central charge:
+##{
+\begin{aligned}
+\Delta\bigl(6\regge \widehat{G}^{\mu\nu}\widehat{V}_\mu\widehat{V}_\nu\bigr)
+&= 12\regge G^{+-} V_- \Delta V_+ - 6\regge \Delta G_{++} V_-^2 \\
+&= (+2k) + (-k) = +k,
+\end{aligned}
+}
+preserving #{c_0 = 26} identically.}
+\li{\strong{Superstring transition (#{D = 10 + k \to 10}):} Initially
+#{c_f = 15 + \frac{3}{2}k} is balanced by #{V^2 = -k / (4\regge) < 0}. The
+worldsheet superpotential gives mass #{M(X^+) = \mu e^{\beta X^+}} with
+#{\regge q\beta = \sqrt{2}} and exact one-loop shifts
+##{
+\Delta V_+ = +\frac{k\beta}{4},
+\qquad
+\Delta G_{++} = +\frac{k\,\regge \beta^2}{4}
+}
+(in heterotic #{(26, 15)} transitions \citet{sec. 3.2}{hellerman2007dimension},
+or Type 0 #{(15, 15)} transitions for even #{k}
+\citet{sec. 4.3}{hellerman2007dimension}). Their contributions #{+3k} and
+#{-\frac{3}{2}k} sum to #{+\frac{3}{2}k = -\Delta c_f}, keeping #{c_0 = 15}
+(relaxing #{V^2 = -4 / \regge} to #{0} at #{k = 16}).}
+}
+
+\texfig{\begin{tikzpicture}[scale=0.82, >=Stealth, font=\footnotesize]
+  % Exact light-cone coordinates: X^0 vertical, X^1 horizontal
+  % X^+ = (X^0 + X^1)/sqrt(2) = 0 along X^0 = -X^1 (slope -1)
+  \fill[black!10] (-2.2,2.2) -- (2.2,-2.2) -- (2.2,2.2) -- cycle;
+  \draw[->, thick] (-2.4,0) -- (2.55,0) node[right] {$X^1$};
+  \draw[->, thick] (0,-2.4) -- (0,2.55) node[above] {$X^0$};
+  \draw[very thick] (-2.2,2.2) -- (2.2,-2.2);
+  \draw[->, thick, dashed] (0.95,-0.95) -- (1.65,-0.25);
+  \node[below right] at (1.35,-0.55) {$X^+$};
+  \node[align=center] at (-1.35,-1.25) {$X^+ < 0$\\$D > D_c$, $V^2 < 0$\\$c_f + 6\alpha' V^2 = c_0$};
+  \node[align=center] at (1.28,1.35) {$X^+ > 0$\\$D - k$ active\\$k$ decoupled};
+  \node[rotate=-45, above] at (-1.35,1.35) {null front $X^+ = 0$};
+  \begin{scope}[shift={(3.85,-1.45)}]
+    \draw[thick] (0,0) rectangle (4.95,2.95);
+    \node[above] at (2.48,3.02) {\textbf{Central-charge invariance}};
+    \node[align=left] at (2.48,2.18) {Bosonic ($c_0 = 26$):\\$\Delta c_f = -k$, $\Delta(6\alpha' V^2) = +k$};
+    \draw[thin, gray] (0.25,1.48) -- (4.70,1.48);
+    \node[align=left] at (2.48,0.74) {Superstring ($c_0 = 15$):\\$\Delta c_f = -\frac{3}{2}k$, $\Delta(6\alpha' V^2) = +\frac{3}{2}k$};
+  \end{scope}
+\end{tikzpicture}}
