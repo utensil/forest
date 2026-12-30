@@ -1,0 +1,104 @@
+\import{fsip-macros}
+\meta{agent-authored}{true}
+\taxon{Example}
+\title{Real one-modulus Kähler-cone adiabatic unfolding trajectory}
+\tag{fsip}
+\tag{math}
+\tag{string-theory}
+\tag{geometric-algebra}
+\date{2026-12-30}
+
+\p{Evaluate the adiabatic unfolding stage of a
+[controlled moduli-surgery cycle](fsip-00BV) on the one-modulus quintic
+6-manifold of \ref{fsip-0031} and \ref{fsip-0032} (#{h^{1, 1} = 1}). In the
+large-volume regime #{v \gg 1}, the real Kähler parameter #{v > 0} and its
+Kalb–Ramond axion #{b \in \mathbb{R}} carry the strictly real moduli metric
+##{
+ds_{\mathcal{M}_K}^2 = \frac{3}{4 v^2}\bigl(dv^2 + db^2\bigr)
+}
+(derived from the classical volume #{\mathcal{V} = \frac{1}{6}\kappa_0 v^3}
+with #{\kappa_0 = 5} on the quintic \citet{sec. 3.2}{bouchard2007calabiyau}
+\citet{sec. 2.2}{palti2019swampland}).}
+
+\p{Hold the axion fixed (#{b(\tau) = b_0}) and evolve the Kähler scale
+exponentially over proper duration #{\tau \in [0, T]} via
+#{v(\tau) = v_0 e^{\alpha\tau}}, where #{\alpha := T^{-1}\ln(v_1 / v_0) > 0}.
+This curve is a constant-speed geodesic of #{ds_{\mathcal{M}_K}^2} with exact
+proper moduli distance and normalized kinetic action
+##{
+\begin{aligned}
+\Delta_{\mathcal{M}}
+&= \int_{v_0}^{v_1} \frac{\sqrt{3}}{2 v}\,dv
+= \frac{\sqrt{3}}{2}\ln\left(\frac{v_1}{v_0}\right), \\
+S_K
+&= \frac{1}{2}\int_0^T \frac{3\,\dot{v}^2}{4 v^2}\,d\tau
+= \frac{3}{8 T}\left(\ln\frac{v_1}{v_0}\right)^2
+= \frac{\Delta_{\mathcal{M}}^2}{2 T}.
+\end{aligned}
+}
+In 4-dimensional Planck units #{M_P}, internal lengths scale as
+#{R \propto v^{1 / 2}} and internal 6-volume as #{\mathcal{V} \propto v^3}, so
+the string scale obeys #{M_s / M_P \propto \mathcal{V}^{-1 / 2} \propto v^{-3 / 2}}.
+The lightest Kaluza–Klein tower therefore scales as
+##{
+m_K(v) \propto R^{-1} M_s
+\propto v^{-1 / 2} \cdot v^{-3 / 2} M_P
+= m_0 \left(\frac{v_0}{v}\right)^2
+= m_0 \exp\left(-\frac{4}{\sqrt{3}}\,\Delta_{\mathcal{M}}\right),
+}
+matching the exponential tower law of \ref{fsip-0054} with exact decay rate
+#{4 / \sqrt{3} \approx 2.31}. Pointwise adiabaticity therefore requires
+##{
+\frac{|\dot{m}_K|}{m_K^2}
+= \frac{2\alpha}{m_K(v)}
+= \frac{2\ln(v_1 / v_0)}{T\, m_0}\left(\frac{v}{v_0}\right)^2 \ll 1,
+}
+which is tightest at the unfolded endpoint #{v = v_1}: doubling the cycle scale
+twice (#{v_1 / v_0 = 4}, #{\Delta_{\mathcal{M}} = \sqrt{3}\ln 2 \approx 1.20})
+lowers #{m_K} by a factor of 16 and forces #{T \gg 32\ln 4 / m_0}.}
+
+\texfig{\begin{tikzpicture}[scale=0.82, >=Stealth, font=\footnotesize]
+  % Left panel: real (v, b) Kahler cone with 4-stage surgery path
+  \begin{scope}[shift={(0,0)}]
+    \fill[black!12] (0,0) rectangle (0.55,3.7);
+    \draw[dashed, thick] (0.55,0) -- (0.55,3.7);
+    \draw[->, thick] (0,0) -- (4.35,0) node[right] {$v$};
+    \draw[->, thick] (0,0) -- (0,3.85) node[above] {$b$};
+    \node[rotate=90, font=\scriptsize] at (0.27,1.85) {flop wall $v \to 0$};
+    % 4-stage cycle: p0=(1.2,1.1) -> (3.6,1.1) -> (3.6,2.7) -> (1.4,2.7)
+    \fill (1.25,1.05) circle (2.2pt) node[below] {$p_0$};
+    \fill (3.65,1.05) circle (2.2pt) node[below] {$v_1$};
+    \fill (3.65,2.75) circle (2.2pt);
+    \fill (1.55,2.75) circle (2.2pt) node[above] {$v_2$};
+    \draw[very thick, ->] (1.25,1.05) -- (3.57,1.05);
+    \draw[very thick, ->] (3.65,1.05) -- (3.65,2.67);
+    \draw[very thick, ->] (3.65,2.75) -- (1.63,2.75);
+    \node[above, font=\scriptsize] at (2.45,1.12) {unfold};
+    \node[right, font=\scriptsize] at (3.70,1.90) {$\Delta N_f$};
+    \node[above, font=\scriptsize] at (2.60,2.82) {re-curl};
+    \node[above] at (2.2,4.05) {\textbf{Real $(v, b)$ moduli cone}};
+  \end{scope}
+  % Right panel: exact m_K(Delta_M)/m_0 = exp(-4*Delta_M/sqrt(3))
+  % x in [0, 2] mapped to u = 2.0*x (0..4.0); y in [0, 1] mapped to v = 3.2*y (0..3.2)
+  \begin{scope}[shift={(5.75,0)}]
+    \draw[->, thick] (0,0) -- (4.35,0) node[right] {$\Delta_{\mathcal{M}}$};
+    \draw[->, thick] (0,0) -- (0,3.65) node[above] {$m_K / m_0$};
+    \draw (0,0) -- (0,-0.08) node[below] {$0$};
+    \draw (2.0,0) -- (2.0,-0.08) node[below] {$1$};
+    \draw (4.0,0) -- (4.0,-0.08) node[below] {$2$};
+    \draw (0,3.2) -- (-0.08,3.2) node[left] {$1$};
+    \draw (0,1.6) -- (-0.08,1.6) node[left] {$0.5$};
+    % Exact samples of y = exp(-2.3094 * x):
+    % x=0.0->1.000 (3.20), x=0.2->0.630 (2.02), x=0.4->0.397 (1.27),
+    % x=0.6->0.250 (0.80), x=0.8->0.158 (0.50), x=1.0->0.099 (0.32),
+    % x=1.2->0.0625 (0.20), x=1.5->0.031 (0.10), x=2.0->0.010 (0.03)
+    \draw[very thick] plot[smooth] coordinates {
+      (0.0,3.20) (0.4,2.02) (0.8,1.27) (1.2,0.80) (1.6,0.50) (2.0,0.32) (2.4,0.20) (3.0,0.10) (4.0,0.03)
+    };
+    \fill (2.4,0.20) circle (2.2pt);
+    \draw[dashed, thin] (2.4,0) -- (2.4,0.20) -- (0,0.20);
+    \node[align=left, font=\scriptsize] at (2.85,1.45) {$m_K = m_0 e^{-4\Delta_{\mathcal{M}}/\sqrt{3}}$\\$v_1 / v_0 = 4 \Rightarrow \frac{1}{16} m_0$};
+    \draw[->, thin] (2.65,0.95) -- (2.44,0.28);
+    \node[above] at (2.15,4.05) {\textbf{KK tower suppression}};
+  \end{scope}
+\end{tikzpicture}}

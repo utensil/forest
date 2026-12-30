@@ -1,0 +1,91 @@
+\import{fsip-macros}
+\meta{agent-authored}{true}
+\taxon{Example}
+\title{Warped-interval amplification versus thin-shell interior pockets}
+\tag{fsip}
+\tag{math}
+\tag{string-theory}
+\tag{geometric-algebra}
+\date{2026-12-30}
+
+\p{Evaluate both volume-amplification mechanisms of
+[warped-interval hierarchies and thin-shell pockets](fsip-00BZ):}
+
+\ol{
+\li{\strong{5-dimensional warped-interval volume scaling:} On a constant-#{y}
+spatial slice of #{ds^2 = e^{-2 k y}\eta_{\mu\nu}dx^\mu dx^\nu + dy^2}, a
+coordinate cube of edge #{L_0} has proper 3-volume #{V_3(y) = e^{-3 k y} L_0^3}.
+Moving from the infrared neck at #{y = L} to the ultraviolet chamber at
+#{y = 0} amplifies proper 3-volume by the exponential factor
+##{
+\frac{V_3(0)}{V_3(L)} = e^{+3 k L}
+}
+(equivalently, physical masses rescale by #{m(L) = e^{-k L} m(0)}
+\citet{eqs. (20)–(21)}{randall1999large}). At #{k L \approx 35}, the linear
+scale hierarchy is #{e^{k L} \approx 1.6 \times 10^{15}} and the proper
+3-volume ratio reaches #{e^{3 k L} \approx 4 \times 10^{45}}, supported by the
+negative infrared brane tension #{T_- = -6 k / \kappa_5^2 < 0}
+\citet{eq. (11)}{randall1999large}.}
+\li{\strong{Super-equatorial thin-shell junction sign flip:} Consider a
+boost-invariant spherical domain wall (#{\gaS(a) = -\sigma\, a}) joining a
+super-equatorial de Sitter cap (#{\chi_0 \in (\pi / 2, \pi)},
+#{K_\theta^- = H\cot\chi_0 < 0}) to a #{D}-dimensional Schwarzschild exterior
+at a moment of time symmetry (#{\dot{R} = 0}). By \ref{fsip-004X} and
+\ref{fsip-004Y}, the angular extrinsic-curvature jump is
+##{
+K_\theta^+ - K_\theta^- = -\frac{8\pi G_N \sigma}{D - 2}
+\qquad\Longrightarrow\qquad
+K_\theta^+ = H\cot\chi_0 - \frac{8\pi G_N \sigma}{D - 2}
+}
+\citet{sec. 2, eqs. (2.3), (2.9)–(2.10)}{fu2019bagsofgold}. Whenever the wall
+has positive energy density #{\sigma > 0}, both terms on the right are
+strictly negative, forcing #{K_\theta^+ < 0}: areal radius decreases moving
+outward across the wall, so the entire pocket sits strictly behind the black
+hole event horizon. Achieving an externally accessible horizonless neck
+(#{K_\theta^+ = +\sqrt{f_+(r_0)} / r_0 > 0}) therefore forces strictly
+negative surface energy density
+##{
+\sigma = -\frac{D - 2}{8\pi G_N}\bigl(K_\theta^+ - H\cot\chi_0\bigr) < 0.
+}}
+}
+
+\texfig{\begin{tikzpicture}[scale=0.76, >=Stealth, font=\footnotesize]
+  % Left panel: super-equatorial cap joined at neck r0
+  \begin{scope}[shift={(0,0)}]
+    % Super-equatorial sphere centered at (1.35, 1.90), radius 1.25, open to right at +-24 deg
+    \draw[very thick] (2.49,2.41) arc (24:336:1.25);
+    % Neck shell (thick vertical dashed)
+    \draw[very thick, dashed] (2.49,1.39) -- (2.49,2.41);
+    % Branch A: K_theta^+ < 0 (converging behind horizon, dotted)
+    \draw[thick, dotted] (2.49,2.41) .. controls (3.00,2.24) and (3.30,2.14) .. (3.72,2.48);
+    \draw[thick, dotted] (2.49,1.39) .. controls (3.00,1.56) and (3.30,1.66) .. (3.72,1.32);
+    % Branch B: K_theta^+ > 0 (flaring horizonless exterior, solid)
+    \draw[very thick] (2.49,2.41) .. controls (2.92,2.70) and (3.35,3.02) .. (3.85,3.22);
+    \draw[very thick] (2.49,1.39) .. controls (2.92,1.10) and (3.35,0.78) .. (3.85,0.58);
+    \node[align=center, font=\scriptsize] at (1.28,1.90) {interior cap\\$\chi_0 > \pi / 2$\\$K_\theta^- < 0$};
+    \node[above, font=\scriptsize] at (2.49,2.52) {$r_0$};
+    \node[right, font=\scriptsize] at (3.90,3.22) {$K_\theta^+ > 0$ ($\sigma < 0$)};
+    \node[align=left, right, font=\scriptsize] at (3.78,1.90) {behind horizon\\$K_\theta^+ < 0$ ($\sigma > 0$)};
+    \node[above] at (2.35,4.28) {\textbf{Super-equatorial pocket gluing}};
+  \end{scope}
+  % Right panel: exact 4D dimensionless shell density 4*pi*G*sigma/H = cot(chi0) - csc(chi0) = -tan(chi0/2)
+  % chi0 / pi in [0.25, 0.85] -> u = 6.0*(x - 0.25) (0..3.6)
+  % y = -tan(chi0/2) in [-4, 0] -> v = 3.2 + 0.72*y
+  \begin{scope}[shift={(7.55,0)}]
+    \draw[->, thick] (0,3.2) -- (3.95,3.2) node[right] {$\chi_0 / \pi$};
+    \draw[->, thick] (0,0.15) -- (0,3.62) node[above] {$4\pi G_N \sigma / H$};
+    \draw[dashed, thin] (1.5,1.55) -- (1.5,3.2);
+    \node[above, font=\scriptsize] at (1.5,3.24) {$\frac{1}{2}$};
+    \node[above, font=\scriptsize] at (3.0,3.24) {$\frac{3}{4}$};
+    \draw (3.0,3.2) -- (3.0,3.12);
+    \draw (0,2.48) -- (-0.08,2.48) node[left] {$-1$};
+    \draw (0,1.76) -- (-0.08,1.76) node[left] {$-2$};
+    \draw (0,1.04) -- (-0.08,1.04) node[left] {$-3$};
+    \draw[very thick] plot[smooth] coordinates {
+      (0.0,2.90) (0.6,2.76) (1.5,2.48) (2.1,2.21) (2.7,1.79) (3.0,1.46) (3.42,0.72)
+    };
+    \fill (3.0,1.46) circle (2.2pt);
+    \node[align=left, font=\scriptsize, anchor=west] at (0.16,0.88) {flat exterior\\$-\tan(\chi_0 / 2)$};
+    \node[above] at (2.15,4.28) {\textbf{Horizonless density ($D=4$)}};
+  \end{scope}
+\end{tikzpicture}}
