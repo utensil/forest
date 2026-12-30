@@ -1,0 +1,102 @@
+\import{fsip-macros}
+\meta{agent-authored}{true}
+\taxon{Example}
+\title{Smooth four-dimensional Klein-bottle embedding and Pin classes}
+\tag{fsip}
+\tag{math}
+\tag{string-theory}
+\tag{geometric-algebra}
+\date{2026-12-30}
+
+\p{Construct an explicit zero-self-intersection embedding of the Klein bottle
+#{K^2} in #{\mathbb{R}^4} and compare its #{\mathrm{Pin}^\pm} structures
+against the real projective plane #{\mathbb{R}P^2}
+\citet{sec. 3.2, eqs. (3.7)–(3.8); app. A.2–A.3}{witten2015fermion}
+\citek{lawson2016spin}:}
+
+\ol{
+\li{\strong{Exact orthogonal embedding in #{\mathbb{R}^4}:} Fix radii
+#{R > r > 0} and define #{\Phi : \mathbb{R}^2 \to \mathbb{R}^4} on
+#{0 \le u, v < 2\pi} by
+##{
+\begin{aligned}
+\Phi(u, v) := \Bigl(&(R + r\cos v)\cos u,\; (R + r\cos v)\sin u, \\
+&r\sin v\cos\frac{u}{2},\; r\sin v\sin\frac{u}{2}\Bigr).
+\end{aligned}
+}
+Shifting #{u \mapsto u + 2\pi} negates the last two components while leaving
+the first two unchanged, giving exact orientation-reversing gluing
+#{\Phi(u + 2\pi, -v) = \Phi(u, v)} with zero self-intersections (since
+#{R + r\cos v > 0} determines #{u \bmod 2\pi} uniquely, and #{(\cos v, \sin v)}
+then determines #{v}). The induced Riemannian metric is strictly diagonal:
+##{
+ds^2 = \left((R + r\cos v)^2 + \frac{r^2}{4}\sin^2 v\right) du^2 + r^2 dv^2.
+}}
+\li{\strong{Clifford reflection transition and #{\mathrm{Pin}^\pm} comparison:}
+Transporting the orthonormal frame #{(e_1, e_2)} along #{u \mapsto u + 2\pi}
+reverses #{e_2 \mapsto -e_2}. In #{\Cl(2, 0)} (#{e_1^2 = e_2^2 = +1}), this
+transition lifts to #{R = \pm e_2 \in \mathrm{Pin}^+(2)} (#{R^2 = +1}); in
+#{\Cl(0, 2)} (#{\tilde{e}_1^2 = \tilde{e}_2^2 = -1}), it lifts to
+#{\tilde{R} = \pm\tilde{e}_2 \in \mathrm{Pin}^-(2)} (#{\tilde{R}^2 = -1}).
+Because #{\chi(K^2) = 0}, both Stiefel–Whitney obstructions vanish
+(#{w_2(K^2) = w_1(K^2)^2 = 0}), and #{|H^1(K^2, \mathbb{Z}_2)| = 4} yields
+4 #{\mathrm{Pin}^+} and 4 #{\mathrm{Pin}^-} structures.}
+\li{\strong{Contrast with #{\mathbb{R}P^2}:} On #{\mathbb{R}P^2}, the
+cohomology ring #{H^*(\mathbb{R}P^2, \mathbb{Z}_2) = \mathbb{Z}_2[a] / (a^3)}
+gives #{w_1 = a} and #{w_2 = a^2 \neq 0} (since #{\chi(\mathbb{R}P^2) = 1}).
+Thus #{w_2 \neq 0} strictly obstructs #{\mathrm{Pin}^+} structures on
+#{\mathbb{R}P^2}, whereas the mod-2 cancellation #{w_2 + w_1^2 = a^2 + a^2 = 0} permits 2
+#{\mathrm{Pin}^-} structures \citet{app. A.2}{witten2015fermion}
+\citek{lawson2016spin}.}
+}
+
+\texfig{\begin{tikzpicture}[scale=0.82, >=Stealth, font=\footnotesize]
+  % Left panel: Fundamental square [0, 2pi]^2 of K^2 with reflection transport
+  \begin{scope}[shift={(0,0)}]
+    \draw[thick] (0,0) rectangle (3.1,3.1);
+    % Horizontal bottom/top arrows (same sense: v -> v + 2pi)
+    \draw[very thick, ->] (1.35,0) -- (1.80,0);
+    \draw[very thick, ->] (1.35,3.1) -- (1.80,3.1);
+    % Vertical left/right arrows (opposite sense: (u+2pi, -v) ~ (u, v))
+    \draw[very thick, ->] (0,1.25) -- (0,1.85);
+    \draw[very thick, ->] (3.1,1.85) -- (3.1,1.25);
+    % Frame transport along u
+    \draw[thick, ->] (0.55,1.55) -- (1.05,1.55) node[below, font=\scriptsize] {$e_1$};
+    \draw[thick, ->] (0.55,1.55) -- (0.55,2.10) node[above, font=\scriptsize] {$e_2$};
+    \draw[dashed, ->] (1.15,1.55) -- (2.15,1.55);
+    \draw[thick, ->] (2.25,1.55) -- (2.75,1.55) node[above, font=\scriptsize] {$e_1$};
+    \draw[thick, ->] (2.25,1.55) -- (2.25,1.00) node[below, font=\scriptsize] {$-e_2$};
+    \node[below, font=\scriptsize] at (1.55,-0.15) {$u \in [0, 2\pi]$};
+    \node[left, font=\scriptsize] at (-0.12,1.55) {$v$};
+    \node[above] at (1.55,3.35) {\textbf{Klein bottle $K^2$ gluing}};
+  \end{scope}
+  % Right panel: Obstruction comparison table K^2 vs RP^2
+  \begin{scope}[shift={(4.45,0.25)}]
+    \node[above] at (3.25,3.10) {\textbf{Real $\mathrm{Pin}^\pm$ obstructions}};
+    \draw[thick] (0,0) rectangle (6.50,2.95);
+    \draw[thick] (0,2.25) -- (6.50,2.25);
+    \draw[thin] (0,1.12) -- (6.50,1.12);
+    \draw[thin] (1.25,0) -- (1.25,2.95);
+    \draw[thin] (2.40,0) -- (2.40,2.95);
+    \draw[thin] (3.95,0) -- (3.95,2.95);
+    \draw[thin] (5.22,0) -- (5.22,2.95);
+    % Headers
+    \node[font=\scriptsize\bfseries] at (0.62,2.60) {$\Sigma$};
+    \node[font=\scriptsize\bfseries] at (1.82,2.60) {$w_2$};
+    \node[font=\scriptsize\bfseries] at (3.17,2.60) {$w_2 + w_1^2$};
+    \node[font=\scriptsize\bfseries] at (4.58,2.60) {$\mathrm{Pin}^+$};
+    \node[font=\scriptsize\bfseries] at (5.86,2.60) {$\mathrm{Pin}^-$};
+    % Row 1: K^2
+    \node[font=\scriptsize] at (0.62,1.68) {$K^2$};
+    \node[font=\scriptsize] at (1.82,1.68) {$0$};
+    \node[font=\scriptsize] at (3.17,1.68) {$0$};
+    \node[font=\scriptsize] at (4.58,1.68) {$4$ exist};
+    \node[font=\scriptsize] at (5.86,1.68) {$4$ exist};
+    % Row 2: RP^2
+    \node[font=\scriptsize] at (0.62,0.56) {$\mathbb{R}P^2$};
+    \node[font=\scriptsize] at (1.82,0.56) {$a^2 \neq 0$};
+    \node[font=\scriptsize] at (3.17,0.56) {$0$};
+    \node[font=\scriptsize] at (4.58,0.56) {none};
+    \node[font=\scriptsize] at (5.86,0.56) {$2$ exist};
+  \end{scope}
+\end{tikzpicture}}
