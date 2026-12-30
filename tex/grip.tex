@@ -134,7 +134,7 @@
     fscup/.initial=none, param/.initial=,
     height/.initial=0.7, arrow/.initial=none,
     level/.initial=0, col/.initial=1, parent/.initial=,
-    fit/.initial=, badge/.initial=,
+    fit/.initial=, badge/.initial=, labelx/.initial=2pt, labely/.initial=-1pt, labelpos/.initial=nw,
     .unknown/.code={\PackageError{grip}{unknown item key \pgfkeyscurrentname}{}},
 }
 \def\grip@k#1{\pgfkeysvalueof{/grip/item/#1}}
@@ -517,7 +517,7 @@
     \fi
   }},
   pics/grip group/.style={code={%
-    \pgfkeys{/grip/item/.cd, id=, label=, fit=, badge=, #1}%
+    \pgfkeys{/grip/item/.cd, id=, label=, fit=, badge=, labelx=2pt, labely=-1pt, labelpos=nw, #1}%
     \edef\grip@flist{\grip@k{fit}}%
     \ifx\grip@flist\@empty\else
       \gdef\grip@gfit{}%
@@ -532,7 +532,16 @@
       \end{scope}
       \pgfkeysgetvalue{/grip/item/label}{\grip@glbl}%
       \ifx\grip@glbl\@empty\else
-        \node[grip grouplabel, anchor=south west] at ([xshift=2pt, yshift=-1pt]\grip@k{id}.north west) {\grip@glbl};
+        \edef\grip@gpos{\grip@k{labelpos}}%
+        \def\grip@gp@nein{ne-in}%
+        \def\grip@gp@ne{ne}%
+        \ifx\grip@gpos\grip@gp@nein
+          \node[grip grouplabel, anchor=north east] at ([xshift=-\grip@k{labelx}, yshift=\grip@k{labely}]\grip@k{id}.north east) {\grip@glbl};
+        \else\ifx\grip@gpos\grip@gp@ne
+          \node[grip grouplabel, anchor=south east] at ([xshift=-\grip@k{labelx}, yshift=\grip@k{labely}]\grip@k{id}.north east) {\grip@glbl};
+        \else
+          \node[grip grouplabel, anchor=south west] at ([xshift=\grip@k{labelx}, yshift=\grip@k{labely}]\grip@k{id}.north west) {\grip@glbl};
+        \fi\fi
       \fi
       \pgfkeysgetvalue{/grip/item/badge}{\grip@gbdg}%
       \ifx\grip@gbdg\@empty\else
@@ -863,8 +872,8 @@
       {\footnotesize real Gaussian · complex\\ Berezin · compact Haar}};
     \node[grip rbox=3.35cm, minimum height=15.5mm, anchor=north] (C8) at (5.70, -13.65) {\textbf{8\enspace Outlook}\\[-1pt]
       {\footnotesize refinement · rings\\ obstructions · limits}};
-    \node[grip rbox=3.35cm, minimum height=15.5mm, densely dashed, anchor=north] (C9) at (9.525, -13.65) {\textbf{9\enspace ML capability test}\\[-1pt]
-      {\footnotesize residual · Transformer\\ zero new primitives}};
+    \node[grip rbox=3.35cm, minimum height=15.5mm, densely dashed, anchor=north] (C9) at (9.525, -13.65) {\textbf{9\enspace ML in Circuits}\\[-1pt]
+      {\footnotesize Transformer · GCAN\\ diffusion · flow matching}};
 
     % P -> C2, C3 (label on single vertical stem above visible horizontal fork bar)
     \draw[line width=0.6pt, draw=black] (P.south) -- node[grip rlab, pos=0.45] {what graphical calculi already work in physics, and where do they stop?} (5.7, -2.45);
@@ -885,7 +894,7 @@
     % C6 -> C7, C8, C9
     \draw[grip rarr] (C6.south -| C7.north) -- node[grip rlab, pos=0.48] {how do ring rules\\ specialize to physics?} (C7.north);
     \draw[grip rarr] (C6.south -| C8.north) -- node[grip rlab, pos=0.48] {what remains open\\ beyond soundness?} (C8.north);
-    \draw[grip rarr, densely dashed] (C6.south -| C9.north) -- node[grip rlab, pos=0.48] {does the same language\\ work on ML models?} (C9.north);
+    \draw[grip rarr, densely dashed] (C6.south -| C9.north) -- node[grip rlab, pos=0.48] {companion application\\ in Circuits} (C9.north);
   \end{tikzpicture}%
   \end{lrbox}%
   \ifdim\wd\grip@roadmapbox>\linewidth

@@ -154,7 +154,10 @@
     [kind]{group}
     [fit]{}
     [badge]{}
-    [more]{, fit={\self#fit}, badge={\self#badge}}
+    [labelx]{2pt}
+    [labely]{-1pt}
+    [labelpos]{nw}
+    [more]{, fit={\self#fit}, badge={\self#badge}, labelx=\self#labelx, labely=\self#labely, labelpos=\self#labelpos}
   }
 }
 
@@ -387,6 +390,9 @@
 \def\grip/group[id][fit][label][badge]{
   \patch{\grip/group/new}{[id]{\id}[fit]{\fit}[label]{\label}[badge]{\badge}}
 }
+\def\grip/group/shift[group][x][y][pos]{
+  \patch{\group}{[labelx]{\x}[labely]{\y}[labelpos]{\pos}}
+}
 \def\grip/parambox[id][from][to][row][param][label]{
   \patch{\grip/cbox/new}[self]{
     [id]{\id}[from]{\from}[to]{\to}[row]{\row}[label]{\label}[role]{prec}
@@ -537,7 +543,8 @@
   }
 }
 \def\grip/swapchains[upper][lower]{\patch{\grip/swapchains/new}{[top]{\upper}[bottom]{\lower}}}
-\def\grip/roadmap{\grip/fig{\relax\relax\griproadmap}}
+\def\grip/roadmap{\grip/fig{\relax\relax\griproadmap % v2
+}}
 \def\grip/zx/z{\grip/fig{\gripzxz}}
 \def\grip/zx/x{\grip/fig{\gripzxx}}
 \def\grip/zx/h{\grip/fig{\gripzxh}}
