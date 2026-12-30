@@ -1,0 +1,52 @@
+\import{ag-macros}
+\meta{agent-authored}{true}
+\tag{ag}
+\tag{math}
+\taxon{Proposition}
+\title{Why #{\mathcal{M}_{1, 1}} is not representable by a scheme}
+\date{2026-12-30}
+
+\p{Let #{k} be a [field](ag-002T) with #{\operatorname{char}(k) \neq 2, 3}. For each #{k}-scheme #{T}, let #{\underline{\mathcal{M}}_{1, 1}(T)} denote the set of isomorphism classes (preserving the zero section #{O}) of smooth families of genus-#{1} elliptic curves #{E \to T} (in the sense of Weierstrass families extending \ref{ag-0053}). Then the contravariant functor #{\underline{\mathcal{M}}_{1, 1} : \mathbf{Sch}_k^{\mathrm{op}} \to \mathbf{Set}} is \em{not} \vocabk{representable}{ag-00EJ} by any #{k}-scheme.}
+
+\proof{
+\p{Fix any elliptic curve #{E_0 : y^2 = x^3 + a x + b} over #{k} with #{4 a^3 + 27 b^2 \neq 0} and zero section #{O = [0 : 1 : 0]}, and work over the punctured line #{S = \mathbb{G}_{m, k} = \Spec k[t, t^{-1}]}. Consider the constant family #{\mathcal{E}_0 := E_0 \times_k S} together with its \em{quadratic (#{\mu_2}) twist} #{\mathcal{E}^{(t)} \to S} defined by
+##{\mathcal{E}^{(t)} \;:\; Y^2 Z \;=\; X^3 + a t^2 X Z^2 + b t^3 Z^3 \;\subset\; \PP^2_S,}
+whose discriminant #{\Delta(\mathcal{E}^{(t)}) = -16 t^6 (4 a^3 + 27 b^2)} is a unit in #{k[t, t^{-1}]} (so #{\mathcal{E}^{(t)} \to S} is smooth over #{S} with constant #{j}-invariant #{j(E_0)}).}
+
+\p{Pull back both families along the finite étale double cover #{p : \mathbb{G}_{m, k} \to \mathbb{G}_{m, k}} given on rings by #{k[t, t^{-1}] \to k[s, s^{-1}]}, #{t \mapsto s^2} (étale since #{2 s \in k[s, s^{-1}]^\times} by \ref{ag-00A6}). Over #{k[s, s^{-1}]}, the projective change of coordinates #{(X, Y, Z) = (s^2 x, s^3 y, z)} maps #{Y^2 Z = X^3 + a s^4 X Z^2 + b s^6 Z^3} isomorphically onto #{y^2 z = x^3 + a x z^2 + b z^3} while preserving #{O = [0 : 1 : 0]}. Thus #{p^* [\mathcal{E}^{(t)}] = p^* [\mathcal{E}_0]} in #{\underline{\mathcal{M}}_{1, 1}(\mathbb{G}_{m, k})}.}
+
+\p{However, #{[\mathcal{E}^{(t)}] \neq [\mathcal{E}_0]} in #{\underline{\mathcal{M}}_{1, 1}(S)}. Base-changing to #{\Spec k(t)}, the pole-order filtration at #{O} (\ref{ag-0054}) forces any isomorphism #{\mathcal{E}^{(t)}_{k(t)} \xrightarrow{\sim} (\mathcal{E}_0)_{k(t)}} over #{k(t)} (#{\operatorname{char} \neq 2, 3}) to take the scaling form #{(X, Y) = (u^2 x, u^3 y)} with #{u \in k(t)^\times} (the missing #{x^2}-term kills the shift), yielding
+##{u^4 a \;=\; a t^2 \qquad \text{and} \qquad u^6 b \;=\; b t^3.}
+If #{a b \neq 0}, dividing gives #{u^2 = t}; if #{b = 0} (#{j = 1728}), then #{u^4 = t^2} gives #{u^2 = \pm t}; if #{a = 0} (#{j = 0}), then #{u^6 = t^3} gives #{u^2 = \zeta t} with #{\zeta^3 = 1}. In all three cases, comparing orders of vanishing at #{t = 0} yields #{2 v_t(u) = 1}, a contradiction.}
+
+\p{Consequently, the restriction map #{\underline{\mathcal{M}}_{1, 1}(S) \to \underline{\mathcal{M}}_{1, 1}(\mathbb{G}_{m, k})} along the étale cover #{p} fails to be injective, so #{\underline{\mathcal{M}}_{1, 1}} is not an étale sheaf. Since every representable functor is an étale sheaf (\ref{ag-00EW}, [Tag 03O3](https://stacks.math.columbia.edu/tag/03O3)), #{\underline{\mathcal{M}}_{1, 1}} cannot be represented by a scheme.}
+}
+
+\tikzfig{\startverb
+\definecolor{specBlue}{HTML}{3288BD}
+\definecolor{specOrange}{HTML}{F46D43}
+\definecolor{specRed}{HTML}{D53E4F}
+\begin{tikzpicture}[>=stealth, font=\small]
+  % Base j-line A^1_j
+  \node[font=\footnotesize\bfseries] at (0,1.78) {Automorphism groups (inertia) over the $j$-line ($\mathrm{char}\neq 2,3$)};
+  \draw[->, thick, black!75] (-3.6,0) -- (3.9,0) node[right, font=\scriptsize] {$\mathbb{A}^1_j$};
+
+  % Generic points with mu_2 inertia
+  \foreach \x in {-2.6, -1.5, 0.2, 2.7} {
+    \fill[specBlue] (\x,0) circle (2.0pt);
+    \draw[thick, specBlue!80] (\x,0.38) circle (0.20cm);
+  }
+  \node[above, font=\scriptsize, specBlue!90!black] at (-2.05,0.65) {generic $\mu_2 = \{\pm 1\}$};
+  \node[below, font=\scriptsize, specBlue!90!black] at (-2.05,-0.16) {quadratic twists};
+
+  % j = 0 with mu_6 inertia
+  \fill[specRed] (-0.5,0) circle (2.8pt) node[below=4pt, font=\scriptsize, specRed] {$j = 0$};
+  \draw[very thick, specRed] (-0.5,0.52) circle (0.34cm);
+  \node[above, font=\scriptsize, specRed, align=center] at (-0.5,0.92) {$\mu_6$ (sextic twist\\$y^2 = x^3 + t$)};
+
+  % j = 1728 with mu_4 inertia
+  \fill[specOrange!90!black] (1.6,0) circle (2.8pt) node[below=4pt, font=\scriptsize, specOrange!90!black] {$j = 1728$};
+  \draw[very thick, specOrange!90!black] (1.6,0.46) circle (0.28cm);
+  \node[above, font=\scriptsize, specOrange!90!black, align=center] at (1.6,0.82) {$\mu_4$ (quartic twist\\$y^2 = x^3 - t x$)};
+\end{tikzpicture}
+\stopverb}

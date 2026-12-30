@@ -1,0 +1,59 @@
+\import{ag-macros}
+\meta{agent-authored}{true}
+\tag{ag}
+\tag{math}
+\taxon{Proposition}
+\title{Families over #{X} as dependent types: #{\Sigma_f \dashv f^* \dashv \Pi_f}}
+\date{2026-12-30}
+
+\p{Let #{f : X \to Y} be a morphism in a category #{\mathcal{E}} with finite limits. Then:}
+
+\ol{
+  \li{\strong{Left adjoint #{\Sigma_f \dashv f^*}.} For every #{(p : E \to X) \in \mathcal{E}/X} and #{(q : F \to Y) \in \mathcal{E}/Y}, there is a natural bijection
+  ##{\operatorname{Hom}_{\mathcal{E}/Y}\bigl(\Sigma_f E,\, F\bigr) \;\cong\; \operatorname{Hom}_{\mathcal{E}/X}\bigl(E,\, f^* F\bigr).}}
+  \li{\strong{Right adjoint #{f^* \dashv \Pi_f} in #{\mathbf{Set}} and in any Grothendieck topos.} When #{\mathcal{E} = \mathbf{Set}}, #{(\Pi_f E)_y = \prod_{x \in f^{-1}(y)} E_x} is the set of dependent sections over the fibre #{f^{-1}(y)}. More generally, in any \vocabk{Grothendieck topos}{ag-00EV} #{\mathcal{E} = \operatorname{Sh}(\mathcal{C}, J)} with sheafification functor #{a : \operatorname{Fun}(\mathcal{C}^{\mathrm{op}}, \mathbf{Set}) \to \mathcal{E}} (left adjoint to inclusion and preserving finite limits, \citet{Chapter III, Section 5}{maclane1992sheaves}; \citet{Section 7.10}{stacks2017stacks}, [Tag 00W1](https://stacks.math.columbia.edu/tag/00W1)), #{f^*} admits a right adjoint #{\Pi_f} given on each #{U \in \mathcal{C}} by
+  ##{\Pi_f(p)(U) \;=\; \bigl\{(y, s) \;\big|\; y \in Y(U),\; s \in \operatorname{Hom}_{\mathcal{E}/X}\bigl(a(h_U) \times_Y X,\, E\bigr)\bigr\}}
+  (where #{a(h_U) = h_U} when #{J} is subcanonical), with structure map #{\Pi_f(p) \to Y} sending #{(y, s) \mapsto y} and pullback functoriality in #{U}. Thus every Grothendieck topos is \vocabk{locally cartesian closed}{ag-00FI} (\citet{Chapter IV, Section 7}{maclane1992sheaves}).}
+}
+
+\proof{
+\p{\strong{Part (1).} By the universal property of the pullback #{f^* F = X \times_Y F}, a morphism #{E \to X \times_Y F} over #{X} is determined uniquely by a pair #{(p : E \to X,\, \psi : E \to F)} with #{q \circ \psi = f \circ p}—precisely a morphism #{\psi : \Sigma_f E \to F} in #{\mathcal{E}/Y}, natural in #{E} and #{F}.}
+
+\p{\strong{Part (2), case #{\mathbf{Set}}.} A map #{F \to \Pi_f E} over #{Y} sends each #{z \in F_y} to a dependent tuple #{(s_x(z))_x} in #{\prod_{x \in f^{-1}(y)} E_x}, which corresponds bijectively to sending each pair #{(x, z) \in X \times_Y F} to #{s_x(z) \in E_x}—precisely a map #{f^* F \to E} over #{X}.}
+
+\p{\strong{Part (2), general #{\mathcal{E} = \operatorname{Sh}(\mathcal{C}, J)}: pullbacks preserve colimits.} Every colimit in #{\mathcal{E}} is formed by sheafifying the pointwise presheaf colimit: #{\operatorname{colim}_i^{\mathcal{E}} F_i = a(\operatorname{colim}_i^{\mathbf{PSh}} F_i)}. Because #{a} preserves finite limits and pullbacks preserve colimits pointwise in #{\mathbf{PSh}(\mathcal{C})} (as in #{\mathbf{Set}}),
+##{\bigl(\operatorname{colim}_i^{\mathcal{E}} F_i\bigr) \times_Y X \;\cong\; a\Bigl(\bigl(\operatorname{colim}_i^{\mathbf{PSh}} F_i\bigr) \times_Y X\Bigr) \;\cong\; \operatorname{colim}_i^{\mathcal{E}}(F_i \times_Y X).}}
+
+\p{\strong{Sheaf property of #{\Pi_f(p)}.} For any covering family #{\{U_i \to U\} \in \operatorname{Cov}(U)}, the sheaf equalizer condition (\ref{ag-00EV}) for every #{G \in \mathcal{E}} translates via sheafified Yoneda #{\operatorname{Hom}_{\mathcal{E}}(a(h_V), G) \cong G(V)} into the statement that
+##{\coprod_{i, j} a(h_{U_i \times_U U_j}) \rightrightarrows \coprod_i a(h_{U_i}) \longrightarrow a(h_U)}
+is a coequalizer in #{\mathcal{E}}. Given compatible pairs #{(y_i, s_i) \in \Pi_f(p)(U_i)}, the sheaf property of #{Y} glues #{y_i} uniquely to #{y : a(h_U) \to Y}, placing this coequalizer in #{\mathcal{E}/Y} (as the forgetful functor #{\mathcal{E}/Y \to \mathcal{E}} creates colimits). Pulling back along #{f : X \to Y} preserves the coequalizer in #{\mathcal{E}/X}, so applying #{\operatorname{Hom}_{\mathcal{E}/X}(-, E)} yields an equalizer of sets and glues #{s_i} uniquely to #{s : a(h_U) \times_Y X \to E} over #{X}.}
+
+\p{\strong{Adjunction #{f^* \dashv \Pi_f}.} By sheafified Yoneda, for every generator #{a(h_U) \to Y} in #{\mathcal{E}/Y},
+##{\begin{aligned}
+  \operatorname{Hom}_{\mathcal{E}/Y}\bigl(a(h_U),\, \Pi_f(p)\bigr) &\;\cong\; \operatorname{Hom}_{\mathcal{E}/X}\bigl(a(h_U) \times_Y X,\, E\bigr) \\
+  &\;=\; \operatorname{Hom}_{\mathcal{E}/X}\bigl(f^*(a(h_U)),\, E\bigr).
+\end{aligned}}
+Every #{q : F \to Y} in #{\mathcal{E}/Y} is a colimit of sheafified representables #{a(h_U) \to F \xrightarrow{q} Y}; since #{f^*} preserves colimits, the bijection above extends uniquely to
+##{\operatorname{Hom}_{\mathcal{E}/Y}\bigl(F,\, \Pi_f(p)\bigr) \;\cong\; \operatorname{Hom}_{\mathcal{E}/X}\bigl(f^* F,\, E\bigr).}}
+}
+
+\tikzfig{\startverb
+\definecolor{specBlue}{HTML}{3288BD}
+\definecolor{specTeal}{HTML}{66C2A5}
+\definecolor{specOrange}{HTML}{F46D43}
+\begin{tikzpicture}[>=stealth, font=\small]
+  % Left: Slice E/X
+  \node[draw=specBlue!80!black, fill=specBlue!7, rounded corners=4pt, thick, align=center, minimum width=3.1cm, minimum height=1.6cm] (EX) at (0,0) {\textbf{Families over $X$}\\[2pt]{$\mathcal{E}/X$}\\[-1pt]{\scriptsize dependent types in ctx $X$}};
+
+  % Right: Slice E/Y
+  \node[draw=specTeal!85!black, fill=specTeal!8, rounded corners=4pt, thick, align=center, minimum width=3.1cm, minimum height=1.6cm] (EY) at (6.8,0) {\textbf{Families over $Y$}\\[2pt]{$\mathcal{E}/Y$}\\[-1pt]{\scriptsize dependent types in ctx $Y$}};
+
+  % Three adjoint arrows
+  \draw[->, thick, specOrange] ([yshift=18pt]EX.east) -- node[above, font=\scriptsize, specOrange!90!black] {$\Sigma_f$ (composition / $\Sigma$-type)} ([yshift=18pt]EY.west);
+  \draw[<-, thick, black!80] (EX.east) -- node[above, font=\scriptsize] {$f^*$ (pullback / substitution)} (EY.west);
+  \draw[->, thick, specBlue] ([yshift=-18pt]EX.east) -- node[below, font=\scriptsize, specBlue!90!black] {$\Pi_f$ (dependent sections / $\Pi$-type)} ([yshift=-18pt]EY.west);
+
+  % Adjunction symbols
+  \node[font=\scriptsize, black!70] at (3.4,-1.45) {Adjoint triple $\Sigma_f \dashv f^* \dashv \Pi_f$ induced by $f : X \to Y$};
+\end{tikzpicture}
+\stopverb}

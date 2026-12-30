@@ -1,0 +1,62 @@
+\import{ag-macros}
+\meta{agent-authored}{true}
+\tag{ag}
+\tag{math}
+\taxon{Remark}
+\title{The geometry–type theory dictionary (stratified by truncation level)}
+\date{2026-12-30}
+
+\p{The structures assembled in Chapters 13–17 match the syntax of dependent type theory along a precise dictionary, whose exact correspondence depends critically on truncation level:}
+
+\table{
+  \thead{
+    \tr{
+      \th{Geometric structure}
+      \th{Type-theoretic counterpart}
+      \th{Exact scope and level}
+    }
+  }
+  \tbody{
+    \tr{
+      \td{Object #{X \in \mathcal{E}}}
+      \td{Closed type / context #{X}}
+      \td{LCCC / topos}
+    }
+    \tr{
+      \td{Family #{p : E \to X}}
+      \td{Dependent type #{x : X \vdash E(x)}}
+      \td{LCCC (\ref{ag-00FI})}
+    }
+    \tr{
+      \td{Pullback #{f^*}, #{\Sigma_f}, #{\Pi_f}}
+      \td{Substitution, #{\Sigma}-types, #{\Pi}-types}
+      \td{LCCC (\ref{ag-00FK})}
+    }
+    \tr{
+      \td{Subobject classifier #{\Omega}}
+      \td{Intuitionistic propositions #{\mathrm{Prop}}}
+      \td{Topos (\ref{ag-00FJ}, \ref{ag-00FO})}
+    }
+    \tr{
+      \td{Diagonal #{\Delta_X : X \hookrightarrow X \times X}}
+      \td{Extensional identity type (UIP)}
+      \td{#{0}-truncated (#{1}-topos / LCCC)}
+    }
+    \tr{
+      \td{Stack in groupoids (\ref{ag-00FC})}
+      \td{#{1}-truncated type (#{\mathrm{Id} = \mathrm{Iso}})}
+      \td{Groupoid model (refutes UIP)}
+    }
+    \tr{
+      \td{Grothendieck #{\infty}-topos}
+      \td{HoTT with univalence (path objects)}
+      \td{Soundness / interpretation horizon}
+    }
+  }
+}
+
+\ul{
+  \li{\strong{#{0}-truncated level (LCCCs and #{1}-toposes).} Locally cartesian closed categories correspond to \em{extensional} Martin-Löf type theory with #{1}, #{\Sigma}, #{\Pi}, and extensional identity types (where the diagonal monomorphism #{\Delta_X} enforces uniqueness of identity proofs, UIP). Because pullbacks in an LCCC are only pseudofunctorial while syntactic substitution is strictly functorial (the coherence subtlety in Seely's interpretation), exact equivalence requires strictification via split comprehension categories or local universes, giving a biequivalence (\citek{clairambault2014biequivalence}). Passing to an elementary or Grothendieck #{1}-topos additionally supplies the subobject classifier #{\Omega \leftrightarrow \mathrm{Prop}} and finite colimits, while remaining #{0}-truncated.}
+  \li{\strong{#{1}-truncated level (stacks in groupoids).} Replacing sets by groupoids (Chapter 16) interprets identity types as isomorphisms #{\mathrm{Id}(x, y) = \mathrm{Iso}(x, y)} (the Hofmann–Streicher groupoid model), allowing nontrivial automorphisms such as #{\mu_2, \mu_4, \mu_6} on #{\mathcal{M}_{1, 1}} (\ref{ag-00FE}) and refuting UIP.}
+  \li{\strong{Higher level (Grothendieck #{\infty}-toposes and HoTT).} Interpreting univalent Homotopy Type Theory in full generality requires factoring diagonals via path objects across all higher dimensions; Michael Shulman proved that every Grothendieck #{\infty}-topos supports a strict univalent interpretation of HoTT (\citek{shulman2019all}), providing the semantic foundation for HoTT-based synthetic algebraic geometry (\citek{cherubini2024synthetic}).}
+}
