@@ -6,12 +6,14 @@
 \title{Equivariant expectation invariance and infinitesimal Ward identities}
 \date{2026-12-03}
 
-\p{\strong{Setting:} Same as \ref{grip-0088} for (1) (requiring #{2 \in k^{\times}}
-for ring-formal even Wick expectations, and any commutative unital ring #{k}
-for paired-odd expectations); smooth Lie group #{G} acting smoothly on a
-parameter manifold #{\mathcal{U}} with smooth #{u \mapsto K_u} and smooth
-representation #{\rho : G \to \operatorname{GL}(V)} (over #{\mathbb{R}} for
-even symmetric, or over #{\mathbb{R}} or #{\mathbb{C}} for paired-odd) for (2).}
+\p{\strong{Setting:} Same as \ref{grip-0088} for (1)-(2) (requiring
+#{2 \in k^{\times}} for ring-formal even Wick expectations over a commutative
+unital ring #{k}, and any commutative unital ring #{k} for paired-odd
+expectations, using the dual-number ring #{k[\epsilon]/(\epsilon^2)} in (2));
+smooth Lie group #{G} acting smoothly on a parameter manifold #{\mathcal{U}}
+with smooth #{u \mapsto K_u} and smooth representation
+#{\rho : G \to \operatorname{GL}(V)} (over #{\mathbb{R}} for even symmetric,
+or over #{\mathbb{R}} or #{\mathbb{C}} for paired-odd) for (3).}
 
 \p{For an \vocabk{equivariant precision family}{grip-00A2} #{u \mapsto K_u}
 satisfying the covariance hypotheses of \ref{grip-0088}, define the quadratic
@@ -38,8 +40,8 @@ form}
   \end{aligned}
 }
 
-\p{Then rule IP8b (\ref{grip-0087}) yields both algebraic and infinitesimal
-equivariance identities:}
+\p{Then rule IP8b (\ref{grip-0087}) yields algebraic, ring-general dual-number,
+and smooth Lie-group equivariance identities:}
 
 \ol{
   \li{\strong{Algebraic group invariance.} For each #{g \in G} and every
@@ -54,11 +56,55 @@ equivariance identities:}
   holds for all #{\mathcal{O} \in \operatorname{Sym}(V^*)} without assuming
   unimodularity.}
 
-  \li{\strong{Infinitesimal Lie-group invariance (Ward-Takahashi identity).}
-  Let #{g_t = \exp(t \xi)} be a smooth one-parameter subgroup of #{G} (with
-  #{\grip/tr(d\rho(\xi)) = 0} in the real symmetric setting). Write #{\Phi} for
-  #{\phi} or #{(\bar{\psi}, \psi)}, and take the fiber and parameter
-  \vocabk{infinitesimal variations}{grip-00A2}}
+  \li{\strong{Ring-general dual-number Ward identity over #{k[\epsilon]/(\epsilon^2)}.}
+  Let #{(A, \delta K)} be a dual-number covariant pair on
+  #{V \otimes_k k[\epsilon]/(\epsilon^2)} with invertible #{K_u}.}
+  \p{\em{Even symmetric band (#{2 \in k^{\times}}):} suppose
+  #{\delta K = -(A^* K_u + K_u A)}, equivalently}
+  ##{
+    K_u + \epsilon\,\delta K
+    = (\grip/id_{V^*} + \epsilon A^*)^{-1} K_u (\grip/id_V + \epsilon A)^{-1}.
+  }
+  \p{Set}
+  ##{
+    \delta^{(u)} S(\phi) := \frac{1}{2}\langle \phi, (\delta K)\phi \rangle
+  }
+  \p{and let #{\delta^{(\Phi)}} be the derivation on #{\operatorname{Sym}(V^*)}
+  induced by #{\phi \mapsto (\grip/id_V + \epsilon A)\phi}, so
+  #{\mathcal{O}^{g_{\epsilon}} = \mathcal{O} - \epsilon\,\delta^{(\Phi)} \mathcal{O}}.
+  Then every #{\mathcal{O} \in \operatorname{Sym}(V^*)} satisfies}
+  ##{
+    \omega_{K_u}\bigl((\delta^{(u)} S)\,\mathcal{O}\bigr)
+    + \grip/tr(A)\,\omega_{K_u}(\mathcal{O})
+    = -\omega_{K_u}\bigl(\delta^{(\Phi)} \mathcal{O}\bigr),
+  }
+  \p{with the trace anomaly vanishing whenever #{\grip/tr(A) = 0}.}
+  \p{\em{Paired-odd band (arbitrary commutative unital ring #{k}):} suppose
+  #{\delta K = A K_u - K_u A}, equivalently}
+  ##{
+    K_u + \epsilon\,\delta K
+    = (\grip/id_V + \epsilon A) K_u (\grip/id_V + \epsilon A)^{-1}.
+  }
+  \p{Set #{\delta^{(u)} S := \bar{\psi}(\delta K)\psi} and let
+  #{\delta^{(\Phi)}} be the derivation induced by}
+  ##{
+    (\bar{\psi}, \psi)
+    \longmapsto
+    \bigl(\bar{\psi}(\grip/id_V - \epsilon A),\, (\grip/id_V + \epsilon A)\psi\bigr).
+  }
+  \p{Then #{\det(K_u + \epsilon\,\delta K) = \det K_u} in
+  #{k[\epsilon]/(\epsilon^2)}, and every Grassmann observable #{\mathcal{O}}
+  satisfies (with no trace hypothesis on #{A})}
+  ##{
+    \bigl\langle (\delta^{(u)} S)\,\mathcal{O} \bigr\rangle_{K_u}
+    = -\bigl\langle \delta^{(\Phi)} \mathcal{O} \bigr\rangle_{K_u}.
+  }
+
+  \li{\strong{Smooth Lie-group specialization (Ward-Takahashi identity).}
+  Let #{g_t = \exp(t \xi)} be a smooth one-parameter subgroup of #{G} with
+  #{A = d\rho(\xi)} (assuming #{\grip/tr(A) = 0} in the real symmetric
+  setting). Write #{\Phi} for #{\phi} or #{(\bar{\psi}, \psi)}, and take the
+  fiber and parameter \vocabk{infinitesimal variations}{grip-00A2}}
   ##{
     \begin{aligned}
       \delta_{\xi}^{(\Phi)} F(\Phi)
@@ -135,24 +181,69 @@ equivariance identities:}
   #{Z(g \cdot u) = Z(u)} from \ref{grip-0088} (2), this gives
   #{\langle \mathcal{O}^g \rangle_{g \cdot u} = \langle \mathcal{O} \rangle_u}.}
 
-  \p{For (2), differentiating #{S(g_t \cdot u, g_t \cdot \Phi) = S(u, \Phi)} at
-  #{t = 0} gives #{\delta_{\xi}^{(u)} S + \delta_{\xi}^{(\Phi)} S = 0}, so
-  #{\delta_{\xi}^{(\Phi)} S = -\delta_{\xi}^{(u)} S}.}
-
-  \p{Since #{Z(g_t \cdot u) = Z(u)} is constant in #{t} and
-  #{\mathcal{O}^{g_t}(\Phi) = \mathcal{O}(g_t^{-1} \cdot \Phi)} has derivative
-  #{-\delta_{\xi}^{(\Phi)} \mathcal{O}} at #{t = 0}, differentiating
-  #{\langle \mathcal{O}^{g_t} \rangle_{g_t \cdot u} = \langle \mathcal{O} \rangle_u}
-  at #{t = 0} (justified by dominated convergence for polynomials against
-  #{e^{-\frac{1}{2}\langle \phi, K_u \phi \rangle}} with #{K_u > 0}, and as a
-  finite polynomial derivative in the Grassmann case) yields}
+  \p{For (2) in the even ring-formal band over #{k[\epsilon]/(\epsilon^2)},
+  applying part (1) to the invertible matrix
+  #{g_{\epsilon} = \grip/id_V + \epsilon A \in \operatorname{GL}(V \otimes_k k[\epsilon]/(\epsilon^2))}
+  gives #{\omega_{K_u + \epsilon\,\delta K}(\mathcal{O}^{g_{\epsilon}}) = \omega_{K_u}(\mathcal{O})}.
+  On the other hand, expanding #{(K_u + \epsilon\,\delta K)^{-1} = K_u^{-1} - \epsilon K_u^{-1}(\delta K) K_u^{-1}}
+  in the Wick sum over perfect matchings (\ref{grip-001P}) shifts
+  #{\omega_{K_u + \epsilon\,\delta K}(\mathcal{O})} at order #{\epsilon} by
+  minus the sum of cross-contractions linking the two fields of
+  #{\delta^{(u)} S} to two distinct factors of #{\mathcal{O}}. In
+  #{\omega_{K_u}((\delta^{(u)} S)\,\mathcal{O})}, those same cross-contractions
+  appear together with the self-contraction
+  #{\tfrac{1}{2}\grip/tr(K_u^{-1}\delta K)\,\omega_{K_u}(\mathcal{O})} of
+  #{\delta^{(u)} S} with itself, giving}
 
   ##{
-    0
-    = \bigl\langle -\delta_{\xi}^{(\Phi)} \mathcal{O}
-        - (\delta_{\xi}^{(u)} S)\,\mathcal{O} \bigr\rangle_u,
+    \omega_{K_u + \epsilon\,\delta K}(\mathcal{O})
+    = \omega_{K_u}(\mathcal{O})
+    + \epsilon\Bigl(-\omega_{K_u}\bigl((\delta^{(u)} S)\,\mathcal{O}\bigr)
+      + \tfrac{1}{2}\grip/tr(K_u^{-1} \delta K)\,\omega_{K_u}(\mathcal{O})\Bigr).
   }
 
-  \p{which rearranges immediately to both equivalent forms of the infinitesimal
-  invariance identity.}
+  \p{Using #{\delta K = -(A^* K_u + K_u A)} gives
+  #{\grip/tr(K_u^{-1} \delta K) = -2\,\grip/tr(A)}. Substituting
+  #{\mathcal{O}^{g_{\epsilon}} = \mathcal{O} - \epsilon\,\delta^{(\Phi)} \mathcal{O}}
+  into #{\omega_{K_u + \epsilon\,\delta K}(\mathcal{O}^{g_{\epsilon}}) = \omega_{K_u}(\mathcal{O})}
+  and comparing the #{\epsilon}-coefficient yields}
+
+  ##{
+    \omega_{K_u}\bigl((\delta^{(u)} S)\,\mathcal{O}\bigr)
+    + \grip/tr(A)\,\omega_{K_u}(\mathcal{O})
+    = -\omega_{K_u}\bigl(\delta^{(\Phi)} \mathcal{O}\bigr).
+  }
+
+  \p{For (2) in the paired-odd band over #{k[\epsilon]/(\epsilon^2)},
+  Jacobi's identity over dual numbers gives
+  #{\det(\grip/id_V + \epsilon A) = 1 + \epsilon\,\grip/tr(A)} and
+  #{\det(\grip/id_V - \epsilon A) = 1 - \epsilon\,\grip/tr(A)}, whose product
+  is #{1_k}. Hence #{\det(K_u + \epsilon\,\delta K) = \det K_u} and the Berezin
+  measure is invariant. Because #{\bar{\psi}_j^2 = 0} and #{\epsilon^2 = 0},
+  each even factor of the ring-general Grassmann Gaussian weight splits without
+  dividing by factorials, so multiplying over #{j = 1, \dots, n} gives}
+
+  ##{
+    \prod_{j=1}^n \bigl(1 - \bar{\psi}_j ((K_u + \epsilon\,\delta K)\psi)_j\bigr)
+    = (1 - \epsilon\,\delta^{(u)} S)
+      \prod_{j=1}^n \bigl(1 - \bar{\psi}_j (K_u \psi)_j\bigr).
+  }
+
+  \p{Combining this identity with #{\mathcal{O}^{g_{\epsilon}} = \mathcal{O} - \epsilon\,\delta^{(\Phi)} \mathcal{O}}
+  in part (1) over #{k[\epsilon]/(\epsilon^2)} and extracting the
+  #{\epsilon}-coefficient gives
+  #{\langle (\delta^{(u)} S)\,\mathcal{O} \rangle_{K_u} = -\langle \delta^{(\Phi)} \mathcal{O} \rangle_{K_u}}.}
+
+  \p{For (3), restricting #{g_t = \exp(t\xi)} to first order in #{t}
+  (#{t^2 = 0}) produces the dual-number covariant pair}
+  ##{
+    (A, \delta K)
+    = \Bigl(d\rho(\xi),\, \left.\frac{d}{dt}\right|_{t=0} K_{g_t \cdot u}\Bigr)
+  }
+  \p{with #{\delta_{\xi}^{(\Phi)} S = -\delta_{\xi}^{(u)} S} from differentiating
+  #{S(g_t \cdot u, g_t \cdot \Phi) = S(u, \Phi)}. For polynomial observables
+  (whose real Gaussian expectations coincide with the formal Wick sum of (2),
+  and whose Grassmann expectations coincide directly with (2)), part (2) with
+  #{\grip/tr(A) = 0} in the real symmetric case yields both equivalent forms of
+  the Ward-Takahashi identity.}
 }

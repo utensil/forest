@@ -4,17 +4,18 @@
 \tag{math}
 \tag{grip}
 \taxon{Example}
-\title{Gauged triangle plaquette: determinant weight and Ward identity}
+\title{Gauged triangle and two-plaquette diamond: determinant weight and Ward identity}
 \date{2026-12-03}
 
 \p{\strong{Setting:} A physics specialization of IP8 (\ref{grip-0088},
-\ref{grip-0089}): [paired-odd](grip-0092) [Grassmann](grip-001Z) fiber on
-#{V = \mathbb{C}^3} parameterized by #{\mathrm{U}(1)} link variables
-#{U = (u_{12}, u_{23}, u_{31}) \in \mathrm{U}(1)^3} on a directed 3-site cycle,
-with real mass parameter #{m > 2}.}
+\ref{grip-0089}): [paired-odd](grip-0092) [Grassmann](grip-001Z) fiber
+parameterized by #{\mathrm{U}(1)} link variables on a 3-site triangle
+(#{V = \mathbb{C}^3}, #{m > 2}) and on a 4-site, 5-link two-plaquette diamond
+(#{V = \mathbb{C}^4}, #{m > 3}).}
 
-\p{Consider the #{\mathrm{U}(1)}-gauged hopping
-[parameterized precision box](grip-00A2)}
+\p{First consider the #{\mathrm{U}(1)}-gauged hopping
+[parameterized precision box](grip-00A2) on the directed 3-site triangle
+#{U = (u_{12}, u_{23}, u_{31}) \in \mathrm{U}(1)^3}:}
 
 ##{
   K_U
@@ -27,27 +28,26 @@ with real mass parameter #{m > 2}.}
 
 \p{A local gauge transformation #{g = \operatorname{diag}(e^{i\theta_1}, e^{i\theta_2}, e^{i\theta_3}) \in \mathrm{U}(1)^3}
 acts on link phases by #{u'_{ab} = e^{i\theta_a} u_{ab} e^{-i\theta_b}}, so
-#{K_{g \cdot U} = g K_U g^{-1}}.}
+#{K_{g \cdot U} = g K_U g^{-1}}. On either graph below, define the link current
+on each directed link #{(a, b)} by}
+
+##{
+  J_{ab}(U)
+  := \left.\frac{\partial}{\partial \alpha}\right|_{\alpha=0} \log \det K_U
+  \qquad (u_{ab} \mapsto e^{i\alpha} u_{ab}).
+}
 
 \ol{
-  \li{\strong{Determinant-to-weight reduction (IP8a).} Expanding #{\det K_U}
-  directly in terms of the plaquette holonomy #{u_{\triangle} = u_{12} u_{23} u_{31}}
-  gives}
+  \li{\strong{Single-triangle determinant reduction and contact term (IP8a, IP8b).}
+  Expanding #{\det K_U} in terms of the plaquette holonomy
+  #{u_{\triangle} = u_{12} u_{23} u_{31}} gives}
   ##{
-    \begin{aligned}
-      Z(U) = \det K_U
-      &= m^3 - 3m - (u_{\triangle} + u_{\triangle}^{-1}) \\
-      &= m^3 - 3m - 2\operatorname{Re}(u_{\triangle}).
-    \end{aligned}
+    Z(U) = \det K_U = m^3 - 3m - 2\operatorname{Re}(u_{\triangle})
+    \ge (m - 2)(m + 1)^2 > 0
+    \qquad (m > 2).
   }
-  \p{Because #{m > 2} gives the lower bound}
-  ##{
-    \det K_U \ge m^3 - 3m - 2 = (m - 2)(m + 1)^2 > 0,
-  }
-  \p{#{K_U} is invertible for every #{U \in \mathrm{U}(1)^3}. Closing all 3
-  paired-odd fiber wires by IP8a (\ref{grip-0088} (2)) emits a purely
-  gauge-invariant Strands Wilson-loop weight #{W(u_{\triangle}) := \det K_U}
-  depending only on #{u_{\triangle}}:}
+  \p{Closing all 3 paired-odd fiber wires by IP8a (\ref{grip-0088} (2)) emits a
+  gauge-invariant Strands Wilson-loop weight #{W(u_{\triangle}) := \det K_U}:}
   \grip/fig{
     \let\w/u{\grip/even{wu}{U}}
     \let\w/m{\grip/closed{\grip/wire/span{\grip/odd{wm}{}}{1}{}}{2}}
@@ -58,32 +58,66 @@ acts on link phases by #{u'_{ab} = e^{i\theta_a} u_{ab} e^{-i\theta_b}}, so
     \let\st/r{\grip/rewrite{\fr/lhs}{IP8a}{1}{bk,wm}{\u/r#draw\b/z#draw}}
     \st/r#draw
   }
-
-  \li{\strong{Vertex current conservation and contact term (IP8b).} Varying a
-  single link phase #{u_{ab} \mapsto e^{i\alpha} u_{ab}} defines the
-  expectation value of the persistent link current}
-  ##{
-    J_{ab}(U)
-    := \left.\frac{\partial}{\partial \alpha}\right|_{\alpha=0} \log \det K_U
-    = -\langle \partial_{\alpha} S \rangle_U
-    = \frac{2\operatorname{Im}(u_{\triangle})}{\det K_U}.
-  }
-  \p{Applying the local vertex subgroup #{g_{\theta} = \operatorname{diag}(e^{i\theta}, 1, 1)}
-  at site #{1} shifts #{u_{12}(\theta) = e^{i\theta} u_{12}} and
-  #{u_{31}(\theta) = e^{-i\theta} u_{31}} while fixing #{u_{23}}. By
-  \ref{grip-0089} (2) with #{\mathcal{O} = 1}, the vertex divergence vanishes
-  identically:}
-  ##{
-    J_{12}(U) - J_{31}(U)
-    = \left.\frac{d}{d\theta}\right|_{\theta=0} \log \det K_{g_{\theta} \cdot U}
-    = 0.
-  }
-  \p{Inserting the charged bilocal observable #{\mathcal{O} = \bar{\psi}_1 \psi_2}
-  (which transforms with #{\delta_{\theta}^{(\Phi)} \mathcal{O} = -i\,\bar{\psi}_1 \psi_2})
-  produces the exact nonvanishing contact term of \ref{grip-0089} (2):}
+  \p{On a single triangle, every link variation enters through the same
+  holonomy #{u_{\triangle}}, so #{J_{12} = J_{31} = 2\operatorname{Im}(u_{\triangle}) / \det K_U}
+  trivially satisfies #{J_{12} - J_{31} = 0}. Inserting the charged bilocal
+  observable #{\mathcal{O} = \bar{\psi}_1 \psi_2} under
+  #{g_{\theta} = \operatorname{diag}(e^{i\theta}, 1, 1)}
+  (#{\delta_{\theta}^{(\Phi)} \mathcal{O} = -i\,\bar{\psi}_1 \psi_2})
+  produces the exact contact term of \ref{grip-0089} (2)-(3):}
   ##{
     \bigl\langle (\delta_{\theta}^{(U)} S)\,\bar{\psi}_1 \psi_2 \bigr\rangle_U
     = -\bigl\langle \delta_{\theta}^{(\Phi)}(\bar{\psi}_1 \psi_2) \bigr\rangle_U
     = +i\,\langle \bar{\psi}_1 \psi_2 \rangle_U.
   }
+
+  \li{\strong{Two-plaquette diamond: nontrivial vertex Ward conservation.}
+  Attach a second triangle across the shared diagonal link #{u_{31}} on
+  vertices #{\{1, 2, 3, 4\}} with 5 directed links
+  #{U = (u_{12}, u_{23}, u_{31}, u_{14}, u_{43}) \in \mathrm{U}(1)^5}
+  transforming as #{u'_{ab} = e^{i\theta_a} u_{ab} e^{-i\theta_b}}:}
+  \grip/diamond
+  \p{The #{\mathrm{U}(1)}-gauged hopping operator on #{V = \mathbb{C}^4} is}
+  ##{
+    K_U = m\,\grip/id_4 - T_U = m\,\grip/id_4 - \begin{pmatrix}
+      0 & u_{12} & u_{31}^{-1} & u_{14} \\
+      u_{12}^{-1} & 0 & u_{23} & 0 \\
+      u_{31} & u_{23}^{-1} & 0 & u_{43}^{-1} \\
+      u_{14}^{-1} & 0 & u_{43} & 0
+    \end{pmatrix}.
+  }
+  \p{The two closed triangular plaquette holonomies are
+  #{u_{\triangle_1} = u_{12} u_{23} u_{31} = e^{i\phi_1}} and
+  #{u_{\triangle_2} = u_{14} u_{43} u_{31} = e^{i\phi_2}}, and the outer 4-cycle
+  holonomy is #{u_{12} u_{23} u_{43}^{-1} u_{14}^{-1} = u_{\triangle_1} u_{\triangle_2}^{-1}}.
+  Expanding #{\det K_U} directly yields}
+  ##{
+    \det K_U
+    = m^4 - 5 m^2 + 2
+    - 2 m\bigl(\operatorname{Re} u_{\triangle_1} + \operatorname{Re} u_{\triangle_2}\bigr)
+    - 2 \operatorname{Re}\bigl(u_{\triangle_1} u_{\triangle_2}^{-1}\bigr).
+  }
+  \p{Since the maximum vertex degree is #{3} (strictly exceeding
+  #{\|T_{\mathbf{1}}\| = (1 + \sqrt{17}) / 2}), Gershgorin's bound ensures
+  every eigenvalue of the Hermitian matrix #{K_U} is at least #{m - 3 > 0}, so
+  #{\det K_U > 0} for all #{U \in \mathrm{U}(1)^5} whenever #{m > 3}. Evaluating
+  the link currents incident to vertex #{1} gives}
+  ##{
+    \begin{aligned}
+      J_{12} &= \frac{2 m \sin\phi_1 + 2\sin(\phi_1 - \phi_2)}{\det K_U}, \\
+      J_{14} &= \frac{2 m \sin\phi_2 - 2\sin(\phi_1 - \phi_2)}{\det K_U}, \\
+      J_{31} &= \frac{2 m (\sin\phi_1 + \sin\phi_2)}{\det K_U}.
+    \end{aligned}
+  }
+  \p{Applying the dual-number / #{\mathrm{U}(1)} vertex-1 gauge variation
+  #{A = \operatorname{diag}(i, 0, 0, 0)} (#{u_{12} \mapsto e^{i\theta} u_{12}},
+  #{u_{14} \mapsto e^{i\theta} u_{14}}, #{u_{31} \mapsto e^{-i\theta} u_{31}})
+  in \ref{grip-0089} (2)-(3) with #{\mathcal{O} = 1} yields the nontrivial
+  3-link Ward conservation law coupling both plaquettes,}
+  ##{
+    J_{12}(U) + J_{14}(U) - J_{31}(U) = 0,
+  }
+  \p{in which the outer 4-cycle contributions
+  #{\pm 2\sin(\phi_1 - \phi_2) / \det K_U} cancel identically between #{J_{12}}
+  and #{J_{14}}.}
 }
