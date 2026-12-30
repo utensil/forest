@@ -1,0 +1,68 @@
+\import{fsip-macros}
+\meta{agent-authored}{true}
+\taxon{Proposition}
+\title{Minimax kernel characterization and disturbance monotonicity}
+\tag{fsip}
+\tag{math}
+\tag{dynamical-systems}
+\date{2026-12-30}
+
+\p{Consider a \vocabk{differential viability game}{fsip-00DR}
+#{\dot{x} = f(x, u, v)} on a closed set #{K \subset \mathbb{R}^d} with
+Lipschitz continuous #{f}, compact #{U, V}, and convex velocity sets
+#{f(x, U, v)} for every #{(x, v)}. Then:}
+
+\ol{
+\li{\strong{Minimax proximal-normal and value-function characterization:} The
+\vocabk{discriminating kernel}{fsip-00DR} #{\operatorname{Disc}_f(K)} is the
+largest closed subset #{D \subseteq K} satisfying the minimax
+\vocabk{proximal normal cone}{fsip-00DR} condition
+#{\sup_{v \in V}\inf_{u \in U}\langle \zeta, f(x, u, v)\rangle \le 0}
+for every #{x \in D} and #{\zeta \in N_D^P(x)} (Cardaliaguet's discriminating
+kernel theorem, cited in \citet{sec. I}{mueller2013anytime}). Representing
+#{K = \{x : \ell(x) \ge 0\}} by a Lipschitz signed boundary margin #{\ell}
+(as in \ref{fsip-00AG}), whenever the \vocabk{Isaacs condition}{fsip-00DR}
+holds and the infinite-horizon minimax value
+#{G(x) := \sup_{\alpha}\inf_{v(\cdot)}\inf_{t \ge 0}\ell(x(t))} is continuous,
+#{\operatorname{Disc}_f(K)} coincides with the nonnegative superlevel set
+#{\{x \in K : G(x) \ge 0\}} characterized by the Hamilton–Jacobi–Isaacs
+viscosity equation \citet{secs. III–IV, eq. (11)}{bansal2017reachability}.}
+\li{\strong{Monotone contraction under enlarged opposing authority:} If two
+compact disturbance sets satisfy #{0 \in V_1 \subseteq V_2}, with
+#{\mathcal{V}_K} denoting the undisturbed single-player viability kernel
+(#{v \equiv 0}), then
+##{
+\operatorname{Disc}_{V_2}(K) \subseteq \operatorname{Disc}_{V_1}(K) \subseteq \mathcal{V}_K.
+}}
+}
+
+\proof{
+\p{For (1), necessity against every constant disturbance #{v \in V} follows
+directly from single-player viability: if #{D \subseteq K} admits a defender
+strategy maintaining #{x(t) \in D} against constant #{v}, then the polar-normal
+viability criterion \citet{secs. 1.2–1.3}{aubin1999viability} forces
+#{\inf_{u \in U}\langle \zeta, f(x, u, v)\rangle \le 0} on #{N_D^P(x) \subseteq (T_D(x))^-},
+and taking the supremum over #{v \in V} yields the minimax tangential
+inequality.}
+
+\p{Sufficiency against arbitrary measurable time-varying disturbances
+#{v(\cdot) \in \mathcal{V}}—using Lipschitz continuity of #{f} and convexity of
+#{f(x, U, v)} to construct a piecewise-constant feedback strategy and close
+discriminating domains under unions—is supplied by the invoked
+discriminating-kernel theorem (referenced in
+\citet{sec. I}{mueller2013anytime}). When the Isaacs condition holds and #{G}
+is continuous, the dynamic-programming Hamilton–Jacobi–Isaacs viscosity
+characterization \citet{secs. III–IV, eq. (11)}{bansal2017reachability}
+identifies the strict-exit set as #{\{G < 0\}} and its complement inside #{K}
+as #{\operatorname{Disc}_f(K) = \{x \in K : G(x) \ge 0\}}.}
+
+\p{For (2), let #{0 \in V_1 \subseteq V_2}, so every measurable disturbance
+#{v(\cdot) \in \mathcal{V}_1} belongs to #{\mathcal{V}_2}. If
+#{x_0 \in \operatorname{Disc}_{V_2}(K)} with viable non-anticipative defender
+strategy #{\alpha : \mathcal{V}_2 \to \mathcal{U}}, restricting #{\alpha} to
+#{\mathcal{V}_1} keeps every trajectory inside #{K}, proving
+#{x_0 \in \operatorname{Disc}_{V_1}(K)}. Evaluating the strategy at the
+constant undisturbed signal #{v \equiv 0 \in \mathcal{V}_1} yields an
+admissible single-player trajectory inside #{K}, giving
+#{\operatorname{Disc}_{V_1}(K) \subseteq \mathcal{V}_K}.}
+}

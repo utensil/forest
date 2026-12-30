@@ -1,0 +1,57 @@
+\import{fsip-macros}
+\meta{agent-authored}{true}
+\taxon{Definition}
+\title{Two-player differential viability game and discriminating kernel}
+\tag{fsip}
+\tag{math}
+\tag{dynamical-systems}
+\date{2026-12-30}
+
+\p{Extending the \vocabk{viability kernel}{fsip-00AE} to competing controllers
+on a closed constraint set #{K \subset \mathbb{R}^d}
+\citet{sec. 1.2}{aubin1999viability}
+\citet{sec. II, eq. (4)}{bansal2017reachability}
+\citet{secs. I, II.A}{mueller2013anytime}:}
+
+\ol{
+\li{A \newvocab{differential viability game} is a controlled system
+#{\dot{x} = f(x, u, v)} on #{K} with Lipschitz continuous #{f} and compact
+control sets #{u \in U} (defender) and #{v \in V} (disturbance). Against
+measurable disturbance signals #{v(\cdot) \in \mathcal{V}}, the defender acts
+through a \newvocab{non-anticipative strategy} #{\alpha : \mathcal{V} \to \mathcal{U}}
+obeying causality on every prefix #{[0, s]}:
+##{
+v_1 = v_2 \;\text{a.e. on } [0, s]
+\implies
+\alpha[v_1] = \alpha[v_2] \;\text{a.e. on } [0, s]
+}
+(matching the defender-strategy convention of
+\citet{sec. II.A}{mueller2013anytime} and dual to the opponent-strategy
+definition in \citet{sec. II, eq. (4)}{bansal2017reachability}).}
+\li{The \newvocab{discriminating kernel} #{\operatorname{Disc}_f(K) \subseteq \mathcal{V}_K}
+is the set of all initial states #{x_0 \in K} admitting a non-anticipative
+defender strategy #{\alpha : \mathcal{V} \to \mathcal{U}} such that for every
+measurable disturbance #{v(\cdot) \in \mathcal{V}}, the trajectory of
+#{\dot{x} = f(x, \alpha[v]\,(t), v(t))} remains in #{K} for all #{t \ge 0}
+\citet{sec. I}{mueller2013anytime}.}
+\li{For a closed subset #{D \subseteq K} and #{x \in D}, the
+\newvocab{proximal normal cone} is
+##{
+N_D^P(x) := \bigl\{\zeta \in \mathbb{R}^d :
+\exists \lambda \ge 0,\; \langle \zeta, y - x\rangle \le \lambda |y - x|^2
+\;(\forall y \in D)\bigr\},
+}
+contained inside the polar normal cone #{(T_D(x))^-} of
+\citet{sec. 1.2}{aubin1999viability}. The minimax tangential condition requires
+##{
+\sup_{v \in V}\inf_{u \in U}\langle \zeta, f(x, u, v)\rangle \le 0
+\qquad (\forall x \in D,\; \zeta \in N_D^P(x)).
+}
+The game satisfies the \newvocab{Isaacs condition} when upper and lower
+Hamiltonians coincide for all #{x, p \in \mathbb{R}^d}:
+##{
+\min_{u \in U}\max_{v \in V}\langle p, f(x, u, v)\rangle
+= \max_{v \in V}\min_{u \in U}\langle p, f(x, u, v)\rangle,
+}
+so the defender-first and opponent-first game values coincide.}
+}
