@@ -27,19 +27,19 @@ subspace #{E^u} spanned by generalized eigenspaces with #{\operatorname{Re}(\lam
 If #{P_u X_0} has a bounded Lebesgue density on #{E^u} independent of the
 disturbances #{Z_k}, then maintaining #{\liminf_{k \to \infty}\mathbb{P}(X_k \in K) > 0}
 for any compact set #{K \subset \mathbb{R}^d} requires #{M \ge a_{\Delta t}},
-equivalently #{N_1 \ge R_u} bits per unit time.}
+hence #{N_1 \ge R_u} bits per unit time.}
 \li{\strong{Exact stochastic #{\beta}-moment stabilization threshold (invoked):}
-If #{X_0} and independent #{Z_k} have bounded #{\alpha}-moments and
-#{h(X_0) > -\infty}, then for every #{0 < \beta < \alpha} the minimum number of
-quantization bins per step achieving #{\beta}-moment stability is
-#{M_\beta^* = \lfloor a_{\Delta t} \rfloor + 1 > a_{\Delta t}}, enforcing strict
-rate #{N_1 > R_u} \citet{sec. IV.D, Thm. 7, eqs. (92)–(93)}{kostina2018exact}.}
+If #{X_0, Z_0, Z_1, \dots} are mutually independent with bounded
+#{\alpha}-moments and #{h(X_0) > -\infty}, then for every #{0 < \beta < \alpha}
+the minimum number of quantization bins per step achieving #{\beta}-moment
+stability is #{M_\beta^* = \lfloor a_{\Delta t} \rfloor + 1 > a_{\Delta t}},
+enforcing strict rate #{N_1 > R_u}
+\citet{sec. IV.D, Thm. 7, eqs. (92)–(93)}{kostina2018exact}.}
 \li{\strong{Nested-boundary bottleneck:} In a
 \vocabk{nested boundary hierarchy}{fsip-00E5} #{A_1 \subset A_2 \subset B}
-where feedback from #{A_2} to an unstable mode passes serially through both
-boundaries, the per-step symbol alphabet is capped by
-#{M \le 2^{\min(N_1, N_2)\Delta t}}, so compact persistence fails whenever
-#{\min(N_1, N_2) < R_u}.}
+where every observation-to-control message between the inner subsystem #{A_1}
+and environment #{B} traverses the intermediate boundary of #{A_2} serially,
+compact persistence fails whenever #{\min(N_1, N_2) < R_u}.}
 }
 
 \proof{
@@ -74,19 +74,23 @@ on any realization #{W_k = w} and letting #{f_{\max}} bound the density of
 }
 (generalizing \citet{sec. III, Thm. 3, eqs. (77)–(79)}{kostina2018exact} to
 #{E^u}). Taking expectation over #{W_k} removes the conditioning. Whenever
-#{M < a_{\Delta t}} (equivalently #{N_1 < R_u}), the factor
-#{(M / a_{\Delta t})^k} vanishes as #{k \to \infty}, forcing
-#{\mathbb{P}(X_k \in K) \to 0}.}
+#{M < a_{\Delta t}} (in particular whenever #{N_1 < R_u}, since
+#{M \le 2^{N_1\Delta t}}), the factor #{(M / a_{\Delta t})^k} vanishes as
+#{k \to \infty}, forcing #{\mathbb{P}(X_k \in K) \to 0}.}
 
 \p{Part (2) is invoked from \citet{sec. IV.D, Thm. 7, eqs. (92)–(93)}{kostina2018exact},
 noting that the eigenvalues of #{A_{\Delta t} = \exp(A_c\Delta t)} have moduli
 #{e^{\operatorname{Re}(\lambda_i)\Delta t}}, which exceed #{1} precisely when
 #{\operatorname{Re}(\lambda_i) > 0}.}
 
-\p{For (3), composing the inner and outer boundary encoders factors the
-per-step quantization map through both alphabets of sizes at most
-#{2^{N_1\Delta t}} and #{2^{N_2\Delta t}}, bounding the number of distinct
-feedback symbols per step by #{M \le 2^{\min(N_1, N_2)\Delta t}}. Applying (1)
-immediately gives failure of compact persistence whenever
-#{\min(N_1, N_2) < R_u}.}
+\p{For (3), over #{k} steps any serial message transcript crossing the
+narrower boundary between #{A_1} and #{B} via #{A_2} takes at most
+#{2^{k\min(N_1, N_2)\Delta t}} distinct values (even if the intermediate relay
+#{A_2} retains arbitrary memory). Replacing #{M^k} by
+#{2^{k\min(N_1, N_2)\Delta t}} in the preimage bound of (1) gives
+##{
+\mathbb{P}(X_k \in K)
+\le 2^{k(\min(N_1, N_2) - R_u)\Delta t}\, f_{\max}\,\mu(K_u),
+}
+which vanishes as #{k \to \infty} whenever #{\min(N_1, N_2) < R_u}.}
 }

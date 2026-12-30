@@ -9,9 +9,11 @@
 
 \p{Evaluate a noiseless scalar [rate-limited linear feedback channel](fsip-00E5)
 #{\dot{\phi} = \alpha\phi - u} (#{\alpha > 0}) sampled at step #{\Delta t > 0}
-into #{X_{k + 1} = a X_k - U_k} with gain #{a := e^{\alpha\Delta t} > 1},
-initial state #{X_0} distributed uniformly on an interval of length #{L_0 > 0},
-and causal #{M}-bin quantizer satisfying #{M \le 2^{N_1\Delta t}}
+under zero-order hold into #{X_{k + 1} = a X_k - U_k} with gain
+#{a := e^{\alpha\Delta t} > 1} and rescaled control
+#{U_k := \frac{a - 1}{\alpha} u_k}, initial state #{X_0} distributed uniformly
+on an interval of length #{L_0 > 0}, and causal #{M}-bin quantizer satisfying
+#{M \le 2^{N_1\Delta t}}
 \citet{sec. III, Thm. 3, eqs. (77)–(79)}{kostina2018exact}:}
 
 \ol{
@@ -46,18 +48,23 @@ by #{e / 4 \approx 0.6796} per step (matching
 }
 
 \texfig{\begin{tikzpicture}[scale=0.92, >=Stealth, font=\footnotesize]
-  \node[above] at (2.05,3.55) {\textbf{Data-rate threshold}};
-  \draw[->, thick] (0,0.20) -- (4.35,0.20) node[right] {$t$};
-  \draw[->, thick] (0,0.20) -- (0,3.15) node[above] {$L(t) / L_0$};
-  \draw (0,1.25) -- (-0.08,1.25) node[left] {$1$};
-  \draw[dotted, black!60] (0,1.25) -- (3.95,1.25);
+  \node[above] at (2.05,3.75) {\textbf{Data-rate threshold ($\alpha = 1$)}};
+  \draw[->, thick] (0,0.20) -- (4.20,0.20) node[right] {$t$};
+  \draw[->, thick] (0,0.20) -- (0,3.25) node[above] {$L(t) / L_0$};
+  \draw (0,1.10) -- (-0.08,1.10) node[left] {$1$};
+  \draw (0,2.00) -- (-0.08,2.00) node[left] {$2$};
+  \draw (0,2.90) -- (-0.08,2.90) node[left] {$3$};
+  \draw (1.00,0.20) -- (1.00,0.12) node[below] {$1$};
+  \draw (2.00,0.20) -- (2.00,0.12) node[below] {$2$};
+  \draw (3.00,0.20) -- (3.00,0.12) node[below] {$3$};
+  \draw[dotted, black!60] (0,1.10) -- (3.75,1.10);
   \draw[very thick] plot[smooth] coordinates {
-    (0.00,1.25) (0.50,1.40) (1.00,1.59) (1.50,1.83) (2.00,2.14) (2.50,2.53) (2.90,2.92)
+    (0.00,1.10) (0.50,1.25) (1.00,1.42) (1.50,1.63) (2.00,1.86) (2.50,2.14) (3.00,2.46) (3.50,2.83)
   };
   \draw[thick, dashed] plot[smooth] coordinates {
-    (0.00,1.25) (0.50,1.03) (1.00,0.86) (1.50,0.72) (2.00,0.61) (2.50,0.52) (3.20,0.43) (3.85,0.37)
+    (0.00,1.10) (0.50,0.94) (1.00,0.81) (1.50,0.70) (2.00,0.62) (2.50,0.54) (3.00,0.48) (3.50,0.43)
   };
-  \node[anchor=east, font=\scriptsize] at (2.45,2.75) {$N_1 < \alpha / \ln 2$};
-  \node[above right, font=\scriptsize] at (1.85,1.27) {$N_1 = \alpha / \ln 2$};
-  \node[above right, font=\scriptsize] at (2.05,0.58) {$N_1 > \alpha / \ln 2$};
+  \node[anchor=east, font=\scriptsize] at (2.80,2.55) {$N_1 = 1 < \alpha / \ln 2$};
+  \node[above right, font=\scriptsize] at (1.95,1.14) {$N_1 = \alpha / \ln 2$};
+  \node[above right, font=\scriptsize] at (1.85,0.64) {$N_1 = 2 > \alpha / \ln 2$};
 \end{tikzpicture}}
