@@ -9,11 +9,10 @@
 counting vertex weights #{w_v = 1} and vertex split #{V = E_0 \sqcup O}
 (#{E_0, O} nonempty). Write #{\Delta_0 := -L_w = D - A} for the
 \vocabk{weighted graph Laplacian}{fdip-0007} on #{C^0(K) = C^0(E_0) \oplus C^0(O)},
-with orthogonal projections #{\Pi_{E_0}, \Pi_O}, diagonal degree
-operator #{D_O := \Pi_O D \Pi_O}, interior adjacency
-#{A_O := \Pi_O A \Pi_O}, and interior restriction
-#{\Delta_O := \Pi_O \Delta_0 \Pi_O = D_O - A_O} (specialized to degree
-#{p = 0}, where #{-A} has nonpositive off-diagonal couplings).}
+with orthogonal projections #{\Pi_{E_0}, \Pi_O}. Let #{D_O, A_O, \Delta_O}
+denote the compressions of #{D, A, \Delta_0} to #{C^0(O)}, so
+#{\Delta_O = D_O - A_O} (specialized to degree #{p = 0}, where #{-A}
+has nonpositive off-diagonal couplings).}
 
 \ol{
 \li{\strong{Finite first-step fixed point (any commutative ring).}
@@ -22,7 +21,7 @@ are invertible on #{C^0(O)}, the interior Green operator
 #{G_O := \Delta_O^{-1}} is the unique solution of
 ##{G_O = D_O^{-1} + G_O A_O D_O^{-1},}
 requiring no infinite series or real completion
-(\citet{Definition 3.10--Example 3.13}{perrone2026category}).}
+(\citet{Definition 3.10–Example 3.13}{perrone2026category}).}
 
 \li{\strong{Component-wise nonnegative walk-sum expansion (over #{\RR}).}
 Over #{\RR} with positive edge weights #{w_e > 0}, set
@@ -32,16 +31,19 @@ restriction #{\Delta_{O_\alpha}} is strictly or irreducibly diagonally
 dominant, so #{\rho(P_O) = \max_\alpha \rho(P_{O_\alpha}) < 1} and the
 Neumann series
 ##{G_O = \sum_{m = 0}^\infty P_O^m D_O^{-1}}
-converges absolutely with nonnegative kernels. Expanding the Schur
-complement #{\Delta_{0, \mathrm{eff}} = \Pi_{E_0}\Delta_0\Pi_{E_0} - (\Pi_{E_0}\Delta_0\Pi_O) G_O (\Pi_O\Delta_0\Pi_{E_0})}
+converges absolutely with nonnegative kernels. Extending #{G_O} by
+zero on #{C^0(E_0)}, the Schur complement
+#{\Delta_{0, \mathrm{eff}} = \Pi_{E_0}\Delta_0\Pi_{E_0} - (\Pi_{E_0}\Delta_0\Pi_O) G_O (\Pi_O\Delta_0\Pi_{E_0})}
 expresses each effective conductance between distinct #{x, y \in E_0}
-as the strictly positive walk sum
+as the nonnegative walk sum
 ##{w_{\mathrm{eff}}(x, y) = w(x, y) + \sum_{\gamma : x \to y\text{ via } O}
 w(x, v_1)\Bigl(\prod_{j = 1}^{m - 1} \frac{w(v_j, v_{j + 1})}{d_{v_j}}\Bigr)\frac{w(v_m, y)}{d_{v_m}},}
 summed over finite interior walks #{(x, v_1, \dots, v_m, y)} with
 weighted degrees #{d_v := \sum_z w(v, z)} (\citek{dorfler2011kron}),
-reducing to Kirchhoff series resistance (\ref{fdip-01OD}) when every
-#{O_\alpha} is a degree-2 midpoint.}
+strictly positive iff #{x, y} are adjacent in #{K} or both adjacent to
+a common component #{O_\alpha}, and reducing to Kirchhoff series
+resistance (\ref{fdip-01OD}) when every #{O_\alpha} is a degree-2
+midpoint.}
 }
 
 \proof{
@@ -51,9 +53,11 @@ reducing to Kirchhoff series resistance (\ref{fdip-01OD}) when every
 conversely any solution obeys #{G_O \Delta_O = \bbI_O}.}
 
 \p{For Item 2, connectivity of #{K} guarantees that each component
-#{O_\alpha} sends at least one edge to #{E_0}, so every irreducible
-block #{P_{O_\alpha}} has row sums #{\le 1} with strict inequality at
-some vertex, forcing #{\rho(P_{O_\alpha}) < 1} by Perron–Frobenius.
+#{O_\alpha} sends at least one edge to #{E_0}. If #{|O_\alpha| = 1},
+then #{P_{O_\alpha} = 0} has #{\rho = 0 < 1} trivially; for
+#{|O_\alpha| \ge 2}, the irreducible nonnegative operator
+#{P_{O_\alpha}} has row sums #{\le 1} with strict inequality at some
+vertex, forcing #{\rho(P_{O_\alpha}) < 1} by Perron–Frobenius.
 Substituting #{G_O = \sum_{m = 0}^\infty P_O^m D_O^{-1}} into the
 Schur complement gives the displayed walk sum.}
 }
