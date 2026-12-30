@@ -1,0 +1,58 @@
+\import{fsip-macros}
+\meta{agent-authored}{true}
+\taxon{Example}
+\title{Orthogonal 4-state partitions and faithful non-transferability}
+\tag{fsip}
+\tag{math}
+\tag{dynamical-systems}
+\date{2026-12-30}
+
+\p{Fix a 4-state physical environment #{\Omega := \{s_1, s_2, s_3, s_4\}}
+shared by two single-bit [channel classifiers](fsip-00E1)
+#{\mathcal{A}_1} and #{\mathcal{A}_2} with identical bit-width #{N_B = 1}:}
+
+\ol{
+\li{\strong{Orthogonal binary partitions:} Let #{\mathcal{A}_1} classify
+#{\Omega} into horizontal rows #{\operatorname{Typ}(\mathcal{A}_1) = \{\alpha_1, \alpha_2\}}
+with extents #{\operatorname{ext}_{\mathcal{A}_1}(\alpha_1) = \{s_1, s_2\}}
+and #{\operatorname{ext}_{\mathcal{A}_1}(\alpha_2) = \{s_3, s_4\}}, and let
+#{\mathcal{A}_2} classify #{\Omega} into vertical columns
+#{\operatorname{Typ}(\mathcal{A}_2) = \{\beta_1, \beta_2\}} with extents
+#{\operatorname{ext}_{\mathcal{A}_2}(\beta_1) = \{s_1, s_3\}} and
+#{\operatorname{ext}_{\mathcal{A}_2}(\beta_2) = \{s_2, s_4\}}.}
+\li{\strong{Abstract isomorphism versus environment-faithful failure:} Allowing
+arbitrary token permutations yields an abstract [infomorphism](fsip-00E1)
+isomorphism #{(f^\wedge, f^\vee) : \mathcal{A}_1 \xrightarrow{\sim} \mathcal{A}_2}
+with #{f^\wedge(\alpha_i) = \beta_i} and token transposition
+#{f^\vee = (s_2\; s_3)}. Fixing the physical states (#{f^\vee = \mathrm{id}_\Omega}),
+however, requires every type #{\alpha_i} to satisfy
+#{\operatorname{ext}_{\overline{\mathcal{A}}_2}(f^\wedge(\alpha_i)) = \operatorname{ext}_{\mathcal{A}_1}(\alpha_i)}.
+Because the [Boolean local-logic closure](fsip-00E1) of #{\mathcal{A}_2} has
+only the 4 extents
+##{
+\sigma(\mathcal{A}_2)
+= \bigl\{\emptyset,\; \{s_1, s_3\},\; \{s_2, s_4\},\; \Omega\bigr\},
+}
+neither #{\{s_1, s_2\}} nor #{\{s_3, s_4\}} belongs to #{\sigma(\mathcal{A}_2)}.
+Consequently, zero [environment-faithful infomorphisms](fsip-00E1) exist from
+#{\mathcal{A}_1} to #{\overline{\mathcal{A}}_2}: a feedback policy assigning
+control #{u_1} on #{\{s_1, s_2\}} and #{u_2 \neq u_1} on #{\{s_3, s_4\}} cannot
+be executed by observer #{\mathcal{A}_2} despite identical channel bit-width.}
+}
+
+\texfig{\begin{tikzpicture}[scale=0.92, >=Stealth, font=\footnotesize]
+  \node[above] at (2.10,3.25) {\textbf{Orthogonal partitions on $\Omega$}};
+  \draw[thick, rounded corners=3pt, fill=black!7] (0.35,1.75) rectangle (3.85,2.95);
+  \draw[thick, rounded corners=3pt, fill=black!7] (0.35,0.25) rectangle (3.85,1.45);
+  \draw[thick, dashed, rounded corners=3pt] (0.55,0.10) rectangle (1.95,3.10);
+  \draw[thick, dashed, rounded corners=3pt] (2.25,0.10) rectangle (3.65,3.10);
+  \node[font=\footnotesize] at (1.25,2.35) {$s_1$};
+  \node[font=\footnotesize] at (2.95,2.35) {$s_2$};
+  \node[font=\footnotesize] at (1.25,0.85) {$s_3$};
+  \node[font=\footnotesize] at (2.95,0.85) {$s_4$};
+  \node[left, font=\scriptsize] at (0.30,2.35) {$\alpha_1$};
+  \node[left, font=\scriptsize] at (0.30,0.85) {$\alpha_2$};
+  \node[below, font=\scriptsize] at (1.25,0.02) {$\beta_1$};
+  \node[below, font=\scriptsize] at (2.95,0.02) {$\beta_2$};
+  \node[below, font=\scriptsize] at (2.10,-0.48) {$\mathcal{A}_1$ (rows) vs.\ $\mathcal{A}_2$ (cols): no $f^\vee = \mathrm{id}_\Omega$};
+\end{tikzpicture}}

@@ -1,0 +1,70 @@
+\import{fsip-macros}
+\meta{agent-authored}{true}
+\taxon{Example}
+\title{Scalar unstable mode and exact volume-packing bit-rate threshold}
+\tag{fsip}
+\tag{math}
+\tag{dynamical-systems}
+\date{2026-12-30}
+
+\p{Evaluate a noiseless scalar [rate-limited linear feedback channel](fsip-00E5)
+#{\dot{\phi} = \alpha\phi - u} (#{\alpha > 0}) sampled at step #{\Delta t > 0}
+under zero-order hold into #{X_{k + 1} = a X_k - U_k} with gain
+#{a := e^{\alpha\Delta t} > 1} and rescaled control
+#{U_k := \frac{a - 1}{\alpha} u_k}, initial state #{X_0} distributed uniformly
+on an interval of length #{L_0 > 0}, and causal #{M}-bin quantizer satisfying
+#{M \le 2^{N_1\Delta t}}
+\citet{sec. III, Thm. 3, eqs. (77)–(79)}{kostina2018exact}:}
+
+\ol{
+\li{\strong{Exact preimage-covering lower bound:} After #{k} steps, the
+history #{(q_0, \dots, q_{k - 1})} takes at most #{M^k} distinct values,
+producing at most #{M^k} affine shifts #{c_m \in \mathbb{R}} such that
+#{X_k = a^k X_0 - c_m} on the #{m}-th partition cell #{I_m}. For any compact
+target interval #{K \subset \mathbb{R}} of length #{|K|}, each preimage
+#{\{x : a^k x - c_m \in K\}} has Lebesgue length #{a^{-k}|K|}, yielding the
+exact volume-packing bound
+##{
+\mathbb{P}(X_k \in K)
+\le \sum_{m = 1}^{M^k} \frac{a^{-k}|K|}{L_0}
+\le \frac{|K|}{L_0}\exp\bigl(-(\alpha - N_1\ln 2)\,k\Delta t\bigr).
+}
+In particular, maintaining #{X_k \in K} with probability #{1} (so
+#{\mathbb{P}(X_k \in K) = 1}) forces the minimum enclosing interval length
+#{L(t) := |K|} at #{t = k\Delta t} to obey
+##{
+\frac{L(t)}{L_0} \ge \exp\bigl((\alpha - N_1\ln 2)\,t\bigr).
+}}
+\li{\strong{Exact critical bit-rate threshold:} Whenever
+#{N_1 < \alpha / \ln 2}, the right-hand side diverges exponentially as
+#{t \to \infty}, so #{\mathbb{P}(X_k \in K) \to 0} for every compact interval
+#{K}: no causal controller can prevent unbounded escape. At unit growth rate
+#{\alpha = 1} and unit step #{\Delta t = 1}, the critical rate is
+#{N_1^* = 1 / \ln 2 \approx 1.4427} bits per unit time: a binary quantizer
+(#{N_1 = 1}, #{M = 2}) expands uncertainty by at least #{e / 2 \approx 1.3591}
+per step, whereas a 4-bin quantizer (#{N_1 = 2}, #{M = 4}) permits contraction
+by #{e / 4 \approx 0.6796} per step (matching
+\citet{sec. I, Thms. 1–2}{kostina2018exact}).}
+}
+
+\texfig{\begin{tikzpicture}[scale=0.92, >=Stealth, font=\footnotesize]
+  \node[above] at (2.05,3.75) {\textbf{Data-rate threshold ($\alpha = 1$)}};
+  \draw[->, thick] (0,0.20) -- (4.20,0.20) node[right] {$t$};
+  \draw[->, thick] (0,0.20) -- (0,3.25) node[above] {$L(t) / L_0$};
+  \draw (0,1.10) -- (-0.08,1.10) node[left] {$1$};
+  \draw (0,2.00) -- (-0.08,2.00) node[left] {$2$};
+  \draw (0,2.90) -- (-0.08,2.90) node[left] {$3$};
+  \draw (1.00,0.20) -- (1.00,0.12) node[below] {$1$};
+  \draw (2.00,0.20) -- (2.00,0.12) node[below] {$2$};
+  \draw (3.00,0.20) -- (3.00,0.12) node[below] {$3$};
+  \draw[dotted, black!60] (0,1.10) -- (3.75,1.10);
+  \draw[very thick] plot[smooth] coordinates {
+    (0.00,1.10) (0.50,1.25) (1.00,1.42) (1.50,1.63) (2.00,1.86) (2.50,2.14) (3.00,2.46) (3.50,2.83)
+  };
+  \draw[thick, dashed] plot[smooth] coordinates {
+    (0.00,1.10) (0.50,0.94) (1.00,0.81) (1.50,0.70) (2.00,0.62) (2.50,0.54) (3.00,0.48) (3.50,0.43)
+  };
+  \node[anchor=east, font=\scriptsize] at (2.80,2.55) {$N_1 = 1 < \alpha / \ln 2$};
+  \node[above right, font=\scriptsize] at (1.95,1.14) {$N_1 = \alpha / \ln 2$};
+  \node[above right, font=\scriptsize] at (1.85,0.64) {$N_1 = 2 > \alpha / \ln 2$};
+\end{tikzpicture}}

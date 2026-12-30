@@ -1,0 +1,72 @@
+\import{fsip-macros}
+\meta{agent-authored}{true}
+\taxon{Proposition}
+\title{Environment-faithful policy transfer and Boolean refinement}
+\tag{fsip}
+\tag{math}
+\tag{dynamical-systems}
+\date{2026-12-30}
+
+\p{Let #{\mathcal{A}_1} and #{\mathcal{A}_2} be finite
+\vocabk{channel classifiers}{fsip-00E1} over a shared finite physical state
+space #{\Omega = \operatorname{Tok}(\mathcal{A}_1) = \operatorname{Tok}(\mathcal{A}_2)},
+with \vocabk{Boolean local-logic closures}{fsip-00E1}
+#{\overline{\mathcal{A}}_1, \overline{\mathcal{A}}_2}. Let
+#{S \subseteq \operatorname{Typ}(\mathcal{A}_1)} be an active type subset
+(writing #{\mathcal{A}_1|_S} for the restriction to types #{S}), and let #{U}
+be a control alphabet with #{|U| \ge 2}. Then the following three conditions
+for transferring policies via an
+\vocabk{environment-faithful infomorphism}{fsip-00E1} are equivalent:}
+
+\ol{
+\li{Every #{\sigma(\mathcal{A}_1|_S)}-measurable policy #{\pi : \Omega \to U}
+is #{\sigma(\mathcal{A}_2)}-measurable.}
+\li{The generated Boolean algebras satisfy
+#{\sigma(\mathcal{A}_1|_S) \subseteq \sigma(\mathcal{A}_2)}.}
+\li{There exists an environment-faithful infomorphism
+#{(f^\wedge, \mathrm{id}_\Omega) : \mathcal{A}_1|_S \to \overline{\mathcal{A}}_2}.}
+}
+
+\proof{
+\p{We prove #{(1) \implies (2) \implies (3) \implies (1)}. Assume (1), pick two
+distinct controls #{u_1 \neq u_2} in #{U}, and let
+#{E \in \sigma(\mathcal{A}_1|_S)}. The indicator policy #{\pi_E : \Omega \to U}
+sending #{\omega \in E} to #{u_1} and #{\omega \notin E} to #{u_2} is
+#{\sigma(\mathcal{A}_1|_S)}-measurable, hence #{\sigma(\mathcal{A}_2)}-measurable
+by (1), so #{E = \pi_E^{-1}(\{u_1\}) \in \sigma(\mathcal{A}_2)}. Thus (2) holds.}
+
+\p{Assume (2). For each #{\alpha \in S}, its extent
+#{\operatorname{ext}_{\mathcal{A}_1}(\alpha)} belongs to
+#{\sigma(\mathcal{A}_1|_S) \subseteq \sigma(\mathcal{A}_2) = \operatorname{Typ}(\overline{\mathcal{A}}_2)}.
+Defining #{f^\wedge(\alpha) := \operatorname{ext}_{\mathcal{A}_1}(\alpha)}
+gives, for every #{\omega \in \Omega} and #{\alpha \in S},
+##{
+\mathrm{id}_\Omega(\omega) \models_{\mathcal{A}_1|_S} \alpha
+\;\Longleftrightarrow\;
+\omega \in \operatorname{ext}_{\mathcal{A}_1}(\alpha)
+\;\Longleftrightarrow\;
+\omega \models_{\overline{\mathcal{A}}_2} f^\wedge(\alpha),
+}
+so #{(f^\wedge, \mathrm{id}_\Omega) : \mathcal{A}_1|_S \to \overline{\mathcal{A}}_2}
+is an environment-faithful infomorphism, establishing (3).}
+
+\p{Finally, assume (3). For every #{\alpha \in S}, the infomorphism equivalence
+at #{f^\vee = \mathrm{id}_\Omega} forces
+##{
+\operatorname{ext}_{\mathcal{A}_1}(\alpha)
+= \operatorname{ext}_{\overline{\mathcal{A}}_2}\bigl(f^\wedge(\alpha)\bigr)
+= f^\wedge(\alpha) \in \sigma(\mathcal{A}_2).
+}
+Because #{\sigma(\mathcal{A}_2)} is a Boolean algebra containing every
+generator of #{\sigma(\mathcal{A}_1|_S)}, we obtain
+#{\sigma(\mathcal{A}_1|_S) \subseteq \sigma(\mathcal{A}_2)}. Every
+#{\sigma(\mathcal{A}_1|_S)}-measurable policy #{\pi : \Omega \to U} therefore
+has preimages in #{\sigma(\mathcal{A}_2)}, proving (1).}
+}
+
+\p{\strong{Context on multi-classifier coherence.} For overlapping families of
+classifiers extended with probabilistic sequents, the analogous consistency
+criterion for a joint probability distribution is existence of a commuting
+cocone diagram \citet{sec. 2.6, Thm. 1}{fields2022free}. Here, fixing
+#{f^\vee = \mathrm{id}_\Omega} isolates the stricter deterministic policy
+transfer condition between two observers sharing a single state space.}
