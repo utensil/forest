@@ -1,0 +1,77 @@
+\import{fsip-macros}
+\meta{agent-authored}{true}
+\taxon{Example}
+\title{Scaling stiff contraction and anisotropy dilution}
+\tag{fsip}
+\tag{math}
+\tag{string-theory}
+\tag{geometric-algebra}
+\date{2026-12-27}
+
+\p{As an author generalization of \citet{sec. 2, eqs. (16)–(21)}{lehners2008ekpyrotic}
+to arbitrary dimension #{D \ge 4} (#{8\pi G_N = 1}), substitute the power-law
+scaling ansatz #{a(t) = (-t)^p} (#{t < 0}, #{H = p / t < 0}) and
+#{\phi(t) = \frac{2}{c}\ln(-B t)} (#{\dot{\phi} = \frac{2}{c t}}) into the
+[stiff contracting phase](fsip-00BK) equations. The second equation
+#{(D - 2)\dot{H} = -\dot{\phi}^2} fixes the contraction exponent and
+equation-of-state ratio #{w = P / \rho} uniquely:}
+
+##{
+p = \frac{4}{(D - 2) c^2},
+\qquad
+w = \frac{2}{(D - 1) p} - 1 = \frac{(D - 2) c^2}{2(D - 1)} - 1.
+}
+
+\p{Inserting #{H = p / t} and #{\dot{\phi} = 2 / (c t)} into the Friedmann
+constraint fixes the potential amplitude ratio
+##{
+\frac{V_0}{B^2}
+= \frac{2}{c^2}\left(1 - \frac{4(D - 1)}{(D - 2) c^2}\right),
+}
+which is strictly positive if and only if #{c > \sqrt{4(D - 1) / (D - 2)}}
+(for #{D = 4}, #{p = 2 / c^2}, #{w = c^2 / 3 - 1}, and #{c > \sqrt{6}}; at
+#{c = \sqrt{6}}, #{V_0 = 0} and #{w = 1}, while #{\sqrt{2} < c < \sqrt{6}}
+forces #{V_0 < 0}, flipping to a positive quintessence potential). The scalar
+Klein–Gordon equation is then satisfied identically.}
+
+\p{Because scalar energy density scales as #{\rho_\phi \propto a^{-2 / p}}
+while homogeneous shear scales as #{\sigma^2 \propto a^{-2(D - 1)}}, the
+fractional shear density decays as a power law in #{a} and exponentially in
+Hubble e-folds #{N := \ln(a |H|)}:
+##{
+\Omega_\sigma \propto \frac{\sigma^2}{\rho_\phi}
+\propto a^{2 / p - 2(D - 1)}
+= \exp\left(-\frac{2 - 2(D - 1) p}{1 - p}\,\Delta N\right).
+}
+At the 4-dimensional benchmark #{D = 4}, #{c = 5 > \sqrt{6}}, we obtain
+#{p = 2 / 25 = 0.08} and #{w = 22 / 3 \approx 7.33}, so
+#{\rho_\phi \propto a^{-25}} outgrows shear #{\sigma^2 \propto a^{-6}} by 19
+orders of magnitude per decade of contraction.}
+
+\texfig{\begin{tikzpicture}[scale=0.84, >=Stealth, font=\footnotesize]
+  % Exact log10-log10 plot over x = log10(a) in [-1, 0] (u = 5.4*(x+1))
+  % y = log10(rho/rho0) in [0, 25] (v = 0.16*y)
+  \draw[->, thick] (0,0) -- (6.1,0) node[right] {$\log_{10} a$};
+  \draw[->, thick] (0,0) -- (0,4.55) node[left] {$\log_{10}(\rho / \rho_0)$};
+  \draw (0,0) -- (0,-0.09) node[below] {$-1.0$};
+  \draw (2.7,0) -- (2.7,-0.09) node[below] {$-0.5$};
+  \draw (5.4,0) -- (5.4,-0.09) node[below] {$0.0$};
+  \draw (0,0.8) -- (-0.09,0.8) node[left] {$5$};
+  \draw (0,1.6) -- (-0.09,1.6) node[left] {$10$};
+  \draw (0,2.4) -- (-0.09,2.4) node[left] {$15$};
+  \draw (0,3.2) -- (-0.09,3.2) node[left] {$20$};
+  \draw (0,4.0) -- (-0.09,4.0) node[left] {$25$};
+  \draw[very thick] (0,4.0) -- (5.4,0);
+  \draw[thick, dashed] (0,0.96) -- (5.4,0);
+  \draw[thick, dotted] (0,0.64) -- (5.4,0);
+  \draw[<->, thick] (0.55,0.92) -- (0.55,3.52);
+  \node[align=left, right] at (0.64,1.98) {$10^{19}$ ratio\\at $a = 0.1$};
+  \draw[thin, fill=white] (3.15,2.55) rectangle (6.65,4.25);
+  \draw[very thick] (3.32,3.88) -- (3.85,3.88);
+  \node[right] at (3.92,3.88) {$\rho_\phi \propto a^{-25}$ ($c=5$)};
+  \draw[thick, dashed] (3.32,3.38) -- (3.85,3.38);
+  \node[right] at (3.92,3.38) {shear $\sigma^2 \propto a^{-6}$};
+  \draw[thick, dotted] (3.32,2.88) -- (3.85,2.88);
+  \node[right] at (3.92,2.88) {radiation $\rho_r \propto a^{-4}$};
+  \node[above] at (3.2,4.72) {\textbf{Exact stiff contraction dominance ($D=4, c=5, p=0.08$)}};
+\end{tikzpicture}}
