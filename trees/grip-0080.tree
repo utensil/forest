@@ -3,7 +3,7 @@
 \tag{math}
 \tag{grip}
 \taxon{Proposition}
-\title{Projected wire closing on a complementary summand}
+\title{Constrained restriction and projected wire closing on a complementary summand}
 \date{2026-12-03}
 
 \p{\strong{Setting:} Algebraic (finite free modules #{X, Y} over a commutative
@@ -16,23 +16,31 @@ Euclidean measure on #{W}) for (3).}
 with blocks #{(A, B, B^*, C)} on #{X \oplus Y}. Suppose #{Y = K \oplus W} is a
 direct-sum splitting into finite free summands such that the restricted block
 #{C_{WW} = \iota_W^* C \iota_W : W \to W^*} is invertible. Let
-#{B_W = B \iota_W : W \to X^*} and #{B_W^* = \iota_W^* B^* : X \to W^*}. Then
-\vocabk{projected wire closing}{grip-0096} of #{Y} onto #{W} (rule #{\mathrm{C2}_{\mathrm{proj}}}) satisfies:}
+#{B_W = B \iota_W : W \to X^*} and #{B_W^* = \iota_W^* B^* : X \to W^*}. Then:}
 
 \ol{
-  \li{\strong{Ring-general constrained closing.} Restricting the internal
-  coordinate to #{W} (setting the #{K}-component to #{0}) and closing #{W}
-  produces the symmetric \vocabk{constrained Schur complement}{grip-0096}
+  \li{\strong{Ring-general constrained restriction (rule C2-res).}
+  Applying \vocabk{constrained restriction}{grip-0096} to #{Y = K \oplus W}
+  (setting the #{K}-component to #{0} and closing #{W}) produces the symmetric
+  \vocabk{constrained Schur complement}{grip-0096}
   ##{
     S = A - B_W C_{WW}^{-1} B_W^* : X \to X^*
   }
-  with running scalar #{(\operatorname{rank}_k W, \det C_{WW}) \in \mathbb{N} \times k^{\times}}.}
+  with running scalar #{(\operatorname{rank}_k W, \det C_{WW}) \in \mathbb{N} \times k^{\times}}.
+  When #{C|_K = 0} and #{B|_K \neq 0}, setting #{y_K = 0} is a gauge-fixing
+  constraint rather than an elimination over #{K}: the real Gaussian integral
+  over #{K} diverges, while stationary or oscillatory elimination over #{K}
+  imposes the linear constraint #{B_K^* x = 0}.}
 
-  \li{\strong{Complement independence.} Suppose in addition that
-  #{Q|_{K \times (X \oplus Y)} = 0} (so #{B|_K = 0} and #{C|_K = 0}). Then both
-  the reduced form #{S} and the running scalar #{(\operatorname{rank}_k W, \det C_{WW})}
-  are independent of the choice of complement #{W} to #{K} in #{Y} (relative to
-  volume elements induced by a fixed volume element on #{Y / K}).}
+  \li{\strong{Complement independence: canonical projected wire closing (rule C2-proj).}
+  Suppose in addition that #{Q|_{K \times (X \oplus Y)} = 0} (so #{B|_K = 0}
+  and #{C|_K = 0}). Then both the reduced form #{S} and the running scalar
+  #{(\operatorname{rank}_k W, \det C_{WW})} are independent of the choice of
+  complement #{W} to #{K} in #{Y} (relative to volume elements induced by a
+  fixed volume element on #{Y / K}), defining canonical
+  \vocabk{projected wire closing}{grip-0096}. Over #{\mathbb{R}} with
+  #{W \neq 0} and nondegenerate #{C_{WW}}, this zero-mode condition is also
+  necessary for complement independence of #{S} and #{\det C_{WW}}.}
 
   \li{\strong{Real-analytic specialization.} Over #{\mathbb{R}}, let
   #{K = \ker C} and #{W = (\ker C)^{\perp}} with #{C_{WW} > 0} and
@@ -50,9 +58,11 @@ direct-sum splitting into finite free summands such that the restricted block
     \int_W w_Q(x, y_W)\, dy_W
     = (2\pi)^{r/2} (\grip/pdet C)^{-1/2}\, w_S(x),
   }
-  \p{where #{S = A - B C^+ B^{\dagger}} (and if #{B|_K = 0}, the integrand is
-  invariant along #{K} while the integral over #{K} itself is omitted because
-  a degenerate Gaussian on a nonzero subspace #{K} has infinite mass).}
+  \p{where #{S = A - B C^+ B^{\dagger}}. Without #{B|_K = 0}, this specializes
+  constrained restriction on the canonical orthogonal complement
+  #{W = (\ker C)^{\perp}}; when #{B|_K = 0}, the integrand is invariant along
+  #{K} and the formula realizes canonical projected wire closing (omitting the
+  infinite-mass integral along the gauge subspace #{K}).}
 }
 
 \proof{
@@ -100,6 +110,41 @@ direct-sum splitting into finite free summands such that the restricted block
   ##{
     \det C_{W'W'} = (\det \phi^*)(\det C_{WW})(\det \phi) = \det C_{WW}.
   }
+
+  \p{Conversely, over #{\mathbb{R}} with #{W \neq 0} and nondegenerate symmetric
+  #{C_{WW}}, perturb #{W} to #{W_{tL} = \{w + t L w : w \in W\}} for any linear
+  #{L : W \to K} and small #{t \in \mathbb{R}}:}
+
+  ##{
+    C_{W_{tL} W_{tL}}
+    = C_{WW} + t\bigl(L^* C_{KW} + C_{WK} L\bigr) + t^2 L^* C_{KK} L.
+  }
+
+  \p{If #{C_{KW} \neq 0}, the first derivative of #{\det C_{W_{tL} W_{tL}}} at
+  #{t = 0} is #{2 \det(C_{WW})\,\grip/tr(C_{WW}^{-1} L^* C_{KW})}, which is
+  nonzero for suitable #{L}. If #{C_{KW} = 0} and #{C_{KK} \neq 0}, pick
+  #{k \in K} with #{\langle k, C_{KK} k \rangle \neq 0}, #{\alpha \in W^*} with
+  #{\langle \alpha, C_{WW}^{-1} \alpha \rangle \neq 0}, and rank-1 map
+  #{L(w) = \alpha(w) k}; then the second derivative at #{t = 0} equals}
+
+  ##{
+    2 \det(C_{WW})\,\langle k, C_{KK} k \rangle
+    \langle \alpha, C_{WW}^{-1} \alpha \rangle \neq 0,
+  }
+
+  \p{contradicting constancy of #{\det C_{W'W'}}. Hence #{C|_K = 0}, so
+  #{C_{W_{tL} W_{tL}} = C_{WW}} and the #{t^2}-coefficient of #{S(W_{tL})} is
+  #{-B_K L C_{WW}^{-1} L^* B_K^*}. If #{B_K \neq 0}, choosing #{x \in X} and
+  #{k \in K} with #{\langle x, B_K k \rangle \neq 0} and the same rank-1 #{L}
+  gives}
+
+  ##{
+    \langle x, B_K L C_{WW}^{-1} L^* B_K^* x \rangle
+    = \langle x, B_K k \rangle^2 \langle \alpha, C_{WW}^{-1} \alpha \rangle
+    \neq 0,
+  }
+
+  \p{contradicting constancy of #{S}. Thus #{Q|_{K \times (X \oplus Y)} = 0}.}
 
   \p{For (3), in the Euclidean inner product on #{X \oplus Y}, the orthogonal
   inclusion #{\iota_W : W \hookrightarrow Y} has adjoint

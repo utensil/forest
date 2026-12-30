@@ -5,12 +5,12 @@
 \title{Core graphical objects for Grip}
 \date{2026-12-01}
 
-% Macro-only drawing tree grip-0002 (grip-version: 22).
+% Macro-only drawing tree grip-0002 (grip-version: 23).
 % Every draw method emits only named keyed pics or macros from tex/grip.tex.
 % \patch is used for variants and rewrite targets; hooks replace super.
-% v22 (Plan Unfold U1): added cbox roles action and map, \grip/group,
-% capped-wire value labels (\grip/closed/lbl), wide frames (\grip/frame/wide),
-% and 3-/4-step chain constructors; all defaults leave v21 output unchanged.
+% v23 (Plan Rebalance R2): added zero-restriction cap (\grip/reszero),
+% closeproj botlabel support (\grip/closedproj/lbl), and \grip/diamond;
+% all defaults leave v22 output unchanged.
 
 \def\grip/item/new{
   \object[self]{
@@ -31,10 +31,11 @@
     [botlabel]{}
     [close]{}
     [closeproj]{}
+    [reszero]{}
     [start]{}
     [end]{}
     [skip]{}
-    [more]{, parity=\self#parity, botparity=\self#botparity, splitrow=\self#splitrow, botlabel={\self#botlabel}, close=\self#close, closeproj=\self#closeproj, start=\self#start, end=\self#end, skip={\self#skip}}
+    [more]{, parity=\self#parity, botparity=\self#botparity, splitrow=\self#splitrow, botlabel={\self#botlabel}, close=\self#close, closeproj=\self#closeproj, reszero=\self#reszero, start=\self#start, end=\self#end, skip={\self#skip}}
   }
 }
 
@@ -304,6 +305,8 @@
 \def\grip/closed[wire][row]{\patch{\wire}{[close]{\row}}}
 \def\grip/closed/lbl[wire][row][botlabel]{\patch{\wire}{[close]{\row}[botlabel]{\botlabel}}}
 \def\grip/closedproj[wire][row]{\patch{\wire}{[closeproj]{\row}}}
+\def\grip/closedproj/lbl[wire][row][botlabel]{\patch{\wire}{[closeproj]{\row}[botlabel]{\botlabel}}}
+\def\grip/reszero[wire][row]{\patch{\wire}{[reszero]{\row}}}
 \def\grip/box[id][from][to][row][label]{
   \patch{\grip/box/new}{[id]{\id}[from]{\from}[to]{\to}[row]{\row}[label]{\label}}
 }
@@ -560,3 +563,4 @@
 \def\grip/iface/ct{\grip/fig{\gripifacect}}
 \def\grip/index/families{\grip/fig{\gripindexfamilies % v2
 }}
+\def\grip/diamond{\grip/fig{\gripdiamond}}

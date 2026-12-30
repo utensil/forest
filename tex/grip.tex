@@ -4,7 +4,7 @@
 %   \begin{gripframe}{rows=<n>, halo={<id>,...}, dx=<num>} ... \end{gripframe}
 %   \pic{grip wire={id=<id>, parity=even|odd, botparity=even|odd, splitrow=<n>,
 %                   label=<math>, botlabel=<math>, close=<row>, closeproj=<row>,
-%                   start=<row>, end=<row>, skip={<r1>,...}}};
+%                   reszero=<row>, start=<row>, end=<row>, skip={<r1>,...}}};
 %   \pic{grip box={id=<id>, from=<wire id>, to=<wire id>, row=<n>, label=<math>}};
 %   \pic{grip cross={id=<id>, from=<wire id>, to=<wire id>, row=<n>,
 %                    parity=even|odd, rparity=even|odd}};
@@ -75,6 +75,7 @@
   grip box/.style={draw, fill=white, rounded corners=1pt, minimum height=5.8mm, inner sep=2pt},
   grip cap/.style={circle, fill=black, inner sep=0pt, minimum size=1.6mm},
   grip capproj/.style={circle, draw=black, line width=0.7pt, fill=white, inner sep=0pt, minimum size=2.4mm},
+  grip capres/.style={rectangle, draw=black, line width=0.7pt, fill=white, inner sep=0.6pt, minimum size=2.6mm, font=\tiny},
   grip fsmark/.style={circle, draw=black, line width=0.5pt, fill=white, inner sep=0.3pt, minimum size=2.8mm, font=\tiny},
   grip copy/.style={circle, draw, fill=black, inner sep=0pt, minimum size=2.4mm},
   grip add/.style={circle, draw, fill=white, inner sep=0pt, minimum size=2.4mm},
@@ -123,7 +124,7 @@
     id/.initial=, label/.initial=, botlabel/.initial=,
     parity/.initial=even, botparity/.initial=, splitrow/.initial=,
     rparity/.initial=even,
-    close/.initial=, closeproj/.initial=, discard/.initial=, start/.initial=, end/.initial=, skip/.initial=,
+    close/.initial=, closeproj/.initial=, reszero/.initial=, discard/.initial=, start/.initial=, end/.initial=, skip/.initial=,
     from/.initial=, to/.initial=, row/.initial=1,
     style/.initial=copy, dir/.initial=dot, role/.initial=intertwiner,
     fscup/.initial=none, param/.initial=,
@@ -181,7 +182,7 @@
   % Optional splitrow=<r> with botparity=even|odd switches parity at row <r> (for odd boxes).
   pics/grip wire/.style={code={%
     \pgfkeys{/grip/item/.cd, id=, label=, botlabel=, parity=even,
-             botparity=, splitrow=, close=, closeproj=, start=, end=, skip=, #1}%
+             botparity=, splitrow=, close=, closeproj=, reszero=, start=, end=, skip=, #1}%
     \global\advance\grip@ncols by 1
     \edef\grip@id{\grip@k{id}}%
     \pgfmathsetmacro\grip@x{\the\grip@ncols*\grip@g{dx}}%
@@ -189,6 +190,7 @@
     \edef\grip@end{\grip@k{end}}%
     \edef\grip@close{\grip@k{close}}%
     \edef\grip@cproj{\grip@k{closeproj}}%
+    \edef\grip@rzero{\grip@k{reszero}}%
     \edef\grip@skip{\grip@k{skip}}%
     \edef\grip@par{\grip@k{parity}}%
     \edef\grip@bpar{\grip@k{botparity}}%
@@ -200,10 +202,14 @@
     \fi
     \ifx\grip@close\@empty
       \ifx\grip@cproj\@empty
-        \ifx\grip@end\@empty
-          \pgfmathsetmacro\grip@yb{\grip@bottom}%
+        \ifx\grip@rzero\@empty
+          \ifx\grip@end\@empty
+            \pgfmathsetmacro\grip@yb{\grip@bottom}%
+          \else
+            \pgfmathsetmacro\grip@yb{-\grip@end*\grip@g{row}}%
+          \fi
         \else
-          \pgfmathsetmacro\grip@yb{-\grip@end*\grip@g{row}}%
+          \pgfmathsetmacro\grip@yb{-\grip@rzero*\grip@g{row}}%
         \fi
       \else
         \pgfmathsetmacro\grip@yb{-\grip@cproj*\grip@g{row}}%
@@ -238,17 +244,31 @@
     \fi
     \ifx\grip@close\@empty
       \ifx\grip@cproj\@empty
-        \ifx\grip@end\@empty
-          \edef\grip@bl{\grip@k{botlabel}}%
-          \ifx\grip@bl\@empty
-            \grip@label{\grip@id/bot}{north}{0,-\grip@g{gap}}{\grip@k{label}}%
-          \else
-            \grip@label{\grip@id/bot}{north}{0,-\grip@g{gap}}{\grip@k{botlabel}}%
+        \ifx\grip@rzero\@empty
+          \ifx\grip@end\@empty
+            \edef\grip@bl{\grip@k{botlabel}}%
+            \ifx\grip@bl\@empty
+              \grip@label{\grip@id/bot}{north}{0,-\grip@g{gap}}{\grip@k{label}}%
+            \else
+              \grip@label{\grip@id/bot}{north}{0,-\grip@g{gap}}{\grip@k{botlabel}}%
+            \fi
           \fi
+        \else
+          \node[grip capres] (\grip@id/cap) at (\grip@id/bot) {$0$};
+          \pgfkeysgetvalue{/grip/item/botlabel}{\grip@bl}%
+          \ifx\grip@bl\@empty\else
+            \grip@label{\grip@id/cap.south}{north}{0,-5.5pt}{\grip@k{botlabel}}%
+          \fi
+          \coordinate (\grip@id/seg) at (\grip@x,{-(\grip@rzero-0.55)*\grip@g{row}});
+          \expandafter\grip@mark@closed\expandafter{\grip@id}%
         \fi
       \else
         \node[grip capproj] (\grip@id/cap) at (\grip@id/bot) {};
         \fill[black] (\grip@id/cap.center) circle (0.55mm);
+        \pgfkeysgetvalue{/grip/item/botlabel}{\grip@bl}%
+        \ifx\grip@bl\@empty\else
+          \grip@label{\grip@id/cap.south}{north}{0,-5.5pt}{\grip@k{botlabel}}%
+        \fi
         \coordinate (\grip@id/seg) at (\grip@x,{-(\grip@cproj-0.55)*\grip@g{row}});
         \expandafter\grip@mark@closed\expandafter{\grip@id}%
       \fi
@@ -2569,5 +2589,26 @@
       \node[font=\scriptsize, anchor=south] at ( 0.34, 0.58) {$\widehat{E}$};
       \node[font=\scriptsize\bfseries, anchor=north] at (0,-0.74) {Channels};
     \end{scope}
+  \end{tikzpicture}}}
+
+% ---- Ch.6 IP8: Two-plaquette gauged diamond (grip-008A) ----
+\newcommand\gripdiamond{\gripfit{%
+  \begin{tikzpicture}[baseline=(mid.base),
+      midarr/.style={postaction={decorate,
+        decoration={markings, mark=at position 0.54 with {\arrow{Stealth[length=2.0mm,width=1.4mm]}}}}}
+    ]
+    \coordinate (mid) at (0,0);
+    \node[circle, draw, fill=white, inner sep=1.2pt, font=\scriptsize] (v1) at (-2.0, 0) {$1$};
+    \node[circle, draw, fill=white, inner sep=1.2pt, font=\scriptsize] (v2) at ( 0.0, 1.35) {$2$};
+    \node[circle, draw, fill=white, inner sep=1.2pt, font=\scriptsize] (v3) at ( 2.0, 0) {$3$};
+    \node[circle, draw, fill=white, inner sep=1.2pt, font=\scriptsize] (v4) at ( 0.0,-1.35) {$4$};
+    \draw[grip even, midarr] (v1) -- node[above left, font=\scriptsize, inner sep=2pt] {$u_{12}$} (v2);
+    \draw[grip even, midarr] (v2) -- node[above right, font=\scriptsize, inner sep=2pt] {$u_{23}$} (v3);
+    \draw[grip even, midarr] (v3) -- node[above, font=\scriptsize, inner sep=2.5pt] {$u_{31}$} (v1);
+    \draw[grip even, midarr] (v1) -- node[below left, font=\scriptsize, inner sep=2pt] {$u_{14}$} (v4);
+    \draw[grip even, midarr] (v4) -- node[below right, font=\scriptsize, inner sep=2pt] {$u_{43}$} (v3);
+    \node[font=\scriptsize, text=black!70] at (0, 0.56) {$\triangle_1$};
+    \node[font=\scriptsize, text=black!70] at (0,-0.56) {$\triangle_2$};
+    \node[font=\scriptsize, anchor=west, align=left] at (2.75, 0) {$u_{\triangle_1} = u_{12}u_{23}u_{31}$\\[2pt]$u_{\triangle_2} = u_{14}u_{43}u_{31}$\\[4pt]$J_{12} + J_{14} - J_{31} = 0$};
   \end{tikzpicture}}}
 \makeatother
