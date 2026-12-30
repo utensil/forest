@@ -1,0 +1,270 @@
+\import{fnip-macros}
+\meta{agent-authored}{true}
+\tag{fnip}
+\taxon{Example}
+\title{Turing wavenumber selection, threshold collapse, and persistent ring-attractor memory}
+\date{2026-12-29}
+
+\p{For the difference-of-Gaussians kernel of \ref{fnip-0233} with
+#{A_{e}=2.0}, #{\sigma_{e}=0.5}, #{A_{i}=1.2}, and #{\sigma_{i}=1.2},
+net inhibition yields #{\hat w(0) = -1.103 < 0}, the Fourier transform
+peaks at interior wavenumber #{k_{*} = 1.886} with
+#{\hat w(k_{*}) = 1.328}, and stationary spatial patterns emerge at
+critical gain #{\beta_{c} = 1 / \hat w(k_{*}) = 0.753} while the uniform
+mode #{k=0} stays damped for every #{\beta > 0}.}
+
+\p{Now turn to the neural ring #{\Omega = S^{1}} with
+cosine lateral-inhibition kernel #{w(x) = w_{0} + w_{1}\cos x}
+(#{w_{0} = -0.5}, #{w_{1} = 1.2}), time constant #{\tau = 1}, and
+threshold #{\theta = 0.45}. Its cumulative kernel is
+##{W(a) = w_{0}a + w_{1}\sin a,}
+which rises from #{0} to its peak #{W(a_{p}) = 0.5204 > \theta} at
+##{a_{p} = \arccos(-w_{0} / w_{1}) = \arccos(5 / 12) = 1.1410\;\text{rad},}
+before decreasing across #{(a_{p}, 2\pi - a_{p})}. Because
+#{\hat w(0) = -\pi < 0 < \theta < W(a_{p})}, \ref{fnip-0234}
+yields two bump widths: an unstable narrow threshold bump
+#{a_{-} = 0.7690} rad (#{w(a_{-}) = +0.3623}, #{\lambda_{1} = +2.146})
+and a stable wide persistent bump #{a_{+} = 1.4927} rad
+(#{w(a_{+}) = -0.4064}, #{\lambda_{1} = -0.735}, neutral shift
+#{\lambda_{0}=0}, essential spectrum #{\{-1\}}).}
+
+\p{We simulate the ring integro-differential equation on #{N_{x}=256}
+grid points by fast Fourier convolution with #{\Delta t = 0.02} and the
+steep sigmoid
+##{f(u) = \frac{1}{1 + e^{-120(u-\theta)}}:}}
+
+\ul{
+\li{a subthreshold pulse of width #{0.80\,a_{-}} collapses to rest
+(#{\max u = 2.2\times 10^{-5}} by #{t=12});}
+\li{a superthreshold pulse of width #{1.30\,a_{-}} expands and settles
+to width #{1.497} rad, matching exact #{a_{+}=1.493} rad to within
+#{0.005} rad;}
+\li{under weak asymmetric drive #{I(x) = 0.03\sin x} over #{0\le t\le 4},
+the linear-response equation #{\dot x_{c} = c_{0}\cos x_{c}} yields
+##{\begin{aligned}
+   c_{0} &= \frac{0.03\sin(a_{+} / 2)}{w(0) - w(a_{+})} = 0.01841, \\
+   x_{c}(4) &= 2\arctan(\tanh(2c_{0})) = 0.07358\;\text{rad},
+   \end{aligned}}
+matching the numerical field center #{0.07355} rad (0.04 percent error);}
+\li{a brief localized Gaussian cue centered at #{x = 1.1} rad during
+#{3\le t\le 9} pulls the stable bump to #{x_{c}(9) = 0.883} rad at cue
+offset, settling within one time constant to #{x_{c}(10) = 0.893} rad;
+thereafter it stays pinned at #{x_{c}(20) = 0.896} rad (drift #{0.003}
+rad over #{10} time units), holding the cued angle as persistent working
+memory.}
+}
+
+% generator: scripts/fnip/figures/field_ring.py --fig ring
+\texfig{\begin{tikzpicture}[line cap=round,line join=round,font=\footnotesize]
+  \useasboundingbox (-0.85,-0.55) rectangle (10.55,3.20);
+\begin{scope}
+  \draw[->] (0,0.70) -- (4.65,0.70) node[right] {$a$};
+  \draw[->] (0,0.00) -- (0,2.75) node[above] {$W(a)$};
+  \draw (1.504,0.70) -- (1.504,0.64) node[below] {$a_{-}$};
+  \draw (2.919,0.70) -- (2.919,0.64) node[below] {$a_{+}$};
+  \draw (0,1.954) -- (-0.05,1.954) node[left] {$\theta$};
+  \draw[black!55,densely dotted] (0,1.954) -- (4.40,1.954);
+  \draw[thick,black] plot coordinates {(0.000,0.700) (0.037,0.737) (0.073,0.773) (0.110,0.810) (0.147,0.846) (0.183,0.882) (0.220,0.919) (0.257,0.955) (0.293,0.991) (0.330,1.026) (0.367,1.062) (0.403,1.097) (0.440,1.132) (0.477,1.167) (0.513,1.202) (0.550,1.236) (0.587,1.270) (0.623,1.304) (0.660,1.337) (0.697,1.370) (0.733,1.402) (0.770,1.434) (0.807,1.466) (0.843,1.497) (0.880,1.527) (0.917,1.557) (0.953,1.587) (0.990,1.616) (1.027,1.644) (1.063,1.672) (1.100,1.699) (1.137,1.726) (1.173,1.752) (1.210,1.777) (1.247,1.802) (1.283,1.826) (1.320,1.849) (1.357,1.871) (1.393,1.893) (1.430,1.914) (1.467,1.934) (1.503,1.953) (1.540,1.972) (1.577,1.990) (1.613,2.006) (1.650,2.022) (1.687,2.037) (1.723,2.052) (1.760,2.065) (1.797,2.077) (1.833,2.089) (1.870,2.099) (1.907,2.109) (1.943,2.117) (1.980,2.125) (2.017,2.132) (2.053,2.137) (2.090,2.142) (2.127,2.145) (2.163,2.148) (2.200,2.149) (2.237,2.150) (2.273,2.149) (2.310,2.147) (2.347,2.144) (2.383,2.140) (2.420,2.135) (2.457,2.129) (2.493,2.122) (2.530,2.113) (2.567,2.104) (2.603,2.093) (2.640,2.081) (2.677,2.068) (2.713,2.054) (2.750,2.039) (2.787,2.023) (2.823,2.005) (2.860,1.986) (2.897,1.966) (2.933,1.945) (2.970,1.923) (3.007,1.899) (3.043,1.875) (3.080,1.849) (3.117,1.822) (3.153,1.794) (3.190,1.765) (3.227,1.734) (3.263,1.703) (3.300,1.670) (3.337,1.636) (3.373,1.601) (3.410,1.564) (3.447,1.527) (3.483,1.488) (3.520,1.448) (3.557,1.407) (3.593,1.365) (3.630,1.322) (3.667,1.278) (3.703,1.232) (3.740,1.186) (3.777,1.138) (3.813,1.089) (3.850,1.039) (3.887,0.988) (3.923,0.936) (3.960,0.883) (3.997,0.829) (4.033,0.774) (4.070,0.718) (4.107,0.661) (4.143,0.602) (4.180,0.543) (4.217,0.483) (4.253,0.422) (4.290,0.359) (4.327,0.296) (4.363,0.232) (4.400,0.167)};
+  \fill[white] (1.504,1.954) circle (2.0pt);
+  \draw[thick,black] (1.504,1.954) circle (2.0pt);
+  \fill[black] (2.919,1.954) circle (2.0pt);
+  \node[above] at (2.20,2.60) {Bump widths $W(a)=\theta$};
+\end{scope}
+\begin{scope}[xshift=5.55cm]
+  \fill[black!10] (0.660,0) rectangle (1.980,2.55);
+  \draw[->] (0,0) -- (4.65,0) node[right] {$t$};
+  \draw[->] (0,0) -- (0,2.75) node[above] {$x_{c},a$};
+  \draw (2.200,0) -- (2.200,-0.05) node[below] {$10$};
+  \draw (4.400,0) -- (4.400,-0.05) node[below] {$20$};
+  \draw (0,1.244) -- (-0.05,1.244) node[left] {$1.0$};
+  \draw (0,1.857) -- (-0.05,1.857) node[left] {$a_{+}$};
+  \draw[black!45,densely dotted] (0,1.857) -- (4.40,1.857);
+  \draw[thick,black] plot coordinates {(0.000,0.000) (0.044,0.000) (0.088,0.000) (0.132,0.000) (0.176,0.000) (0.220,0.000) (0.264,0.000) (0.308,0.000) (0.352,0.000) (0.396,0.000) (0.440,0.000) (0.484,0.000) (0.528,0.000) (0.572,0.000) (0.616,0.000) (0.660,0.000) (0.704,0.068) (0.748,0.144) (0.792,0.218) (0.836,0.286) (0.880,0.346) (0.924,0.403) (0.968,0.453) (1.012,0.502) (1.056,0.547) (1.100,0.592) (1.144,0.630) (1.188,0.668) (1.232,0.703) (1.276,0.737) (1.320,0.771) (1.364,0.802) (1.408,0.829) (1.452,0.855) (1.496,0.883) (1.540,0.910) (1.584,0.930) (1.628,0.955) (1.672,0.975) (1.716,0.995) (1.760,1.017) (1.804,1.032) (1.848,1.052) (1.892,1.067) (1.936,1.084) (1.980,1.099) (2.024,1.104) (2.068,1.104) (2.112,1.109) (2.156,1.109) (2.200,1.111) (2.244,1.112) (2.288,1.112) (2.332,1.113) (2.376,1.114) (2.420,1.114) (2.464,1.114) (2.508,1.114) (2.552,1.114) (2.596,1.115) (2.640,1.115) (2.684,1.115) (2.728,1.115) (2.772,1.115) (2.816,1.115) (2.860,1.115) (2.904,1.115) (2.948,1.115) (2.992,1.115) (3.036,1.115) (3.080,1.115) (3.124,1.115) (3.168,1.115) (3.212,1.115) (3.256,1.115) (3.300,1.115) (3.344,1.115) (3.388,1.115) (3.432,1.115) (3.476,1.115) (3.520,1.115) (3.564,1.115) (3.608,1.115) (3.652,1.115) (3.696,1.115) (3.740,1.115) (3.784,1.115) (3.828,1.115) (3.872,1.115) (3.916,1.115) (3.960,1.115) (4.004,1.115) (4.048,1.115) (4.092,1.115) (4.136,1.115) (4.180,1.115) (4.224,1.115) (4.268,1.115) (4.312,1.115) (4.356,1.115) (4.400,1.115)};
+  \draw[thick,densely dashed,black!65] plot coordinates {(0.000,1.862) (0.044,1.862) (0.088,1.862) (0.132,1.862) (0.176,1.862) (0.220,1.862) (0.264,1.862) (0.308,1.862) (0.352,1.862) (0.396,1.862) (0.440,1.862) (0.484,1.862) (0.528,1.862) (0.572,1.862) (0.616,1.862) (0.660,1.862) (0.704,1.984) (0.748,2.107) (0.792,2.198) (0.836,2.259) (0.880,2.290) (0.924,2.320) (0.968,2.320) (1.012,2.320) (1.056,2.320) (1.100,2.320) (1.144,2.320) (1.188,2.290) (1.232,2.290) (1.276,2.290) (1.320,2.259) (1.364,2.259) (1.408,2.229) (1.452,2.229) (1.496,2.229) (1.540,2.229) (1.584,2.198) (1.628,2.198) (1.672,2.229) (1.716,2.198) (1.760,2.198) (1.804,2.168) (1.848,2.198) (1.892,2.168) (1.936,2.198) (1.980,2.168) (2.024,2.137) (2.068,2.107) (2.112,2.076) (2.156,2.046) (2.200,2.015) (2.244,2.015) (2.288,1.984) (2.332,1.954) (2.376,1.954) (2.420,1.954) (2.464,1.954) (2.508,1.893) (2.552,1.893) (2.596,1.893) (2.640,1.893) (2.684,1.893) (2.728,1.893) (2.772,1.893) (2.816,1.893) (2.860,1.893) (2.904,1.893) (2.948,1.893) (2.992,1.893) (3.036,1.893) (3.080,1.893) (3.124,1.893) (3.168,1.893) (3.212,1.862) (3.256,1.862) (3.300,1.832) (3.344,1.832) (3.388,1.832) (3.432,1.832) (3.476,1.832) (3.520,1.832) (3.564,1.832) (3.608,1.832) (3.652,1.832) (3.696,1.832) (3.740,1.832) (3.784,1.832) (3.828,1.832) (3.872,1.832) (3.916,1.832) (3.960,1.832) (4.004,1.832) (4.048,1.832) (4.092,1.832) (4.136,1.832) (4.180,1.832) (4.224,1.832) (4.268,1.832) (4.312,1.832) (4.356,1.832) (4.400,1.832)};
+  \node[above] at (1.320,2.58) {cue};
+  \node[above] at (3.20,2.60) {Angle $x_{c}(t)$ and width};
+\end{scope}
+\end{tikzpicture}}
+
+\p{Left: cumulative kernel #{W(a)} intersecting threshold #{\theta=0.45}
+at the unstable narrow bump #{a_{-}} (open circle) and stable wide bump
+#{a_{+}} (filled circle). Right: ring-field response to the brief cue on
+#{3\le t\le 9} (shaded), showing bump center #{x_{c}(t)} (solid)
+shifting and staying pinned after cue offset while bump width #{a(t)}
+(dashed) relaxes back to #{a_{+}}.}
+
+\webonly{
+\figure{
+\shadertoy{iTime-3.5}\verb>>>|
+// Amari ring-attractor neural field cue shift & persistent memory on S^1 (FNIP fnip-0235)
+// 64 double-precision knots from scripts/fnip/figures/field_ring.py --shader ring.
+
+float segDist(vec2 p, vec2 a, vec2 b) {
+    vec2 pa = p - a, ba = b - a;
+    float h = clamp(dot(pa, ba) / max(dot(ba, ba), 1e-8), 0.0, 1.0);
+    return length(pa - ba * h);
+}
+
+void overBlend(inout vec3 col, inout float alpha, vec3 c, float a) {
+    a = clamp(a, 0.0, 1.0);
+    col = c * a + col * (1.0 - a);
+    alpha = a + alpha * (1.0 - a);
+}
+
+vec4 ringK(int i){
+  if(i<=31){
+    if(i<=15){
+      if(i<=7){
+        if(i<=3){
+          if(i==0)return vec4(0.0000,0.0000,1.4972,0.0000); if(i==1)return vec4(0.3175,0.0000,1.4972,0.0000); if(i==2)return vec4(0.6349,0.0000,1.4972,0.0000); return vec4(0.9524,0.0000,1.4972,0.0000);
+        }else{
+          if(i==4)return vec4(1.2698,0.0000,1.4972,0.0000); if(i==5)return vec4(1.5873,0.0000,1.4972,0.0000); if(i==6)return vec4(1.9048,0.0000,1.4972,0.0000); return vec4(2.2222,0.0000,1.4972,0.0000);
+        }
+      }else{
+        if(i<=11){
+          if(i==8)return vec4(2.5397,0.0000,1.4972,0.0000); if(i==9)return vec4(2.8571,0.0000,1.4972,0.0000); if(i==10)return vec4(3.1746,0.0478,1.5829,1.0000); return vec4(3.4921,0.1434,1.7274,1.0000);
+        }else{
+          if(i==12)return vec4(3.8095,0.2321,1.8174,1.0000); if(i==13)return vec4(4.1270,0.3073,1.8564,1.0000); if(i==14)return vec4(4.4444,0.3732,1.8653,1.0000); return vec4(4.7619,0.4327,1.8653,1.0000);
+        }
+      }
+    }else{
+      if(i<=23){
+        if(i<=19){
+          if(i==16)return vec4(5.0794,0.4879,1.8653,1.0000); if(i==17)return vec4(5.3968,0.5362,1.8412,1.0000); if(i==18)return vec4(5.7143,0.5808,1.8408,1.0000); return vec4(6.0317,0.6236,1.8162,1.0000);
+        }else{
+          if(i==20)return vec4(6.3492,0.6610,1.7979,1.0000); if(i==21)return vec4(6.6667,0.6949,1.7917,1.0000); if(i==22)return vec4(6.9841,0.7296,1.7917,1.0000); return vec4(7.3016,0.7578,1.7671,1.0000);
+        }
+      }else{
+        if(i<=27){
+          if(i==24)return vec4(7.6190,0.7856,1.7894,1.0000); if(i==25)return vec4(7.9365,0.8118,1.7671,1.0000); if(i==26)return vec4(8.2540,0.8342,1.7492,1.0000); return vec4(8.5714,0.8561,1.7461,1.0000);
+        }else{
+          if(i==28)return vec4(8.8889,0.8765,1.7562,1.0000); if(i==29)return vec4(9.2063,0.8879,1.7173,0.0000); if(i==30)return vec4(9.5238,0.8903,1.6783,0.0000); return vec4(9.8413,0.8918,1.6394,0.0000);
+        }
+      }
+    }
+  }else{
+    if(i<=47){
+      if(i<=39){
+        if(i<=35){
+          if(i==32)return vec4(10.1587,0.8940,1.6199,0.0000); if(i==33)return vec4(10.4762,0.8945,1.5860,0.0000); if(i==34)return vec4(10.7937,0.8953,1.5708,0.0000); return vec4(11.1111,0.8957,1.5708,0.0000);
+        }else{
+          if(i==36)return vec4(11.4286,0.8959,1.5217,0.0000); if(i==37)return vec4(11.7460,0.8960,1.5217,0.0000); if(i==38)return vec4(12.0635,0.8960,1.5217,0.0000); return vec4(12.3810,0.8961,1.5217,0.0000);
+        }
+      }else{
+        if(i<=43){
+          if(i==40)return vec4(12.6984,0.8961,1.5217,0.0000); if(i==41)return vec4(13.0159,0.8962,1.5217,0.0000); if(i==42)return vec4(13.3333,0.8962,1.5217,0.0000); return vec4(13.6508,0.8962,1.5217,0.0000);
+        }else{
+          if(i==44)return vec4(13.9683,0.8962,1.5217,0.0000); if(i==45)return vec4(14.2857,0.8962,1.5217,0.0000); if(i==46)return vec4(14.6032,0.8962,1.4972,0.0000); return vec4(14.9206,0.8962,1.4824,0.0000);
+        }
+      }
+    }else{
+      if(i<=55){
+        if(i<=51){
+          if(i==48)return vec4(15.2381,0.8962,1.4726,0.0000); if(i==49)return vec4(15.5556,0.8963,1.4726,0.0000); if(i==50)return vec4(15.8730,0.8963,1.4726,0.0000); return vec4(16.1905,0.8963,1.4726,0.0000);
+        }else{
+          if(i==52)return vec4(16.5079,0.8963,1.4726,0.0000); if(i==53)return vec4(16.8254,0.8963,1.4726,0.0000); if(i==54)return vec4(17.1429,0.8963,1.4726,0.0000); return vec4(17.4603,0.8963,1.4726,0.0000);
+        }
+      }else{
+        if(i<=59){
+          if(i==56)return vec4(17.7778,0.8963,1.4726,0.0000); if(i==57)return vec4(18.0952,0.8963,1.4726,0.0000); if(i==58)return vec4(18.4127,0.8963,1.4726,0.0000); return vec4(18.7302,0.8963,1.4726,0.0000);
+        }else{
+          if(i==60)return vec4(19.0476,0.8963,1.4726,0.0000); if(i==61)return vec4(19.3651,0.8963,1.4726,0.0000); if(i==62)return vec4(19.6825,0.8963,1.4726,0.0000); return vec4(20.0000,0.8964,1.4726,0.0000);
+        }
+      }
+    }
+  }
+}
+
+float wrapAng(float a) {
+    return mod(a + 3.14159265, 6.28318530) - 3.14159265;
+}
+
+float ringField(float x, float xc, float w) {
+    return -0.5 * w + 2.4 * sin(0.5 * w) * cos(x - xc);
+}
+
+void mainImage(out vec4 fragColor, in vec2 fragCoord) {
+    vec2 uv = fragCoord / iResolution.xy;
+    float asp = iResolution.x / iResolution.y;
+    vec2 p = vec2((uv.x - 0.5) * asp, uv.y - 0.5);
+
+    vec3 col = vec3(0.0);
+    float alpha = 0.0;
+
+    vec3 axisC = vec3(0.47, 0.51, 0.56);
+    vec3 bumpC = vec3(0.11, 0.58, 0.55);
+    vec3 cueC  = vec3(0.86, 0.46, 0.14);
+    vec3 thrC  = vec3(0.77, 0.33, 0.69);
+
+    vec2 cL = vec2(-0.42, 0.00);
+    float rIn = 0.23, rOut = 0.34;
+    vec2 oR = vec2(0.08, -0.34);
+    vec2 sz = vec2(0.72,  0.68);
+
+    float sCur = mod(iTime / 8.0, 1.0);
+    float fCur = sCur * 63.0;
+    int kC = int(clamp(floor(fCur), 0.0, 62.0));
+    float frC = clamp(fCur - float(kC), 0.0, 1.0);
+    vec4 curV = mix(ringK(kC), ringK(kC + 1), frC);
+    float xc = curV.y;
+    float wid = curV.z;
+    bool cueOn = (curV.x >= 3.0 && curV.x <= 9.0);
+
+    // Left panel: glowing ring annulus S^1
+    float dL = length(p - cL);
+    if (dL >= rIn - 0.04 && dL <= rOut + 0.06) {
+        float ang = atan(p.y - cL.y, p.x - cL.x);
+        float uVal = ringField(ang, xc, wid);
+        float act = smoothstep(0.32, 0.58, uVal);
+        float inBand = smoothstep(rIn - 0.006, rIn + 0.006, dL) * smoothstep(rOut + 0.006, rOut - 0.006, dL);
+        overBlend(col, alpha, axisC, 0.14 * inBand);
+        overBlend(col, alpha, bumpC, 0.85 * act * inBand);
+        overBlend(col, alpha, axisC, 0.72 * smoothstep(0.005, 0.0018, abs(dL - rIn)));
+        overBlend(col, alpha, axisC, 0.72 * smoothstep(0.005, 0.0018, abs(dL - rOut)));
+        // Cue glow arc on outer rim when cue active (3 <= t <= 9)
+        if (cueOn) {
+            float dCue = abs(wrapAng(ang - 1.1));
+            float cueArc = smoothstep(0.60, 0.10, dCue) * smoothstep(0.022, 0.006, abs(dL - (rOut + 0.03)));
+            overBlend(col, alpha, cueC, 0.92 * cueArc);
+        }
+    }
+    // Live center pointer on ring
+    vec2 tipL = cL + vec2(cos(xc), sin(xc)) * rIn;
+    overBlend(col, alpha, bumpC, 0.70 * smoothstep(0.005, 0.0018, segDist(p, cL, tipL)));
+    overBlend(col, alpha, cueOn ? cueC : bumpC, 0.96 * smoothstep(0.016, 0.009, length(p - (cL + vec2(cos(xc), sin(xc)) * 0.5 * (rIn + rOut)))));
+
+    // Right panel: unfolded profile u(x,t) vs threshold theta = 0.45
+    bool inR = (p.x >= oR.x && p.x <= oR.x + sz.x && p.y >= oR.y && p.y <= oR.y + sz.y);
+    if (inR) {
+        float xPix = ((p.x - oR.x) / sz.x) * 6.28318530 - 3.14159265;
+        float uPix = ((p.y - oR.y) / sz.y) * 4.5 - 3.0;
+        float uCurve = ringField(xPix, xc, wid);
+        float yThr = oR.y + ((0.45 + 3.0) / 4.5) * sz.y;
+        overBlend(col, alpha, thrC, 0.55 * smoothstep(0.0045, 0.0015, abs(p.y - yThr)));
+        // Shade active bump region u > theta
+        if (uCurve > 0.45 && uPix >= 0.45 && uPix <= uCurve) {
+            overBlend(col, alpha, bumpC, 0.22);
+        }
+        // Derivative-normalized curve thickness for crisp analytic stroke
+        float duDx = -2.4 * sin(0.5 * wid) * sin(xPix - xc);
+        float slopePix = duDx * (sz.y / 4.5) / (sz.x / 6.28318530);
+        float yCurve = oR.y + ((uCurve + 3.0) / 4.5) * sz.y;
+        float distC = abs(p.y - yCurve) / sqrt(1.0 + slopePix * slopePix);
+        overBlend(col, alpha, bumpC, 0.96 * smoothstep(0.0075, 0.0024, distC));
+        if (cueOn) {
+            float dC = wrapAng(xPix - 1.1);
+            float cueVal = 0.75 * exp(-0.5 * (dC / 0.45) * (dC / 0.45));
+            float yCue = oR.y + ((0.45 + cueVal + 3.0) / 4.5) * sz.y;
+            float distCue = abs(p.y - yCue);
+            overBlend(col, alpha, cueC, 0.85 * smoothstep(0.006, 0.002, distCue) * smoothstep(0.05, 0.15, cueVal));
+        }
+    }
+    overBlend(col, alpha, axisC, 0.88 * smoothstep(0.005, 0.0018, segDist(p, oR, oR + vec2(sz.x, 0.0))));
+    overBlend(col, alpha, axisC, 0.88 * smoothstep(0.005, 0.0018, segDist(p, oR, oR + vec2(0.0, sz.y))));
+
+    fragColor = vec4(col, alpha);
+}
+>>>
+\figcaption{Hover to play from #{t=0} (unhover to pause). Left: neural ring #{S^{1}} showing the glowing persistent bump (teal) and center pointer; during #{3\le t\le 9}, an outer amber cue pulls the bump toward #{x=1.1} rad, after which the bump stays pinned with no restoring force. Right: unfolded cosine-bump profile #{u(x,t)} at simulated #{(x_{c}(t),a(t))} above the threshold line #{u=\theta=0.45} (magenta), with the active cue pulse overlaid in amber.}
+}
+}

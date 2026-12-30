@@ -1,0 +1,123 @@
+\import{fnip-macros}
+\meta{agent-authored}{true}
+\tag{fnip}
+\taxon{Theorem}
+\title{Existence, full-field stability, and linear-response drift of Amari bumps}
+\date{2026-12-29}
+
+\p{Take the \vocabk{Amari neural field}{fnip-0232} on #{\Omega=\mathbb{R}} or
+#{\Omega=S^{1}} with Heaviside firing rate #{f(u)=H(u-\theta)}
+(#{\theta>0}), zero external input #{I\equiv 0}, and an even kernel
+#{w\in C_{b}^{1}(\Omega)\cap L^{1}(\Omega)} with cumulative integral
+##{W(a) = \int_{0}^{a} w(y)\,dy.}
+Assume #{w} is unimodal Mexican-hat: positive on #{0\le y < a_{p}},
+negative beyond #{a_{p}} (on #{y > a_{p}} for #{\mathbb{R}}, or
+#{a_{p} < y\le\pi} for #{S^{1}}), and strictly decreasing on
+#{[0,a_{p}]} on #{\mathbb{R}} (respectively, strictly decreasing on
+#{[0,\pi]} on #{S^{1}}). Then:}
+
+\ol{
+\li{\strong{Existence.} A symmetric single-interval bump
+##{u_{0}(x) = \int_{-a / 2}^{a / 2} w(x - y)\,dy}
+active on #{(-a / 2, a / 2)} exists if and only if #{W(a)=\theta},
+#{u_{0}(x)>\theta} inside #{(-a / 2, a / 2)}, and #{u_{0}(x)<\theta}
+outside #{[-a / 2, a / 2]}. Whenever #{\max(0, W(\infty)) < \theta < W(a_{p})}
+on #{\mathbb{R}}, or #{\max(0, \hat w(0)) < \theta < W(a_{p})} on
+#{S^{1}} (with #{0 < a < 2\pi}), the equation #{W(a)=\theta} admits two
+bump widths #{a_{-} < a_{p} < a_{+}} (on #{S^{1}}, #{a_{+} < 2\pi - a_{p}};
+oscillatory kernels can admit multiple widths and multi-bump states,
+\citet{§12.4.1, p. 386}{ermentrout2010mathematical}).}
+\li{\strong{Full-field spectral stability.} Suppose threshold crossing
+is transverse, #{w(0) - w(a) > 0}, with strict interior and exterior
+threshold inequalities. Linearizing #{u = u_{0} + \varepsilon v} on
+the Banach space #{C_{b}(\Omega)} of bounded continuous functions gives
+a rank-two perturbation of #{-1 / \tau} whose full spectrum is
+##{\sigma(\mathcal{L}) = \left\{-\frac{1}{\tau},\; 0,\; \lambda_{1}\right\},
+   \qquad
+   \lambda_{1} = \frac{2\,w(a)}{\tau\bigl(w(0) - w(a)\bigr)}.}
+The essential spectrum is #{\{-1 / \tau\}} (interior and exterior decay),
+#{0} is the neutral translation mode #{u_{0}'(x)}, and #{\lambda_{1}} is
+the symmetric width mode. Hence the bump is linearly stable transverse
+to translation if and only if #{w(a) = W'(a) < 0}: the narrow bump
+#{a_{-}} is unstable (#{\lambda_{1}>0}) and the wide bump #{a_{+}} is
+stable (#{\lambda_{1}<0}).}
+\li{\strong{Asymmetric linear-response drift.} Around a linearly stable
+bump (#{w(a)<0}), a weak bounded #{C^{1}} external input
+#{I(x) = O(\varepsilon)} (with #{\|I\|_{C^{1}} = O(\varepsilon)})
+induces a bounded #{O(\varepsilon)} width adjustment and drives the bump
+center #{x_{c}(t)} at first-order velocity
+##{\tau\,\dot x_{c} = \frac{I(x_{c} + a / 2) - I(x_{c} - a / 2)}{2\bigl(w(0) - w(a)\bigr)}
+   + O(\varepsilon^{2}).}}
+}
+
+\proof{
+\p{Changing variables to #{z = x - y} in #{u_{0}(x)} gives
+#{u_{0}(a / 2) = W(a)}, and evenness of #{w} gives #{u_{0}(-a / 2) = W(a)}.
+Differentiating yields
+##{u_{0}'(x) = w(x + a / 2) - w(x - a / 2),}
+so #{u_{0}'(\pm a / 2) = \mp(w(0) - w(a))}. On #{S^{1}},
+##{\cos(x - a / 2) - \cos(x + a / 2) = 2\sin x\sin(a / 2) > 0}
+for all #{0 < x < \pi} and #{0 < a < 2\pi}; strict decrease of #{w} on
+#{[0,\pi]} thus gives #{u_{0}'(x) < 0} on #{(0,\pi)} and automatic
+strict interior and exterior threshold inequalities.}
+
+\p{On #{\mathbb{R}}, strict decrease of #{w} on #{[0,a_{p}]} yields the
+same inequalities for #{a\in\{a_{-},a_{+}\}}. For #{0\le x < a / 2}, set
+#{p = a / 2 + x} and #{q = a / 2 - x} (so #{p + q = a}): concavity of
+#{W} on #{[0,a_{p}]} (when #{p\le a_{p}}) or #{W(p) > W(a)} with
+#{W(q) > 0} (when #{p > a_{p}}) forces
+##{u_{0}(x) = W(p) + W(q) > W(a) = \theta.}}
+
+\p{Outside #{[-a / 2, a / 2]}, writing #{s = x - a / 2 > 0} gives
+##{u_{0}(x) = W(s + a) - W(s) < W(a) = \theta,}
+using #{w(s+y) < w(y)} on #{[0,a_{-}]} for #{a_{-}}, while for #{a_{+}}
+either #{0 < s\le a_{p}} (so #{W(s) > 0} and #{W(s+a_{+}) < W(a_{+})})
+or #{s > a_{p}} (where #{w < 0} on #{[s, s+a_{+}]}, giving
+#{u_{0}(x) < 0 < \theta}).}
+
+\p{Since #{W(0)=0}, #{W'(a)=w(a)>0} on #{(0,a_{p})}, and #{W'(a)<0}
+beyond #{a_{p}} (and on #{(a_{p}, 2\pi - a_{p})} on #{S^{1}}, where
+#{W(2\pi)=\hat w(0) < \theta}), the intermediate value theorem yields
+the pair #{a_{-} < a_{p} < a_{+}} under the stated bounds, proving item 1
+(\citet{§12.4.1, pp. 385–386, Fig. 12.5}{ermentrout2010mathematical}).}
+
+\p{For item 2, write the perturbed active set as #{(x_{-}(t), x_{+}(t))}
+with #{x_{\pm}(t) = \pm a / 2 + \varepsilon\xi_{\pm}(t)}. Strict
+interior and exterior inequalities ensure small #{C^{0}} perturbations
+#{u = u_{0} + \varepsilon v} create no extra threshold crossings.
+Differentiating #{u(x_{\pm}(t),t) = \theta} to first order gives
+##{\xi_{+}(t) = \frac{v(a / 2, t)}{w(0) - w(a)}, \qquad
+   \xi_{-}(t) = -\frac{v(-a / 2, t)}{w(0) - w(a)}.}}
+
+\p{Expanding #{\int_{x_{-}}^{x_{+}} w(x-y)\,dy} by the Leibniz rule
+produces the full-field linearized operator on #{C_{b}(\Omega)}:
+##{\tau\,(\mathcal{L}v)(x) = -v(x)
+   + \frac{w(x - a / 2)\,v(a / 2) + w(x + a / 2)\,v(-a / 2)}{w(0) - w(a)}.}
+On the closed codimension-two subspace #{V_{0}} where #{v(\pm a / 2)=0},
+#{\tau\mathcal{L}v = -v}, so all interior and exterior perturbations
+decay uniformly at rate #{-1 / \tau} (the essential spectrum).}
+
+\p{Evaluating #{\tau\mathcal{L}v = \tau\lambda v} at #{x = \pm a / 2}
+yields the two-by-two eigenvalue problem
+##{\tau\lambda\begin{pmatrix} v_{+} \\ v_{-} \end{pmatrix}
+   = \left(-I + \frac{1}{w(0) - w(a)}
+     \begin{pmatrix} w(0) & w(a) \\ w(a) & w(0) \end{pmatrix}\right)
+     \begin{pmatrix} v_{+} \\ v_{-} \end{pmatrix}.}
+The antisymmetric eigenvector #{(1,-1)^{\top}} gives #{\lambda_{0} = 0}
+(translation), and the symmetric eigenvector #{(1,1)^{\top}} gives
+##{\tau\lambda_{1} = -1 + \frac{w(0)+w(a)}{w(0)-w(a)} = \frac{2w(a)}{w(0)-w(a)},}
+proving item 2 (\citet{§12.4.2, pp. 387–388}{ermentrout2010mathematical};
+\citek{amari1977dynamics}).}
+
+\p{For item 3, write #{x_{\pm}(t) = x_{c}(t) \pm a(t) / 2} around a
+stable bump (#{w(a)<0}) with weak input #{I = O(\varepsilon)}.
+Evaluating the field equation along #{u(x_{\pm}(t),t) = \theta} via
+#{\partial_{t}u + u'\dot x_{\pm} = 0} yields
+##{-\tau u'(x_{\pm})\dot x_{\pm} = -\theta + W(a(t)) + I(x_{\pm}).}
+Substituting #{u'(x_{\pm}) = \mp(w(0) - w(a)) + O(\varepsilon)} and
+subtracting the two edge equations cancels #{W(a) - \theta} and gives
+##{2\tau\bigl(w(0) - w(a)\bigr)\dot x_{c}
+   = I(x_{c} + a / 2) - I(x_{c} - a / 2) + O(\varepsilon^{2}),}
+while adding them yields a stable #{O(\varepsilon)} width relaxation to
+##{\delta a = -\frac{I(x_{c}+a / 2) + I(x_{c}-a / 2)}{2w(a)}.}}
+}
