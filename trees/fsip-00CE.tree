@@ -1,0 +1,88 @@
+\import{fsip-macros}
+\meta{agent-authored}{true}
+\taxon{Example}
+\title{Quadrupole vacuum wave versus flux-supported harmonic plane wave}
+\tag{fsip}
+\tag{math}
+\tag{string-theory}
+\tag{geometric-algebra}
+\date{2026-12-30}
+
+\p{Compare the transverse geodesic dynamics and curvature sources of a
+[vacuum pp-wave](fsip-00CD) and a
+[flux-supported homogeneous plane wave](fsip-00CD)
+\citet{sec. II.A–B, eqs. (II.3)–(II.5), (II.11a)–(II.11c)}{sadri2004plane}.
+Because #{v} is cyclic in the Brinkmann metric of [plane-fronted parallel waves](fsip-00CD),
+affinely parameterized geodesics with #{\dot{u} = 1} obey the exact transverse
+Euler–Lagrange equation and curvature (#{i, j = 1, \dots, D - 2}):
+##{
+\ddot{x}^i = +\frac{1}{2}\,\partial_i H(u, x_\perp),
+\qquad
+R_{u i u j} = -\frac{1}{2}\,\partial_i\partial_j H.
+}}
+
+\ol{
+\li{\strong{Quadrupole vacuum wave:} Set #{H(u, x_1, x_2) = A_+(u)(x_1^2 - x_2^2)}
+with #{A_+ > 0}. Then #{\Delta_\perp H = 2 A_+ - 2 A_+ = 0} solves #{R_{uu} = 0},
+while the transverse geodesics obey #{\ddot{x}_1 = +A_+ x_1} (exponential
+defocusing along #{x_1}) and #{\ddot{x}_2 = -A_+ x_2} (focusing along #{x_2}),
+generating hyperbolic saddle shear with zero net transverse confinement.}
+\li{\strong{Type IIB 10-dimensional confining plane wave:} Set #{D = 10} and
+#{H = -\mu^2 \sum_{i = 1}^{8} (x^i)^2} (#{\mu > 0}). Every transverse geodesic
+executes exact isotropic harmonic oscillation
+##{
+\ddot{x}^i = -\mu^2 x^i
+\qquad\Longrightarrow\qquad
+x^i(u) = x_0^i\cos(\mu u) + \frac{v_0^i}{\mu}\sin(\mu u),
+}
+confining arbitrary test particles inside a harmonic transverse well. The Ricci
+component #{R_{uu} = 8\mu^2 > 0} solves the Type IIB Einstein equation
+##{
+R_{uu} = \frac{1}{4 \cdot 4!} F_{u\alpha_1\dots\alpha_4} F_u{}^{\alpha_1\dots\alpha_4} = 8\mu^2
+}
+with constant self-dual null Ramond–Ramond 5-form flux
+#{F_{u 1 2 3 4} = F_{u 5 6 7 8} = 4\mu} (equivalently
+#{F_{+ 1 2 3 4} = F_{+ 5 6 7 8} = \mu} in the rescaled convention of
+\citet{sec. II.B, eqs. (II.11b)–(II.11c)}{sadri2004plane}), while all scalar
+curvature invariants (#{R}, #{R_{\mu\nu}R^{\mu\nu}},
+#{R_{\mu\nu\rho\sigma}R^{\mu\nu\rho\sigma}}) vanish identically.}
+}
+
+\texfig{\begin{tikzpicture}[scale=0.80, >=Stealth, font=\footnotesize]
+  % Left panel: Hyperbolic saddle streamlines of vacuum quadrupole H = A_+(x1^2 - x2^2)
+  \begin{scope}[shift={(0,0)}]
+    \draw[->, thick] (-1.85,0) -- (1.95,0) node[right] {$x_1$};
+    \draw[->, thick] (0,-1.75) -- (0,1.85) node[above] {$x_2$};
+    % Separatrices x2 = +- x1
+    \draw[dashed, thin] (-1.55,-1.55) -- (1.55,1.55);
+    \draw[dashed, thin] (-1.55,1.55) -- (1.55,-1.55);
+    % Right/left hyperbolas x1 = +- sqrt(c^2 + x2^2)
+    \draw[very thick, ->] plot[smooth] coordinates {(1.48,-1.35) (0.95,-0.68) (0.65,0) (0.95,0.68) (1.48,1.35)};
+    \draw[very thick, ->] plot[smooth] coordinates {(-1.48,-1.35) (-0.95,-0.68) (-0.65,0) (-0.95,0.68) (-1.48,1.35)};
+    % Top/bottom hyperbolas x2 = +- sqrt(c^2 + x1^2)
+    \draw[thick, ->] plot[smooth] coordinates {(-1.25,1.42) (-0.62,0.92) (0,0.68) (0.62,0.92) (1.25,1.42)};
+    \draw[thick, ->] plot[smooth] coordinates {(-1.25,-1.42) (-0.62,-0.92) (0,-0.68) (0.62,-0.92) (1.25,-1.42)};
+    \node[font=\scriptsize] at (1.35,0.22) {defocus};
+    \node[font=\scriptsize] at (0.58,1.52) {focus};
+    \node[above] at (0,2.30) {\textbf{Vacuum quadrupole ($\Delta_\perp H = 0$)}};
+  \end{scope}
+  % Right panel: Bound sinusoidal geodesics x^i(u) = x0 cos(mu u) over mu u in [0, 2pi]
+  % theta in [0, 2pi] mapped to u = 4.2 * theta / (2pi)
+  \begin{scope}[shift={(3.95,0)}]
+    \draw[->, thick] (0,0) -- (4.55,0) node[right] {$\mu u$};
+    \draw[->, thick] (0,-1.75) -- (0,1.85) node[above] {$x^i(u)$};
+    \draw (2.10,0) -- (2.10,-0.08) node[below] {$\pi$};
+    \draw (4.20,0) -- (4.20,-0.08) node[below] {$2\pi$};
+    % Exact cos(theta) at amplitude 1.35 and 0.72
+    \draw[very thick] plot[smooth] coordinates {
+      (0.0,1.35) (0.35,1.17) (0.70,0.68) (1.05,0.0) (1.40,-0.68) (1.75,-1.17) (2.10,-1.35)
+      (2.45,-1.17) (2.80,-0.68) (3.15,0.0) (3.50,0.68) (3.85,1.17) (4.20,1.35)
+    };
+    \draw[thick, dashed] plot[smooth] coordinates {
+      (0.0,0.72) (0.35,0.62) (0.70,0.36) (1.05,0.0) (1.40,-0.36) (1.75,-0.62) (2.10,-0.72)
+      (2.45,-0.62) (2.80,-0.36) (3.15,0.0) (3.50,0.36) (3.85,0.62) (4.20,0.72)
+    };
+    \node[font=\scriptsize, anchor=center] at (2.10,1.25) {$x^i = x_0^i\cos(\mu u)$};
+    \node[above] at (2.25,2.30) {\textbf{Flux-supported plane wave ($H = -\mu^2 x_\perp^2$)}};
+  \end{scope}
+\end{tikzpicture}}
