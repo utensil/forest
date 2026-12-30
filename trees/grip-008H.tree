@@ -1,43 +1,96 @@
 \import{grip-macros}
+\import{grip-0002}
 \meta{agent-authored}{true}
 \tag{math}
 \tag{grip}
 \taxon{Proposition}
-\title{Kadison-Schwarz inequality and Stinespring contractivity}
+\title{Ordered positive-cone calculus, rule Q3, and contractivity}
 \date{2026-12-03}
 
-\p{\strong{Setting:} Complex finite-dimensional Hilbert spaces #{H} and #{K}.
-Denote by #{\|A\| = \sup_{\|\psi\| = 1} \|A|\psi\rangle\|} the
-\vocabk{operator norm}{grip-009J} and by #{\|X\|_1 = \grip/tr\sqrt{X^{\dagger} X}}
-the \vocabk{trace norm}{grip-009J}.}
+\p{\strong{Setting:} Complex finite-dimensional Hilbert spaces #{H}, #{K}, and
+#{L}. Equip self-adjoint operators with the Loewner partial order #{\ge}
+(\ref{grip-008F}), Hermiticity-preserving linear maps between operator algebras
+with the [CP partial order](grip-008F) #{\succeq}, and operators with the
+\vocabk{operator norm}{grip-009J} #{\|A\|} and \vocabk{trace norm}{grip-009J}
+#{\|X\|_1}.}
 
 \p{Let #{\Psi : \grip/bh(K) \to \grip/bh(H)} be a
 \vocabk{unital completely positive map}{grip-009I} and let
 #{\Phi : \grip/bh(H) \to \grip/bh(K)} be a \vocabk{CPTP channel}{grip-009I}.
-Then rule Q3 holds:}
+Then:}
 
 \ol{
-  \li{\strong{Kadison-Schwarz inequality.} For every #{A \in \grip/bh(K)},
+  \li{\strong{Positive-cone partial order and local monotonicity.} Both #{\ge}
+  on self-adjoint operators and #{\succeq} on Hermiticity-preserving linear
+  maps are partial orders (induced by pointed positive cones). They are
+  preserved under composition with completely positive maps, tensor products
+  with positive operators or completely positive maps, pure congruence
+  #{X \mapsto B^{\dagger} X B}, and discard caps (rule Q1).}
+
+  \li{\strong{Kadison-Schwarz as a local ordered-calculus rule (Q3).} For every
+  #{A \in \grip/bh(K)},}
   ##{
     \Psi(A^{\dagger} A) \ge \Psi(A)^{\dagger} \Psi(A).
-  }}
+  }
+  \p{In a Heisenberg \vocabk{Stinespring dilation}{grip-009J}
+  #{\Psi(X) = V^{\dagger}(X \otimes \grip/id_E) V} with isometry
+  #{V : H \to K \otimes E}, setting #{P_{\perp} := \grip/id_{K \otimes E} - V V^{\dagger}}
+  and #{B_1 := (A \otimes \grip/id_E) V} yields the explicit positive-cone
+  factorization}
+  ##{
+    \Psi(A^{\dagger} A) - \Psi(A)^{\dagger} \Psi(A)
+    = B_1^{\dagger} P_{\perp}^{\dagger} P_{\perp} B_1
+    = \widehat{B_1^{\dagger}}\bigl(\widehat{P_{\perp}}(\grip/id_{K \otimes E})\bigr)
+    \ge 0:
+  }
+  \grip/fig{
+    \let\w/p{\grip/qwire/bot{\grip/qunit{\grip/qwire{wp}{\widehat{K \otimes E}}}{0.5}}{\widehat{H}}}
+    \let\b/q{\grip/purebox{bq}{wp}{wp}{1.5}{\widehat{P_{\perp}}}}
+    \let\b/b{\grip/purebox{bb}{wp}{wp}{2.6}{\widehat{B_1^{\dagger}}}}
+    \let\fr/w{\grip/frame/rows{3}{\w/p#draw\b/q#draw\b/b#draw}}
+    \fr/w#draw
+  }
 
-  \li{\strong{Operator-norm contractivity.} For every #{A \in \grip/bh(K)},
+  \li{\strong{Operator-norm contractivity.} For every #{A \in \grip/bh(K)},}
   ##{
     \|\Psi(A)\| \le \|A\|.
-  }}
+  }
 
-  \li{\strong{Trace-norm contractivity.} For every #{X \in \grip/bh(H)},
+  \li{\strong{Trace-norm contractivity.} For every #{X \in \grip/bh(H)},}
   ##{
     \|\Phi(X)\|_1 \le \|X\|_1.
-  }}
+  }
 }
 
 \proof{
-  \p{For (1), let #{\Phi_0 := \Psi^* : \grip/bh(H) \to \grip/bh(K)} be the
+  \p{For (1), reflexivity of #{\ge} holds since #{0 = 0^{\dagger} 0}. If
+  #{M \ge N} and #{N \ge M}, then #{M - N} and #{N - M} are both positive
+  semidefinite, so every quadratic form #{\langle\psi|(M - N)|\psi\rangle} is
+  simultaneously #{\ge 0} and #{\le 0}; polarization over #{\mathbb{C}} gives
+  #{M = N} (antisymmetry). If #{M - N = C_1^{\dagger} C_1} and
+  #{N - R = C_2^{\dagger} C_2}, stacking #{C := (C_1, C_2)^T : H \to L_1 \oplus L_2}
+  gives #{M - R = C^{\dagger} C \ge 0} (transitivity).}
+
+  \p{By \ref{grip-008G} (1)-(2), a linear map is Hermiticity-preserving if and
+  only if its Choi operator is self-adjoint, and #{\Phi_1 \succeq \Phi_2} holds
+  if and only if #{C_{\Phi_1} \ge C_{\Phi_2}}, so #{\succeq} inherits
+  reflexivity, antisymmetry, and transitivity from #{\ge} on self-adjoint
+  operators in #{\grip/bh(K \otimes H)}.}
+
+  \p{For local monotonicity, if #{M - N = C^{\dagger} C \ge 0}, then any
+  completely positive map #{\Lambda} with Kraus operators #{\{K_j\}} sends
+  #{M - N} to #{\sum_j (K_j C^{\dagger})(K_j C^{\dagger})^{\dagger} \ge 0}.
+  Pure congruence #{B^{\dagger}(C^{\dagger} C)B = (C B)^{\dagger}(C B) \ge 0}
+  and tensoring with #{R = D^{\dagger} D \ge 0} via
+  #{(C \otimes D)^{\dagger}(C \otimes D) \ge 0} preserve positivity directly,
+  and the discard cap satisfies #{\grip/tr(C^{\dagger} C) \ge 0}. Because
+  compositions and tensor products of completely positive maps remain
+  completely positive (\ref{grip-008G} (1)), the same monotonicity holds for
+  #{\succeq}.}
+
+  \p{For (2), let #{\Phi_0 := \Psi^* : \grip/bh(H) \to \grip/bh(K)} be the
   Hilbert-Schmidt adjoint of #{\Psi}. Because #{\Psi} is completely positive
-  and unital, #{\Phi_0} is completely positive (its Kraus operators are the
-  adjoints of those of #{\Psi}) and trace-preserving:}
+  and unital, #{\Phi_0} is completely positive and trace-preserving:}
 
   ##{
     \grip/tr_K(\Phi_0(\rho))
@@ -46,75 +99,64 @@ Then rule Q3 holds:}
   }
 
   \p{By \ref{grip-008G} (1) and (3), there exist a finite-dimensional Hilbert
-  space #{E} and an isometry #{V : H \to K \otimes E} (#{V^{\dagger} V = \grip/id_H})
-  such that #{\Psi(A) = V^{\dagger}(A \otimes \grip/id_E) V} for all
-  #{A \in \grip/bh(K)}.}
+  space #{E} and an isometry #{V : H \to K \otimes E}
+  (#{V^{\dagger} V = \grip/id_H}) such that
+  #{\Psi(X) = V^{\dagger}(X \otimes \grip/id_E) V} for all
+  #{X \in \grip/bh(K)}.}
 
   \p{The operator #{P := V V^{\dagger}} on #{K \otimes E} satisfies
-  #{P^{\dagger} = P} and #{P^2 = V (V^{\dagger} V) V^{\dagger} = P}. Thus
-  #{\grip/id_{K \otimes E} - P} is an orthogonal projection, hence positive:
-  #{\grip/id_{K \otimes E} - V V^{\dagger} \ge 0}. Factoring directly gives}
+  #{P^{\dagger} = P} and #{P^2 = V (V^{\dagger} V) V^{\dagger} = P}. Hence
+  #{P_{\perp} := \grip/id_{K \otimes E} - P} is an orthogonal projection, so
+  #{P_{\perp} = P_{\perp}^{\dagger} P_{\perp} \ge 0}. Applying pure congruence
+  monotonicity from (1) with #{B_1 := (A \otimes \grip/id_E) V} gives}
 
   ##{
     \begin{aligned}
       \Psi(A^{\dagger} A) - \Psi(A)^{\dagger} \Psi(A)
       &= V^{\dagger}(A^{\dagger} A \otimes \grip/id_E) V
-         - V^{\dagger}(A^{\dagger} \otimes \grip/id_E) V V^{\dagger} (A \otimes \grip/id_E) V \\
-      &= V^{\dagger}(A^{\dagger} \otimes \grip/id_E)
-         (\grip/id_{K \otimes E} - V V^{\dagger})
-         (A \otimes \grip/id_E) V
-      \ge 0,
+         - V^{\dagger}(A^{\dagger} \otimes \grip/id_E) V V^{\dagger}
+           (A \otimes \grip/id_E) V \\
+      &= B_1^{\dagger} P_{\perp}^{\dagger} P_{\perp} B_1
+      = \widehat{B_1^{\dagger}}\bigl(\widehat{P_{\perp}}(\grip/id_{K \otimes E})\bigr)
+      \ge 0.
     \end{aligned}
   }
 
-  \p{because #{B^{\dagger} Q B \ge 0} whenever #{Q \ge 0}. This proves (1).}
+  \p{This proves (2).}
 
-  \p{For (2), we have #{A^{\dagger} A \le \|A\|^2 \grip/id_K}. Since #{\Psi}
-  is positive and unital, #{\Psi(A^{\dagger} A) \le \|A\|^2 \grip/id_H}.
-  Combining this with (1), every vector #{|\psi\rangle \in H} satisfies}
+  \p{For (3), we have #{A^{\dagger} A \le \|A\|^2 \grip/id_K}. By monotonicity
+  from (1) and unitality of #{\Psi}, #{\Psi(A^{\dagger} A) \le \|A\|^2 \grip/id_H}.
+  Combining this with (2), every unit vector #{|\psi\rangle \in H} satisfies}
 
   ##{
     \|\Psi(A)|\psi\rangle\|^2
     = \langle\psi|\Psi(A)^{\dagger} \Psi(A)|\psi\rangle
     \le \langle\psi|\Psi(A^{\dagger} A)|\psi\rangle
-    \le \|A\|^2 \|\psi\|^2.
+    \le \|A\|^2.
   }
 
   \p{Taking square roots and the supremum over unit vectors yields
   #{\|\Psi(A)\| \le \|A\|}.}
 
-  \p{For (3), we first verify trace-norm duality:}
+  \p{For (4), polar decomposition #{Y = U |Y|} on a finite-dimensional Hilbert
+  space with #{U} unitary and diagonalization of #{|Y|} give trace-norm duality:}
 
   ##{
-    \|Y\|_1 = \sup_{\|B\| \le 1} |\grip/tr(B^{\dagger} Y)|.
+    \|Y\|_1 = \sup_{\|B\| \le 1} |\grip/tr(B^{\dagger} Y)|,
   }
 
-  \p{Write the polar decomposition #{Y = U |Y|} on a finite-dimensional Hilbert
-  space with #{U} unitary, and diagonalize #{|Y|} in an orthonormal eigenbasis
-  #{\{|w_j\rangle\}} with singular values #{s_j \ge 0}. Then any #{B} with
-  #{\|B\| \le 1} satisfies}
-
-  ##{
-    |\grip/tr(B^{\dagger} Y)|
-    = \left|\sum_{j} s_j \langle w_j| B^{\dagger} U |w_j\rangle\right|
-    \le \sum_{j} s_j
-    = \|Y\|_1,
-  }
-
-  \p{with equality attained at #{B = U}.}
-
-  \p{Now let #{\Phi : \grip/bh(H) \to \grip/bh(K)} be CPTP. By \ref{grip-008G}
-  (3), its adjoint #{\Phi^* : \grip/bh(K) \to \grip/bh(H)} is unital and
-  completely positive, so #{\|\Phi^*(B)\| \le \|B\| \le 1} for every #{B} with
-  #{\|B\| \le 1} by (2). Therefore,}
+  \p{with the supremum attained at #{B = U}. For any CPTP channel
+  #{\Phi : \grip/bh(H) \to \grip/bh(K)}, its adjoint #{\Phi^*} is unital and
+  completely positive (\ref{grip-008G} (3)), so #{\|\Phi^*(B)\| \le \|B\| \le 1}
+  whenever #{\|B\| \le 1} by (3). Hence}
 
   ##{
     |\grip/tr_K(B^{\dagger} \Phi(X))|
     = |\grip/tr_H(\Phi^*(B)^{\dagger} X)|
     \le \|\Phi^*(B)\|\,\|X\|_1
-    \le \|X\|_1.
+    \le \|X\|_1,
   }
 
-  \p{Taking the supremum over all #{B \in \grip/bh(K)} with #{\|B\| \le 1}
-  gives #{\|\Phi(X)\|_1 \le \|X\|_1}.}
+  \p{and taking the supremum over #{\|B\| \le 1} yields
+  #{\|\Phi(X)\|_1 \le \|X\|_1}.}
 }

@@ -1,0 +1,94 @@
+\import{grip-macros}
+\import{grip-0002}
+\meta{agent-authored}{true}
+\tag{math}
+\tag{grip}
+\taxon{Example}
+\title{Two-site lattice Ising transfer slice: diagrammatic OS reconstruction}
+\date{2026-12-30}
+
+\p{\strong{Setting:} Band 1 specialization of \ref{grip-00CR} (1) on the
+single-spin reflection cut #{H_0 = \mathbb{C}^2} (with basis
+#{\{|+\rangle, |-\rangle\}} for #{\sigma \in \{+1, -1\}}) at ferromagnetic
+coupling #{\beta \ge 0}.}
+
+\p{The 1D ferromagnetic Ising transfer matrix across one bond is}
+
+##{
+  T = \begin{pmatrix} e^{\beta} & e^{-\beta} \\ e^{-\beta} & e^{\beta} \end{pmatrix},
+}
+
+\p{with Perron-Frobenius eigenvalue #{2\cosh\beta}. Dividing by
+#{2\cosh\beta} produces the normalized transfer slice}
+
+##{
+  \widehat{T}
+  := (2\cosh\beta)^{-1} T
+  = \frac{1}{2}\begin{pmatrix}
+      1 + \tanh\beta & 1 - \tanh\beta \\
+      1 - \tanh\beta & 1 + \tanh\beta
+    \end{pmatrix}.
+}
+
+\p{Its orthonormal eigenbasis consists of #{v_+ = (1, 1)^T / \sqrt{2}} with
+eigenvalue #{1} and #{v_- = (1, -1)^T / \sqrt{2}} with eigenvalue
+#{\tanh\beta} (#{0 \le \tanh\beta < 1}). Hence #{0 \le \widehat{T} \le \grip/id_2}, with
+positive square-root factor}
+
+##{
+  L := \widehat{T}^{1/2}
+  = \frac{1}{2}\begin{pmatrix}
+      1 + \sqrt{\tanh\beta} & 1 - \sqrt{\tanh\beta} \\
+      1 - \sqrt{\tanh\beta} & 1 + \sqrt{\tanh\beta}
+    \end{pmatrix},
+  \qquad
+  L^{\dagger} L = \widehat{T}.
+}
+
+\p{Across the reflection cut on #{\widehat{H}_0}, the Channels positive-cone
+diagram (\ref{grip-008F}, \ref{grip-00CR} (1)) evaluates the OS pairing}
+
+##{
+  \langle F, G \rangle_{\mathrm{OS}}
+  = \langle v_F, \widehat{T} v_G \rangle
+  = \grip/tr_{H_0}\bigl(\widehat{L}(|v_G\rangle\langle v_F|)\bigr):
+}
+
+\grip/fig{
+  \let\w/h{\grip/qwire/bot{\grip/qdiscard{\grip/qwire/span{\grip/qwire{wh}{\widehat{\mathbb{C}^2}}}{0.9}{}}{3.2}}{\widehat{\mathbb{C}^2}}}
+  \let\b/s{\grip/purebox{bs}{wh}{wh}{0.9}{|v_G\rangle\langle v_F|}}
+  \let\r/c{\grip/reflcut{rc}{wh}{wh}{1.6}{bond cut}}
+  \let\b/l{\grip/purebox{bl}{wh}{wh}{2.3}{\widehat{L}}}
+  \let\fr/is{\grip/frame/rows{3}{\w/h#draw\b/s#draw\r/c#draw\b/l#draw}}
+  \fr/is#draw
+}
+
+\p{The reconstruction exhibits both regimes of \ref{grip-00CR}:}
+
+\ol{
+  \li{\strong{Positive coupling (#{\beta > 0}).} Since #{\tanh\beta > 0},
+  #{\ker \widehat{T} = \{0\}}, so #{\mathcal{H}_{\mathrm{OS}} \cong \mathbb{C}^2}.
+  The normalized transfer operator has spectrum #{\{1, \tanh\beta\}}, transfer
+  spectral gap #{1 - \tanh\beta}, and Osterwalder-Schrader Hamiltonian
+  #{H_{\mathrm{OS}} = -\log \widehat{T}} with mass gap}
+  ##{
+    m(\beta) = -\log(\tanh\beta) > 0.
+  }
+
+  \li{\strong{Infinite-temperature degeneracy (#{\beta = 0}) and non-ideal
+  radical.} At #{\beta = 0}, #{\widehat{T}_0 = \tfrac{1}{2}\begin{pmatrix} 1 & 1 \\ 1 & 1 \end{pmatrix}}
+  has one-dimensional radical #{\mathcal{N} = \mathbb{C} \cdot (1, -1)^T}, so
+  the OS quotient collapses to #{\mathcal{H}_{\mathrm{OS}} \cong \mathbb{C}}
+  (infinite mass gap). Viewing #{H_0 = \mathbb{C}^{\{+1, -1\}}} as the
+  commutative #{C^*}-algebra of functions on one spin with pointwise product,
+  #{F = (1, -1) \in \mathcal{N}} and #{G = (1, 0)} satisfy #{F G = (1, 0)}
+  with}
+  ##{
+    \|F G\|_{\mathrm{OS}}^2
+    = \langle F G, \widehat{T}_0 (F G) \rangle
+    = \frac{1}{2} \neq 0.
+  }
+  \p{Thus #{F G \notin \mathcal{N}}, directly showing that the OS radical
+  #{\mathcal{N}} is a linear subspace and not an ideal of the half-space
+  algebra (\ref{grip-00CR} (2)).}
+}

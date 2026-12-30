@@ -33,13 +33,15 @@
 %   \pic{grip treelvl={id=<id>, level=<n>, label=<text>}};
 %   \pic{grip treenode={id=<id>, level=<n>, col=<x>, label=<math>, parent=<id>, role=node|sep}};
 %   \pic{grip qwire={id=<id>, label=<math>, botlabel=<math>, discard=<row>,
-%                    start=<row>, end=<row>, skip={<r1>,...}}};
+%                    unit=<row>, start=<row>, end=<row>, skip={<r1>,...}}};
+%   \pic{grip reflcut={id=<id>, from=<wire id>, to=<wire id>, row=<n>, label=<text>}};
 %   \pic{grip qbox={id=<id>, from=<wire id>, to=<wire id>, row=<n>,
 %                   role=cptp|pure|cond|mod, label=<math>}};
 %   \pic{grip qbend={id=<id>, from=<wire id>, to=<wire id>, row=<n>,
 %                    role=cup|cap, label=<math>}};
 %   \begin{gripstep} ... \end{gripstep}
 %   \gripeq{<rule>}{<scalar>}
+%   \gripgeq{<rule>}{<scalar>}
 %   \gripswap{<row 1>}{<row 2>}{<product 1>}{<product 2>}
 %   \gripprod{<scalar product>}
 %   \griproadmap
@@ -108,6 +110,8 @@
   grip treelvl/.style={font=\scriptsize\itshape, text=black!65, anchor=east},
   grip treeedge/.style={line width=0.7pt, draw=black!75},
   grip qwire/.style={line width=0.75pt, double, double distance=1.2pt},
+  grip qunit/.style={draw=black, line width=0.75pt, fill=white, rounded corners=2pt, minimum width=4.8mm, minimum height=3.8mm, inner sep=1pt, font=\scriptsize},
+  grip reflcut/.style={draw=black!65, densely dashed, line width=0.75pt},
   grip qbox cptp/.style={draw, double, double distance=0.9pt, fill=white, rounded corners=2pt, minimum height=5.8mm, inner sep=2.2pt},
   grip qbox pure/.style={draw, line width=0.8pt, fill=white, rounded corners=1pt, minimum height=5.8mm, inner sep=2pt},
   grip qbox cond/.style={draw, double, double distance=0.9pt, fill=black!10, rounded corners=2pt, minimum height=5.8mm, inner sep=2.2pt},
@@ -124,7 +128,7 @@
     id/.initial=, label/.initial=, botlabel/.initial=,
     parity/.initial=even, botparity/.initial=, splitrow/.initial=,
     rparity/.initial=even,
-    close/.initial=, closeproj/.initial=, reszero/.initial=, discard/.initial=, start/.initial=, end/.initial=, skip/.initial=,
+    close/.initial=, closeproj/.initial=, reszero/.initial=, discard/.initial=, unit/.initial=, start/.initial=, end/.initial=, skip/.initial=,
     from/.initial=, to/.initial=, row/.initial=1,
     style/.initial=copy, dir/.initial=dot, role/.initial=intertwiner,
     fscup/.initial=none, param/.initial=,
@@ -611,18 +615,23 @@
     \fi
   }},
   pics/grip qwire/.style={code={%
-    \pgfkeys{/grip/item/.cd, id=, label=, botlabel=, discard=, start=, end=, skip=, #1}%
+    \pgfkeys{/grip/item/.cd, id=, label=, botlabel=, discard=, unit=, start=, end=, skip=, #1}%
     \global\advance\grip@ncols by 1
     \edef\grip@id{\grip@k{id}}%
     \pgfmathsetmacro\grip@x{\the\grip@ncols*\grip@g{dx}}%
     \edef\grip@start{\grip@k{start}}%
     \edef\grip@end{\grip@k{end}}%
     \edef\grip@disc{\grip@k{discard}}%
+    \edef\grip@unit{\grip@k{unit}}%
     \edef\grip@skip{\grip@k{skip}}%
-    \ifx\grip@start\@empty
-      \pgfmathsetmacro\grip@yt{0}%
+    \ifx\grip@unit\@empty
+      \ifx\grip@start\@empty
+        \pgfmathsetmacro\grip@yt{0}%
+      \else
+        \pgfmathsetmacro\grip@yt{-\grip@start*\grip@g{row}}%
+      \fi
     \else
-      \pgfmathsetmacro\grip@yt{-\grip@start*\grip@g{row}}%
+      \pgfmathsetmacro\grip@yt{-\grip@unit*\grip@g{row}}%
     \fi
     \ifx\grip@disc\@empty
       \ifx\grip@end\@empty
@@ -648,8 +657,16 @@
         \fi}%
       \grip@drawseg{\grip@x}{\grip@ycur}{\grip@yb}{qwire}%
     \fi
-    \ifx\grip@start\@empty
-      \grip@label{\grip@id/top}{south}{0,\grip@g{gap}}{\grip@k{label}}%
+    \ifx\grip@unit\@empty
+      \ifx\grip@start\@empty
+        \grip@label{\grip@id/top}{south}{0,\grip@g{gap}}{\grip@k{label}}%
+      \fi
+    \else
+      \node[grip qunit] (\grip@id/unit) at (\grip@x,\grip@yt) {$\mathbb{I}$};
+      \pgfkeysgetvalue{/grip/item/label}{\grip@ul}%
+      \ifx\grip@ul\@empty\else
+        \grip@label{\grip@id/unit.north}{south}{0,\grip@g{gap}}{\grip@k{label}}%
+      \fi
     \fi
     \ifx\grip@disc\@empty
       \ifx\grip@end\@empty
@@ -681,6 +698,20 @@
       \fi
       \coordinate (\grip@id/seg) at (\grip@x,{-(\grip@disc-0.55)*\grip@g{row}});
       \expandafter\grip@mark@closed\expandafter{\grip@id}%
+    \fi
+  }},
+  pics/grip reflcut/.style={code={%
+    \pgfkeys{/grip/item/.cd, id=, label=, from=, to=, row=1, #1}%
+    \pgfmathsetmacro\grip@yr{-\grip@k{row}*\grip@g{row}}%
+    \path let \p1=(\grip@k{from}/top), \p2=(\grip@k{to}/top) in
+      coordinate (grip@rc1) at (\x1-0.46cm,\grip@yr cm)
+      coordinate (grip@rc2) at (\x2+0.46cm,\grip@yr cm);
+    \draw[grip reflcut] (grip@rc1) -- (grip@rc2);
+    \node[inner sep=0pt, fit=(grip@rc1)(grip@rc2)] (\grip@k{id}) {};
+    \pgfkeysgetvalue{/grip/item/label}{\grip@rl}%
+    \ifx\grip@rl\@empty\else
+      \node[grip label, anchor=west, text=black!70, font=\scriptsize\itshape]
+        at ([xshift=2.5pt]grip@rc2) {\grip@rl};
     \fi
   }},
   pics/grip qbox/.style={code={%
@@ -778,6 +809,10 @@
 % rule-labeled equality: rule above, scalar factor below
 \newcommand\gripeq[2]{\;\mathrel{\overset{\raisebox{3pt}{\scriptsize #1}}%
   {\underset{\raisebox{-2pt}{$\scriptstyle #2$}}{\;=\;}}}\;}
+
+% rule-labeled inequality: rule above, optional annotation below
+\newcommand\gripgeq[2]{\;\mathrel{\overset{\raisebox{3pt}{\scriptsize #1}}%
+  {\underset{\raisebox{-2pt}{$\scriptstyle #2$}}{\;\ge\;}}}\;}
 
 % running scalar readout displayed cleanly beside a derivation chain
 \newcommand\gripprod[1]{\quad\mbox{\small$\bigl[\text{scalar: }#1\bigr]$}}
