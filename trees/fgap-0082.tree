@@ -1,51 +1,61 @@
 \import{fgap-macros}
 \meta{agent-authored}{true}
 \taxon{Example}
-\title{Explicit commutant projectors along the four-step reduction of HF}
+\title{Concrete quaternion-matrix action of the commutant projectors on HF}
 \tag{fgap}
 \tag{math}
 \tag{group-algebra}
 \date{2026-12-30}
 
-\p{Evaluating \ref{fgap-007T} explicitly on the 32-dimensional real
-single-generation bimodule #{\mathcal{H}_F = \mathrm{Cl}(0, 2)^{2 \times 4}}
-(rows indexed by left #{\mathrm{Sp}(2)_L}, columns #{1, 2, 3} by color and
-column #{4} by leptons, \ref{fgap-002T}) exhibits the 4 real commutant
-stages directly:}
+\p{Computing directly on #{2 \times 4} matrices
+#{X = (X_{i j}) \in \mathrm{Cl}(0, 2)^{2 \times 4}} (rows #{1, 2} for left
+#{\mathrm{Sp}(2)_L}, columns #{1, 2, 3} for color, column #{4} for leptons,
+\ref{fgap-002T}) makes the obstruction and 6-block commutant of
+\ref{fgap-007T} concrete:}
 
 \ul{
-  \li{\strong{Unbroken stage.} Any real-linear map commuting with left
-  #{\mathrm{Sp}(2)_L} acts on the right by #{M_4(\mathrm{Cl}(0, 2))};
-  requiring commutation with right #{\mathrm{Sp}(3, 1)_R} leaves only
-  #{\mathbb{R} \cdot I_{32}} (real dimension 1). Thus
+  \li{\strong{Unbroken failure of #{I_4} versus commuting #{A_4} permutations.}
+  Inside #{\mathrm{Cl}(0, 2)} (#{E_1 E_2 = E_3}), right multiplication
+  #{I_4(X) = X E_1} fails to commute with the unbroken right
+  #{\mathrm{Sp}(3, 1)_R} element #{B := R(E_2 \cdot \mathrm{id}_4)}
+  (since #{(-E_2)\eta E_2 = \eta}) because
   ##{
-  \operatorname{End}_{\mathrm{Sp}(2)_L \times \mathrm{Sp}(3, 1)_R}(\mathcal{H}_F \otimes_{\mathbb{R}} \mathbb{R}^3) \cong M_3(\mathbb{R}),
+  \bigl([I_4, B] X\bigr)_{i j}
+  = X_{i j}(E_2 E_1 - E_1 E_2)
+  = -2 X_{i j} E_3 \neq 0.
   }
-  so every commuting #{2T}-action factors through
-  #{\mathbb{R}[2T]_+ \cong \mathbb{R}[A_4]}.}
-  \li{\strong{Internal #{I_4} stage.} Fixing right
-  #{I_4 := R(\operatorname{diag}(E_1, E_1, E_1, E_1))} reduces
-  #{\mathrm{Sp}(3, 1)_R \to \mathrm{U}(3, 1)_R} and enlarges the commutant
-  to #{\operatorname{span}_{\mathbb{R}}\{I_{32}, I_4\} \cong \mathrm{Cl}(0, 1)}
-  (real dimension 2), enabling balanced tensoring
-  #{\mathcal{H}_F \otimes_{\mathrm{Cl}(0, 1)} W} of real dimension 96 for
-  any 3-dimensional #{\mathrm{Cl}(0, 1)}-module #{W}.}
-  \li{\strong{Polarization #{J_0} stage.} Adding right
-  #{J_0 := R(\operatorname{diag}(I_3, -1))} creates orthogonal idempotents
+  This exhibits explicitly why #{I_4} is excluded from the joint
+  #{\mathrm{Sp}(2)_L \times \mathrm{Sp}(3, 1)_R} commutant
+  #{\mathbb{R} \cdot I_{32}} (\ref{fgap-007T}): any right scalar
+  #{R(q \cdot \mathrm{id}_4)} commuting with both #{I_4} and #{B} lies in
+  #{Z(\mathrm{Cl}(0, 2)) = \mathbb{R}}. On
+  #{\mathcal{H}_F \otimes_{\mathbb{R}} \mathbb{R}^3},
+  the cyclic shift #{C(X_1, X_2, X_3) := (X_2, X_3, X_1)} and sign flip
+  #{S(X_1, X_2, X_3) := (X_1, -X_2, -X_3)} generate #{A_4 \subset \mathrm{SO}(3)}
+  commuting with #{\mathrm{Sp}(2)_L \times \mathrm{Sp}(3, 1)_R}, with
+  #{(-1)_{2T} \mapsto +I} annihilating #{\mathbb{R}[2T]_-}.}
+  \li{\strong{Row-2 splitting under #{I_R I_4}.} Locally on #{\mathcal{H}_F},
+  set #{\Pi_1 := \tfrac{1}{2}(I_{32} + \gamma)},
+  #{\Pi_2 := \tfrac{1}{2}(I_{32} - \gamma)},
+  #{P_q := \tfrac{1}{2}(I_{32} + J_0)}, and
+  #{P_\ell := \tfrac{1}{2}(I_{32} - J_0)} with
+  #{J_0 = R(\operatorname{diag}(I_3, -1))}. Because
+  #{I_R = L(\operatorname{diag}(0, E_1))} obeys #{I_R^2 = -\Pi_2},
+  #{I_4^2 = -I_{32}}, and #{[I_R, I_4] = 0}, the product #{I_R I_4} acts on
+  row 2 by #{X_{2 j} \mapsto E_1 X_{2 j} E_1} with
+  #{(I_R I_4)^2 = \Pi_2}. On the basis #{\{1, E_1, E_2, E_3\}},
   ##{
-  \begin{aligned}
-  P_q &= \frac{1}{2}(I_{32} + J_0) = R(\operatorname{diag}(I_3, 0)), \\
-  P_\ell &= \frac{1}{2}(I_{32} - J_0) = R(\operatorname{diag}(0, 1)),
-  \end{aligned}
-  }
-  doubling the commutant to #{\mathrm{Cl}(0, 1) P_q \oplus \mathrm{Cl}(0, 1) P_\ell}
-  (real dimension 4) and separating quark and lepton flavor modules.}
-  \li{\strong{Chiral #{G_{1 4}} stage.} Adding chirality #{\gamma} and
-  right-handed weak projection #{I_R} splits #{P_q} into #{P_{Q_L}, P_{u_R}, P_{d_R}}
-  and #{P_\ell} into #{P_{L_L}, P_{\nu_R}, P_{e_R}}, yielding the
-  12-dimensional commutant
-  ##{
-  \operatorname{End}_{G_{1 4}}(\mathcal{H}_F) = \bigoplus_s \mathrm{Cl}(0, 1) P_s
-  }
-  over all 6 chiral multiplets.}
+  E_1(a + b E_1) E_1 = -(a + b E_1),
+  \qquad
+  E_1(c E_2 + d E_3) E_1 = +(c E_2 + d E_3).
+  }}
+  \li{\strong{Six-block #{\mathrm{Cl}(0, 1)^{\oplus 6}} action.} Hence
+  #{\Pi_\pm := \tfrac{1}{2}(\Pi_2 \pm I_R I_4)} split each row-2 entry
+  orthogonally into #{\operatorname{span}\{1, E_1\}} (#{\Pi_-}:
+  #{u_R, \nu_R}) and #{\operatorname{span}\{E_2, E_3\}} (#{\Pi_+}:
+  #{d_R, e_R}). Intersecting #{\Pi_1, \Pi_-, \Pi_+} with #{P_q, P_\ell}
+  partitions #{\mathcal{H}_F} into 6 blocks of real dimensions
+  #{12 + 4 + 6 + 2 + 6 + 2 = 32}, on which any
+  #{(z_s) \in \mathrm{Cl}(0, 1)^{\oplus 6}} acts independently by right
+  multiplication #{z_s = a_s + b_s E_1}.}
 }
