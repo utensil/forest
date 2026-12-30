@@ -1,0 +1,94 @@
+\import{fsip-macros}
+\meta{agent-authored}{true}
+\taxon{Example}
+\title{Exact cubic fold normal form and rational canard expansion}
+\tag{fsip}
+\tag{math}
+\tag{dynamical-systems}
+\date{2026-12-30}
+
+\p{Analyze the planar cubic Van der Pol [fast–slow controlled system](fsip-00DN)
+with slow control parameter #{a = a_0 + u}
+\citet{sec. 3.1, Thm. 3.1}{krupa2001extending}
+\citet{ch. 8}{kuehn2015multiple}:}
+
+\ol{
+\li{\strong{Critical manifold and fold normal form:} Consider
+##{
+\dot{\phi} = a - \sigma,
+\qquad
+\varepsilon\dot{\sigma} = \phi - \left(\frac{1}{3}\sigma^3 - \sigma\right)
+\qquad (0 < \varepsilon \ll 1).
+}
+The [critical manifold](fsip-00DN) #{S_0 : \phi = \frac{1}{3}\sigma^3 - \sigma}
+has fast derivative #{\partial_\sigma h = 1 - \sigma^2}, so its outer sheets
+#{|\sigma| > 1} are attracting, its middle sheet #{|\sigma| < 1} is repelling,
+and #{(\sigma_*, \phi_*) = (1, -2 / 3)} is a non-degenerate
+[fold singularity](fsip-00DN) (becoming a canard point at #{a = 1}). Shifting
+#{\tilde{\sigma} := \sigma - 1}, #{\tilde{\phi} := \phi + 2 / 3}, and
+#{\mu := 1 - a} yields
+##{
+\dot{\tilde{\phi}} = -\mu - \tilde{\sigma},
+\qquad
+\varepsilon\dot{\tilde{\sigma}} = \tilde{\phi} - \tilde{\sigma}^2 - \frac{1}{3}\tilde{\sigma}^3.
+}}
+\li{\strong{Exact rational canard transition curve:} Seeking an invariant
+canard graph passing smoothly through the fold in formal series
+##{
+\tilde{\phi}(\tilde{\sigma})
+= \tilde{\sigma}^2 + \frac{1}{3}\tilde{\sigma}^3
++ \sum_{n \ge 1} \varepsilon^n \phi_n(\tilde{\sigma}),
+\qquad
+\mu(\varepsilon) = \sum_{n \ge 1} \mu_n \varepsilon^n,
+}
+substituting into #{\dot{\tilde{\phi}} = \tilde{\phi}'(\tilde{\sigma})\dot{\tilde{\sigma}}}
+gives
+##{
+-\varepsilon(\mu + \tilde{\sigma})
+= \bigl(2\tilde{\sigma} + \tilde{\sigma}^2 + \varepsilon\phi_1' + \cdots\bigr)
+\bigl(\varepsilon\phi_1 + \varepsilon^2\phi_2 + \cdots\bigr).
+}
+Matching orders of #{\varepsilon} yields regular coefficients
+##{
+\phi_1(\tilde{\sigma}) = -\frac{1}{2 + \tilde{\sigma}},
+\qquad
+\phi_2(\tilde{\sigma}) = -\frac{12 + 6\tilde{\sigma} + \tilde{\sigma}^2}{8(2 + \tilde{\sigma})^4},
+}
+whose origin values force #{-\mu_1 = \phi_1'(0)\phi_1(0) = -1 / 8} and
+#{-\mu_2 = \phi_1'(0)\phi_2(0) + \phi_2'(0)\phi_1(0) = -3 / 32}, yielding
+##{
+a_c(\varepsilon) = 1 - \frac{1}{8}\varepsilon - \frac{3}{32}\varepsilon^2 + O(\varepsilon^3).
+}
+At #{\varepsilon = 0.05}, this evaluates to #{a_c \approx 0.99352} (matching
+numerical integration #{a_c \approx 0.99349} to #{O(\varepsilon^3)}): shifting
+control #{u} across #{a_c(\varepsilon) - a_0} by #{O(\varepsilon)} redirects
+the trajectory from a small right-branch cycle onto a full #{O(1)} jump across
+to the left attracting sheet.}
+}
+
+\texfig{\begin{tikzpicture}[scale=0.88, >=Stealth, font=\footnotesize]
+  \draw[->, thick] (0.0,1.55) -- (5.25,1.55) node[right] {$\sigma$};
+  \draw[->, thick] (2.50,0.05) -- (2.50,3.25) node[above] {$\phi$};
+  \draw (3.65,1.55) -- (3.65,1.47) node[below, font=\scriptsize] {$+1$};
+  \draw (1.35,1.55) -- (1.35,1.63) node[above, font=\scriptsize] {$-1$};
+  \draw[very thick, black!45, domain=-2.05:-1.0, samples=30] plot ({2.5+1.15*\x}, {1.55+1.35*(\x*\x*\x/3.0 - \x)});
+  \draw[very thick, black!45, domain=1.0:2.05, samples=30] plot ({2.5+1.15*\x}, {1.55+1.35*(\x*\x*\x/3.0 - \x)});
+  \draw[very thick, dotted, black!65, domain=-1.0:1.0, samples=30] plot ({2.5+1.15*\x}, {1.55+1.35*(\x*\x*\x/3.0 - \x)});
+  \fill[black] (3.65,0.65) circle (2.4pt);
+  \node[below right=1pt, font=\scriptsize] at (3.65,0.65) {fold $(1, -2 / 3)$};
+  \draw[thick, ->] plot[smooth] coordinates {
+    (4.28,1.11) (4.09,0.85) (3.84,0.66) (3.56,0.62) (3.26,0.74) (2.94,0.96) (2.62,1.06) (2.14,1.13) (1.20,1.24) (0.57,1.41) (0.51,1.59) (0.65,1.95) (0.85,2.29) (1.13,2.61) (1.67,2.87) (2.36,2.97) (4.03,3.00) (4.64,2.98)
+  };
+  \draw[thick, dashed, ->] plot[smooth] coordinates {
+    (4.28,1.11) (4.09,0.85) (3.84,0.66) (3.56,0.62) (3.26,0.74) (3.12,0.85) (3.07,0.98) (3.32,1.04) (3.63,1.05) (3.94,1.04) (4.11,1.02)
+  };
+  \draw[fill=white, draw=black!50] (5.55,1.85) rectangle (9.05,3.15);
+  \draw[very thick, black!45] (5.70,2.92) -- (6.08,2.92);
+  \node[right, font=\scriptsize] at (6.12,2.92) {$S_0$ attracting};
+  \draw[very thick, dotted, black!65] (5.70,2.62) -- (6.08,2.62);
+  \node[right, font=\scriptsize] at (6.12,2.62) {$S_0$ repelling};
+  \draw[thick] (5.70,2.32) -- (6.08,2.32);
+  \node[right, font=\scriptsize] at (6.12,2.32) {$a < a_c$ (left jump)};
+  \draw[thick, dashed] (5.70,2.02) -- (6.08,2.02);
+  \node[right, font=\scriptsize] at (6.12,2.02) {$a > a_c$ (right jump)};
+\end{tikzpicture}}

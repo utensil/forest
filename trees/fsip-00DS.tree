@@ -1,0 +1,92 @@
+\import{fsip-macros}
+\meta{agent-authored}{true}
+\taxon{Example}
+\title{Adversarial linear-drift discriminating kernel and collapse threshold}
+\tag{fsip}
+\tag{math}
+\tag{dynamical-systems}
+\date{2026-12-30}
+
+\p{Extend the two-variable system of \ref{fsip-00AF} on
+#{K := [\phi_0, 1] \times [0, 1]} (#{0 < \phi_0 < 1}) into a
+[differential viability game](fsip-00DR) with opposing ambient drain
+#{-\kappa v}:}
+
+\ol{
+\li{\strong{Worst-case barrier ODE:} Consider
+##{
+\dot{\phi} = -\alpha\phi + \beta\sigma u - \kappa v,
+\qquad
+\varepsilon\dot{\sigma} = \gamma\sigma(1 - \sigma),
+\qquad
+u \in [0, u_m],\; v \in [0, v_m],
+}
+with #{\alpha, \beta, \gamma, \varepsilon, \kappa, u_m > 0}, #{v_m \ge 0},
+#{M := \beta u_m / \alpha > \phi_0}, normalized opposing drain
+#{c := \kappa v_m / \alpha \ge 0}, and timescale ratio
+#{\lambda := \varepsilon\alpha / \gamma = 1}. Because #{f} is additively
+separable in #{u} and #{v}, the [Isaacs condition](fsip-00DR) holds
+identically; the extremal lower-barrier controls are #{u = u_m} and
+#{v = v_m}, shifting the lower-edge tangency point (#{\dot{\phi} = 0} at
+#{\phi = \phi_0}) upward to #{\sigma_T(v_m) := (\phi_0 + c) / M}.}
+\li{\strong{Exact closed-form discriminating kernel and collapse threshold:}
+Whenever #{\phi_0 + c < M} (so #{0 < \sigma_T(v_m) < 1}), dividing #{\dot{\phi}}
+by #{\dot{\sigma}} and multiplying by the integrating factor
+#{\sigma / (1 - \sigma)} yields
+##{
+\begin{aligned}
+\frac{d}{d\sigma}\left(\frac{\sigma}{1 - \sigma}\,\phi\right)
+&= \frac{M\sigma - c}{(1 - \sigma)^2} \\
+&= \frac{d}{d\sigma}\left(\frac{M - c}{1 - \sigma} + M\ln(1 - \sigma)\right).
+\end{aligned}
+}
+Integrating backward from #{(\phi_0, \sigma_T)} gives the exact
+[discriminating kernel](fsip-00DR) boundary on #{\sigma_0 \le \sigma \le \sigma_T}:
+##{
+\begin{aligned}
+\phi_*^{(v_m)}(\sigma)
+&= \frac{1 - \sigma}{\sigma}\left[
+\frac{\sigma_T}{1 - \sigma_T}\,\phi_0
++ (M - c)\left(\frac{1}{1 - \sigma} - \frac{1}{1 - \sigma_T}\right)\right. \\
+&\quad \left. + M\ln\frac{1 - \sigma}{1 - \sigma_T}\right],
+\end{aligned}
+}
+where #{\sigma_0(v_m)} solves #{\phi_*^{(v_m)}(\sigma_0) = 1}.}
+\li{\strong{Numerical contraction and complete collapse:} At #{\phi_0 = 0.25}
+and #{M = 1.5}, raising #{c} through #{0, 0.35, 0.70} pushes the tangency point
+#{\sigma_T} through #{1 / 6, 0.40, 0.6333} and the upper intercept #{\sigma_0}
+through #{0.0233, 0.1166, 0.2737} (with #{\phi_*^{(v_m)}(0.25) \approx 0.3541}
+at #{c = 0.35}), strictly contracting #{\operatorname{Disc}(K) \subsetneq \mathcal{V}_K}.
+Once #{\phi_0 + \kappa v_m / \alpha > M}, even maximum control at #{\sigma = 1}
+obeys #{\dot{\phi} \le \alpha(M - c - \phi_0) < 0} across #{K}, collapsing
+#{\operatorname{Disc}(K) = \emptyset} identically.}
+}
+
+\texfig{\begin{tikzpicture}[scale=0.90, >=Stealth, font=\footnotesize]
+  \fill[black!18] (1.3685,3.50) -- plot[domain=0.2737:0.6333, samples=60] ({5*\x}, {3.5*((1-\x)/\x)*( (0.6333/0.3667)*0.25 + 0.80*(1/(1-\x) - 1/0.3667) + 1.5*ln((1-\x)/0.3667) )}) -- (5.0,0.875) -- (5.0,3.50) -- cycle;
+  \fill[black!9] (0.5830,3.50) -- plot[domain=0.1166:0.4000, samples=60] ({5*\x}, {3.5*((1-\x)/\x)*( (0.4/0.6)*0.25 + 1.15*(1/(1-\x) - 1/0.6) + 1.5*ln((1-\x)/0.6) )}) -- (3.1667,0.875) -- plot[domain=0.6333:0.2737, samples=60] ({5*\x}, {3.5*((1-\x)/\x)*( (0.6333/0.3667)*0.25 + 0.80*(1/(1-\x) - 1/0.3667) + 1.5*ln((1-\x)/0.3667) )}) -- cycle;
+  \draw[thick] (0,0.875) rectangle (5.0,3.50);
+  \draw[->, thick] (0,0) -- (5.45,0) node[right] {$\sigma$};
+  \draw[->, thick] (0,0) -- (0,3.90) node[above] {$\phi$};
+  \node[left] at (0,0.875) {$\phi_0$};
+  \node[left] at (0,3.50) {$1$};
+  \node[below] at (5.0,0) {$1$};
+  \node[below left] at (0,0) {$0$};
+  \draw[thick, dotted, domain=0.0233:0.1667, samples=50] plot ({5*\x}, {3.5*((1-\x)/\x)*( (0.1667/0.8333)*0.25 + 1.5*(1/(1-\x) - 1/0.8333) + 1.5*ln((1-\x)/0.8333) )});
+  \draw[thick, dashed, domain=0.1166:0.4000, samples=60] plot ({5*\x}, {3.5*((1-\x)/\x)*( (0.4/0.6)*0.25 + 1.15*(1/(1-\x) - 1/0.6) + 1.5*ln((1-\x)/0.6) )});
+  \draw[very thick, domain=0.2737:0.6333, samples=60] plot ({5*\x}, {3.5*((1-\x)/\x)*( (0.6333/0.3667)*0.25 + 0.80*(1/(1-\x) - 1/0.3667) + 1.5*ln((1-\x)/0.3667) )});
+  \fill[black] (0.8333,0.875) circle (1.9pt);
+  \fill[black] (2.0000,0.875) circle (2.0pt);
+  \fill[black] (3.1667,0.875) circle (2.1pt);
+  \node[below=2pt, font=\scriptsize] at (0.83,0.85) {$\sigma_T(0)$};
+  \node[below=2pt, font=\scriptsize] at (2.00,0.85) {$\sigma_T(0.35)$};
+  \node[below=2pt, font=\scriptsize] at (3.25,0.85) {$\sigma_T(0.70)$};
+  \node[align=center, font=\scriptsize] at (3.75,2.35) {$\operatorname{Disc}(K)$\\shrinks as $c$ grows};
+  \draw[fill=white, draw=black!50] (5.55,1.85) rectangle (8.35,3.10);
+  \draw[thick, dotted] (5.70,2.85) -- (6.08,2.85);
+  \node[right, font=\scriptsize] at (6.12,2.85) {$c = 0$ ($\mathcal{V}_K$)};
+  \draw[thick, dashed] (5.70,2.48) -- (6.08,2.48);
+  \node[right, font=\scriptsize] at (6.12,2.48) {$c = 0.35$};
+  \draw[very thick] (5.70,2.10) -- (6.08,2.10);
+  \node[right, font=\scriptsize] at (6.12,2.10) {$c = 0.70$};
+\end{tikzpicture}}
