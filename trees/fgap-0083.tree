@@ -1,0 +1,133 @@
+\import{fgap-macros}
+\meta{agent-authored}{true}
+\taxon{Proposition}
+\title{Continuous real group algebras, Stage 2 Schur equivalence, and the non-compact L1 obstruction}
+\tag{fgap}
+\tag{math}
+\tag{group-algebra}
+\tag{lie-groups}
+\date{2026-12-30}
+
+\p{Let #{G} be a real Lie group (connected, disconnected, or finite
+discrete) with left Haar measure #{\mu_L} and modular function
+#{\Delta : G \to \mathbb{R}_{> 0}}, #{d\mu_L(x y) = \Delta(y)\,d\mu_L(x)}
+\citet{ch. VIII, sec. 2}{knapp2002lie}. Equip
+#{\mathcal{A}_{\mathbb{R}}(G) := C_c^\infty(G, \mathbb{R})} with
+##{
+(f_1 * f_2)(x) := \int_G f_1(y)\,f_2(y^{-1} x)\,d\mu_L(y),
+\qquad
+f^*(g) := \Delta(g)^{-1} f(g^{-1})
+}
+(#{\Delta \equiv 1} for finite, compact, or semisimple #{G}). For a
+finite-dimensional continuous real module #{(\rho, V)}, define
+##{
+\pi_\rho(f) := \int_G f(g)\,\rho(g)\,d\mu_L(g) \in \operatorname{End}_{\mathbb{R}}(V).
+}}
+
+\ol{
+  \li{\strong{Irreducible Stage 2 equivalence.} If #{(\rho, V)} is
+  irreducible over #{\mathbb{R}} with real division centralizer
+  #{D_V := \operatorname{End}_G(V)} (\ref{fgap-004W}) and
+  #{m := \dim_{D_V} V}, then
+  ##{
+  \pi_\rho\bigl(\mathcal{A}_{\mathbb{R}}(G)\bigr)
+  = \operatorname{span}_{\mathbb{R}} \rho(G)
+  = \operatorname{End}_{D_V}(V)
+  \cong M_m(D_V).
+  }}
+  \li{\strong{Semisimple modules and connectedness.} If
+  #{V \cong \bigoplus_{i = 1}^k V_i^{\oplus n_i}} (#{n_i \ge 1}) is
+  semisimple with pairwise non-isomorphic irreducibles #{V_i}
+  (#{D_i := \operatorname{End}_G(V_i)}, #{m_i := \dim_{D_i} V_i},
+  #{E_V := \operatorname{End}_G(V)}), then
+  ##{
+  \pi_\rho\bigl(\mathcal{A}_{\mathbb{R}}(G)\bigr)
+  = \operatorname{End}_{E_V}(V)
+  \cong \prod_{i = 1}^k M_{m_i}(D_i).
+  }
+  When #{G} is connected, #{U_{\mathbb{R}}(\mathfrak{g})}
+  \citet{ch. III, sec. 1}{knapp2002lie} satisfies
+  ##{
+  d\rho\bigl(U_{\mathbb{R}}(\mathfrak{g})\bigr)
+  = \pi_\rho\bigl(\mathcal{A}_{\mathbb{R}}(G)\bigr),
+  }
+  whereas for disconnected #{G} with identity component #{G_0},
+  #{d\rho(U_{\mathbb{R}}(\mathfrak{g})) = \operatorname{span}_{\mathbb{R}} \rho(G_0)}
+  misses non-trivial actions of #{G / G_0}.}
+  \li{\strong{Non-compact #{L^1} obstruction and indefinite involution.}
+  If #{G} is connected, non-compact, and simple, no non-trivial
+  finite-dimensional continuous real module #{(\rho, V)} preserves a
+  positive-definite inner product; thus #{\pi_\rho} extends continuously to
+  #{L^1(G, \mathbb{R})} only when #{\rho} is trivial, and
+  #{L^2(G, \mathbb{R})} has no non-zero finite-dimensional #{G}-invariant
+  subspace. Whenever #{\rho(G)} preserves a non-degenerate bilinear form
+  #{\beta} on #{V}, #{\pi_\rho(f^*) = \pi_\rho(f)^{\#\beta}}.}
+}
+
+\proof{
+\p{\strong{Part 1.} Left-invariance of #{\mu_L} and
+#{d\mu_L(g^{-1}) = \Delta(g)^{-1} d\mu_L(g)} make #{\mathcal{A}_{\mathbb{R}}(G)}
+an associative real #{*}-algebra and #{\pi_\rho} a homomorphism. Since
+#{W_0 := \operatorname{span}_{\mathbb{R}} \rho(G)} is closed in
+#{\operatorname{End}_{\mathbb{R}}(V)}, #{\pi_\rho(f) \in W_0} for all #{f}.}
+
+\p{Conversely, for #{g_0 \in G}, choose non-negative
+#{h_n \in C_c^\infty(G, \mathbb{R})} (#{\int_G h_n\,d\mu_L = 1})
+shrinking to the identity and set #{f_n(x) := h_n(g_0^{-1} x)}.
+Left-invariance gives
+##{
+\pi_\rho(f_n) = \int_G h_n(y)\,\rho(g_0 y)\,d\mu_L(y) \longrightarrow \rho(g_0).
+}
+Since #{A := \pi_\rho(\mathcal{A}_{\mathbb{R}}(G)) \subseteq W_0} is
+closed, #{\rho(g_0) \in A} and #{A = W_0}. Because #{V} is simple over
+#{A} with #{\operatorname{End}_A(V) = D_V}, Jacobson Density and
+Wedderburn-Artin \citet{ch. II, secs. 2-3, 8}{knapp2007advanced} yield
+#{A = \operatorname{End}_{D_V}(V) \cong M_m(D_V)}.}
+
+\p{\strong{Part 2.} On semisimple #{V}, the same limit gives
+#{A = \operatorname{span}_{\mathbb{R}} \rho(G)}, so Wedderburn-Artin
+gives #{A = \operatorname{End}_{E_V}(V)}, matching the product of matrix
+rings above. For connected #{G}, #{B := d\rho(U_{\mathbb{R}}(\mathfrak{g}))}
+is closed, so
+##{
+\rho(\exp X) = \sum_{n = 0}^\infty \frac{1}{n!} d\rho(X)^n \in B
+\qquad (X \in \mathfrak{g}).
+}
+Exponentials generate #{G}, giving #{A \subseteq B}; differentiating
+#{\rho(\exp(t X)) \in A} at #{t = 0} gives #{B \subseteq A}. Applying this
+to #{G_0} gives #{B = \operatorname{span}_{\mathbb{R}} \rho(G_0)}, which
+equals #{\mathbb{R} I_V} on any non-trivial representation factoring
+through #{G / G_0}.}
+
+\p{\strong{Part 3.} Suppose non-trivial #{(\rho, V)} preserved a
+positive-definite inner product. Connectedness gives #{d\rho \neq 0}, so
+simplicity embeds #{\mathfrak{g} \hookrightarrow \mathfrak{so}(V)};
+restricting #{-\operatorname{tr}(X Y)} yields an #{\operatorname{ad}}-invariant
+positive-definite form on #{\mathfrak{g}}, forcing
+#{B(X, X) = \operatorname{tr}(\operatorname{ad}_X^2) \le 0} and
+contradicting #{B|_{\mathfrak{p}} > 0} (\ref{fgap-0045}, #{\mathfrak{p} \neq \{0\}}).
+Since #{\mathfrak{g} = [\mathfrak{g}, \mathfrak{g}]} forces
+#{\det \rho(g) = 1}, any bound #{\sup_G \|\rho(g)\| < \infty} makes
+#{\overline{\rho(G)} \subset \mathrm{SL}(V)} compact, and Haar averaging
+restores an invariant inner product; thus #{\sup_G \|\rho(g)\| = \infty}.}
+
+\p{Pick #{g_n \in G} with #{\|\rho(g_n)\| \to \infty} and set
+#{f_n(x) := h_n(g_n^{-1} x)} (#{\|f_n\|_{L^1} = 1}). Left-invariance gives
+#{\pi_\rho(f_n) = \rho(g_n)\,\pi_\rho(h_n)} with #{\pi_\rho(h_n) \to I_V}
+independently of #{g_n}, so #{\|\pi_\rho(f_n)\| \ge \tfrac{1}{2}\|\rho(g_n)\| \to \infty}
+for large #{n}, blocking any continuous #{L^1(G, \mathbb{R})} extension.}
+
+\p{Left translation is strongly continuous on #{L^2(G, \mathbb{R})}, so any
+finite-dimensional left-invariant #{W \subset L^2(G, \mathbb{R})} carries a
+continuous #{L^2}-unitary action, forcing trivial action and a.e.-constant
+elements, which vanish since #{\mu_L(G) = \infty}. Finally, if #{\rho(G)}
+preserves #{\beta} (#{\rho(g)^{\#\beta} = \rho(g^{-1})}), substituting
+#{h = g^{-1}} gives
+##{
+\beta\bigl(\pi_\rho(f) u, v\bigr)
+= \int_G f(h^{-1})\Delta(h)^{-1}\,\beta\bigl(u, \rho(h) v\bigr)\,d\mu_L(h)
+= \beta\bigl(u, \pi_\rho(f^*) v\bigr)
+}
+for all #{u, v \in V}, so non-degeneracy of #{\beta} yields
+#{\pi_\rho(f^*) = \pi_\rho(f)^{\#\beta}}.}
+}
