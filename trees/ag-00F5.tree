@@ -1,0 +1,27 @@
+\import{ag-macros}
+\meta{agent-authored}{true}
+\tag{ag}
+\tag{math}
+\taxon{Proposition}
+\title{Synthetic derivatives recover polynomial calculus}
+\date{2026-12-30}
+
+\p{In the \vocabk{big Zariski topos}{ag-00F3} #{\mathcal{Z}_k} over a [field](ag-002T) #{k}, every morphism #{f : R \to R} determines a unique morphism #{f' : R \to R}—its \em{synthetic derivative}—such that for every test object #{\Spec A \in \mathbf{Aff}_k^{\mathrm{fp}}}, all #{x \in A}, and all #{d \in D(\Spec A)},
+##{f_A(x + d) \;=\; f_A(x) + f'_A(x)\, d \qquad \text{in } A.}
+Moreover, #{f \mapsto f'} is #{k}-linear, satisfies the Leibniz rule #{(f g)' = f' g + f g'} and the chain rule #{(g \circ f)' = (g' \circ f) \cdot f'}, and agrees with the algebraic polynomial derivative of \ref{ag-003D} on every #{f \in k[x]} (\citet{Part I, Section 2}{kock2006synthetic}).}
+
+\proof{
+\p{Consider the shifted evaluation map #{R \times D \xrightarrow{+} R \xrightarrow{f} R}. By the cartesian-closed adjunction (\ref{ag-00F3}), it transposes to a morphism #{\widehat{f \circ +} : R \to R^D}. Composing with #{\alpha^{-1} : R^D \xrightarrow{\sim} R \times R} from \ref{ag-00F4} gives a unique pair of morphisms #{(f_0, f') : R \to R \times R} satisfying #{f_A(x + d) = (f_0)_A(x) + f'_A(x)\, d} for all #{x \in A} and #{d \in D(\Spec A)}. Setting #{d = 0} gives #{f_0 = f}, establishing existence and uniqueness of #{f'}.}
+
+\p{Linearity follows immediately from uniqueness of the slope morphism. For the Leibniz rule, expanding in #{A} with #{d^2 = 0} gives
+##{\begin{aligned}
+  (f g)_A(x + d) &\;=\; \bigl(f_A(x) + f'_A(x)\, d\bigr)\bigl(g_A(x) + g'_A(x)\, d\bigr) \\
+  &\;=\; f_A(x) g_A(x) + \bigl(f'_A(x) g_A(x) + f_A(x) g'_A(x)\bigr) d,
+\end{aligned}}
+so uniqueness of slope forces #{(f g)' = f' g + f g'}. For the chain rule, note that #{D(\Spec A)} is closed under multiplication by any #{r \in A} since #{(r d)^2 = r^2 d^2 = 0}; hence #{f'_A(x)\, d \in D(\Spec A)} and
+##{\begin{aligned}
+  g_A\bigl(f_A(x + d)\bigr) &\;=\; g_A\bigl(f_A(x) + f'_A(x)\, d\bigr) \\
+  &\;=\; g_A(f_A(x)) + g'_A(f_A(x)) f'_A(x)\, d,
+\end{aligned}}
+yielding #{(g \circ f)' = (g' \circ f) \cdot f'}. Finally, for a polynomial #{f \in k[x]}, evaluating at #{A = k[x, \epsilon] / (\epsilon^2)} with #{d = \epsilon} gives #{f(x + \epsilon) = f(x) + f'(x)\epsilon}, matching \ref{ag-003D} identically.}
+}

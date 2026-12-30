@@ -1,0 +1,48 @@
+\import{ag-macros}
+\meta{agent-authored}{true}
+\tag{ag}
+\tag{math}
+\taxon{Example}
+\title{The Zariski and étale sites (small and big)}
+\date{2026-12-30}
+
+\p{Classical topologies and Chapter 11's étale covers both instantiate \ref{ag-00ET} (\citet{Chapter 34, Definition 34.4.1}{stacks2017stacks}, [Tag 0215](https://stacks.math.columbia.edu/tag/0215)):}
+
+\ul{
+  \li{\strong{Small Zariski site #{X_{\mathrm{Zar}}}.} For a scheme #{X}, take the poset category of Zariski open subsets #{U \subset X} with covering families #{U = \bigcup_{i \in I} U_i}. Here fibre products are intersections #{U_i \cap U_j}, recovering ordinary sheaves on #{X} (\ref{ag-005B}).}
+  \li{\strong{Small étale site #{X_{\text{ét}}}.} Objects are [étale](ag-0065) morphisms #{U \to X} (restricting to a small bounding subcategory—such as affine étale #{U \to X} or a fixed cardinality bound as in \citet{Chapter 34}{stacks2017stacks}—so the category is essentially small), morphisms are #{X}-morphisms, and covering families are jointly surjective families of étale morphisms #{\{U_i \to U\}_{i \in I}} (stable under base change by \ref{ag-006D}).}
+  \li{\strong{Big affine Zariski and étale sites.} Over a [field](ag-002T) #{k}, let #{\mathbf{Aff}_k^{\mathrm{fp}} \simeq (\mathbf{Alg}_k^{\mathrm{fp}})^{\mathrm{op}}} denote the essentially small category of finitely presented affine #{k}-schemes. Equipping #{\mathbf{Aff}_k^{\mathrm{fp}}} with finite Zariski covers #{\{\Spec A[f_i^{-1}] \to \Spec A\}_{i = 1}^n} satisfying #{(f_1, \dots, f_n) = A} (including the empty cover #{n = 0} of #{\Spec 0}) yields the \em{big affine Zariski site} #{(\mathbf{Aff}_k^{\mathrm{fp}}, \mathrm{Zar})}; replacing these by finite jointly surjective étale families yields the \em{big affine étale site} #{(\mathbf{Aff}_k^{\mathrm{fp}}, \text{ét})}.}
+}
+
+\tikzfig{\startverb
+\definecolor{specBlue}{HTML}{3288BD}
+\definecolor{specTeal}{HTML}{66C2A5}
+\definecolor{specOrange}{HTML}{F46D43}
+\definecolor{specRed}{HTML}{D53E4F}
+\begin{tikzpicture}[>=stealth, font=\small]
+  % Left: Zariski cover (open inclusions)
+  \begin{scope}[shift={(0,0)}]
+    \node[font=\footnotesize\bfseries] at (0,1.65) {Zariski site $X_{\mathrm{Zar}}$};
+    \draw[thick, specBlue, rounded corners=3pt, fill=specBlue!7] (-1.75,0.55) rectangle (-0.05,1.20);
+    \draw[thick, specTeal!85!black, rounded corners=3pt, fill=specTeal!8] (0.05,0.55) rectangle (1.75,1.20);
+    \node[font=\scriptsize, specBlue!90!black] at (-0.90,0.88) {$U_1 \hookrightarrow X$};
+    \node[font=\scriptsize, specTeal!85!black] at (0.90,0.88) {$U_2 \hookrightarrow X$};
+    \draw[->, thick, specBlue] (-0.90,0.55) -- (-0.45,-0.25);
+    \draw[->, thick, specTeal!85!black] (0.90,0.55) -- (0.45,-0.25);
+    \draw[thick, black!75, rounded corners=3pt, fill=gray!8] (-1.35,-0.95) rectangle (1.35,-0.30);
+    \node[font=\scriptsize] at (0,-0.63) {Nodal curve $X$};
+    \node[below, font=\scriptsize, align=center] at (0,-1.08) {Only open inclusions;\\node stays irreducible};
+  \end{scope}
+
+  % Right: Etale cover (2-to-1 unramified map)
+  \begin{scope}[shift={(6.2,0)}]
+    \node[font=\footnotesize\bfseries] at (0,1.65) {\'Etale site $X_{\mathrm{\acute{e}t}}$};
+    \draw[thick, specOrange!90!black, rounded corners=3pt, fill=specOrange!8] (-1.55,0.55) rectangle (1.55,1.20);
+    \node[font=\scriptsize, specOrange!90!black] at (0,0.88) {$U \to X$ (\'etale $2$-to-$1$ cover)};
+    \draw[->, thick, specOrange] (0,0.55) -- node[right, font=\scriptsize] {surjective, \'etale} (0,-0.25);
+    \draw[thick, black!75, rounded corners=3pt, fill=gray!8] (-1.35,-0.95) rectangle (1.35,-0.30);
+    \node[font=\scriptsize] at (0,-0.63) {Nodal curve $X$};
+    \node[below, font=\scriptsize, align=center] at (0,-1.08) {Finite unramified covers allowed;\\two branches separate on $U$};
+  \end{scope}
+\end{tikzpicture}
+\stopverb}
