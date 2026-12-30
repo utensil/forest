@@ -76,7 +76,7 @@ vanishes at all #{m + 1} Lobatto nodes. By Rolle's theorem on #{U_m},
 the interior nodes #{x_j = \cos\theta_j} (#{1 \le j \le m - 1})
 interlace the Gauss–Chebyshev nodes #{\xi_j = \cos(j\pi / (m + 1))}:
 ##{\frac{j\pi}{m + 1} < \theta_j < \frac{(j + 1)\pi}{m + 1}.}
-Using #{\pi_{m + 1}'(x_j) = -m(m + 2) U_m(x_j)} and the real identity
+Using #{\pi_{m + 1}'(x_j) = -2 m(m + 2) U_m(x_j)} and the real identity
 ##{\frac{2}{\pi}\int_{-1}^1 \frac{U_k(x) - U_k(y)}{x - y}\sqrt{1 - x^2}\,\extd x
 = 2 U_{k - 1}(y)}
 gives the exact Lobatto weights
@@ -113,7 +113,7 @@ Applying #{Q_{m + 1}^+} to the Chebyshev product identity
 &= m U_{2m + 2r}(x) + m U_{2r - 2}(x)\\
 &\quad - 2\sum_{k = 1}^m U_{2r - 2 + 2k}(x)
 \end{aligned}}
-(with #{g = U_{m - 1}} at #{r = 0}) gives the exact real recurrence
+(using #{U_{-2} = -1} at #{r = 0}) gives the exact real recurrence
 #{m a_0 = m + 2}, #{m a_1 = 2 a_0 - m}, and
 ##{m\bigl(a_r + a_{r - m - 1}\bigr) = 2\sum_{k = 1}^m a_{r - k} \qquad (r \ge 2),}
 with #{a_j := 0} for #{j < 0}. Split #{a_r = \ell_r + d_r}, where
@@ -128,19 +128,19 @@ so #{\sum_{k = 1}^m \ell_{r - k} = 0}, whereas spike indices
 #{j \in \{0, 1\}} have #{\sum_{k = 1}^m \ell_{r - k} = (-1)^q}. Setting
 ##{M_q := \max_{j \in \{0, 1\}} m\bigl|d_{q(m + 1) + j}\bigr|, \qquad
 N_q := \max_{2 \le j \le m} m^2\bigl|d_{q(m + 1) + j}\bigr|,}
-discrete Gronwall on each block (#{(1 + 2 / m)^m < \ue^2}) gives, for
+discrete Grönwall on each block (#{(1 + 2 / m)^m < \ue^2}) gives, for
 #{m \ge 10},
 ##{\begin{aligned}
 M_q &\le (1.2)^2 M_{q - 1} + 0.24\, N_{q - 1} + 2.4,\\
 N_q &\le \ue^2\bigl(3 N_{q - 1} + 4 M_q\bigr),
 \end{aligned}}
 with #{M_0 \le 2.4} and #{N_0 \le 9\ue^2}, whence
-#{M_q \le 40 \cdot 40^q} and #{N_q \le 400 \cdot 40^q} by induction.}
+#{M_q \le 4 \cdot 40^q} and #{N_q \le 400 \cdot 40^q} by induction.}
 
 \p{Each block #{q} therefore contributes at most
 ##{\begin{aligned}
 \Bigl(\frac{2 M_q}{m} + \frac{m - 1}{m^2} N_q\Bigr)
-&\bigl(2(q + 2)m + 1\bigr)\ue^{-\Phi_B(2(q + 1)m, z)}\\
+&\bigl(2(q + 2)m + 2q + 1\bigr)\ue^{-\Phi_B(2(q + 1)m, z)}\\
 &\le C'(q + 2)\, 40^q \ue^{-\Phi_B(2(q + 1)m, z)}.
 \end{aligned}}
 For #{m \ge 10} and #{0 < z \le m^2 / 8}, convexity of #{\Phi_B} gives
