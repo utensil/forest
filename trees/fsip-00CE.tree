@@ -11,7 +11,7 @@
 \p{Compare the transverse geodesic dynamics and curvature sources of a
 [vacuum pp-wave](fsip-00CD) and a
 [flux-supported homogeneous plane wave](fsip-00CD)
-\citet{sec. II.A–B, eqs. (II.3)–(II.5), (II.11a)–(II.11c)}{sadri2004plane}.
+\citet{sec. II, eqs. (II.3)–(II.5); sec. II.C, eqs. (II.11a)–(II.11c)}{sadri2004plane}.
 Because #{v} is cyclic in the Brinkmann metric of [plane-fronted parallel waves](fsip-00CD),
 affinely parameterized geodesics with #{\dot{u} = 1} obey the exact transverse
 Euler–Lagrange equation and curvature (#{i, j = 1, \dots, D - 2}):
@@ -41,29 +41,40 @@ component #{R_{uu} = 8\mu^2 > 0} solves the Type IIB Einstein equation
 R_{uu} = \frac{1}{4 \cdot 4!} F_{u\alpha_1\dots\alpha_4} F_u{}^{\alpha_1\dots\alpha_4} = 8\mu^2
 }
 with constant self-dual null Ramond–Ramond 5-form flux
-#{F_{u 1 2 3 4} = F_{u 5 6 7 8} = 4\mu} (equivalently
-#{F_{+ 1 2 3 4} = F_{+ 5 6 7 8} = \mu} in the rescaled convention of
-\citet{sec. II.B, eqs. (II.11b)–(II.11c)}{sadri2004plane}), while all scalar
-curvature invariants (#{R}, #{R_{\mu\nu}R^{\mu\nu}},
+#{F_{u 1 2 3 4} = F_{u 5 6 7 8} = 4\mu} (matching the string-frame background
+#{F_{+ i j k l} = (4 / g_s)\mu\,\epsilon_{i j k l}},
+#{F_{+ a b c d} = (4 / g_s)\mu\,\epsilon_{a b c d}} of
+\citet{sec. II.C, eqs. (II.11b)–(II.11c)}{sadri2004plane} after rescaling by
+#{g_s}), while all scalar curvature invariants (#{R}, #{R_{\mu\nu}R^{\mu\nu}},
 #{R_{\mu\nu\rho\sigma}R^{\mu\nu\rho\sigma}}) vanish identically.}
 }
 
 \texfig{\begin{tikzpicture}[scale=0.80, >=Stealth, font=\footnotesize]
-  % Left panel: Hyperbolic saddle streamlines of vacuum quadrupole H = A_+(x1^2 - x2^2)
+  % Left panel: Exact tidal streamlines x1*x2 = +-c of a = (+A_+ x1, -A_+ x2)
+  % Separatrices are coordinate axes: x2-axis focuses inward, x1-axis defocuses outward
   \begin{scope}[shift={(0,0)}]
-    \draw[->, thick] (-1.85,0) -- (1.95,0) node[right] {$x_1$};
-    \draw[->, thick] (0,-1.75) -- (0,1.85) node[above] {$x_2$};
-    % Separatrices x2 = +- x1
-    \draw[dashed, thin] (-1.55,-1.55) -- (1.55,1.55);
-    \draw[dashed, thin] (-1.55,1.55) -- (1.55,-1.55);
-    % Right/left hyperbolas x1 = +- sqrt(c^2 + x2^2)
-    \draw[very thick, ->] plot[smooth] coordinates {(1.48,-1.35) (0.95,-0.68) (0.65,0) (0.95,0.68) (1.48,1.35)};
-    \draw[very thick, ->] plot[smooth] coordinates {(-1.48,-1.35) (-0.95,-0.68) (-0.65,0) (-0.95,0.68) (-1.48,1.35)};
-    % Top/bottom hyperbolas x2 = +- sqrt(c^2 + x1^2)
-    \draw[thick, ->] plot[smooth] coordinates {(-1.25,1.42) (-0.62,0.92) (0,0.68) (0.62,0.92) (1.25,1.42)};
-    \draw[thick, ->] plot[smooth] coordinates {(-1.25,-1.42) (-0.62,-0.92) (0,-0.68) (0.62,-0.92) (1.25,-1.42)};
-    \node[font=\scriptsize] at (1.35,0.22) {defocus};
-    \node[font=\scriptsize] at (0.58,1.52) {focus};
+    \draw[thick] (-1.85,0) -- (1.95,0) node[right] {$x_1$};
+    \draw[thick] (0,-1.75) -- (0,1.85) node[above] {$x_2$};
+    % Inward focusing arrows along +-x2 axis
+    \draw[very thick, ->] (0,1.65) -- (0,0.65);
+    \draw[very thick, ->] (0,-1.65) -- (0,-0.65);
+    % Outward defocusing arrows along +-x1 axis
+    \draw[very thick, ->] (0.55,0) -- (1.65,0);
+    \draw[very thick, ->] (-0.55,0) -- (-1.65,0);
+    % Quadrant 1 hyperbolas x1*x2 = 0.25 and 0.65 (flow from +x2 to +x1)
+    \draw[thick, ->] plot[smooth] coordinates {(0.17,1.47) (0.30,0.83) (0.50,0.50) (0.83,0.30) (1.47,0.17)};
+    \draw[thick, ->] plot[smooth] coordinates {(0.43,1.51) (0.65,1.00) (0.95,0.68) (1.51,0.43)};
+    % Quadrant 2 hyperbolas x1*x2 = -0.25 and -0.65 (flow from +x2 to -x1)
+    \draw[thick, ->] plot[smooth] coordinates {(-0.17,1.47) (-0.30,0.83) (-0.50,0.50) (-0.83,0.30) (-1.47,0.17)};
+    \draw[thick, ->] plot[smooth] coordinates {(-0.43,1.51) (-0.65,1.00) (-0.95,0.68) (-1.51,0.43)};
+    % Quadrant 3 hyperbolas x1*x2 = 0.25 and 0.65 (flow from -x2 to -x1)
+    \draw[thick, ->] plot[smooth] coordinates {(-0.17,-1.47) (-0.30,-0.83) (-0.50,-0.50) (-0.83,-0.30) (-1.47,-0.17)};
+    \draw[thick, ->] plot[smooth] coordinates {(-0.43,-1.51) (-0.65,-1.00) (-0.95,-0.68) (-1.51,-0.43)};
+    % Quadrant 4 hyperbolas x1*x2 = -0.25 and -0.65 (flow from -x2 to +x1)
+    \draw[thick, ->] plot[smooth] coordinates {(0.17,-1.47) (0.30,-0.83) (0.50,-0.50) (0.83,-0.30) (1.47,-0.17)};
+    \draw[thick, ->] plot[smooth] coordinates {(0.43,-1.51) (0.65,-1.00) (0.95,-0.68) (1.51,-0.43)};
+    \node[font=\scriptsize, right] at (0.06,1.62) {focus};
+    \node[font=\scriptsize, below] at (1.35,-0.02) {defocus};
     \node[above] at (0,2.30) {\textbf{Vacuum quadrupole ($\Delta_\perp H = 0$)}};
   \end{scope}
   % Right panel: Bound sinusoidal geodesics x^i(u) = x0 cos(mu u) over mu u in [0, 2pi]
