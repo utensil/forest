@@ -1,4 +1,5 @@
 \import{grip-macros}
+\import{grip-0002}
 \meta{agent-authored}{true}
 \tag{math}
 \tag{grip}
@@ -36,10 +37,31 @@ a #{d}-dimensional slab (#{d \ge 2}) with finite periodic transverse lattice
     \qquad
     D + K_{\infty} = a + K_{\infty} = e^{\mu} > 0.
   }
-  \p{By rule C9 (\ref{grip-00AG} (1)), absorbing one cell emits the ring-formal
+  \p{By rule C9 (\ref{grip-00AC} (1)), absorbing one cell emits the ring-formal
   scalar #{(1, e^{\mu})} and the real-analytic per-cell weight
   #{c_{D + K_{\infty}} = \gamma(1, e^{\mu}) = \sqrt{2\pi}\, e^{-\mu / 2}}
-  (\ref{grip-0067}). Given the outer value #{u}, the conditional mean of the
+  (\ref{grip-0067}); two cells collapse directly in two local C9 steps with
+  product #{2\pi\, e^{-\mu}}:}
+  \grip/fig{
+    \let\w/u{\grip/even{m1u}{u}}
+    \let\w/v1{\grip/closed{\grip/even{m1v1}{v_1}}{4.0}}
+    \let\w/v2{\grip/closed{\grip/wire/span{\grip/even{m1v2}{}}{2.0}{}}{3.5}}
+    \let\b/q1{\grip/precbox{m1q1}{m1u}{m1v1}{1}{Q}}
+    \let\b/q2{\grip/precbox{m1q2}{m1v1}{m1v2}{2}{Q}}
+    \let\b/k{\grip/precbox{m1k}{m1v2}{m1v2}{2.9}{K_{\infty}}}
+    \let\fr/0{\grip/frame/rows{4.4}{\w/u#draw\w/v1#draw\w/v2#draw\b/q1#draw\b/q2#draw\b/k#draw}}
+    \let\u/u{\grip/even{m2u}{u}}
+    \let\u/v1{\grip/closed{\grip/even{m2v1}{v_1}}{3.2}}
+    \let\b/q1b{\grip/precbox{m2q1}{m2u}{m2v1}{1.3}{Q}}
+    \let\b/kb{\grip/precbox{m2k}{m2v1}{m2v1}{2.5}{K_{\infty}}}
+    \let\st/1{\grip/rewrite{\fr/0}{C9}{\sqrt{2\pi}\,e^{-\mu / 2}}{m1q2,m1k,m1v2}{\u/u#draw\u/v1#draw\b/q1b#draw\b/kb#draw}}
+    \let\v/u{\grip/even{m3u}{u}}
+    \let\b/kc{\grip/precbox{m3k}{m3u}{m3u}{2.0}{K_{\infty}}}
+    \let\st/2{\grip/rewrite{\st/1#target}{C9}{\sqrt{2\pi}\,e^{-\mu / 2}}{m2q1,m2k,m2v1}{\v/u#draw\b/kc#draw}}
+    \let\ch/m{\grip/chain/prod{\st/1}{\st/2}{2\pi\,e^{-\mu}}}
+    \ch/m#draw
+  }
+  \p{Given the outer value #{u}, the conditional mean of the
   eliminated inner site #{v} is #{(D + K_{\infty})^{-1} u = e^{-\mu} u}, so
   two-point correlations decay as #{e^{-\mu |i - j|}} with mass gap #{\mu}.}
 

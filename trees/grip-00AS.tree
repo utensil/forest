@@ -1,4 +1,5 @@
 \import{grip-macros}
+\import{grip-0002}
 \meta{agent-authored}{true}
 \tag{math}
 \tag{grip}
@@ -57,13 +58,34 @@ diagonal entries #{r, 1 - r} (#{0 \le r \le 1}) and off-diagonal entry #{z}
 
   \li{\strong{Unique faithful Gibbs state and coherence decay.} By
   \ref{grip-00AP} (2), #{\Phi_{p,\gamma}} admits a unique [faithful](grip-009O)
-  fixed state #{\rho_{\infty} = \operatorname{diag}(p, 1 - p)}. For a qubit
+  fixed state #{\rho_{\infty} = \operatorname{diag}(p, 1 - p)}. At this
+  invariant state, repeated channel cells absorb exactly in Channels
+  doubled-wire syntax (while rule Q1 verifies trace preservation
+  #{\grip/tr(\Phi_{p,\gamma}(\rho)) = 1} independently):}
+  \grip/fig{
+    \let\w/a{\grip/qwire/span{\grip/qwire{ad1a}{\widehat{H}}}{0.8}{}}
+    \let\b/r1{\grip/cptp{ad1r}{ad1a}{ad1a}{0.8}{\rho_{\infty}}}
+    \let\b/p1{\grip/cptp{ad1p1}{ad1a}{ad1a}{1.9}{\Phi_{p,\gamma}}}
+    \let\b/p2{\grip/cptp{ad1p2}{ad1a}{ad1a}{3.0}{\Phi_{p,\gamma}}}
+    \let\fr/0{\grip/frame/rows{4}{\w/a#draw\b/r1#draw\b/p1#draw\b/p2#draw}}
+    \let\u/a{\grip/qwire/span{\grip/qwire{ad2a}{\widehat{H}}}{0.8}{}}
+    \let\b/r2{\grip/cptp{ad2r}{ad2a}{ad2a}{0.8}{\rho_{\infty}}}
+    \let\b/p3{\grip/cptp{ad2p}{ad2a}{ad2a}{2.2}{\Phi_{p,\gamma}}}
+    \let\st/1{\grip/rewrite{\fr/0}{inv.}{}{ad1r,ad1p1}{\u/a#draw\b/r2#draw\b/p3#draw}}
+    \let\v/a{\grip/qwire/span{\grip/qwire{ad3a}{\widehat{H}}}{0.8}{}}
+    \let\b/r3{\grip/cptp{ad3r}{ad3a}{ad3a}{0.8}{\rho_{\infty}}}
+    \let\st/2{\grip/rewrite{\st/1#target}{inv.}{}{ad2r,ad2p}{\v/a#draw\b/r3#draw}}
+    \let\ch/ad{\grip/chain{\st/1}{\st/2}}
+    \ch/ad#draw
+  }
+  \p{For a qubit
   Hamiltonian #{H_0 = \operatorname{diag}(0, \Delta E)} with
   #{p = (1 + e^{-\beta\Delta E})^{-1}}, #{\rho_{\infty}} is the thermal
-  [KMS](grip-009O) Gibbs state #{Z_{\beta}^{-1} e^{-\beta H_0}}. Under #{n \ge 1}
-  repeated cells, the diagonal population error decays as #{(1 - \gamma)^n},
-  while the off-diagonal coherence decays at rate #{\sqrt{1 - \gamma}} per
-  cell:}
+  [KMS](grip-009O) Gibbs state #{Z_{\beta}^{-1} e^{-\beta H_0}}. Starting from
+  any initial state #{\rho}, the asymptotic convergence under #{n \ge 1}
+  repeated cells decays exponentially in trace norm, with diagonal population
+  error #{(1 - \gamma)^n} and off-diagonal coherence rate #{\sqrt{1 - \gamma}}
+  per cell:}
   ##{
     \Phi_{p,\gamma}^n(\rho) - \rho_{\infty}
     = \begin{pmatrix}

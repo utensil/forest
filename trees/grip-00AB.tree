@@ -1,4 +1,5 @@
 \import{grip-macros}
+\import{grip-0002}
 \meta{agent-authored}{true}
 \tag{math}
 \tag{grip}
@@ -23,6 +24,27 @@ fixed-point equation for #{h := h_1}:}
 
 ##{
   h = \Psi(h) := q + p h^2.
+}
+
+\p{Graphically, viewing #{h = h_1} as a Markov kernel from state #{1} to the
+absorbing state #{0}, a copy spider feeds two independent copies of #{h} into
+the affine branching step #{q + p\cdot} (combining direct #{q}-absorption with
+#{p}-weighted return through state #{2}); unlike the linear quadratic
+precision-box absorption of Circuits rule C9 (\ref{grip-00AC}), this is a
+nonlinear Markov branching fixed point:}
+
+\grip/fig{
+  \let\w/a{\grip/wire/bot{\grip/even{gr1a}{1}}{0}}
+  \let\w/b{\grip/wire/span{\grip/even{gr1b}{}}{1.5}{3.5}}
+  \let\s/cp{\grip/copy{gr1cp}{gr1a}{gr1b}{1.0}{split}}
+  \let\b/h1{\grip/kernbox{gr1h1}{gr1a}{gr1a}{2.2}{h}}
+  \let\b/h2{\grip/kernbox{gr1h2}{gr1b}{gr1b}{2.2}{h}}
+  \let\b/m{\grip/mapbox{gr1m}{gr1a}{gr1b}{3.5}{q + p\cdot}}
+  \let\fr/0{\grip/frame/wide{4.4}{0.90}{\w/a#draw\w/b#draw\s/cp#draw\b/h1#draw\b/h2#draw\b/m#draw}}
+  \let\u/a{\grip/wire/bot{\grip/even{gr2a}{1}}{0}}
+  \let\b/hr{\grip/kernbox{gr2h}{gr2a}{gr2a}{2.2}{h}}
+  \let\st/1{\grip/rewrite{\fr/0}{$h = \Psi(h)$}{}{gr1cp,gr1h1,gr1h2,gr1m}{\u/a#draw\b/hr#draw}}
+  \st/1#draw
 }
 
 \p{Because #{p + q = 1}, this quadratic factors as #{(h - 1)(p h - q) = 0} and

@@ -1,4 +1,5 @@
 \import{grip-macros}
+\import{grip-0002}
 \meta{agent-authored}{true}
 \tag{math}
 \tag{grip}
@@ -41,7 +42,26 @@ is the single symmetric cell precision operator on #{X \oplus X}:}
 with pivot #{R + P > 0} gives
 #{\Phi_{\mathrm{LQR}}(P) = Q + F^{\dagger} R F - F^{\dagger} R (R + P)^{-1} R F},
 which agrees identically with the general formula via
-#{R - R(R+P)^{-1}R = P - P(R+P)^{-1}P}. For general #{G} and invertible #{P > 0},
+#{R - R(R+P)^{-1}R = P - P(R+P)^{-1}P}. At the settled Riccati boundary
+#{P_{\infty} = \Phi_{\mathrm{LQR}}(P_{\infty})}, full actuation
+#{G = \grip/id_X} realizes one Bellman step directly as a single gluing-cell
+absorption (previewing Circuits rule C9 in \ref{grip-00AC}), while general
+#{G : U \to X} substitutes #{x' = F x + G u} and closes the control wire #{u}
+by C2:}
+
+\grip/fig{
+  \let\w/x{\grip/even{rq1x}{X}}
+  \let\w/y{\grip/closed{\grip/even{rq1y}{X}}{2.6}}
+  \let\b/s{\grip/precbox{rq1s}{rq1x}{rq1y}{1}{S}}
+  \let\b/p{\grip/precbox{rq1p}{rq1y}{rq1y}{2}{P_{\infty}}}
+  \let\fr/0{\grip/frame/rows{3}{\w/x#draw\w/y#draw\b/s#draw\b/p#draw}}
+  \let\u/x{\grip/even{rq2x}{X}}
+  \let\b/pr{\grip/precbox{rq2p}{rq2x}{rq2x}{1.5}{P_{\infty}}}
+  \let\st/1{\grip/rewrite{\fr/0}{C9}{(\dim X,\, \det(R + P_{\infty}))}{rq1s,rq1p,rq1y}{\u/x#draw\b/pr#draw}}
+  \st/1#draw
+}
+
+\p{For general #{G} and invertible #{P > 0},
 the same Woodbury rewrite yields
 #{\Phi_{\mathrm{LQR}}(P) = Q + F^{\dagger}(P^{-1} + G R^{-1} G^{\dagger})^{-1} F}.}
 
