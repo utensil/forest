@@ -45,14 +45,15 @@ logarithmic loss (sharpening to #{O(L \ue^{-L})} with
 \p{The function #{f(x) := \ue^{2 z x}} obeys #{f^{(2m)} > 0} on
 #{\lbrack -1, 1\rbrack}. Its degree-#{(2m - 1)} Hermite interpolant at
 the #{m} zeros of #{U_m} lies below #{f}; the Gauss–Lobatto interpolant
-at #{\pm 1} and the #{m - 1} zeros of #{C_{m - 1}^{(2)}} lies above
-#{f}. Since #{2m - 1 \le t}, #{\mu_X} integrates both identically to
-Haar measure, yielding #{Z_m^-(z) \le Z_X(z, u) \le Z_{m + 1}^+(z)}.}
+at #{\pm 1} and the #{m - 1} zeros of #{C_{m - 1}^{(2)} = \tfrac{1}{2} U_m'}
+lies above #{f}. Since #{2m - 1 \le t}, #{\mu_X} integrates both
+identically to Haar measure, yielding
+#{Z_m^-(z) \le Z_X(z, u) \le Z_{m + 1}^+(z)}.}
 
-\p{Expanding in Chebyshev polynomials gives
+\p{Expanding in second-kind Chebyshev polynomials gives
 ##{\ue^{2 z x} = \sum_{n \ge 0}\frac{n + 1}{z} I_{n + 1}(2z) U_n(x),
 \qquad Z_K(z) = \frac{I_1(2z)}{z},}
-with nonzero node sums #{Q_m^-(U_{2r(m + 1) - 2}) = -1} and
+with nonzero lower-rule sums #{Q_m^-(U_{2r(m + 1) - 2}) = -1} and
 #{Q_m^-(U_{2r(m + 1)}) = +1} (#{r \ge 1}). By Turán's strict
 log-concavity #{I_\nu^2 > I_{\nu - 1} I_{\nu + 1}}, the ratio
 #{r_\nu := I_{\nu + 1}(2z) / I_\nu(2z)} decreases strictly in #{\nu}.}
@@ -69,25 +70,83 @@ Pairing each #{r}-term at #{k = 2r(m + 1)} via
 #{1 - Z_m^- / Z_K} by #{O((1 + \Phi_B)\ue^{-\Phi_B})}.}
 
 \p{For #{Z_{m + 1}^+}, the node polynomial
-##{\pi_{m + 1}(x) := 4(1 - x^2) C_{m - 1}^{(2)}(x) = (m + 2) U_{m - 1}(x) - m U_{m + 1}(x)}
-fixes endpoint weight #{3 / (m(m + 1)(m + 2))}. On the Bernstein
-ellipse #{E_\rho} (#{w = \tfrac{1}{2}(\zeta + \zeta^{-1})},
-#{|\zeta| = \rho > 1}), the Cauchy transform
-##{\int_{-1}^1 \frac{U_k(x)}{w - x}\,\frac{2}{\pi}\sqrt{1 - x^2}\,\extd x = 2\zeta^{-(k + 1)}}
-gives the contour-integral remainder
-##{Z_{m + 1}^+(z) - Z_K(z) = \frac{1}{2\pi\ui}\oint_{E_\rho} K_{m + 1}(w)\,\ue^{2 z w}\,\extd w,}
-with closed-form kernel
-##{K_{m + 1}(w) = \frac{2(\zeta - \zeta^{-1})}{\zeta^{2m + 2}}\,
-\frac{(m + 2) - m\zeta^{-2}}{m - (m + 2)\zeta^{-2} + (m + 2)\zeta^{-2m - 2} - m\zeta^{-2m - 4}}.}
-With #{\alpha := \log\rho > 0}, the full denominator on #{\zeta = \rho}
-equals
-##{2\rho^{-(m + 2)}\bigl(m\sinh((m + 2)\alpha) - (m + 2)\sinh(m\alpha)\bigr) > 0.}}
+##{\pi_{m + 1}(x) := 4(1 - x^2) C_{m - 1}^{(2)}(x)
+= (m + 2) U_{m - 1}(x) - m U_{m + 1}(x)}
+vanishes at all #{m + 1} Lobatto nodes. By Rolle's theorem on #{U_m},
+the interior nodes #{x_j = \cos\theta_j} (#{1 \le j \le m - 1})
+interlace the Gauss–Chebyshev nodes #{\xi_j = \cos(j\pi / (m + 1))}:
+##{\frac{j\pi}{m + 1} < \theta_j < \frac{(j + 1)\pi}{m + 1}.}
+Using #{\pi_{m + 1}'(x_j) = -m(m + 2) U_m(x_j)} and the real identity
+##{\frac{2}{\pi}\int_{-1}^1 \frac{U_k(x) - U_k(y)}{x - y}\sqrt{1 - x^2}\,\extd x
+= 2 U_{k - 1}(y)}
+gives the exact Lobatto weights
+##{w_{\pm 1} = \frac{3}{m(m + 1)(m + 2)}, \qquad
+w_j = \frac{2\bigl(1 + m(m + 2)\sin^2\theta_j\bigr)}{m(m + 1)(m + 2)}.}}
 
-\p{Taking #{\rho := \max(s + \sqrt{1 + s^2},\, 1 + z^{-1 / 2})}
-(#{s = m / z}) and dividing by #{Z_K(z) \asymp \ue^{2z}(1 + z)^{-3 / 2}}
-gives #{O((1 + \Phi_B)\ue^{-\Phi_B})} on #{z \le m^2} (where
-#{s \ge z^{-1 / 2}}, so #{\rho = s + \sqrt{1 + s^2} > 1 + z^{-1 / 2}})
-and #{O((z / m^2)^{3 / 2}\ue^{-\Phi_B})} on #{z > m^2} (where
-#{\Phi_B(2m, z) < 1} and #{\rho = 1 + z^{-1 / 2}} keeps
-#{|\zeta - 1| \ge z^{-1 / 2}} away from the pole at #{w = 1}).}
+\p{Because
+##{\sin\theta_j \ge \sin\frac{\pi}{m + 1} \ge \frac{2}{m + 1},}
+every interior weight obeys #{w_j \le \tfrac{3}{m + 1}\sin^2\theta_j}.
+On the right half #{x_j \ge 0},
+#{\sin\theta_j \le 2\sin(j\pi / (m + 1))} and #{x_j < \xi_j} compare
+each interior term with #{w_j^- := \tfrac{2}{m + 1}\sin^2(j\pi / (m + 1))}:
+##{w_j \ue^{2 z x_j} \le 6 w_j^- \ue^{2 z \xi_j},}
+while #{x_j < 0} gives #{\ue^{2 z x_j} < 1 \le Z_K(z)}. Summing yields
+##{Z_{m + 1}^+(z) \le 7 Z_K(z) + \frac{6\cosh(2z)}{m(m + 1)(m + 2)},}
+which by #{Z_K(z) \asymp \ue^{2z}(1 + z)^{-3 / 2}} gives
+##{\frac{Z_{m + 1}^+(z) - Z_K(z)}{Z_K(z)}
+\le C\Bigl(1 + \Bigl(\frac{z}{m^2}\Bigr)^{3 / 2}\Bigr)}
+for all #{m \ge 1} and #{z > 0}. Since #{\Phi_B(2m, z) \le m^2 / z},
+this settles #{z > m^2 / 8} for all #{m \ge 1} and #{z > 1} for
+#{1 \le m \le 9}; the finite range #{1 \le m \le 9, z \le 1} follows
+directly from #{|Q_{m + 1}^+(U_n)| \le n + 1} and
+#{\operatorname{arsinh}(m / z) \ge \operatorname{arsinh}(1)}.}
+
+\p{It remains to treat #{m \ge 10} and #{0 < z \le m^2 / 8}. Write
+#{a_r := Q_{m + 1}^+(U_{2m + 2r})} and
+##{c_r := (2m + 2r + 1)\,\frac{I_{2m + 2r + 1}(2z)}{I_1(2z)}
+\qquad (r \ge 0),}
+so that
+##{\frac{Z_{m + 1}^+(z) - Z_K(z)}{Z_K(z)} = \sum_{r = 0}^\infty a_r c_r.}
+Applying #{Q_{m + 1}^+} to the Chebyshev product identity
+##{\begin{aligned}
+-\pi_{m + 1}(x) U_{m + 2r - 1}(x)
+&= m U_{2m + 2r}(x) + m U_{2r - 2}(x)\\
+&\quad - 2\sum_{k = 1}^m U_{2r - 2 + 2k}(x)
+\end{aligned}}
+(with #{g = U_{m - 1}} at #{r = 0}) gives the exact real recurrence
+#{m a_0 = m + 2}, #{m a_1 = 2 a_0 - m}, and
+##{m\bigl(a_r + a_{r - m - 1}\bigr) = 2\sum_{k = 1}^m a_{r - k} \qquad (r \ge 2),}
+with #{a_j := 0} for #{j < 0}. Split #{a_r = \ell_r + d_r}, where
+#{\ell_{q(m + 1)} = (-1)^q}, #{\ell_{q(m + 1) + 1} = -(-1)^q}, and
+#{\ell_r = 0} otherwise. The alternating pairs
+##{\sum_{q \ge 0} (-1)^q\bigl(c_{q(m + 1)} - c_{q(m + 1) + 1}\bigr)}
+match the #{Z_m^-} estimate and contribute #{O((1 + \Phi_B)\ue^{-\Phi_B})}.}
+
+\p{For #{d_r}, every #{m}-term window ending at a non-spike index
+#{r = q(m + 1) + j} (#{2 \le j \le m}) contains both signs of #{\ell},
+so #{\sum_{k = 1}^m \ell_{r - k} = 0}, whereas spike indices
+#{j \in \{0, 1\}} have #{\sum_{k = 1}^m \ell_{r - k} = (-1)^q}. Setting
+##{M_q := \max_{j \in \{0, 1\}} m\bigl|d_{q(m + 1) + j}\bigr|, \qquad
+N_q := \max_{2 \le j \le m} m^2\bigl|d_{q(m + 1) + j}\bigr|,}
+discrete Gronwall on each block (#{(1 + 2 / m)^m < \ue^2}) gives, for
+#{m \ge 10},
+##{\begin{aligned}
+M_q &\le (1.2)^2 M_{q - 1} + 0.24\, N_{q - 1} + 2.4,\\
+N_q &\le \ue^2\bigl(3 N_{q - 1} + 4 M_q\bigr),
+\end{aligned}}
+with #{M_0 \le 2.4} and #{N_0 \le 9\ue^2}, whence
+#{M_q \le 40 \cdot 40^q} and #{N_q \le 400 \cdot 40^q} by induction.}
+
+\p{Each block #{q} therefore contributes at most
+##{\begin{aligned}
+\Bigl(\frac{2 M_q}{m} + \frac{m - 1}{m^2} N_q\Bigr)
+&\bigl(2(q + 2)m + 1\bigr)\ue^{-\Phi_B(2(q + 1)m, z)}\\
+&\le C'(q + 2)\, 40^q \ue^{-\Phi_B(2(q + 1)m, z)}.
+\end{aligned}}
+For #{m \ge 10} and #{0 < z \le m^2 / 8}, convexity of #{\Phi_B} gives
+##{\Phi_B\bigl(2(q + 1)m, z\bigr)
+\ge \Phi_B(2m, z) + 2 q m\operatorname{arsinh}\Bigl(\frac{m}{z}\Bigr)
+\ge \Phi_B(2m, z) + 14 q,}
+so #{\sum_{q \ge 0} (q + 2)(40\ue^{-14})^q} converges to
+#{O(\ue^{-\Phi_B(2m, z)})}, completing the proof.}
 }
