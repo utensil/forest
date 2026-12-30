@@ -1,0 +1,86 @@
+\import{fsip-macros}
+\meta{agent-authored}{true}
+\taxon{Proposition}
+\title{Quantum-dimension positivity and topological line attachment}
+\tag{fsip}
+\tag{math}
+\tag{string-theory}
+\tag{geometric-algebra}
+\date{2026-12-27}
+
+\p{Let #{\mathcal{C}} be a finite \vocabk{unitary fusion category}{fsip-00B4}
+with simple object set #{I} and \vocabk{fusion ring}{fsip-00B4}
+#{K_0(\mathcal{C})} \citet{secs. 2.4, 3.1.1–3.1.2}{shao2023tasi}
+\citet{sec. 3.3}{schafernameki2023ictp}. Then:}
+
+\ol{
+\li{The \vocabk{positive fusion dimension}{fsip-00B4} extends linearly to a
+ring homomorphism #{\operatorname{FPdim} : K_0(\mathcal{C}) \to \mathbb{R}}
+mapping #{I} into #{\mathbb{R}_{\ge 1}}, obeying
+##{
+\begin{aligned}
+\operatorname{FPdim}(a)\,\operatorname{FPdim}(b)
+&= \sum_{c \in I} N_{a b}{}^c\,\operatorname{FPdim}(c), \\
+\operatorname{FPdim}(a) &= \operatorname{FPdim}(\bar{a}) \ge 1
+\end{aligned}
+}
+for every #{a, b \in I}.}
+\li{A simple defect #{a \in I} is invertible (#{a \times \bar{a} = 1}) if and
+only if #{\operatorname{FPdim}(a) = 1}; every strictly non-invertible simple
+defect satisfies #{\operatorname{FPdim}(a) \ge \sqrt{2}}.}
+\li{If a local operator #{\mathcal{O}} carries nontrivial charge under an
+invertible symmetry line #{\eta} appearing in #{\mathcal{N} \times \bar{\mathcal{N}}}
+with #{\eta \times \mathcal{N} = \mathcal{N}}, then the local loop action of
+#{\mathcal{N}} on #{\mathcal{O}} vanishes, and sweeping #{\mathcal{N}} past
+#{\mathcal{O}} yields a twisted-sector operator #{\tilde{\mathcal{O}}} attached
+to a nontrivial line #{c \neq 1} in #{\mathcal{N} \times \bar{\mathcal{N}}}
+(uniquely #{c = \eta} whenever #{\mathcal{N} \times \bar{\mathcal{N}} = 1 + \eta}).}
+}
+
+\proof{
+\p{For (1), define left and right multiplication operators #{L_a(e_b) = \sum_c N_{a b}{}^c e_c}
+and #{R_a(e_b) = \sum_c N_{b a}{}^c e_c} on #{K_0(\mathcal{C}) \otimes \mathbb{R}}.
+Associativity gives #{L_a L_b = \sum_c N_{a b}{}^c L_c} and #{L_a R_x = R_x L_a}
+for all #{a, x \in I}, without assuming commutativity of #{K_0(\mathcal{C})}.}
+
+\p{Set #{R := \sum_{x \in I} R_x}. Because #{1 \in \bar{b} \times b} implies
+#{c \in b \times (\bar{b} \times c)}, every pair #{(b, c)} admits some #{x \in I}
+with #{N_{b x}{}^c \ge 1}, so #{R} has strictly positive entries. By the
+Perron–Frobenius theorem, #{R} has a unique (up to scaling) positive eigenvector
+#{v \in \mathbb{R}^{|I|}_{>0}} for its simple spectral radius #{\rho(R)}.}
+
+\p{Since #{L_a R = R L_a}, the vector #{L_a v} is also an eigenvector of #{R}
+with eigenvalue #{\rho(R)}, so #{L_a v = \lambda_a v} for a scalar
+#{\lambda_a > 0}. Positivity of #{v} identifies #{\lambda_a = \rho(L_a) = \operatorname{FPdim}(a)},
+and applying #{L_a L_b = \sum_c N_{a b}{}^c L_c} to #{v} proves the ring
+homomorphism property.}
+
+\p{Frobenius reciprocity (#{N_{a b}{}^c = N_{\bar{a} c}{}^b}) yields
+#{L_{\bar{a}} = L_a^{\mathsf{T}}}, giving #{\operatorname{FPdim}(\bar{a}) = \operatorname{FPdim}(a)}.
+Evaluating #{a \times \bar{a}} under #{\operatorname{FPdim}} gives
+##{
+\operatorname{FPdim}(a)^2
+= 1 + \sum_{c \neq 1} N_{a\bar{a}}{}^c\,\operatorname{FPdim}(c) \ge 1,
+}
+since #{N_{a\bar{a}}{}^c \in \mathbb{Z}_{\ge 0}} and every
+#{\operatorname{FPdim}(c) > 0}; taking the positive root gives
+#{\operatorname{FPdim}(a) \ge 1}.}
+
+\p{For (2), equality #{\operatorname{FPdim}(a) = 1} holds if and only if
+#{N_{a\bar{a}}{}^c = 0} for every #{c \neq 1}, i.e., #{a \times \bar{a} = 1}.
+Whenever some #{c \neq 1} occurs, step (1) gives #{\operatorname{FPdim}(c) \ge 1},
+forcing #{\operatorname{FPdim}(a)^2 \ge 2} and #{\operatorname{FPdim}(a) \ge \sqrt{2}}.}
+
+\p{For (3), let #{R(\eta) \neq 1} be the eigenvalue of #{\eta} encircling
+#{\mathcal{O}}. Insert a small #{\eta}-loop inside an #{\mathcal{N}}-loop
+around #{\mathcal{O}}: shrinking #{\eta} multiplies by #{R(\eta)}, while
+fusing #{\eta} outward leaves #{\mathcal{N}} unchanged, yielding
+##{
+\bigl(R(\eta) - 1\bigr)\,\langle \mathcal{N} \cdot \mathcal{O} \rangle = 0.
+}
+Thus the untwisted local-to-local action vanishes; dragging #{\mathcal{N}} past
+#{\mathcal{O}} via the #{\mathcal{N} \times \bar{\mathcal{N}}} fusion channel
+produces a nonzero state only in twisted sectors attached to nontrivial lines
+#{c \neq 1} in #{\mathcal{N} \times \bar{\mathcal{N}}}
+\citet{sec. 3.1.2, figs. 4–5}{shao2023tasi}.}
+}

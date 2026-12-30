@@ -1,0 +1,81 @@
+\import{fsip-macros}
+\meta{agent-authored}{true}
+\taxon{Example}
+\title{Invertible self-dual wall versus non-invertible Maxwell defect}
+\tag{fsip}
+\tag{math}
+\tag{string-theory}
+\tag{geometric-algebra}
+\date{2026-12-27}
+
+\p{Consider the purely real Lorentzian total action
+##{
+S[A_L, A_R]
+= -\frac{1}{2 g^2}\int_{x < 0} F_L \wedge \star F_L
+- \frac{1}{2 g^2}\int_{x > 0} F_R \wedge \star F_R
++ \frac{N}{2\pi}\int_{M_3} A_L \wedge d A_R
+}
+at #{\theta = 0} and #{g^2 = 2\pi / N}, formed by adding the wall coupling
+#{S_w} of [Maxwell duality defect](fsip-00B9)
+\citet{sec. 6.3.3, eq. (6.23)}{shao2023tasi} to both bulk Maxwell actions.
+With outward boundary orientation #{\partial\{x < 0\} = +M_3}, varying #{A_L}
+and #{A_R} yields the purely real Lorentzian matching equations
+##{
+\frac{1}{g^2}\, \star F_L \Big|_{M_3} = +\frac{N}{2\pi}\, F_R \Big|_{M_3},
+\qquad
+\frac{1}{g^2}\, \star F_R \Big|_{M_3} = -\frac{N}{2\pi}\, F_L \Big|_{M_3},
+}
+consistent identically with #{\star^2 = -\mathrm{id}} on Lorentzian 2-forms at
+#{g^2 = 2\pi / N}. Comparing #{N = 1} with #{N \ge 2} exhibits the exact onset
+of non-invertibility:}
+
+\ol{
+\li{\strong{Self-dual invertible wall (#{N = 1}, #{g^2 = 2\pi}, #{\tau_e = I_0}):}
+At unit level, dragging a minimal electric Wilson line #{W_1(\gamma)} from the
+left half-space across #{M_3} converts the boundary variation into a quantized
+unit magnetic flux source on the right half-space, yielding a standalone
+minimal 't Hooft monopole line #{T_1(\gamma)} with no attached surface. Because
+#{\mathcal{D}_1 \times \bar{\mathcal{D}}_1 = 1} and #{\mathcal{D}_1^2 = C},
+#{\mathcal{D}_1} generates an ordinary invertible #{\mathbb{Z}_4} symmetry.}
+\li{\strong{Non-invertible duality wall (#{N \ge 2}, #{g^2 = 2\pi / N}, #{\tau_e = I_0 N}):}
+In the pre-duality half-space picture \citet{sec. 6.3.3, eq. (6.24)}{shao2023tasi},
+dragging #{W_1(\gamma)} across the gauging interface converts it into a
+fractional Wilson line bounded by a #{\mathbb{Z}_N} magnetic surface. Applying
+electromagnetic duality to pass into the #{A_R} frame fixed by #{S_w} maps that
+surface into the electric #{\mathbb{Z}_N^{(1)}} topological surface
+#{\eta_e(\Sigma_2)} of \ref{fsip-0059} attached to a fractional 't Hooft line
+#{T_{1/N}(\gamma)},
+##{
+\begin{aligned}
+W_1(\gamma) &\;\longmapsto\; T_{1/N}(\gamma)\,\eta_e(\Sigma_2), \\
+\eta_e(\Sigma_2) &:= \exp\biggl(\frac{2\pi I_0}{N g^2}\int_{\Sigma_2} \star F_R\biggr)
+\end{aligned}
+}
+with #{\partial \Sigma_2 = \gamma} (and unit exponent prefactor at
+#{g^2 = 2\pi / N}). Only charge-#{N k} Wilson lines #{W_{N k}} cross
+#{\mathcal{D}_N} into standalone 't Hooft lines #{T_k}, while #{T_1} crosses
+#{\mathcal{D}_N} into #{W_N}, confirming strict non-invertibility for #{N \ge 2}.}
+}
+
+\texfig{\begin{tikzpicture}[scale=0.84, >=Stealth, font=\footnotesize]
+  \begin{scope}[shift={(0,0)}]
+    \fill[black!10] (1.9,0.2) rectangle (2.12,3.4);
+    \draw[very thick] (1.9,0.2) -- (1.9,3.4);
+    \draw[very thick] (2.12,0.2) -- (2.12,3.4);
+    \node[above] at (2.01,3.45) {$\mathcal{D}_1$ ($N=1$, $\mathbb{Z}_4$)};
+    \draw[->, thick] (0.15,1.8) -- (1.75,1.8) node[midway, above] {$W_1$};
+    \draw[->, thick] (2.27,1.8) -- (3.85,1.8) node[midway, above] {$T_1$};
+    \node[below] at (2.01,-0.15) {$g^2 = 2\pi$: invertible swap};
+  \end{scope}
+  \begin{scope}[shift={(5.0,0)}]
+    \fill[black!10] (1.8,0.2) rectangle (2.02,3.4);
+    \draw[very thick] (1.8,0.2) -- (1.8,3.4);
+    \draw[very thick] (2.02,0.2) -- (2.02,3.4);
+    \node[above] at (1.91,3.45) {$\mathcal{D}_N$ ($N \ge 2$, non-inv.)};
+    \fill[black!14] (2.02,1.8) -- (5.15,1.8) -- (5.15,2.95) -- (2.02,2.95) -- cycle;
+    \draw[->, thick] (0.15,1.8) -- (1.65,1.8) node[midway, above] {$W_1$};
+    \draw[->, very thick] (2.02,1.8) -- (5.15,1.8) node[midway, below] {$T_{1/N}$};
+    \node[align=center] at (3.58,2.38) {$\eta_e(\Sigma_2)$};
+    \node[below] at (2.65,-0.15) {$g^2 = 2\pi / N$: electric surface attached};
+  \end{scope}
+\end{tikzpicture}}
