@@ -99,7 +99,10 @@ gives #{r_\nu^{-1} - r_\nu > \nu / z}, hence
 \qquad \frac{I_{n+1}(2z)}{I_1(2z)} < \ue^{-\Phi_B(n, z)},}
 since the right Riemann sum exceeds
 ##{\int_0^n \operatorname{arsinh}\Bigl(\frac{u}{2z}\Bigr)\,\extd u = \Phi_B(n, z).}
-Summing the tail yields #{1 - Z_m^- / Z_K = O((1 + \Phi_B)\ue^{-\Phi_B})}.}
+Pairing each #{r}-term at #{k = 2r(m + 1)} via
+##{(k - 1)I_{k - 1}(2z) - (k + 1)I_{k + 1}(2z) \le \frac{k^2}{z} I_k(2z)}
+(and using #{1 - Z_m^- / Z_K \le 1} for #{\Phi_B \le 1}) bounds
+#{1 - Z_m^- / Z_K} by #{O((1 + \Phi_B)\ue^{-\Phi_B})}.}
 
 \p{For #{Z_{m+1}^+}, the node polynomial
 ##{\pi_{m+1}(x) := 4(1-x^2)C_{m-1}^{(2)}(x) = (m+2)U_{m-1}(x) - m U_{m+1}(x)}
@@ -110,14 +113,18 @@ the Cauchy transform
 gives the contour-integral remainder
 ##{Z_{m+1}^+(z) - Z_K(z) = \frac{1}{2\pi\ui}\oint_{E_\rho} K_{m+1}(w)\,\ue^{2zw}\,\extd w,}
 with closed-form kernel
-##{K_{m+1}(w) = -\frac{2(\zeta - \zeta^{-1})}{\zeta^{2m+2}}\,
+##{K_{m+1}(w) = \frac{2(\zeta - \zeta^{-1})}{\zeta^{2m+2}}\,
 \frac{(m + 2) - m\zeta^{-2}}{m - (m + 2)\zeta^{-2} + (m + 2)\zeta^{-2m-2} - m\zeta^{-2m-4}}.}
-Setting #{\rho := s + \sqrt{1 + s^2}} (#{s = m / z}) gives
-#{|\ue^{2zw} \zeta^{-2m}| \le \ue^{2z - \Phi_B(2m, z)}}; dividing by
-#{Z_K(z) \asymp \ue^{2z}(1 + z)^{-3/2}} and comparing
-#{m(\rho^2 - 1)} against #{2} yields #{O((1 + \Phi_B)\ue^{-\Phi_B})}
-on #{z \le \tfrac{1}{4} t^2} and #{O((z / m^2)^{3/2}\ue^{-\Phi_B})}
-for #{z \gg m^2}.}
+With #{\alpha := \log\rho > 0}, the full denominator on #{\zeta = \rho}
+equals
+##{2\rho^{-(m + 2)}\bigl(m\sinh((m + 2)\alpha) - (m + 2)\sinh(m\alpha)\bigr) > 0.}
+Taking #{\rho := \max(s + \sqrt{1 + s^2},\, 1 + z^{-1 / 2})}
+(#{s = m / z}) and dividing by #{Z_K(z) \asymp \ue^{2z}(1 + z)^{-3/2}}
+gives #{O((1 + \Phi_B)\ue^{-\Phi_B})} on #{z \le m^2} (where
+#{s \ge z^{-1 / 2}}, so #{\rho = s + \sqrt{1 + s^2} > 1 + z^{-1 / 2}})
+and #{O((z / m^2)^{3/2}\ue^{-\Phi_B})} on #{z > m^2} (where
+#{\Phi_B(2m, z) < 1} and #{\rho = 1 + z^{-1 / 2}} keeps
+#{|\zeta - 1| \ge z^{-1 / 2}} away from the pole at #{w = 1}).}
 
 \p{For Item 2, let #{h_V(g):=\beta\operatorname{Re}\trace(\pi(g)V^\dagger)}
 have extrema #{M_V,m_V}, midpoint #{c_V:=(M_V+m_V) / 2}, and half-range
