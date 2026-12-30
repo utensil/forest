@@ -4,23 +4,44 @@
 \tag{math}
 \tag{grip}
 \taxon{Example}
-\title{Overall architecture of a denoising diffusion probabilistic model}
+\title{Diffusion chains, Gaussian conditioning, and paired DDPM architecture}
 \date{2026-12-07}
 
-\p{Having built both halves of the [denoising diffusion probabilistic
-model](grip-00CB) (DDPM) of \citet{Figure 2}{ho2020denoising} separately, namely
-the fixed
-Gaussian forward noise chain #{Q_{1:T}} (\ref{grip-00CC}, collapsed in
-\ref{grip-00BB}) and the learned reverse chain #{P_{\theta, T:1}} around the
-opaque denoiser #{\varepsilon_{\theta}} (\ref{grip-00CE}), we now zoom out to
-the complete paired architecture.}
+\p{\strong{Setting:} Normalized [Gaussian Markov kernels](grip-0093) on
+#{\mathbb{R}^d} (interface IP6, \ref{grip-005P}) for the
+[denoising diffusion probabilistic model](grip-00CB) of
+\citet{Figure 2}{ho2020denoising}.}
 
-\p{\strong{1. Unfolding one representative reverse step inside #{P_{\theta, T:1}}
-(rule Def).} Applying rule Def (\ref{grip-00BH}, \ref{grip-00BL}) to the
-unique definition frame of #{P_{\theta, t}} (\ref{grip-00CE}) inside the
-#{T \times} reverse column exposes the shared parameter wire #{\theta}, the
-copied state skip, the opaque denoiser #{\varepsilon_{\theta}}, the affine mean
-#{\mu_t}, and the reverse Gaussian kernel #{p_{\theta, t}}:}
+\p{\strong{1. Forward collapse (C2, C4) and reverse posterior (C6).} Closing
+intermediate wires #{x_1, \dots, x_{t-1}} in the forward chain #{Q_{1:T}} by
+rules C2 and C4 (\ref{grip-004E}, \ref{grip-004H}) collapses the #{t}-step
+kernel with running scalar #{1} to}
+
+##{
+  q(x_t \mid x_0)
+  = \mathcal{N}\bigl(\sqrt{\bar{\alpha}_t}\, x_0,\; (1 - \bar{\alpha}_t) I_d\bigr).
+}
+
+\p{For #{t \ge 2}, disintegrating #{q(x_{t-1}, x_t \mid x_0)} by rule C6
+(\ref{grip-004L} (1)) yields the Gaussian reverse posterior
+#{\mathcal{N}(\tilde{\mu}_t(x_t, x_0), \tilde{\beta}_t I_d)} with}
+
+##{
+  \tilde{\beta}_t = \frac{1 - \bar{\alpha}_{t-1}}{1 - \bar{\alpha}_t}\,\beta_t,
+  \qquad
+  \tilde{\mu}_t(x_t, x_0)
+  = \frac{\sqrt{\bar{\alpha}_{t-1}}\,\beta_t}{1 - \bar{\alpha}_t}\, x_0
+    + \frac{\sqrt{\alpha_t}\,(1 - \bar{\alpha}_{t-1})}{1 - \bar{\alpha}_t}\, x_t.
+}
+
+\p{At #{t = 1}, #{q(x_0 \mid x_1, x_0) = \delta_{x_0}} degenerates outside rule
+C6; for general non-Gaussian #{q_0}, reverse marginalization also leaves IP6
+(\ref{grip-005P}).}
+
+\p{\strong{2. Unfolding #{P_{\theta, t}} and the paired DDPM architecture.}
+Unfolding one reverse step #{P_{\theta, t}} by rule Def (\ref{grip-00BH},
+\ref{grip-00BL}) exposes #{\varepsilon_{\theta}}, the affine mean #{\mu_t}, and
+#{p_{\theta, t}}:}
 
 \grip/fig{
   \let\w/th{\grip/wire/span{\grip/even{ru1th}{\theta}}{}{2.5}}
@@ -44,14 +65,8 @@ copied state skip, the opaque denoiser #{\varepsilon_{\theta}}, the affine mean
   \sp/u#draw
 }
 
-\p{\strong{2. Paired forward-and-reverse DDPM architecture.} Placing the fixed
-forward noise chain #{Q_{1:T}} (\ref{grip-00CC}) beside the unfolded reverse
-column #{P_{\theta, T:1}} above gives the full two-way graphical model of
-\citet{Figure 2}{ho2020denoising} drawn vertically under Design choice D1. The
-left column corrupts data #{x_0} into isotropic noise #{x_T} through normalized
-Gaussian kernels #{q_1, \dots, q_T}, while the right #{T \times} column samples
-#{x_T \sim \mathcal{N}(0, I_d)} back to #{x_0} through reverse steps sharing
-#{\theta}:}
+\p{Pairing #{Q_{1:T}} beside #{P_{\theta, T:1}} displays the complete two-way
+architecture of \citet{Figure 2}{ho2020denoising} under Design choice D1:}
 
 \grip/fig{
   \let\w/xf{\grip/wire/bot{\grip/even{dd1xf}{x_0}}{x_T}}
@@ -74,16 +89,9 @@ Gaussian kernels #{q_1, \dots, q_T}, while the right #{T \times} column samples
   \fr/f#draw\startverb\qquad\stopverb\fr/r#draw
 }
 
-\p{\strong{Resemblance check against \citet{Figure 2}{ho2020denoising}.}
-Ho et al. Fig. 2 draws the forward Markov chain #{x_0 \to \dots \to x_T} and
-reverse chain #{x_T \to \dots \to x_0} horizontally along one latent axis.
-Pairing #{Q_{1:T}} (\ref{grip-00CC}) beside #{P_{\theta, T:1}} (\ref{grip-00CE})
-matches the two-way graphical model up to a 90-degree rotation to Design choice
-D1, showing deterministic map boxes #{\varepsilon_{\theta}} and #{\mu_t}
-feeding reverse Gaussian kernels #{p_{\theta, t}} while leaving the U-Net
-internals opaque.}
-
-\p{With the fixed forward chain #{Q_{1:T}} and the parameterized reverse chain
-#{P_{\theta, T:1}} placed side by side, \ref{grip-00CF} next shows how matching
-their distributions via the variational bound reduces to single-step denoising
-score matching on #{\varepsilon_{\theta}}.}
+\p{Training #{\varepsilon_{\theta}} by denoising score matching
+(\citek{vincent2011connection}) differentiates the per-sample quadratic loss
+#{\tfrac{1}{2}\|\varepsilon - \varepsilon_{\theta}(x_t, t)\|^2} via rules S, M,
+and E inside an outer expectation over #{(X_0, \varepsilon)}; by contrast,
+differentiating the marginal log-density #{\log p_t(x)} over closed #{X_0} hits
+the Tweedie boundary analyzed next in \ref{grip-00CG}.}

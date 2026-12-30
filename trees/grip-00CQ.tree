@@ -4,22 +4,29 @@
 \tag{math}
 \tag{grip}
 \taxon{Example}
-\title{Overall architecture of conditional flow matching}
+\title{Conditional flow matching: Gaussian path, paired workflow, and sampler adjoint}
 \date{2026-12-07}
 
-\p{Both halves of [conditional flow matching](grip-00CI) (CFM) are now in
-place: the #{N}-step Euler ordinary differential equation (ODE) sampler
-#{S_{N, h}} folded in \ref{grip-00CJ}, and the simulation-free single-sample
-training chain on #{y = v_{\theta}(t, x_t)} against the Gaussian-path
-conditional velocity #{u_t := u_t(x_t \mid x_1)} (\ref{grip-00CK},
-\ref{grip-00CL}). We now zoom out to display the complete paired workflow.}
+\p{\strong{Setting:} Smooth band on #{\mathbb{R}^d} for
+[conditional flow matching](grip-00CI) (\citet{Figures 2 and 3}{lipman2023flow}).
+Taking the Gaussian conditional path
+#{p_t(x \mid x_1) = \mathcal{N}(t x_1,\, \sigma_t^2 I_d)} with
+#{\sigma_t := 1 - (1 - \sigma_{\min}) t} (#{\sigma_{\min} > 0}) gives the
+closed-form conditional velocity}
 
-\p{\strong{1. Unfolding step #{k = 0} inside the sampler #{S_{N, h}} (rule
-Def).} Applying rule Def (\ref{grip-00BH}, \ref{grip-00BL}) to the unique
-definition frame of #{E_h} (\ref{grip-00CJ}) expands #{E_{h, 0}} ahead of
-#{E_{h, N-1}} inside the #{N \times} sampler stack into the copy skip, velocity
-network #{v_{\theta, t_0}(x_0) := v_{\theta}(t_0, x_0)}, step scaling #{h}, and
-residual addition #{+}:}
+##{
+  u_t(x \mid x_1) = \frac{x_1 - (1 - \sigma_{\min}) x}{1 - (1 - \sigma_{\min}) t},
+}
+
+\p{which approaches straight-line transport #{x_1 - x_0} as
+#{\sigma_{\min} \to 0}.}
+
+\p{\strong{1. Unfolding one Euler sampler step inside #{S_{N, h}} (rule Def).}
+Discretizing #{\dot{x}_t = v_{\theta}(t, x_t)} with step #{h = 1 / N} produces
+an #{N}-step residual Euler stack #{S_{N, h}} whose steps #{E_{h, k}} are
+identical in shape to \ref{grip-00B8} and \ref{grip-00BO}. Unfolding step
+#{k = 0} by rule Def (\ref{grip-00BH}, \ref{grip-00BL}) exposes the copy skip,
+#{v_{\theta, t_0}}, scaling #{h}, and addition #{+}:}
 
 \grip/fig{
   \let\w/tb{\grip/wire/span{\grip/even{su1tb}{}}{1.2}{3.3}}
@@ -52,11 +59,9 @@ residual addition #{+}:}
   \sp/u#draw
 }
 
-\p{\strong{2. Paired CFM workflow: simulation-free training beside the Euler
-sampler.} Placing the single-sample regression block of \ref{grip-00CL}
-(#{1 \times}, no ODE loop and no costate) beside the unfolded #{N \times} Euler
-sampler #{S_{N, h}} above displays the full conditional flow matching
-architecture in one Circuits figure:}
+\p{\strong{2. Paired training-and-sampling architecture and ODE adjoint.}
+Placing the single-sample regression block (#{1 \times}, no ODE loop) beside
+the #{N \times} Euler sampler displays the complete workflow:}
 
 \grip/fig{
   \let\w/et{\grip/closed{\grip/wire/span{\grip/even{fm1et}{}}{2.0}{}}{2.65}}
@@ -86,18 +91,10 @@ architecture in one Circuits figure:}
   \fr/t#draw\startverb\qquad\stopverb\fr/s#draw
 }
 
-\p{\strong{Resemblance check against \citet{Figures 2 and 3}{lipman2023flow}.}
-Across Chapter 9, conditional flow matching remains the weakest visual
-resemblance target because Lipman et al. plot continuous density contours and
-trajectories rather than box-and-wire diagrams. Instead, Grip draws the
-noise-to-data transport #{x_0 \to x_N} top to bottom under Design choice D1 as
-the #{N \times} residual Euler solver #{S_{N, h}} (\ref{grip-00CJ}, inheriting
-\ref{grip-00B8} and \ref{grip-00BU}) beside the #{1 \times} simulation-free
-regression block (\ref{grip-00CL}), making explicit both the velocity field
-#{v_{\theta}} inside the ODE loop and the separation between training and
-sampling.}
-
-\p{While training stays strictly inside the left-hand #{1 \times} column with
-no ODE adjoint, differentiating through the trained right-hand sampler
-#{S_{N, h}} brings in the continuous-time costate derived next in
-\ref{grip-00BC}.}
+\p{During training (left column), rules S, M, and E read out the per-sample
+gradient #{D_{\theta} v_{\theta}(t, x_t)^{\dagger}(v_{\theta}(t, x_t) - u_t)}
+inside an outer expectation over #{(t, X_1, X_t)} with no ODE adjoint. When
+differentiating a terminal loss #{\ell(x_N)} through the trained sampler (right
+column), \ref{grip-00BS} and \ref{grip-00BN} immediately yield the discrete
+costate recurrence converging at #{O(h)} to the continuous-time ODE adjoint
+#{-\dot{\eta}_t = (D_x v_{\theta})^{\dagger} \eta_t}.}
