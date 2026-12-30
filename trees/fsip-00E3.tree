@@ -1,0 +1,80 @@
+\import{fsip-macros}
+\meta{agent-authored}{true}
+\taxon{Proposition}
+\title{Environment-faithful policy transfer and cocone coherence}
+\tag{fsip}
+\tag{math}
+\tag{dynamical-systems}
+\date{2026-12-30}
+
+\p{Consider finite \vocabk{channel classifiers}{fsip-00E1} and their
+\vocabk{Boolean local-logic closures}{fsip-00E1}:}
+
+\ol{
+\li{\strong{Commuting cocone and joint-distribution equivalence (invoked):}
+Given two overlapping finite collections of classifiers
+#{\{\mathcal{A}_1, \dots, \mathcal{A}_m, \mathcal{B}\}} and
+#{\{\mathcal{B}, \mathcal{C}_1, \dots, \mathcal{C}_k\}} extended to
+probabilistic local logics, a well-defined joint probability distribution
+exists over both collections if and only if their individual cocones embed into
+a commuting cocone diagram of logic infomorphisms
+\citet{sec. 2.6, Thm. 1}{fields2022free}.}
+\li{\strong{Environment-faithful policy transfer:} Let #{\mathcal{A}_1} and
+#{\mathcal{A}_2} be finite channel classifiers over a shared finite physical
+state space #{\Omega = \operatorname{Tok}(\mathcal{A}_1) = \operatorname{Tok}(\mathcal{A}_2)},
+let #{S \subseteq \operatorname{Typ}(\mathcal{A}_1)} be an active type subset
+(writing #{\mathcal{A}_1|_S} for the restriction to types #{S}), and let #{U}
+be a control alphabet with #{|U| \ge 2}. Then the following three conditions
+for transferring policies via an \vocabk{environment-faithful infomorphism}{fsip-00E1}
+are equivalent:
+##{
+\begin{aligned}
+\text{(a)}\;& \text{every } \sigma(\mathcal{A}_1|_S)\text{-measurable }
+  \pi : \Omega \to U \text{ is } \sigma(\mathcal{A}_2)\text{-measurable;} \\
+\text{(b)}\;& \sigma(\mathcal{A}_1|_S) \subseteq \sigma(\mathcal{A}_2); \\
+\text{(c)}\;& \text{there exists } (f^\wedge, \mathrm{id}_\Omega) :
+  \mathcal{A}_1|_S \to \overline{\mathcal{A}}_2.
+\end{aligned}
+}}
+}
+
+\proof{
+\p{Part (1) is invoked directly from the channel-theoretic characterization of
+joint probability distributions via commuting cocone diagrams in
+\citet{sec. 2.6, Thm. 1}{fields2022free}.}
+
+\p{For (2), we prove #{\text{(a)} \implies \text{(b)} \implies \text{(c)} \implies \text{(a)}}.
+Assume (a), pick two distinct controls #{u_1 \neq u_2} in #{U}, and let
+#{E \in \sigma(\mathcal{A}_1|_S)}. The indicator policy #{\pi_E : \Omega \to U}
+sending #{\omega \in E} to #{u_1} and #{\omega \notin E} to #{u_2} is
+#{\sigma(\mathcal{A}_1|_S)}-measurable, hence #{\sigma(\mathcal{A}_2)}-measurable
+by (a), so #{E = \pi_E^{-1}(\{u_1\}) \in \sigma(\mathcal{A}_2)}. Thus (b) holds.}
+
+\p{Assume (b). For each #{\alpha \in S}, its extent
+#{\operatorname{ext}_{\mathcal{A}_1}(\alpha)} belongs to
+#{\sigma(\mathcal{A}_1|_S) \subseteq \sigma(\mathcal{A}_2) = \operatorname{Typ}(\overline{\mathcal{A}}_2)}.
+Defining #{f^\wedge(\alpha) := \operatorname{ext}_{\mathcal{A}_1}(\alpha)}
+gives, for every #{\omega \in \Omega} and #{\alpha \in S},
+##{
+\mathrm{id}_\Omega(\omega) \models_{\mathcal{A}_1|_S} \alpha
+\;\Longleftrightarrow\;
+\omega \in \operatorname{ext}_{\mathcal{A}_1}(\alpha)
+\;\Longleftrightarrow\;
+\omega \models_{\overline{\mathcal{A}}_2} f^\wedge(\alpha),
+}
+so #{(f^\wedge, \mathrm{id}_\Omega) : \mathcal{A}_1|_S \to \overline{\mathcal{A}}_2}
+is an environment-faithful infomorphism, establishing (c).}
+
+\p{Finally, assume (c). For every #{\alpha \in S}, the infomorphism equivalence
+at #{f^\vee = \mathrm{id}_\Omega} forces
+##{
+\operatorname{ext}_{\mathcal{A}_1}(\alpha)
+= \operatorname{ext}_{\overline{\mathcal{A}}_2}\bigl(f^\wedge(\alpha)\bigr)
+= f^\wedge(\alpha) \in \sigma(\mathcal{A}_2).
+}
+Because #{\sigma(\mathcal{A}_2)} is a Boolean algebra containing every
+generator of #{\sigma(\mathcal{A}_1|_S)}, we obtain
+#{\sigma(\mathcal{A}_1|_S) \subseteq \sigma(\mathcal{A}_2)}. Every
+#{\sigma(\mathcal{A}_1|_S)}-measurable policy #{\pi : \Omega \to U} therefore
+has preimages in #{\sigma(\mathcal{A}_2)}, proving (a).}
+}

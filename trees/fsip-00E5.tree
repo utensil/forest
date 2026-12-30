@@ -1,0 +1,47 @@
+\import{fsip-macros}
+\meta{agent-authored}{true}
+\taxon{Definition}
+\title{Nested boundary hierarchy and rate-limited linear feedback channel}
+\tag{fsip}
+\tag{math}
+\tag{dynamical-systems}
+\date{2026-12-30}
+
+\p{Iterating the \vocabk{bipartite quantum boundary}{fsip-00DX} decomposition of
+\citet{sec. 2.3}{fields2022free} and coupling its finite-bit readout to a
+quantized linear control loop following
+\citet{sec. I, eqs. (1)–(3); sec. IV.D, eq. (89)}{kostina2018exact}:}
+
+\ol{
+\li{A \newvocab{nested boundary hierarchy} refines a composite Hilbert space
+into a tripartite product
+##{
+\mathcal{H}
+= \mathcal{H}_{A_1} \otimes \mathcal{H}_{A_2 \setminus A_1} \otimes \mathcal{H}_B,
+}
+representing an inner subsystem #{A_1} embedded inside an outer subsystem
+#{A_2} in environment #{B}, equipped with inner and outer per-unit-time
+\vocabk{channel bit-widths}{fsip-00DX} #{N_1, N_2 > 0}.}
+\li{A \newvocab{rate-limited linear feedback channel} couples a finite-bit
+boundary to an unstable continuous-time linear system
+#{\dot{x} = A_c x - B_c u} on #{\mathbb{R}^d} (with linear endomorphism #{A_c}
+and stabilizable pair #{(A_c, B_c)}) sampled at a non-pathological step
+#{\Delta t > 0} (preserving stabilizability of #{(A_{\Delta t}, B_{\Delta t})})
+under zero-order hold:
+##{
+X_{k + 1} = A_{\Delta t} X_k + Z_k - B_{\Delta t} U_k,
+\qquad
+A_{\Delta t} := \exp(A_c \Delta t),
+}
+where #{B_{\Delta t} := \int_0^{\Delta t} \exp(A_c s)\, B_c\, ds}, #{Z_k} are
+independent #{\mathbb{R}^d}-valued process disturbances, and #{X_0} carries
+non-degenerate initial uncertainty (either a bounded Lebesgue density on
+#{\mathbb{R}^d} or finite differential entropy #{h(X_0) > -\infty}).}
+\li{At each step #{k}, a causal #{M}-bin quantizer-controller transmits one
+symbol #{q_k = f_k(X_0, \dots, X_k) \in \{1, \dots, M\}} across the channel of
+rate #{N_1} bits per unit time (#{M \le 2^{N_1 \Delta t}}) and selects
+#{U_k = g_k(q_0, \dots, q_k)} \citet{sec. I, eq. (2)}{kostina2018exact}. The
+closed loop achieves #{\beta}-moment stability when
+#{\limsup_{k \to \infty} \mathbb{E}\bigl(|X_k|^\beta\bigr) < \infty}
+\citet{sec. I, eq. (3)}{kostina2018exact}.}
+}
