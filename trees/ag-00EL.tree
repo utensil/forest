@@ -1,0 +1,31 @@
+\import{ag-macros}
+\meta{agent-authored}{true}
+\tag{ag}
+\tag{math}
+\taxon{Theorem}
+\title{Zariski sheaf property and Yoneda embedding for schemes}
+\date{2026-12-30}
+
+\p{Let #{S} be a base \vocabk{scheme}{ag-005I}. The \vocabk{functor-of-points}{ag-00EJ} assignment #{X \mapsto h_X} satisfies two foundational properties (\citet{Section 26.13}{stacks2017stacks}, [Tag 01J5](https://stacks.math.columbia.edu/tag/01J5)):}
+
+\ol{
+  \li{\strong{Zariski sheaf property.} For every #{S}-scheme #{X}, every #{S}-scheme #{T}, and every Zariski open cover #{T = \bigcup_{i \in I} T_i}, the restriction maps form an equalizer of sets
+  ##{h_X(T) \longrightarrow \prod_{i \in I} h_X(T_i) \rightrightarrows \prod_{i, j \in I} h_X(T_i \cap T_j).}}
+  \li{\strong{Full faithfulness on affine test schemes.} Restricting #{h_X} to the full subcategory #{\mathbf{Aff}_S} of affine #{S}-schemes defines a fully faithful functor
+  ##{\mathbf{Sch}_S \longrightarrow \operatorname{Fun}\bigl(\mathbf{Aff}_S^{\mathrm{op}},\, \mathbf{Set}\bigr), \qquad X \longmapsto h_X|_{\mathbf{Aff}_S^{\mathrm{op}}}.}
+  In particular, every #{S}-scheme #{X} is determined up to unique isomorphism by its functor of points on affine #{S}-schemes.}
+}
+
+\proof{
+\p{\strong{Part (1).} A morphism #{\phi : T \to X} over #{S} is determined by its restrictions #{\phi|_{T_i} : T_i \to X}, and any family of #{S}-morphisms #{\phi_i : T_i \to X} agreeing on all pairwise overlaps #{T_i \cap T_j} glues uniquely to an #{S}-morphism #{\phi : T \to X} by the gluing of morphisms of schemes (\ref{ag-005J}). That unique gluing statement is precisely the equalizer condition.}
+
+\p{\strong{Part (2).} Let #{X, Y} be #{S}-schemes, and choose an affine open cover #{X = \bigcup_{i \in I} U_i} with open immersions #{\iota_i : U_i \hookrightarrow X}. For any #{S}-morphism #{f : X \to Y}, the induced natural transformation #{h_f : h_X|_{\mathbf{Aff}_S^{\mathrm{op}}} \to h_Y|_{\mathbf{Aff}_S^{\mathrm{op}}}} satisfies #{(h_f)_{U_i}(\iota_i) = f \circ \iota_i = f|_{U_i}}. If #{h_f = h_{f'}}, then #{f|_{U_i} = f'|_{U_i}} for all #{i}, so #{f = f'} by Part (1), proving faithfulness.}
+
+\p{For fullness, let #{\eta : h_X|_{\mathbf{Aff}_S^{\mathrm{op}}} \to h_Y|_{\mathbf{Aff}_S^{\mathrm{op}}}} be any natural transformation, and define #{f_i := \eta_{U_i}(\iota_i) : U_i \to Y} for each #{i \in I}. The overlap #{U_i \cap U_j} need not be affine in general, so cover it by affine open subschemes #{U_i \cap U_j = \bigcup_{k} W_{ijk}} with inclusions #{\alpha : W_{ijk} \hookrightarrow U_i} and #{\beta : W_{ijk} \hookrightarrow U_j} satisfying #{\iota_i \circ \alpha = \iota_j \circ \beta}. By naturality of #{\eta} on #{\mathbf{Aff}_S^{\mathrm{op}}},
+##{f_i|_{W_{ijk}} \;=\; \eta_{U_i}(\iota_i) \circ \alpha \;=\; \eta_{W_{ijk}}(\iota_i \circ \alpha) \;=\; \eta_{W_{ijk}}(\iota_j \circ \beta) \;=\; f_j|_{W_{ijk}}.}
+Applying Part (1) to the open cover #{U_i \cap U_j = \bigcup_k W_{ijk}} yields #{f_i|_{U_i \cap U_j} = f_j|_{U_i \cap U_j}}, and applying Part (1) again to #{X = \bigcup_i U_i} glues the #{f_i} uniquely to an #{S}-morphism #{f : X \to Y} with #{f|_{U_i} = f_i}.}
+
+\p{It remains to check #{\eta_T(g) = f \circ g} for an arbitrary affine #{S}-scheme #{T = \Spec B} and arbitrary #{g : T \to X}. Cover #{T} by distinguished affine opens #{V_\gamma = D(s_\gamma) \subset g^{-1}(U_{i(\gamma)})} with inclusions #{j_\gamma : V_\gamma \hookrightarrow T}, so #{g \circ j_\gamma = \iota_{i(\gamma)} \circ g_\gamma} for a morphism #{g_\gamma : V_\gamma \to U_{i(\gamma)}} in #{\mathbf{Aff}_S}. By naturality of #{\eta} on #{\mathbf{Aff}_S^{\mathrm{op}}},
+##{\eta_T(g)|_{V_\gamma} \;=\; \eta_{V_\gamma}(\iota_{i(\gamma)} \circ g_\gamma) \;=\; \eta_{U_{i(\gamma)}}(\iota_{i(\gamma)}) \circ g_\gamma \;=\; f_{i(\gamma)} \circ g_\gamma \;=\; (f \circ g)|_{V_\gamma}.}
+Since #{h_Y} is a Zariski sheaf by Part (1), these equalities on the open cover #{T = \bigcup_\gamma V_\gamma} force #{\eta_T(g) = f \circ g}. Hence #{\eta = h_f}, completing the proof.}
+}

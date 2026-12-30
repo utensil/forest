@@ -1,0 +1,46 @@
+\import{ag-macros}
+\meta{agent-authored}{true}
+\tag{ag}
+\tag{math}
+\taxon{Example}
+\title{Classical spaces as functors: #{\AA^n}, #{\mathbb{G}_m}, #{\mu_n}, and #{\mathrm{GL}_n}}
+\date{2026-12-30}
+
+\p{By the equivalence between affine schemes and commutative rings (\ref{ag-005F}), evaluating the [functor of points](ag-00EJ) of an affine scheme over #{\Spec \ZZ} on a test ring #{A} turns polynomial equations directly into concrete sets of solutions in #{A}:}
+
+\ul{
+  \li{\strong{Affine space #{\AA^n_\ZZ = \Spec \ZZ[x_1, \dots, x_n]}.} Ring homomorphisms #{\ZZ[x_1, \dots, x_n] \to A} are determined by the images of #{x_1, \dots, x_n}, giving #{\AA^n_\ZZ(A) \cong A^n}.}
+  \li{\strong{Multiplicative group #{\mathbb{G}_{m, \ZZ} = \Spec \ZZ[t, t^{-1}]}.} Sending #{t} to an invertible element yields #{\mathbb{G}_{m, \ZZ}(A) \cong A^\times}, the group of units of #{A}.}
+  \li{\strong{Roots of unity #{\mu_n = \Spec \ZZ[t] / (t^n - 1)}.} Here #{\mu_n(A) = \{a \in A \mid a^n = 1\}}. Over a field #{k} of characteristic #{p > 0}, evaluating #{\mu_p} on #{k} sees only #{\mu_p(k) = \{1\}} (since #{t^p - 1 = (t - 1)^p}), whereas probing with the dual numbers gives
+  ##{\mu_p\bigl(k[\epsilon] / (\epsilon^2)\bigr) \;=\; \bigl\{1 + c \epsilon \;\big|\; c \in k\bigr\},}
+  because #{(1 + c \epsilon)^p = 1 + p c \epsilon = 1} modulo #{(\epsilon^2)}. Nilpotent test rings detect infinitesimal structure invisible to field-valued points.}
+  \li{\strong{General linear group #{\mathrm{GL}_{n, \ZZ}}.} Representing #{n \times n} matrices with invertible determinant as #{\Spec \ZZ[x_{ij}, (\det(x_{ij}))^{-1}]} gives #{\mathrm{GL}_{n, \ZZ}(A) \cong \mathrm{GL}_n(A)}, functorially a group in #{A}.}
+}
+
+\tikzfig{\startverb
+\definecolor{specBlue}{HTML}{3288BD}
+\definecolor{specTeal}{HTML}{66C2A5}
+\definecolor{specOrange}{HTML}{F46D43}
+\begin{tikzpicture}[>=stealth, font=\small]
+  % Left: Test rings / affine probes
+  \node[draw=specBlue!80!black, fill=specBlue!7, rounded corners=3pt, thick, align=center, inner sep=5pt] (T1) at (0,1.45) {Field $k$\\[-1pt]{\scriptsize classical points}};
+  \node[draw=specOrange!85!black, fill=specOrange!8, rounded corners=3pt, thick, align=center, inner sep=5pt] (T2) at (0,0) {Dual numbers $k[\epsilon]/(\epsilon^2)$\\[-1pt]{\scriptsize tangent vectors}};
+  \node[draw=specTeal!80!black, fill=specTeal!8, rounded corners=3pt, thick, align=center, inner sep=5pt] (T3) at (0,-1.45) {General ring $A$\\[-1pt]{\scriptsize $A$-valued families}};
+
+  % Center: Target scheme X
+  \node[draw=black!75, fill=gray!8, rounded corners=5pt, thick, align=center, minimum width=2.0cm, minimum height=1.35cm] (X) at (5.5,0) {\textbf{Scheme $X$}\\[1pt]{\scriptsize probed by $h_X$}};
+
+  % Right: Outputs
+  \node[align=left, font=\scriptsize, specBlue!85!black] at (8.95,1.45) {$X(k)$: points};
+  \node[align=left, font=\scriptsize, specOrange!85!black] at (9.25,0) {$X(k[\epsilon]/(\epsilon^2))$: $TX$};
+  \node[align=left, font=\scriptsize, specTeal!85!black] at (9.25,-1.45) {$X(A)$: $A$-points};
+
+  \draw[->, thick, specBlue] (T1.east) -- node[above, sloped, font=\scriptsize] {$\operatorname{Spec} k \to X$} (X.north west);
+  \draw[->, thick, specOrange] (T2.east) -- node[above, font=\scriptsize] {$\operatorname{Spec} k[\epsilon]/(\epsilon^2) \to X$} (X.west);
+  \draw[->, thick, specTeal] (T3.east) -- node[below, sloped, font=\scriptsize] {$\operatorname{Spec} A \to X$} (X.south west);
+
+  \draw[->, dashed, black!60] (X.north east) -- (7.85,1.45);
+  \draw[->, dashed, black!60] (X.east) -- (7.85,0);
+  \draw[->, dashed, black!60] (X.south east) -- (7.85,-1.45);
+\end{tikzpicture}
+\stopverb}
