@@ -1,0 +1,76 @@
+\import{fsip-macros}
+\meta{agent-authored}{true}
+\taxon{Example}
+\title{Finite optimal gain window for stabilizing a light moduli mode}
+\tag{fsip}
+\tag{math}
+\tag{string-theory}
+\tag{geometric-algebra}
+\date{2026-12-30}
+
+\p{Apply the [proportional feedback master equation](fsip-00DH) at #{\eta = 1}
+and #{H = 0} to the two-level #{\Cl(0, 1)}-module mode of \ref{fsip-00DE},
+monitoring #{A = E_1}, actuating with #{F = -E_2}, and including uniform
+thermal depolarization #{-\gamma_0(\rho - \frac{1}{2}\mathrm{id})}
+(#{\gamma_0 \ge 0}):}
+
+\ol{
+\li{\strong{Exact closed-loop Bloch equation:} Since #{E_1\rho + \rho E_1 = x\,\mathrm{id} + E_1},
+#{J[-E_2, E_1] = -2 E_3} (so #{-(\alpha / 2) J[-E_2, E_1] = +\alpha E_3}),
+and #{[E_1, [E_1, E_3]] = [E_2, [E_2, E_3]] = 4 E_3},
+projecting the master equation onto #{E_3} yields the linear ordinary
+differential equation
+##{
+\dot{z} = 2\alpha - \left(\gamma_0 + 4 k + \frac{\alpha^2}{4 k}\right) z,
+}
+where the linear restoring drive #{+2\alpha} competes against measurement
+dephasing #{4 k}, thermal damping #{\gamma_0}, and quadratic feedback-noise
+diffusion #{\alpha^2 / (4 k)}.}
+\li{\strong{Finite optimal gain and noise-dominated roll-off:} Setting
+#{\dot{z} = 0} yields the exact steady-state polarization
+##{
+z_*(\alpha) = \frac{2\alpha}{\gamma_0 + 4 k + \alpha^2 / (4 k)}
+\qquad (\alpha \ge 0).
+}
+Differentiating with respect to #{\alpha} locates a unique finite optimal gain
+##{
+\alpha_* = \sqrt{4 k(\gamma_0 + 4 k)},
+\qquad
+z_*(\alpha_*) = \left(1 + \frac{\gamma_0}{4 k}\right)^{-1 / 2}.
+}
+At zero thermal noise (#{\gamma_0 = 0}), choosing #{\alpha_* = 4 k} achieves
+exact pure-state stabilization #{z_*(\alpha_*) = 1}. For any #{\gamma_0 \ge 0},
+pushing the gain far above #{\alpha_*} forces #{z_*(\alpha) \sim 8 k / \alpha \to 0}:
+fed-back white noise depolarizes the mode completely in the high-gain limit.}
+}
+
+\texfig{\begin{tikzpicture}[scale=0.90, >=Stealth, font=\footnotesize]
+  \draw[->, thick] (0,0) -- (5.15,0) node[right] {$\alpha / k$};
+  \draw[->, thick] (0,0) -- (0,3.45) node[above] {$z_*(\alpha)$};
+  \draw (1.36,0) -- (1.36,-0.08) node[below] {$4$};
+  \draw (2.72,0) -- (2.72,-0.08) node[below] {$8$};
+  \draw (4.08,0) -- (4.08,-0.08) node[below] {$12$};
+  \draw (0,1.40) -- (-0.08,1.40) node[left] {$0.5$};
+  \draw (0,2.80) -- (-0.08,2.80) node[left] {$1.0$};
+  \draw[dotted, black!45] (0,2.80) -- (4.85,2.80);
+  \draw[very thick] plot[smooth] coordinates {
+    (0.00,0.00) (0.17,0.69) (0.34,1.32) (0.51,1.84) (0.68,2.24) (0.85,2.52) (1.02,2.69) (1.19,2.78) (1.36,2.80) (1.67,2.75) (1.87,2.67) (2.15,2.53) (2.55,2.32) (3.06,2.08) (3.57,1.87) (4.08,1.68) (4.76,1.48)
+  };
+  \draw[thick, dashed] plot[smooth] coordinates {
+    (0.00,0.00) (0.17,0.46) (0.34,0.90) (0.51,1.28) (0.68,1.60) (0.85,1.85) (1.02,2.04) (1.19,2.17) (1.36,2.24) (1.67,2.29) (1.87,2.27) (2.15,2.21) (2.55,2.10) (3.06,1.92) (3.57,1.75) (4.08,1.60) (4.76,1.42)
+  };
+  \draw[thick, dotted] plot[smooth] coordinates {
+    (0.00,0.00) (0.17,0.28) (0.34,0.55) (0.51,0.80) (0.68,1.02) (0.85,1.21) (1.02,1.37) (1.19,1.50) (1.36,1.60) (1.67,1.71) (1.87,1.75) (2.15,1.77) (2.55,1.75) (3.06,1.67) (3.57,1.57) (4.08,1.46) (4.76,1.33)
+  };
+  \fill[black] (1.36,2.80) circle (2.3pt);
+  \fill[black] (1.67,2.29) circle (2.1pt);
+  \fill[black] (2.15,1.77) circle (2.1pt);
+  \node[above=4pt, font=\scriptsize] at (1.36,2.84) {$\alpha_* = 4 k$ ($z_* = 1$)};
+  \draw[fill=white, draw=black!50] (3.15,2.22) rectangle (5.28,3.22);
+  \draw[very thick] (3.30,3.00) -- (3.68,3.00);
+  \node[right, font=\scriptsize] at (3.72,3.00) {$\gamma_0 / k = 0$};
+  \draw[thick, dashed] (3.30,2.72) -- (3.68,2.72);
+  \node[right, font=\scriptsize] at (3.72,2.72) {$\gamma_0 / k = 2$};
+  \draw[thick, dotted] (3.30,2.44) -- (3.68,2.44);
+  \node[right, font=\scriptsize] at (3.72,2.44) {$\gamma_0 / k = 6$};
+\end{tikzpicture}}

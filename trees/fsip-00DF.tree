@@ -1,0 +1,76 @@
+\import{fsip-macros}
+\meta{agent-authored}{true}
+\taxon{Proposition}
+\title{Quantum-limited information-disturbance and measurement backaction bound}
+\tag{fsip}
+\tag{math}
+\tag{string-theory}
+\tag{geometric-algebra}
+\date{2026-12-30}
+
+\p{Consider continuous weak monitoring of a bounded self-adjoint observable
+#{A} at strength #{k > 0} and \vocabk{detection efficiency}{fsip-00DD}
+#{0 < \eta \le 1} under the \vocabk{stochastic master equation}{fsip-00DD}
+with #{H = 0} (deducing the discrete-eigenstate and mutual-information rates
+below directly from the master equation of
+\citet{secs. IV, VII, VIII}{jacobs2006straightforward}). Then:}
+
+\ol{
+\li{\strong{Quantum-limited dephasing-to-measurement bound:} For any two
+eigenstates #{|a_+\rangle, |a_-\rangle} of #{A} separated by
+#{\Delta a := a_+ - a_-}, the unconditional off-diagonal dephasing rate
+#{\Gamma_d} and the signal-to-noise measurement rate
+#{\Gamma_m := 2\eta k(\Delta a)^2} satisfy
+##{
+\Gamma_d = k(\Delta a)^2 \ge \frac{1}{2}\,\Gamma_m,
+}
+with equality if and only if #{\eta = 1}.}
+\li{\strong{Instantaneous mutual-information rate:} For any prior state
+#{\rho} commuting with #{A} whose eigenvalue distribution has variance
+#{V_A := \langle A^2\rangle - \langle A\rangle^2}, the Shannon mutual
+information #{I(A; dy)} (in nats) gained from the
+\vocabk{weak-measurement record}{fsip-00DD} over an infinitesimal interval
+#{dt} obeys
+##{
+R_I := \lim_{dt \to 0^+} \frac{I(A; dy)}{dt} = 4\eta k\, V_A.
+}}
+}
+
+\proof{
+\p{For (1), evaluating the unconditional dissipator #{-k[A, [A, \rho]]}
+between eigenstates #{|a_+\rangle} and #{|a_-\rangle} gives
+##{
+\langle a_+ | \bigl(-k[A, [A, \rho]]\bigr) | a_- \rangle
+= -k(a_+ - a_-)^2\,\langle a_+ | \rho | a_- \rangle
+= -k(\Delta a)^2\,\rho_{+-}.
+}
+Hence off-diagonal coherences decay unconditionally at rate
+#{\Gamma_d = k(\Delta a)^2} independently of #{\eta}. Because
+#{dy = \langle A\rangle\,dt + (8\eta k)^{-1 / 2}\,dW} carries output variance
+#{dt / (8\eta k)}, the squared signal-to-noise ratio between #{a_+} and #{a_-}
+grows at rate #{8\eta k(\Delta a)^2 = 4\Gamma_m}. Comparing
+#{\Gamma_d = k(\Delta a)^2} with #{\frac{1}{2}\Gamma_m = \eta k(\Delta a)^2}
+and using #{\eta \le 1} yields #{\Gamma_d \ge \frac{1}{2}\Gamma_m}, with
+equality precisely at #{\eta = 1} (the discrete-spectrum counterpart of the
+information-disturbance trade-off discussed in
+\citet{sec. IX}{jacobs2006straightforward}).}
+
+\p{For (2), shift #{A} by its mean so #{X := A - \langle A\rangle} satisfies
+#{\mathbb{E}[X] = 0} and #{\mathbb{E}[X^2] = V_A}. Rescaling the record to
+#{Y := dy / dt = X + Z} yields independent Gaussian noise
+#{Z \sim \mathcal{N}(0, \nu)} with variance #{\nu := (8\eta k\,dt)^{-1} \to \infty}.
+Writing #{y = \sqrt{\nu}\,u} and expanding the Gaussian convolution density in
+powers of #{\nu^{-1 / 2}} gives
+##{
+\sqrt{2\pi\nu}\,p_Y(\sqrt{\nu}\,u)
+= e^{-u^2 / 2}\left(1 + \frac{u^2 - 1}{2\nu}\,V_A + O(\nu^{-3 / 2})\right).
+}
+Because #{I(X; Y) = h(Y) - h(Z)} with #{h(Z) = \frac{1}{2}\ln(2\pi\nu) + \frac{1}{2}},
+and #{\mathbb{E}[Y^2 / \nu] = 1 + V_A / \nu} while the excess density ratio
+contributes #{O(\nu^{-2})} to the logarithmic integral, we obtain
+##{
+I(A; dy) = \frac{V_A}{2\nu} + O(\nu^{-2})
+= 4\eta k\, V_A\,dt + O\bigl((dt)^2\bigr),
+}
+which yields #{R_I = 4\eta k\, V_A} in the limit #{dt \to 0^+}.}
+}

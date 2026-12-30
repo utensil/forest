@@ -1,0 +1,84 @@
+\import{fsip-macros}
+\meta{agent-authored}{true}
+\taxon{Example}
+\title{Monitored two-level observable and zero-drift conditioning martingale}
+\tag{fsip}
+\tag{math}
+\tag{string-theory}
+\tag{geometric-algebra}
+\date{2026-12-30}
+
+\p{Evaluate the [stochastic master equation](fsip-00DD) on a two-level
+[Cl(0, 1)-module Hilbert space](fsip-0077) with self-adjoint anticommuting
+involutions #{E_1, E_2, E_3} (#{E_i^2 = \mathrm{id}}, #{[E_i, J] = 0},
+#{E_1 E_2 = J E_3} cyclically) and density operator
+##{
+\rho = \frac{1}{2}\bigl(\mathrm{id} + x E_1 + y E_2 + z E_3\bigr),
+}
+monitoring #{A = E_3} (eigenvalues #{\pm 1}, #{\Delta a = 2}) at #{H = 0} and #{\eta = 1}:}
+
+\ol{
+\li{\strong{Unconditional dephasing rate:} Using #{[E_3, E_1] = 2 J E_2} and
+#{[E_3, E_2] = -2 J E_1} gives #{[E_3, [E_3, E_1]] = 4 E_1},
+#{[E_3, [E_3, E_2]] = 4 E_2}, and #{[E_3, [E_3, E_3]] = 0}. Averaging over
+#{dW} yields exact exponential coherence decay
+##{
+\dot{x} = -4 k x,
+\qquad
+\dot{y} = -4 k y,
+\qquad
+\dot{z} = 0,
+}
+so off-diagonal coherence decays at #{\Gamma_d = 4 k} while populations are
+unchanged on average.}
+\li{\strong{Zero-drift conditioning martingale and purity growth:} Since
+#{E_3\rho + \rho E_3 = z\,\mathrm{id} + E_3}, projecting the conditioning term
+onto #{E_3} gives
+##{
+\operatorname{tr}_J\bigl(E_3(E_3\rho + \rho E_3 - 2 z\rho)\bigr)
+= 2(1 - z^2).
+}
+Multiplying by #{\sqrt{2 k}} yields the exact Itô differential
+##{
+dz = \sqrt{8 k}\,(1 - z^2)\,dW,
+\qquad
+\frac{d}{dt}\,\mathbb{E}[z^2] = 8 k\,\mathbb{E}\bigl[(1 - z^2)^2\bigr] \ge 0.
+}
+Because #{\mathbb{E}[dz] = 0}, #{z(t)} is a bounded martingale preserving
+Born's rule #{\mathbb{E}[z(t)] = z_0}, while #{\mathbb{E}[z(t)^2]} increases
+monotonically until individual trajectories collapse to #{\pm 1} (for
+eigenvalues #{\pm 1 / 2}, rescaling #{A = \frac{1}{2} E_3} replaces #{4 k} by
+#{k} and #{\sqrt{8 k}} by #{\sqrt{2 k}}).}
+}
+
+\texfig{\begin{tikzpicture}[scale=0.88, >=Stealth, font=\footnotesize]
+  \draw[->, thick] (0,1.45) -- (4.20,1.45) node[right] {$k t$};
+  \draw[->, thick] (0,0.00) -- (0,3.15) node[above] {$x(t),\, z(t)$};
+  \draw[dotted, black!60] (0,2.80) -- (3.95,2.80);
+  \draw[dotted, black!60] (0,0.10) -- (3.95,0.10);
+  \draw (0,2.80) -- (-0.08,2.80) node[left] {$+1$};
+  \draw (0,1.45) -- (-0.08,1.45) node[left] {$0$};
+  \draw (0,0.10) -- (-0.08,0.10) node[left] {$-1$};
+  \draw (1.60,1.45) -- (1.60,1.37) node[below, font=\scriptsize] {$0.5$};
+  \draw (3.20,1.45) -- (3.20,1.37) node[below, font=\scriptsize] {$1.0$};
+  \draw[thick, dashed, black!75] (0,1.72) -- (3.84,1.72);
+  \draw[very thick] plot[smooth] coordinates {
+    (0.00,2.53) (0.19,2.30) (0.38,2.12) (0.58,1.98) (0.77,1.86) (0.96,1.78) (1.15,1.71) (1.34,1.65) (1.54,1.61) (1.73,1.57) (1.92,1.55) (2.11,1.53) (2.30,1.51) (2.50,1.50) (2.69,1.49) (2.88,1.48) (3.07,1.47) (3.26,1.47) (3.46,1.46) (3.65,1.46) (3.84,1.46)
+  };
+  \draw[thick, black!65] plot coordinates {
+    (0.00,1.72) (0.19,2.36) (0.38,2.06) (0.58,2.76) (0.77,2.74) (0.96,2.79) (1.15,2.80) (1.54,2.80) (2.30,2.80) (3.84,2.80)
+  };
+  \draw[thick, black!45] plot coordinates {
+    (0.00,1.72) (0.19,2.73) (0.38,2.77) (0.58,2.77) (0.77,2.79) (0.96,2.79) (1.15,2.80) (1.54,2.80) (2.30,2.80) (3.84,2.80)
+  };
+  \draw[thick, black!65] plot coordinates {
+    (0.00,1.72) (0.19,0.93) (0.38,0.93) (0.58,0.41) (0.77,0.18) (0.96,0.18) (1.15,0.11) (1.34,0.10) (1.92,0.10) (3.84,0.10)
+  };
+  \draw[fill=white, draw=black!50] (4.95,0.90) rectangle (8.05,1.95);
+  \draw[very thick] (5.10,1.72) -- (5.48,1.72);
+  \node[right, font=\scriptsize] at (5.52,1.72) {$x(t) = x_0 e^{-4 k t}$};
+  \draw[thick, dashed, black!75] (5.10,1.42) -- (5.48,1.42);
+  \node[right, font=\scriptsize] at (5.52,1.42) {$\mathbb{E}[z(t)] = z_0$};
+  \draw[thick, black!65] (5.10,1.12) -- (5.48,1.12);
+  \node[right, font=\scriptsize] at (5.52,1.12) {sample paths $z(t)$};
+\end{tikzpicture}}

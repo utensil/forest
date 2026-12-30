@@ -1,0 +1,84 @@
+\import{fsip-macros}
+\meta{agent-authored}{true}
+\taxon{Proposition}
+\title{Complete positivity and finite feedback gain window}
+\tag{fsip}
+\tag{math}
+\tag{string-theory}
+\tag{geometric-algebra}
+\date{2026-12-30}
+
+\p{Consider the \vocabk{proportional feedback master equation}{fsip-00DH} on a
+finite-dimensional \vocabk{Cl(0, 1)-module Hilbert space}{fsip-0077} #{\mathcal{H}}
+for self-adjoint #{H, A, F} commuting with #{J}, measurement strength #{k > 0},
+efficiency #{0 < \eta \le 1}, and gain #{\alpha \in \mathbb{R}}. Then:}
+
+\ol{
+\li{\strong{Exact Lindblad form and complete positivity:} Defining the
+effective Hamiltonian #{H_c := H + \frac{\alpha}{4}(A F + F A)} and jump
+operator #{L := \sqrt{2 k}\, A - J(\alpha / \sqrt{8 k})\, F}, the generator
+rewrites identically in Lindblad form
+##{
+\dot{\rho} = -J[H_c, \rho] + \mathcal{D}[L]\rho
++ \frac{1 - \eta}{\eta}\,\frac{\alpha^2}{8 k}\,\mathcal{D}[F]\rho,
+}
+and therefore generates a completely positive, trace-preserving semigroup for
+every #{\alpha \in \mathbb{R}} and #{0 < \eta \le 1}
+\citet{sec. 2.2, eqs. (2.43)–(2.44)}{zhang2017feedback}.}
+\li{\strong{High-gain depolarization and finite stabilization window:} Let
+#{M} be any self-adjoint observable on #{\mathcal{H}} commuting with #{J}
+(#{[M, J] = 0}) and satisfying #{[F, [F, M]] = \lambda_F M} with
+#{\lambda_F > 0}. Then for every nonzero gain #{\alpha \neq 0}, every
+stationary state #{\rho_*} of the feedback master equation satisfies
+##{
+\begin{aligned}
+|\operatorname{tr}_J(M\rho_*)|
+&\le \frac{16\eta k}{\lambda_F \alpha^2}
+\bigl(\|[M, H]\| + k\|[A, [A, M]]\| + |\alpha|\,\|[M, F]\|\,\|A\|\bigr) \\
+&= O(|\alpha|^{-1})
+\end{aligned}
+}
+as #{|\alpha| \to \infty}. Consequently, sustaining any positive polarization
+#{|\operatorname{tr}_J(M\rho_*)| \ge m_0 > 0} restricts #{\alpha} to a bounded
+finite gain window.}
+}
+
+\proof{
+\p{For (1), since #{A} and #{F} are self-adjoint and commute with #{J}
+(#{J^\dagger = -J}), the adjoint of #{L} is
+#{L^\dagger = \sqrt{2 k}\, A + J(\alpha / \sqrt{8 k})\, F}. Expanding
+#{\mathcal{D}[L]\rho = L\rho L^\dagger - \frac{1}{2}\{L^\dagger L, \rho\}}
+yields
+##{
+\begin{aligned}
+\mathcal{D}[L]\rho
+&= -k[A, [A, \rho]] - \frac{\alpha^2}{16 k}[F, [F, \rho]] \\
+&\quad + \frac{\alpha}{2} J(A\rho F - F\rho A)
++ \frac{\alpha}{4} J\{[A, F], \rho\}.
+\end{aligned}
+}
+Adding the Hermitian shift #{-J[\frac{\alpha}{4}(A F + F A), \rho]} cancels
+the #{A F\rho} and #{\rho F A} terms and combines the remaining cross terms
+into #{-\frac{\alpha}{2} J[F, A\rho + \rho A]}.}
+
+\p{Because #{\mathcal{D}[F]\rho = -\frac{1}{2}[F, [F, \rho]]}, the extra
+inefficiency term combines with #{-\frac{\alpha^2}{16 k}[F, [F, \rho]]} to yield
+#{-\frac{\alpha^2}{16\eta k}[F, [F, \rho]]}. Since #{(1 - \eta) / \eta \ge 0},
+the generator has nonnegative Lindblad weights, guaranteeing complete
+positivity and trace preservation for all #{\alpha \in \mathbb{R}}
+\citet{sec. 2.2, eq. (2.44)}{zhang2017feedback}.}
+
+\p{For (2), multiply #{\dot{\rho}_* = 0} by #{M}, take #{\operatorname{tr}_J},
+and move the commutators onto #{M} by cyclicity of the trace:
+##{
+\begin{aligned}
+\frac{\alpha^2}{16\eta k}\operatorname{tr}_J\bigl([F, [F, M]]\rho_*\bigr)
+&= \operatorname{tr}_J\bigl((-J[M, H] - k[A, [A, M]])\rho_*\bigr) \\
+&\quad - \frac{\alpha}{2}\operatorname{tr}_J\bigl(J[M, F]\,(A\rho_* + \rho_* A)\bigr).
+\end{aligned}
+}
+Substituting #{[F, [F, M]] = \lambda_F M} on the left and applying operator-norm
+bounds #{|\operatorname{tr}_J(X\rho_*)| \le \|X\|} on the right yields the
+stated #{O(|\alpha|^{-1})} bound, forcing #{\operatorname{tr}_J(M\rho_*) \to 0}
+as #{|\alpha| \to \infty}.}
+}
