@@ -1,0 +1,30 @@
+\import{ag-macros}
+\meta{agent-authored}{true}
+\tag{ag}
+\tag{math}
+\taxon{Theorem}
+\title{The small étale topos of a field is equivalent to continuous Galois sets}
+\date{2026-12-30}
+
+\p{Let #{k} be a [field](ag-002T) with separable closure #{k^s} and profinite absolute Galois group #{G_k = \operatorname{Gal}(k^s / k)} (equipped with the Krull topology, whose open subgroups are the #{\operatorname{Gal}(k^s / L)} for finite separable subextensions #{k \subset L \subset k^s}). Let #{\mathrm{Cont}\text{-}G_k\text{-}\mathbf{Set}} be the category of sets equipped with a continuous left #{G_k}-action (meaning every element has an open stabilizer). Then the geometric-stalk functor
+##{\Psi : \operatorname{Sh}\bigl((\Spec k)_{\text{ét}}\bigr) \longrightarrow \mathrm{Cont}\text{-}G_k\text{-}\mathbf{Set}, \qquad \mathcal{F} \longmapsto \mathcal{F}_{\bar{x}} := \varinjlim_{k \subset L \subset k^s} \mathcal{F}(\Spec L)}
+(colimit over finite Galois subextensions #{L / k} inside #{k^s}) is an equivalence of categories (\citet{Theorem 59.56.3}{stacks2017stacks}, [Tag 03QT](https://stacks.math.columbia.edu/tag/03QT); \citet{Section 6}{milne2013lectures}).}
+
+\proof{
+\p{\strong{Step 1: Reduction to finite separable field extensions.} Let #{U \to \Spec k} be any \vocabk{étale}{ag-0065} #{k}-scheme. Every affine open #{\Spec R \subset U} is locally of finite presentation and of relative dimension #{0} over #{k} (\ref{ag-0066}), so \citet{Lemma 33.20.2}{stacks2017stacks} ([Tag 06LH](https://stacks.math.columbia.edu/tag/06LH)) decomposes #{\Spec R} as a finite disjoint union of spectra of Artinian local #{k}-algebras #{R_i} with #{\Omega_{R_i/k} = 0}.}
+
+\p{Because #{R_i \twoheadrightarrow \kappa_i = R_i / \mfr_i} and #{\Omega_{R_i/k} = 0}, the first exact sequence (\ref{ag-005Z}) gives #{\Omega_{\kappa_i/k} = 0}, so #{\kappa_i / k} is separable. Smoothness of dimension #{0} therefore makes #{R_i} regular (\ref{ag-0063}), hence a finite separable field extension of #{k}. Gluing affine opens shows every #{U \in (\Spec k)_{\text{ét}}} is a (possibly infinite) disjoint union #{U \cong \bigsqcup_\alpha \Spec L_\alpha} of finite separable extensions. Since a sheaf sends disjoint open covers to products, any #{\mathcal{F} \in \operatorname{Sh}((\Spec k)_{\text{ét}})} is uniquely determined by its values on #{\Spec L} for finite separable #{L / k}.}
+
+\p{\strong{Step 2: Continuity of the stalk action.} For a finite Galois subextension #{L \subset k^s}, each #{\sigma \in G_k} restricts to a #{k}-automorphism #{\sigma|_L : L \xrightarrow{\sim} L}. Because both #{\Spec} and #{\mathcal{F}} are contravariant, the composite #{L \mapsto \mathcal{F}(\Spec L)} is covariant in #{L}, so #{\sigma \mapsto \mathcal{F}(\Spec(\sigma|_L))} defines a left #{G_k}-action on #{\mathcal{F}(\Spec L)} compatible with inclusions #{L \subset L'}. Every #{s \in \mathcal{F}_{\bar{x}}} comes from some finite Galois #{L} and is fixed by the open subgroup #{\operatorname{Gal}(k^s / L)}, so #{\mathcal{F}_{\bar{x}}} is a continuous #{G_k}-set.}
+
+\p{\strong{Step 3: Explicit quasi-inverse via Galois descent.} For a continuous #{G_k}-set #{M} and any #{U \in (\Spec k)_{\text{ét}}}, write #{F(U) := \operatorname{Hom}_{\Spec k}(\Spec k^s, U)} and define
+##{\Phi(M)(U) \;=\; \operatorname{Hom}_{\mathrm{Cont}\text{-}G_k}\bigl(F(U),\, M\bigr).}
+For any étale cover #{\{U_i \to U\}}, the map #{\bigsqcup_i F(U_i) \twoheadrightarrow F(U)} is a surjection of #{G_k}-sets with kernel pair #{\bigsqcup_{i, j} F(U_i \times_U U_j)}—hence a coequalizer—so #{\operatorname{Hom}_{\mathrm{Cont}\text{-}G_k}(-, M)} sends it to the sheaf equalizer, proving #{\Phi(M) \in \operatorname{Sh}((\Spec k)_{\text{ét}})}.}
+
+\p{On a finite separable extension #{U = \Spec L} with #{k \subset L \subset k^s}, we have #{F(\Spec L) \cong G_k / \operatorname{Gal}(k^s / L)}, giving #{\Phi(M)(\Spec L) \cong M^{\operatorname{Gal}(k^s / L)}}. Continuity of #{M} means every element is fixed by some open #{\operatorname{Gal}(k^s / L)}, so
+##{\Psi(\Phi(M)) \;=\; \varinjlim_{L} M^{\operatorname{Gal}(k^s / L)} \;\xrightarrow{\;\sim\;}\; M.}}
+
+\p{Conversely, for any finite Galois cover #{\Spec L' \to \Spec L} with group #{H = \operatorname{Gal}(L' / L)}, the Chinese Remainder Theorem gives #{L' \otimes_L L' \cong \prod_{\tau \in H} L'} via #{a \otimes b \mapsto (a \tau(b))_\tau}. The sheaf equalizer (\ref{ag-00EV}) for #{\mathcal{F}} on #{\Spec L' \to \Spec L} therefore reads #{\mathcal{F}(\Spec L) \xrightarrow{\sim} \mathcal{F}(\Spec L')^H}. In particular every transition map #{\mathcal{F}(\Spec L') \to \mathcal{F}(\Spec L'')} is injective, so passing to the filtered colimit over finite Galois #{L' \supset L} inside #{k^s} yields
+##{\mathcal{F}(\Spec L) \;\xrightarrow{\;\sim\;}\; (\mathcal{F}_{\bar{x}})^{\operatorname{Gal}(k^s / L)} \;\cong\; \Phi(\Psi(\mathcal{F}))(\Spec L),}
+completing the equivalence.}
+}

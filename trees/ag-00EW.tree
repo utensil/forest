@@ -1,0 +1,28 @@
+\import{ag-macros}
+\meta{agent-authored}{true}
+\tag{ag}
+\tag{math}
+\taxon{Proposition}
+\title{Representable presheaves are Zariski and étale sheaves}
+\date{2026-12-30}
+
+\p{A ring homomorphism #{A \to B} is \em{faithfully flat} if it is \vocabk{flat}{ag-0069} and #{\Spec B \to \Spec A} is surjective (equivalently, a sequence of #{A}-modules is exact if and only if it is exact after tensoring with #{B}).}
+
+\ol{
+  \li{\strong{Affine Amitsur exactness.} For every faithfully flat ring homomorphism #{A \to B}, the sequence
+  ##{0 \longrightarrow A \xrightarrow{\;\iota\;} B \underset{e_2}{\overset{e_1}{\rightrightarrows}} B \otimes_A B,}
+  with #{e_1(b) = b \otimes 1} and #{e_2(b) = 1 \otimes b}, is exact (meaning #{\iota} identifies #{A} with the equalizer of #{e_1} and #{e_2}).}
+  \li{\strong{Étale sheaf property for representables.} For every affine scheme #{\Spec C}, the \vocabk{representable}{ag-00EJ} presheaf #{h_{\Spec C}} is a \vocabk{sheaf}{ag-00EV} for both the Zariski and finite affine étale topologies (and, for every scheme #{X}, #{h_X} is a sheaf for the Zariski, étale, and fpqc topologies by \citet{Lemma 59.15.8}{stacks2017stacks}, [Tag 03O3](https://stacks.math.columbia.edu/tag/03O3)).}
+}
+
+\proof{
+\p{\strong{Part (1).} First suppose #{A \to B} admits an #{A}-module retraction #{s : B \to A} (so #{s \circ \iota = \mathrm{id}_A}). Then #{\iota} is injective. If #{b \in B} satisfies #{b \otimes 1 = 1 \otimes b} in #{B \otimes_A B}, applying #{b_1 \otimes b_2 \mapsto b_1 \cdot \iota(s(b_2))} yields #{b = \iota(s(b)) \in \operatorname{im}(\iota)}.}
+
+\p{For a general faithfully flat map #{A \to B}, because faithfully flat base change detects exactness, it suffices to verify exactness after tensoring on the right via #{- \otimes_A B}:
+##{0 \longrightarrow B \xrightarrow{\;e_2\;} B \otimes_A B \underset{e_2 \otimes \mathrm{id}_B}{\overset{e_1 \otimes \mathrm{id}_B}{\rightrightarrows}} B \otimes_A B \otimes_A B.}
+Under the #{B}-algebra isomorphism #{(B \otimes_A B) \otimes_B (B \otimes_A B) \xrightarrow{\sim} B \otimes_A B \otimes_A B} sending #{(b_1 \otimes b_2) \otimes_B (c_1 \otimes c_2) \mapsto b_1 \otimes c_1 \otimes b_2 c_2}, this is the Amitsur sequence of #{e_2 : B \to B \otimes_A B}, which admits the #{B}-algebra retraction #{s(b_1 \otimes b_2) = b_1 b_2}; the first case therefore applies immediately.}
+
+\p{\strong{Part (2).} Zariski sheafhood is \ref{ag-00EL}. For a finite jointly surjective affine étale cover #{\{\Spec B_i \to \Spec A\}_{i = 1}^n}, set #{B = \prod_{i = 1}^n B_i}. Each #{A \to B_i} is flat (\ref{ag-0066}) and #{\Spec B = \bigsqcup_i \Spec B_i \to \Spec A} is surjective, so #{A \to B} is faithfully flat. Applying the left-exact functor #{\operatorname{Hom}_{\mathbf{Ring}}(C, -)} to the equalizer of Part (1) yields the exact equalizer
+##{\operatorname{Hom}_{\mathbf{Ring}}(C, A) \longrightarrow \prod_{i = 1}^n \operatorname{Hom}_{\mathbf{Ring}}(C, B_i) \rightrightarrows \prod_{i, j = 1}^n \operatorname{Hom}_{\mathbf{Ring}}(C, B_i \otimes_A B_j),}
+which by \ref{ag-005F} is precisely the sheaf equalizer for #{h_{\Spec C}}. For arbitrary scheme targets and general covers, see [Tag 03O3](https://stacks.math.columbia.edu/tag/03O3) (using openness of étale morphisms, [Tag 01UA](https://stacks.math.columbia.edu/tag/01UA)).}
+}

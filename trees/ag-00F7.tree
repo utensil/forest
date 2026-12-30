@@ -1,0 +1,26 @@
+\import{ag-macros}
+\meta{agent-authored}{true}
+\tag{ag}
+\tag{math}
+\taxon{Proposition}
+\title{Incompatibility of Kock–Lawvere with classical excluded middle}
+\date{2026-12-30}
+
+\p{Let #{k} be a [field](ag-002T) (so #{0 \neq 1} and #{\mathcal{Z}_k} is non-degenerate). The Kock–Lawvere isomorphism #{\alpha : R \times R \xrightarrow{\sim} R^D} (\ref{ag-00F4}) is incompatible with the classical law of excluded middle on #{D}:}
+
+\ol{
+  \li{\strong{Internal refutation.} In intuitionistic logic, the axioms #{0 \neq 1} and Kock–Lawvere refute #{\forall d \in D,\, (d = 0 \lor d \neq 0)}; equivalently, #{\neg \forall d \in D,\, (d = 0 \lor d \neq 0)} is provable (\citet{Part I, Section 1}{kock2006synthetic}; \citet{Section 3}{blechschmidt2021using}).}
+  \li{\strong{External categorical statement.} In the \vocabk{big Zariski topos}{ag-00F3} #{\mathcal{Z}_k}, the origin subobject #{0 : 1 \hookrightarrow D} has no complement—there is no subobject #{U \hookrightarrow D} such that #{D \cong 1 \sqcup U}.}
+}
+
+\proof{
+\p{\strong{Part (1).} Suppose for contradiction that #{\forall d \in D,\, (d = 0 \lor d \neq 0)}. Then the relation
+##{\Gamma(d, y) \;\equiv\; (d = 0 \land y = 0) \lor (d \neq 0 \land y = 1)}
+is total and functional on #{D \times R} (its projection #{\Gamma \to D} is both monic and epic, hence an isomorphism in any topos), defining a function #{g : D \to R} with #{g(0) = 0} and #{g(d) = 1} whenever #{d \neq 0}.}
+
+\p{By Kock–Lawvere, there exist unique #{a, b \in R} with #{g(d) = a + b d} for all #{d \in D}; evaluating at #{d = 0} gives #{a = 0}, so #{g(d) = b d}. Fix any #{d \in D}: if #{d \neq 0}, then #{1 = g(d) = b d}, so squaring yields #{1 = b^2 d^2 = 0}, contradicting #{0 \neq 1}. Thus #{\neg(d \neq 0)} holds for every #{d \in D}.}
+
+\p{Combining #{\neg(d \neq 0)} with the assumed disjunction #{d = 0 \lor d \neq 0} gives #{d = 0} for every #{d \in D} (with no further use of excluded middle). Consequently #{0 + 0 \cdot d = 0 + 1 \cdot d} for all #{d \in D}, so uniqueness of the Kock–Lawvere slope forces #{0 = 1}, a contradiction.}
+
+\p{\strong{Part (2).} Suppose #{D \cong 1 \sqcup U} in #{\mathcal{Z}_k}, and let #{A = k[\epsilon] / (\epsilon^2)}. Since #{\Spec A} is local and connected, the sheaf coproduct evaluated at #{\Spec A} satisfies #{(1 \sqcup U)(\Spec A) = 1(\Spec A) \sqcup U(\Spec A)}. The nonzero element #{\epsilon \in D(\Spec A)} cannot lie in #{1(\Spec A) = \{0\}}, so #{\epsilon \in U(\Spec A)}. Pulling back along #{\epsilon \mapsto 0} (the map #{A \to k}) sends #{\epsilon \mapsto 0 \in U(\Spec k) \cap 1(\Spec k)}, contradicting disjointness of #{1 \sqcup U} over the nonempty scheme #{\Spec k} (where #{\mathbf{0}(\Spec k) = \emptyset}, whereas #{\mathbf{0}(\Spec 0) = \{*\}} by the empty cover).}
+}

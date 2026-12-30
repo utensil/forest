@@ -1,0 +1,55 @@
+\import{ag-macros}
+\meta{agent-authored}{true}
+\tag{ag}
+\tag{math}
+\taxon{Theorem}
+\title{The Kock–Lawvere axiom in the big Zariski topos}
+\date{2026-12-30}
+
+\p{Let #{k} be a [field](ag-002T), and work in the \vocabk{big Zariski topos}{ag-00F3} #{\mathcal{Z}_k} with affine line #{R = h_{\Spec k[x]}} and infinitesimal object #{D = h_{\Spec k[\epsilon] / (\epsilon^2)}}. Define the morphism #{\alpha : R \times R \to R^D} in #{\mathcal{Z}_k} as the exponential transpose of the affine-linear evaluation map
+##{\tilde{\alpha} : (R \times R) \times D \longrightarrow R, \qquad (a, b, d) \longmapsto a + b d.}
+Then #{\alpha : R \times R \xrightarrow{\;\sim\;} R^D} is an isomorphism in #{\mathcal{Z}_k} (\citet{Part I, Section 1}{kock2006synthetic}; \citet{Section 16}{blechschmidt2021using}).}
+
+\proof{
+\p{Let #{\Spec A \in \mathbf{Aff}_k^{\mathrm{fp}}} be any finitely presented affine #{k}-scheme. Because #{A} is finitely presented over #{k}, the dual-number ring #{A[\epsilon] / (\epsilon^2) \cong A \otimes_k k[\epsilon] / (\epsilon^2)} is again finitely presented over #{k}, so #{\Spec(A[\epsilon] / (\epsilon^2))} belongs to #{\mathbf{Aff}_k^{\mathrm{fp}}}. By the universal property of the fibre product over #{\Spec k} (\ref{ag-005N}),
+##{h_{\Spec A} \times D \;\cong\; h_{\Spec A \times_{\Spec k} \Spec k[\epsilon] / (\epsilon^2)} \;\cong\; h_{\Spec(A[\epsilon] / (\epsilon^2))}.}}
+
+\p{Applying the definition of the sheaf exponential (\ref{ag-00F3}) and the Yoneda lemma (\ref{ag-00EJ}) yields a chain of bijections natural in #{A \in \mathbf{Alg}_k^{\mathrm{fp}}}:
+##{R^D(\Spec A) \;=\; \operatorname{Hom}_{\mathcal{Z}_k}\bigl(h_{\Spec A} \times D,\, R\bigr) \;\cong\; R\bigl(\Spec A[\epsilon] / (\epsilon^2)\bigr) \;=\; A[\epsilon] / (\epsilon^2).}
+Explicitly, a natural transformation #{\phi : h_{\Spec A} \times D \to R} corresponds to its evaluation #{\phi_{A[\epsilon]/(\epsilon^2)}(\iota, \epsilon) \in A[\epsilon] / (\epsilon^2)} on the universal pair #{(\iota, \epsilon)}, where #{\iota : A \to A[\epsilon] / (\epsilon^2)} is the canonical inclusion and #{\epsilon \in D(\Spec A[\epsilon] / (\epsilon^2))}.}
+
+\p{Under this identification, #{\alpha_{\Spec A} : A \times A \to R^D(\Spec A)} sends a pair #{(a, b) \in A \times A} to
+##{\tilde{\alpha}_{A[\epsilon]/(\epsilon^2)}\bigl(\iota(a), \iota(b), \epsilon\bigr) \;=\; a + b \epsilon \;\in\; A[\epsilon] / (\epsilon^2).}
+Since every element of #{A[\epsilon] / (\epsilon^2)} has a unique representation #{a + b \epsilon} with #{a, b \in A}, #{\alpha_{\Spec A}} is a bijection for every #{\Spec A \in \mathbf{Aff}_k^{\mathrm{fp}}}. Hence #{\alpha : R \times R \xrightarrow{\sim} R^D} is an isomorphism of sheaves in #{\mathcal{Z}_k}.}
+}
+
+\tikzfig{\startverb
+\definecolor{specBlue}{HTML}{3288BD}
+\definecolor{specOrange}{HTML}{F46D43}
+\definecolor{specRed}{HTML}{D53E4F}
+\begin{tikzpicture}[>=stealth, font=\small]
+  % Left: D embedded in R
+  \begin{scope}[shift={(0,0)}]
+    \node[font=\footnotesize\bfseries] at (0,1.45) {Infinitesimal line $D \hookrightarrow R$};
+    \draw[->, thick, black!70] (-2.0,0) -- (2.1,0) node[right, font=\scriptsize] {$R = \mathbb{A}^1_k$};
+    \draw[line width=3.2pt, specOrange!85] (-0.42,0) -- (0.42,0);
+    \fill[specRed] (0,0) circle (2.6pt) node[below=4pt, font=\scriptsize] {$0$};
+    \node[above=5pt, font=\scriptsize, specOrange!90!black] at (0,0.06) {$D = \operatorname{Spec} k[\epsilon]/(\epsilon^2)$};
+    \node[below, font=\scriptsize, align=center] at (0,-0.82) {Elements $d$ with $d^2 = 0$};
+  \end{scope}
+
+  % Right: Graph of f restricted to x + D is strictly linear
+  \begin{scope}[shift={(6.2,0)}]
+    \node[font=\footnotesize\bfseries] at (0,1.45) {Every $f : R \to R$ is linear on $x + D$};
+    \draw[->, gray!65] (-1.9,-0.45) -- (2.0,-0.45) node[right, black, font=\scriptsize] {$R$};
+    \draw[->, gray!65] (-1.5,-0.75) -- (-1.5,1.15) node[left, black, font=\scriptsize] {$R$};
+    \draw[thick, specBlue, domain=-1.35:1.55, samples=60]
+      plot ({\x}, {0.22*\x*\x*\x - 0.12*\x*\x + 0.15*\x + 0.10});
+    % Tangent micro-segment at x = 0.4
+    \fill[specRed] (0.4,0.155) circle (2.5pt);
+    \draw[ultra thick, specOrange] (-0.18,0.06) -- (0.98,0.25);
+    \node[above, font=\scriptsize, specOrange!90!black] at (0.45,0.34) {$f(x + d) = f(x) + f'(x)\,d$};
+    \node[below, font=\scriptsize, align=center] at (0,-0.82) {$\alpha : R \times R \xrightarrow{\;\sim\;} R^D$};
+  \end{scope}
+\end{tikzpicture}
+\stopverb}
