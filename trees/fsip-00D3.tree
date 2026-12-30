@@ -1,0 +1,76 @@
+\import{fsip-macros}
+\meta{agent-authored}{true}
+\taxon{Example}
+\title{Exact series arithmetic and analytic differentiation in the Levi-Civita field}
+\tag{fsip}
+\tag{math}
+\tag{string-theory}
+\tag{geometric-algebra}
+\date{2026-12-30}
+
+\p{Compute explicit inverses, roots, and exact derivatives in the
+[Levi-Civita field](fsip-00D2) #{\mathcal{R}}:}
+
+\ol{
+\li{\strong{Exact convergent power series in #{\iota}:} Because
+#{|\iota^k|_u = e^{-k} \to 0} as #{k \to \infty}, every formal power series
+#{\sum_{k = 0}^\infty c_k \iota^k} (#{c_k \in \mathbb{R}}) has left-finite
+support #{\subseteq \mathbb{Z}_{\ge 0}} and converges in the valuation
+topology \citet{sec. 1, Cor. 1.8}{restrepo2022measure}. In particular,
+##{
+\begin{aligned}
+(1 + \iota)^{-1} &= \sum_{k = 0}^\infty (-1)^k \iota^k, \\
+\sqrt{1 + \iota} &= \sum_{k = 0}^\infty \binom{1 / 2}{k} \iota^k
+= 1 + \frac{1}{2}\iota - \frac{1}{8}\iota^2 + \frac{1}{16}\iota^3 - \cdots,
+\end{aligned}
+}
+each verified term-by-term by Cauchy convolution (with finite support below
+every rational threshold #{q \in \mathbb{Q}}).}
+\li{\strong{Exact algebraic differentiation of analytic extensions:} For any
+polynomial, rational function, or real-analytic function
+#{f(x + h) = \sum_{k = 0}^\infty a_k(x) h^k} converging on a neighborhood of
+#{x \in \mathbb{R}}, evaluating the power-series extension at #{x + \iota}
+converges in the valuation topology of #{\mathcal{R}} and yields
+##{
+\begin{aligned}
+\frac{f(x + \iota) - f(x)}{\iota}
+&= a_1(x) + \sum_{k = 2}^\infty a_k(x) \iota^{k - 1}
+\in \mathcal{O}_{\mathcal{R}}, \\
+\operatorname{st}\left(\frac{f(x + \iota) - f(x)}{\iota}\right) &= f'(x).
+\end{aligned}
+}
+For #{f(x) = (1 + x)^{-1}} at #{x = 0}, expanding the difference quotient gives
+##{
+\frac{(1 + \iota)^{-1} - 1}{\iota} = -1 + \iota - \iota^2 + \cdots,
+}
+whose standard part is #{-1 = f'(0)} without taking an #{\varepsilon}–#{\delta}
+limit (noting that #{\mathcal{R}} has no hyperreal transfer principle for
+arbitrary non-analytic functions).}
+}
+
+\texfig{\begin{tikzpicture}[scale=0.88, >=Stealth, font=\footnotesize]
+  \fill[black!8] (0,-0.45) rectangle (5.65,0.45);
+  \draw[<->, thick] (-3.2,0) -- (5.9,0) node[right] {$\lambda(x) \in \mathbb{Q}$};
+  \foreach \x in {-2,-1,0,1,2,3,4} {
+    \draw (\x,0.12) -- (\x,-0.12) node[below=3pt] {$\x$};
+  }
+  \node[font=\scriptsize] at (5.05,-0.32) {$\cdots$};
+  \fill[black] (-1,0) circle (2.6pt);
+  \node[above=6pt, font=\scriptsize] at (-1,0.12) {$\omega = \iota^{-1}$};
+  \draw[very thick] (0,0.0) -- (0,0.52);
+  \fill[black] (0,0) circle (2.6pt);
+  \node[above=4pt, font=\scriptsize] at (0,0.52) {$\mathbb{R}$};
+  \foreach \x in {1,2,3,4} {
+    \fill[black] (\x,0) circle (2.4pt);
+  }
+  \node[above=6pt, font=\scriptsize] at (1,0.12) {$\iota$};
+  \node[above=6pt, font=\scriptsize] at (2,0.12) {$\iota^2$};
+  \node[above=6pt, font=\scriptsize] at (3,0.12) {$\iota^3$};
+  \node[above=6pt, font=\scriptsize] at (4,0.12) {$\iota^4$};
+  \draw[<->, thick, dashed] (-0.98,0.86) .. controls (-0.65,1.72) and (0.65,1.72) .. (0.98,0.86);
+  \node[above=2pt, font=\scriptsize] at (0,1.56) {inversion $\lambda(x^{-1}) = -\lambda(x)$};
+  \draw[decorate, decoration={brace, amplitude=5pt, mirror}] (-3.05,-0.82) -- (-0.22,-0.82)
+    node[midway, below=6pt, align=center, font=\scriptsize] {infinite elements\\($\lambda < 0$)};
+  \draw[decorate, decoration={brace, amplitude=5pt, mirror}] (0.12,-0.82) -- (5.55,-0.82)
+    node[midway, below=6pt, align=center, font=\scriptsize] {finite valuation ring $\mathcal{O}_{\mathcal{R}}$ ($\lambda \ge 0$)\\support of $(1 + \iota)^{-1} = \sum_{k \ge 0}(-1)^k \iota^k$};
+\end{tikzpicture}}
