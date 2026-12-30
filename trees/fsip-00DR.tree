@@ -9,42 +9,49 @@
 
 \p{Extending the \vocabk{viability kernel}{fsip-00AE} to competing controllers
 on a closed constraint set #{K \subset \mathbb{R}^d}
-\citet{secs. 1.2–1.3}{aubin1999viability}
-\citet{secs. III–IV, eq. (4)}{bansal2017reachability}
-\citet{secs. I, II.A, II.C}{mueller2013anytime}:}
+\citet{sec. 1.2}{aubin1999viability}
+\citet{sec. II, eq. (4)}{bansal2017reachability}
+\citet{secs. I, II.A}{mueller2013anytime}:}
 
 \ol{
 \li{A \newvocab{differential viability game} is a controlled system
 #{\dot{x} = f(x, u, v)} on #{K} with Lipschitz continuous #{f} and compact
-control sets #{u \in U} (defender) and #{v \in V} (disturbance), where the
-defender selects measurable controls #{u(\cdot) \in \mathcal{U}} and the
-opponent responds through a \newvocab{non-anticipative strategy}
-#{\gamma : \mathcal{U} \to \mathcal{V}} obeying causality on every prefix
-#{[0, s]}:
+control sets #{u \in U} (defender) and #{v \in V} (disturbance). Against
+measurable disturbance signals #{v(\cdot) \in \mathcal{V}}, the defender acts
+through a \newvocab{non-anticipative strategy} #{\alpha : \mathcal{V} \to \mathcal{U}}
+obeying causality on every prefix #{[0, s]}:
 ##{
-u_1 = u_2 \;\text{a.e. on } [0, s]
+v_1 = v_2 \;\text{a.e. on } [0, s]
 \implies
-\gamma[u_1] = \gamma[u_2] \;\text{a.e. on } [0, s]
+\alpha[v_1] = \alpha[v_2] \;\text{a.e. on } [0, s]
 }
-\citet{sec. III, eq. (4)}{bansal2017reachability}.}
+(matching the defender-strategy convention of
+\citet{sec. II.A}{mueller2013anytime} and dual to the opponent-strategy
+definition in \citet{sec. II, eq. (4)}{bansal2017reachability}).}
 \li{The \newvocab{discriminating kernel} #{\operatorname{Disc}_f(K) \subseteq \mathcal{V}_K}
-is the set of all initial states #{x_0 \in K} such that for every
-non-anticipative strategy #{\gamma} of the opponent (or equivalently, in the
-feedback sense against every measurable #{v(\cdot)}), the defender can keep the
-resulting trajectory inside #{K} for all #{t \ge 0}
-\citet{secs. I, II.C}{mueller2013anytime}.}
-\li{For a closed subset #{D \subseteq K} and proximal normal cone
-#{N_D^P(x)} \citet{sec. 1.2}{aubin1999viability}, the minimax tangential
-condition requires
+is the set of all initial states #{x_0 \in K} admitting a non-anticipative
+defender strategy #{\alpha : \mathcal{V} \to \mathcal{U}} such that for every
+measurable disturbance #{v(\cdot) \in \mathcal{V}}, the trajectory of
+#{\dot{x} = f(x, \alpha[v]\,(t), v(t))} remains in #{K} for all #{t \ge 0}
+\citet{sec. I}{mueller2013anytime}.}
+\li{For a closed subset #{D \subseteq K} and #{x \in D}, the
+\newvocab{proximal normal cone} is
+##{
+N_D^P(x) := \bigl\{\zeta \in \mathbb{R}^d :
+\exists \lambda \ge 0,\; \langle \zeta, y - x\rangle \le \lambda |y - x|^2
+\;(\forall y \in D)\bigr\},
+}
+contained inside the polar normal cone #{(T_D(x))^-} of
+\citet{sec. 1.2}{aubin1999viability}. The minimax tangential condition requires
 ##{
 \sup_{v \in V}\inf_{u \in U}\langle \zeta, f(x, u, v)\rangle \le 0
 \qquad (\forall x \in D,\; \zeta \in N_D^P(x)).
 }
-The game obeys the \newvocab{Isaacs condition} when upper and lower
+The game satisfies the \newvocab{Isaacs condition} when upper and lower
 Hamiltonians coincide for all #{x, p \in \mathbb{R}^d}:
 ##{
 \min_{u \in U}\max_{v \in V}\langle p, f(x, u, v)\rangle
-= \max_{v \in V}\min_{u \in U}\langle p, f(x, u, v)\rangle
+= \max_{v \in V}\min_{u \in U}\langle p, f(x, u, v)\rangle,
 }
-\citet{secs. III–IV}{bansal2017reachability}.}
+so the defender-first and opponent-first game values coincide.}
 }

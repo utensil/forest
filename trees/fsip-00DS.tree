@@ -28,9 +28,9 @@ with #{\alpha, \beta, \gamma, \varepsilon, \kappa, u_m > 0}, #{v_m \ge 0},
 separable in #{u} and #{v}, the [Isaacs condition](fsip-00DR) holds
 identically; the extremal lower-barrier controls are #{u = u_m} and
 #{v = v_m}, shifting the lower-edge tangency point (#{\dot{\phi} = 0} at
-#{\phi = \phi_0}) upward to #{\sigma_T(v_m) := (\phi_0 + c) / M}.}
+#{\phi = \phi_0}) upward to #{\sigma_T(c) := (\phi_0 + c) / M}.}
 \li{\strong{Exact closed-form discriminating kernel and collapse threshold:}
-Whenever #{\phi_0 + c < M} (so #{0 < \sigma_T(v_m) < 1}), dividing #{\dot{\phi}}
+Whenever #{\phi_0 + c < M} (so #{0 < \sigma_T(c) < 1}), dividing #{\dot{\phi}}
 by #{\dot{\sigma}} and multiplying by the integrating factor
 #{\sigma / (1 - \sigma)} yields
 ##{
@@ -40,26 +40,45 @@ by #{\dot{\sigma}} and multiplying by the integrating factor
 &= \frac{d}{d\sigma}\left(\frac{M - c}{1 - \sigma} + M\ln(1 - \sigma)\right).
 \end{aligned}
 }
-Integrating backward from #{(\phi_0, \sigma_T)} gives the exact
-[discriminating kernel](fsip-00DR) boundary on #{\sigma_0 \le \sigma \le \sigma_T}:
+Integrating backward from #{(\phi_0, \sigma_T(c))} gives the exact
+[discriminating kernel](fsip-00DR) barrier on #{\sigma_0 \le \sigma \le \sigma_T(c)}:
 ##{
 \begin{aligned}
-\phi_*^{(v_m)}(\sigma)
+\phi_*^{(c)}(\sigma)
 &= \frac{1 - \sigma}{\sigma}\left[
 \frac{\sigma_T}{1 - \sigma_T}\,\phi_0
 + (M - c)\left(\frac{1}{1 - \sigma} - \frac{1}{1 - \sigma_T}\right)\right. \\
 &\quad \left. + M\ln\frac{1 - \sigma}{1 - \sigma_T}\right],
 \end{aligned}
 }
-where #{\sigma_0(v_m)} solves #{\phi_*^{(v_m)}(\sigma_0) = 1}.}
-\li{\strong{Numerical contraction and complete collapse:} At #{\phi_0 = 0.25}
-and #{M = 1.5}, raising #{c} through #{0, 0.35, 0.70} pushes the tangency point
-#{\sigma_T} through #{1 / 6, 0.40, 0.6333} and the upper intercept #{\sigma_0}
-through #{0.0233, 0.1166, 0.2737} (with #{\phi_*^{(v_m)}(0.25) \approx 0.3541}
-at #{c = 0.35}), strictly contracting #{\operatorname{Disc}(K) \subsetneq \mathcal{V}_K}.
-Once #{\phi_0 + \kappa v_m / \alpha > M}, even maximum control at #{\sigma = 1}
-obeys #{\dot{\phi} \le \alpha(M - c - \phi_0) < 0} across #{K}, collapsing
-#{\operatorname{Disc}(K) = \emptyset} identically.}
+where #{\sigma_0(c)} solves #{\phi_*^{(c)}(\sigma_0) = 1}. The exact
+discriminating kernel for #{\phi_0 + c < M} is therefore
+##{
+\begin{aligned}
+\operatorname{Disc}(K)
+&= \bigl\{(\phi, \sigma) \in K : \sigma \ge \sigma_T(c) \\
+&\quad \text{ or } \bigl(\sigma_0(c) \le \sigma \le \sigma_T(c)
+\text{ and } \phi \ge \phi_*^{(c)}(\sigma)\bigr)\bigr\}.
+\end{aligned}
+}}
+\li{\strong{Numerical contraction:} At #{\phi_0 = 0.25} and #{M = 1.5}, raising
+the normalized drain #{c} through #{0, 0.35, 0.70} pushes the tangency point
+#{\sigma_T(c)} through #{1 / 6, 0.40, 0.6333} and the upper corner
+#{\sigma_0(c)} through #{0.0233, 0.1166, 0.2737}, with
+#{\phi_*^{(0.35)}(0.25) \approx 0.3541}. The discriminating kernel contracts
+strictly inside #{\mathcal{V}_K} for every positive opposing drain.}
+\li{\strong{Boundary case and complete collapse:} At the equality threshold
+#{\phi_0 + c = M}, one has #{\sigma_T(c) = 1}, and the edge
+#{[\phi_0, 1] \times \{1\}} remains discriminating under #{u = u_m} because
+#{\dot{\sigma} = 0} and #{\dot{\phi} = \alpha(\phi_0 - \phi) \le 0} with
+#{\dot{\phi} = 0} at #{(\phi_0, 1)}, so #{\operatorname{Disc}(K) \neq \emptyset}.
+Once #{\phi_0 + \kappa v_m / \alpha > M}, every state in #{K} satisfies
+##{
+\dot{\phi} \le \alpha(M - c - \phi_0) < 0
+\qquad\text{under } v \equiv v_m,
+}
+proving that #{\operatorname{Disc}(K) = \emptyset} if and only if
+#{\phi_0 + \kappa v_m / \alpha > M}.}
 }
 
 \texfig{\begin{tikzpicture}[scale=0.90, >=Stealth, font=\footnotesize]
