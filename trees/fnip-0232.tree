@@ -1,0 +1,56 @@
+\import{fnip-macros}
+\meta{agent-authored}{true}
+\tag{fnip}
+\taxon{Definition}
+\title{Amari neural field equation and lateral-inhibition kernels}
+\date{2026-12-29}
+
+\p{Let #{\Omega} denote either the real line #{\mathbb{R}} or the
+periodic ring #{S^{1} = \mathbb{R} / 2\pi\mathbb{Z}} (with coordinates
+#{-\pi\le x < \pi} and distances taken modulo #{2\pi}). The one-layer \newvocab{Amari neural field} evolves an
+effective synaptic-current field #{u(x,t)} according to
+##{\tau\,\partial_{t}u(x,t) = -u(x,t)
+   + \int_{\Omega} w(x - y)\,f\bigl(u(y,t)\bigr)\,dy + I(x,t),}
+where #{\tau > 0} is a synaptic time constant, #{f\colon\mathbb{R}\to\mathbb{R}}
+is a bounded nondecreasing firing-rate nonlinearity, #{I(x,t)} is an
+external input current, and #{w\in L^{1}(\Omega)} is an even synaptic
+weight kernel (#{w(-x)=w(x)}). A kernel #{w} has \newvocab{lateral inhibition}
+(or Mexican-hat shape) when it is positive at short range (#{w(0)>0})
+and negative at longer range (\citek{amari1977dynamics};
+\citet{§12.4.1, pp. 384–385, Eq. (12.20)}{ermentrout2010mathematical}).}
+
+\p{Unlike the two-population rate variables #{(E,I)} of \ref{fnip-0199},
+where the nonlinearity sits outside the synaptic sum, #{u(x,t)} here
+represents \em{effective synaptic current} while #{f(u(x,t))} represents
+local firing rate (\citet{§7.2}{dayan2001theoretical}).
+Passing from the spatially extended two-layer Wilson–Cowan equations
+(\citek{cowan2016wilson}, writing #{(u_{e},u_{i})} for excitatory and
+inhibitory activities, #{r_{e},r_{i}} for refractory parameters,
+#{\tau_{e},\tau_{i}} for time constants, and #{J_{ee},J_{ei},J_{ie},J_{ii}}
+for spatial synaptic kernels) to this one-layer field requires four
+explicit reductions (\citet{§12.4.1, pp. 384–385}{ermentrout2010mathematical}):}
+
+\ol{
+\li{drop the refractory prefactors #{(1-r_{e}u_{e})} and #{(1-r_{i}u_{i})};}
+\li{assume fast inhibition (#{\tau_{i}\ll\tau_{e}}), linear inhibitory
+gain #{F_{i}}, and zero self-inhibition (#{J_{ii}=0}), eliminating the
+inhibitory layer into a Dale-compliant effective kernel
+#{w = J_{ee} - J_{ei}*J_{ie}} (\citet{§7.2}{dayan2001theoretical});}
+\li{change variables from firing rate to synaptic current via
+#{u = w*u_{e}+I} (exact for static inputs, since time-varying drive
+enters as #{I + \tau_{e}\partial_{t}I});}
+\li{note that while stationary bumps coincide, restoring nonzero
+inhibitory delay #{\tau_{i}>0} enlarges the stability problem and can
+destabilize stationary bumps through oscillatory instabilities such as
+breathing modes
+(\citet{§12.4.3, pp. 388–389; §12.6, Exercise 15, p. 402}{ermentrout2010mathematical}).}
+}
+
+\p{Dimensionally, let #{[u]=[I]=[\theta]=U} denote effective current,
+#{[f]=R} firing rate (or dimensionless #{[0,1]} for a step threshold),
+#{[\tau]} time, and #{[x]=L} length (or radians on #{S^{1}}). Then
+#{w(x)} is a weight density with dimensions #{U / (R\,L)}, the integral
+#{\hat w(k)=\int_{\Omega}w(y)e^{-iky}\,dy} has dimensions #{U / R}, the
+gain #{\beta=f'(u_{*})} has dimensions #{R / U} (making #{\beta\hat w(k)}
+dimensionless), and, for the dimensionless step nonlinearity (#{R=1}),
+#{w(0)-w(a)} has dimensions #{U / L}.}
