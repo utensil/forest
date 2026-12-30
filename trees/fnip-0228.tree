@@ -1,0 +1,105 @@
+\import{fnip-macros}
+\meta{agent-authored}{true}
+\tag{fnip}
+\taxon{Theorem}
+\title{Minimum-energy phase steering via Hamiltonian conservation}
+\date{2026-12-29}
+
+\p{Consider a lifted phase oscillator #{\theta\colon[0,T]\to\mathbb{R}}
+governed by
+##{\dot\theta = \omega + Z(\theta)\,u(t),
+   \qquad \theta(0) = 0, \qquad \theta(T) = 2\pi,}
+where #{\omega > 0} is the intrinsic radian frequency and
+#{Z\in C^{2}(S^{1})} is a #{2\pi}-periodic
+\vocabk{infinitesimal phase response curve}{fnip-0218} not identically
+zero (regularity #{C^{1,1}(S^{1})} suffices, whereas bare #{C^{1}} can
+make #{\lim_{E\downarrow E_{0}}T(E)} finite, forcing delays beyond that
+threshold to dwell at #{\dot\theta=0} rather than follow a strictly
+positive-speed #{E>E_{0}} trajectory). Let
+##{T_{m} = \frac{1}{\omega}\operatorname{meas}\bigl\{\theta\in[0,2\pi] : Z(\theta)=0\bigr\},}
+so #{T_{m}=0} whenever #{\{Z=0\}} has measure zero. Set
+#{M = \max_{\theta}|Z(\theta)| > 0} and #{E_{0} = -\omega^{2} / (2M^{2})}.
+Then for every fixed target period #{T > T_{m}}:}
+
+\ol{
+\li{The period integral
+##{T(E) = \int_{0}^{2\pi}\frac{d\theta}{\sqrt{\omega^{2} + 2E Z(\theta)^{2}}}}
+maps #{E > E_{0}} strictly decreasingly and bijectively onto
+#{T > T_{m}}, fixing a unique constant #{E > E_{0}} with #{T(E) = T}.}
+\li{Define the positive speed #{v_{E}(\theta) = \sqrt{\omega^{2} + 2E Z(\theta)^{2}}},
+the smooth multiplier #{q(\theta) = 2E / (v_{E}(\theta) + \omega)}, and
+the primitive #{\Phi(\theta) = \int_{0}^{\theta} q(\xi)\,d\xi}. Among
+all controls #{u\in L^{2}([0,T],\mathbb{R})} steering #{\theta(0)=0} to
+#{\theta(T)=2\pi} (including discontinuous and backtracking paths), the
+#{L^{2}}-almost-everywhere unique global minimizer of
+#{J(u) = \tfrac{1}{2}\int_{0}^{T}u(t)^{2}\,dt} is the smooth feedback
+##{u^{*}(t) = q(\theta^{*}(t))\,Z(\theta^{*}(t))
+   = \frac{2E\,Z(\theta^{*}(t))}{\sqrt{\omega^{2}+2EZ(\theta^{*}(t))^{2}} + \omega},}
+where #{\dot\theta^{*} = v_{E}(\theta^{*})}, with minimal energy
+#{J(u^{*}) = \Phi(2\pi) - ET}. Moreover, #{(\theta^{*},p,u^{*})} with
+#{p(t) = q(\theta^{*}(t))} is a normal Pontryagin extremal in the
+maximization convention #{p_{0}=-1}, satisfying
+#{H = p(\omega + Zu) - \tfrac{1}{2}u^{2}\equiv E} and
+#{\dot p = -p^{2}Z(\theta)Z'(\theta)}.}
+\li{In the weak-shift limit #{T\to T_{0} = 2\pi / \omega} (#{E\to 0}),
+##{u^{*}(t) = -\frac{\omega^{2}(T - T_{0})}{\int_{0}^{2\pi} Z(\theta)^{2}\,d\theta}\,Z(\omega t)
+   + O\bigl((T - T_{0})^{2}\bigr),}
+matching the one-dimensional time-varying Gramian pseudoinverse of
+\ref{fnip-0225} for the linearized shift #{\Delta\theta = -\omega(T - T_{0})}.}
+}
+
+\proof{
+\p{On #{E > E_{0}}, #{v_{E}(\theta)} is positive and strictly increasing
+in #{E} wherever #{Z(\theta)\neq 0}, so #{T(E)} is continuous and
+strictly decreasing. Dominated convergence gives #{T(E)\to T_{m}} as
+#{E\to+\infty}. At any maximizer #{\theta_{*}} of #{|Z|},
+#{Z'(\theta_{*})=0}; since #{Z\in C^{2}(S^{1})}, Taylor's theorem gives
+#{M^{2}-Z(\theta)^{2}\le c(\theta-\theta_{*})^{2}}, so
+#{v_{E_{0}}(\theta)^{-1}} is non-integrable and monotone convergence
+yields #{\lim_{E\downarrow E_{0}}T(E)=+\infty}, proving item 1.}
+
+\p{In the fixed-time maximum principle
+(\citet{§4.1.1, pp. 81–82, Eqs. (4.1)–(4.2); §4.3.1, p. 104}{liberzon2011calculus}),
+an abnormal extremal (#{p_{0}=0}) maximizes #{H = p(\omega + Zu)} over
+#{u\in\mathbb{R}}, forcing #{p(t)Z(\theta(t))=0} almost everywhere.
+Since #{p} obeys the homogeneous linear equation
+#{\dot p = -p Z'(\theta)u} with #{L^{2}} coefficient, #{p} is either
+identically zero or nowhere zero (\citet{§4.3, p. 103}{liberzon2011calculus}).}
+
+\p{Nontriviality #{(p_{0},p)\neq(0,0)} forces #{p(t)\neq 0} everywhere,
+hence #{Z(\theta(t))=0} for all #{t}. By continuity and the intermediate
+value theorem, #{\theta([0,T])\supseteq [0,2\pi]}, contradicting
+#{Z\not\equiv 0}. Every extremal is therefore normal (#{p_{0}=-1}),
+giving #{u^{*}=pZ} and constant autonomous Hamiltonian
+#{H = p\omega + \tfrac{1}{2}p^{2}Z^{2} = E}. When #{Z\neq 0}, the
+quadratic admits two roots, but the minus branch yields
+#{\dot\theta = -v_{E} < 0} (unable to reach #{2\pi}) and #{E\le E_{0}}
+cannot traverse a maximizer of #{|Z|} with positive speed, uniquely
+fixing #{p = q(\theta)}.}
+
+\p{Global optimality over all #{u\in L^{2}([0,T],\mathbb{R})} follows by
+Hamilton–Jacobi completion of squares. Note that #{q(\theta)} is smooth
+even where #{Z(\theta)=0} (taking value #{E / \omega}) and satisfies
+##{q(\theta)\omega + \frac{1}{2}q(\theta)^{2}Z(\theta)^{2} = E}
+identically. Along any admissible path #{\dot\theta = \omega + Zu}, the
+chain rule gives
+##{\frac{1}{2}u(t)^{2} = \frac{d}{dt}\Phi(\theta(t)) - E
+   + \frac{1}{2}\bigl(u(t) - q(\theta(t))Z(\theta(t))\bigr)^{2}.}}
+
+\p{Integrating from #{0} to #{T} yields
+##{J(u) = \Phi(2\pi) - ET
+   + \frac{1}{2}\int_{0}^{T}\bigl(u(t) - q(\theta(t))Z(\theta(t))\bigr)^{2}\,dt,}
+which attains its minimum if and only if #{u(t)=q(\theta(t))Z(\theta(t))}
+almost everywhere. Picard–Lindelöf uniqueness for #{\dot\theta=v_{E}(\theta)}
+fixes #{\theta^{*}} and #{u^{*}} uniquely, proving item 2.}
+
+\p{Expanding #{T(E)} around #{E=0} gives
+##{T(E) = T_{0} - \frac{E}{\omega^{3}}\int_{0}^{2\pi}Z(\theta)^{2}\,d\theta + O(E^{2}),}
+and substituting into #{u^{*} = (E / \omega)Z(\theta) + O(E^{2})} yields
+item 3 (\citek{moehlis2006optimal}). Note the domain boundary: the phase
+model is algebraically exact for arbitrarily large #{u} on the
+one-dimensional infinite-reset quadratic integrate-and-fire neuron,
+whereas for multi-dimensional biophysical oscillators it requires
+#{|Zu|\ll\omega}; approaching #{E\downarrow E_{0}} corresponds to phase
+arrest #{\dot\theta\to 0}.}
+}
