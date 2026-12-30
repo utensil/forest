@@ -1,0 +1,70 @@
+\import{ag-macros}
+\meta{agent-authored}{true}
+\tag{ag}
+\tag{math}
+\taxon{Example}
+\title{Removing a vertical component: ideal saturation and limiting tangent direction}
+\date{2026-12-30}
+
+\p{How can one repair a jumping fibre algebraically, and what survives when two moving points collide without an extraneous vertical component? Over any [field](ag-002T) #{k}, comparing two explicit ideals in #{k[x, y, t]} over the parameter line #{\AA^1_k} reveals the exact role of #{t}-torsion (\citet{Chapter II, Section II.3.2}{eisenbud2000geometry}).}
+
+\ul{
+  \li{\strong{Stripping the vertical plane by ideal saturation.} In the jumping-fibre family #{X = V(t x, t y)} inside #{\AA^2_k \times \AA^1_k} (\ref{ag-0050}), we have #{X = V(t) \cup V(x, y)}, and the defining ideal #{I = (t x, t y)} annihilates #{x} and #{y} after multiplying by #{t}. Forming the \em{ideal saturation} with respect to #{t},
+  ##{(I : t^\infty) \;=\; \bigl\{f \in k[x, y, t] \;\big|\; t^N f \in I \text{ for some } N \ge 0\bigr\} \;=\; (x, y),}
+  removes every #{t}-torsion element from the coordinate ring. Geometrically, #{V(I : t^\infty) = V(x, y) \cong \AA^1_k} is the Zariski closure #{\overline{X \setminus V(t)}} of the punctured family over #{t \neq 0}: discarding the vertical plane #{V(t)} restores a constant fibre #{\{(0, 0)\}} over every #{t \in \AA^1_k}.}
+  \li{\strong{A #{t}-torsion-free collision preserving tangent slope.} Fix a slope #{m \in k} and consider the family #{\pi_m : Y_m \to \AA^1_k} cut out by
+  ##{I_m \;=\; \bigl(x(x - t),\, y - m x\bigr) \;\subset\; k[x, y, t], \qquad \pi_m(x, y, t) = t.}
+  For every #{t \neq 0}, the fibre #{(Y_m)_t = \{(0, 0),\, (t, m t)\}} consists of two distinct points approaching along the line #{y = m x} (valid in \em{every} characteristic). Eliminating #{y = m x} gives
+  ##{k[x, y, t] / I_m \;\cong\; k[x, t] / (x^2 - t x),}
+  which is free of rank #{2} over #{k[t]} with basis #{1, x}; hence #{I_m : t^\infty = I_m} has zero #{t}-torsion and no vertical component to discard. At #{t = 0}, the point-set fibre collapses to the single point #{\{(0, 0)\}}, erasing #{m}, whereas the algebraic fibre quotient
+  ##{k[x, y, t] / \bigl(I_m + (t)\bigr) \;\cong\; k[x, y] / (x^2,\, y - m x) \;\cong\; k[x] / (x^2)}
+  remains two-dimensional over #{k} (matching the [dual-number ring](ag-003D)) and retains the exact relation #{y = m x} encoding the limiting tangent direction.}
+}
+
+\p{Together these two computations preview the scheme-theoretic remedy developed in Chapters 8 and 10: killing #{t}-torsion isolates the true limit of the generic fibres, while keeping the nilpotent quotient #{k[x, y] / (x^2, y - m x)} preserves both multiplicity and limiting tangent direction.}
+
+\tikzfig{\startverb
+\definecolor{specBlue}{HTML}{3288BD}
+\definecolor{specTeal}{HTML}{66C2A5}
+\definecolor{specOrange}{HTML}{F46D43}
+\definecolor{specRed}{HTML}{D53E4F}
+\begin{tikzpicture}[>=stealth, font=\small]
+  % Left: Ideal saturation strips V(t) from V(tx, ty)
+  \begin{scope}[shift={(0,0)}]
+    \node[font=\footnotesize\bfseries] at (0,1.72) {Saturation $(tx,ty):t^\infty = (x,y)$};
+    % Faded/dashed removed vertical plane
+    \fill[specRed!8] (-0.55,-0.35) -- (0.55,0.05) -- (0.55,1.15) -- (-0.55,0.75) -- cycle;
+    \draw[dashed, specRed!75] (-0.55,-0.35) -- (0.55,0.05) -- (0.55,1.15) -- (-0.55,0.75) -- cycle;
+    \node[above, font=\scriptsize, specRed!85!black] at (0,1.15) {$V(t)$ stripped};
+    % Surviving section V(x,y)
+    \draw[very thick, specBlue] (-2.0,0.40) -- (2.0,0.40);
+    \fill[specBlue] (0,0.40) circle (2.5pt);
+    \fill[specBlue] (1.35,0.40) circle (2.2pt);
+    \fill[specBlue] (-1.35,0.40) circle (2.2pt);
+    % Base line
+    \draw[->, thick, black!70] (-2.1,-1.05) -- (2.2,-1.05) node[right, font=\scriptsize] {$t$};
+    \fill[specBlue] (0,-1.05) circle (2.2pt) node[below, font=\scriptsize] {$0$};
+    \draw[dashed, gray!60] (0,0.35) -- (0,-1.05);
+    \node[below, font=\scriptsize, align=center] at (0,-1.45) {Closure $\overline{X \setminus V(t)} = V(x,y)$};
+  \end{scope}
+
+  % Right: Colliding points (0,0) and (t, mt) preserving slope m
+  \begin{scope}[shift={(6.4,0)}]
+    \node[font=\footnotesize\bfseries] at (0,1.72) {Collision $V(x(x-t),\, y-mx)$};
+    % Coordinate plane at t = 0
+    \draw[->, gray!65] (-1.55,0.15) -- (1.85,0.15) node[right, black, font=\scriptsize] {$x$};
+    \draw[->, gray!65] (-0.45,-0.75) -- (-0.45,1.35) node[left, black, font=\scriptsize] {$y$};
+    % Line y = mx
+    \draw[dashed, specTeal!85!black, thick] (-1.35,-0.39) -- (1.55,1.35);
+    % Moving points approaching (0,0)
+    \fill[specBlue] (1.15,1.11) circle (2.4pt) node[right, font=\scriptsize] {$(t, mt)$};
+    \fill[specBlue!65] (0.55,0.75) circle (2.1pt);
+    \draw[->, thick, specOrange] (1.02,1.03) -- (0.08,0.47);
+    % Origin with tangent arrow at t=0
+    \fill[specRed] (-0.45,0.15) circle (2.8pt);
+    \draw[ultra thick, specRed, ->] (-0.45,0.15) -- (0.28,0.59);
+    \node[below right, font=\scriptsize, specRed, align=left] at (-0.38,0.08) {$t=0$: slope $m$\\$k[x,y]/(x^2,y-mx)$};
+    \node[below, font=\scriptsize, align=center] at (0,-1.45) {Zero $t$-torsion; tangent arrow survives};
+  \end{scope}
+\end{tikzpicture}
+\stopverb}
