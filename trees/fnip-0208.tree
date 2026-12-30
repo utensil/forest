@@ -1,52 +1,29 @@
 \import{fnip-macros}
 \meta{agent-authored}{true}
 \tag{fnip}
-\taxon{Proposition}
-\title{Turning-radius bound for circular pursuit}
-\date{2026-12-20}
+\taxon{Remark}
+\title{Curvature bound and slow–fast hysteresis arbitration}
+\date{2026-12-30}
 
-\p{Consider a turtle moving at constant speed #{v_{\mathrm{t}}>0}
-with piecewise-continuous turning-rate control
-#{u:\mathbb{R}_{\ge 0}\to[-\omega_{\max},\omega_{\max}]}
-(#{\omega_{\max}>0}) and minimum turning radius
-#{r_{\min}=v_{\mathrm{t}}/\omega_{\max}}. Fix a disk radius
-#{r_{\mathrm{p}}>0}. To sustain a trajectory that remains inside
-the disk #{\|p(t)\|\le r_{\mathrm{p}}} for all #{t\ge 0} (in
-particular, a circular chase path of radius #{r_{\mathrm{p}}}),
-it is necessary that #{r_{\min}\le r_{\mathrm{p}}}. When
-#{r_{\min}>r_{\mathrm{p}}}, every constant-speed feasible curve
-has curvature #{|\kappa|\le 1/r_{\min}<1/r_{\mathrm{p}}} and
-must exit the disk in finite time (so sustained interior circular
-pursuit is impossible, though a transient head-on crossing of a
-moving target on #{\|p\|=r_{\mathrm{p}}} is not excluded by
-curvature alone).}
+\p{Two structural features of [Constrained pursuit and platform-basking dynamics](fnip-0207)
+follow immediately from geometry and time-scale separation without
+full neural modeling. First, any constant-speed #{C^{1,1}} trajectory
+with speed #{v_{\mathrm{t}}>0} and turning bound #{|u|\le\omega_{\max}}
+has curvature #{|\kappa|\le 1 / r_{\min} = \omega_{\max} / v_{\mathrm{t}}};
+if #{r_{\min} > r_{\mathrm{p}}}, then along any curve staying inside
+#{\|p\|\le r_{\mathrm{p}}} the function #{f(t)=\tfrac{1}{2}\|p(t)\|^{2}}
+would satisfy
+##{\ddot f = v_{\mathrm{t}}^{2} + p\cdot\ddot p
+   \ge v_{\mathrm{t}}^{2}\bigl(1 - r_{\mathrm{p}} / r_{\min}\bigr) > 0}
+almost everywhere, forcing #{f(t)\to+\infty} and ruling out sustained
+interior circular pursuit (while leaving transient head-on crossings
+possible).}
 
-\proof{
-\p{Because #{u} is piecewise continuous and bounded, #{\theta} is
-Lipschitz continuous and #{p} is #{C^{1,1}}: its velocity
-#{\dot p(t)=v_{\mathrm{t}}(\cos\theta(t),\sin\theta(t))^{\top}}
-is absolutely continuous with
-#{\ddot p(t)=v_{\mathrm{t}}\dot\theta(t)(-\sin\theta(t),\cos\theta(t))^{\top}}
-holding away from the isolated jump points of #{u}. Thus the
-signed curvature satisfies #{\kappa(t)=\dot\theta(t)/v_{\mathrm{t}}}
-and
-##{\|\ddot p(t)\|=v_{\mathrm{t}}^{2}|\kappa(t)|
-  = v_{\mathrm{t}}|u(t)|
-  \le v_{\mathrm{t}}\omega_{\max}
-  = \frac{v_{\mathrm{t}}^{2}}{r_{\min}}}
-almost everywhere for #{t\ge 0}.}
-
-\p{Suppose #{r_{\min}>r_{\mathrm{p}}} and a feasible trajectory
-remained in #{\|p(t)\|\le r_{\mathrm{p}}} for all #{t\ge 0}.
-Then #{f(t)=\tfrac{1}{2}\|p(t)\|^{2}} has absolutely continuous
-first derivative #{\dot f(t)=p(t)\cdot\dot p(t)} and satisfies,
-by Cauchy–Schwarz,
-##{\ddot f(t) = v_{\mathrm{t}}^{2} + p(t)\cdot\ddot p(t)
-  \ge v_{\mathrm{t}}^{2}\bigl(1 - r_{\mathrm{p}}/r_{\min}\bigr)
-  =: \delta > 0}
-almost everywhere for #{t\ge 0}. Integrating twice via the
-fundamental theorem of calculus for absolutely continuous
-functions yields
-##{f(t)\ge f(0)+\dot f(0)t+\tfrac{1}{2}\delta t^{2}\to+\infty,}
-contradicting #{f(t)\le\tfrac{1}{2}r_{\mathrm{p}}^{2}}. Hence
-#{r_{\min}\le r_{\mathrm{p}}}.}}
+\p{Second, the arbitration between fast hunting (#{m=0}) and slow
+basking (#{m=1}) driven by the [UVB deficit](fnip-0207) #{D(t)} is a
+hybrid analogue of the [slow–fast](fnip-0162) hysteresis loop that
+generates [bursting](fnip-0117) in Part 2: the slow scalar variable
+#{D(t)} drifts up during the active hunting phase until it crosses the
+upper threshold #{D_{+}}, switches the fast behavioral subsystem to
+pushing and basking, and drains until it crosses the lower threshold
+#{D_{-}} to restart the cycle.}
