@@ -1,0 +1,126 @@
+\import{fnip-macros}
+\meta{agent-authored}{true}
+\tag{fnip}
+\taxon{Theorem}
+\title{Infinite-horizon quadratic regulation and observer–controller separation}
+\date{2026-12-29}
+
+\p{To separate controller design from Chapter 7's estimator covariances,
+we write #{Q_{c}}, #{R_{c}}, #{P_{c}}, and #{K} for regulator weights,
+Riccati matrices, and feedback gains. Let #{Q_{c} = C_{q}^{\top}C_{q}\succeq 0}
+and #{R_{c}\succ 0}.}
+
+\ol{
+\li{\strong{Continuous-time regulation.} Consider #{\dot x = Ax + Bu}
+with infinite-horizon cost
+##{J(u) = \int_{0}^{\infty}\bigl(x^{\top}Q_{c}x + u^{\top}R_{c}u\bigr)\,dt.}
+If #{(A,B)} is \vocabk{stabilizable}{fnip-0216} and #{(A,C_{q})} is
+\vocabk{detectable}{fnip-0216}, then the continuous algebraic Riccati
+equation
+##{A^{\top}P_{c} + P_{c}A - P_{c}BR_{c}^{-1}B^{\top}P_{c} + Q_{c} = 0}
+admits a unique symmetric positive-semidefinite stabilizing solution
+#{P_{c}\succeq 0} (with #{P_{c}\succ 0} if and only if #{(A,C_{q})} is
+\vocabk{observable}{fnip-0216}). The unique optimal control is
+#{u^{*} = -Kx} with #{K = R_{c}^{-1}B^{\top}P_{c}}, minimal cost
+#{x_{0}^{\top}P_{c}x_{0}}, and \vocabk{Hurwitz}{fnip-0216} matrix #{A - BK}.}
+\li{\strong{Discrete-time regulation.} For #{x_{k+1} = Ax_{k} + Bu_{k}}
+with cost
+##{J(u) = \sum_{k=0}^{\infty}\bigl(x_{k}^{\top}Q_{c}x_{k} + u_{k}^{\top}R_{c}u_{k}\bigr)}
+under stabilizability of #{(A,B)} and detectability of #{(A,C_{q})}, the
+discrete algebraic Riccati equation
+##{P_{c} = Q_{c} + A^{\top}P_{c}A
+   - A^{\top}P_{c}B(R_{c} + B^{\top}P_{c}B)^{-1}B^{\top}P_{c}A}
+admits a unique symmetric stabilizing solution #{P_{c}\succeq 0}
+(#{P_{c}\succ 0} if and only if #{(A,C_{q})} is observable). The unique
+optimal feedback is #{u_{k}^{*} = -Kx_{k}} with
+##{K = (R_{c} + B^{\top}P_{c}B)^{-1}B^{\top}P_{c}A,}
+minimal cost #{x_{0}^{\top}P_{c}x_{0}}, and \vocabk{Schur}{fnip-0216} matrix #{A - BK}.}
+\li{\strong{Deterministic separation principle.} Suppose #{(A,B)} is
+stabilizable and #{(A,C)} is detectable. Choose #{K} so that #{A - BK}
+is Hurwitz (or Schur) and choose #{L} so that #{A - LC} is Hurwitz (or
+Schur; in the sign convention of \ref{fnip-0203}, replace #{L} by
+#{-L}). Coupling #{u = -K\hat x} with the Luenberger observer
+#{\dot{\hat x} = A\hat x + Bu + L(y - C\hat x)} or its discrete
+predictor counterpart yields closed-loop spectrum
+#{\sigma(A - BK)\cup\sigma(A - LC)}. For the discrete current-measurement
+filter
+##{\hat x_{k} = \hat x_{k}^{-} + L(y_{k} - C\hat x_{k}^{-}),
+   \qquad
+   \hat x_{k+1}^{-} = A\hat x_{k} + Bu_{k},}
+choose #{L} so that #{(I - LC)A} is Schur (which exists under
+detectability of #{(A,C)} because every unstable eigenvalue satisfies
+#{|\lambda|\ge 1 > 0}, making #{(A,CA)} detectable); the closed-loop
+spectrum is
+##{\sigma(A - BK)\cup\sigma\bigl((I - LC)A\bigr)
+   = \sigma(A - BK)\cup\sigma(A - ALC).}}
+}
+
+\proof{
+\p{We prove discrete-time Riccati existence and optimality; the
+continuous-time argument is parallel
+(\citet{§6.2.4, Theorem 6.1, pp. 157–158; Exercise 6.5, p. 159}{liberzon2011calculus};
+\citet{§8.4, Theorem 41, Exercise 8.4.2, and Lemma/Exercise 8.4.4, pp. 384–385}{sontag1998mathematical}).
+Start from #{P_{0}=0} and iterate
+##{P_{N+1} = Q_{c} + A^{\top}P_{N}A
+   - A^{\top}P_{N}B(R_{c} + B^{\top}P_{N}B)^{-1}B^{\top}P_{N}A.}
+Since #{x_{0}^{\top}P_{N}x_{0}} is the optimal #{N}-step cost,
+#{0\preceq P_{N}\preceq P_{N+1}}.}
+
+\p{By stabilizability, some fixed gain #{F} makes #{A - BF} Schur,
+giving a uniform upper bound #{x_{0}^{\top}P_{N}x_{0}\le x_{0}^{\top}M x_{0}}.
+Hence the monotone bounded sequence converges to a symmetric
+#{P_{c}\succeq 0} solving the discrete algebraic Riccati equation.}
+
+\p{For any symmetric solution #{P_{c}\succeq 0} and any sequence
+#{u_{k}}, expanding the Riccati identity with
+#{S = R_{c}+B^{\top}P_{c}B} gives
+##{x_{k}^{\top}Q_{c}x_{k} + u_{k}^{\top}R_{c}u_{k}
+   = x_{k}^{\top}P_{c}x_{k} - x_{k+1}^{\top}P_{c}x_{k+1}
+   + (u_{k}+Kx_{k})^{\top}S(u_{k}+Kx_{k}).}
+Summing from #{k=0} to #{N-1} leaves
+##{\begin{aligned}
+   \sum_{k=0}^{N-1}\bigl(x_{k}^{\top}Q_{c}x_{k} + u_{k}^{\top}R_{c}u_{k}\bigr)
+   + x_{N}^{\top}P_{c}x_{N}
+   &= x_{0}^{\top}P_{c}x_{0} \\
+   &\quad + \sum_{k=0}^{N-1}(u_{k}+Kx_{k})^{\top}S(u_{k}+Kx_{k}).
+   \end{aligned}}}
+
+\p{Suppose #{J(u) < \infty}. Then #{C_{q}x_{k}\to 0} and #{u_{k}\to 0}
+because #{R_{c}\succ 0}. By detectability of #{(A,C_{q})}, choose
+#{L_{q}} with #{A - L_{q}C_{q}} Schur and write
+##{x_{k+1} = (A - L_{q}C_{q})x_{k} + Bu_{k} + L_{q}(C_{q}x_{k}).}
+Input-to-state stability of the Schur matrix forces #{x_{k}\to 0}
+(\citet{§7.3, Lemma 7.3.2, Proposition 7.3.3, and Lemma 7.3.4, pp. 328–329}{sontag1998mathematical}),
+so #{x_{N}^{\top}P_{c}x_{N}\to 0} as #{N\to\infty}.}
+
+\p{Letting #{N\to\infty} gives #{J(u)\ge x_{0}^{\top}P_{c}x_{0}}, with
+equality if and only if #{u_{k} = -Kx_{k}}. Setting #{u_{k} = -Kx_{k}}
+in the finite-horizon sum drops the quadratic remainder and, since
+#{P_{c}\succeq 0}, bounds the #{N}-step cost by #{x_{0}^{\top}P_{c}x_{0}}
+for every #{N}, so #{J(u^{*}) < \infty}.}
+
+\p{Detectability therefore forces #{x_{k}\to 0} for all #{x_{0}},
+proving #{A - BK} is Schur and #{P_{c}} is unique. Moreover,
+#{x_{0}^{\top}P_{c}x_{0} = J(u^{*}) = 0} holds if and only if
+#{C_{q}x_{k}^{*}=0} and #{u_{k}^{*}=0} for all #{k\ge 0}, meaning
+#{P_{c}\succ 0} if and only if #{(A,C_{q})} is observable.}
+
+\p{In continuous time, #{J(u) < \infty} places #{w = Bu + L_{q}C_{q}x}
+in #{L^{2}(0,\infty)}; choosing #{L_{q}} so that #{M = A - L_{q}C_{q}}
+is Hurwitz and splitting
+##{x(t) = e^{Mt}x_{0} + \int_{0}^{t} e^{M(t-s)}w(s)\,ds}
+at #{t / 2} with Cauchy–Schwarz yields #{x(t)\to 0}
+(\citet{§6.2.3, pp. 156–157}{liberzon2011calculus}, where Example 6.2
+on p. 156 illustrates instability when detectability fails).}
+
+\p{For item 3, set #{e = x - \hat x}. Substituting #{u = -Kx + Ke} into
+the plant and subtracting the observer gives
+##{\begin{pmatrix} \dot x \\ \dot e \end{pmatrix}
+   = \begin{pmatrix} A - BK & BK \\ 0 & A - LC \end{pmatrix}
+     \begin{pmatrix} x \\ e \end{pmatrix},}
+whose spectrum is #{\sigma(A - BK)\cup\sigma(A - LC)}
+(\citet{§7.2, Theorem 32, pp. 324–325}{sontag1998mathematical}). The
+same triangular block holds for the discrete predictor; for the
+current-measurement filter, #{e_{k+1} = (I - LC)A e_{k}} gives
+##{\sigma\bigl((I - LC)A\bigr) = \sigma\bigl(A(I - LC)\bigr) = \sigma(A - ALC).}}
+}
