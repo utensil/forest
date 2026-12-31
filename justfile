@@ -82,7 +82,26 @@ js SOURCE:
     bun run bun_build.ts {{SOURCE}}
 
 forest:
-    OCAMLRUNPARAM="${OCAMLRUNPARAM:-o=20}" opam exec -- forester build # 2>&1 > build/forester.log # --dev
+    #!/usr/bin/env bash
+    set -euo pipefail
+    if [ -z "${CI:-}" ] && [ "${FOREST_NO_LOCK:-0}" != "1" ]; then
+        lock_root="${FOREST_LOCK_DIR:-$HOME/tmp/forester-build.lock}"
+        mkdir -p "$(dirname "$lock_root")"
+        acquired=0
+        while ! mkdir "$lock_root" 2>/dev/null; do
+            holder_pid="$(cat "$lock_root/pid" 2>/dev/null || true)"
+            if [ -n "$holder_pid" ] && ! kill -0 "$holder_pid" 2>/dev/null; then
+                rm -rf "$lock_root"
+                continue
+            fi
+            echo "Waiting for another forester build (pid ${holder_pid:-unknown}) to release $lock_root..." >&2
+            sleep 5
+        done
+        acquired=1
+        printf '%s\n' "$$" >"$lock_root/pid"
+        trap 'if [ "$acquired" -eq 1 ]; then rm -rf "$lock_root"; fi' EXIT INT TERM
+    fi
+    OCAMLRUNPARAM="${OCAMLRUNPARAM:-o=10}" opam exec -- forester build # 2>&1 > build/forester.log # --dev
 
 copy SOURCE:
     -rm output/{{file_name(SOURCE)}} > /dev/null 2>&1
@@ -161,10 +180,17 @@ build-pdfs:
     #!/usr/bin/env bash
     set -euo pipefail
     fixtures=(spin-0001 hopf-0001 ca-0001 fgap-0001 fgap-001F fgap-001G fcap-0001 connes-0001 tt-0001 uts-000C ftip-0001 ftip-00NX frap-0001 fdip-0001 fnip-0001 grip-0001 ag-0001 fsip-0001 fsip-00AA)
-    if command -v nproc >/dev/null 2>&1; then
-        jobs="$(nproc)"
+    if [ -n "${FOREST_PDF_JOBS:-}" ]; then
+        jobs="$FOREST_PDF_JOBS"
     else
-        jobs="$(sysctl -n hw.ncpu)"
+        if command -v nproc >/dev/null 2>&1; then
+            jobs="$(nproc)"
+        else
+            jobs="$(sysctl -n hw.ncpu)"
+        fi
+        if [ "$jobs" -gt 4 ]; then
+            jobs=4
+        fi
     fi
     mkdir -p build
     pids=()
