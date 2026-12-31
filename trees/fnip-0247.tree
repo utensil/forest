@@ -1,0 +1,113 @@
+\import{fnip-macros}
+\meta{agent-authored}{true}
+\tag{fnip}
+\taxon{Corollary}
+\title{Exact Woodbury form and Kalman recovery in the high-count limit}
+\date{2026-12-31}
+
+\p{Under the hypotheses of \ref{fnip-0246}, suppose every neuron has a
+log-linear \vocabk{conditional intensity}{fnip-0244}
+##{\log\lambda_{m}(t_{k} \mid x_{k}, H_{k}) = \beta_{m}(H_{k}) + \alpha_{m}^{\top} x_{k} \qquad (m = 1, \dots, M).}}
+
+\ol{
+\li{Define the state-dependent measurement matrix
+#{H_{k} \in \mathbb{R}^{M\times n}}, diagonal innovation covariance
+#{R_{k} \succ 0}, and innovation vector #{e_{k} \in \mathbb{R}^{M}} by
+##{(H_{k})_{m,:} = \lambda_{m}(\hat x_{k}^{-})\Delta\,\alpha_{m}^{\top} = \Delta\nabla\lambda_{m}(\hat x_{k}^{-})^{\top},}
+##{(R_{k})_{mm} = \lambda_{m}(\hat x_{k}^{-})\Delta, \qquad
+e_{k}^{m} = \Delta N_{k}^{m} - \lambda_{m}(\hat x_{k}^{-})\Delta.}
+Then the precision and mean updates of \ref{fnip-0246} are
+algebraically identical to the Kalman-gain updates
+##{K_{k} = P_{k}^{-} H_{k}^{\top}\bigl(H_{k} P_{k}^{-} H_{k}^{\top} + R_{k}\bigr)^{-1},}
+##{\hat x_{k} = \hat x_{k}^{-} + K_{k} e_{k}, \qquad
+P_{k} = (I - K_{k} H_{k}) P_{k}^{-}.}}
+\li{Fix positive baseline ratios #{r_{m} > 0} and loading vectors
+#{h_{m} \in \mathbb{R}^{n}}, and consider the distinguished limit
+#{\varepsilon \downarrow 0} in which
+##{\mu_{0,m} = e^{\beta_{m}}\Delta = \varepsilon^{-2} r_{m} \to \infty, \qquad
+\alpha_{m} = \mu_{0,m}^{-1/2} h_{m} = O(\varepsilon),}
+so that #{h_{m} = \sqrt{\mu_{0,m}}\,\alpha_{m}} stays fixed of order #{1}.
+Define the standardized count vector #{\tilde y_{k} \in \mathbb{R}^{M}}
+with entries
+##{\tilde y_{k}^{m} = \frac{\Delta N_{k}^{m} - \mu_{0,m}}{\sqrt{\mu_{0,m}}},}
+and let #{H \in \mathbb{R}^{M\times n}} have rows #{h_{m}^{\top}}.
+Then for fixed #{r_{m} > 0} and bounded #{x_{k}}, #{\hat x_{k}^{-}},
+and #{P_{k}^{-} \succ 0}:
+\ol{
+\li{the conditional distribution of #{\tilde y_{k}} given #{x_{k}}
+converges in law to #{\mathcal{N}(H x_{k}, I_{M})} with #{O(\varepsilon)}
+error in the log characteristic function;}
+\li{the filter updates of \ref{fnip-0246} satisfy
+##{\begin{aligned}
+P_{k} &= (I - K_{k}^{\star} H)P_{k}^{-} + O(\varepsilon), \\
+\hat x_{k} &= \hat x_{k}^{-} + K_{k}^{\star}(\tilde y_{k} - H\hat x_{k}^{-}) + O_{p}(\varepsilon)
+\end{aligned}}
+(with #{O(\varepsilon)} mean-square error in #{\hat x_{k}}), where
+##{K_{k}^{\star} = P_{k}^{-} H^{\top}\bigl(H P_{k}^{-} H^{\top} + I_{M}\bigr)^{-1}}
+is the exact linear Kalman gain of \ref{fnip-0203} for #{C = H} and
+#{R = I_{M}}.}
+}}
+}
+
+\proof{
+\p{For part 1, log-linearity gives #{\nabla\ell_{m} = \alpha_{m}} and
+#{\nabla^{2}\ell_{m} = 0}. By construction,
+#{(R_{k}^{-1} H_{k})_{m,:} = \alpha_{m}^{\top}}, so
+##{H_{k}^{\top} R_{k}^{-1} H_{k} = \sum_{m=1}^{M} \lambda_{m}(\hat x_{k}^{-})\Delta\,\alpha_{m}\alpha_{m}^{\top},
+\qquad H_{k}^{\top} R_{k}^{-1} e_{k} = \sum_{m=1}^{M} \alpha_{m} e_{k}^{m}.}
+Thus \ref{fnip-0246} becomes
+##{P_{k} = \bigl((P_{k}^{-})^{-1} + H_{k}^{\top} R_{k}^{-1} H_{k}\bigr)^{-1},
+\qquad \hat x_{k} = \hat x_{k}^{-} + P_{k} H_{k}^{\top} R_{k}^{-1} e_{k}.}}
+
+\p{Because #{P_{k}^{-} \succ 0} and #{R_{k} \succ 0}, the Woodbury
+matrix identity yields
+##{P_{k} = P_{k}^{-} - P_{k}^{-} H_{k}^{\top}\bigl(R_{k} + H_{k} P_{k}^{-} H_{k}^{\top}\bigr)^{-1} H_{k} P_{k}^{-}
+= (I - K_{k} H_{k}) P_{k}^{-}.}
+Moreover,
+##{\begin{aligned}
+P_{k} H_{k}^{\top} R_{k}^{-1}\bigl(R_{k} + H_{k} P_{k}^{-} H_{k}^{\top}\bigr)
+&= P_{k}\bigl((P_{k}^{-})^{-1} + H_{k}^{\top} R_{k}^{-1} H_{k}\bigr) P_{k}^{-} H_{k}^{\top} \\
+&= P_{k}^{-} H_{k}^{\top}.
+\end{aligned}}
+Right-multiplying by #{(R_{k} + H_{k} P_{k}^{-} H_{k}^{\top})^{-1}}
+gives #{P_{k} H_{k}^{\top} R_{k}^{-1} = K_{k}}, whence
+#{\hat x_{k} = \hat x_{k}^{-} + K_{k} e_{k}}.}
+
+\p{For part 2, set #{\mu_{m}(x) = \mu_{0,m} \exp(\mu_{0,m}^{-1/2} h_{m}^{\top} x)}.
+For any #{t \in \mathbb{R}^{M}}, the conditional independence of the
+Poisson counts #{\Delta N_{k}^{m}} with means #{\mu_{m}(x_{k})}
+gives the conditional log characteristic function
+##{\log \mathbb{E}\bigl[e^{i t^{\top} \tilde y_{k}} \mid x_{k}\bigr]
+= \sum_{m=1}^{M}\Bigl[\mu_{m}(x_{k})\bigl(e^{i t_{m}/\sqrt{\mu_{0,m}}} - 1\bigr)
+- i t_{m}\sqrt{\mu_{0,m}}\Bigr].}}
+
+\p{Expanding the rate and exponential factor in powers of #{\mu_{0,m}^{-1/2}},
+##{\mu_{m}(x_{k}) = \mu_{0,m} + \sqrt{\mu_{0,m}}\,h_{m}^{\top} x_{k} + O(1),}
+##{e^{i t_{m}/\sqrt{\mu_{0,m}}} - 1 = i t_{m}\mu_{0,m}^{-1/2} - \tfrac{1}{2} t_{m}^{2} \mu_{0,m}^{-1} + O(\varepsilon^{3}),}
+cancels the leading #{O(\varepsilon^{-1})} imaginary terms and leaves
+##{\log \mathbb{E}\bigl[e^{i t^{\top} \tilde y_{k}} \mid x_{k}\bigr]
+= i t^{\top} H x_{k} - \tfrac{1}{2}\|t\|^{2} + O(\varepsilon).}
+By Lévy's continuity theorem, #{\tilde y_{k} \mid x_{k}} converges in
+distribution to #{\mathcal{N}(H x_{k}, I_{M})}.}
+
+\p{To compare the filter updates, introduce the diagonal matrix
+#{D = \operatorname{diag}(\mu_{0,1}^{-1/2}, \dots, \mu_{0,M}^{-1/2})}
+and set #{\tilde H_{k} = D H_{k}}, #{\tilde R_{k} = D R_{k} D}, and
+#{\tilde e_{k} = D e_{k}}. Since #{K_{k} e_{k} = (K_{k} D^{-1})\tilde e_{k}}
+and #{K_{k} H_{k} = (K_{k} D^{-1})\tilde H_{k}}, part 1 holds with the
+rescaled gain
+##{\tilde K_{k} = K_{k} D^{-1} = P_{k}^{-}\tilde H_{k}^{\top}\bigl(\tilde H_{k} P_{k}^{-}\tilde H_{k}^{\top} + \tilde R_{k}\bigr)^{-1}.}
+Evaluating the rescaled entries at bounded #{\hat x_{k}^{-}} gives
+##{(\tilde H_{k})_{m,:} = e^{\alpha_{m}^{\top}\hat x_{k}^{-}} h_{m}^{\top} = h_{m}^{\top} + O(\varepsilon),
+\qquad (\tilde R_{k})_{mm} = e^{\alpha_{m}^{\top}\hat x_{k}^{-}} = 1 + O(\varepsilon),}
+##{\tilde e_{k}^{m} = \tilde y_{k}^{m} - \sqrt{\mu_{0,m}}\bigl(e^{\alpha_{m}^{\top}\hat x_{k}^{-}} - 1\bigr)
+= \tilde y_{k}^{m} - h_{m}^{\top}\hat x_{k}^{-} + O(\varepsilon).}
+Because #{H P_{k}^{-} H^{\top} + I_{M} \succeq I_{M} \succ 0} and
+#{P_{k}^{-}} is bounded, matrix inversion is smooth in a neighborhood
+of the limit, yielding #{\tilde K_{k} = K_{k}^{\star} + O(\varepsilon)}
+and #{P_{k} = (I - K_{k}^{\star}H)P_{k}^{-} + O(\varepsilon)}. Since
+#{\tilde y_{k}} has bounded second moment under the Poisson law,
+#{(\tilde K_{k} - K_{k}^{\star})(\tilde y_{k} - H\hat x_{k}^{-})} is
+#{O_{p}(\varepsilon)} (and #{O(\varepsilon)} in #{L^{2}}), giving the
+stated recovery of \ref{fnip-0203}.}
+}

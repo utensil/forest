@@ -1,0 +1,121 @@
+\import{fnip-macros}
+\meta{agent-authored}{true}
+\tag{fnip}
+\taxon{Theorem}
+\title{Time-rescaling theorem and goodness-of-fit test}
+\date{2026-12-31}
+
+\p{Let #{0 < u_{1} < \dots < u_{n} \le T} be the spike times on
+#{0 < t \le T} of an \vocabk{orderly point process}{fnip-0244} whose
+\vocabk{conditional intensity}{fnip-0244} #{\lambda(t \mid H_{t})} is
+strictly positive, continuous on each interspike interval
+#{u_{k-1} < t \le u_{k}} (with jumps permitted at spike times),
+continuously differentiable in past spike times #{u_{1}, \dots, u_{k-1}},
+and satisfies #{\Lambda(T) < \infty} and #{\Lambda(\infty) = \infty}
+almost surely, where #{\Lambda(t)} is the
+\vocabk{integrated intensity}{fnip-0244}. Define the rescaled interspike
+intervals
+##{\tau_{1} = \Lambda(u_{1}), \qquad
+\tau_{k} = \Lambda(u_{k}) - \Lambda(u_{k-1}) \quad (k = 2, \dots, n),}
+and the right-censored final interval #{\tau_{T} = \Lambda(T) - \Lambda(u_{n})}
+(with #{\tau_{T} = \Lambda(T)} when #{n = 0}). Then:}
+
+\ol{
+\li{The rescaled spike times #{\Lambda(u_{1}) < \dots < \Lambda(u_{n})}
+form a unit-rate homogeneous Poisson process on #{0 < s \le \Lambda(T)}:
+on the #{n}-spike event, the joint density of #{(\tau_{1}, \dots, \tau_{n})}
+together with the censored survival tail #{\tau_{T}} is
+##{p(\tau_{1}, \dots, \tau_{n} \mid T) =
+\Biggl(\prod_{k=1}^{n} e^{-\tau_{k}}\Biggr) e^{-\tau_{T}} = \exp\bigl(-\Lambda(T)\bigr)}
+(\citet{Eqs. (2.8)–(2.15), pp. 329–330}{brown2002timerescaling}).}
+\li{In the unbounded process (#{T \to \infty}), the rescaled intervals
+#{\tau_{k}} are independent unit-mean exponential random variables, so
+the transformed variables
+##{z_{k} = 1 - \exp(-\tau_{k})}
+are independent and uniformly distributed on #{(0, 1)}. Plotting the
+sorted #{z_{(k)}} against uniform quantiles #{b_{k} = (k - 1/2)/n}
+gives the Kolmogorov–Smirnov (KS) goodness-of-fit test with
+approximate #{95} percent confidence bands #{b_{k} \pm 1.36/\sqrt{n}}
+(\citet{§2.2, Eqs. (2.16)–(2.17), p. 331}{brown2002timerescaling}).}
+\li{For #{M} conditionally independent spike trains on #{0 < t \le T},
+concatenating their rescaled horizons end-to-end by carrying each
+right-censored tail #{\tau_{T}^{(m)}} across the boundary onto the
+next train's first interval (accumulating #{\Lambda_{m}(T)} across
+any silent train with #{n_{m} = 0}) produces a single unit-rate
+homogeneous Poisson process on #{0 < s \le \sum_{m=1}^{M} \Lambda_{m}(T)}
+with only one remaining right-censored tail #{\tau_{T}^{(M)}}. All
+#{M - 1} interior censoring boundaries vanish, so the completed
+intervals are independent unit-mean exponential random variables on
+the unbounded continuation (and asymptotically as
+#{\sum_{m=1}^{M}\Lambda_{m}(T) \to \infty}).}
+}
+
+\proof{
+\p{When #{n = 0}, the continuous-time [point-process likelihood](fnip-0244)
+gives #{\Pr(N(T) = 0) = \exp(-\Lambda(T)) = e^{-\tau_{T}}}, matching
+the zero-arrival probability of a unit-rate Poisson process on
+#{0 < s \le \Lambda(T)}.}
+
+\p{For #{n \ge 1}, continuity of #{\lambda(u \mid H_{u}) > 0} on each
+#{u_{k-1} < u \le u_{k}} and #{C^{1}} dependence on past spike times
+ensure that #{\Lambda} is strictly increasing and #{C^{1}} on each
+open interspike interval #{(u_{k-1}, u_{k})} (with #{u_{0} = 0}). The
+map #{\Phi(u_{1}, \dots, u_{n}) = (\tau_{1}, \dots, \tau_{n})} is
+therefore a #{C^{1}} bijection with #{C^{1}} inverse
+#{(u_{1}, \dots, u_{n}) = \Phi^{-1}(\tau_{1}, \dots, \tau_{n})} on
+#{0 < u_{1} < \dots < u_{n} < T}.}
+
+\p{Because #{\tau_{1}, \dots, \tau_{k}} determine #{u_{1}, \dots, u_{k}}
+recursively without reference to later spikes, #{\partial u_{k}/\partial \tau_{j} = 0}
+for every #{j > k}, and conversely #{\partial \tau_{k}/\partial u_{j} = 0}
+for #{j > k}. Crucially, the history #{H_{u}} on #{(u_{k-1}, u_{k})}
+is strictly past and depends only on #{u_{1}, \dots, u_{k-1}}, never
+on #{u_{k}}. Differentiating #{\tau_{k} = \int_{u_{k-1}}^{u_{k}} \lambda(u \mid H_{u})\,du}
+with respect to #{u_{k}} therefore produces no Leibniz interior
+derivative, giving
+##{\frac{\partial \tau_{k}}{\partial u_{k}} = \lambda(u_{k} \mid H_{u_{k}}) > 0.}}
+
+\p{Thus the forward Jacobian #{\partial \Phi / \partial u} is lower
+triangular with diagonal entries #{\lambda(u_{k} \mid H_{u_{k}})}, so
+the inverse Jacobian #{J = \partial u/\partial \tau} is lower
+triangular with positive diagonal entries #{J_{kk} = \lambda(u_{k} \mid H_{u_{k}})^{-1}}
+and determinant
+##{\det J = \prod_{k=1}^{n} \lambda(u_{k} \mid H_{u_{k}})^{-1}.}}
+
+\p{Applying the change-of-variables formula to the continuous-time
+[point-process likelihood](fnip-0244) cancels the intensity product
+identically:
+##{\begin{aligned}
+p(\tau_{1}, \dots, \tau_{n} \mid T)
+&= p(u_{1}, \dots, u_{n} \mid T)\,|\det J| \\
+&= \exp\bigl(-\Lambda(T)\bigr)
+= \Biggl(\prod_{k=1}^{n} e^{-\tau_{k}}\Biggr) e^{-\tau_{T}},
+\end{aligned}}
+because #{\sum_{k=1}^{n} \tau_{k} + \tau_{T} = \Lambda(T)}. Since the
+tail silence probability satisfies
+##{\Pr(u_{n+1} > T \mid u_{1}, \dots, u_{n})
+= \exp\bigl(-(\Lambda(T) - \Lambda(u_{n}))\bigr) = e^{-\tau_{T}},}
+this holds even when #{\Lambda(T)} depends on past spikes and
+factorizes identically into #{n} unit-mean exponential arrival
+densities times the conditional survival probability
+#{\Pr(\tau_{n+1} > \tau_{T} \mid \tau_{1}, \dots, \tau_{n}) = e^{-\tau_{T}}}
+of a unit-rate homogeneous Poisson process, proving part 1.}
+
+\p{Because #{\Lambda(\infty) = \infty} almost surely, every arrival of
+the unbounded unit-rate Poisson process occurs in finite original time,
+so the completed interarrival times #{\tau_{k}} are independent
+unit-mean exponential random variables with cumulative distribution
+#{F(\tau) = 1 - e^{-\tau}}. By the probability integral transform,
+#{z_{k} = F(\tau_{k})} are independent and uniformly distributed on
+#{(0, 1)}, establishing part 2.}
+
+\p{For part 3, each train maps by part 1 to an independent unit-rate
+Poisson process on #{0 < s \le \Lambda_{m}(T)}. Concatenating these
+#{M} segments end-to-end preserves the constant unit hazard across
+every interior junction, so carrying each right-censored tail
+#{\tau_{T}^{(m)}} (or #{\Lambda_{m}(T)} when #{n_{m} = 0}) onto the
+next waiting time removes all #{M - 1} interior censoring boundaries
+and yields one unit-rate Poisson process on
+#{0 < s \le \sum_{m=1}^{M}\Lambda_{m}(T)} with a single final
+censored tail #{\tau_{T}^{(M)}}.}
+}

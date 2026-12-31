@@ -1,0 +1,114 @@
+\import{fnip-macros}
+\meta{agent-authored}{true}
+\tag{fnip}
+\taxon{Theorem}
+\title{Point-process state-space filter}
+\date{2026-12-31}
+
+\p{Consider a discrete-time latent state #{x_{k} \in \mathbb{R}^{n}}
+evolving under linear-Gaussian dynamics
+##{x_{k} = A x_{k-1} + B u_{k-1} + w_{k-1}, \qquad w_{k-1} \sim \mathcal{N}(0, Q),}
+with deterministic input #{u_{k-1}}, Gaussian prior
+#{x_{0} \sim \mathcal{N}(\hat x_{0}, P_{0})}, and #{M} conditionally
+independent neurons observed via the discrete-time
+\vocabk{point-process likelihood}{fnip-0244} on bins of width
+#{\Delta > 0}. Let #{H_{k} = \Delta N_{1:k-1}} denote the discrete-time
+ensemble history strictly prior to bin #{k}, and assume each
+\vocabk{conditional intensity}{fnip-0244}
+#{\lambda_{m}(t_{k} \mid x_{k}, H_{k}) > 0} is twice continuously
+differentiable in #{x_{k}}. Given the previous Gaussian
+estimate #{(\hat x_{k-1}, P_{k-1})}, form the one-step prediction
+##{\hat x_{k}^{-} = A \hat x_{k-1} + B u_{k-1}, \qquad
+P_{k}^{-} = A P_{k-1} A^{\top} + Q,}
+and assume #{P_{k}^{-} \succ 0}. Write
+#{\ell_{m}(x) = \log \lambda_{m}(t_{k} \mid x, H_{k})}, with
+gradient #{\nabla\ell_{m}(x) \in \mathbb{R}^{n}} and Hessian
+#{\nabla^{2}\ell_{m}(x) \in \mathbb{R}^{n\times n}}. Then:}
+
+\ol{
+\li{Expanding #{\log p(x_{k} \mid \Delta N_{1:k})} to second order
+around #{\hat x_{k}^{-}} and taking one Newton step yields the
+Gaussian approximation #{x_{k} \mid \Delta N_{1:k} \approx \mathcal{N}(\hat x_{k}, P_{k})}
+with precision and mean updates
+##{\begin{aligned}
+P_{k}^{-1} &= (P_{k}^{-})^{-1} + \sum_{m=1}^{M}
+\lambda_{m}(\hat x_{k}^{-})\Delta\,\nabla\ell_{m}(\hat x_{k}^{-})\nabla\ell_{m}(\hat x_{k}^{-})^{\top} \\
+&\quad - \sum_{m=1}^{M}\bigl(\Delta N_{k}^{m} - \lambda_{m}(\hat x_{k}^{-})\Delta\bigr)\nabla^{2}\ell_{m}(\hat x_{k}^{-}),
+\end{aligned}}
+##{\hat x_{k} = \hat x_{k}^{-} + P_{k} \sum_{m=1}^{M}
+\nabla\ell_{m}(\hat x_{k}^{-})\bigl(\Delta N_{k}^{m} - \lambda_{m}(\hat x_{k}^{-})\Delta\bigr),}
+whenever #{P_{k}^{-1} \succ 0} (compare the log-linear specialization
+in \citet{Eqs. (9)–(12), p. 9; Eqs. (14)–(17), pp. 11, 13}{shanechi2016robust}).}
+\li{The observed information of neuron #{m} decomposes identically as
+##{-\nabla^{2}\log p(\Delta N_{k}^{m} \mid x, H_{k}) =
+-\Delta N_{k}^{m}\,\nabla^{2}\ell_{m}(x) + \Delta\,\nabla^{2}\lambda_{m}(x).}
+In particular, if #{\nabla^{2}\ell_{m}(\hat x_{k}^{-}) \preceq 0}
+and #{\nabla^{2}\lambda_{m}(\hat x_{k}^{-}) \succeq 0} for every #{m}
+—which holds unconditionally for every log-linear intensity
+##{\ell_{m}(x) = \beta_{m}(H_{k}) + \alpha_{m}^{\top} x}
+—then #{P_{k}^{-1} \succeq (P_{k}^{-})^{-1} \succ 0} for all spike counts
+#{\Delta N_{k}^{m} \ge 0}.}
+\li{More generally, if every #{\ell_{m}} is concave
+(#{\nabla^{2}\ell_{m}(\hat x_{k}^{-}) \preceq 0}) while #{\lambda_{m}}
+may fail to be convex, a sufficient condition for #{P_{k}^{-1} \succ 0}
+across all non-negative spike counts is
+##{(P_{k}^{-})^{-1} + \Delta \sum_{m=1}^{M} \nabla^{2}\lambda_{m}(\hat x_{k}^{-}) \succ 0.}}
+}
+
+\proof{
+\p{By Bayes' rule, the Markov property of #{x_{k}}, and conditioning
+on the pre-bin history #{H_{k} = \Delta N_{1:k-1}}, the filtering
+log-posterior satisfies
+##{\log p(x_{k} \mid \Delta N_{1:k}) =
+\log p(x_{k} \mid \Delta N_{1:k-1}) +
+\sum_{m=1}^{M} \log p(\Delta N_{k}^{m} \mid x_{k}, H_{k}) + c,}
+where #{c} does not depend on #{x_{k}}. Substituting the Gaussian
+prediction #{x_{k} \mid \Delta N_{1:k-1} \approx \mathcal{N}(\hat x_{k}^{-}, P_{k}^{-})}
+and the discrete-time [point-process likelihood](fnip-0244) yields the
+log-posterior objective (up to an additive constant)
+##{L(x) = -\tfrac{1}{2}(x - \hat x_{k}^{-})^{\top}(P_{k}^{-})^{-1}(x - \hat x_{k}^{-})
++ \sum_{m=1}^{M}\bigl(\Delta N_{k}^{m}\,\ell_{m}(x) - \lambda_{m}(x)\Delta\bigr).}}
+
+\p{Since #{\lambda_{m} = e^{\ell_{m}}}, the chain and product rules
+give #{\nabla\lambda_{m} = \lambda_{m}\nabla\ell_{m}} and
+##{\nabla^{2}\lambda_{m} = \lambda_{m}\bigl(\nabla\ell_{m}\nabla\ell_{m}^{\top} + \nabla^{2}\ell_{m}\bigr).}
+Differentiating #{L} twice therefore yields
+##{\nabla L(x) = -(P_{k}^{-})^{-1}(x - \hat x_{k}^{-})
++ \sum_{m=1}^{M} \nabla\ell_{m}(x)\bigl(\Delta N_{k}^{m} - \lambda_{m}(x)\Delta\bigr),}
+##{-\nabla^{2} L(x) = (P_{k}^{-})^{-1}
++ \sum_{m=1}^{M}\bigl(-\Delta N_{k}^{m}\nabla^{2}\ell_{m}(x) + \Delta\nabla^{2}\lambda_{m}(x)\bigr).}}
+
+\p{The sum inside #{-\nabla^{2}L(x)} is directly the observed
+information of part 2. Substituting the identity for
+#{\nabla^{2}\lambda_{m}} into each summand produces
+##{-\Delta N_{k}^{m}\nabla^{2}\ell_{m} + \Delta\nabla^{2}\lambda_{m}
+= \lambda_{m}\Delta\,\nabla\ell_{m}\nabla\ell_{m}^{\top}
+- (\Delta N_{k}^{m} - \lambda_{m}\Delta)\nabla^{2}\ell_{m}.}
+Setting #{P_{k}^{-1} = -\nabla^{2}L(\hat x_{k}^{-})} gives the
+precision update of part 1.}
+
+\p{Replacing #{L(x)} by its second-order Taylor expansion at
+#{\hat x_{k}^{-}},
+##{\tilde L(x) = L(\hat x_{k}^{-}) + \nabla L(\hat x_{k}^{-})^{\top}(x - \hat x_{k}^{-})
+- \tfrac{1}{2}(x - \hat x_{k}^{-})^{\top} P_{k}^{-1}(x - \hat x_{k}^{-}),}
+gives a Gaussian density #{\exp(\tilde L(x))} with covariance #{P_{k}}
+whenever #{P_{k}^{-1} \succ 0}. Setting #{\nabla \tilde L(\hat x_{k}) = 0}
+gives #{\hat x_{k} = \hat x_{k}^{-} + P_{k}\nabla L(\hat x_{k}^{-})},
+which equals the mean update of part 1 because
+##{\nabla L(\hat x_{k}^{-}) = \sum_{m=1}^{M}\nabla\ell_{m}(\hat x_{k}^{-})\bigl(\Delta N_{k}^{m} - \lambda_{m}(\hat x_{k}^{-})\Delta\bigr).}}
+
+\p{For part 2, when #{\nabla^{2}\ell_{m}(\hat x_{k}^{-}) \preceq 0}
+and #{\nabla^{2}\lambda_{m}(\hat x_{k}^{-}) \succeq 0}, the
+non-negativity of #{\Delta N_{k}^{m}} and #{\Delta} makes both terms
+in the observed information positive semidefinite, so
+#{P_{k}^{-1} \succeq (P_{k}^{-})^{-1} \succ 0}. For log-linear
+intensities, #{\nabla^{2}\ell_{m} = 0} and
+#{\nabla^{2}\lambda_{m} = \lambda_{m}\alpha_{m}\alpha_{m}^{\top} \succeq 0}.}
+
+\p{For part 3, concavity #{\nabla^{2}\ell_{m}(\hat x_{k}^{-}) \preceq 0}
+ensures that each spike contribution #{-\Delta N_{k}^{m}\nabla^{2}\ell_{m}(\hat x_{k}^{-})}
+is positive semidefinite for #{\Delta N_{k}^{m} \ge 0}. Therefore
+##{P_{k}^{-1} \succeq (P_{k}^{-})^{-1} + \Delta\sum_{m=1}^{M}\nabla^{2}\lambda_{m}(\hat x_{k}^{-}),}
+so positive definiteness of the right-hand side guarantees
+#{P_{k}^{-1} \succ 0} uniformly over all spike counts.}
+}
