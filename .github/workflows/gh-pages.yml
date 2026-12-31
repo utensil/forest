@@ -227,14 +227,60 @@ jobs:
       # - name: Install saxon
       #   run: |
       #     brew install saxon
+      - name: Configure swap space for Forester build
+        if: ${{ steps.restore.outcome != 'success' }}
+        run: |
+          set -euo pipefail
+          free -h
+          df -h / /mnt || true
+          swap_dir="/"
+          if [ -d /mnt ]; then
+            mnt_avail=$(df -BG --output=avail /mnt | tail -1 | tr -dc '0-9')
+            root_avail=$(df -BG --output=avail / | tail -1 | tr -dc '0-9')
+            if [ "${mnt_avail:-0}" -ge "${root_avail:-0}" ]; then
+              swap_dir="/mnt"
+            fi
+          fi
+          avail_gb=$(df -BG --output=avail "$swap_dir" | tail -1 | tr -dc '0-9')
+          swap_gb=$((avail_gb - 6))
+          if [ "$swap_gb" -gt 16 ]; then
+            swap_gb=16
+          fi
+          swap_target="${swap_dir%/}/forester.swap"
+          if [ "$swap_gb" -ge 4 ] && [ ! -f "$swap_target" ]; then
+            echo "Allocating ${swap_gb}G swap at ${swap_target}"
+            sudo fallocate -l "${swap_gb}G" "$swap_target"
+            sudo chmod 600 "$swap_target"
+            sudo mkswap "$swap_target"
+            sudo swapon "$swap_target"
+          fi
+          free -h
+      - name: Restore Forester SVG resources
+        if: ${{ steps.restore.outcome != 'success' && github.event_name == 'pull_request' }}
+        uses: actions/cache/restore@v4
+        with:
+          path: build/resources
+          key: ${{ runner.os }}-forester-svgs-${{ hashFiles('trees/**/*.tree', 'tex/**') }}
+          restore-keys: |
+            ${{ runner.os }}-forester-svgs-
+      - name: Cache Forester SVG resources
+        if: ${{ steps.restore.outcome != 'success' && github.event_name == 'push' }}
+        uses: actions/cache@v4
+        with:
+          path: build/resources
+          key: ${{ runner.os }}-forester-svgs-${{ hashFiles('trees/**/*.tree', 'tex/**') }}
+          restore-keys: |
+            ${{ runner.os }}-forester-svgs-
       - name: Build with forester
         if: ${{ steps.restore.outcome != 'success' }}
         run: |
           unset OPAMSWITCH || true
           eval "$(opam env --switch=. --set-switch)"
           export TERM=xterm-256color
+          export OCAMLRUNPARAM="o=10"
           forester --version
           bash ./build.sh
+          free -h
       # A restored pull-request artifact has HTML and no fixture PDFs.
       # Install only what lize.sh and the PDF date check need, then overlay
       # the fourteen PDFs before the Pages upload.
