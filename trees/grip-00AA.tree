@@ -21,14 +21,15 @@ the strictly positive interior block #{R + G^{\dagger} P G > 0}, giving the
 one-step Bellman recursion}
 
 ##{
-  \Phi_{\mathrm{LQR}}(P)
+  \Phi(P)
   = Q + F^{\dagger} P F
   - F^{\dagger} P G (R + G^{\dagger} P G)^{-1} G^{\dagger} P F.
 }
 
-\p{When #{G = \grip/id_X} (full actuation on #{X = U}), the shared variable is
-the next state #{y = x_{t+1}} with #{u_t = y - F x_t}, and the one-step cost
-is the single symmetric cell precision operator on #{X \oplus X}:}
+\p{When #{G = \grip/id_X} (full actuation on #{X = U}, with #{q := \dim_{\mathbb{R}} X}),
+the shared variable is the next state #{y = x_{t+1}} with #{u_t = y - F x_t},
+and the one-step cost is the single symmetric cell precision operator on
+#{X \oplus X}:}
 
 ##{
   S =
@@ -39,38 +40,61 @@ is the single symmetric cell precision operator on #{X \oplus X}:}
 }
 
 \p{Eliminating #{y} from #{(x, y) \mapsto \langle (x, y), S(x, y)\rangle + \langle y, P y\rangle}
-with pivot #{R + P > 0} gives
-#{\Phi_{\mathrm{LQR}}(P) = Q + F^{\dagger} R F - F^{\dagger} R (R + P)^{-1} R F},
-which agrees identically with the general formula via
-#{R - R(R+P)^{-1}R = P - P(R+P)^{-1}P}. At the settled Riccati boundary
-#{P_{\infty} = \Phi_{\mathrm{LQR}}(P_{\infty})}, full actuation
-#{G = \grip/id_X} realizes one Bellman step directly as a single gluing-cell
-absorption (previewing Circuits rule C9 in \ref{grip-00AC}), while general
-#{G : U \to X} substitutes #{x' = F x + G u} and closes the control wire #{u}
-by C2:}
+by rule C2 (\ref{grip-004E}) with pivot #{R + P > 0} emits the real-analytic
+normalizer #{c_{R + P} = (2\pi)^{q / 2} \det(R + P)^{-1/2}} (ring-formal
+scalar #{(\operatorname{rank} X, \det(R + P))}) and yields
+#{\Phi(P) = Q + F^{\dagger} R F - F^{\dagger} R (R + P)^{-1} R F}, agreeing
+identically with the general formula via
+#{R - R(R+P)^{-1}R = P - P(R+P)^{-1}P}:}
+
+\grip/fig{
+  \let\w/x{\grip/even{rc1x}{X}}
+  \let\w/y{\grip/closed{\grip/even{rc1y}{X}}{2.8}}
+  \let\b/s{\grip/precbox{rc1s}{rc1x}{rc1y}{1}{S}}
+  \let\b/p{\grip/precbox{rc1p}{rc1y}{rc1y}{2.0}{P}}
+  \let\fr/0{\grip/frame/rows{3}{\w/x#draw\w/y#draw\b/s#draw\b/p#draw}}
+  \let\u/x{\grip/even{rc2x}{X}}
+  \let\b/p2{\grip/precbox{rc2p}{rc2x}{rc2x}{1.5}{\Phi(P)}}
+  \let\st/c2{\grip/rewrite{\fr/0}{C2}{c_{R + P}}{rc1s,rc1p,rc1y}{\u/x#draw\b/p2#draw}}
+  \st/c2#draw
+}
+
+\p{At the settled Riccati boundary #{P_{\infty} = \Phi(P_{\infty})}, repeated
+full-actuation Bellman steps collapse one cell at a time by rule C9
+(\ref{grip-00AC}), emitting #{c_{R + P_{\infty}}} per step and
+#{c_{R + P_{\infty}}^2} across two steps (while general #{G : U \to X}
+substitutes #{x' = F x + G u} and closes the control wire #{u} by C2):}
 
 \grip/fig{
   \let\w/x{\grip/even{rq1x}{X}}
-  \let\w/y{\grip/closed{\grip/even{rq1y}{X}}{2.6}}
-  \let\b/s{\grip/precbox{rq1s}{rq1x}{rq1y}{1}{S}}
-  \let\b/p{\grip/precbox{rq1p}{rq1y}{rq1y}{2}{P_{\infty}}}
-  \let\fr/0{\grip/frame/rows{3}{\w/x#draw\w/y#draw\b/s#draw\b/p#draw}}
+  \let\w/y1{\grip/closed{\grip/even{rq1y1}{X}}{4.0}}
+  \let\w/y2{\grip/closed{\grip/wire/span{\grip/even{rq1y2}{}}{2.0}{}}{3.5}}
+  \let\b/s1{\grip/precbox{rq1s1}{rq1x}{rq1y1}{1}{S}}
+  \let\b/s2{\grip/precbox{rq1s2}{rq1y1}{rq1y2}{2}{S}}
+  \let\b/p{\grip/precbox{rq1p}{rq1y2}{rq1y2}{2.9}{P_{\infty}}}
+  \let\fr/0{\grip/frame/rows{4.4}{\w/x#draw\w/y1#draw\w/y2#draw\b/s1#draw\b/s2#draw\b/p#draw}}
   \let\u/x{\grip/even{rq2x}{X}}
-  \let\b/pr{\grip/precbox{rq2p}{rq2x}{rq2x}{1.5}{P_{\infty}}}
-  \let\st/1{\grip/rewrite{\fr/0}{C9}{(\dim X,\, \det(R + P_{\infty}))}{rq1s,rq1p,rq1y}{\u/x#draw\b/pr#draw}}
-  \st/1#draw
+  \let\u/y1{\grip/closed{\grip/even{rq2y1}{X}}{3.2}}
+  \let\b/s1b{\grip/precbox{rq2s1}{rq2x}{rq2y1}{1.3}{S}}
+  \let\b/pb{\grip/precbox{rq2p}{rq2y1}{rq2y1}{2.5}{P_{\infty}}}
+  \let\st/1{\grip/rewrite{\fr/0}{C9}{c_{R + P_{\infty}}}{rq1s2,rq1p,rq1y2}{\u/x#draw\u/y1#draw\b/s1b#draw\b/pb#draw}}
+  \let\v/x{\grip/even{rq3x}{X}}
+  \let\b/pc{\grip/precbox{rq3p}{rq3x}{rq3x}{2.0}{P_{\infty}}}
+  \let\st/2{\grip/rewrite{\st/1#target}{C9}{c_{R + P_{\infty}}}{rq2s1,rq2p,rq2y1}{\v/x#draw\b/pc#draw}}
+  \let\ch/rq{\grip/chain/prod{\st/1}{\st/2}{c_{R + P_{\infty}}^2}}
+  \ch/rq#draw
 }
 
 \p{For general #{G} and invertible #{P > 0},
 the same Woodbury rewrite yields
-#{\Phi_{\mathrm{LQR}}(P) = Q + F^{\dagger}(P^{-1} + G R^{-1} G^{\dagger})^{-1} F}.}
+#{\Phi(P) = Q + F^{\dagger}(P^{-1} + G R^{-1} G^{\dagger})^{-1} F}.}
 
-\p{A stationary infinite-horizon value form #{P_{\infty} = \Phi_{\mathrm{LQR}}(P_{\infty})}
+\p{A stationary infinite-horizon value form #{P_{\infty} = \Phi(P_{\infty})}
 satisfies the discrete-time algebraic Riccati equation. Whenever #{(F, G)} is
 stabilizable (automatic when #{G = \grip/id_X}, since
-#{\Phi_{\mathrm{LQR}}(P) \le Q + F^{\dagger} R F}), the monotone sequence
-#{\Phi_{\mathrm{LQR}}^n(0)} is bounded above and converges to the least
-positive semidefinite fixed point #{P_{\infty} = \lim_{n\to\infty}\Phi_{\mathrm{LQR}}^n(0)};
+#{\Phi(P) \le Q + F^{\dagger} R F}), the monotone sequence
+#{\Phi^n(0)} is bounded above and converges to the least
+positive semidefinite fixed point #{P_{\infty} = \lim_{n\to\infty}\Phi^n(0)};
 under stabilizability and detectability (in particular controllability and
 observability), #{P_{\infty}} is the unique stabilizing positive semidefinite
 solution (\citek{bougerol1993kalman}).}
