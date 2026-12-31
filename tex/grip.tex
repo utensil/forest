@@ -828,11 +828,11 @@
 
 % two chains from the same source to the same target, products stacked at the right
 \newcommand\gripswap[4]{%
-  \begin{tabular}{@{}l@{\qquad}c@{}}
+  \gripfit{\begin{tabular}{@{}l@{\qquad}c@{}}
     #1 & $#3$\\[1ex]
        & \rotatebox{90}{$=$}\\[1ex]
     #2 & $#4$
-  \end{tabular}}
+  \end{tabular}}}
 \newsavebox{\grip@stepbox}
 \newenvironment{gripstep}{%
   \begin{lrbox}{\grip@stepbox}$\displaystyle}{%
@@ -2125,6 +2125,23 @@
       \node[grip label, anchor=north] at ( 0.06,-1.08) {$V$};
       \node[grip label, anchor=north] at ( 0.78,-1.08) {$W$};
     \end{scope}
+  \end{tikzpicture}}}
+
+% ---- Ch.8 Strands: closed 3-edge-connected tetrahedral K4 obstruction ----
+\newcommand\gripstrandtetra{\gripfit{%
+  \begin{tikzpicture}[baseline=(v0.base)]
+    \node[grip box, minimum width=6.2mm, minimum height=4.6mm, font=\scriptsize] (v0) at ( 0.00, 0.00) {$\iota$};
+    \node[grip box, minimum width=6.2mm, minimum height=4.6mm, font=\scriptsize] (v1) at ( 0.00, 1.85) {$\iota$};
+    \node[grip box, minimum width=6.2mm, minimum height=4.6mm, font=\scriptsize] (v2) at (-1.65,-0.95) {$\iota$};
+    \node[grip box, minimum width=6.2mm, minimum height=4.6mm, font=\scriptsize] (v3) at ( 1.65,-0.95) {$\iota$};
+    % three inner spokes
+    \draw[grip even] (v0.north) -- node[grip label, right=3pt] {$\rho$} (v1.south);
+    \draw[grip even] (v0.south west) -- node[grip label, pos=0.48, above left=1.5pt] {$\rho$} (v2.north east);
+    \draw[grip even] (v0.south east) -- node[grip label, pos=0.48, above right=1.5pt] {$\rho$} (v3.north west);
+    % three outer bowed edges
+    \draw[grip even] (v1.west) to[bend right=24] node[grip label, above left=2pt] {$\rho$} (v2.north);
+    \draw[grip even] (v1.east) to[bend left=24] node[grip label, above right=2pt] {$\rho$} (v3.north);
+    \draw[grip even] (v2.south east) to[bend right=18] node[grip label, below=3pt] {$\rho$} (v3.south west);
   \end{tikzpicture}}}
 
 % ---- Ch.5 Pairings: W2 conditional line split ----
