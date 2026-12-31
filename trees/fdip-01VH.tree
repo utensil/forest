@@ -1,0 +1,59 @@
+\import{fdip-macros}
+\meta{agent-authored}{true}
+\tag{fdip}
+\taxon{Theorem}
+\title{Ordered-field Schur conductance positivity and resistance invariance}
+\date{2026-12-30}
+
+\p{Under \ref{fdip-01VE}, let #{R_w} be the
+\vocabk{effective resistance}{fdip-01VF}, let #{S \subseteq V} be
+nonempty with complement #{C := V \setminus S}, and partition #{L_w}
+into blocks #{L_{S S}, L_{S C}, L_{C S}, L_{C C}}. Then over the
+ordered field #{F}:}
+
+\ol{
+\li{\strong{Ordered-field M-matrix positivity.} Whenever #{C \ne \varnothing},
+the eliminated block #{L_{C C}} is invertible over #{F} with entrywise
+nonnegative inverse #{(L_{C C})^{-1} \ge 0}. Consequently, the Schur
+complement
+##{L_S := L_{S S} - L_{S C} L_{C C}^{-1} L_{C S}}
+is the counting Laplacian of a connected weighted simple graph
+#{(S, w_S)} with nonnegative off-diagonal conductances
+#{w_S(u, v) := -(L_S)_{u v} \ge 0} (#{u \ne v}), lifting the
+abstract Schur quadratic form of \ref{fdip-01Q6} to a genuine weighted
+network.}
+\li{\strong{Exact coarse-graining invariance.} For all #{x, y \in S},
+##{R_{w_S}(x, y) = R_w(x, y)}
+holds identically (\citet{Section 2.1, Theorem 2.1.6 and Theorem 2.3.4}{kigami2001fractals},
+\citek{kigami2010resistance}).}
+}
+
+\proof{
+\p{If #{C = \varnothing}, then #{L_S = L_w} and the claim is trivial.
+Assume #{C \ne \varnothing}. Extending any nonzero #{g \in F^C} by zero
+on #{S} yields #{\tilde{g} \notin F \cdot \mathbf{1}} (since
+#{S \ne \varnothing}), so
+#{\langle g, L_{C C} g \rangle_0 = Q_w(\tilde{g}) > 0}; thus #{L_{C C}}
+is symmetric positive definite and invertible over #{F}.}
+
+\p{Fix #{z \in C} and set #{g := L_{C C}^{-1}\delta_z}. Suppose for
+contradiction that #{m := \min_{c \in C} g(c) < 0}, and let
+#{M := \{c \in C : g(c) = m\}}. Because #{(V, E)} is connected and
+#{S \ne \varnothing}, some #{c_0 \in M} is adjacent to a vertex
+#{y \in V \setminus M}. Either #{y \in S} (giving #{\tilde{g}(y) = 0 > m})
+or #{y \in C \setminus M} (giving #{g(y) > m}); hence
+##{(L_{C C} g)(c_0) = \sum_{e = (c_0, u)} w_1(e)\bigl(m - \tilde{g}(u)\bigr) < 0,}
+contradicting #{\delta_z(c_0) \ge 0}. Therefore #{(L_{C C})^{-1} \ge 0}
+entrywise.}
+
+\p{With the parallel-edge sum #{\bar{w}_1(u, v)} from \ref{fdip-01VE},
+for distinct #{u, v \in S} the off-diagonal conductance satisfies
+##{w_S(u, v) = \bar{w}_1(u, v)
++ \sum_{a, b \in C} \bar{w}_1(u, a)(L_{C C}^{-1})_{a b}\,\bar{w}_1(b, v) \ge 0.}
+Since #{L_w \mathbf{1}_V = 0}, we have #{L_S \mathbf{1}_S = 0}, and
+#{\ker L_S = F \cdot \mathbf{1}_S} by \ref{fdip-01Q6}, so #{(S, w_S)}
+is connected. For distinct #{x, y \in S}, \ref{fdip-01Q6} identifies
+#{\langle f_S, L_S f_S \rangle_0} with
+#{\min\{Q_w(f) : f|_S = f_S\}}; minimizing over #{f_S(x) = 1, f_S(y) = 0}
+gives #{R_{w_S}(x, y) = R_w(x, y)}.}
+}
