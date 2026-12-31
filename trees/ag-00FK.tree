@@ -6,35 +6,22 @@
 \title{Families over #{X} as dependent types: #{\Sigma_f \dashv f^* \dashv \Pi_f}}
 \date{2026-12-30}
 
-\p{Let #{f : X \to Y} be a morphism in a category #{\mathcal{E}} with finite limits. Then:}
-
-\ol{
-  \li{\strong{Left adjoint #{\Sigma_f \dashv f^*}.} For every #{(p : E \to X) \in \mathcal{E}/X} and #{(q : F \to Y) \in \mathcal{E}/Y}, there is a natural bijection
-  ##{\operatorname{Hom}_{\mathcal{E}/Y}\bigl(\Sigma_f E,\, F\bigr) \;\cong\; \operatorname{Hom}_{\mathcal{E}/X}\bigl(E,\, f^* F\bigr).}}
-  \li{\strong{Right adjoint #{f^* \dashv \Pi_f} in #{\mathbf{Set}} and in any Grothendieck topos.} When #{\mathcal{E} = \mathbf{Set}}, #{(\Pi_f E)_y = \prod_{x \in f^{-1}(y)} E_x} is the set of dependent sections over the fibre #{f^{-1}(y)}. More generally, in any \vocabk{Grothendieck topos}{ag-00EV} #{\mathcal{E} = \operatorname{Sh}(\mathcal{C}, J)} with sheafification functor #{a : \operatorname{Fun}(\mathcal{C}^{\mathrm{op}}, \mathbf{Set}) \to \mathcal{E}} (left adjoint to inclusion and preserving finite limits, \citet{Chapter III, Section 5}{maclane1992sheaves}; \citet{Section 7.10}{stacks2017stacks}, [Tag 00W1](https://stacks.math.columbia.edu/tag/00W1)), #{f^*} admits a right adjoint #{\Pi_f} given on each #{U \in \mathcal{C}} by
-  ##{\Pi_f(p)(U) \;=\; \bigl\{(y, s) \;\big|\; y \in Y(U),\; s \in \operatorname{Hom}_{\mathcal{E}/X}\bigl(a(h_U) \times_Y X,\, E\bigr)\bigr\}}
-  (where #{a(h_U) = h_U} when #{J} is subcanonical), with structure map #{\Pi_f(p) \to Y} sending #{(y, s) \mapsto y} and pullback functoriality in #{U}. Thus every Grothendieck topos is \vocabk{locally cartesian closed}{ag-00FI} (\citet{Chapter IV, Section 7}{maclane1992sheaves}).}
+\p{Every \vocabk{Grothendieck topos}{ag-00EV} #{\mathcal{E} = \operatorname{Sh}(\mathcal{C}, J)} is \vocabk{locally cartesian closed}{ag-00FI}: for every morphism #{f : X \to Y} in #{\mathcal{E}}, the pullback functor #{f^* : \mathcal{E}/Y \to \mathcal{E}/X} admits both a left adjoint #{\Sigma_f} and a right adjoint #{\Pi_f},
+##{\Sigma_f \;\dashv\; f^* \;\dashv\; \Pi_f}
+(\citet{Lemma 7.30.1}{stacks2017stacks}, [Tag 04GZ](https://stacks.math.columbia.edu/tag/04GZ); \citet{Lemma 7.30.6}{stacks2017stacks}, [Tag 04IR](https://stacks.math.columbia.edu/tag/04IR); \citet{Chapter IV, Section 7}{maclane1992sheaves}). In #{\mathcal{E} = \mathbf{Set}}, for a family #{p : E \to X} with fibres #{E_x = p^{-1}(x)}, these adjoints recover the disjoint union and dependent product over fibres of #{f}:
+##{(\Sigma_f E)_y \;=\; \bigsqcup_{x \in f^{-1}(y)} E_x, \qquad (\Pi_f E)_y \;=\; \prod_{x \in f^{-1}(y)} E_x.}
 }
 
 \proof{
-\p{\strong{Part (1).} By the universal property of the pullback #{f^* F = X \times_Y F}, a morphism #{E \to X \times_Y F} over #{X} is determined uniquely by a pair #{(p : E \to X,\, \psi : E \to F)} with #{q \circ \psi = f \circ p}—precisely a morphism #{\psi : \Sigma_f E \to F} in #{\mathcal{E}/Y}, natural in #{E} and #{F}.}
+\p{\strong{Left adjoint #{\Sigma_f \dashv f^*} (in any category with pullbacks).} Let #{p : E \to X} lie in #{\mathcal{E}/X} and #{q : F \to Y} lie in #{\mathcal{E}/Y}. By the universal property of the pullback #{f^* F = X \times_Y F}, a map #{E \to X \times_Y F} over #{X} is a pair #{(p, \psi)} with #{q \circ \psi = f \circ p}—precisely a map #{\psi : \Sigma_f E \to F} in #{\mathcal{E}/Y}, natural in #{E} and #{F}. In #{\mathbf{Set}}, the fibre of #{f \circ p} over #{y \in Y} is #{\bigsqcup_{x \in f^{-1}(y)} E_x}.}
 
-\p{\strong{Part (2), case #{\mathbf{Set}}.} A map #{F \to \Pi_f E} over #{Y} sends each #{z \in F_y} to a dependent tuple #{(s_x(z))_x} in #{\prod_{x \in f^{-1}(y)} E_x}, which corresponds bijectively to sending each pair #{(x, z) \in X \times_Y F} to #{s_x(z) \in E_x}—precisely a map #{f^* F \to E} over #{X}.}
+\p{\strong{Right adjoint #{f^* \dashv \Pi_f} in #{\mathbf{Set}}.} Set
+##{\Pi_f E \;:=\; \bigsqcup_{y \in Y} \prod_{x \in f^{-1}(y)} E_x}
+with the evident projection to #{Y}. A map #{\varphi : F \to \Pi_f E} over #{Y} assigns each #{z \in F_y} a tuple #{(s_x(z))_x} with #{s_x(z) \in E_x}. Equivalently, it assigns each #{(x, z) \in X \times_Y F} the element #{s_x(z) \in E_x}—precisely a map #{f^* F \to E} over #{X}, natural in #{F} and #{E}.}
 
-\p{\strong{Part (2), general #{\mathcal{E} = \operatorname{Sh}(\mathcal{C}, J)}: pullbacks preserve colimits.} Every colimit in #{\mathcal{E}} is formed by sheafifying the pointwise presheaf colimit: #{\operatorname{colim}_i^{\mathcal{E}} F_i = a(\operatorname{colim}_i^{\mathbf{PSh}} F_i)}. Because #{a} preserves finite limits and pullbacks preserve colimits pointwise in #{\mathbf{PSh}(\mathcal{C})} (as in #{\mathbf{Set}}),
-##{\bigl(\operatorname{colim}_i^{\mathcal{E}} F_i\bigr) \times_Y X \;\cong\; a\Bigl(\bigl(\operatorname{colim}_i^{\mathbf{PSh}} F_i\bigr) \times_Y X\Bigr) \;\cong\; \operatorname{colim}_i^{\mathcal{E}}(F_i \times_Y X).}}
+\p{\strong{Right adjoint #{f^* \dashv \Pi_f} in any Grothendieck topos #{\mathcal{E} = \operatorname{Sh}(\mathcal{C}, J)}.} For any sheaf #{\mathcal{F} \in \mathcal{E}}, the slice #{\mathcal{E} / \mathcal{F}} is again a Grothendieck topos (\citet{Lemma 7.30.1}{stacks2017stacks}, [Tag 04GZ](https://stacks.math.columbia.edu/tag/04GZ)) and is therefore cartesian closed (\citet{Lemma 7.26.2}{stacks2017stacks}, [Tag 0BWQ](https://stacks.math.columbia.edu/tag/0BWQ)).}
 
-\p{\strong{Sheaf property of #{\Pi_f(p)}.} For any covering family #{\{U_i \to U\} \in \operatorname{Cov}(U)}, the sheaf equalizer condition (\ref{ag-00EV}) for every #{G \in \mathcal{E}} translates via sheafified Yoneda #{\operatorname{Hom}_{\mathcal{E}}(a(h_V), G) \cong G(V)} into the statement that
-##{\coprod_{i, j} a(h_{U_i \times_U U_j}) \rightrightarrows \coprod_i a(h_{U_i}) \longrightarrow a(h_U)}
-is a coequalizer in #{\mathcal{E}}. Given compatible pairs #{(y_i, s_i) \in \Pi_f(p)(U_i)}, the sheaf property of #{Y} glues #{y_i} uniquely to #{y : a(h_U) \to Y}, placing this coequalizer in #{\mathcal{E}/Y} (as the forgetful functor #{\mathcal{E}/Y \to \mathcal{E}} creates colimits). Pulling back along #{f : X \to Y} preserves the coequalizer in #{\mathcal{E}/X}, so applying #{\operatorname{Hom}_{\mathcal{E}/X}(-, E)} yields an equalizer of sets and glues #{s_i} uniquely to #{s : a(h_U) \times_Y X \to E} over #{X}.}
-
-\p{\strong{Adjunction #{f^* \dashv \Pi_f}.} By sheafified Yoneda, for every generator #{a(h_U) \to Y} in #{\mathcal{E}/Y},
-##{\begin{aligned}
-  \operatorname{Hom}_{\mathcal{E}/Y}\bigl(a(h_U),\, \Pi_f(p)\bigr) &\;\cong\; \operatorname{Hom}_{\mathcal{E}/X}\bigl(a(h_U) \times_Y X,\, E\bigr) \\
-  &\;=\; \operatorname{Hom}_{\mathcal{E}/X}\bigl(f^*(a(h_U)),\, E\bigr).
-\end{aligned}}
-Every #{q : F \to Y} in #{\mathcal{E}/Y} is a colimit of sheafified representables #{a(h_U) \to F \xrightarrow{q} Y}; since #{f^*} preserves colimits, the bijection above extends uniquely to
-##{\operatorname{Hom}_{\mathcal{E}/Y}\bigl(F,\, \Pi_f(p)\bigr) \;\cong\; \operatorname{Hom}_{\mathcal{E}/X}\bigl(f^* F,\, E\bigr).}}
+\p{Moreover, any morphism #{f : X \to Y} induces a localization morphism of topoi #{j : \mathcal{E}/X \to \mathcal{E}/Y} with inverse image #{j^{-1} = f^*} and left adjoint #{j_! = \Sigma_f} (\citet{Lemma 7.30.6}{stacks2017stacks}, [Tag 04IR](https://stacks.math.columbia.edu/tag/04IR)). By definition of a morphism of topoi (\citet{Definition 7.15.1}{stacks2017stacks}, [Tag 00XA](https://stacks.math.columbia.edu/tag/00XA)), #{j^{-1}} has a right adjoint pushforward #{j_*}, supplying #{\Pi_f := j_*}. (For the elementary-topos proof without sites, see \citet{Chapter IV, Section 7}{maclane1992sheaves}.)}
 }
 
 \tikzfig{\startverb
