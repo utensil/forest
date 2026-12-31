@@ -1,0 +1,131 @@
+\import{fnip-macros}
+\meta{agent-authored}{true}
+\tag{fnip}
+\taxon{Proposition}
+\title{Conductance-weighted phase interaction and synaptic time-scale locking}
+\date{2026-12-31}
+
+\p{Consider two identical #{T}-periodic neural oscillators
+(#{\omega = 2\pi / T}) weakly coupled through voltage by either a
+\vocabk{conductance-based synapse}{fnip-0240} or an electrical
+\vocabk{gap junction}{fnip-0240}. Writing #{V(\theta)} for the voltage
+coordinate of the unperturbed limit cycle #{\gamma(\theta)} and
+#{Z_{V}(\theta)} for the voltage component of its
+\vocabk{infinitesimal phase response curve}{fnip-0218} in radian phase
+#{\theta,\phi\in S^{1} = \mathbb{R} / 2\pi\mathbb{Z}} (related to
+time-phase notation by #{\theta = \omega t} and
+#{Z_{V}(\theta) = \omega Z_{t}(\theta / \omega)}):}
+
+\ol{
+\li{\strong{Conductance and gap-junction interaction functions.}
+Specializing \ref{fnip-0219} to chemical conductance coupling and
+diffusive electrical coupling yields
+##{H_{s}(\phi) = \frac{1}{2\pi}\int_{0}^{2\pi} Q(\theta)\,s(\theta + \phi)\,d\theta,
+   \qquad
+   Q(\theta) := \frac{\bar g_{s}}{C_{\mathrm{M}}} Z_{V}(\theta)\bigl(E_{s} - V(\theta)\bigr),}
+and, for NMDA receptors, replacing #{Q} by the magnesium-gated response
+##{Q_{N}(\theta) := \frac{\bar g_{s}}{C_{\mathrm{M}}} Z_{V}(\theta)\,B\bigl(V(\theta)\bigr)\bigl(E_{s} - V(\theta)\bigr),}
+while electrical gap-junction coupling yields
+##{H_{e}(\phi) = \frac{g_{e}}{2\pi C_{\mathrm{M}}}\int_{0}^{2\pi}
+   Z_{V}(\theta)\bigl(V(\theta + \phi) - V(\theta)\bigr)\,d\theta}
+(\citet{§8.3.2, Eqs. (8.41)–(8.42), pp. 205–206}{ermentrout2010mathematical}).}
+\li{\strong{Bi-exponential synaptic time-scale locking law.} Under the
+constant-driving-force approximation #{Q(\theta) \approx I_{0} Z_{V}(\theta)}
+(#{I_{0} > 0} excitatory, #{I_{0} < 0} inhibitory, valid when #{E_{s}} is
+far from #{V(\theta)} or near a small-amplitude bifurcation), let
+#{s(\theta)} be the #{2\pi}-periodization of the unit-integral
+radian-phase bi-exponential kernel
+#{\tilde K_{\tilde\alpha,\tilde\beta}(\theta) = \omega^{-1} K_{\alpha,\beta}(\theta / \omega)}
+with dimensionless rates #{\tilde\alpha = \alpha / \omega > \tilde\beta = \beta / \omega > 0}.
+Then the odd interaction part #{H_{o}(\phi) = (H_{s}(\phi) - H_{s}(-\phi)) / 2}
+satisfies:
+\ul{
+\li{for Class I (#{Z_{V}(\theta) = 1 - \cos\theta}),
+##{H_{o}(\phi) = -\frac{I_{0}}{2\pi}\,
+   \frac{\tilde\alpha\tilde\beta(\tilde\alpha + \tilde\beta)}
+        {(\tilde\alpha^{2} + 1)(\tilde\beta^{2} + 1)}\,\sin\phi,}
+so excitation always stabilizes antiphase and inhibition always
+stabilizes synchrony;}
+\li{for Class II (#{Z_{V}(\theta) = -\sin\theta + q\cos\theta}),
+##{H_{o}(\phi) = \frac{I_{0}}{2\pi}\,
+   \frac{\tilde\alpha\tilde\beta\bigl(q(\tilde\alpha + \tilde\beta) + \tilde\alpha\tilde\beta - 1\bigr)}
+        {(\tilde\alpha^{2} + 1)(\tilde\beta^{2} + 1)}\,\sin\phi,}
+which flips synchrony stability strictly across the surface
+#{q(\tilde\alpha + \tilde\beta) + \tilde\alpha\tilde\beta = 1}
+(\citet{§8.3.3, pp. 207–208}{ermentrout2010mathematical}). In particular,
+at zero shear (#{q = 0}), excitatory synapses synchronize when
+#{\sqrt{\alpha\beta} > \omega} (#{\tilde\alpha\tilde\beta > 1}) and switch
+to antiphase when #{\sqrt{\alpha\beta} < \omega}
+(#{\tilde\alpha\tilde\beta < 1}); taking #{\tilde\alpha\to\infty} with
+#{\tilde\beta = 1 / \tau} recovers the instantaneous-rise formulas of
+\ref{fnip-0220} verbatim (where #{q = 0} never flips sign).}
+}}
+\li{\strong{Gap-junction locking.} Differentiating #{H_{e}} at synchrony
+gives
+##{H_{e}'(0) = \frac{g_{e}}{2\pi C_{\mathrm{M}}}\int_{0}^{2\pi} Z_{V}(\theta)V'(\theta)\,d\theta.}
+Near a canonical supercritical Hopf cycle with
+#{V(\theta) = V_{*} + \rho\cos\theta} and
+#{Z_{V}(\theta) = c(-\sin\theta + q\cos\theta)} (#{\rho, c > 0}), the
+odd part is
+##{H_{e,o}(\phi) = \frac{g_{e}\rho c}{2 C_{\mathrm{M}}}\sin\phi,}
+stabilizing synchrony independently of the shear #{q}.}
+}
+
+\p{Two biophysical caveats bound these idealizations. First,
+\vocabk{shunting inhibition}{fnip-0240} (#{E_{s}\approx V_{*}}) breaks the
+constant-driving-force approximation: near a Hopf cycle,
+#{Q(\theta)\propto -Z_{V}(\theta)\rho\cos\theta} loses its first harmonic
+(leaving only a constant and second harmonics #{\sin 2\theta} and
+#{\cos 2\theta}), shifting the odd part #{H_{o}(\phi)} to #{\sin 2\phi}
+and enabling synchrony–antiphase bistability
+(\citet{Eq. (8.45), p. 208}{ermentrout2010mathematical}), while in a
+Class I cell whose reversal potential lies between the
+afterhyperpolarization trough #{V_{\min}} and firing threshold #{V_{t}}
+(#{V_{\min} < E_{s} < V_{t}}), #{E_{s} - V(\theta)} changes sign along
+the cycle and renders #{Q(\theta)} biphasic. Second, diffusive gap
+junctions need not
+always synchronize: non-orthogonal coordinate shear with #{q\neq 0} or
+Class I conductance neurons with narrow spikes and deep
+afterhyperpolarizations can make #{\int Z_{V}V'\,d\theta < 0} and stabilize
+antiphase, while linear diffusive coupling in the canonical quadratic
+integrate-and-fire model requires a finite action-potential amplitude.}
+
+\proof{
+\p{Item 1 substitutes the chemical perturbation
+##{G_{s} = \frac{\bar g_{s}}{C_{\mathrm{M}}} s(\theta + \phi)\bigl(E_{s} - V(\theta)\bigr) e_{V}}
+and gap-junction perturbation
+##{G_{e} = \frac{g_{e}}{C_{\mathrm{M}}}\bigl(V(\theta + \phi) - V(\theta)\bigr) e_{V}}
+directly into the averaged interaction integral of \ref{fnip-0219}.}
+
+\p{For item 2, unfolding the #{2\pi}-periodized kernel
+##{s(\theta) = \sum_{j=-\infty}^{\infty}\tilde K_{\tilde\alpha,\tilde\beta}(\theta + 2\pi j)}
+over the circle converts the integral to
+##{H_{s}(\phi) = \frac{I_{0}}{2\pi}\int_{0}^{\infty}
+   Z_{V}(u - \phi)\,\tilde K_{\tilde\alpha,\tilde\beta}(u)\,du.}
+Because the Laplace transform of #{\tilde K_{\tilde\alpha,\tilde\beta}}
+at #{i} is
+##{\int_{0}^{\infty} e^{-iu}\tilde K_{\tilde\alpha,\tilde\beta}(u)\,du
+   = \frac{\tilde\alpha\tilde\beta}{(\tilde\alpha + i)(\tilde\beta + i)}
+   = \frac{\tilde\alpha\tilde\beta\bigl((\tilde\alpha\tilde\beta - 1) - i(\tilde\alpha + \tilde\beta)\bigr)}
+          {(\tilde\alpha^{2} + 1)(\tilde\beta^{2} + 1)},}
+taking real and imaginary parts gives
+##{\int_{0}^{\infty}\cos u\,\tilde K\,du
+   = \frac{\tilde\alpha\tilde\beta(\tilde\alpha\tilde\beta - 1)}{(\tilde\alpha^{2}+1)(\tilde\beta^{2}+1)},
+   \qquad
+   \int_{0}^{\infty}\sin u\,\tilde K\,du
+   = \frac{\tilde\alpha\tilde\beta(\tilde\alpha + \tilde\beta)}{(\tilde\alpha^{2}+1)(\tilde\beta^{2}+1)}.}
+Expanding #{Z_{V}(u - \phi)} for #{1 - \cos(u - \phi)} and
+#{-\sin(u - \phi) + q\cos(u - \phi)} and retaining the odd #{\sin\phi}
+terms yields both Class I and Class II formulas immediately. By
+\ref{fnip-0219}, synchrony (#{\phi = 0}) is asymptotically stable when
+#{H_{o}'(0) > 0} and antiphase (#{\phi = \pi}) when #{H_{o}'(0) < 0}.}
+
+\p{For item 3, differentiating #{H_{e}(\phi)} under the integral at
+#{\phi = 0} gives #{H_{e}'(0)}. Substituting
+#{V(\theta + \phi) - V(\theta) = \rho(\cos(\theta+\phi) - \cos\theta)}
+and #{Z_{V}(\theta) = c(-\sin\theta + q\cos\theta)} yields
+##{H_{e}(\phi) = \frac{g_{e}\rho c}{2C_{\mathrm{M}}}
+   \bigl(\sin\phi + q(\cos\phi - 1)\bigr),}
+whose odd part is #{(g_{e}\rho c / (2C_{\mathrm{M}}))\sin\phi} for every
+#{q\in\mathbb{R}}.}
+}
