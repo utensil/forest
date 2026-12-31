@@ -1,0 +1,63 @@
+\import{ag-macros}
+\meta{agent-authored}{true}
+\tag{ag}
+\tag{math}
+\taxon{Example}
+\title{Zariski failure versus étale surjectivity: the Kummer squaring map on #{\mathbb{G}_m}}
+\date{2026-12-31}
+
+\p{Because every representable functor is already a Zariski and étale sheaf (\ref{ag-00EW}), what genuinely changes when one passes from the Zariski topos to the étale topos? On a [site](ag-00ET) #{(\mathcal{C}, J)}, a morphism #{\phi : \mathcal{F} \to \mathcal{G}} in #{\operatorname{Sh}(\mathcal{C}, J)} is an \em{epimorphism} if and only if it is \em{locally surjective}: for every #{V \in \mathcal{C}} and #{u \in \mathcal{G}(V)}, there exists a covering family #{\{V_i \to V\} \in \operatorname{Cov}(V)} on which each #{u|_{V_i}} lies in the image of #{\phi_{V_i}} (\citet{Definition 7.11.1}{stacks2017stacks}, [Tag 00WM](https://stacks.math.columbia.edu/tag/00WM); \citet{Lemma 7.11.2}{stacks2017stacks}, [Tag 00WN](https://stacks.math.columbia.edu/tag/00WN); \citet{Chapter III, Section 7, Corollary 5}{maclane1992sheaves}).}
+
+\p{Fix a [field](ag-002T) #{k} with #{\operatorname{char}(k) \neq 2}, set #{X := \mathbb{G}_{m, k} = \Spec k[t, t^{-1}]}, and consider the sheaf
+##{\mathbb{G}_m(V) \;:=\; \OO_V(V)^\times \;=\; \operatorname{Hom}_{\mathbf{Sch}_k}(V, \mathbb{G}_{m, k})}
+on the small Zariski site #{X_{\mathrm{Zar}}} and small étale site #{X_{\text{ét}}} (\ref{ag-00EU}, \ref{ag-00EW}), with squaring map #{s : \mathbb{G}_m \to \mathbb{G}_m}, #{u \mapsto u^2} (\ref{ag-00A6}). For every #{V},
+##{\ker(s_V) \;=\; \{a \in \OO_V(V) \mid a^2 = 1\} \;=\; \mu_2(V)}
+(automatically in #{\OO_V(V)^\times} since #{a^{-1} = a}). Because limits of sheaves are computed sectionwise, #{1 \to \mu_2 \to \mathbb{G}_m \xrightarrow{s} \mathbb{G}_m} is left-exact on both sites in every characteristic; right exactness separates them:}
+
+\ul{
+  \li{\strong{Failure on #{X_{\mathrm{Zar}}}.} Since #{X} is integral with function field #{k(t)}, every nonempty Zariski open #{U \subset X} and every stalk #{\OO_{X, x}} embeds into #{k(t)}. The #{t}-adic valuation #{v_0} gives #{v_0(t) = 1}, whereas #{v_0(g^2) = 2 v_0(g)} is even. Hence #{t \in \mathbb{G}_m(X)} has no square root on any nonempty open #{U \subset X} (nor in any stalk, even at #{x = (t - 1)} where a formal square root exists). Every Zariski cover of #{X} contains a nonempty open, so #{s} is \em{not} epic in #{\operatorname{Sh}(X_{\mathrm{Zar}})}. Equivalently, the subfunctor of Zariski-locally square units is a Zariski sheaf strictly smaller than #{\mathbb{G}_m} (equal to the sectionwise image of #{s} on irreducible opens) that fails the étale sheaf axiom on #{t \mapsto y^2}.}
+  \li{\strong{Surjectivity on #{X_{\text{ét}}} (#{\operatorname{char}(k) \neq 2}).} Given any étale #{V \to X} and #{u \in \OO_V(V)^\times}, cover #{V} by affine opens #{V_i = \Spec A_i} with #{u_i := u|_{V_i}}. Form #{B_i := A_i[w] / (w^2 - u_i)} and #{V'_i := \Spec B_i \to V} (pulling back #{s} of \ref{ag-00A6} along #{u} via \ref{ag-006D}). Since #{w^2 = u_i} is a unit and #{\operatorname{char}(k) \neq 2}, #{2 w} is invertible in #{B_i} with inverse #{\frac{1}{2} u_i^{-1} w}, so #{V'_i \to V_i} is [standard étale](ag-0065) (\ref{ag-0066}). Moreover, #{B_i \cong A_i \oplus A_i w} is free of rank #{2} over #{A_i}, so every fibre over #{V_i} is nonzero and #{V'_i \to V_i} is surjective. Thus #{\{V'_i \to V\}} covers #{V} in #{X_{\text{ét}}} with #{u|_{V'_i} = w^2}, yielding the short exact \em{Kummer sequence}
+  ##{1 \longrightarrow \mu_2 \longrightarrow \mathbb{G}_m \xrightarrow{\;(\cdot)^2\;} \mathbb{G}_m \longrightarrow 1}
+  in #{\operatorname{Sh}(X_{\text{ét}})}. The same affine proof separates the big affine Zariski and étale toposes. On global sections, #{t} gives a nontrivial class in #{\mathbb{G}_m(X) / \mathbb{G}_m(X)^2}, classifying the étale #{\mu_2}-torsor #{\Spec k[y, y^{-1}] \to X} (see \ref{ag-00F0} and Chapter 16, \ref{ag-00FD}).}
+  \li{\strong{Characteristic #{2} boundary.} When #{\operatorname{char}(k) = 2}, #{2 y = 0} and no étale cover of #{X} can extract #{\sqrt{t}}. Indeed, any [étale morphism](ag-0065) #{V \to X} hitting the generic point has generic fibre a disjoint union of finite \em{separable} extensions of #{k(t)} (\ref{ag-0066}), whereas #{k(t)(\sqrt{t}) / k(t)} is purely inseparable. Thus #{s} is not an étale epimorphism in characteristic #{2}, and the Kummer sequence moves to the fppf topology (see Chapter 16, \ref{ag-00FD}).}
+}
+
+\tikzfig{\startverb
+\definecolor{specBlue}{HTML}{3288BD}
+\definecolor{specTeal}{HTML}{66C2A5}
+\definecolor{specOrange}{HTML}{F46D43}
+\definecolor{specRed}{HTML}{D53E4F}
+\begin{tikzpicture}[>=stealth, font=\small]
+  % Left panel: Zariski failure on G_m
+  \begin{scope}[shift={(0,0)}]
+    \node[font=\footnotesize\bfseries, specRed!90!black] at (0,2.15) {Zariski site $X_{\mathrm{Zar}}$: $s$ not epic};
+    \draw[very thick, specBlue] (-1.95,0) -- (1.95,0);
+    \fill[white] (0,0) circle (3.2pt);
+    \draw[thick, specRed] (0,0) circle (3.2pt);
+    \node[below=5pt, font=\scriptsize, specRed] at (0,0) {$t = 0$ omitted};
+    \draw[thick, specOrange, rounded corners=4pt] (-1.65,-0.55) rectangle (1.65,0.55);
+    \node[above=4pt, font=\scriptsize, specOrange!90!black] at (0,0.58) {any nonempty Zariski open $U \subset \mathbb{G}_m$};
+    \node[font=\scriptsize, align=center] at (0,-1.05) {$t \notin (\mathcal{O}_X(U)^\times)^2$ since $v_0(t) = 1 \notin 2\mathbb{Z}$};
+  \end{scope}
+
+  % Right panel: Etale double cover splits sqrt(t)
+  \begin{scope}[shift={(5.55,0)}]
+    \node[font=\footnotesize\bfseries, specTeal!85!black] at (0,2.15) {\'Etale site $X_{\mathrm{\acute{e}t}}$ ($\operatorname{char} k \neq 2$): $s$ epic};
+    % Top cover: Spec k[y, y^{-1}]
+    \draw[very thick, specTeal] (-1.75,1.00) .. controls (-0.7,1.18) and (0.7,0.82) .. (1.75,1.00);
+    \fill[specTeal!80!black] (-0.95,1.07) circle (2.2pt) node[above=3pt, font=\scriptsize] {$+y$};
+    \fill[specTeal!80!black] (0.95,0.93) circle (2.2pt) node[above=3pt, font=\scriptsize] {$-y$};
+    \node[font=\scriptsize, specTeal!85!black] at (0,1.62) {$\operatorname{Spec} k[y, y^{-1}]$};
+    % Downward arrows
+    \draw[->, thick, black!75] (-0.95,0.92) -- (-0.28,0.10);
+    \draw[->, thick, black!75] (0.95,0.78) -- (0.28,0.10);
+    \node[right=4pt, font=\scriptsize, black!80] at (0.72,0.44) {$y \mapsto y^2 = t$};
+    % Base: Spec k[t, t^{-1}]
+    \draw[very thick, specBlue] (-1.75,-0.05) -- (1.75,-0.05);
+    \fill[specOrange] (0,-0.05) circle (2.4pt) node[below=4pt, font=\scriptsize, specOrange!90!black] {$t \in \operatorname{Spec} k[t, t^{-1}]$};
+    \node[font=\scriptsize, align=center] at (0,-1.05) {finite \'etale cover ($2y \in \mathcal{O}^\times$): $t = s(y)$ locally};
+  \end{scope}
+
+  \node[font=\scriptsize\itshape, black!75, align=center, text width=10.6cm] at (2.78,-1.85) {Squaring on $\mathbb{G}_m$ fails to be Zariski-locally surjective ($v_0(t)=1$), yet becomes surjective on $X_{\mathrm{\acute{e}t}}$ via $y^2 = t$ when $\operatorname{char} k \neq 2$.};
+\end{tikzpicture}
+\stopverb}

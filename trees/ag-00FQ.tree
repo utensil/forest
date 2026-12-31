@@ -1,0 +1,76 @@
+\import{ag-macros}
+\meta{agent-authored}{true}
+\tag{ag}
+\tag{math}
+\taxon{Example}
+\title{The quotient stack #{\lbrack \AA^1_k / (\ZZ / 2\ZZ) \rbrack} and its smooth coarse quotient}
+\date{2026-12-31}
+
+\p{Whereas the naive orbit space of #{\mathbb{G}_m} acting on #{\AA^1} collapses to two points, a finite group action can have a completely smooth categorical quotient scheme that still forgets stabilizer data at fixed points. Let #{k} be a [field](ag-002T) with #{\operatorname{char}(k) \neq 2}, and let the constant group scheme #{\underline{\ZZ / 2\ZZ}_k} (\ref{ag-00FD}) act on #{\AA^1_k = \Spec k[x]} by the sign involution #{x \mapsto -x}.}
+
+\ul{
+  \li{\strong{Invariant ring and smooth coarse quotient.} A polynomial #{f(x) \in k[x]} satisfies #{f(-x) = f(x)} if and only if all odd-degree coefficients vanish (since #{\operatorname{char}(k) \neq 2}), so the invariant subring is #{k[x]^{\ZZ / 2\ZZ} = k[x^2] \cong k[u]} with #{u = x^2}. The quotient morphism #{\pi : \AA^1_x \to \AA^1_u = \Spec k[u]}, #{x \mapsto x^2}, is therefore a smooth affine line that identifies #{x} with #{-x} and leaves no visible singularity at #{u = 0}.}
+  \li{\strong{Free locus #{u \neq 0}: equivalence with a scheme.} On rings, the action map #{\AA^1_x \times_k \underline{\ZZ / 2\ZZ}_k \to \AA^1_x \times_{\AA^1_u} \AA^1_x} is
+  ##{\begin{aligned}
+    \varphi : k[x, y] / (y^2 - x^2) &\longrightarrow k[x] \times k[x], \\
+    h(x, y) &\longmapsto \bigl(h(x, x),\, h(x, -x)\bigr).
+  \end{aligned}}
+  Over #{u = x^2 \neq 0}, #{2 x} is invertible (#{\operatorname{char}(k) \neq 2}), so #{\varphi} is an isomorphism with inverse #{(a, b) \mapsto \frac{a + b}{2} + \frac{a - b}{2 x} y}. Hence #{\AA^1_x \setminus \{0\} \to \AA^1_u \setminus \{0\}} is a finite étale #{\underline{\ZZ / 2\ZZ}_k}-torsor (\ref{ag-00FP}), and away from #{u = 0} the [quotient stack](ag-00FF) agrees with the coarse scheme:
+  ##{\begin{aligned}
+    \lbrack \AA^1_k / (\ZZ / 2\ZZ) \rbrack \times_{\AA^1_u} (\AA^1_u \setminus \{0\}) &\;\simeq\; \lbrack (\AA^1_k \setminus \{0\}) / (\ZZ / 2\ZZ) \rbrack \\
+    &\;\simeq\; \AA^1_u \setminus \{0\}.
+  \end{aligned}}}
+  \li{\strong{Origin #{u = 0}: non-reduced fibre versus residual gerbe.} Quotient stacks commute with base change along #{\pi}, so the \em{scheme-theoretic fibre} over #{u = 0} is the \em{non-reduced} stack
+  ##{\begin{aligned}
+    \lbrack \AA^1_k / (\ZZ / 2\ZZ) \rbrack \times_{\AA^1_u} \{u = 0\} &\;\simeq\; \bigl[\Spec\bigl(k[x] / (x^2)\bigr) \;/\; (\ZZ / 2\ZZ)\bigr] \\
+    &\;=\; \lbrack D / (\ZZ / 2\ZZ) \rbrack,
+  \end{aligned}}
+  where #{\ZZ / 2\ZZ} acts on #{D = \Spec k[x] / (x^2)} by #{x \mapsto -x}, retaining the degree-#{2} ramification of #{x \mapsto x^2}. Inside it, the \em{reduced closed substack} cut out by #{(x)} (the residual gerbe at #{x = 0}) is #{B(\ZZ / 2\ZZ) \hookrightarrow \lbrack \AA^1_k / (\ZZ / 2\ZZ) \rbrack}. On reduced test schemes such as #{\Spec \RR}, both stacks share the same groupoid of #{\RR}-points—#{\Spec(\RR \times \RR)} and #{\Spec \CC} from \ref{ag-00FD}, each with stabilizer #{\ZZ / 2\ZZ}. On non-reduced test schemes, however, #{\lbrack D / (\ZZ / 2\ZZ) \rbrack(D)} strictly exceeds #{B(\ZZ / 2\ZZ)(D)}. Thus schemes kept nilpotents alive, and the quotient stack keeps \em{both} nilpotent ramification (#{D}) and finite inertia (#{\ZZ / 2\ZZ}) alive at #{u = 0} where #{\AA^1_u} erases both.}
+  \li{\strong{Characteristic #{2} boundary.} When #{\operatorname{char}(k) = 2}, #{-x = x}, so the sign action of #{\underline{\ZZ / 2\ZZ}_k} on #{\AA^1_k} is trivial: the invariant ring is #{k[x]} (not #{k[x^2]}), and
+  ##{\lbrack \AA^1_k / (\ZZ / 2\ZZ) \rbrack \;\simeq\; \AA^1_k \times_k B(\ZZ / 2\ZZ)}
+  carries stabilizer #{\ZZ / 2\ZZ} at every point. Retaining the #{k[x^2]} quotient in characteristic #{2} requires replacing #{\underline{\ZZ / 2\ZZ}_k} by the non-reduced group scheme #{\mu_{2, k}} (\ref{ag-00FD}), whose coaction #{x \mapsto x \otimes u} yields a purely inseparable cover over #{u \neq 0}.}
+}
+
+\tikzfig{\startverb
+\definecolor{specBlue}{HTML}{3288BD}
+\definecolor{specTeal}{HTML}{66C2A5}
+\definecolor{specOrange}{HTML}{F46D43}
+\definecolor{specRed}{HTML}{D53E4F}
+\begin{tikzpicture}[>=stealth, font=\small]
+  % Top: A^1_x with involution x <-> -x
+  \draw[very thick, specBlue] (-2.6,2.75) -- (2.6,2.75);
+  \fill[specOrange] (-1.45,2.75) circle (2.3pt) node[below=4pt, font=\scriptsize, specOrange!90!black] {$-x$};
+  \fill[specRed] (0,2.75) circle (2.6pt) node[below=4pt, font=\scriptsize, specRed] {$0$};
+  \fill[specOrange] (1.45,2.75) circle (2.3pt) node[below=4pt, font=\scriptsize, specOrange!90!black] {$+x$};
+  \draw[<->, thick, specOrange] (-1.35,2.93) .. controls (-0.6,3.47) and (0.6,3.47) .. (1.35,2.93);
+  \node[above=2pt, font=\scriptsize, specOrange!90!black] at (0,3.43) {involution $x \mapsto -x$ ($\mathbb{Z}/2\mathbb{Z}$)};
+  \node[right=6pt, font=\scriptsize, specBlue!85!black] at (2.6,2.75) {$\mathbb{A}^1_x = \operatorname{Spec} k[x]$};
+
+  % Two downward arrows: left to coarse quotient, right to quotient stack
+  \draw[->, thick, black!75] (-1.2,2.15) -- (-2.85,1.05) node[pos=0.45, above left=1pt, font=\scriptsize] {$x \mapsto u = x^2$};
+  \draw[->, thick, specTeal!85!black] (1.2,2.15) -- (2.85,1.05) node[pos=0.45, above right=1pt, font=\scriptsize, specTeal!85!black] {stack quotient};
+
+  % Bottom left: smooth coarse quotient A^1_u
+  \begin{scope}[shift={(-3.0,0)}]
+    \draw[very thick, black!70] (-1.85,0) -- (1.85,0);
+    \fill[black!70] (0,0) circle (2.4pt) node[below=5pt, font=\scriptsize] {$u = 0$};
+    \fill[specOrange] (1.15,0) circle (2.2pt) node[below=5pt, font=\scriptsize, specOrange!90!black] {$u = x^2$};
+    \node[above=8pt, font=\scriptsize\bfseries, black!80] at (0,0.05) {Coarse scheme $\mathbb{A}^1_u = \operatorname{Spec} k[x^2]$};
+    \node[below=20pt, font=\scriptsize, black!70] at (0,0) {smooth; forgets stabilizer at $u = 0$};
+  \end{scope}
+
+  % Bottom right: quotient stack [A^1 / (Z/2Z)]
+  \begin{scope}[shift={(3.1,0)}]
+    \draw[very thick, specTeal] (-1.9,0) -- (1.9,0);
+    \fill[specRed] (-0.35,0) circle (2.6pt);
+    % Stabilizer loop at u = 0
+    \draw[->, thick, specRed] (-0.27,0.12) .. controls (0.20,0.68) and (-0.90,0.68) .. (-0.43,0.12);
+    \node[above=17pt, font=\scriptsize, specRed] at (-0.35,0.05) {$\mathbb{Z}/2\mathbb{Z}$ stabilizer};
+    \fill[specOrange] (1.25,0) circle (2.2pt) node[above=6pt, font=\scriptsize, specOrange!90!black] {$\simeq \mathbb{A}^1_u \setminus \{0\}$};
+    \node[below=5pt, font=\scriptsize, specRed] at (-0.35,0) {$[D/(\mathbb{Z}/2\mathbb{Z})] \supset B(\mathbb{Z}/2\mathbb{Z})$};
+    \node[below=20pt, font=\scriptsize\bfseries, specTeal!85!black] at (0,0) {Quotient stack $[\mathbb{A}^1_k / (\mathbb{Z}/2\mathbb{Z})]$};
+  \end{scope}
+
+  \node[font=\scriptsize\itshape, black!75, align=center] at (0.05,-1.40) {Away from $u=0$, $[\mathbb{A}^1_k/(\mathbb{Z}/2\mathbb{Z})]$ matches $\mathbb{A}^1_u$; over $u=0$, it keeps both nilpotent ramification $D$ and $\mathbb{Z}/2\mathbb{Z}$ inertia.};
+\end{tikzpicture}
+\stopverb}
