@@ -1,0 +1,51 @@
+\import{fnip-macros}
+\meta{agent-authored}{true}
+\tag{fnip}
+\taxon{Remark}
+\title{Silence curvature, multimodality, and closed-loop neural interfaces}
+\date{2026-12-31}
+
+\p{The observed-information decomposition of \ref{fnip-0246},
+##{-\nabla^{2}\log p(\Delta N_{k}^{m} \mid x, H_{k}) =
+-\Delta N_{k}^{m}\,\nabla^{2}\ell_{m}(x) + \Delta\,\nabla^{2}\lambda_{m}(x),}
+reveals an informative contrast between log-linear tuning and
+localized receptive fields. A Gaussian place field
+#{\lambda_{m}(x) = r_{\max}\exp(-(x - \mu_{m})^{2}/(2\sigma^{2}))} has
+a globally concave log-intensity #{\ell_{m}''(x) = -1/\sigma^{2} < 0},
+so every spike adds positive precision #{+1/\sigma^{2}}. Yet the
+intensity #{\lambda_{m}} itself is concave inside the core
+#{|x - \mu_{m}| < \sigma}, reaching #{\lambda_{m}''(\mu_{m}) = -r_{\max}/\sigma^{2} < 0}.
+Silent bins (#{\Delta N_{k}^{m} = 0}) near a cell's center therefore
+subtract curvature from #{P_{k}^{-1}}: mathematically, observing
+silence where a neuron should fire vigorously pushes posterior mass
+outward onto both flanks of the place field, creating local
+bimodality. The Gaussian approximation remains well-posed as long as
+the sufficient condition of \ref{fnip-0246} keeps #{P_{k}^{-1} \succ 0},
+which holds effortlessly on fine millisecond bins.}
+
+\p{Dropping the #{\nabla^{2}\ell_{m}} term in \ref{fnip-0246} yields
+the expected-Fisher (Gauss–Newton) precision
+##{(P_{k}^{-})^{-1} + \sum_{m=1}^{M}\lambda_{m}(\hat x_{k}^{-})\Delta\,\nabla\ell_{m}(\hat x_{k}^{-})\nabla\ell_{m}(\hat x_{k}^{-})^{\top},}
+which is guaranteed positive definite even on coarse bins. However, at
+the center of a place field (#{\hat x_{k}^{-} = \mu_{m}}) the gradient
+#{\nabla\ell_{m}(\mu_{m})} vanishes, so Gauss–Newton ignores a spike
+from the very cell most informative about position, whereas the full
+observed Hessian of \ref{fnip-0246} adds
+#{(\Delta N_{k}^{m} - r_{\max}\Delta)/\sigma^{2}} (positive for every
+spike whenever #{r_{\max}\Delta < 1}) and tightens posterior uncertainty appropriately. When a burst of
+spikes moves the posterior mode far from #{\hat x_{k}^{-}}, iterating
+Newton's step to convergence before evaluating #{-\nabla^{2}L(\hat x_{k})}
+improves the single-step Laplace approximation.}
+
+\p{Two modeling boundaries merit note. First, biological neurons have
+an absolute refractory period in which #{\lambda(t \mid H_{t}) = 0};
+the #{C^{1}}-Jacobian proof of \ref{fnip-0245} assumes strictly positive
+intensity, whereas the general martingale time-change holds whenever
+#{\Lambda(\infty) = \infty} by collapsing zero-intensity segments to
+zero rescaled length. Second, pairing the millisecond point-process
+filter of \ref{fnip-0246} with the linear-quadratic regulator of
+Chapter 9 (\ref{fnip-0226}) closes the spiking feedback loop for
+brain–machine interfaces
+(\citet{Eqs. (14)–(17), pp. 11, 13}{shanechi2016robust}), upgrading
+Chapter 7's binned rate estimator (\ref{fnip-0204}) to direct spike
+trains within the [four-layer control factorization](fnip-0202).}

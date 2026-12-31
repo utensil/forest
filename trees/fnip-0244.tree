@@ -1,0 +1,66 @@
+\import{fnip-macros}
+\meta{agent-authored}{true}
+\tag{fnip}
+\taxon{Definition}
+\title{Conditional intensity and point-process spike likelihood}
+\date{2026-12-31}
+
+\p{Let #{N(t)} be a right-continuous counting process for #{0 \le t \le T}
+with #{N(0) = 0} whose unit jumps occur at ordered spike times
+#{0 < u_{1} < \dots < u_{n} \le T}. Denote by #{H_{t}} the strictly
+past (predictable) history up to, but not including, time #{t}—that
+is, all spike times #{u_{k} < t} together with any exogenous covariates
+known strictly prior to #{t}.}
+
+\ol{
+\li{The counting process #{N} is an \newvocab{orderly point process}
+if simultaneous spikes have negligible probability over vanishing
+intervals:
+##{\Pr\bigl(N(t + \Delta t) - N(t) \ge 2 \mid H_{t}\bigr) = o(\Delta t)
+\qquad (\Delta t \downarrow 0).}}
+\li{Its \newvocab{conditional intensity} function is the instantaneous
+spiking rate given the strictly past history,
+##{\lambda(t \mid H_{t}) = \lim_{\Delta t \downarrow 0}
+\frac{\Pr\bigl(N(t + \Delta t) - N(t) = 1 \mid H_{t}\bigr)}{\Delta t}}
+(\citet{Eq. (2.1), p. 327}{brown2002timerescaling}). Its cumulative
+integral
+##{\Lambda(t) = \int_{0}^{t} \lambda(u \mid H_{u})\,du}
+is the \newvocab{integrated intensity} (compensator), assumed finite
+almost surely for #{0 < t \le T}
+(\citet{Eq. (2.8), p. 329}{brown2002timerescaling}).}
+\li{On the observation horizon #{0 < t \le T}, the continuous-time
+\newvocab{point-process likelihood} (joint probability density of the
+spike count #{n} and spike times #{0 < u_{1} < \dots < u_{n} \le T})
+is
+##{p(u_{1}, \dots, u_{n} \mid T) =
+\Biggl[\prod_{k=1}^{n} \lambda(u_{k} \mid H_{u_{k}})\Biggr]
+\exp\Biggl(-\int_{0}^{T} \lambda(u \mid H_{u})\,du\Biggr),}
+with the empty product equal to #{1} when #{n = 0}; here
+#{\exp(-\Lambda(T))} accounts for silence across all interspike
+intervals and the final tail #{u_{n} < u \le T} (with tail factor
+#{\exp(-(\Lambda(T) - \Lambda(u_{n})))} and the full horizon when
+#{n = 0}; \citet{Eq. (2.5), p. 328; Eqs. (2.6)–(2.7), p. 329}{brown2002timerescaling}).}
+\li{For an ensemble of #{M} neurons discretized onto uniform bins
+#{(k-1)\Delta < t \le k\Delta} with #{t_{k} = k\Delta} and spike counts
+#{\Delta N_{k}^{m} = N_{m}(t_{k}) - N_{m}(t_{k-1})}, let
+#{H_{k} = \Delta N_{1:k-1}} denote the discrete-time ensemble history
+strictly prior to bin #{k} (over #{0 < t \le t_{k-1}}). Assuming the
+counts are conditionally independent across #{m = 1, \dots, M} given
+the latent state #{x_{k}} and pre-bin history #{H_{k}}, write
+#{\lambda_{m,k} = \lambda_{m}(t_{k} \mid x_{k}, H_{k})}. The
+discrete-time Poisson count likelihood is
+##{p(\Delta N_{k}^{1:M} \mid x_{k}, H_{k}) =
+\prod_{m=1}^{M}
+\frac{(\lambda_{m,k}\Delta)^{\Delta N_{k}^{m}}}{(\Delta N_{k}^{m})!}
+\exp(-\lambda_{m,k}\Delta).}}
+}
+
+\p{The Poisson count form remains a normalized probability mass
+function for every #{\lambda_{m,k}\Delta > 0}. Restricting to thin
+binary bins #{\Delta N_{k}^{m} \in \{0, 1\}} (where
+#{(\Delta N_{k}^{m})! = 1}) recovers the binary Poisson-exponential
+observation model of point-process brain–machine interfaces
+(\citet{Eq. (4), p. 7}{shanechi2016robust}), which agrees per factor
+to order #{O((\lambda_{m,k}\Delta)^{2})} with the thin-bin Bernoulli
+likelihood
+#{\prod_{m=1}^{M}(\lambda_{m,k}\Delta)^{\Delta N_{k}^{m}}(1 - \lambda_{m,k}\Delta)^{1 - \Delta N_{k}^{m}}}.}
