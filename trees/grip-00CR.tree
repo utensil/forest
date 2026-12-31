@@ -25,7 +25,7 @@ half-space covariance}
   \qquad (F, G \in \mathcal{A}_+,\; t \ge 0),
 }
 
-\p{following \citet{Chapter 6, Section 6.2}{glimm1987quantum}.}
+\p{following \citet{Chapter 6, Section 6.1}{glimm1987quantum}.}
 
 \p{Reflection positivity reconstructs a physical Hilbert space and a contractive
 transfer semigroup across both Channels bands:}
@@ -41,14 +41,34 @@ transfer semigroup across both Channels bands:}
     := \langle v_F, K v_G \rangle
     = \grip/tr_{H_0}\bigl(\widehat{L}(|v_G\rangle\langle v_F|)\bigr),
   }
-  \p{drawn on a doubled wire across the reflection cut:}
+  \p{drawn on a doubled wire across the reflection cut. Setting
+  #{D := (\grip/id_{H_0} - K^2)^{1/2} \ge 0} defines the CPTP channel
+  #{\Phi_K := \widehat{K} + \widehat{D}} (since #{K^2 + D^2 = \grip/id_{H_0}})
+  obeying #{\Phi_K \succeq \widehat{K}} in the [CP partial order](grip-008F);
+  for #{L = K^{1/2}} and #{v_F = v_G = v}, transfer contractivity
+  #{\|[v]\|_{\mathrm{OS}}^2 \ge \|\widehat{T}[v]\|_{\mathrm{OS}}^2} is a
+  2-step ordered Channels chain across the reflection cut (applying Q1
+  followed by CP monotonicity from \ref{grip-008H} (1)):}
   \grip/fig{
-    \let\w/h{\grip/qwire/bot{\grip/qdiscard{\grip/qwire/span{\grip/qwire{wh}{\widehat{H}_0}}{0.9}{}}{3.2}}{\widehat{H}_0}}
-    \let\b/s{\grip/purebox{bs}{wh}{wh}{0.9}{|v_G\rangle\langle v_F|}}
-    \let\r/c{\grip/reflcut{rc}{wh}{wh}{1.6}{cut}}
-    \let\b/l{\grip/purebox{bl}{wh}{wh}{2.3}{\widehat{L}}}
-    \let\fr/os{\grip/frame/rows{3}{\w/h#draw\b/s#draw\r/c#draw\b/l#draw}}
-    \fr/os#draw
+    \let\w/0{\grip/qwire/bot{\grip/qdiscard{\grip/qwire/span{\grip/qwire{os0w}{\widehat{H}_0}}{0.8}{}}{4.0}}{\widehat{H}_0}}
+    \let\b/0s{\grip/purebox{os0s}{os0w}{os0w}{0.8}{|v\rangle\langle v|}}
+    \let\r/0c{\grip/reflcut{os0c}{os0w}{os0w}{1.5}{cut}}
+    \let\b/0l{\grip/purebox{os0l}{os0w}{os0w}{2.2}{\widehat{K^{1/2}}}}
+    \let\fr/0{\grip/frame/rows{4.2}{\w/0#draw\b/0s#draw\r/0c#draw\b/0l#draw}}
+    \let\w/1{\grip/qwire/bot{\grip/qdiscard{\grip/qwire/span{\grip/qwire{os1w}{\widehat{H}_0}}{0.8}{}}{4.0}}{\widehat{H}_0}}
+    \let\b/1s{\grip/purebox{os1s}{os1w}{os1w}{0.8}{|v\rangle\langle v|}}
+    \let\r/1c{\grip/reflcut{os1c}{os1w}{os1w}{1.5}{cut}}
+    \let\b/1l{\grip/purebox{os1l}{os1w}{os1w}{2.2}{\widehat{K^{1/2}}}}
+    \let\b/1p{\grip/cptp{os1p}{os1w}{os1w}{3.2}{\Phi_K}}
+    \let\st/1{\grip/rewrite{\fr/0}{Q1}{}{os0w/cap}{\w/1#draw\b/1s#draw\r/1c#draw\b/1l#draw\b/1p#draw}}
+    \let\w/2{\grip/qwire/bot{\grip/qdiscard{\grip/qwire/span{\grip/qwire{os2w}{\widehat{H}_0}}{0.8}{}}{4.0}}{\widehat{H}_0}}
+    \let\b/2s{\grip/purebox{os2s}{os2w}{os2w}{0.8}{|v\rangle\langle v|}}
+    \let\r/2c{\grip/reflcut{os2c}{os2w}{os2w}{1.5}{cut}}
+    \let\b/2l{\grip/purebox{os2l}{os2w}{os2w}{2.2}{\widehat{K^{1/2}}}}
+    \let\b/2k{\grip/purebox{os2k}{os2w}{os2w}{3.2}{\widehat{K}}}
+    \let\st/2{\grip/ineq{\st/1#target}{mono}{}{os1p}{\w/2#draw\b/2s#draw\r/2c#draw\b/2l#draw\b/2k#draw}}
+    \let\ch/os{\grip/chain{\st/1}{\st/2}}
+    \ch/os#draw
   }
   \p{Quotienting #{H_0} by the linear radical subspace
   #{\mathcal{N} := \ker K = \ker L} yields the Hilbert space
@@ -111,89 +131,45 @@ transfer semigroup across both Channels bands:}
     = K(K^{1/2} v),
   }
 
-  \p{so #{\widehat{T}} is unitarily equivalent to #{K|_{(\ker K)^{\perp}}}.
-  Since #{0 \le K \le \grip/id_{H_0}}, it follows that #{\widehat{T}} is
-  self-adjoint, positive, and contractive.}
-
-  \p{For (2), conjugate symmetry holds because #{\Theta} is an antilinear
-  involution and #{\omega(\Theta(X)) = \overline{\omega(X)}}: if #{\Theta} is
-  an anti-automorphism, then #{\Theta(\Theta(F) G) = \Theta(G) F} (and the
-  same identity holds when #{\Theta} is an automorphism with #{\mathcal{A}_+}
-  commuting with #{\Theta(\mathcal{A}_+)}), so}
+  \p{so #{\widehat{T}} is unitarily equivalent to #{K|_{(\ker K)^{\perp}}},
+  hence self-adjoint and positive. For contractivity, the 2-step chain above
+  evaluates to #{\grip/tr_{H_0}(\widehat{K^{1/2}}(|v\rangle\langle v|)) = \|[v]\|_{\mathrm{OS}}^2}
+  on the left, inserts the CPTP channel #{\Phi_K = \widehat{K} + \widehat{D}}
+  by Q1, and applies #{\Phi_K \succeq \widehat{K}} (\ref{grip-008H} (1)) to
+  yield}
 
   ##{
-    \langle G, F \rangle_{\mathrm{OS}}
-    = \omega(\Theta(G) F)
-    = \omega\bigl(\Theta(\Theta(F) G)\bigr)
-    = \overline{\omega(\Theta(F) G)}
-    = \overline{\langle F, G \rangle_{\mathrm{OS}}}.
+    \|[v]\|_{\mathrm{OS}}^2
+    \ge \grip/tr_{H_0}\bigl(\widehat{K}\bigl(\widehat{K^{1/2}}(|v\rangle\langle v|)\bigr)\bigr)
+    = \langle v, K^3 v \rangle
+    = \|\widehat{T}[v]\|_{\mathrm{OS}}^2.
   }
 
-  \p{Together with reflection positivity #{\langle F, F \rangle_{\mathrm{OS}} \ge 0},
-  this gives a positive semidefinite sesquilinear form satisfying
-  Cauchy-Schwarz:}
-
-  ##{
-    |\langle F, G \rangle_{\mathrm{OS}}|^2
-    \le \langle F, F \rangle_{\mathrm{OS}}\, \langle G, G \rangle_{\mathrm{OS}}.
-  }
-
-  \p{Hence the radical coincides with the orthogonal kernel}
-
-  ##{
-    \mathcal{N}
-    = \{F \in \mathcal{A}_+ : \langle F, G \rangle_{\mathrm{OS}} = 0
-      \text{ for all } G \in \mathcal{A}_+\},
-  }
-
-  \p{which is a linear subspace, and the quotient inner product on
-  #{\mathcal{A}_+ / \mathcal{N}} is positive definite; completing gives
-  #{\mathcal{H}_{\mathrm{OS}}}, proving (a).}
-
-  \p{For (b), write #{\|F\|_{\mathrm{OS}} := \langle F, F \rangle_{\mathrm{OS}}^{1/2}}.
-  Because #{\Theta} is an antilinear involutive #{*}-anti-automorphism (or
-  #{*}-automorphism) of a #{C^*}-algebra, it is isometric (#{\|\Theta(Y)\| = \|Y\|}),
-  and each #{*}-endomorphism #{T_s} is contractive (#{\|T_s F\| \le \|F\|}).
-  Since #{\omega} is a state (#{\|\omega\| = 1}), every #{s \ge 0} obeys the
-  uniform bound}
+  \p{For (2), conjugate symmetry in the abstract #{C^*}-algebra band follows
+  from #{\Theta(\Theta(F) G) = \Theta(G) F} (which holds both when #{\Theta}
+  is an anti-automorphism and when #{\Theta} is an automorphism with
+  #{\mathcal{A}_+} commuting with #{\Theta(\mathcal{A}_+)}) and
+  #{\omega \circ \Theta = \overline{\omega}}, giving
+  #{\langle G, F \rangle_{\mathrm{OS}} = \overline{\langle F, G \rangle_{\mathrm{OS}}}}.
+  Because #{\Theta} is isometric on #{\mathcal{A}}, each #{*}-endomorphism
+  #{T_s} is contractive (#{\|T_s F\| \le \|F\|}), and #{\|\omega\| = 1}, every
+  #{s \ge 0} satisfies the uniform bound}
 
   ##{
     \|T_s F\|_{\mathrm{OS}}^2
     = \omega\bigl(\Theta(T_s F)\, T_s F\bigr)
-    \le \|\Theta(T_s F)\|\, \|T_s F\|
-    = \|T_s F\|^2
+    \le \|\Theta(T_s F)\|\,\|T_s F\|
     \le \|F\|^2.
   }
 
-  \p{By symmetric half-space covariance, every power #{T_t^r} is symmetric for
-  #{\langle \cdot, \cdot \rangle_{\mathrm{OS}}}, so Cauchy-Schwarz gives}
-
-  ##{
-    \|T_t^{2^k} F\|_{\mathrm{OS}}^2
-    = \langle F, T_t^{2^{k+1}} F \rangle_{\mathrm{OS}}
-    \le \|F\|_{\mathrm{OS}}\, \|T_t^{2^{k+1}} F\|_{\mathrm{OS}}
-    \qquad (k \ge 0).
-  }
-
-  \p{In particular, at #{k = 0}, #{\|F\|_{\mathrm{OS}} = 0} implies
-  #{\|T_t F\|_{\mathrm{OS}} = 0}, so #{T_t(\mathcal{N}) \subseteq \mathcal{N}}
-  and #{\widehat{T}_t([F]) := [T_t F]} is well-defined and symmetric on
-  #{\mathcal{A}_+ / \mathcal{N}}.}
-
-  \p{Induction on #{m \ge 1} from the same inequality yields}
-
-  ##{
-    \|T_t F\|_{\mathrm{OS}}^{2^m}
-    \le \|F\|_{\mathrm{OS}}^{2^m - 1}\, \|T_t^{2^m} F\|_{\mathrm{OS}}
-    \le \|F\|_{\mathrm{OS}}^{2^m - 1}\, \|F\|,
-  }
-
-  \p{using #{T_t^{2^m} = T_{2^m t}} and the uniform bound above. Taking
-  #{2^m}-th roots and letting #{m \to \infty} (for #{\|F\|_{\mathrm{OS}} > 0},
-  hence #{\|F\| > 0}) gives #{\|T_t F\|_{\mathrm{OS}} \le \|F\|_{\mathrm{OS}}}.
-  Thus #{\widehat{T}_t} extends uniquely by continuity to a bounded symmetric,
-  hence self-adjoint, operator on #{\mathcal{H}_{\mathrm{OS}}} with
-  #{\|\widehat{T}_t\| \le 1}.}
+  \p{With this #{C^*}-algebraic conjugate symmetry and uniform bound in hand,
+  Cauchy-Schwarz identifies #{\mathcal{N}} as a linear radical subspace (not a
+  GNS left ideal in general, as \ref{grip-00CS} exhibits), completing
+  #{\mathcal{A}_+ / \mathcal{N}} produces #{\mathcal{H}_{\mathrm{OS}}}, and
+  iterated Cauchy-Schwarz on the symmetric powers #{T_t^{2^m}} gives
+  #{T_t(\mathcal{N}) \subseteq \mathcal{N}} and #{\|\widehat{T}_t\| \le 1}
+  precisely as in \citet{Chapter 6, Section 6.1}{glimm1987quantum}, proving
+  (a) and (b).}
 
   \p{For (c), whenever #{T_t = T_{t/2}^2}, symmetry of #{\widehat{T}_{t/2}}
   gives}

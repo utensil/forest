@@ -13,25 +13,24 @@ probabilities #{p \in (\tfrac{1}{2}, 1)} (step #{+1}) and
 #{q = 1 - p \in (0, \tfrac{1}{2})} (step #{-1}).}
 
 \p{For each state #{n \ge 1}, let #{h_n := \mathbb{P}_n(\tau_0 < \infty)} be
-the probability of ever hitting #{0} starting from #{n}. Because the walk moves
-by #{\pm 1} and is spatially translation invariant on #{\{1, 2, \dots\}},
-hitting #{0} from #{2} requires first hitting #{1} and then, by the strong
-Markov property and [conditional independence](grip-001B), independently
-hitting #{0} from #{1}, so #{h_2 = h_1^2}.}
-
-\p{Conditioning on the first step from state #{1} therefore yields the scalar
-fixed-point equation for #{h := h_1}:}
+the probability of ever hitting #{0} starting from #{n}. Under the binary
+branching-process reading of the first step from state #{1}, a walk
+starting at #{1} either hits #{0} immediately with probability #{q} or splits
+into two independent sub-processes with probability #{p}: one lowering the
+walk from #{2} to #{1} and, by [conditional independence](grip-001B), a
+second lowering it from #{1} to #{0}. By spatial translation invariance, both
+sub-processes have absorption probability #{h := h_1}, giving #{h_2 = h^2} and
+the scalar branching fixed-point equation}
 
 ##{
   h = \Psi(h) := q + p h^2.
 }
 
-\p{Graphically, viewing #{h = h_1} as a Markov kernel from state #{1} to the
+\p{Graphically, viewing #{h} as a Markov kernel from state #{1} to the
 absorbing state #{0}, a copy spider feeds two independent copies of #{h} into
-the affine branching step #{q + p\cdot} (combining direct #{q}-absorption with
-#{p}-weighted return through state #{2}); unlike the linear quadratic
-precision-box absorption of Circuits rule C9 (\ref{grip-00AC}), this is a
-nonlinear Markov branching fixed point:}
+the affine branching step #{q + p\cdot}. The step below is labeled
+\strong{least fixed point (lfp)}, marking a Chapter 2 non-linear Markov
+preview outside linear Circuits rule C9 (\ref{grip-00AC}):}
 
 \grip/fig{
   \let\w/a{\grip/wire/bot{\grip/even{gr1a}{1}}{0}}
@@ -43,7 +42,7 @@ nonlinear Markov branching fixed point:}
   \let\fr/0{\grip/frame/wide{4.4}{0.90}{\w/a#draw\w/b#draw\s/cp#draw\b/h1#draw\b/h2#draw\b/m#draw}}
   \let\u/a{\grip/wire/bot{\grip/even{gr2a}{1}}{0}}
   \let\b/hr{\grip/kernbox{gr2h}{gr2a}{gr2a}{2.2}{h}}
-  \let\st/1{\grip/rewrite{\fr/0}{$h = \Psi(h)$}{}{gr1cp,gr1h1,gr1h2,gr1m}{\u/a#draw\b/hr#draw}}
+  \let\st/1{\grip/rewrite{\fr/0}{lfp}{}{gr1cp,gr1h1,gr1h2,gr1m}{\u/a#draw\b/hr#draw}}
   \st/1#draw
 }
 
