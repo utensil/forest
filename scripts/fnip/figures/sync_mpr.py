@@ -192,6 +192,85 @@ def run_check():
     print(f"PRC check ok; FFT errs: class1={e1:.2e}, class2={e2:.2e}; H1'(0)={hp1_0:+.4f}, H2'(0)={hp2_0:+.4f}")
     print(f"MPR low=({r_lo:.4f},{v_lo:.4f}), saddle=({r_md:.4f},{v_md:.4f}), high=({r_hi:.4f},{v_hi:.4f}) eigs={ev_hi[0]:.3f}")
     print(f"QIF N=10000 vs ODE: rms(r)={rms_r:.4f}, rms(v)={rms_v:.4f}, peak ODE={np.max(r_ode):.4f}, QIF={np.max(r_qif):.4f}")
+
+    # 4. Slow-synapse adiabatic reduction to Wilson-Cowan-type rate equations (fnip-0238)
+    def phi_qif(u, d=1.0):
+        return (1.0 / np.pi) * np.sqrt(0.5 * (u + np.sqrt(u * u + d * d)))
+
+    def v_qif(u, d=1.0):
+        return -np.sqrt(0.5 * (-u + np.sqrt(u * u + d * d)))
+
+    # 4a. Exact steady-state residuals, left-half-plane eigenvalues, and cusp slope
+    for u_val in np.linspace(-10.0, 10.0, 21):
+        r_s, v_s = phi_qif(u_val, 1.0), v_qif(u_val, 1.0)
+        assert abs(1.0 / np.pi + 2.0 * r_s * v_s) < 1e-14
+        assert abs(v_s * v_s + u_val - (np.pi * r_s) ** 2) < 1e-14
+        ev_fast = eigvals(np.array([[2.0 * v_s, 2.0 * r_s], [-2.0 * (np.pi ** 2) * r_s, 2.0 * v_s]]))
+        assert np.allclose(sorted(ev_fast.real), [2.0 * v_s, 2.0 * v_s], atol=1e-12)
+        assert v_s < 0.0
+    j_cusp = (4.0 * math.sqrt(2.0) * math.pi) / (3.0 ** 0.75)
+    u_inf = 1.0 / math.sqrt(3.0)
+    slope_fd = (phi_qif(u_inf + 1e-6) - phi_qif(u_inf - 1e-6)) / 2e-6
+    assert abs(1.0 / slope_fd - j_cusp) < 1e-7
+
+    # 4b. 3D Routh-Hurwitz positivity for purely excitatory 1-pop exponential synapse (fnip-0223)
+    for j_pos in (0.0, 5.0, 15.0):
+        for eps_rh in (0.02, 0.2, 1.0, 5.0):
+            for r_rh in (0.1, 0.5, 1.5):
+                v_rh = -1.0 / (2.0 * np.pi * r_rh)
+                rh = -16.0 * v_rh * (v_rh ** 2 + (np.pi * r_rh) ** 2) + 16.0 * (v_rh ** 2) * eps_rh - 4.0 * v_rh * (eps_rh ** 2) + 2.0 * r_rh * j_pos * eps_rh
+                jac3 = np.array([
+                    [2.0 * v_rh, 2.0 * r_rh, 0.0],
+                    [-2.0 * (np.pi ** 2) * r_rh, 2.0 * v_rh, j_pos],
+                    [eps_rh, 0.0, -eps_rh],
+                ])
+                poly = np.poly(jac3)  # [1, a2, a1, a0]
+                rh_jac = poly[1] * poly[2] - poly[3]
+                assert abs(rh - rh_jac) < 1e-10 and rh > 0.0
+
+    # 4c. 1-pop O(eps) Fenichel convergence under smooth slow-time drive I(tau) = 1.2 sin(tau)
+    s0 = 0.05
+    for _ in range(60):
+        s0 = phi_qif(-2.0 + 10.0 * s0, 1.0)
+    u0 = -2.0 + 10.0 * s0
+    tau_grid = np.linspace(0.0, 8.0, 401)
+    sr_1p = solve_ivp(lambda tau, y: [-y[0] + phi_qif(-2.0 + 10.0 * y[0] + 1.2 * np.sin(tau), 1.0)],
+                      [0.0, 8.0], [s0], method="Radau", t_eval=tau_grid, rtol=1e-9, atol=1e-11)
+    errs_1p = []
+    for tau_s in (10.0, 50.0):
+        eps_s = 1.0 / tau_s
+        def rhs_1p(tau, y):
+            r, v, s = y
+            u = -2.0 + 10.0 * s + 1.2 * np.sin(tau)
+            return [(1.0 / np.pi + 2.0 * r * v) / eps_s, (v * v + u - (np.pi * r) ** 2) / eps_s, -s + r]
+        sf_1p = solve_ivp(rhs_1p, [0.0, 8.0], [phi_qif(u0, 1.0), v_qif(u0, 1.0), s0],
+                          method="Radau", t_eval=tau_grid, rtol=1e-9, atol=1e-11)
+        errs_1p.append(float(np.max(np.abs(sf_1p.y[2] - sr_1p.y[0]))))
+    assert errs_1p[1] < 0.25 * errs_1p[0] and errs_1p[1] < 2e-4
+
+    # 4d. 2-pop E-I oscillatory limit cycle persistence (JEE = 22 > 2 * J_cusp = 15.5924)
+    j_ee, j_ei, j_ie, j_ii = 22.0, 20.0, 20.0, 0.0
+    e_e, e_i = -1.01, -5.78
+    tau_ei = np.linspace(0.0, 15.0, 751)
+    sr_ei = solve_ivp(lambda tau, y: [-y[0] + phi_qif(e_e + j_ee * y[0] - j_ei * y[1]),
+                                      -y[1] + phi_qif(e_i + j_ie * y[0] - j_ii * y[1])],
+                      [0.0, 15.0], [0.35, 0.20], method="Radau", t_eval=tau_ei, rtol=1e-9, atol=1e-11)
+    amp_red = float(np.ptp(sr_ei.y[0, 300:]))
+    eps_ei = 1.0 / 50.0
+    u_e0, u_i0 = e_e + j_ee * 0.35 - j_ei * 0.20, e_i + j_ie * 0.35 - j_ii * 0.20
+    y0_ei = [phi_qif(u_e0), v_qif(u_e0), phi_qif(u_i0), v_qif(u_i0), 0.35, 0.20]
+    def rhs_ei(tau, y):
+        re, ve, ri, vi, se, si = y
+        ue = e_e + j_ee * se - j_ei * si
+        ui = e_i + j_ie * se - j_ii * si
+        return [(1.0 / np.pi + 2.0 * re * ve) / eps_ei, (ve * ve + ue - (np.pi * re) ** 2) / eps_ei,
+                (1.0 / np.pi + 2.0 * ri * vi) / eps_ei, (vi * vi + ui - (np.pi * ri) ** 2) / eps_ei,
+                -se + re, -si + ri]
+    sf_ei = solve_ivp(rhs_ei, [0.0, 15.0], y0_ei, method="Radau", t_eval=tau_ei, rtol=1e-9, atol=1e-11)
+    amp_full = float(np.ptp(sf_ei.y[4, 300:]))
+    assert amp_red > 0.25 and abs(amp_full - amp_red) < 0.015
+
+    print(f"Slow-synapse reduction ok: J_cusp={j_cusp:.4f}, 1-pop err(tau=10,50)=({errs_1p[0]:.5f},{errs_1p[1]:.5f}), 2-pop amp(red,full)=({amp_red:.3f},{amp_full:.3f})")
     print("sync_mpr.py --check OK")
 
 

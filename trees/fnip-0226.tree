@@ -55,72 +55,15 @@ spectrum is
    = \sigma(A - BK)\cup\sigma(A - ALC).}}
 }
 
-\proof{
-\p{We prove discrete-time Riccati existence and optimality; the
-continuous-time argument is parallel
-(\citet{§6.2.4, Theorem 6.1, pp. 157–158; Exercise 6.5, p. 159}{liberzon2011calculus};
-\citet{§8.4, Theorem 41, Exercise 8.4.2, and Lemma/Exercise 8.4.4, pp. 384–385}{sontag1998mathematical}).
-Start from #{P_{0}=0} and iterate
-##{P_{N+1} = Q_{c} + A^{\top}P_{N}A
-   - A^{\top}P_{N}B(R_{c} + B^{\top}P_{N}B)^{-1}B^{\top}P_{N}A.}
-Since #{x_{0}^{\top}P_{N}x_{0}} is the optimal #{N}-step cost,
-#{0\preceq P_{N}\preceq P_{N+1}}.}
-
-\p{By stabilizability, some fixed gain #{F} makes #{A - BF} Schur,
-giving a uniform upper bound #{x_{0}^{\top}P_{N}x_{0}\le x_{0}^{\top}M x_{0}}.
-Hence the monotone bounded sequence converges to a symmetric
-#{P_{c}\succeq 0} solving the discrete algebraic Riccati equation.}
-
-\p{For any symmetric solution #{P_{c}\succeq 0} and any sequence
-#{u_{k}}, expanding the Riccati identity with
-#{S = R_{c}+B^{\top}P_{c}B} gives
-##{x_{k}^{\top}Q_{c}x_{k} + u_{k}^{\top}R_{c}u_{k}
-   = x_{k}^{\top}P_{c}x_{k} - x_{k+1}^{\top}P_{c}x_{k+1}
-   + (u_{k}+Kx_{k})^{\top}S(u_{k}+Kx_{k}).}
-Summing from #{k=0} to #{N-1} leaves
-##{\begin{aligned}
-   \sum_{k=0}^{N-1}\bigl(x_{k}^{\top}Q_{c}x_{k} + u_{k}^{\top}R_{c}u_{k}\bigr)
-   + x_{N}^{\top}P_{c}x_{N}
-   &= x_{0}^{\top}P_{c}x_{0} \\
-   &\quad + \sum_{k=0}^{N-1}(u_{k}+Kx_{k})^{\top}S(u_{k}+Kx_{k}).
-   \end{aligned}}}
-
-\p{Suppose #{J(u) < \infty}. Then #{C_{q}x_{k}\to 0} and #{u_{k}\to 0}
-because #{R_{c}\succ 0}. By detectability of #{(A,C_{q})}, choose
-#{L_{q}} with #{A - L_{q}C_{q}} Schur and write
-##{x_{k+1} = (A - L_{q}C_{q})x_{k} + Bu_{k} + L_{q}(C_{q}x_{k}).}
-Input-to-state stability of the Schur matrix forces #{x_{k}\to 0}
-(\citet{§7.3, Lemma 7.3.2, Proposition 7.3.3, and Lemma 7.3.4, pp. 328–329}{sontag1998mathematical}),
-so #{x_{N}^{\top}P_{c}x_{N}\to 0} as #{N\to\infty}.}
-
-\p{Letting #{N\to\infty} gives #{J(u)\ge x_{0}^{\top}P_{c}x_{0}}, with
-equality if and only if #{u_{k} = -Kx_{k}}. Setting #{u_{k} = -Kx_{k}}
-in the finite-horizon sum drops the quadratic remainder and, since
-#{P_{c}\succeq 0}, bounds the #{N}-step cost by #{x_{0}^{\top}P_{c}x_{0}}
-for every #{N}, so #{J(u^{*}) < \infty}.}
-
-\p{Detectability therefore forces #{x_{k}\to 0} for all #{x_{0}},
-proving #{A - BK} is Schur and #{P_{c}} is unique. Moreover,
-#{x_{0}^{\top}P_{c}x_{0} = J(u^{*}) = 0} holds if and only if
-#{C_{q}x_{k}^{*}=0} and #{u_{k}^{*}=0} for all #{k\ge 0}, meaning
-#{P_{c}\succ 0} if and only if #{(A,C_{q})} is observable.}
-
-\p{In continuous time, #{J(u) < \infty} places #{w = Bu + L_{q}C_{q}x}
-in #{L^{2}(0,\infty)}; choosing #{L_{q}} so that #{M = A - L_{q}C_{q}}
-is Hurwitz and splitting
-##{x(t) = e^{Mt}x_{0} + \int_{0}^{t} e^{M(t-s)}w(s)\,ds}
-at #{t / 2} with Cauchy–Schwarz yields #{x(t)\to 0}
-(\citet{§6.2.3, pp. 156–157}{liberzon2011calculus}, where Example 6.2
-on p. 156 illustrates instability when detectability fails).}
-
-\p{For item 3, set #{e = x - \hat x}. Substituting #{u = -Kx + Ke} into
-the plant and subtracting the observer gives
-##{\begin{pmatrix} \dot x \\ \dot e \end{pmatrix}
-   = \begin{pmatrix} A - BK & BK \\ 0 & A - LC \end{pmatrix}
-     \begin{pmatrix} x \\ e \end{pmatrix},}
-whose spectrum is #{\sigma(A - BK)\cup\sigma(A - LC)}
-(\citet{§7.2, Theorem 32, pp. 324–325}{sontag1998mathematical}). The
-same triangular block holds for the discrete predictor; for the
-current-measurement filter, #{e_{k+1} = (I - LC)A e_{k}} gives
-##{\sigma\bigl((I - LC)A\bigr) = \sigma\bigl(A(I - LC)\bigr) = \sigma(A - ALC).}}
-}
+\p{For items 1 and 2, the controllable and observable (or #{Q_{c}\succ 0})
+core is proved in
+\citet{§6.2.4, Theorem 6.1, pp. 157–158}{liberzon2011calculus} and
+\citet{§8.4, Theorem 41 and Lemma/Exercise 8.4.4, pp. 384–386}{sontag1998mathematical},
+with the stabilizable–detectable relaxation noted in
+\citet{Exercise 6.5, p. 159}{liberzon2011calculus} and
+\citet{Exercise 8.4.2, p. 385}{sontag1998mathematical}. For item 3,
+predictor separation is proved in
+\citet{§7.2, Theorem 32, pp. 324–325}{sontag1998mathematical}. Full
+self-contained proofs of the stabilizable–detectable Riccati iteration and
+the discrete current-measurement filter corollary are collected off the
+main reading path in [Proofs of the linear control theorems](fnip-0239).}
