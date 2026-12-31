@@ -37,90 +37,172 @@
 }
 
 \proof{
-  \p{\strong{Part (1).} Unfold #{\Gamma} by rule Def (\ref{grip-00BL}) into
-  the copy skip, #{G}, #{\Psi}, and #{+}. Inside #{G} (\ref{grip-00CO}),
-  #{\exp(g B_{ij} g^{-1}) = g \exp(B_{ij}) g^{-1}} (\ref{grip-00C2}). Writing
-  #{u_{ij} := \exp(B_{ij})} (even parity #{|u_{ij}| = 0}) and using
-  #{\rho(g)(x_j) = g \alpha^{|g|}(x_j) g^{-1}} with #{\alpha^{|g|}(u_{ij}) = u_{ij}},}
+  \p{\strong{Part (1).} Inside #{G} (\ref{grip-00CO}),
+  #{\exp(g B_{ij} g^{-1}) = g \exp(B_{ij}) g^{-1}} (\ref{grip-00C2}); writing
+  #{u_{ij} := \exp(B_{ij})} (even parity #{|u_{ij}| = 0}) gives}
 
   ##{
-    \begin{aligned}
-      \rho\bigl(g u_{ij} g^{-1}\bigr)\bigl(\rho(g)(x_j)\bigr)
-      &= g u_{ij} g^{-1} \bigl(g \alpha^{|g|}(x_j) g^{-1}\bigr) g u_{ij}^{-1} g^{-1} \\
-      &= g \bigl(u_{ij} \alpha^{|g|}(x_j) u_{ij}^{-1}\bigr) g^{-1}
-       = \rho(g)\bigl(\rho(u_{ij})(x_j)\bigr).
-    \end{aligned}
+    \rho\bigl(g u_{ij} g^{-1}\bigr)\bigl(\rho(g)(x_j)\bigr)
+    = g \bigl(u_{ij} \alpha^{|g|}(x_j) u_{ij}^{-1}\bigr) g^{-1}
+    = \rho(g)\bigl(\rho(u_{ij})(x_j)\bigr),
   }
 
-  \p{Linearity of #{\rho(g)} gives
-  #{G(w, \rho(g)(B), \rho(g)(x)) = \rho(g)(G(w, B, x))}. By
+  \p{so #{G(w, \rho(g)(B), \rho(g)(x)) = \rho(g)(G(w, B, x))}. By
   [grade quadratic form invariance](grip-00C1),
-  #{\rho(g)} commutes with #{\pi_k} and preserves #{q_k(z_i)}, so
-  #{\Psi(\rho(g)(z)) = \rho(g)(\Psi(z))}; linearity commutes #{\rho(g)} past
-  the copy skip and #{+}. At the Circuits action level, dual pairing directly
-  gives}
-
-  ##{
-    \bigl\langle (\rho(g)^*)^{-1}\eta,\, \Gamma(w, \rho(g) B, \rho(g) x) - \rho(g) y \bigr\rangle
-    = \bigl\langle \eta,\, \Gamma(w, B, x) - y \bigr\rangle,
-  }
-
-  \p{so unfolding #{\Gamma}, composing by rule M (\ref{grip-00B2} (2)),
-  factoring #{\rho(g)} out on #{y}, and refolding yields the top-level slide:}
+  #{\Psi(\rho(g)(z)) = \rho(g)(\Psi(z))}, while linearity commutes #{\rho(g)}
+  past the copy skip and #{+}. Applying rule Def (\ref{grip-00BL}) and
+  sliding #{\rho(g)} past one box at a time by rule M (\ref{grip-00B2} (2)–(3),
+  via dual pairing
+  #{\langle (\rho(g)^*)^{-1}\eta, \rho(g) v \rangle = \langle \eta, v \rangle})
+  gives the 6-step derivation across three rows:}
 
   \grip/fig{
-    \let\w/w{\grip/wire/span{\grip/even{c1w}{w}}{}{2.8}}
-    \let\w/b{\grip/wire/span{\grip/even{c1b}{B}}{}{2.8}}
-    \let\w/e1{\grip/closed{\grip/wire/span{\grip/even{c1e1}{}}{1.1}{}}{1.7}}
-    \let\w/x{\grip/wire/bot{\grip/even{c1x}{x}}{y}}
-    \let\w/e2{\grip/closed{\grip/wire/span{\grip/even{c1e2}{}}{1.1}{}}{1.7}}
-    \let\w/ys{\grip/wire/span{\grip/wire/bot{\grip/even{c1ys}{}}{y^*}}{2.8}{}}
-    \let\b/pb{\grip/mapbox{c1pb}{c1b}{c1e1}{1.1}{\rho(g)}}
-    \let\b/px{\grip/mapbox{c1px}{c1x}{c1e2}{1.1}{\rho(g)}}
-    \let\b/gm{\grip/mapbox{c1gm}{c1w}{c1ys}{2.8}{\Gamma}}
-    \let\fr/0{\grip/frame/wide{6.4}{0.76}{\w/w#draw\w/b#draw\w/e1#draw\w/x#draw\w/e2#draw\w/ys#draw\b/pb#draw\b/px#draw\b/gm#draw}}
-    \let\u/w{\grip/wire/span{\grip/even{c2w}{w}}{}{3.2}}
-    \let\u/b{\grip/wire/span{\grip/even{c2b}{B}}{}{3.2}}
-    \let\u/eb{\grip/closed{\grip/wire/span{\grip/even{c2eb}{}}{1.0}{}}{1.6}}
-    \let\u/x{\grip/wire/bot{\grip/even{c2x}{x}}{y}}
-    \let\u/ex{\grip/closed{\grip/wire/span{\grip/even{c2ex}{}}{1.0}{}}{1.6}}
-    \let\u/eg{\grip/closed{\grip/wire/span{\grip/even{c2eg}{}}{3.2}{}}{3.75}}
-    \let\u/ep{\grip/closed{\grip/wire/span{\grip/even{c2ep}{}}{4.4}{}}{4.95}}
-    \let\u/s{\grip/wire/span{\grip/even{c2s}{}}{2.5}{5.6}}
-    \let\u/ys{\grip/wire/span{\grip/wire/bot{\grip/even{c2ys}{}}{y^*}}{5.6}{}}
-    \let\b/pb2{\grip/mapbox{c2pb}{c2b}{c2eb}{1.0}{\rho(g)}}
-    \let\b/px2{\grip/mapbox{c2px}{c2x}{c2ex}{1.0}{\rho(g)}}
-    \let\s/cp2{\grip/copy{c2cp}{c2x}{c2s}{2.1}{split}}
-    \let\b/g2{\grip/mapbox{c2g}{c2w}{c2eg}{3.2}{G}}
-    \let\b/ps2{\grip/mapbox{c2ps}{c2x}{c2ep}{4.4}{\Psi}}
-    \let\b/ad2{\grip/mapbox{c2ad}{c2x}{c2ys}{5.6}{+}}
-    \let\g/u2{\grip/group{c2gg}{c2cp,c2g,c2ps,c2ad,c2eg,c2ep}{$\Gamma$}{}}
-    \let\st/1{\grip/rewrite{\fr/0}{unfold}{1}{c1gm}{\u/w#draw\u/b#draw\u/eb#draw\u/x#draw\u/ex#draw\u/eg#draw\u/ep#draw\u/s#draw\u/ys#draw\b/pb2#draw\b/px2#draw\s/cp2#draw\b/g2#draw\b/ps2#draw\b/ad2#draw\g/u2#draw}}
-    \let\v/w{\grip/wire/span{\grip/even{c4w}{w}}{}{2.0}}
-    \let\v/b{\grip/wire/span{\grip/even{c4b}{B}}{}{2.0}}
-    \let\v/x{\grip/wire/bot{\grip/even{c4x}{x}}{y}}
-    \let\v/eg{\grip/closed{\grip/wire/span{\grip/even{c4eg}{}}{2.0}{}}{2.55}}
-    \let\v/ep{\grip/closed{\grip/wire/span{\grip/even{c4ep}{}}{3.2}{}}{3.75}}
-    \let\v/s{\grip/wire/span{\grip/even{c4s}{}}{1.4}{4.4}}
-    \let\v/ea{\grip/closed{\grip/wire/span{\grip/even{c4ea}{}}{4.4}{}}{5.15}}
-    \let\v/ys{\grip/wire/span{\grip/wire/bot{\grip/even{c4ys}{}}{y^*}}{6.1}{}}
-    \let\s/cp4{\grip/copy{c4cp}{c4x}{c4s}{1.0}{split}}
-    \let\b/g4{\grip/mapbox{c4g}{c4w}{c4eg}{2.0}{G}}
-    \let\b/ps4{\grip/mapbox{c4ps}{c4x}{c4ep}{3.2}{\Psi}}
-    \let\b/ad4{\grip/mapbox{c4ad}{c4x}{c4ea}{4.4}{+}}
-    \let\g/u4{\grip/group{c4gg}{c4cp,c4g,c4ps,c4ad,c4eg,c4ep}{$\Gamma$}{}}
-    \let\b/pr4{\grip/mapbox{c4pr}{c4x}{c4ys}{6.1}{\rho(g)}}
-    \let\st/2{\grip/rewrite{\st/1#target}{M}{1}{c2pb,c2eb,c2px,c2ex,c2cp,c2g,c2ps,c2ad,c2eg,c2ep}{\v/w#draw\v/b#draw\v/x#draw\v/eg#draw\v/ep#draw\v/s#draw\v/ea#draw\v/ys#draw\s/cp4#draw\b/g4#draw\b/ps4#draw\b/ad4#draw\g/u4#draw\b/pr4#draw}}
-    \let\z/w{\grip/wire/span{\grip/even{c5w}{w}}{}{2.4}}
-    \let\z/b{\grip/wire/span{\grip/even{c5b}{B}}{}{2.4}}
-    \let\z/x{\grip/wire/bot{\grip/even{c5x}{x}}{y}}
-    \let\z/e{\grip/closed{\grip/wire/span{\grip/even{c5e}{}}{2.4}{}}{3.0}}
-    \let\z/ys{\grip/wire/span{\grip/wire/bot{\grip/even{c5ys}{}}{y^*}}{4.2}{}}
-    \let\b/gm5{\grip/mapbox{c5gm}{c5w}{c5e}{2.4}{\Gamma}}
-    \let\b/pr5{\grip/mapbox{c5pr}{c5x}{c5ys}{4.2}{\rho(g)}}
-    \let\st/3{\grip/rewrite{\st/2#target}{fold}{1}{c4cp,c4g,c4ps,c4ad,c4eg,c4ep}{\z/w#draw\z/b#draw\z/x#draw\z/e#draw\z/ys#draw\b/gm5#draw\b/pr5#draw}}
-    \let\ch/a{\grip/chain3/prod{\st/1}{\st/2}{\st/3}{1}}
-    \ch/a#draw
+    \let\w/w{\grip/wire/span{\grip/even{r1aw}{w}}{}{2.8}}
+    \let\w/b{\grip/wire/span{\grip/even{r1ab}{B}}{}{2.8}}
+    \let\w/e1{\grip/closed{\grip/wire/span{\grip/even{r1ae1}{}}{1.1}{}}{1.65}}
+    \let\w/x{\grip/wire/bot{\grip/even{r1ax}{x}}{y}}
+    \let\w/e2{\grip/closed{\grip/wire/span{\grip/even{r1ae2}{}}{1.1}{}}{1.65}}
+    \let\w/ys{\grip/wire/span{\grip/wire/bot{\grip/even{r1ays}{}}{y^*}}{2.8}{}}
+    \let\b/pb{\grip/mapbox{r1apb}{r1ab}{r1ae1}{1.1}{\rho(g)}}
+    \let\b/px{\grip/mapbox{r1apx}{r1ax}{r1ae2}{1.1}{\rho(g)}}
+    \let\b/gm{\grip/mapbox{r1agm}{r1aw}{r1ays}{2.8}{\Gamma}}
+    \let\fr/0{\grip/frame/wide{6.6}{0.70}{\w/w#draw\w/b#draw\w/e1#draw\w/x#draw\w/e2#draw\w/ys#draw\b/pb#draw\b/px#draw\b/gm#draw}}
+    \let\u/w{\grip/wire/span{\grip/even{r1bw}{w}}{}{3.5}}
+    \let\u/b{\grip/wire/span{\grip/even{r1bb}{B}}{}{3.5}}
+    \let\u/eb{\grip/closed{\grip/wire/span{\grip/even{r1beb}{}}{1.0}{}}{1.55}}
+    \let\u/x{\grip/wire/bot{\grip/even{r1bx}{x}}{y}}
+    \let\u/ex{\grip/closed{\grip/wire/span{\grip/even{r1bex}{}}{1.0}{}}{1.55}}
+    \let\u/eg{\grip/closed{\grip/wire/span{\grip/even{r1beg}{}}{3.5}{}}{4.05}}
+    \let\u/ep{\grip/closed{\grip/wire/span{\grip/even{r1bep}{}}{4.7}{}}{5.25}}
+    \let\u/s{\grip/wire/span{\grip/even{r1bs}{}}{2.6}{5.9}}
+    \let\u/ys{\grip/wire/span{\grip/wire/bot{\grip/even{r1bys}{}}{y^*}}{5.9}{}}
+    \let\b/pb2{\grip/mapbox{r1bpb}{r1bb}{r1beb}{1.0}{\rho(g)}}
+    \let\b/px2{\grip/mapbox{r1bpx}{r1bx}{r1bex}{1.0}{\rho(g)}}
+    \let\s/cp2{\grip/copy{r1bcp}{r1bx}{r1bs}{2.2}{split}}
+    \let\b/g2{\grip/mapbox{r1bg}{r1bw}{r1beg}{3.5}{G}}
+    \let\b/ps2{\grip/mapbox{r1bps}{r1bx}{r1bep}{4.7}{\Psi}}
+    \let\b/ad2{\grip/mapbox{r1bad}{r1bx}{r1bys}{5.9}{+}}
+    \let\g/u2{\grip/group{r1bgg}{r1bcp,r1bg,r1bps,r1bad,r1beg,r1bep}{$\Gamma$}{}}
+    \let\st/1{\grip/rewrite{\fr/0}{unfold}{1}{r1agm}{\u/w#draw\u/b#draw\u/eb#draw\u/x#draw\u/ex#draw\u/eg#draw\u/ep#draw\u/s#draw\u/ys#draw\b/pb2#draw\b/px2#draw\s/cp2#draw\b/g2#draw\b/ps2#draw\b/ad2#draw\g/u2#draw}}
+    \let\v/w{\grip/wire/span{\grip/even{r1cw}{w}}{}{3.5}}
+    \let\v/b{\grip/wire/span{\grip/even{r1cb}{B}}{}{3.5}}
+    \let\v/eb{\grip/closed{\grip/wire/span{\grip/even{r1ceb}{}}{2.3}{}}{2.85}}
+    \let\v/x{\grip/wire/bot{\grip/even{r1cx}{x}}{y}}
+    \let\v/ex{\grip/closed{\grip/wire/span{\grip/even{r1cex}{}}{2.3}{}}{2.85}}
+    \let\v/eg{\grip/closed{\grip/wire/span{\grip/even{r1ceg}{}}{3.5}{}}{4.05}}
+    \let\v/ep{\grip/closed{\grip/wire/span{\grip/even{r1cep}{}}{4.7}{}}{5.25}}
+    \let\v/s{\grip/wire/span{\grip/even{r1cs}{}}{1.5}{5.9}}
+    \let\v/es{\grip/closed{\grip/wire/span{\grip/even{r1ces}{}}{2.3}{}}{2.85}}
+    \let\v/ys{\grip/wire/span{\grip/wire/bot{\grip/even{r1cys}{}}{y^*}}{5.9}{}}
+    \let\s/cp3{\grip/copy{r1ccp}{r1cx}{r1cs}{1.1}{split}}
+    \let\b/pb3{\grip/mapbox{r1cpb}{r1cb}{r1ceb}{2.3}{\rho(g)}}
+    \let\b/px3{\grip/mapbox{r1cpx}{r1cx}{r1cex}{2.3}{\rho(g)}}
+    \let\b/ps3s{\grip/mapbox{r1cprs}{r1cs}{r1ces}{2.3}{\rho(g)}}
+    \let\b/g3{\grip/mapbox{r1cg}{r1cw}{r1ceg}{3.5}{G}}
+    \let\b/ps3{\grip/mapbox{r1cps}{r1cx}{r1cep}{4.7}{\Psi}}
+    \let\b/ad3{\grip/mapbox{r1cad}{r1cx}{r1cys}{5.9}{+}}
+    \let\st/2{\grip/rewrite{\st/1#target}{M (copy)}{1}{r1bpx,r1bex,r1bcp}{\v/w#draw\v/b#draw\v/eb#draw\v/x#draw\v/ex#draw\v/eg#draw\v/ep#draw\v/s#draw\v/es#draw\v/ys#draw\s/cp3#draw\b/pb3#draw\b/px3#draw\b/ps3s#draw\b/g3#draw\b/ps3#draw\b/ad3#draw}}
+    \let\ch/1{\grip/chain{\st/1}{\st/2}}
+    \ch/1#draw
+  }
+
+  \grip/fig{
+    \let\w/w{\grip/wire/span{\grip/even{r2aw}{w}}{}{3.5}}
+    \let\w/b{\grip/wire/span{\grip/even{r2ab}{B}}{}{3.5}}
+    \let\w/eb{\grip/closed{\grip/wire/span{\grip/even{r2aeb}{}}{2.3}{}}{2.85}}
+    \let\w/x{\grip/wire/bot{\grip/even{r2ax}{x}}{y}}
+    \let\w/ex{\grip/closed{\grip/wire/span{\grip/even{r2aex}{}}{2.3}{}}{2.85}}
+    \let\w/eg{\grip/closed{\grip/wire/span{\grip/even{r2aeg}{}}{3.5}{}}{4.05}}
+    \let\w/ep{\grip/closed{\grip/wire/span{\grip/even{r2aep}{}}{4.7}{}}{5.25}}
+    \let\w/s{\grip/wire/span{\grip/even{r2as}{}}{1.5}{5.9}}
+    \let\w/es{\grip/closed{\grip/wire/span{\grip/even{r2aes}{}}{2.3}{}}{2.85}}
+    \let\w/ys{\grip/wire/span{\grip/wire/bot{\grip/even{r2ays}{}}{y^*}}{5.9}{}}
+    \let\s/cp1{\grip/copy{r2acp}{r2ax}{r2as}{1.1}{split}}
+    \let\b/pb1{\grip/mapbox{r2apb}{r2ab}{r2aeb}{2.3}{\rho(g)}}
+    \let\b/px1{\grip/mapbox{r2apx}{r2ax}{r2aex}{2.3}{\rho(g)}}
+    \let\b/ps1s{\grip/mapbox{r2aprs}{r2as}{r2aes}{2.3}{\rho(g)}}
+    \let\b/g1{\grip/mapbox{r2ag}{r2aw}{r2aeg}{3.5}{G}}
+    \let\b/ps1{\grip/mapbox{r2aps}{r2ax}{r2aep}{4.7}{\Psi}}
+    \let\b/ad1{\grip/mapbox{r2aad}{r2ax}{r2ays}{5.9}{+}}
+    \let\fr/0{\grip/frame/wide{6.6}{0.70}{\w/w#draw\w/b#draw\w/eb#draw\w/x#draw\w/ex#draw\w/eg#draw\w/ep#draw\w/s#draw\w/es#draw\w/ys#draw\s/cp1#draw\b/pb1#draw\b/px1#draw\b/ps1s#draw\b/g1#draw\b/ps1#draw\b/ad1#draw}}
+    \let\u/w{\grip/wire/span{\grip/even{r2bw}{w}}{}{2.2}}
+    \let\u/b{\grip/wire/span{\grip/even{r2bb}{B}}{}{2.2}}
+    \let\u/x{\grip/wire/bot{\grip/even{r2bx}{x}}{y}}
+    \let\u/eg{\grip/closed{\grip/wire/span{\grip/even{r2beg}{}}{2.2}{}}{2.75}}
+    \let\u/er{\grip/closed{\grip/wire/span{\grip/even{r2ber}{}}{3.4}{}}{3.95}}
+    \let\u/ep{\grip/closed{\grip/wire/span{\grip/even{r2bep}{}}{4.6}{}}{5.15}}
+    \let\u/s{\grip/wire/span{\grip/even{r2bs}{}}{1.5}{5.9}}
+    \let\u/es{\grip/closed{\grip/wire/span{\grip/even{r2bes}{}}{3.4}{}}{3.95}}
+    \let\u/ys{\grip/wire/span{\grip/wire/bot{\grip/even{r2bys}{}}{y^*}}{5.9}{}}
+    \let\s/cp2{\grip/copy{r2bcp}{r2bx}{r2bs}{1.1}{split}}
+    \let\b/g2{\grip/mapbox{r2bg}{r2bw}{r2beg}{2.2}{G}}
+    \let\b/pr2{\grip/mapbox{r2bpr}{r2bx}{r2ber}{3.4}{\rho(g)}}
+    \let\b/prs2{\grip/mapbox{r2bprs}{r2bs}{r2bes}{3.4}{\rho(g)}}
+    \let\b/ps2{\grip/mapbox{r2bps}{r2bx}{r2bep}{4.6}{\Psi}}
+    \let\b/ad2{\grip/mapbox{r2bad}{r2bx}{r2bys}{5.9}{+}}
+    \let\st/3{\grip/rewrite{\fr/0}{M ($G$)}{1}{r2apb,r2aeb,r2apx,r2aex,r2ag,r2aeg}{\u/w#draw\u/b#draw\u/x#draw\u/eg#draw\u/er#draw\u/ep#draw\u/s#draw\u/es#draw\u/ys#draw\s/cp2#draw\b/g2#draw\b/pr2#draw\b/prs2#draw\b/ps2#draw\b/ad2#draw}}
+    \let\v/w{\grip/wire/span{\grip/even{r2cw}{w}}{}{2.1}}
+    \let\v/b{\grip/wire/span{\grip/even{r2cb}{B}}{}{2.1}}
+    \let\v/x{\grip/wire/bot{\grip/even{r2cx}{x}}{y}}
+    \let\v/eg{\grip/closed{\grip/wire/span{\grip/even{r2ceg}{}}{2.1}{}}{2.65}}
+    \let\v/ep{\grip/closed{\grip/wire/span{\grip/even{r2cep}{}}{3.3}{}}{3.85}}
+    \let\v/er{\grip/closed{\grip/wire/span{\grip/even{r2cer}{}}{4.5}{}}{5.05}}
+    \let\v/s{\grip/wire/span{\grip/even{r2cs}{}}{1.4}{5.9}}
+    \let\v/es{\grip/closed{\grip/wire/span{\grip/even{r2ces}{}}{4.5}{}}{5.05}}
+    \let\v/ys{\grip/wire/span{\grip/wire/bot{\grip/even{r2cys}{}}{y^*}}{5.9}{}}
+    \let\s/cp3{\grip/copy{r2ccp}{r2cx}{r2cs}{1.0}{split}}
+    \let\b/g3{\grip/mapbox{r2cg}{r2cw}{r2ceg}{2.1}{G}}
+    \let\b/ps3{\grip/mapbox{r2cps}{r2cx}{r2cep}{3.3}{\Psi}}
+    \let\b/pr3{\grip/mapbox{r2cpr}{r2cx}{r2cer}{4.5}{\rho(g)}}
+    \let\b/prs3{\grip/mapbox{r2cprs}{r2cs}{r2ces}{4.5}{\rho(g)}}
+    \let\b/ad3{\grip/mapbox{r2cad}{r2cx}{r2cys}{5.9}{+}}
+    \let\st/4{\grip/rewrite{\st/3#target}{M ($\Psi$)}{1}{r2bpr,r2ber,r2bps,r2bep}{\v/w#draw\v/b#draw\v/x#draw\v/eg#draw\v/ep#draw\v/er#draw\v/s#draw\v/es#draw\v/ys#draw\s/cp3#draw\b/g3#draw\b/ps3#draw\b/pr3#draw\b/prs3#draw\b/ad3#draw}}
+    \let\ch/2{\grip/chain{\st/3}{\st/4}}
+    \ch/2#draw
+  }
+
+  \grip/fig{
+    \let\w/w{\grip/wire/span{\grip/even{r3aw}{w}}{}{2.1}}
+    \let\w/b{\grip/wire/span{\grip/even{r3ab}{B}}{}{2.1}}
+    \let\w/x{\grip/wire/bot{\grip/even{r3ax}{x}}{y}}
+    \let\w/eg{\grip/closed{\grip/wire/span{\grip/even{r3aeg}{}}{2.1}{}}{2.65}}
+    \let\w/ep{\grip/closed{\grip/wire/span{\grip/even{r3aep}{}}{3.3}{}}{3.85}}
+    \let\w/er{\grip/closed{\grip/wire/span{\grip/even{r3aer}{}}{4.5}{}}{5.05}}
+    \let\w/s{\grip/wire/span{\grip/even{r3as}{}}{1.4}{5.9}}
+    \let\w/es{\grip/closed{\grip/wire/span{\grip/even{r3aes}{}}{4.5}{}}{5.05}}
+    \let\w/ys{\grip/wire/span{\grip/wire/bot{\grip/even{r3ays}{}}{y^*}}{5.9}{}}
+    \let\s/cp1{\grip/copy{r3acp}{r3ax}{r3as}{1.0}{split}}
+    \let\b/g1{\grip/mapbox{r3ag}{r3aw}{r3aeg}{2.1}{G}}
+    \let\b/ps1{\grip/mapbox{r3aps}{r3ax}{r3aep}{3.3}{\Psi}}
+    \let\b/pr1{\grip/mapbox{r3apr}{r3ax}{r3aer}{4.5}{\rho(g)}}
+    \let\b/prs1{\grip/mapbox{r3aprs}{r3as}{r3aes}{4.5}{\rho(g)}}
+    \let\b/ad1{\grip/mapbox{r3aad}{r3ax}{r3ays}{5.9}{+}}
+    \let\fr/0{\grip/frame/wide{6.6}{0.70}{\w/w#draw\w/b#draw\w/x#draw\w/eg#draw\w/ep#draw\w/er#draw\w/s#draw\w/es#draw\w/ys#draw\s/cp1#draw\b/g1#draw\b/ps1#draw\b/pr1#draw\b/prs1#draw\b/ad1#draw}}
+    \let\u/w{\grip/wire/span{\grip/even{r3bw}{w}}{}{2.0}}
+    \let\u/b{\grip/wire/span{\grip/even{r3bb}{B}}{}{2.0}}
+    \let\u/x{\grip/wire/bot{\grip/even{r3bx}{x}}{y}}
+    \let\u/eg{\grip/closed{\grip/wire/span{\grip/even{r3beg}{}}{2.0}{}}{2.55}}
+    \let\u/ep{\grip/closed{\grip/wire/span{\grip/even{r3bep}{}}{3.2}{}}{3.75}}
+    \let\u/s{\grip/wire/span{\grip/even{r3bs}{}}{1.4}{4.4}}
+    \let\u/ea{\grip/closed{\grip/wire/span{\grip/even{r3bea}{}}{4.4}{}}{5.15}}
+    \let\u/ys{\grip/wire/span{\grip/wire/bot{\grip/even{r3bys}{}}{y^*}}{6.1}{}}
+    \let\s/cp2{\grip/copy{r3bcp}{r3bx}{r3bs}{1.0}{split}}
+    \let\b/g2{\grip/mapbox{r3bg}{r3bw}{r3beg}{2.0}{G}}
+    \let\b/ps2{\grip/mapbox{r3bps}{r3bx}{r3bep}{3.2}{\Psi}}
+    \let\b/ad2{\grip/mapbox{r3bad}{r3bx}{r3bea}{4.4}{+}}
+    \let\g/u2{\grip/group{r3bgg}{r3bcp,r3bg,r3bps,r3bad,r3beg,r3bep}{$\Gamma$}{}}
+    \let\b/pr2{\grip/mapbox{r3bpr}{r3bx}{r3bys}{6.1}{\rho(g)}}
+    \let\st/5{\grip/rewrite{\fr/0}{M ($+$)}{1}{r3apr,r3aer,r3aprs,r3aes,r3aad}{\u/w#draw\u/b#draw\u/x#draw\u/eg#draw\u/ep#draw\u/s#draw\u/ea#draw\u/ys#draw\s/cp2#draw\b/g2#draw\b/ps2#draw\b/ad2#draw\g/u2#draw\b/pr2#draw}}
+    \let\v/w{\grip/wire/span{\grip/even{r3cw}{w}}{}{2.4}}
+    \let\v/b{\grip/wire/span{\grip/even{r3cb}{B}}{}{2.4}}
+    \let\v/x{\grip/wire/bot{\grip/even{r3cx}{x}}{y}}
+    \let\v/e{\grip/closed{\grip/wire/span{\grip/even{r3ce}{}}{2.4}{}}{3.0}}
+    \let\v/ys{\grip/wire/span{\grip/wire/bot{\grip/even{r3cys}{}}{y^*}}{4.2}{}}
+    \let\b/gm3{\grip/mapbox{r3cgm}{r3cw}{r3ce}{2.4}{\Gamma}}
+    \let\b/pr3{\grip/mapbox{r3cpr}{r3cx}{r3cys}{4.2}{\rho(g)}}
+    \let\st/6{\grip/rewrite{\st/5#target}{fold}{1}{r3bcp,r3bg,r3bps,r3bad,r3beg,r3bep}{\v/w#draw\v/b#draw\v/x#draw\v/e#draw\v/ys#draw\b/gm3#draw\b/pr3#draw}}
+    \let\ch/3{\grip/chain/prod{\st/5}{\st/6}{1}}
+    \ch/3#draw
   }
 
   \p{\strong{Part (2).} Induction on #{L \ge 1} slides #{\rho(g)} past each
