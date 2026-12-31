@@ -1,0 +1,80 @@
+\import{fdip-macros}
+\meta{agent-authored}{true}
+\tag{fdip}
+\taxon{Definition}
+\title{Typed algebraic background groupoid and selector functor}
+\date{2026-12-30}
+
+\p{Under \ref{fdip-01W5}, define the \newvocab{typed algebraic background groupoid}
+#{\mathsf{B}_F} as follows:}
+
+\ul{
+\li{\strong{Objects.} An object of #{\mathsf{B}_F} is a tuple
+##{b = (K, w; P, m; G, H_F, \rho_G, e; D_F, \rho),}
+where #{(K, w)} is a finite connected weighted cellular complex over
+#{F}; #{P : C^0(K; F) \to C^0(K; F)} is a nonzero vertex-subset
+coordinate projector (#{P^2 = P = P^{\dagger_0}}, #{\operatorname{rank} P \ge 1},
+allowing #{P = \bbI} and restricting to a \vocabk{coordinate background}{fdip-000G}
+when #{F = \RR}, #{m > 0}, and #{0 < \operatorname{rank} P < |K_0|});
+#{m \in F} obeys #{m \ge 0}; #{e \in F\lbrack G\rbrack} is an idempotent
+(#{e^2 = e}) with selected sector #{H_e := \rho_G(e) H_F};
+#{D_F \in \operatorname{End}_F(H_F)} commutes with #{\rho_G(e)}; and
+#{\rho \in \operatorname{End}_F(H_e)^\times} is an invertible internal
+state operator.}
+\li{\strong{Twisted morphisms.} A morphism
+#{\phi = (g_K, \alpha, u_G) : b \to b'} consists of a weight-preserving
+cellular isomorphism #{g_K : (K, w) \xrightarrow{\sim} (K', w')} whose
+covariant vertex pushforward
+#{U_K : C^0(K; F) \xrightarrow{\sim} C^0(K'; F)}
+(#{U_K \delta_v := \delta_{g_K(v)}}) satisfies #{U_K P U_K^{-1} = P'}
+and #{m = m'}, a group isomorphism #{\alpha : G \xrightarrow{\sim} G'}
+satisfying #{\alpha(e) = e'} under its #{F}-linear extension
+#{F\lbrack G\rbrack \xrightarrow{\sim} F\lbrack G'\rbrack}, and an
+invertible linear intertwiner #{u_G : H_F \xrightarrow{\sim} H'_F}
+obeying
+##{u_G \rho_G(x) u_G^{-1} = \rho'_{G'}(\alpha(x)) \quad (x \in G), \qquad
+u_G D_F u_G^{-1} = D'_F, \qquad u_e \rho u_e^{-1} = \rho',}
+where #{u_e := u_G|_{H_e} : H_e \xrightarrow{\sim} H'_{e'}}. Morphisms
+compose componentwise, with inverse
+#{\phi^{-1} = (g_K^{-1}, \alpha^{-1}, u_G^{-1})}.}
+}
+
+\p{Write #{Q := L_w + m^2 \bbI} on #{C^0(K; F)}, with retained vertex
+set #{S := \{v \in K_0 : P\delta_v = \delta_v\}} and complement
+#{C := K_0 \setminus S}. Define the Schur-compressed precision on
+#{\im P = F^S} by #{Q_P := Q} when #{C = \varnothing} and
+##{Q_P := Q_{S S} - Q_{S C} Q_{C C}^{-1} Q_{C S}}
+when #{C \ne \varnothing} (where #{Q_{C C} = L_{C C} + m^2 \bbI} is
+positive definite over #{F} by \ref{fdip-01VH} because #{S \ne \varnothing}).
+Write #{p_{L_w}(t) := \det(t\bbI - L_w) \in F\lbrack t\rbrack}, and let
+#{\mathcal{B}_2(e F\lbrack G\rbrack e)} denote the multiset of
+isomorphism classes (with multiplicities) of simple Wedderburn factors
+of #{e F\lbrack G\rbrack e} that have degree #{2} over their centers
+(for #{F = \QQ}, determining their finite ramification sets and
+reduced-trace signatures at every real place of their centers per
+\ref{fdip-01VS}).}
+
+\p{Let #{\mathsf{S}_F} be the groupoid whose objects are tuples
+#{(K_0, S, H_e; Q_P, D_e, R_w, p_{L_w}, \Delta_\rho, \mathcal{I}_b)}
+over a finite vertex set #{K_0}, nonempty subset #{S \subseteq K_0},
+and finite-dimensional #{F}-vector space #{H_e}, and whose morphisms
+are pairs #{(U_K, u_e)} consisting of the pushforward #{U_K} of a
+bijection #{g_0 : K_0 \xrightarrow{\sim} K'_0} with #{g_0(S) = S'}
+(#{U_S := U_K|_{F^S}}) and a linear isomorphism
+#{u_e : H_e \xrightarrow{\sim} H'_{e'}} obeying
+##{\begin{aligned}
+U_S Q_P U_S^{-1} &= Q'_{P'}, &
+R_{w'}(g_0(x), g_0(y)) &= R_w(x, y), &
+p_{L_{w'}} &= p_{L_w},\\
+u_e D_e u_e^{-1} &= D'_{e'}, &
+\operatorname{Ad}_{u_e} \circ \Delta_\rho \circ \operatorname{Ad}_{u_e}^{-1} &= \Delta_{\rho'}, &
+\mathcal{I}_{b'} &= \mathcal{I}_b.
+\end{aligned}}
+The \newvocab{algebraic selector} #{\sigma_F : \mathsf{B}_F \to \mathsf{S}_F}
+assigns to #{b \in \mathsf{B}_F} the object
+##{\sigma_F(b) := \bigl(K_0, S, H_e;\; Q_P, D_e, R_w, p_{L_w}, \Delta_\rho, \mathcal{I}_b\bigr),}
+where #{D_e := D_F|_{H_e}}, #{R_w} is the ordered-field effective
+resistance (\ref{fdip-01VG}), #{\Delta_\rho(a) := \rho a \rho^{-1}} on
+#{\operatorname{End}_F(H_e)} (\ref{fdip-01W1}), and
+##{\mathcal{I}_b := \bigl(\dim_F H_e,\; \operatorname{rank} P,\; \mathcal{B}_2(e F\lbrack G\rbrack e)\bigr)}
+is the discrete stratum invariant of #{b}.}
