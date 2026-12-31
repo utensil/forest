@@ -36,43 +36,15 @@ P_e \ge \frac{H(X) - N_B - 1}{\log_2(|\mathcal{X}| - 1)} > 0.
 }
 
 \proof{
-\p{For (1), the #{N_B} commuting binary Hermitian operators #{M_i^A} have joint
-eigenvalues in #{\{-1, +1\}^{N_B}}, so the classical readout alphabet obeys
-#{|\mathcal{Y}| \le 2^{N_B}}. Non-negativity of conditional Shannon entropy
-and concavity of Shannon entropy give
-##{
-I(X; Y) = H(Y) - H(Y \mid X) \le H(Y) \le \log_2|\mathcal{Y}| \le N_B.
-}
-Even if #{B} encodes #{X} into arbitrary density operators #{\rho_x} on an
-#{N_B}-qubit register without preshared entanglement, writing average state
-#{\bar{\rho} := \sum_x p(x)\rho_x} and von Neumann entropy
-#{S(\rho) := -\operatorname{tr}(\rho\log_2\rho)}, Holevo's bound gives the
-identical unentangled ceiling:
-##{
-I(X; Y) \le \chi := S(\bar{\rho}) - \sum_x p(x) S(\rho_x)
-\le S(\bar{\rho}) \le \log_2 2^{N_B} = N_B.
-}}
+\p{For (1), the #{N_B} commuting binary Hermitian operators #{M_i^A} have at
+most #{2^{N_B}} joint outcomes, giving #{I(X; Y) \le H(Y) \le \log_2 2^{N_B} = N_B}
+\citet{sec. 2.3, eqs. (4)–(6)}{fields2022free}. For arbitrary unentangled
+#{N_B}-qubit state encodings #{\rho_x}, Holevo's bound gives the same ceiling
+#{I(X; Y) \le \chi \le S(\bar{\rho}) \le N_B}.}
 
-\p{For (2), define the binary error indicator #{E} taking value #{1} when
-#{\widehat{X}(Y) \neq X} and #{0} otherwise, so #{\mathbb{P}(E = 1) = P_e} and
-#{H(E) = H_2(P_e)}. Because #{E} is a deterministic function of #{(X, Y)}, the
-chain rule gives
-##{
-H(X \mid Y) = H(E, X \mid Y) = H(E \mid Y) + H(X \mid E, Y).
-}
-Conditioning reduces entropy, so #{H(E \mid Y) \le H_2(P_e)}. When #{E = 0},
-#{X = \widehat{X}(Y)} is fixed by #{Y}, so the #{E = 0} conditional entropy
-vanishes; when #{E = 1}, #{X} ranges over at most #{|\mathcal{X}| - 1} values
-distinct from #{\widehat{X}(Y)}, bounding the #{E = 1} term by
-#{\log_2(|\mathcal{X}| - 1)}.}
-
-\p{Combining these estimates with part (1) yields
-##{
-H(X) - N_B \le H(X) - I(X; Y) = H(X \mid Y)
-\le H_2(P_e) + P_e\log_2\bigl(|\mathcal{X}| - 1\bigr).
-}
-Setting #{P_e = 0} makes the right-hand side vanish, contradicting
-#{H(X) > N_B}; hence #{P_e > 0}. Since #{H_2(P_e) \le 1} and
-#{\log_2(|\mathcal{X}| - 1) > 0} for #{|\mathcal{X}| \ge 3}, rearranging gives
-the linear lower bound.}
+\p{For (2), invoking Fano's inequality
+#{H(X \mid Y) \le H_2(P_e) + P_e\log_2(|\mathcal{X}| - 1)} and combining it
+with #{H(X \mid Y) = H(X) - I(X; Y) \ge H(X) - N_B} from (1) yields the stated
+entropy bound directly. Setting #{P_e = 0} contradicts #{H(X) > N_B}, and using
+#{H_2(P_e) \le 1} for #{|\mathcal{X}| \ge 3} gives the linear lower bound.}
 }
