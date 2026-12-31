@@ -1,17 +1,160 @@
 \import{grip-macros}
+\import{grip-0002}
 \meta{agent-authored}{true}
 \tag{math}
 \tag{grip}
-\taxon{Remark}
-\title{Open problem: uniqueness of closed strand evaluation}
+\taxon{Proposition}
+\title{Closed-strand evaluation: abelian local reduction and non-abelian tetrahedral 6j obstruction}
 \date{2026-12-01}
+
+\p{\strong{Setting:} Algebraic (finite group #{G} over a splitting field #{k}
+of #{G} with #{\operatorname{char}(k) \nmid |G|}).}
 
 \p{By soundness of algebraic Strands evaluation (\ref{grip-003S},
 \ref{grip-003U}, \ref{grip-003X}, \ref{grip-0044}, \ref{grip-0046}), any two
-valid chains of local Strands rewrites (T1-T4, R0-R6, E1-E5) reducing a closed
-strand diagram to the empty diagram #{\varnothing} emit the exact same scalar
-in #{k}. Soundness, however, does not prove \em{confluence} or \em{existence of
-a local normal-form strategy}: whether every closed strand diagram over a
-splitting field of characteristic not dividing #{|G|} reduces purely by local
-applications of R1-R6 and E1-E4 to a scalar without introducing global basis
-expansions remains open.}
+valid local rewrite chains reducing a closed strand diagram to the empty
+diagram #{\varnothing} emit the exact same scalar in #{k}. The existence of a
+purely local normal-form reduction splits sharply between abelian and
+non-abelian groups:}
+
+\ol{
+  \li{\p{\strong{Abelian local reduction.} If #{G} is finite abelian, then every
+  irreducible representation #{\rho \in \widehat{G}} is 1-dimensional, and
+  every closed Strands diagram built from plaquette weights, transport coupons,
+  dual bends, unary intertwiner coupons (\ref{grip-003U} (2)), and arbitrary
+  #{m}-strand averaging beads #{P_G} reduces purely locally to a scalar in #{k}
+  with zero #{6j} recoupling data. Specifically, E2 (\ref{grip-0040}) splits
+  reducible strands into 1-dimensional irreducibles, R1 and the 1-dimensional
+  abelian bead identity}
+  ##{
+    P_G
+    = \delta_{\rho_1 \cdots \rho_m, \mathbf{1}}\,
+      \grip/id_{V_{\rho_1} \otimes \dots \otimes V_{\rho_m}}
+  }
+  \p{eliminate every averaging bead without creating trivalent vertices, E1 and
+  E3 clear dual bends and unary intertwiners, and R0, T1–T4, and R3 evaluate the
+  remaining loops. (External multivalent intertwiners on #{K_4} over
+  #{(\mathbb{Z}/2\mathbb{Z})^2} still require E4 topologically, though with
+  trivial #{1 \times 1} associators.)}}
+
+  \li{\p{\strong{General non-abelian tetrahedral #{6j} obstruction.} Let #{G} be
+  any finite group over #{k} (#{\operatorname{char}(k) \nmid |G|}) and let
+  #{\rho \in \widehat{G}} be a self-dual irreducible representation with
+  #{\dim_k V_{\rho} \ge 2} and a nonzero trivalent intertwiner}
+  ##{
+    \iota \in \operatorname{Hom}_{k[G]}(V_{\rho}^{\otimes 3}, k).
+  }
+  \p{Form the closed tetrahedral strand network #{K_4} on 4 copies of #{\iota}
+  and 6 #{\rho}-edges (equivalently arising as a summand after E2-splitting 2
+  copies of the 3-strand averaging bead #{P_G} on #{V_{\rho}^{\otimes 3}},
+  each bead splitting into 2 trivalent intertwiners):}
+  \grip/strand/tetra
+  \p{Then #{K_4} is 3-edge-connected and contains zero local redexes for
+  T1–T4, R0–R6, E1, or E3. Applying E2 to adjacent edges creates a bubble that
+  E3 collapses back to #{K_4}, while applying E2 to opposite edges yields
+  3-edge-connected triangular-prism summands (6 trivalent vertices, 9 edges,
+  0 bubbles) for every nontrivial intermediate irreducible
+  #{\sigma \neq \mathbf{1}}. Consequently, evaluating #{K_4} without global
+  basis expansion strictly requires E4 (\ref{grip-0043}) supplemented with
+  numerical #{6j} recoupling data.}}
+
+  \li{\p{\strong{Non-vacuity and non-vanishing family (#{S_n}, #{n \ge 4}).} For
+  the symmetric group #{S_n} (#{n \ge 3}, #{\operatorname{char}(k) \nmid n!})
+  on its standard self-dual #{(n - 1)}-dimensional irreducible representation}
+  ##{
+    V_{n-1} := \Bigl\{x \in k^n : \sum_{i=1}^{n} x_i = 0\Bigr\},
+    \qquad
+    \iota(x, y, z) := \sum_{i=1}^{n} x_i y_i z_i,
+  }
+  \p{with inverse pairing #{P_{ij} = \delta_{ij} - 1/n}, the theta and
+  tetrahedral contractions #{\Theta_n} and #{\Delta_n} evaluate to}
+  ##{
+    \begin{aligned}
+      \Theta_n &= \frac{(n - 1)(n - 2)}{n},
+      &\qquad
+      \Delta_n &= \frac{(n - 1)(n - 2)(n - 3)}{n^2}, \\
+      \frac{\Delta_n}{\Theta_n^2} &= \frac{n - 3}{(n - 1)(n - 2)}.
+    \end{aligned}
+  }
+  \p{At #{n = 3} (#{S_3}), #{\Delta_3 = 0} accidentally because #{K_4} is
+  non-bipartite, whereas for every #{n \ge 4} with
+  #{\operatorname{char}(k) \nmid n!(n - 3)} the tetrahedral invariant is
+  strictly nonzero (for instance #{\Delta_4 / \Theta_4^2 = 1/6} for #{S_4}).}}
+}
+
+\p{\strong{Open boundary.} While (1) resolves abelian local evaluation and (2)
+proves that E4 plus #{6j} recoupling data are strictly required in the
+non-abelian band, confluence and termination of the #{6j}-augmented local
+rewrite system on arbitrary closed strand diagrams remain open.}
+
+\proof{
+  \p{For (1), because #{G} is finite abelian over a splitting field #{k} with
+  #{\operatorname{char}(k) \nmid |G|}, every #{\rho \in \widehat{G}} is a
+  1-dimensional character #{G \to k^{\times}}. Applying E2 (\ref{grip-0040})
+  splits every reducible wire into 1-dimensional irreducibles. On
+  #{V_{\rho_1} \otimes \dots \otimes V_{\rho_m}}, each #{g \in G} acts by the
+  scalar #{\rho_1(g) \cdots \rho_m(g)}, so character orthogonality yields}
+
+  ##{
+    P_G
+    = \frac{1}{|G|} \sum_{g \in G} \rho_1(g) \cdots \rho_m(g)\, \grip/id
+    = \delta_{\rho_1 \cdots \rho_m, \mathbf{1}}\, \grip/id.
+  }
+
+  \p{Replacing every #{m}-strand bead (and every plaquette via R1) eliminates
+  all beads while keeping every strand unary. By Schur's lemma (E1, E3), every
+  unary intertwiner reduces to a scalar multiple of the identity or zero, and
+  each remaining closed 1-dimensional loop evaluates by R0, T1–T4, and R3.}
+
+  \p{For (2), #{K_4} has 4 trivalent vertices and 6 #{\rho}-edges, with no
+  beads, transport coupons, or unary intertwiners, so T1–T4, R0–R6, and E1 do
+  not match. Because #{K_4} is 3-edge-connected, it has no 1-edge loop (ruling
+  out R3) and no 2-edge parallel bubble (ruling out E3).}
+
+  \p{Applying E2 across two edges sharing a vertex inserts a 2-edge bubble at
+  that vertex, which E3 collapses back to #{K_4}. Applying E2 across two
+  opposite edges replaces them with a sum over #{\sigma \in \widehat{G}} of
+  pairs of trivalent intertwiners joined by a #{\sigma}-edge. For
+  #{\sigma \neq \mathbf{1}}, the resulting graph is the 3-regular triangular
+  prism (6 vertices, 9 edges, girth 3, still 3-edge-connected), so no local
+  rule other than E4 (\ref{grip-0043}) applies.}
+
+  \p{For (3), in ambient coordinates on #{k^n}, the orthogonal projection onto
+  #{V_{n-1}} is #{P_{ij} = \delta_{ij} - 1/n}, so each edge contracts with
+  #{P_{ij}} and each vertex sums one index #{a \in \{1, \dots, n\}}. Setting
+  #{d := (n - 1)/n} and #{o := -1/n}, the theta graph sums over pairs
+  #{(a, b)}:}
+
+  ##{
+    \Theta_n = \sum_{a, b = 1}^{n} P_{ab}^3
+    = n d^3 + n(n - 1) o^3
+    = \frac{(n - 1)(n - 2)}{n}.
+  }
+
+  \p{Similarly, the tetrahedral contraction}
+
+  ##{
+    \Delta_n = \sum_{a, b, c, d = 1}^{n} P_{ab} P_{ac} P_{ad} P_{bc} P_{bd} P_{cd}
+  }
+
+  \p{splits over the 5 set-partition types of #{(a, b, c, d)}:}
+
+  ##{
+    \begin{aligned}
+      \Delta_n
+      &= n d^6 + 4 n(n - 1) d^3 o^3 + 3 n(n - 1) d^2 o^4 \\
+      &\quad + 6 n(n - 1)(n - 2) d o^5 + n(n - 1)(n - 2)(n - 3) o^6 \\
+      &= \frac{(n - 1)(n - 2)(n - 3)}{n^2}.
+    \end{aligned}
+  }
+
+  \p{Dividing by #{\Theta_n^2} gives
+  #{\Delta_n / \Theta_n^2 = (n - 3) / ((n - 1)(n - 2))}, nonzero whenever
+  #{n \ge 4} and #{\operatorname{char}(k) \nmid n!(n - 3)}. At #{n = 3}, after
+  adjoining a primitive cube root of unity #{\omega} to #{k} (valid since
+  #{\operatorname{char}(k) \nmid 6} and #{\Delta_3 \in k} is invariant under
+  base change), the 3-cycle eigenbasis #{\{e_+, e_-\}} of #{V_2} pairs #{e_+}
+  with #{e_-} while #{\iota} is supported only on #{(e_+, e_+, e_+)} and
+  #{(e_-, e_-, e_-)}, so any nonzero term would properly 2-color #{K_4},
+  impossible because #{K_4} is non-bipartite.}
+}
