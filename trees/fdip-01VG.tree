@@ -9,23 +9,27 @@
 \vocabk{effective resistance}{fdip-01VF} and
 \vocabk{resistance quadratic form}{fdip-01VF}, and let #{L_w^+} denote
 the unique pseudoinverse of #{L_w} on #{C^0(K; F)} vanishing on
-#{F \cdot \mathbf{1}} and satisfying #{L_w L_w^+ c = c} on #{V_R}.
-Then, purely over the ordered field #{F}:}
+#{F \cdot \mathbf{1}}, preserving #{V_R} (#{\im L_w^+ \subseteq V_R}),
+and satisfying #{L_w L_w^+ c = c} on #{V_R}. Then, purely over #{F}:}
 
 \ol{
 \li{\strong{Equivalent algebraic formulas.} For distinct #{x, y \in V},
 ##{R_w(x, y) = \langle \delta_x - \delta_y,\, L_w^+(\delta_x - \delta_y) \rangle_0
 = \frac{T_{K / \{x, y\}}(w_1)}{T_K(w_1)},}
 where #{T_K(w_1)} is the spanning-tree polynomial of \ref{fdip-005V}
-and #{K / \{x, y\}} identifies #{x} and #{y}. Equivalently, with the
-vertex-weighted Riesz functionals #{\tilde{\delta}_x := w_0(x)^{-1}\delta_x},
+and #{K / \{x, y\}} identifies #{x} and #{y}. Whenever positive vertex
+weights #{w_0 : V \to F^+} are supplied, letting #{\Delta_w^+} be the
+#{\langle\cdot,\cdot\rangle_w}-orthogonal pseudoinverse of #{\Delta_w}
+vanishing on #{F \cdot \mathbf{1}} and preserving
+#{\mathbf{1}^{\perp_w} = W_0^{-1} V_R}, the Riesz functionals
+#{\tilde{\delta}_x := w_0(x)^{-1}\delta_x} satisfy
 ##{R_w(x, y)
 = \langle \tilde{\delta}_x - \tilde{\delta}_y,\,
 \Delta_w^+(\tilde{\delta}_x - \tilde{\delta}_y) \rangle_w.}}
 \li{\strong{Metric axioms over #{F}.} The nonnegative map
-#{R_w : V \times V \to F}
-is a metric on #{V}, generalizing \ref{fdip-01OD} and the gasket
-harmonic structure \ref{fdip-00EZ} (\citet{Theorem 2.1.14}{kigami2001fractals},
+#{R_w : V \times V \to F} is a metric on #{V}, generalizing
+\ref{fdip-01OD} and the gasket harmonic structure \ref{fdip-00EZ}
+(\citet{Theorem 2.1.14}{kigami2001fractals},
 \citek{kleinrandic1993resistance}).}
 \li{\strong{Negative-type quadratic space.} For every #{c \in V_R},
 #{q_R(c) = \langle c, L_w^+ c \rangle_0}, so #{(V_R, q_R)} is a
@@ -34,22 +38,36 @@ positive-definite Euclidean quadratic space over #{F} satisfying
 }
 
 \proof{
-\p{For distinct #{x, y \in V}, put #{u_{x, y} := L_w^+(\delta_x - \delta_y)},
-so #{L_w u_{x, y} = \delta_x - \delta_y} and
+\p{Since #{L_w} is #{\langle\cdot,\cdot\rangle_0}-symmetric and
+invertible on #{V_R = \mathbf{1}^\perp}, the condition
+#{\im L_w^+ \subseteq V_R} determines #{L_w^+} uniquely and makes it
+symmetric. For distinct #{x, y \in V}, put
+#{u_{x, y} := L_w^+(\delta_x - \delta_y)}, so
+#{L_w u_{x, y} = \delta_x - \delta_y} and
 #{Q_w(u_{x, y}) = u_{x, y}(x) - u_{x, y}(y) > 0}. Set
 ##{h := \frac{u_{x, y} - u_{x, y}(y)\mathbf{1}}{u_{x, y}(x) - u_{x, y}(y)}.}
 Then #{h(x) = 1}, #{h(y) = 0}, and #{(L_w h)(z) = 0} for
-#{z \notin \{x, y\}}. By the Pythagorean projection of \ref{fdip-01Q6},
-#{h} uniquely minimizes #{Q_w}, yielding
+#{z \notin \{x, y\}}; by \ref{fdip-01Q6}, #{h} uniquely minimizes
+#{Q_w}, giving
 ##{R_w(x, y) = Q_w(h)^{-1} = u_{x, y}(x) - u_{x, y}(y)
 = \langle \delta_x - \delta_y,\, L_w^+(\delta_x - \delta_y)\rangle_0.}}
 
-\p{Deleting row and column #{y} yields the grounded Laplacian #{L_w^{(y)}},
-whose #{(x, x)} inverse entry equals #{R_w(x, y)}. By Cramer's rule and
-the matrix-tree identity of \ref{fdip-005V}, that ratio equals
-#{T_{K / \{x, y\}}(w_1) / T_K(w_1)}. The #{\Delta_w^+} identity follows
-from #{\langle \tilde{\delta}_x, f \rangle_w = f(x)} and
-#{\langle f, \Delta_w f \rangle_w = Q_w(f)}.}
+\p{Deleting row and column #{y} yields the grounded Laplacian
+#{L_w^{(y)} = B_y W_1 B_y^T}, whose #{(x, x)} inverse entry equals
+#{R_w(x, y)}. By Cauchy–Binet over #{\ZZ\lbrack w_1(e)\rbrack}
+(extending \ref{fdip-005V} to any ordered field #{F} without square
+roots), #{\det L_w^{(y)} = T_K(w_1)}. Deleting row and column #{x} from
+#{L_w^{(y)}} yields the grounded Laplacian of #{K / \{x, y\}} at the
+merged vertex #{\{x, y\}}, so Cramer's rule gives
+#{R_w(x, y) = T_{K / \{x, y\}}(w_1) / T_K(w_1)}.}
+
+\p{When #{w_0 > 0} is supplied,
+#{\tilde{\delta}_x - \tilde{\delta}_y = W_0^{-1}(\delta_x - \delta_y)}
+lies in #{\mathbf{1}^{\perp_w}}, so
+#{v := \Delta_w^+(\tilde{\delta}_x - \tilde{\delta}_y)} obeys
+#{L_w v = W_0 \Delta_w v = \delta_x - \delta_y}. Hence #{v - u_{x, y} \in F \cdot \mathbf{1}} and
+##{\langle \tilde{\delta}_x - \tilde{\delta}_y, v \rangle_w
+= v(x) - v(y) = R_w(x, y).}}
 
 \p{Symmetry and definiteness follow from Item 1. For the triangle
 inequality over #{F}, #{(L_w u_{x, y})(v) = 0} for #{v \notin \{x, y\}}
@@ -61,8 +79,8 @@ u_{x, z}(x) - u_{x, z}(y)
 &= \langle \delta_x - \delta_y,\, L_w^+(\delta_x - \delta_z)\rangle_0\\
 &= u_{x, y}(x) - u_{x, y}(z) \le u_{x, y}(x) - u_{x, y}(y) = R_w(x, y).
 \end{aligned}}
-Adding the analogous bound #{u_{x, z}(y) - u_{x, z}(z) \le R_w(y, z)}
-yields #{R_w(x, z) \le R_w(x, y) + R_w(y, z)}.}
+Adding #{u_{x, z}(y) - u_{x, z}(z) \le R_w(y, z)} yields
+#{R_w(x, z) \le R_w(x, y) + R_w(y, z)}.}
 
 \p{For Item 3, expanding
 #{R_w(x, y) = (L_w^+)_{x x} + (L_w^+)_{y y} - 2(L_w^+)_{x y}} inside
