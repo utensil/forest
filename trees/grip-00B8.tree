@@ -8,84 +8,12 @@
 \date{2026-12-05}
 
 \p{\strong{Setting:} Smooth band on finite-dimensional real Euclidean spaces
-#{X} and #{\Theta} (\ref{grip-00BR}). We first record the three-step stationary
-closing of one residual block #{B_{\theta}(x) = x + F_{\theta}(x)} coupled to a
-#{C^2} terminal loss #{\ell : X \to \mathbb{R}} (direct substitution also holds
-for #{C^1}), and then assemble the branch #{F_{\theta}}, the residual block
-#{B_{\theta}}, and the #{L}-block stack #{S_L} bottom-up by rule Def
-(\ref{grip-00BH}, \ref{grip-00BL}) to obtain the architecture figure of
-\citet{Figure 2}{he2016deep}.}
-
-\p{\strong{1. Three-step stationary closing of one residual block.} Gluing the
-residual map box #{B_{\theta}(x) = x + F_{\theta}(x)} to the loss box
-#{\ell(y)} forms the Circuits action box on #{(x, \theta; y, \eta)}:}
-
-##{
-  A(x, \theta;\, y, \eta)
-  := \ell(y) + \bigl\langle \eta,\, x + F_{\theta}(x) - y \bigr\rangle
-  \qquad (\eta \in X^* \cong X).
-}
-
-\p{Closing #{\eta} alone violates Design choice D6 because
-#{\partial^2_{\eta\eta} A = 0} is singular. Closing the paired internal wires
-#{(y, \eta) \in X \oplus X^*} jointly by rule S (\ref{grip-00BE},
-\ref{grip-00AZ} (2)) yields the closed action #{A^*(x, \theta) = \ell(x + F_{\theta}(x))}
-with running scalar #{1}:}
-
-\grip/fig{
-  \let\w/x{\grip/closed{\grip/even{c1x}{X}}{3.6}}
-  \let\w/t{\grip/wire/span{\grip/even{c1t}{\Theta}}{}{1.3}}
-  \let\w/e{\grip/closed{\grip/wire/span{\grip/even{c1e}{}}{1.3}{}}{2.1}}
-  \let\b/b{\grip/mapbox{c1b}{c1x}{c1e}{1.3}{B}}
-  \let\b/l{\grip/actionbox{c1l}{c1x}{c1x}{2.9}{\ell}}
-  \let\fr/0{\grip/frame/wide{3.8}{0.90}{\w/x#draw\w/t#draw\w/e#draw\b/b#draw\b/l#draw}}
-  \let\u/x{\grip/wire/span{\grip/even{c2x}{X}}{}{2.0}}
-  \let\u/t{\grip/wire/span{\grip/even{c2t}{\Theta}}{}{2.0}}
-  \let\b/a{\grip/actionbox{c2a}{c2x}{c2t}{2.0}{\ell(x + F(\theta, x))}}
-  \let\st/s{\grip/rewrite{\fr/0}{S}{1}{c1b,c1e,c1l,c1x}{\u/x#draw\u/t#draw\b/a#draw}}
-  \let\sp/s{\grip/step/prod{\st/s}{1}}
-  \sp/s#draw
-}
-
-\ol{
-  \li{\strong{Joint stationary closing (rule S).} Differentiating #{A} in
-  #{(\eta, y)} gives #{\partial_{\eta} A = x + F_{\theta}(x) - y = 0} and
-  #{\partial_y A = \nabla \ell(y) - \eta = 0}, with invertible joint Hessian}
-  ##{
-    \partial^2_{(y, \eta)} A
-    = \begin{pmatrix} \nabla^2 \ell(y) & -\grip/id_X \\ -\grip/id_X & 0 \end{pmatrix},
-    \qquad
-    \det \partial^2_{(y, \eta)} A = (-1)^{\dim X}.
-  }
-  \p{Rule S (\ref{grip-00AZ} (2)) solves globally and uniquely to
-  #{y^* = x + F_{\theta}(x)} and #{\eta^* = \nabla \ell(y^*)}, yielding
-  #{A^*(x, \theta) = \ell(x + F_{\theta}(x))}.}
-
-  \li{\strong{Parameter gradient (rule E in #{\theta}).} Applying rule E
-  (\ref{grip-00BK}) on #{\Theta} evaluates directly at #{(y^*, \eta^*)}:}
-  ##{
-    \nabla_{\theta} A^*(x, \theta)
-    = \bigl(D_{\theta} F_{\theta}(x)\bigr)^{\dagger} \eta^*
-    = \bigl(D_{\theta} F_{\theta}(x)\bigr)^{\dagger} \nabla \ell(y^*).
-  }
-
-  \li{\strong{Residual gradient highway (rule E in #{x} with rule M).} Because
-  #{x} enters both the identity skip and #{F_{\theta}} through a copy spider,
-  copy and add duality (\ref{grip-00B2} (3)) sums the two pullbacks:}
-  ##{
-    \nabla_x A^*(x, \theta)
-    = \eta^* + \bigl(D_x F_{\theta}(x)\bigr)^{\dagger} \eta^*
-    = \bigl(\grip/id_X + D_x F_{\theta}(x)\bigr)^{\dagger} \nabla \ell(y^*).
-  }
-}
-
-\p{\strong{2. Building up the branch #{F_{\theta}} and the residual block
-#{B_{\theta}}.} Starting from the two affine layers #{W_1} (with bias #{b_1}),
-smooth activation #{\sigma}, and #{W_2} (with bias #{b_2}), two folds under
-rule Def (\ref{grip-00BH}, \ref{grip-00BL}) first package the stack into the
-branch box #{F_{\theta}} and then package copy, #{F_{\theta}}, and addition
-#{+} into the residual block #{B_{\theta}} (with parameter subscript #{\theta}
-held fixed as a box label, \ref{grip-00AV}):}
+#{X} and #{\Theta} (\ref{grip-00BR}). Starting from two affine layers #{W_1}
+(with bias #{b_1}), smooth activation #{\sigma}, and #{W_2} (with bias #{b_2}),
+two bottom-up folds by rule Def (\ref{grip-00BH}, \ref{grip-00BL}) package the
+stack into the branch #{F_{\theta}} and then package the copy skip,
+#{F_{\theta}}, and addition #{+} into the residual block #{B_{\theta}} (with
+parameters held as subscript #{\theta}, \ref{grip-00AV}):}
 
 \grip/fig{
   \let\w/s{\grip/wire/span{\grip/even{f1s}{}}{1.4}{5.8}}
@@ -118,13 +46,10 @@ held fixed as a box label, \ref{grip-00AV}):}
   \ch/b#draw
 }
 
-\p{\strong{3. Assembling the #{L}-block residual stream.} Stacking blocks
-#{B_{\theta_1}, \dots, B_{\theta_L}} vertically (with internal multiplier
-stubs capped, and drawn inside a repeated group outline with badge
-#{L \times}) folds by rule Def into the residual stack #{S_L}. The left frame
-below (with each block expanded as in the middle frame above) is the resembling
-residual-stream figure matching \citet{Figure 2}{he2016deep}, and serves as the
-starting frame of the top-level backpropagation derivation in \ref{grip-00BS}:}
+\p{Stacking #{L} blocks #{B_{\theta_1}, \dots, B_{\theta_L}} vertically folds
+by rule Def into the residual stream #{S_L} (matching \citet{Figure 2}{he2016deep}
+up to smooth #{\sigma} and visible capped multiplier stubs), which enters the
+top-level backpropagation derivation of \ref{grip-00BS} directly:}
 
 \grip/fig{
   \let\w/x{\grip/wire/bot{\grip/even{s1x}{X_0}}{X_L}}
@@ -141,13 +66,3 @@ starting frame of the top-level backpropagation derivation in \ref{grip-00BS}:}
   \let\sp/s{\grip/step/prod{\st/s}{1}}
   \sp/s#draw
 }
-
-\p{\strong{Resemblance check against \citet{Figure 2}{he2016deep}.} The folded
-block #{B_{\theta}} and #{L \times} stack #{S_L} match He et al. Fig. 2 top to
-bottom (two weight layers, copy-spider identity skip, bottom addition, and
-repeated stack), differing only in three deliberate Circuits conventions:
-smooth activation #{\sigma} replaces the non-smooth rectified linear unit
-([residual stream](grip-00BR)), short capped multiplier stubs stay visible below
-internal map boxes (\ref{grip-00BH}), and weights appear as box subscripts
-#{\theta} until differentiated on an explicit wire #{\Theta} (\ref{grip-00AV},
-\ref{grip-00BT}).}

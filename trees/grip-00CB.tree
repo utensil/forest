@@ -12,9 +12,9 @@ second moment #{m_2 := \mathbb{E}_{q_0}[\|X_0\|^2] < \infty} and a
 \newvocab{noise schedule} #{\beta_1, \dots, \beta_T \in (0, 1)}. Set
 #{\alpha_t := 1 - \beta_t} and #{\bar{\alpha}_t := \prod_{s=1}^t \alpha_s} for
 #{1 \le t \le T}. A \newvocab{denoising diffusion probabilistic model} (DDPM,
-\citet{Section 2}{ho2020denoising}) pairs a fixed \newvocab{forward kernel}
-#{q(x_t \mid x_{t-1})} with a parameterized \newvocab{reverse kernel}
-#{p_{\theta}(x_{t-1} \mid x_t)}:}
+\citet{Equation 4, Section 3.2}{ho2020denoising}) pairs a fixed
+\newvocab{forward kernel} #{q(x_t \mid x_{t-1})} with a parameterized
+\newvocab{reverse kernel} #{p_{\theta}(x_{t-1} \mid x_t)}:}
 
 ##{
   \begin{aligned}
@@ -27,14 +27,14 @@ second moment #{m_2 := \mathbb{E}_{q_0}[\|X_0\|^2] < \infty} and a
 
 \p{where #{\sigma_t > 0} is a fixed reverse variance and
 #{\mu_{\theta}(x_t, t)} is formed from an opaque smooth denoiser network
-#{\varepsilon_{\theta}(x_t, t)} (or equivalently a score network
-#{s_{\theta}(x_t, t) := -\varepsilon_{\theta}(x_t, t) / \sqrt{1 - \bar{\alpha}_t}}).
-Let #{p_t(x) := \int q(x \mid x_0)\, q_0(dx_0)} denote the marginal law (and
-smooth density) of #{X_t} at step #{t \ge 1}; its \newvocab{score} is the
-gradient #{\nabla_x \log p_t(x)}. In Grip's quadratic band of Circuits
-(\vocabk{Gaussian Markov kernels}{grip-0093}, interface IP6 in \ref{grip-005P}),
-each forward step #{q_t} is a normalized Gaussian kernel box on
-#{\mathbb{R}^d}:}
+#{\varepsilon_{\theta}(x_t, t)}. Let
+#{p_t(x) := \int q(x \mid x_0)\, q_0(dx_0)} denote the marginal law of #{X_t}
+(#{t \ge 1}); its \newvocab{score} is #{\nabla_x \log p_t(x)}, and as
+#{\bar{\alpha}_t \to 0}, #{p_t} mixes toward #{\mathcal{N}(0, I_d)} in
+Wasserstein-#{2} distance (\citet{Section 2}{ho2020denoising}). In Grip's
+quadratic band of Circuits (\vocabk{Gaussian Markov kernels}{grip-0093},
+interface IP6 in \ref{grip-005P}), each forward step #{q_t} is a normalized
+Gaussian kernel box on #{\mathbb{R}^d}:}
 
 \grip/fig{
   \let\w/x{\grip/wire/bot{\grip/even{k1x}{x_{t-1}}}{x_t}}
@@ -43,34 +43,11 @@ each forward step #{q_t} is a normalized Gaussian kernel box on
   \fr/0#draw
 }
 
-\p{\strong{Forward mixing bound (following \citet{Section 2}{ho2020denoising}).}
-Writing the #{t}-step forward sample as
-#{X_t = \sqrt{\bar{\alpha}_t}\, X_0 + \sqrt{1 - \bar{\alpha}_t}\, \varepsilon}
-with #{\varepsilon \sim \mathcal{N}(0, I_d)} independent of #{X_0}, the
-coupling #{(X_t, \varepsilon)} uses #{\mathbb{E}[\langle X_0, \varepsilon \rangle] = 0}
-and #{\mathbb{E}[\|\varepsilon\|^2] = d} to bound the squared Wasserstein-#{2}
-distance of the marginal law #{p_t} from #{\mathcal{N}(0, I_d)}:}
-
-##{
-  W_2^2\bigl(p_t,\, \mathcal{N}(0, I_d)\bigr)
-  \le \mathbb{E}\bigl[\|X_t - \varepsilon\|^2\bigr]
-  = \bar{\alpha}_t\, m_2 + d\bigl(1 - \sqrt{1 - \bar{\alpha}_t}\bigr)^2
-  \xrightarrow{\;\bar{\alpha}_t \to 0\;} 0.
-}
-
-\p{\strong{Physics counterparts and substantive differences.} Forward steps
-#{q_t} correspond to discrete Ornstein-Uhlenbeck propagators rendered as
-quadratic-band \vocabk{Gaussian Markov kernels}{grip-0093} (\ref{grip-004D},
-interface IP6 in \ref{grip-005P}), while reverse steps #{p_{\theta, t}}
-correspond to controlled time-reversed transitions driven by the opaque
-denoiser #{\varepsilon_{\theta}} (\ref{grip-00CE}). Three boundaries separate
-diffusion models (\citek{ho2020denoising}) from the quadratic and stationary
-bands: (i) at #{t = 1}, the conditional posterior degenerates to a Dirac mass
-outside rule C6 (\ref{grip-00BB}), and general non-Gaussian data laws #{q_0}
-sit outside IP6 (\ref{grip-005P}); (ii) because the true reverse marginal
-#{q(x_{t-1} \mid x_t)} is non-Gaussian for general #{q_0}, multi-step reverse
-marginalization leaves rule C2; and (iii) while denoising score matching
-(\citek{vincent2011connection}, \ref{grip-00CF}) differentiates an outer
-expectation over #{(X_0, \varepsilon)} by one analytic step, integrating over
-closed #{X_0} yields Tweedie's posterior mean (\citek{efron2011tweedie}) rather
-than rule E's stationary value (\ref{grip-00CG}, \ref{grip-00CN}).}
+\p{\strong{Physics counterparts and boundaries.} Forward kernels #{q_t}
+correspond to discrete Ornstein-Uhlenbeck propagators (\ref{grip-004D},
+\ref{grip-005P}), while reverse steps #{p_{\theta, t}} correspond to controlled
+time-reversed transitions driven by #{\varepsilon_{\theta}} (\ref{grip-00CP}).
+Outside the quadratic band, #{t = 1} degenerates to a Dirac mass outside rule
+C6 (\ref{grip-00CP}), general data laws #{q_0} leave IP6 (\ref{grip-005P}), and
+integrating over closed #{X_0} yields Tweedie's posterior mean rather than rule
+E's stationary value (\ref{grip-00CG}, \ref{grip-00BD}).}

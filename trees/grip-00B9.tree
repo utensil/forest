@@ -4,81 +4,18 @@
 \tag{math}
 \tag{grip}
 \taxon{Example}
-\title{Transformer encoder layer: assembly from attention to the encoder column}
+\title{Transformer encoder layer: assembly from attention to the encoder block}
 \date{2026-12-06}
 
 \p{\strong{Setting:} Smooth band on #{X \in \mathbb{R}^{n \times d}} with #{h}
-heads of width #{d_h = d / h} and #{\varepsilon > 0} (\ref{grip-00BV}). We
-assemble the Transformer encoder bottom-up by rule Def (\ref{grip-00BH},
-\ref{grip-00BL}) in the exact order of
-\citet{Figures 1 and 2}{vaswani2017attention}: scaled dot-product attention,
-multi-head attention #{M_h}, the post-layer-normalization encoder layer #{T}
-("Add and Norm" after each residual addition), and the #{N \times} encoder
-column #{T_{1:N}}. (The pre-layer-normalization variant of
-\citek{xiong2020layer} is refolded from this layer in \ref{grip-00BW}.)}
-
-\p{\strong{1. Folding scaled dot-product attention, one projected head, and
-multi-head attention (\citet{Figure 2}{vaswani2017attention}).} Inside one
-head, the bilinear score map #{S = \mathsf{Q}\mathsf{K}^{\top} / \sqrt{d_h}},
-row-wise #{\operatorname{softmax}}, and value product #{P\mathsf{V}} fold by
-rule Def into the three-input scaled dot-product attention box #{A_r} (short
-for #{\operatorname{softmax}(\mathsf{Q}\mathsf{K}^{\top}/\sqrt{d_h})\mathsf{V}}
-on head #{r}). Next, combining the three-way copy fan-out on #{X} and per-head
-projections #{W_Q^{(r)}, W_K^{(r)}, W_V^{(r)}} with #{A_r} folds into the
-single-input head box #{H_r : X \to (O^{(r)}, O^{(r)*})}, and running #{h}
-parallel heads #{H_1, \dots, H_h} (drawn for #{h = 2}) followed by
-concatenation and output projection #{W_O} folds into the multi-head attention
-box #{M_h : X \to (O, O^*)}:}
-
-\grip/fig{
-  \let\w/q{\grip/wire/span{\grip/even{t1q}{\mathsf{Q}}}{}{1.5}}
-  \let\w/k{\grip/wire/span{\grip/even{t1k}{\mathsf{K}}}{}{1.5}}
-  \let\w/s{\grip/wire/span{\grip/even{t1s}{}}{1.5}{3.9}}
-  \let\w/e1{\grip/closed{\grip/wire/span{\grip/even{t1e1}{}}{1.5}{}}{2.1}}
-  \let\w/e2{\grip/closed{\grip/wire/span{\grip/even{t1e2}{}}{2.7}{}}{3.3}}
-  \let\w/v{\grip/wire/span{\grip/even{t1v}{\mathsf{V}}}{}{3.9}}
-  \let\w/o{\grip/wire/span{\grip/wire/bot{\grip/even{t1o}{}}{O}}{3.9}{}}
-  \let\w/os{\grip/wire/span{\grip/wire/bot{\grip/even{t1os}{}}{O^*}}{3.9}{}}
-  \let\b/sc{\grip/mapbox{t1sc}{t1q}{t1e1}{1.5}{\mathsf{Q}\mathsf{K}^{\top}/\sqrt{d_h}}}
-  \let\b/sm{\grip/mapbox{t1sm}{t1s}{t1e2}{2.7}{\operatorname{softmax}}}
-  \let\b/pv{\grip/mapbox{t1pv}{t1s}{t1os}{3.9}{P\mathsf{V}}}
-  \let\g/a{\grip/group{t1ga}{t1sc,t1sm,t1pv,t1e1,t1e2}{$A_r$}{}}
-  \let\fr/0{\grip/frame/wide{4.6}{0.66}{\w/q#draw\w/k#draw\w/s#draw\w/e1#draw\w/e2#draw\w/v#draw\w/o#draw\w/os#draw\b/sc#draw\b/sm#draw\b/pv#draw\g/a#draw}}
-  \let\u/q{\grip/wire/span{\grip/even{t2q}{\mathsf{Q}}}{}{2.5}}
-  \let\u/k{\grip/wire/span{\grip/even{t2k}{\mathsf{K}}}{}{2.5}}
-  \let\u/v{\grip/wire/span{\grip/even{t2v}{\mathsf{V}}}{}{2.5}}
-  \let\u/o{\grip/wire/span{\grip/wire/bot{\grip/even{t2o}{}}{O}}{2.5}{}}
-  \let\u/os{\grip/wire/span{\grip/wire/bot{\grip/even{t2os}{}}{O^*}}{2.5}{}}
-  \let\b/ar{\grip/mapbox{t2ar}{t2q}{t2os}{2.5}{A_r}}
-  \let\st/1{\grip/rewrite{\fr/0}{fold}{1}{t1sc,t1sm,t1pv,t1e1,t1e2}{\u/q#draw\u/k#draw\u/v#draw\u/o#draw\u/os#draw\b/ar#draw}}
-  \let\sp/1{\grip/step/prod{\st/1}{1}}
-  \sp/1#draw
-}
-
-\grip/fig{
-  \let\w/q{\grip/wire/span{\grip/even{h1q}{}}{1.4}{3.5}}
-  \let\w/eq{\grip/closed{\grip/wire/span{\grip/even{h1eq}{}}{2.2}{}}{2.75}}
-  \let\w/k{\grip/wire/span{\grip/even{h1k}{X}}{}{3.5}}
-  \let\w/ek{\grip/closed{\grip/wire/span{\grip/even{h1ek}{}}{2.2}{}}{2.75}}
-  \let\w/v{\grip/wire/span{\grip/even{h1v}{}}{1.4}{3.5}}
-  \let\w/ev{\grip/closed{\grip/wire/span{\grip/even{h1ev}{}}{2.2}{}}{2.75}}
-  \let\w/o{\grip/wire/span{\grip/wire/bot{\grip/even{h1o}{}}{O^{(r)}}}{3.5}{}}
-  \let\w/os{\grip/wire/span{\grip/wire/bot{\grip/even{h1os}{}}{O^{(r)*}}}{3.5}{}}
-  \let\s/c1{\grip/copy{h1c1}{h1k}{h1q}{1.0}{split}}
-  \let\s/c3{\grip/copy{h1c3}{h1k}{h1v}{1.0}{split}}
-  \let\b/wq{\grip/mapbox{h1wq}{h1q}{h1eq}{2.2}{W_Q^{(r)}}}
-  \let\b/wk{\grip/mapbox{h1wk}{h1k}{h1ek}{2.2}{W_K^{(r)}}}
-  \let\b/wv{\grip/mapbox{h1wv}{h1v}{h1ev}{2.2}{W_V^{(r)}}}
-  \let\b/ar{\grip/mapbox{h1ar}{h1q}{h1os}{3.5}{A_r}}
-  \let\g/h{\grip/group{h1gh}{h1c1,h1c3,h1wq,h1wk,h1wv,h1ar,h1eq,h1ek,h1ev}{$H_r$}{}}
-  \let\fr/0{\grip/frame/wide{4.3}{0.80}{\w/q#draw\w/eq#draw\w/k#draw\w/ek#draw\w/v#draw\w/ev#draw\w/o#draw\w/os#draw\s/c1#draw\s/c3#draw\b/wq#draw\b/wk#draw\b/wv#draw\b/ar#draw\g/h#draw}}
-  \let\u/x{\grip/wire/bot{\grip/even{h2x}{X}}{O^{(r)}}}
-  \let\u/os{\grip/wire/span{\grip/wire/bot{\grip/even{h2os}{}}{O^{(r)*}}}{2.4}{}}
-  \let\b/hr{\grip/mapbox{h2hr}{h2x}{h2os}{2.4}{H_r}}
-  \let\st/h{\grip/rewrite{\fr/0}{fold}{1}{h1c1,h1c3,h1wq,h1wk,h1wv,h1ar,h1eq,h1ek,h1ev}{\u/x#draw\u/os#draw\b/hr#draw}}
-  \let\sp/h{\grip/step/prod{\st/h}{1}}
-  \sp/h#draw
-}
+heads of width #{d_h = d / h} and #{\varepsilon > 0} (\ref{grip-00BV}).
+Following \citet{Figures 1 and 2}{vaswani2017attention}, inside each head the
+bilinear score #{\mathsf{Q}\mathsf{K}^{\top} / \sqrt{d_h}}, row-wise
+#{\operatorname{softmax}}, and value product #{P\mathsf{V}} fold by rule Def
+(\ref{grip-00BH}, \ref{grip-00BL}) with the three-way copy fan-out and
+projections #{W_Q^{(r)}, W_K^{(r)}, W_V^{(r)}} into head box #{H_r}. Running
+#{h} parallel heads (drawn for #{h = 2}) followed by concatenation and #{W_O}
+folds into the multi-head attention box #{M_h : X \to (O, O^*)}:}
 
 \grip/fig{
   \let\w/x1{\grip/wire/bot{\grip/even{m1x1}{X}}{O}}
@@ -100,22 +37,14 @@ box #{M_h : X \to (O, O^*)}:}
   \sp/f#draw
 }
 
-\p{\strong{2. Folding the post-layer-normalization encoder layer and the
-#{N \times} encoder column (\citet{Figure 1}{vaswani2017attention}).} Placing
-layer normalization #{\nu_{\varepsilon, 1}} after the first residual addition
-("Add and Norm") and #{\nu_{\varepsilon, 2}} after the feed-forward residual
-addition defines the post-layer-normalization encoder layer:}
-
-##{
-  H := \nu_{\varepsilon, 1}\bigl(X + M_h(X)\bigr),
-  \qquad
-  T(X) := \nu_{\varepsilon, 2}\bigl(H + F(H)\bigr).
-}
-
-\p{Folding both Add-and-Norm sublayers into #{T} (first step) and stacking
-#{N} layers #{T_1, \dots, T_N} into the encoder column #{T_{1:N}} (second step)
-produces the resembling encoder figure of \citet{Figure 1}{vaswani2017attention}
-(drawn top to bottom under Design choice D1):}
+\p{Placing layer normalization #{\nu_{\varepsilon, 1}} after the attention
+residual addition ("Add and Norm") and #{\nu_{\varepsilon, 2}} after the
+feed-forward addition defines the post-layer-normalization encoder layer
+#{H := \nu_{\varepsilon, 1}(X + M_h(X))},
+#{T(X) := \nu_{\varepsilon, 2}(H + F(H))}. Folding both sublayers by rule Def
+yields the encoder block #{T} (matching \citet{Figure 1}{vaswani2017attention}
+up to Design choice D1's top-to-bottom flip, smooth #{\sigma}, and capped
+multiplier stubs), which stacks #{N} times into the encoder column #{T_{1:N}}:}
 
 \grip/fig{
   \let\w/s1{\grip/wire/span{\grip/even{e1s1}{}}{1.4}{3.4}}
@@ -144,28 +73,3 @@ produces the resembling encoder figure of \citet{Figure 1}{vaswani2017attention}
   \let\sp/1{\grip/step/prod{\st/1}{1}}
   \sp/1#draw
 }
-
-\grip/fig{
-  \let\w/x{\grip/wire/bot{\grip/even{c1x}{X_0}}{X_N}}
-  \let\w/z{\grip/wire/span{\grip/wire/bot{\grip/even{c1z}{}}{X_N^*}}{3.1}{}}
-  \let\w/e1{\grip/closed{\grip/wire/span{\grip/even{c1e1}{}}{1.4}{}}{2.1}}
-  \let\b/1{\grip/mapbox{c1t1}{c1x}{c1e1}{1.4}{T_1}}
-  \let\b/2{\grip/mapbox{c1t2}{c1x}{c1z}{3.1}{T_N}}
-  \let\g/c{\grip/group{c1gc}{c1t1,c1t2,c1e1}{$T_{1:N}$}{N\times}}
-  \let\fr/0{\grip/frame/wide{4.0}{0.95}{\w/x#draw\w/z#draw\w/e1#draw\b/1#draw\b/2#draw\g/c#draw}}
-  \let\u/x{\grip/wire/bot{\grip/even{c2x}{X_0}}{X_N}}
-  \let\u/z{\grip/wire/span{\grip/wire/bot{\grip/even{c2z}{}}{X_N^*}}{2.3}{}}
-  \let\b/tn{\grip/mapbox{c2tn}{c2x}{c2z}{2.3}{T_{1:N}}}
-  \let\st/c{\grip/rewrite{\fr/0}{fold}{1}{c1t1,c1t2,c1e1}{\u/x#draw\u/z#draw\b/tn#draw}}
-  \let\sp/c{\grip/step/prod{\st/c}{1}}
-  \sp/c#draw
-}
-
-\p{\strong{Resemblance check against \citet{Figures 1 and 2}{vaswani2017attention}.}
-The folded attention head #{H_r}, multi-head block #{M_h}, post-layer-normalization
-Add-and-Norm layer #{T}, and #{N \times} encoder column #{T_{1:N}} match
-Vaswani et al. Figs. 1 and 2 up to Design choice D1's vertical flip (Vaswani et
-al. Fig. 1 reads bottom to top), replacing the feed-forward rectified linear
-unit with smooth #{\sigma} ([Transformer blocks](grip-00BV)), retaining short
-capped multiplier stubs (\ref{grip-00BH}), and keeping weights as fixed box
-subscripts unless differentiated (\ref{grip-00AV}).}

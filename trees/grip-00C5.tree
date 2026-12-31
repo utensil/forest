@@ -4,34 +4,44 @@
 \tag{math}
 \tag{grip}
 \taxon{Proposition}
-\title{Joint equivariance of one layer in its motors and inputs}
+\title{Joint equivariance of GCAN layers and stacks in their motors and inputs}
 \date{2026-12-06}
 
 \p{\strong{Setting:} Circuits with smooth [map boxes](grip-00AV), rule Def
-(\ref{grip-00BL}), rule M (\ref{grip-00B2}), and \ref{grip-00B4} (1) on the
-GCAN residual layer #{\Gamma(w, B, x) = x + \Psi(G(w, B, x))} folded in
-\ref{grip-00BA}, establishing the first equivariance regime framed in
-\ref{grip-00CO}.}
+(\ref{grip-00BL}), and rule M (\ref{grip-00B2}) on the GCAN layer #{\Gamma},
+#{L}-layer stack #{\Gamma_{1:L}}, and end-to-end network
+#{\bar{\Gamma} = \pi \circ \Gamma_{1:L} \circ \iota} of \ref{grip-00CO}. For
+#{g \in \mathrm{Pin}(3, 0, 1)}, act componentwise on bivectors by
+#{\rho(g)(B)_{ij} := g B_{ij} g^{-1}} and on multivectors by
+#{\rho(g)(x)_j := \rho(g)(x_j)}, keeping scalar weights #{w} fixed.}
 
-\p{For every #{g \in \mathrm{Pin}(3, 0, 1)}, let #{g \cdot B} denote
-componentwise bivector conjugation #{(g \cdot B)_{ij} := g B_{ij} g^{-1} = \rho(g)(B_{ij})}
-(equivalently motor conjugation #{u_{ij} \mapsto g u_{ij} g^{-1}}), keep scalar
-weights #{w} fixed, and act on inputs by #{\rho(g)(x)_j := \rho(g)(x_j)}. Then
-one GCAN layer #{\Gamma} is jointly equivariant in #{(B, x)}:}
+\ol{
+  \li{\strong{Single-layer joint equivariance.} One GCAN layer #{\Gamma} is
+  jointly equivariant in #{(B, x)}:}
+  ##{
+    \Gamma\bigl(w,\, \rho(g)(B),\, \rho(g)(x)\bigr)
+    = \rho(g)\bigl(\Gamma(w, B, x)\bigr).
+  }
 
-##{
-  \Gamma\bigl(w,\, \rho(g)(B),\, \rho(g)(x)\bigr)
-  = \rho(g)\bigl(\Gamma(w, B, x)\bigr).
+  \li{\strong{#{L}-layer stack and end-to-end equivariance.} Iterating across
+  #{L} layers with parameters #{(w_{1:L}, B_{1:L})} and fixed
+  #{\mathrm{Pin}(3, 0, 1)}-equivariant #{\iota, \pi} yields}
+  ##{
+    \begin{aligned}
+      \Gamma_{1:L}\bigl(w_{1:L},\, \rho(g)(B_{1:L}),\, \rho(g)(x_0)\bigr)
+      &= \rho(g)\bigl(\Gamma_{1:L}(w_{1:L}, B_{1:L}, x_0)\bigr), \\
+      \bar{\Gamma}\bigl(w_{1:L},\, \rho(g)(B_{1:L}),\, g \cdot a_0\bigr)
+      &= g \cdot \bar{\Gamma}(w_{1:L}, B_{1:L}, a_0).
+    \end{aligned}
+  }
 }
 
 \proof{
-  \p{\strong{1. Unfolding #{\Gamma} and discharging the sublayers.} Unfold
-  #{\Gamma} by rule Def (\ref{grip-00BL}) into the copy skip, #{G}, #{\Psi},
-  and #{+}. Inside #{G} (\ref{grip-00BA}), the continuous algebra automorphism
-  #{a \mapsto g a g^{-1}} satisfies #{\exp(g B_{ij} g^{-1}) = g \exp(B_{ij}) g^{-1}}
-  ([motors](grip-00C4)). Writing #{u_{ij} := \exp(B_{ij})} (even parity
-  #{|u_{ij}| = 0}) and using #{\rho(g)(x_j) = g \alpha^{|g|}(x_j) g^{-1}} with
-  #{\alpha^{|g|}(u_{ij}) = u_{ij}},}
+  \p{\strong{Part (1).} Unfold #{\Gamma} by rule Def (\ref{grip-00BL}) into
+  the copy skip, #{G}, #{\Psi}, and #{+}. Inside #{G} (\ref{grip-00CO}),
+  #{\exp(g B_{ij} g^{-1}) = g \exp(B_{ij}) g^{-1}} (\ref{grip-00C2}). Writing
+  #{u_{ij} := \exp(B_{ij})} (even parity #{|u_{ij}| = 0}) and using
+  #{\rho(g)(x_j) = g \alpha^{|g|}(x_j) g^{-1}} with #{\alpha^{|g|}(u_{ij}) = u_{ij}},}
 
   ##{
     \begin{aligned}
@@ -42,16 +52,21 @@ one GCAN layer #{\Gamma} is jointly equivariant in #{(B, x)}:}
     \end{aligned}
   }
 
-  \p{Linearity of #{\rho(g)} then gives
-  #{G(w, \rho(g)(B), \rho(g)(x)) = \rho(g)(G(w, B, x))}. Next, by
-  \ref{grip-00C3} (1)-(2), #{\rho(g)} commutes with grade projection #{\pi_k}
-  and preserves #{q_k(z_i)}, so #{\Psi(\rho(g)(z)) = \rho(g)(\Psi(z))}. Finally,
-  #{\rho(g)} is linear, so it commutes with the copy skip and addition #{+}.}
+  \p{Linearity of #{\rho(g)} gives
+  #{G(w, \rho(g)(B), \rho(g)(x)) = \rho(g)(G(w, B, x))}. By
+  [grade quadratic form invariance](grip-00C1),
+  #{\rho(g)} commutes with #{\pi_k} and preserves #{q_k(z_i)}, so
+  #{\Psi(\rho(g)(z)) = \rho(g)(\Psi(z))}; linearity commutes #{\rho(g)} past
+  the copy skip and #{+}. At the Circuits action level, dual pairing directly
+  gives}
 
-  \p{\strong{2. Down-then-up Circuits chain (rule Def and rule M).} First,
-  unfolding #{\Gamma} (rule Def) exposes #{G}, #{\Psi}, the copy skip, and
-  #{+}, and rule M (\ref{grip-00B2} (2), \ref{grip-00B4} (1)) composes the
-  discharged equivariance identity into a single map box:}
+  ##{
+    \bigl\langle (\rho(g)^*)^{-1}\eta,\, \Gamma(w, \rho(g) B, \rho(g) x) - \rho(g) y \bigr\rangle
+    = \bigl\langle \eta,\, \Gamma(w, B, x) - y \bigr\rangle,
+  }
+
+  \p{so unfolding #{\Gamma}, composing by rule M (\ref{grip-00B2} (2)),
+  factoring #{\rho(g)} out on #{y}, and refolding yields the top-level slide:}
 
   \grip/fig{
     \let\w/w{\grip/wire/span{\grip/even{c1w}{w}}{}{2.8}}
@@ -81,34 +96,13 @@ one GCAN layer #{\Gamma} is jointly equivariant in #{(B, x)}:}
     \let\b/ad2{\grip/mapbox{c2ad}{c2x}{c2ys}{5.6}{+}}
     \let\g/u2{\grip/group{c2gg}{c2cp,c2g,c2ps,c2ad,c2eg,c2ep}{$\Gamma$}{}}
     \let\st/1{\grip/rewrite{\fr/0}{unfold}{1}{c1gm}{\u/w#draw\u/b#draw\u/eb#draw\u/x#draw\u/ex#draw\u/eg#draw\u/ep#draw\u/s#draw\u/ys#draw\b/pb2#draw\b/px2#draw\s/cp2#draw\b/g2#draw\b/ps2#draw\b/ad2#draw\g/u2#draw}}
-    \let\m/w{\grip/wire/span{\grip/even{c3w}{w}}{}{3.2}}
-    \let\m/b{\grip/wire/span{\grip/even{c3b}{B}}{}{3.2}}
-    \let\m/x{\grip/wire/bot{\grip/even{c3x}{x}}{y}}
-    \let\m/ys{\grip/wire/span{\grip/wire/bot{\grip/even{c3ys}{}}{y^*}}{3.2}{}}
-    \let\b/mb{\grip/mapbox{c3mb}{c3w}{c3ys}{3.2}{\Gamma(w,\rho(g)B,\rho(g)x)=\rho(g)\Gamma}}
-    \let\st/2{\grip/rewrite{\st/1#target}{M}{1}{c2pb,c2eb,c2px,c2ex,c2cp,c2g,c2ps,c2ad,c2eg,c2ep}{\m/w#draw\m/b#draw\m/x#draw\m/ys#draw\b/mb#draw}}
-    \let\ch/a{\grip/chain/prod{\st/1}{\st/2}{1}}
-    \ch/a#draw
-  }
-
-  \p{Second, factoring #{\rho(g)} out on the output #{y} by rule M and folding
-  the internal sublayers back into #{\Gamma} by rule Def completes the
-  top-level joint equivariance slide:}
-
-  \grip/fig{
-    \let\m/w{\grip/wire/span{\grip/even{d3w}{w}}{}{3.2}}
-    \let\m/b{\grip/wire/span{\grip/even{d3b}{B}}{}{3.2}}
-    \let\m/x{\grip/wire/bot{\grip/even{d3x}{x}}{y}}
-    \let\m/ys{\grip/wire/span{\grip/wire/bot{\grip/even{d3ys}{}}{y^*}}{3.2}{}}
-    \let\b/mb{\grip/mapbox{d3mb}{d3w}{d3ys}{3.2}{\Gamma(w,\rho(g)B,\rho(g)x)=\rho(g)\Gamma}}
-    \let\fr/0{\grip/frame/wide{6.8}{0.76}{\m/w#draw\m/b#draw\m/x#draw\m/ys#draw\b/mb#draw}}
     \let\v/w{\grip/wire/span{\grip/even{c4w}{w}}{}{2.0}}
     \let\v/b{\grip/wire/span{\grip/even{c4b}{B}}{}{2.0}}
     \let\v/x{\grip/wire/bot{\grip/even{c4x}{x}}{y}}
     \let\v/eg{\grip/closed{\grip/wire/span{\grip/even{c4eg}{}}{2.0}{}}{2.55}}
     \let\v/ep{\grip/closed{\grip/wire/span{\grip/even{c4ep}{}}{3.2}{}}{3.75}}
     \let\v/s{\grip/wire/span{\grip/even{c4s}{}}{1.4}{4.4}}
-    \let\v/ea{\grip/closed{\grip/wire/span{\grip/even{c4ea}{}}{4.4}{}}{5.0}}
+    \let\v/ea{\grip/closed{\grip/wire/span{\grip/even{c4ea}{}}{4.4}{}}{5.15}}
     \let\v/ys{\grip/wire/span{\grip/wire/bot{\grip/even{c4ys}{}}{y^*}}{6.1}{}}
     \let\s/cp4{\grip/copy{c4cp}{c4x}{c4s}{1.0}{split}}
     \let\b/g4{\grip/mapbox{c4g}{c4w}{c4eg}{2.0}{G}}
@@ -116,7 +110,7 @@ one GCAN layer #{\Gamma} is jointly equivariant in #{(B, x)}:}
     \let\b/ad4{\grip/mapbox{c4ad}{c4x}{c4ea}{4.4}{+}}
     \let\g/u4{\grip/group{c4gg}{c4cp,c4g,c4ps,c4ad,c4eg,c4ep}{$\Gamma$}{}}
     \let\b/pr4{\grip/mapbox{c4pr}{c4x}{c4ys}{6.1}{\rho(g)}}
-    \let\st/3{\grip/rewrite{\fr/0}{M}{1}{d3mb}{\v/w#draw\v/b#draw\v/x#draw\v/eg#draw\v/ep#draw\v/s#draw\v/ea#draw\v/ys#draw\s/cp4#draw\b/g4#draw\b/ps4#draw\b/ad4#draw\g/u4#draw\b/pr4#draw}}
+    \let\st/2{\grip/rewrite{\st/1#target}{M}{1}{c2pb,c2eb,c2px,c2ex,c2cp,c2g,c2ps,c2ad,c2eg,c2ep}{\v/w#draw\v/b#draw\v/x#draw\v/eg#draw\v/ep#draw\v/s#draw\v/ea#draw\v/ys#draw\s/cp4#draw\b/g4#draw\b/ps4#draw\b/ad4#draw\g/u4#draw\b/pr4#draw}}
     \let\z/w{\grip/wire/span{\grip/even{c5w}{w}}{}{2.4}}
     \let\z/b{\grip/wire/span{\grip/even{c5b}{B}}{}{2.4}}
     \let\z/x{\grip/wire/bot{\grip/even{c5x}{x}}{y}}
@@ -124,19 +118,24 @@ one GCAN layer #{\Gamma} is jointly equivariant in #{(B, x)}:}
     \let\z/ys{\grip/wire/span{\grip/wire/bot{\grip/even{c5ys}{}}{y^*}}{4.2}{}}
     \let\b/gm5{\grip/mapbox{c5gm}{c5w}{c5e}{2.4}{\Gamma}}
     \let\b/pr5{\grip/mapbox{c5pr}{c5x}{c5ys}{4.2}{\rho(g)}}
-    \let\st/4{\grip/rewrite{\st/3#target}{fold}{1}{c4cp,c4g,c4ps,c4ad,c4eg,c4ep}{\z/w#draw\z/b#draw\z/x#draw\z/e#draw\z/ys#draw\b/gm5#draw\b/pr5#draw}}
-    \let\ch/b{\grip/chain/prod{\st/3}{\st/4}{1}}
-    \ch/b#draw
+    \let\st/3{\grip/rewrite{\st/2#target}{fold}{1}{c4cp,c4g,c4ps,c4ad,c4eg,c4ep}{\z/w#draw\z/b#draw\z/x#draw\z/e#draw\z/ys#draw\b/gm5#draw\b/pr5#draw}}
+    \let\ch/a{\grip/chain3/prod{\st/1}{\st/2}{\st/3}{1}}
+    \ch/a#draw
   }
+
+  \p{\strong{Part (2).} Induction on #{L \ge 1} slides #{\rho(g)} past each
+  layer #{\Gamma_{\ell}} by Part (1) and rule M (\ref{grip-00B2} (2));
+  conjugating the equivariant embedding #{\iota} and readout #{\pi} completes
+  the identity for #{\bar{\Gamma}}.}
 }
 
-\p{\strong{Remark (why fixing non-central motors breaks input-only equivariance).}
-If the motors #{u_{ij} = \exp(B_{ij})} are held fixed while acting only on the
-input #{x}, equivariance requires #{\rho(u_{ij})\rho(g) = \rho(g)\rho(u_{ij})},
-that is, #{u_{ij} g = \pm g u_{ij}} for every #{g \in \mathrm{Pin}(3, 0, 1)}.
-Because #{\mathrm{Spin}(3, 0, 1)} is non-abelian, non-central motors fail to
-commute: for example, with #{u = \exp(\phi e_{12})} and
-#{g = \exp(\theta e_{23})} (#{\sin(2\phi), \sin(2\theta) \neq 0}), we have
-#{g u g^{-1} \neq u} and #{\rho(u)(\rho(g)(e_1)) \neq \rho(g)(\rho(u)(e_1))}.
-Input-only equivariance therefore requires removing learned motors in favor of
-fixed scalar grade weights and the geometric product (\ref{grip-00C9}).}
+\p{\strong{Remark (non-central motors and PGA shear gradients).} Holding
+non-central motors #{u_{ij} = \exp(B_{ij})} fixed while transforming only #{x}
+breaks equivariance because #{\mathrm{Spin}(3, 0, 1)} is non-abelian (for
+#{u = \exp(\phi e_{12})} and #{g = \exp(\theta e_{23})} with
+#{\sin(2\phi), \sin(2\theta) \neq 0}, #{g u g^{-1} \neq u}). Moreover,
+sandwich-product parameter gradients follow directly by rules S, M, and E, and
+because a PGA translation motor #{u_t = \exp(\tfrac{t}{2} e_{01})} acts by the
+non-orthogonal shear #{\rho(u_t)(e_1) = e_1 + t e_0}, covector multipliers
+transform contragrediently while Euclidean vector equivariance restricts to
+orthogonal rotations (\ref{grip-00B4} (2)-(3)).}

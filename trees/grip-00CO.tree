@@ -4,27 +4,37 @@
 \tag{math}
 \tag{grip}
 \taxon{Example}
-\title{Overall architecture of a geometric Clifford algebra network}
+\title{Geometric Clifford algebra network: layer definition and end-to-end architecture}
 \date{2026-12-07}
 
-\p{With the weighted group-action mixing #{G}, the grade-wise smooth block
-#{\Psi}, the residual layer #{\Gamma}, and the #{L}-layer stack
-#{\Gamma_{1:L}} folded in \ref{grip-00BA}, we now zoom out to the end-to-end
-geometric Clifford algebra network (GCAN) architecture of
-\citet{Figure 1 and Section 3}{ruhe2023gcan} in projective geometric algebra
-(PGA) #{\mathbb{G}_{3, 0, 1}}.}
+\p{\strong{Setting:} Projective geometric algebra #{\mathbb{G}_{3, 0, 1}} with
+#{C}-channel [multivectors](grip-00C1) #{x \in (\mathbb{G}_{3, 0, 1})^C},
+scalar mixing weights #{w = (w_{ij}) \in \mathbb{R}^{C \times C}}, and learned
+bivectors #{B = (B_{ij})} generating [motors](grip-00C2)
+#{u_{ij} = \exp(B_{ij}) \in \mathrm{Spin}(3, 0, 1)}
+(\citet{Figure 1 and Section 3}{ruhe2023gcan}).}
 
-\p{\strong{1. Folding the end-to-end GCAN map #{\bar{\Gamma}} (rule Def).}
-Let #{a_0} denote raw geometric primitives (such as points, lines, planes, and
-scalars), let #{\iota : a_0 \mapsto x_0 \in (\mathbb{G}_{3, 0, 1})^C} be a
-fixed #{\mathrm{Pin}(3, 0, 1)}-equivariant PGA embedding lifting #{a_0} into
-#{C}-channel [multivectors](grip-00C1), and let #{\pi : x_L \mapsto y} be a
-fixed #{\mathrm{Pin}(3, 0, 1)}-equivariant linear readout built from the grade
-projections #{\pi_k} of [multivectors](grip-00C1). Composing #{\iota}, the
-folded #{L}-layer stack #{\Gamma_{1:L}} of \ref{grip-00BA} with parameters
-#{\theta_{1:L} = (w_{1:L}, B_{1:L})}, and #{\pi}, then folding by rule Def
-(\ref{grip-00BH}, \ref{grip-00BL}), defines the end-to-end network map box
-#{\bar{\Gamma} : (\theta_{1:L}, a_0) \to (y, y^*)}:}
+\p{\strong{1. Layer map #{\Gamma} and end-to-end fold #{\bar{\Gamma}} (rule
+Def).} Define the group-action mixing map #{G}, smooth grade-wise block
+#{\Psi} (#{\varepsilon > 0}, #{C^2} scalar gates #{\sigma_k}), and residual
+layer #{\Gamma}:}
+
+##{
+  \begin{aligned}
+    G(w, B, x)_i &:= \sum_{j=1}^C w_{ij}\, \rho\bigl(\exp B_{ij}\bigr)(x_j), \\
+    \Psi(z)_i &:= \sum_{k=0}^4 \sigma_k\bigl(q_k(z_i)\bigr)\, \frac{z_i^{(k)}}{\sqrt{q_k(z_i) + \varepsilon}}, \\
+    \Gamma(w, B, x) &:= x + \Psi\bigl(G(w, B, x)\bigr).
+  \end{aligned}
+}
+
+\p{Because #{q_k \ge 0} on #{\mathbb{G}_{3, 0, 1}}
+([grade quadratic forms](grip-00C1)), #{\Psi}
+is globally smooth even on degenerate #{e_0}-blades. Composing a fixed
+#{\mathrm{Pin}(3, 0, 1)}-equivariant embedding #{\iota : a_0 \mapsto x_0}, the
+#{L}-layer stack #{\Gamma_{1:L}} with parameters
+#{\theta_{1:L} = (w_{1:L}, B_{1:L})}, and a fixed grade-projection readout
+#{\pi : x_L \mapsto y} folds by rule Def (\ref{grip-00BH}, \ref{grip-00BL})
+into the end-to-end network #{\bar{\Gamma}}:}
 
 \grip/fig{
   \let\w/e2{\grip/closed{\grip/wire/span{\grip/even{gn1e2}{}}{2.8}{}}{3.35}}
@@ -46,11 +56,11 @@ folded #{L}-layer stack #{\Gamma_{1:L}} of \ref{grip-00BA} with parameters
   \sp/f#draw
 }
 
-\p{\strong{2. End-to-end GCAN architecture overview.} Expanding the #{L \times}
-dashed box inside #{\bar{\Gamma}} shows one representative residual layer
-#{\Gamma_{\ell}} with per-layer parameters #{(w_{\ell}, B_{\ell})} repeated
-across #{\ell = 1, \dots, L} between #{\iota} and #{\pi} (drawn top to bottom
-under Design choice D1):}
+\p{\strong{2. End-to-end GCAN overview and symmetry split.} Unfolding the
+#{L \times} stack inside #{\bar{\Gamma}} displays one representative residual
+layer #{\Gamma_{\ell}} between #{\iota} and #{\pi} (matching
+\citet{Figure 1}{ruhe2023gcan} up to D1 orientation and capped multiplier
+stubs):}
 
 \grip/fig{
   \let\w/eg{\grip/closed{\grip/wire/span{\grip/even{oa1eg}{}}{3.4}{}}{3.95}}
@@ -73,23 +83,7 @@ under Design choice D1):}
   \fr/0#draw
 }
 
-\p{\strong{3. Two equivariance regimes anchored here.} Because #{\iota} and
-#{\pi} are fixed #{\mathrm{Pin}(3, 0, 1)}-equivariant maps, end-to-end
-equivariance of #{\bar{\Gamma}} reduces to #{\Gamma} and #{\Gamma_{1:L}}.
-Because #{\mathrm{Pin}(3, 0, 1)} is non-abelian, two distinct regimes split
-across the remainder of this section: \strong{(a)} learned motors
-#{u_{ij} = \exp(B_{ij})} yield joint #{(u, x)}-equivariance inside Circuits
-(proved for one layer in \ref{grip-00C5} and for the stack in \ref{grip-00C6}),
-while fixing non-central motors breaks equivariance in #{x} alone; and
-\strong{(b)} fixed scalar grade weights on Euclidean #{\mathrm{Cl}(n, 0)} yield
-input-only equivariance whose linear and bilinear core transfers to Strands
-(\ref{grip-00C9}).}
-
-\p{\strong{Resemblance check against \citet{Figure 1 and Section 3}{ruhe2023gcan}.}
-The end-to-end network #{\bar{\Gamma}} (embedding #{\iota}, #{L \times}
-residual stack of group-action mixing #{G} and grade block #{\Psi}, and
-readout #{\pi}) matches Ruhe et al. (2023) up to Design choice D1's
-top-to-bottom orientation, explicit parameter wires
-#{\theta_{1:L} = (w_{1:L}, B_{1:L})}, capped multiplier stubs, and smooth
-#{\sqrt{q_k + \varepsilon}} regularization keeping degenerate #{e_0} blades
-inside Design choice D6.}
+\p{Because #{\mathrm{Pin}(3, 0, 1)} is non-abelian, learned motors yield joint
+#{(B, x)}-equivariance inside Circuits (\ref{grip-00C5}), whereas fixed scalar
+grade weights on Euclidean #{\mathrm{Cl}(n, 0)} yield input-only equivariance
+with a Strands linear/bilinear core (\ref{grip-00C9}).}
