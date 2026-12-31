@@ -1,102 +1,99 @@
 \import{fdip-macros}
 \meta{agent-authored}{true}
 \tag{fdip}
-\taxon{Theorem}
-\title{Ordered-field chordal precision gluing versus four-cycle obstruction}
-\date{2026-12-30}
+\taxon{Proposition}
+\title{Basis-free ordered-field chordal form gluing versus four-cycle obstruction}
+\date{2026-12-31}
 
-\p{Under \ref{fdip-01W5}, restrict to the positive-definite precision
-sector over the ordered field #{F} (symmetric positive-definite matrices
-#{Q \in M_{|V|}(F)} on a finite simple graph #{\Gamma = (V, E)} with
-#{|V| \ge 1}, generalizing \ref{fdip-0068} and
-\citet{Theorem 7, p. 120}{grone1984positive} without probability
-densities or square roots). Then:}
+\p{Under \ref{fdip-01W5}, let #{\Gamma = (V, E)} be a finite simple
+graph over #{F} with indicators #{\delta_v \in C^0(\Gamma; F)},
+evaluations #{\varepsilon_v \in C^0(\Gamma; F)^*}, restrictions
+#{r_U : C^0(\Gamma; F) \to C^0(U; F)}, and dual inclusions
+#{\iota_U := r_U^*}. A positive-definite symmetric form #{q} on
+#{C^0(\Gamma; F)} induces #{\Phi_q : f \mapsto q(f, \cdot)} and dual
+covariance #{c(\alpha, \beta) := q(\Phi_q^{-1}\alpha, \Phi_q^{-1}\beta)}
+(generalizing \ref{fdip-0068} and
+\citet{Theorem 7, p. 120}{grone1984positive} basis-freely without
+square roots). Then:}
 
 \ol{
-\li{\strong{Ordered-field chordal precision gluing.} Suppose #{\Gamma}
-is chordal, with maximal-clique set #{\mathcal{C}} and a junction tree
-#{\mathcal{T}} (\ref{fdip-0068}) having edge separators
-#{S_e = U \cap U'} (#{e = U U' \in E(\mathcal{T})}, with zero padding
-for empty separators across disconnected components). For any family of
-symmetric positive-definite matrices #{\Sigma_U \in M_{|U|}(F)}
-(#{U \in \mathcal{C}}) agreeing on every overlap
-#{\Sigma_U|_{U \cap U'} = \Sigma_{U'}|_{U \cap U'}}, write
-#{\Lambda_U := \Sigma_U^{-1}} and
-#{\Lambda_{S_e} := (\Sigma_U|_{S_e})^{-1}}. Then
-##{Q := \sum_{U \in \mathcal{C}} \operatorname{pad}_U(\Lambda_U)
-- \sum_{e \in E(\mathcal{T})} \operatorname{pad}_{S_e}(\Lambda_{S_e})}
-is the unique symmetric positive-definite matrix over #{F} satisfying
-#{Q_{u v} = 0} on every non-edge #{u v \notin E} and
-#{(Q^{-1})|_{U \times U} = \Sigma_U} for every #{U \in \mathcal{C}}.}
-\li{\strong{Four-cycle non-existence and non-Markov non-uniqueness.}
-On the non-chordal #{4}-cycle #{C_4} over any ordered field #{F}, the
-overlap-compatible edge covariances with unit diagonal and correlations
-#{\rho_{0 1} = \rho_{1 2} = \rho_{2 3} = \tfrac{9}{10}},
-#{\rho_{3 0} = -\tfrac{9}{10}} are positive definite on every edge yet
-admit no symmetric positive-semidefinite global extension
-#{\Sigma \in M_4(F)} (extending \ref{fdip-0067} to arbitrary ordered
-fields). Dropping the graph-Markov condition #{Q_{u v} = 0} breaks
-uniqueness already on #{2} isolated vertices (\ref{fdip-006A}). Thus
-local marginal compatibility does not furnish stack-level effective
-descent on #{\mathsf{B}_F} (\ref{fdip-004Q}, \ref{fdip-0069}; compare
-\ref{fdip-006B}).}
+\li{\strong{Basis-free chordal form gluing.} Suppose #{\Gamma} is
+chordal with maximal cliques #{\mathcal{C}} and junction tree
+#{\mathcal{T}} (\ref{fdip-0068}) having non-empty separators
+#{S_e = U \cap U'}. Given positive-definite symmetric pairings
+#{\{c_U\}_{U \in \mathcal{C}}} on #{C^0(U; F)^*} agreeing on every
+overlap via #{\iota_{S, U}}, with dual precision forms #{q_U} and
+#{q_{S_e}}, the pullback sum
+##{q := \sum_{U \in \mathcal{C}} r_U^* q_U
+- \sum_{e \in E(\mathcal{T})} r_{S_e}^* q_{S_e}}
+is the unique positive-definite symmetric form obeying
+#{q(\delta_u, \delta_v) = 0} (#{u v \notin E}) and
+#{c \circ (\iota_U \times \iota_U) = c_U} for every #{U \in \mathcal{C}}.}
+\li{\strong{Four-cycle and non-Markov obstructions.} On #{C_4} over
+any ordered field #{F}, compatible edge pairings with unit diagonal
+and off-diagonal #{\tfrac{9}{10}} on #{\{0, 1\}, \{1, 2\}, \{2, 3\}}
+versus #{-\tfrac{9}{10}} on #{\{3, 0\}} are positive definite on every
+edge yet admit no positive-semidefinite extension #{c} on
+#{C^0(C_4; F)^*} (\ref{fdip-0067}). Dropping the Markov condition
+breaks uniqueness on #{2} isolated vertices (\ref{fdip-006A}); local
+compatibility fails effective descent on #{\mathsf{B}_F}
+(\ref{fdip-004Q}, \ref{fdip-0069}; compare \ref{fdip-006B}).}
 }
 
 \proof{
-\p{For Item 1, induct on #{|\mathcal{C}|} (the single-clique base case
-#{Q = \Lambda_U} is immediate). Let #{U} be a leaf of #{\mathcal{T}}
-with neighbor #{U'}, separator #{S = U \cap U'}, private vertex set
-#{A = U \setminus S}, and remainder #{B = V \setminus U}. By running
-intersection, #{A} meets no clique other than #{U}, so #{Q_{A B} = 0},
-#{Q_{A A} = (\Lambda_U)_{A A}}, and #{Q_{A S} = (\Lambda_U)_{A S}}.}
+\p{For Item 1, induct on #{|\mathcal{C}|} (base case #{|\mathcal{C}| = 1}
+is immediate). Pick a leaf #{U} of #{\mathcal{T}} with separator
+#{S = U \cap U'}, #{A = U \setminus S}, and #{B = V \setminus U}; set
+#{V_A := \ker r_{S \cup B}} and #{V_B := \ker r_U}. By running
+intersection, no other clique meets #{A}, so
+#{q(f_A, g) = q_U(r_U f_A, r_U g)} for all #{f_A \in V_A}; thus
+#{q(V_A, V_B) = 0} and #{q|_{V_A}} is positive definite.}
 
-\p{Because #{\Lambda_U \succ 0}, its principal submatrix
-#{Q_{A A} \succ 0} is invertible over #{F}, and its Schur complement on
-#{S} equals #{(\Sigma_U|_{S \times S})^{-1} = \Lambda_S}. Since
-#{Q_{A B} = 0}, eliminating #{A} from #{Q} updates only the #{S \times S}
-block, replacing #{(\Lambda_U)_{S S}} by #{\Lambda_S} and cancelling
-#{-\operatorname{pad}_S(\Lambda_S)} to yield the glued precision
-#{Q_{\mathrm{r}}} on #{\mathcal{T} \setminus \{U\}}.}
+\p{Hence #{C^0(\Gamma; F) = V_A \oplus V_A^{\perp_q}}, and every
+#{f \in C^0(S \cup B; F)} has a unique #{q}-harmonic extension
+#{\hat{f} \in V_A^{\perp_q}} with #{r_{S \cup B}\hat{f} = f}. Because
+#{q(V_A, V_B) = 0}, #{r_U\hat{f}} is the #{q_U}-harmonic extension of
+#{r_S f}. For #{\alpha \in C^0(S; F)^*},
+#{w := \Phi_{q_U}^{-1}(\iota_{S, U}\alpha)} is #{q_U}-harmonic with
+#{r_{S, U} w = \Phi_{q_S}^{-1}\alpha}, giving
+##{q_U(r_U\hat{f}, r_U\hat{f}) = q_S(r_S f, r_S f).}
+The reduced form #{q_{\mathrm{r}}(f, f) := q(\hat{f}, \hat{f})}
+therefore cancels #{-r_S^* q_S} and equals the glued form on
+#{\mathcal{T} \setminus \{U\}}.}
 
-\p{By induction, #{Q_{\mathrm{r}} \succ 0} over #{F} and
-#{Q_{\mathrm{r}}^{-1}} restricts to #{\Sigma_{U''}} on every remaining
-clique #{U''}, in particular on #{S \times S}. Positive definiteness
-of #{Q_{A A}} and its Schur complement #{Q_{\mathrm{r}}} makes
-#{Q \succ 0} over #{F}. Block inversion on #{(A, S \cup B)} gives
+\p{By induction, #{q_{\mathrm{r}}} is positive definite with dual
+covariance #{c_{\mathrm{r}}} matching every remaining clique (including
+#{c_S} on #{S}). For #{g = g_A + \hat{g} \in V_A \oplus V_A^{\perp_q}},
+##{q(g, g) = q(g_A, g_A) + q_{\mathrm{r}}(r_{S \cup B} g, r_{S \cup B} g),}
+so #{q} is positive definite over #{F}. Since
+#{\Phi_q^{-1}(\iota_{S \cup B}\alpha) \in V_A^{\perp_q}} restricts to
+#{\Phi_{q_{\mathrm{r}}}^{-1}\alpha}, #{c} matches #{c_{\mathrm{r}}} on
+#{S \cup B}; splitting #{\alpha \in C^0(U; F)^*} into
+#{\alpha_A + \iota_{S, U}\alpha_S} with
+#{\Phi_{q_U}^{-1}\alpha_A \in \ker r_{S, U}} (zero-extended in #{V_A})
+matches #{c_U} via #{c_{\mathrm{r}}|_S = c_S}. Pullback from cliques
+gives #{q(\delta_u, \delta_v) = 0} on non-edges.}
+
+\p{For uniqueness, any Markov positive-definite #{q'} matching all
+clique covariances obeys #{q'(V_A, V_B) = 0}; its reduction
+#{q'_{\mathrm{r}}} stays Markov on #{\Gamma\lbrack S \cup B\rbrack}
+(as #{S} is a clique) and matches all cliques of
+#{\mathcal{T} \setminus \{U\}}, so #{q'_{\mathrm{r}} = q_{\mathrm{r}}}
+by induction, while #{c'|_U = c_U} fixes
+##{q'(g_A, g_A) = q_U(r_U g, r_U g) - q_S(r_S g, r_S g),}
+forcing #{q' = q}.}
+
+\p{For Item 2, every edge discriminant is #{\tfrac{19}{100} > 0}. If
+#{c} extends these pairings positive-semidefinitely, put
+#{C(x) := c(x, x)}, #{u_1 := \varepsilon_0 - \varepsilon_1},
+#{u_2 := \varepsilon_1 - \varepsilon_2}, and
+#{u_3 := \varepsilon_2 - \varepsilon_3}; then
+##{C(u_1) = C(u_2) = C(u_3) = \frac{1}{5}, \qquad
+C(\varepsilon_0 - \varepsilon_3) = \frac{19}{5},}
+contradicting
 ##{\begin{aligned}
-(Q^{-1})_{S S} &= \Sigma_S, \qquad
-(Q^{-1})_{A A} = (\Sigma_U)_{A A},\\
-(Q^{-1})_{A S} &= -(\Lambda_U)_{A A}^{-1}(\Lambda_U)_{A S}\Sigma_S = (\Sigma_U)_{A S},
+3\bigl(C(u_1) + C(u_2) + C(u_3)\bigr) &- C(u_1 + u_2 + u_3)\\
+&= C(u_1 - u_2) + C(u_2 - u_3) + C(u_3 - u_1) \ge 0.
 \end{aligned}}
-so #{(Q^{-1})|_{U \times U} = \Sigma_U}. Every summand is supported on a
-clique, so #{Q_{u v} = 0} on non-edges.}
-
-\p{For uniqueness, any symmetric #{Q' \succ 0} vanishing on non-edges
-with clique inverse blocks matching #{\Sigma_{U''}} has #{Q'_{A B} = 0}.
-Hence its Schur complement on #{S \cup B},
-##{R' := \bigl(((Q')^{-1})_{S \cup B, S \cup B}\bigr)^{-1},}
-modifies #{Q'_{S \cup B, S \cup B}} only on the clique block
-#{S \times S}, preserving #{R'_{u v} = 0} on every non-edge of
-#{\Gamma\lbrack S \cup B\rbrack}. By induction #{R' = Q_{\mathrm{r}}},
-while block inversion of #{\Sigma_U} uniquely fixes
-#{Q'_{A A} = (\Lambda_U)_{A A}}, #{Q'_{A S} = (\Lambda_U)_{A S}}, and
-the #{S \times S} contribution #{(\Lambda_U)_{S S} - \Lambda_S},
-forcing #{Q' = Q}.}
-
-\p{For Item 2, each edge matrix has determinant
-#{1 - \tfrac{81}{100} = \tfrac{19}{100} > 0}, so all edge covariances
-are positive definite over #{F}. Suppose #{\Sigma \in M_4(F)} is
-symmetric positive semidefinite with these edge entries, and set
-#{q(v) := v^T \Sigma v \ge 0}. Writing #{u_1 = e_0 - e_1}, #{u_2 = e_1 - e_2}, #{u_3 = e_2 - e_3}
-gives
-##{q(u_1) = q(u_2) = q(u_3) = \frac{1}{5}, \qquad
-q(u_1 + u_2 + u_3) = q(e_0 - e_3) = \frac{19}{5}.}
-Yet the algebraic identity
-##{\begin{aligned}
-3\bigl(q(u_1) + q(u_2) + q(u_3)\bigr) &- q(u_1 + u_2 + u_3)\\
-&= q(u_1 - u_2) + q(u_2 - u_3) + q(u_3 - u_1) \ge 0
-\end{aligned}}
-forces #{\tfrac{19}{5} \le \tfrac{9}{5}}, a contradiction over every
-ordered field #{F}. Non-uniqueness on #{2} isolated vertices is
-\ref{fdip-006A}.}
+Non-uniqueness on #{2} isolated vertices is \ref{fdip-006A}.}
 }
