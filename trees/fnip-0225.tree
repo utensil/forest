@@ -19,7 +19,8 @@ Then:}
 \li{In continuous time, #{(A,B)} is controllable—every initial state
 #{x_{0}} can be steered to every target #{x_{1}} on #{[0,T]}—if and only
 if #{\operatorname{rank}\mathcal{R}(A,B) = n}, which holds if and only
-if #{W_{T}\succ 0} for every #{T>0}.}
+if #{W_{T}\succ 0} for every #{T>0}
+(\citet{§3.2, Theorem 3, p. 89; §3.5, Lemma 3.5.2, p. 106}{sontag1998mathematical}).}
 \li{When #{W_{T}\succ 0}, among all controls #{u\in L^{2}([0,T],\mathbb{R}^{m})}
 steering #{x(0)=x_{0}} to #{x(T)=x_{1}}, the #{L^{2}}-almost-everywhere
 unique minimizer of #{\|u\|_{L^{2}}^{2}=\int_{0}^{T}\|u(t)\|^{2}\,dt} is
@@ -27,7 +28,8 @@ the smooth control
 ##{u^{*}(t) = B^{\top} e^{(T-t)A^{\top}} W_{T}^{-1}(x_{1} - e^{TA}x_{0}),}
 achieving minimal energy
 ##{\|u^{*}\|_{L^{2}}^{2}
-   = (x_{1} - e^{TA}x_{0})^{\top} W_{T}^{-1} (x_{1} - e^{TA}x_{0}).}}
+   = (x_{1} - e^{TA}x_{0})^{\top} W_{T}^{-1} (x_{1} - e^{TA}x_{0})}
+(\citet{§3.5, Proposition 3.5.4, p. 107; Theorem 5, p. 109; Remark 3.5.12, p. 112}{sontag1998mathematical}).}
 \li{In discrete time, reachability from #{0} holds if and only if
 #{\operatorname{rank}\mathcal{R}(A,B) = n}, equivalently the #{N}-step
 Gramian #{W_{N} = \sum_{k=0}^{N-1} A^{k}BB^{\top}(A^{\top})^{k}} is
@@ -36,52 +38,11 @@ sequence is #{u_{k}^{*} = B^{\top}(A^{\top})^{N-1-k}W_{N}^{-1}(x_{N}-A^{N}x_{0})
 Unlike continuous time, positivity fails for small #{N} (since
 #{\operatorname{rank}W_{N}\le Nm}, forcing #{N\ge n} whenever #{m=1}),
 whereas #{N\ge n} is always sufficient; moreover, reachability is
-strictly stronger than null-controllability whenever #{A} is singular.}
-}
-
-\proof{
-\p{Define the linear reachability map
-#{L\colon L^{2}([0,T],\mathbb{R}^{m})\to\mathbb{R}^{n}} by
-##{Lu = \int_{0}^{T} e^{(T-s)A} B u(s)\,ds,}
-so #{x(T) = e^{TA}x_{0} + Lu}. Its Hilbert-space adjoint is
-#{(L^{*}v)(s) = B^{\top} e^{(T-s)A^{\top}}v}, giving #{LL^{*} = W_{T}}.
-A vector #{v\in\mathbb{R}^{n}} lies in #{\ker W_{T}} if and only if
-#{v^{\top}W_{T}v = \|L^{*}v\|_{L^{2}}^{2} = 0}, which holds if and only
-if #{v^{\top}e^{rA}B \equiv 0} on #{[0,T]}.}
-
-\p{By real analyticity of #{r\mapsto e^{rA}}, vanishing on #{[0,T]} is
-equivalent to #{v^{\top}A^{k}B = 0} for all #{k\ge 0}. By the
-Cayley–Hamilton theorem, powers #{A^{k}} with #{k\ge n} are linear
-combinations of #{I,A,\dots,A^{n-1}}, so #{v^{\top}\mathcal{R}(A,B)=0}.
-Thus
-##{(\operatorname{im}L)^{\perp} = \ker L^{*} = \ker W_{T}
-   = (\operatorname{im}\mathcal{R}(A,B))^{\perp}}
-for every #{T>0}, proving that #{L} is surjective if and only if
-#{W_{T}\succ 0}, which holds if and only if
-#{\operatorname{rank}\mathcal{R}(A,B)=n}, establishing item 1
-(\citet{§3.2, Theorem 3, p. 89; §3.5, Lemma 3.5.2, p. 106}{sontag1998mathematical}).}
-
-\p{Let #{d = x_{1} - e^{TA}x_{0}}. When #{W_{T}\succ 0}, #{u^{*} = L^{*}W_{T}^{-1}d}
-is smooth (#{C^{\infty}}) and satisfies #{Lu^{*} = LL^{*}W_{T}^{-1}d = d}.
-For any other admissible #{u\in L^{2}} with #{Lu=d}, the difference
-#{h = u - u^{*}} satisfies #{Lh = 0}, hence
-##{\langle u^{*}, h\rangle_{L^{2}} = \langle L^{*}W_{T}^{-1}d, h\rangle_{L^{2}}
-   = (W_{T}^{-1}d)^{\top}(Lh) = 0.}
-Pythagoras then gives #{\|u\|_{L^{2}}^{2} = \|u^{*}\|_{L^{2}}^{2} + \|h\|_{L^{2}}^{2}},
-with equality if and only if #{h = 0} almost everywhere, and
-#{\|u^{*}\|_{L^{2}}^{2} = d^{\top}W_{T}^{-1}d}. This proves item 2
-(\citet{§3.5, Proposition 3.5.4, p. 107; Theorem 5, p. 109; Remark 3.5.12, p. 112}{sontag1998mathematical}).}
-
-\p{In discrete time, the same Cayley–Hamilton and Hilbert-space argument
-applied to #{L_{N}u = \sum_{k=0}^{N-1}A^{N-1-k}Bu_{k}} gives
-#{\operatorname{im}L_{N} = \operatorname{im}\mathcal{R}(A,B)} once
-#{N\ge n} (while #{\operatorname{rank}W_{N}\le Nm}) and yields the
-minimum-#{\ell^{2}} formula.}
-
-\p{For any singular matrix #{A}, taking #{B=A} makes
-#{x_{1}=Ax_{0}+Au_{0}=0} solvable in one step via #{u_{0}=-x_{0}}
-(null-controllable), whereas
-#{\operatorname{im}\mathcal{R}(A,B)\subseteq\operatorname{im}A\subsetneq\mathbb{R}^{n}}
-(not reachable)
+strictly stronger than null-controllability whenever #{A} is singular
 (\citet{§3.2, Theorem 2 and Exercise 3.2.11, p. 88; §3.5, Exercise 3.5.13, p. 112}{sontag1998mathematical}).}
 }
+
+\p{Standard Cayley–Hamilton and Hilbert-space adjoint proofs appear in the
+cited sections of \citek{sontag1998mathematical}; a self-contained proof is
+collected off the main reading path in
+[Proofs of the linear control theorems](fnip-0239).}

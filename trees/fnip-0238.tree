@@ -1,0 +1,152 @@
+\import{fnip-macros}
+\meta{agent-authored}{true}
+\tag{fnip}
+\taxon{Proposition}
+\title{Slow-synapse adiabatic reduction to Wilson–Cowan-type rate equations}
+\date{2026-12-31}
+
+\p{Replace the instantaneous pulse coupling #{J r} in \ref{fnip-0221} with
+an #{\eta}-independent synaptic activation #{J s(t)} driven by the
+normalized exponential kernel #{a_{\tau_{s}}(t) = \tau_{s}^{-1} e^{-t / \tau_{s}}}
+(\citet{Eq. (3), p. 2; Eq. (10), p. 3}{montbrio2015macroscopic}). Because
+#{s(t)} is shared across all neurons and #{\int_{0}^{\infty} a_{\tau_{s}}(t)\,dt = 1},
+the exact Lorentzian closure of \ref{fnip-0221} carries over verbatim with
+unchanged weight #{J}. In dimensionless membrane time #{t} (#{\tau_{m}=1},
+#{\varepsilon = \tau_{m} / \tau_{s} > 0}) on the physical half-space
+#{\{r > 0\}}, under a constant or smooth slow-time drive
+#{I(\tau)\in C^{k}} (#{k\ge 1}, #{\tau = \varepsilon t}), the autonomized
+\vocabk{slow–fast system}{fnip-0162} reads
+##{\dot r = \frac{\Delta}{\pi} + 2rv, \qquad
+   \dot v = v^{2} + \bar\eta + J s + I(\tau) - \pi^{2}r^{2},}
+##{\dot s = \varepsilon(-s + r), \qquad \dot\tau = \varepsilon.}
+Then for every #{\Delta > 0}:}
+
+\ol{
+\li{\strong{Global attracting critical manifold.} Writing
+#{u = \bar\eta + J s + I(\tau)}, the fast-layer (#{\varepsilon = 0})
+\vocabk{critical manifold}{fnip-0163} #{S_{0}} in #{\{r > 0\}} is the
+unique, fold-free smooth graph
+##{r = \Phi_{\Delta}(u)
+     := \frac{1}{\pi}\sqrt{\frac{u + \sqrt{u^{2} + \Delta^{2}}}{2}},
+   \qquad
+   v = v_{*}(u)
+     := -\sqrt{\frac{-u + \sqrt{u^{2} + \Delta^{2}}}{2}} < 0,}
+which is globally attracting in #{\{r > 0\}} and uniformly
+\vocabk{normally hyperbolic}{fnip-0164} on every compact rectangle
+#{K = [s_{\min}, s_{\max}]\times[\tau_{0}, \tau_{1}]}, with fast-layer
+eigenvalues #{\lambda_{\pm}(u) = 2v_{*}(u) \pm 2\pi i\,\Phi_{\Delta}(u)}
+satisfying #{\operatorname{Re}\lambda_{\pm}(u) = 2v_{*}(u) < 0}.}
+\li{\strong{Single-population rate reduction.} By \ref{fnip-0170}, for
+every sufficiently small #{\varepsilon > 0}, #{S_{0}|_{K}} persists as an
+attracting #{C^{k}} \vocabk{slow manifold}{fnip-0173} #{S_{\varepsilon}} on
+which the slow-time synaptic flow obeys the Wilson–Cowan-type rate equation
+##{\frac{ds}{d\tau} = -s + \Phi_{\Delta}\bigl(\bar\eta + J s + I(\tau)\bigr)
+   + O(\varepsilon).}
+At constant #{I}, its equilibria and saddle–node locus
+#{J\Phi_{\Delta}'(u) = 1} coincide identically with those of \ref{fnip-0221},
+with bistability cusp threshold
+##{J_{c}(\Delta) = \frac{4\sqrt{2}\,\pi}{3^{3 / 4}}\sqrt{\Delta}.}}
+\li{\strong{Two-population excitatory–inhibitory reduction.} For coupled
+excitatory and inhibitory Lorentzian quadratic integrate-and-fire
+populations (\citet{Appendix E, p. 14}{montbrio2015macroscopic}, written in
+the post–pre subscript order of \ref{fnip-0199} so #{J_{EI}} acts from
+#{I} to #{E}) with slow synaptic time constants
+#{\tau_{s,a} = \hat\tau_{a}\tau_{0}} (#{\varepsilon = \tau_{m} / \tau_{0} \ll 1},
+#{\hat\tau_{a} = \Theta(1)}), the four-dimensional fast layer on
+#{\{r_{E}, r_{I} > 0\}} decouples into two attracting blocks with
+eigenvalues #{2v_{a} \pm 2\pi i r_{a}}, yielding on #{S_{\varepsilon}}
+##{\hat\tau_{E}\frac{ds_{E}}{d\tau}
+   = -s_{E} + \Phi_{\Delta_{E}}\bigl(\bar\eta_{E} + J_{EE}s_{E} - J_{EI}s_{I} + I_{E}(\tau)\bigr)
+   + O(\varepsilon),}
+##{\hat\tau_{I}\frac{ds_{I}}{d\tau}
+   = -s_{I} + \Phi_{\Delta_{I}}\bigl(\bar\eta_{I} + J_{IE}s_{E} - J_{II}s_{I} + I_{I}(\tau)\bigr)
+   + O(\varepsilon).}
+Because #{\Phi_{\Delta}(u) = o(u)} is strictly sublinear as #{u\to+\infty},
+under bounded (in particular constant) drives #{I_{E}, I_{I}} the reduced
+system retains a compact positively invariant absorbing rectangle
+#{[0, s_{E,\max}]\times[0, s_{I,\max}]} for all #{J_{EI}, J_{IE}, J_{II}\ge 0}.
+Its Jacobian matches \ref{fnip-0199} at zero refractoriness (#{r = 0}), and
+a Hopf bifurcation requires
+##{J_{EE} \ge \bigl(1 + \tau_{s,E} / \tau_{s,I}\bigr)J_{c}(\Delta_{E}),}
+with strict inequality whenever #{J_{II} > 0} or for a drive-induced Hopf
+crossing.}
+}
+
+\p{This reduction recovers the Wilson–Cowan-type rate structure from the
+spiking continuity equation of \ref{fnip-0221} while making two structural
+differences explicit: first, the quadratic integrate-and-fire threshold
+#{V_{p}\to\infty} yields an unbounded algebraic gain
+#{\Phi_{\Delta}(u)\sim\sqrt{u} / \pi} without absolute refractoriness,
+whereas \ref{fnip-0199} introduces a bounded shifted logistic gain and the
+refractory prefactor #{(1 - rE)}; second, normal hyperbolicity requires
+#{\varepsilon \ll 2|v_{*}(u)|}, which scales as #{\Delta / \sqrt{u}} for
+#{u\gg\Delta} and fails for fast synapses (#{\tau_{s} / \tau_{m} = O(1)}),
+fast #{O(1)} step pulses (which excite fast-time boundary layers of damped
+spike-synchrony ringing as in \ref{fnip-0222}), or the homogeneous limit
+#{\Delta\to 0^{+}}.}
+
+\proof{
+\p{For item 1, form the complex variable #{W = \pi r + i v} of
+\ref{fnip-0221}. At frozen #{u = \bar\eta + J s + I(\tau)}, the fast layer
+is the complex Riccati equation
+##{\dot W = \Delta + i(u - W^{2}) = i\bigl(W_{*}^{2} - W^{2}\bigr),}
+where #{W_{*} = \pi\Phi_{\Delta}(u) + i v_{*}(u)} is the unique root of
+#{W^{2} = u - i\Delta} in the open right half-plane #{\operatorname{Re} W > 0}:
+solving #{(\pi r)^{2} - v^{2} = u} and #{2\pi r v = -\Delta} gives
+##{(\pi r)^{2} = \frac{u + \sqrt{u^{2}+\Delta^{2}}}{2}, \qquad
+   v_{*} = -\frac{\Delta}{2\pi\Phi_{\Delta}(u)} < 0.}}
+
+\p{Linearizing #{\dot W = i(W_{*}^{2} - W^{2})} at #{W_{*}} gives
+##{\delta\dot W = -2i W_{*}\,\delta W = (2v_{*} - 2\pi i r_{*})\,\delta W,}
+whose real #{2\times 2} Jacobian therefore has eigenvalues
+#{\lambda_{\pm}(u) = 2v_{*}(u) \pm 2\pi i\,\Phi_{\Delta}(u)} with
+#{\operatorname{Re}\lambda_{\pm}(u) = 2v_{*}(u) < 0} everywhere.}
+
+\p{Integrating #{\dot W = i(W_{*}^{2} - W^{2})} gives
+##{Z(t) := \frac{W(t) - W_{*}}{W(t) + W_{*}}
+   = Z(0)\,e^{(2v_{*} - 2\pi i r_{*})t}.}
+Suppose for contradiction that #{Z(t_{1}) = 1} at some #{t_{1} > 0}
+(finite-time escape to infinity). Then
+#{Z(0) = e^{(2|v_{*}| + 2\pi i r_{*})t_{1}}}, and inverting
+#{W(0) = W_{*}(1 + Z(0)) / (1 - Z(0))} yields
+##{|1 - Z(0)|^{2} e^{-2|v_{*}|t_{1}}\operatorname{Re} W(0)
+   = 2|v_{*}|\sin(2\pi r_{*} t_{1}) - 2\pi r_{*}\sinh(2|v_{*}|t_{1}) < 0,}
+since #{\sin x < x} and #{\sinh y > y} for positive arguments,
+contradicting #{\operatorname{Re} W(0) = \pi r(0) > 0}. Hence #{Z(t)}
+never hits #{1} and decays to #{0}, so #{W(t)\to W_{*}} globally in
+#{\{r > 0\}}.}
+
+\p{For item 2, on any compact rectangle #{K}, #{v_{*}(u)} is bounded strictly
+below zero, so #{S_{0}|_{K}} is compact and uniformly normally hyperbolic.
+Applying \ref{fnip-0170} yields the attracting #{C^{k}} slow manifold
+#{S_{\varepsilon}} and the reduced slow-time flow
+##{\frac{ds}{d\tau} = -s + \Phi_{\Delta}\bigl(\bar\eta + J s + I(\tau)\bigr) + O(\varepsilon).}
+At equilibrium, #{s = r = \Phi_{\Delta}(\bar\eta + J r + I)} matches
+\ref{fnip-0221} identically. Differentiating
+#{\pi^{2}r^{2} - \Delta^{2} / (4\pi^{2}r^{2}) = u} gives
+##{\frac{1}{\Phi_{\Delta}'(u)}
+   = 2\pi^{2}r + \frac{\Delta^{2}}{2\pi^{2}r^{3}},}
+whose unique minimum occurs at #{(\pi r)^{4} = 3\Delta^{2} / 4}
+(#{u = \Delta / \sqrt{3}}), yielding
+##{J_{c}(\Delta) = \min_{r>0} \frac{1}{\Phi_{\Delta}'(u)}
+   = \frac{4\sqrt{2}\,\pi}{3^{3 / 4}}\sqrt{\Delta}.}}
+
+\p{For item 3, freezing #{(s_{E}, s_{I}, \tau)} leaves #{(r_{E}, v_{E})}
+and #{(r_{I}, v_{I})} completely uncoupled, so the fast Jacobian is block
+diagonal with eigenvalues #{2v_{a} \pm 2\pi i r_{a}} (#{\operatorname{Re}<0})
+and \ref{fnip-0170} applies identically. Since #{\Phi_{\Delta_{a}} > 0}, the flow points strictly inward along
+#{s_{a} = 0}. For bounded drives #{I_{E}, I_{I}}, since #{s_{I}\ge 0} and
+#{J_{EI}\ge 0},
+##{\Phi_{\Delta_{E}}(\bar\eta_{E} + J_{EE}s_{E} - J_{EI}s_{I} + I_{E})
+   \le \Phi_{\Delta_{E}}(\bar\eta_{E} + J_{EE}s_{E} + \sup I_{E}) = o(s_{E}),}
+so choosing #{s_{E,\max}} large forces #{ds_{E} / d\tau < 0} on
+#{s_{E} = s_{E,\max}}, and choosing #{s_{I,\max}} above the maximal
+#{E}-driven gain forces #{ds_{I} / d\tau < 0} on #{s_{I} = s_{I,\max}},
+yielding an absorbing rectangle. Finally, the reduced Jacobian trace is
+##{\frac{1}{\hat\tau_{E}}\bigl(-1 + J_{EE}\Phi_{\Delta_{E}}'(u_{E})\bigr)
+   + \frac{1}{\hat\tau_{I}}\bigl(-1 - J_{II}\Phi_{\Delta_{I}}'(u_{I})\bigr),}
+which for #{J_{II}\ge 0} can vanish only when
+#{J_{EE}\max_{u}\Phi_{\Delta_{E}}'(u) \ge 1 + \hat\tau_{E} / \hat\tau_{I}}
+(strictly if #{J_{II} > 0}, or on one side of a drive-induced Hopf
+crossing), giving the stated Hopf lower bound.}
+}

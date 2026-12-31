@@ -52,70 +52,14 @@ propagated recursively from #{(\hat x_{0},P_{0})} by
 ##{K_{k+1}=P_{k+1}^{-}C^{\top}\bigl(CP_{k+1}^{-}C^{\top}+R\bigr)^{-1},}
 ##{\hat x_{k+1}=\hat x_{k+1}^{-}+K_{k+1}(y_{k+1}-C\hat x_{k+1}^{-}),\qquad
    P_{k+1}=(I-K_{k+1}C)P_{k+1}^{-}}
-(\citet{Theorem 3, pp. 39–41}{kalman1960new}; compare the
-deterministic continuous-time filtering Riccati duality in
+(\citet{Theorem 3, pp. 39–41}{kalman1960new} for the one-step predictor;
+compare the deterministic continuous-time filtering Riccati duality in
 \citet{§8.3, Theorems 39–40, pp. 375–378}{sontag1998mathematical}).}
 }
 
-\proof{
-\p{For (1) in discrete time, the forced input cancels in the
-output difference #{y^{(1)}_{k}-y^{(2)}_{k}=CA^{k}(x_{1}-x_{2})}.
-By the Cayley–Hamilton theorem, every power #{A^{k}} with
-#{k\ge n} is a linear combination of #{I,A,\dots,A^{n-1}}.
-Thus #{y^{(1)}_{k}=y^{(2)}_{k}} for all #{k\ge 0} (equivalently
-#{0\le k\le n-1}) reduces to #{\mathcal{O}(A,C)(x_{1}-x_{2})=0},
-which forces #{x_{1}=x_{2}} iff
-#{\operatorname{rank}\mathcal{O}(A,C)=n}.}
-
-\p{In continuous time, differentiating
-#{Ce^{At}(x_{1}-x_{2})\equiv 0} on #{[0,\varepsilon]} at #{t=0}
-yields the same kernel condition. Conversely,
-#{\mathcal{O}(A,C)v=0} implies #{CA^{k}v=0} for all #{k\ge 0},
-and hence #{Ce^{At}v\equiv 0} by the power series of #{e^{At}}.}
-
-\p{For (2), subtracting the plant from the observer gives
-#{\dot e = (A+LC)e} in continuous time and #{e_{k+1}=(A+LC)e_{k}}
-in discrete time. By duality, detectability of #{(A,C)} is
-equivalent to [stabilizability](fnip-0216) of
-#{(A^{\top},C^{\top})}, which guarantees a matrix
-#{F=L^{\top}} making #{A^{\top}+C^{\top}L^{\top}}—and hence its
-transpose #{A+LC}—Hurwitz or Schur
-(\citet{Proposition 5.5.6, p. 213; Lemma 7.1.2, p. 318}{sontag1998mathematical}).}
-
-\p{For (3), proceed by induction on #{k\ge 0} with the convention
-#{y_{1:0}=\emptyset}. The base case #{k=0} is the prior
-#{x_{0}\sim\mathcal{N}(\hat x_{0},P_{0})} with #{P_{0}\succeq 0}.
-Assume #{x_{k}\mid y_{1:k}\sim\mathcal{N}(\hat x_{k},P_{k})} with
-#{P_{k}\succeq 0}. Because #{w_{k}} is independent of
-#{(x_{k},y_{1:k})} and #{u_{k}} is deterministic, the predicted
-state #{x_{k+1}=Ax_{k}+Bu_{k}+w_{k}} satisfies
-##{x_{k+1}\mid y_{1:k}\sim\mathcal{N}(\hat x_{k+1}^{-},P_{k+1}^{-}),}
-with #{\hat x_{k+1}^{-}=A\hat x_{k}+Bu_{k}} and
-#{P_{k+1}^{-}=AP_{k}A^{\top}+Q\succeq 0}.}
-
-\p{Because #{v_{k+1}\sim\mathcal{N}(0,R)} is independent of
-#{(x_{k+1},y_{1:k})}, the pair #{(x_{k+1},y_{k+1})} given
-#{y_{1:k}} is jointly Gaussian. Its innovation is
-##{r_{k+1} = y_{k+1} - C\hat x_{k+1}^{-}
-  = C(x_{k+1}-\hat x_{k+1}^{-}) + v_{k+1},}
-with invertible covariance
-#{S_{k+1}=CP_{k+1}^{-}C^{\top}+R\succ 0} (since
-#{P_{k+1}^{-}\succeq 0} and #{R\succ 0}) and cross-covariance
-#{P_{k+1}^{-}C^{\top}}. Standard Gaussian conditioning yields
-#{x_{k+1}\mid y_{1:k+1}\sim\mathcal{N}(\hat x_{k+1},P_{k+1})} with
-#{K_{k+1}=P_{k+1}^{-}C^{\top}S_{k+1}^{-1}} and
-#{\hat x_{k+1}=\hat x_{k+1}^{-}+K_{k+1}r_{k+1}}.}
-
-\p{Substituting #{K_{k+1}S_{k+1}=P_{k+1}^{-}C^{\top}} into
-#{P_{k+1}=P_{k+1}^{-}-K_{k+1}S_{k+1}K_{k+1}^{\top}} gives both
-#{(I-K_{k+1}C)P_{k+1}^{-}} and the symmetric Joseph form
-##{P_{k+1}=(I-K_{k+1}C)P_{k+1}^{-}(I-K_{k+1}C)^{\top}
-  + K_{k+1}RK_{k+1}^{\top}\succeq 0,}
-preserving symmetry and positive semidefiniteness. For any square-integrable measurable estimator
-#{\tilde x(y_{1:k+1})}, orthogonality of
-#{x_{k+1}-\hat x_{k+1}} to square-integrable functions of
-#{y_{1:k+1}} gives
-##{\mathbb{E}\|x_{k+1}-\tilde x\|^{2}
-  =\mathbb{E}\|x_{k+1}-\hat x_{k+1}\|^{2}
-  +\mathbb{E}\|\hat x_{k+1}-\tilde x\|^{2},}
-so #{\hat x_{k+1}} is the almost-surely unique MMSE estimator.}}
+\p{Standard proofs via Cayley–Hamilton, duality, and Gaussian conditioning
+appear in the cited sections of \citek{sontag1998mathematical} and
+\citek{kalman1960new}; a self-contained proof (including the
+current-measurement induction and symmetric Joseph covariance form) is
+collected off the main reading path in
+[Proofs of the linear control theorems](fnip-0239).}

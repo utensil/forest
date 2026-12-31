@@ -3,7 +3,7 @@
 \tag{fnip}
 \taxon{Proposition}
 \title{Pose disambiguation by displaced lateral voting}
-\date{2026-12-30}
+\date{2026-12-31}
 
 \p{Consider a finite library of rigid object
 \vocabk{graph memories}{fnip-0212} #{\{\mathcal{M}_{m}\}_{m\in M}} in
@@ -15,37 +15,17 @@ candidate rotations #{\mathcal{G}\subset\operatorname{SO}(d)}, and
 #{d_{l} = x_{l} - x_{1}} (#{d_{1}=0}). Suppose the true object–pose
 #{(m^{*},R^{*},p_{1}^{*})} places module #{l} at
 #{p_{l}^{*} = p_{1}^{*} + (R^{*})^{-1}d_{l}\in\mathcal{M}_{m^{*}}},
-where it observes local feature tuple #{\phi_{l}}. Let
-##{\mathcal{C}_{l} = \bigl\{(m,R,p) : p\in\mathcal{M}_{m}
-   \text{ matches }\phi_{l}\text{ under }R\bigr\}}
-be the exact local match set at module #{l}, let
-#{\mathcal{C}_{l}(m,R) = \{p : (m,R,p)\in\mathcal{C}_{l}\}}, and define
-the #{k}-module displaced-vote intersection anchored at module #{1}:
-##{\mathcal{C}^{(k)} = \bigl\{(m,R,p_{1})\in\mathcal{C}_{1} :
-   p_{1} + R^{-1}d_{l}\in\mathcal{C}_{l}(m,R)\text{ for }l=2,\dots,k\bigr\}.}
-Then, under the \vocabk{lateral voting}{fnip-0212} displacement rule of
-\ref{fnip-0213} (\citet{§10.2, p. 23}{clay2024thousand};
-\citet{§3.5, pp. 12–13}{leadholm2025thousand}, from which the following
-finite-library disambiguation properties are deduced):}
+where it observes local feature tuple #{\phi_{l}}. Writing
+#{\mathcal{C}_{l}(m,R) = \{p\in\mathcal{M}_{m} : p\text{ matches }\phi_{l}\text{ under }R\}},
+enforcing the rigid shift constraints
+#{p_{1} + R^{-1}d_{l}\in\mathcal{C}_{l}(m,R)} shrinks the consistent pose
+set monotonically around #{(m^{*},R^{*},p_{1}^{*})} as modules are added,
+whereas rotation-only or bag-of-features voting ties any distractor
+#{(m,R)} having #{\mathcal{C}_{l}(m,R)\neq\emptyset} for all #{l}
+(\citet{§10.2, p. 23}{clay2024thousand};
+\citet{§3.5, pp. 12–13}{leadholm2025thousand}).}
 
-\ol{
-\li{\strong{Monotonic hypothesis elimination.} The true pose belongs to
-every intersection and adding displaced modules shrinks the consistent
-set monotonically:
-##{(m^{*},R^{*},p_{1}^{*})\in\mathcal{C}^{(L)}\subseteq\mathcal{C}^{(L-1)}
-   \subseteq\cdots\subseteq\mathcal{C}^{(1)}=\mathcal{C}_{1}.}}
-\li{\strong{Separation beyond local multisets.} Matching only object
-identity and rotation across modules (requiring
-#{\mathcal{C}_{l}(m,R)\neq\emptyset} for all #{l} without enforcing
-#{d_{l}}) cannot separate any #{(m,R)} from #{(m^{*},R^{*})} whenever
-both graphs contain vertices matching #{\phi_{1},\dots,\phi_{L}} under
-their respective rotations. By contrast, #{\mathcal{C}^{(L)}} uniquely
-isolates #{(m^{*},R^{*})} in one zero-movement step whenever no
-distractor #{(m,R)\neq(m^{*},R^{*})} embeds a shifted ordered tuple
-#{(p_{1} + R^{-1}d_{1},\dots,p_{1} + R^{-1}d_{L})} matching
-#{(\phi_{1},\dots,\phi_{L})}.}
-\li{\strong{Score-constant independence under finite tolerance.} Define
-the distractor chord separation
+\p{Define the distractor chord separation
 ##{\begin{aligned}
    \delta &= \min_{(m,R)\neq(m^{*},R^{*})}\;
              \min_{p_{1}\in\mathcal{C}_{1}(m,R)} \\
@@ -53,32 +33,18 @@ the distractor chord separation
              \operatorname{dist}\bigl(p_{1}+R^{-1}d_{l},\;\mathcal{C}_{l}(m,R)\bigr),
    \end{aligned}}
 with #{\min\emptyset = +\infty} and #{\operatorname{dist}(\cdot,\emptyset)=+\infty}.
-Suppose #{\delta > 0}, each #{\mathcal{H}_{0}^{l}} holds at most one
+Suppose #{\delta > 0} and each #{\mathcal{H}_{0}^{l}} holds at most one
 hypothesis per #{(m,R,p)} (including #{(m^{*},R^{*},p_{l}^{*})}) with
 exact vertex-wise pre-vote score #{e_{\max}} if #{p\in\mathcal{C}_{l}(m,R)}
 and strictly below #{e_{\max}} otherwise. Then for every
 #{0 < \varepsilon < \delta}, #{\sigma_{\mathrm{v}} > 0}, and
-#{\gamma_{\mathrm{v}} > 0}, Stage 2 lateral voting of \ref{fnip-0213}
-under the max-weight #{\operatorname{VoteMatch}} rule assigns
-#{(m^{*},R^{*},p_{1}^{*})} a strictly higher post-vote score at module
-#{1} than every distractor #{(m,R)\neq(m^{*},R^{*})}.}
-}
+#{\gamma_{\mathrm{v}} > 0}, Stage 2 \vocabk{lateral voting}{fnip-0212} of
+\ref{fnip-0213} under the max-weight #{\operatorname{VoteMatch}} rule
+assigns #{(m^{*},R^{*},p_{1}^{*})} a strictly higher post-vote score at
+module #{1} than every distractor #{(m,R)\neq(m^{*},R^{*})}.}
 
 \proof{
-\p{By rigidity, #{p_{l}^{*} = p_{1}^{*} + (R^{*})^{-1}d_{l}} matches
-#{\phi_{l}} under #{R^{*}}, so #{(m^{*},R^{*},p_{1}^{*})\in\mathcal{C}^{(k)}}
-for all #{k}, while each increment from #{k-1} to #{k} adds one more
-constraint, giving item 1.}
-
-\p{If a distractor #{(m,R)} has #{\mathcal{C}_{l}(m,R)\neq\emptyset} for
-all #{l}, then every module carries a non-empty hypothesis for #{(m,R)},
-so rotation-only or bag-of-features voting treats #{(m,R)} identically
-to #{(m^{*},R^{*})}. Enforcing the rigid shift constraints
-#{p_{1}+R^{-1}d_{l}\in\mathcal{C}_{l}(m,R)} eliminates #{(m,R)}
-whenever no such shifted tuple exists in #{\mathcal{M}_{m}}, proving
-item 2.}
-
-\p{For item 3, fix #{0 < \varepsilon < \delta}. Before voting,
+\p{Fix #{0 < \varepsilon < \delta}. Before voting,
 #{(m^{*},R^{*},p_{l}^{*})} attains #{e_{\max}} at every module #{l}, so
 every sender #{\hat l} assigns it the maximal normalized vote
 #{\tilde e_{\hat l}^{*}\in\{0,1\}} (#{1} if any mismatch exists at

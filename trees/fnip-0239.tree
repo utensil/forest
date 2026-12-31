@@ -1,0 +1,192 @@
+\import{fnip-macros}
+\meta{agent-authored}{true}
+\tag{fnip}
+\title{Proofs of the linear control theorems}
+\date{2026-12-31}
+
+\p{This companion page collects self-contained proofs for the textbook
+linear observability, Kalman filtering, controllability Gramian, and
+infinite-horizon quadratic regulation theorems stated in Chapters 7 and 9
+([Linear observability, observers, and Kalman filtering](fnip-0203),
+[Linear controllability and minimum-energy steering via the Gramian](fnip-0225),
+and
+[Infinite-horizon quadratic regulation and observer–controller separation](fnip-0226)).
+It is intentionally kept off the main reading path.}
+
+\subtree{
+\title{Proof of observability, Luenberger observers, and Kalman filtering (\ref{fnip-0203})}
+
+\p{For item 1 in discrete time, the forced input cancels in the output
+difference #{y^{(1)}_{k} - y^{(2)}_{k} = CA^{k}(x_{1} - x_{2})}. By the
+Cayley–Hamilton theorem, every power #{A^{k}} with #{k\ge n} is a linear
+combination of #{I, A, \dots, A^{n-1}}. Thus #{y^{(1)}_{k} = y^{(2)}_{k}}
+for all #{k\ge 0} (equivalently #{0\le k\le n-1}) reduces to
+#{\mathcal{O}(A,C)(x_{1} - x_{2}) = 0}, forcing #{x_{1} = x_{2}} if and
+only if #{\operatorname{rank}\mathcal{O}(A,C) = n}. In continuous time,
+differentiating #{Ce^{At}(x_{1} - x_{2})\equiv 0} at #{t = 0} gives the
+same kernel condition, while #{\mathcal{O}(A,C)v = 0} implies
+#{CA^{k}v = 0} for all #{k\ge 0} and hence #{Ce^{At}v\equiv 0} by the power
+series of #{e^{At}}.}
+
+\p{For item 2, subtracting the plant from the observer gives
+#{\dot e = (A + LC)e} in continuous time and #{e_{k+1} = (A + LC)e_{k}} in
+discrete time. By duality, [detectability](fnip-0216) of #{(A,C)} is
+equivalent to [stabilizability](fnip-0216) of
+#{(A^{\top}, C^{\top})}, guaranteeing a matrix #{F = L^{\top}} that makes
+#{A^{\top} + C^{\top}L^{\top}}—and hence its transpose #{A + LC}—Hurwitz
+or Schur
+(\citet{Proposition 5.5.6, p. 213; Lemma 7.1.2, p. 318}{sontag1998mathematical}).}
+
+\p{For item 3, proceed by induction on #{k\ge 0} with #{y_{1:0} = \emptyset}.
+The base case #{k = 0} is the prior
+#{x_{0}\sim\mathcal{N}(\hat x_{0}, P_{0})} (#{P_{0}\succeq 0}). Assume
+#{x_{k}\mid y_{1:k}\sim\mathcal{N}(\hat x_{k}, P_{k})} with
+#{P_{k}\succeq 0}. Because #{w_{k}} is independent of #{(x_{k}, y_{1:k})}
+and #{u_{k}} is deterministic, the predicted state
+#{x_{k+1} = Ax_{k} + Bu_{k} + w_{k}} satisfies
+##{x_{k+1}\mid y_{1:k}\sim\mathcal{N}(\hat x_{k+1}^{-}, P_{k+1}^{-}),}
+with #{\hat x_{k+1}^{-} = A\hat x_{k} + Bu_{k}} and
+#{P_{k+1}^{-} = AP_{k}A^{\top} + Q\succeq 0}.}
+
+\p{Because #{v_{k+1}\sim\mathcal{N}(0, R)} is independent of
+#{(x_{k+1}, y_{1:k})}, the pair #{(x_{k+1}, y_{k+1})} given #{y_{1:k}} is
+jointly Gaussian. Its innovation is
+##{r_{k+1} = y_{k+1} - C\hat x_{k+1}^{-}
+   = C(x_{k+1} - \hat x_{k+1}^{-}) + v_{k+1},}
+with invertible covariance
+#{S_{k+1} = CP_{k+1}^{-}C^{\top} + R\succ 0} (since
+#{P_{k+1}^{-}\succeq 0} and #{R\succ 0}) and cross-covariance
+#{P_{k+1}^{-}C^{\top}}. Standard Gaussian conditioning yields
+#{x_{k+1}\mid y_{1:k+1}\sim\mathcal{N}(\hat x_{k+1}, P_{k+1})} with
+#{K_{k+1} = P_{k+1}^{-}C^{\top}S_{k+1}^{-1}} and
+#{\hat x_{k+1} = \hat x_{k+1}^{-} + K_{k+1}r_{k+1}}.}
+
+\p{Substituting #{K_{k+1}S_{k+1} = P_{k+1}^{-}C^{\top}} into
+#{P_{k+1} = P_{k+1}^{-} - K_{k+1}S_{k+1}K_{k+1}^{\top}} gives both
+#{(I - K_{k+1}C)P_{k+1}^{-}} and the symmetric Joseph form
+##{P_{k+1} = (I - K_{k+1}C)P_{k+1}^{-}(I - K_{k+1}C)^{\top}
+   + K_{k+1}RK_{k+1}^{\top}\succeq 0,}
+preserving symmetry and positive semidefiniteness. For any
+square-integrable measurable estimator #{\tilde x(y_{1:k+1})},
+orthogonality of #{x_{k+1} - \hat x_{k+1}} to square-integrable functions
+of #{y_{1:k+1}} gives
+##{\mathbb{E}\|x_{k+1} - \tilde x\|^{2}
+   = \mathbb{E}\|x_{k+1} - \hat x_{k+1}\|^{2}
+   + \mathbb{E}\|\hat x_{k+1} - \tilde x\|^{2},}
+so #{\hat x_{k+1}} is the almost-surely unique MMSE estimator.}
+}
+
+\subtree{
+\title{Proof of linear controllability and Gramian steering (\ref{fnip-0225})}
+
+\p{Define the linear reachability map
+#{L\colon L^{2}([0,T],\mathbb{R}^{m})\to\mathbb{R}^{n}} by
+##{Lu = \int_{0}^{T} e^{(T-s)A} B u(s)\,ds,}
+so #{x(T) = e^{TA}x_{0} + Lu}. Its Hilbert-space adjoint is
+#{(L^{*}v)(s) = B^{\top} e^{(T-s)A^{\top}}v}, giving #{LL^{*} = W_{T}}.
+A vector #{v\in\mathbb{R}^{n}} lies in #{\ker W_{T}} if and only if
+#{v^{\top}W_{T}v = \|L^{*}v\|_{L^{2}}^{2} = 0}, which holds if and only if
+#{v^{\top}e^{rA}B \equiv 0} on #{[0,T]}.}
+
+\p{By real analyticity of #{r\mapsto e^{rA}}, vanishing on #{[0,T]} is
+equivalent to #{v^{\top}A^{k}B = 0} for all #{k\ge 0}. By the
+Cayley–Hamilton theorem, powers #{A^{k}} with #{k\ge n} are linear
+combinations of #{I, A, \dots, A^{n-1}}, so #{v^{\top}\mathcal{R}(A,B) = 0}.
+Thus
+##{(\operatorname{im}L)^{\perp} = \ker L^{*} = \ker W_{T}
+   = (\operatorname{im}\mathcal{R}(A,B))^{\perp}}
+for every #{T > 0}, proving that #{L} is surjective if and only if
+#{W_{T}\succ 0}, which holds if and only if
+#{\operatorname{rank}\mathcal{R}(A,B) = n}, establishing item 1
+(\citet{§3.2, Theorem 3, p. 89; §3.5, Lemma 3.5.2, p. 106}{sontag1998mathematical}).}
+
+\p{Let #{d = x_{1} - e^{TA}x_{0}}. When #{W_{T}\succ 0},
+#{u^{*} = L^{*}W_{T}^{-1}d} is smooth (#{C^{\infty}}) and satisfies
+#{Lu^{*} = LL^{*}W_{T}^{-1}d = d}. For any other admissible
+#{u\in L^{2}} with #{Lu = d}, the difference #{h = u - u^{*}} satisfies
+#{Lh = 0}, hence
+##{\langle u^{*}, h\rangle_{L^{2}} = \langle L^{*}W_{T}^{-1}d, h\rangle_{L^{2}}
+   = (W_{T}^{-1}d)^{\top}(Lh) = 0.}
+Pythagoras then gives #{\|u\|_{L^{2}}^{2} = \|u^{*}\|_{L^{2}}^{2} + \|h\|_{L^{2}}^{2}},
+with equality if and only if #{h = 0} almost everywhere, and
+#{\|u^{*}\|_{L^{2}}^{2} = d^{\top}W_{T}^{-1}d}, proving item 2
+(\citet{§3.5, Proposition 3.5.4, p. 107; Theorem 5, p. 109; Remark 3.5.12, p. 112}{sontag1998mathematical}).}
+
+\p{In discrete time, the same Cayley–Hamilton and Hilbert-space argument
+applied to #{L_{N}u = \sum_{k=0}^{N-1}A^{N-1-k}Bu_{k}} gives
+#{\operatorname{im}L_{N} = \operatorname{im}\mathcal{R}(A,B)} once
+#{N\ge n} (while #{\operatorname{rank}W_{N}\le Nm}) and yields the
+minimum-#{\ell^{2}} formula. For any singular matrix #{A}, taking #{B = A}
+makes #{x_{1} = Ax_{0} + Au_{0} = 0} solvable in one step via
+#{u_{0} = -x_{0}} (null-controllable), whereas
+#{\operatorname{im}\mathcal{R}(A,B)\subseteq\operatorname{im}A\subsetneq\mathbb{R}^{n}}
+(not reachable)
+(\citet{§3.2, Theorem 2 and Exercise 3.2.11, p. 88; §3.5, Exercise 3.5.13, p. 112}{sontag1998mathematical}).}
+}
+
+\subtree{
+\title{Proof of infinite-horizon LQR and separation (\ref{fnip-0226})}
+
+\p{We prove discrete-time Riccati existence and optimality under
+stabilizability and detectability; the continuous-time argument is parallel.
+Start from #{P_{0} = 0} and iterate
+##{P_{N+1} = Q_{c} + A^{\top}P_{N}A
+   - A^{\top}P_{N}B(R_{c} + B^{\top}P_{N}B)^{-1}B^{\top}P_{N}A.}
+Since #{x_{0}^{\top}P_{N}x_{0}} is the optimal #{N}-step cost,
+#{0\preceq P_{N}\preceq P_{N+1}}. By stabilizability, some fixed gain
+#{F} makes #{A - BF} Schur, giving a uniform upper bound
+#{x_{0}^{\top}P_{N}x_{0}\le x_{0}^{\top}M x_{0}}. Hence the monotone
+bounded sequence converges to a symmetric #{P_{c}\succeq 0} solving the
+discrete algebraic Riccati equation.}
+
+\p{For any symmetric solution #{P_{c}\succeq 0} and any sequence
+#{u_{k}}, expanding the Riccati identity with
+#{S = R_{c} + B^{\top}P_{c}B} gives
+##{x_{k}^{\top}Q_{c}x_{k} + u_{k}^{\top}R_{c}u_{k}
+   = x_{k}^{\top}P_{c}x_{k} - x_{k+1}^{\top}P_{c}x_{k+1}
+   + (u_{k} + Kx_{k})^{\top}S(u_{k} + Kx_{k}).}
+Summing from #{k = 0} to #{N - 1} leaves
+##{\begin{aligned}
+   \sum_{k=0}^{N-1}\bigl(x_{k}^{\top}Q_{c}x_{k} + u_{k}^{\top}R_{c}u_{k}\bigr)
+   + x_{N}^{\top}P_{c}x_{N}
+   &= x_{0}^{\top}P_{c}x_{0} \\
+   &\quad + \sum_{k=0}^{N-1}(u_{k} + Kx_{k})^{\top}S(u_{k} + Kx_{k}).
+   \end{aligned}}}
+
+\p{Suppose #{J(u) < \infty}. Then #{C_{q}x_{k}\to 0} and #{u_{k}\to 0}
+because #{R_{c}\succ 0}. By detectability of #{(A, C_{q})}, choose
+#{L_{q}} with #{A - L_{q}C_{q}} Schur and write
+##{x_{k+1} = (A - L_{q}C_{q})x_{k} + Bu_{k} + L_{q}(C_{q}x_{k}).}
+Input-to-state stability of the Schur matrix forces #{x_{k}\to 0}
+(\citet{§7.3, Lemma 7.3.2, Proposition 7.3.3, and Lemma 7.3.4, pp. 328–329}{sontag1998mathematical}),
+so #{x_{N}^{\top}P_{c}x_{N}\to 0} as #{N\to\infty}.}
+
+\p{Letting #{N\to\infty} gives #{J(u)\ge x_{0}^{\top}P_{c}x_{0}}, with
+equality if and only if #{u_{k} = -Kx_{k}}. Setting #{u_{k} = -Kx_{k}} in
+the finite-horizon sum drops the quadratic remainder and, since
+#{P_{c}\succeq 0}, bounds the #{N}-step cost by #{x_{0}^{\top}P_{c}x_{0}}
+for every #{N}, so #{J(u^{*}) < \infty}. Detectability therefore forces
+#{x_{k}\to 0} for all #{x_{0}}, proving #{A - BK} is Schur and #{P_{c}} is
+unique. Moreover, #{x_{0}^{\top}P_{c}x_{0} = J(u^{*}) = 0} holds if and
+only if #{C_{q}x_{k}^{*} = 0} and #{u_{k}^{*} = 0} for all #{k\ge 0},
+meaning #{P_{c}\succ 0} if and only if #{(A, C_{q})} is observable.}
+
+\p{In continuous time, #{J(u) < \infty} places #{w = Bu + L_{q}C_{q}x} in
+#{L^{2}(0, \infty)}; choosing #{L_{q}} so that #{M = A - L_{q}C_{q}} is
+Hurwitz and splitting
+##{x(t) = e^{Mt}x_{0} + \int_{0}^{t} e^{M(t-s)}w(s)\,ds}
+at #{t / 2} with Cauchy–Schwarz yields #{x(t)\to 0}
+(\citet{§6.2.3, pp. 156–157}{liberzon2011calculus}, where Example 6.2 on
+p. 156 illustrates instability when detectability fails).}
+
+\p{For item 3, set #{e = x - \hat x}. Substituting #{u = -Kx + Ke} into
+the plant and subtracting the observer gives
+##{\begin{pmatrix} \dot x \\ \dot e \end{pmatrix}
+   = \begin{pmatrix} A - BK & BK \\ 0 & A - LC \end{pmatrix}
+     \begin{pmatrix} x \\ e \end{pmatrix},}
+whose spectrum is #{\sigma(A - BK)\cup\sigma(A - LC)}
+(\citet{§7.2, Theorem 32, pp. 324–325}{sontag1998mathematical}). The same
+triangular block holds for the discrete predictor; for the
+current-measurement filter, #{e_{k+1} = (I - LC)A e_{k}} gives
+##{\sigma\bigl((I - LC)A\bigr) = \sigma\bigl(A(I - LC)\bigr) = \sigma(A - ALC).}}
+}
