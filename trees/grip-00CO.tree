@@ -14,10 +14,9 @@ bivectors #{B = (B_{ij})} generating [motors](grip-00C2)
 #{u_{ij} = \exp(B_{ij}) \in \mathrm{Spin}(3, 0, 1)}
 (\citet{Figure 1 and Section 3}{ruhe2023gcan}).}
 
-\p{\strong{1. Layer map #{\Gamma} and end-to-end fold #{\bar{\Gamma}} (rule
-Def).} Define the group-action mixing map #{G}, smooth grade-wise block
-#{\Psi} (#{\varepsilon > 0}, #{C^2} scalar gates #{\sigma_k}), and residual
-layer #{\Gamma}:}
+\p{\strong{1. Layer map #{\Gamma} folded by rule Def.} Define the
+group-action mixing map #{G}, smooth grade-wise block #{\Psi} (#{\varepsilon > 0},
+#{C^2} scalar functions #{\sigma_k}), and residual layer #{\Gamma}:}
 
 ##{
   \begin{aligned}
@@ -28,13 +27,41 @@ layer #{\Gamma}:}
 }
 
 \p{Because #{q_k \ge 0} on #{\mathbb{G}_{3, 0, 1}}
-([grade quadratic forms](grip-00C1)), #{\Psi}
-is globally smooth even on degenerate #{e_0}-blades. Composing a fixed
-#{\mathrm{Pin}(3, 0, 1)}-equivariant embedding #{\iota : a_0 \mapsto x_0}, the
-#{L}-layer stack #{\Gamma_{1:L}} with parameters
-#{\theta_{1:L} = (w_{1:L}, B_{1:L})}, and a fixed grade-projection readout
-#{\pi : x_L \mapsto y} folds by rule Def (\ref{grip-00BH}, \ref{grip-00BL})
-into the end-to-end network #{\bar{\Gamma}}:}
+([grade quadratic forms](grip-00C1)), #{\Psi} is globally smooth even on
+degenerate #{e_0}-blades. Rule Def (\ref{grip-00BH}, \ref{grip-00BL}) folds
+the copy skip, #{G}, #{\Psi}, and #{+} into one layer box #{\Gamma} (the
+unfolding used box by box in \ref{grip-00C5}):}
+
+\grip/fig{
+  \let\w/eg{\grip/closed{\grip/wire/span{\grip/even{gl1eg}{}}{2.2}{}}{2.75}}
+  \let\w/w{\grip/wire/span{\grip/even{gl1w}{w}}{}{2.2}}
+  \let\w/b{\grip/wire/span{\grip/even{gl1b}{B}}{}{2.2}}
+  \let\w/x{\grip/wire/bot{\grip/even{gl1x}{x}}{y}}
+  \let\w/ep{\grip/closed{\grip/wire/span{\grip/even{gl1ep}{}}{3.4}{}}{3.95}}
+  \let\w/s{\grip/wire/span{\grip/even{gl1s}{}}{1.5}{4.6}}
+  \let\w/ys{\grip/wire/span{\grip/wire/bot{\grip/even{gl1ys}{}}{y^*}}{4.6}{}}
+  \let\s/cp{\grip/copy{gl1cp}{gl1x}{gl1s}{1.1}{split}}
+  \let\b/g{\grip/mapbox{gl1g}{gl1eg}{gl1x}{2.2}{G}}
+  \let\b/ps{\grip/mapbox{gl1ps}{gl1x}{gl1ep}{3.4}{\Psi}}
+  \let\b/ad{\grip/mapbox{gl1ad}{gl1x}{gl1ys}{4.6}{+}}
+  \let\g/l{\grip/group{gl1gg}{gl1cp,gl1g,gl1ps,gl1ad,gl1eg,gl1ep}{$\Gamma$}{}}
+  \let\fr/0{\grip/frame/wide{5.5}{0.74}{\w/eg#draw\w/w#draw\w/b#draw\w/x#draw\w/ep#draw\w/s#draw\w/ys#draw\s/cp#draw\b/g#draw\b/ps#draw\b/ad#draw\g/l#draw}}
+  \let\u/w{\grip/wire/span{\grip/even{gl2w}{w}}{}{2.8}}
+  \let\u/b{\grip/wire/span{\grip/even{gl2b}{B}}{}{2.8}}
+  \let\u/x{\grip/wire/bot{\grip/even{gl2x}{x}}{y}}
+  \let\u/ys{\grip/wire/span{\grip/wire/bot{\grip/even{gl2ys}{}}{y^*}}{2.8}{}}
+  \let\b/gm{\grip/mapbox{gl2gm}{gl2w}{gl2ys}{2.8}{\Gamma}}
+  \let\st/f{\grip/rewrite{\fr/0}{fold}{1}{gl1cp,gl1g,gl1ps,gl1ad,gl1eg,gl1ep}{\u/w#draw\u/b#draw\u/x#draw\u/ys#draw\b/gm#draw}}
+  \let\sp/f{\grip/step/prod{\st/f}{1}}
+  \sp/f#draw
+}
+
+\p{\strong{2. End-to-end network fold and symmetry split.} Stacking #{L}
+layers #{\Gamma} into #{\Gamma_{1:L}} with parameters
+#{\theta_{1:L} = (w_{1:L}, B_{1:L})} between fixed
+#{\mathrm{Pin}(3, 0, 1)}-equivariant embedding #{\iota : a_0 \mapsto x_0}
+and readout #{\pi : x_L \mapsto y} folds into #{\bar{\Gamma}} (matching
+\citet{Figure 1}{ruhe2023gcan} up to D1 orientation):}
 
 \grip/fig{
   \let\w/e2{\grip/closed{\grip/wire/span{\grip/even{gn1e2}{}}{2.8}{}}{3.35}}
@@ -45,8 +72,7 @@ into the end-to-end network #{\bar{\Gamma}}:}
   \let\b/io{\grip/mapbox{gn1io}{gn1x}{gn1e1}{1.3}{\iota}}
   \let\b/gl{\grip/mapbox{gn1gl}{gn1e2}{gn1x}{2.8}{\Gamma_{1:L}}}
   \let\b/pi{\grip/mapbox{gn1pi}{gn1x}{gn1ys}{4.3}{\pi}}
-  \let\g/g{\grip/group{gn1gg}{gn1io,gn1gl,gn1pi,gn1e1,gn1e2}{$\bar{\Gamma}$}{}}
-  \let\fr/0{\grip/frame/wide{5.3}{0.76}{\w/e2#draw\w/t#draw\w/x#draw\w/ys#draw\w/e1#draw\b/io#draw\b/gl#draw\b/pi#draw\g/g#draw}}
+  \let\fr/0{\grip/frame/wide{5.3}{0.76}{\w/e2#draw\w/t#draw\w/x#draw\w/ys#draw\w/e1#draw\b/io#draw\b/gl#draw\b/pi#draw}}
   \let\u/t{\grip/wire/span{\grip/even{gn2t}{\theta_{1:L}}}{}{2.8}}
   \let\u/x{\grip/wire/bot{\grip/even{gn2x}{a_0}}{y}}
   \let\u/ys{\grip/wire/span{\grip/wire/bot{\grip/even{gn2ys}{}}{y^*}}{2.8}{}}
@@ -56,34 +82,6 @@ into the end-to-end network #{\bar{\Gamma}}:}
   \sp/f#draw
 }
 
-\p{\strong{2. End-to-end GCAN overview and symmetry split.} Unfolding the
-#{L \times} stack inside #{\bar{\Gamma}} displays one representative residual
-layer #{\Gamma_{\ell}} between #{\iota} and #{\pi} (matching
-\citet{Figure 1}{ruhe2023gcan} up to D1 orientation and capped multiplier
-stubs):}
-
-\grip/fig{
-  \let\w/eg{\grip/closed{\grip/wire/span{\grip/even{oa1eg}{}}{3.4}{}}{3.95}}
-  \let\w/w{\grip/wire/span{\grip/even{oa1w}{w_{1:L}}}{}{3.4}}
-  \let\w/b{\grip/wire/span{\grip/even{oa1b}{B_{1:L}}}{}{3.4}}
-  \let\w/x{\grip/wire/bot{\grip/even{oa1x}{a_0}}{y}}
-  \let\w/ys{\grip/wire/span{\grip/wire/bot{\grip/even{oa1ys}{}}{y^*}}{7.6}{}}
-  \let\w/ei{\grip/closed{\grip/wire/span{\grip/even{oa1ei}{}}{1.2}{}}{1.75}}
-  \let\w/ep{\grip/closed{\grip/wire/span{\grip/even{oa1ep}{}}{4.7}{}}{5.25}}
-  \let\w/s{\grip/wire/span{\grip/even{oa1s}{}}{2.7}{6.0}}
-  \let\w/ea{\grip/closed{\grip/wire/span{\grip/even{oa1ea}{}}{6.0}{}}{6.55}}
-  \let\b/io{\grip/mapbox{oa1io}{oa1x}{oa1ei}{1.2}{\iota}}
-  \let\s/cp{\grip/copy{oa1cp}{oa1x}{oa1s}{2.3}{split}}
-  \let\b/g{\grip/mapbox{oa1gb}{oa1eg}{oa1x}{3.4}{G}}
-  \let\b/ps{\grip/mapbox{oa1ps}{oa1x}{oa1ep}{4.7}{\Psi}}
-  \let\b/ad{\grip/mapbox{oa1ad}{oa1x}{oa1ea}{6.0}{+}}
-  \let\b/pi{\grip/mapbox{oa1pi}{oa1x}{oa1ys}{7.6}{\pi}}
-  \let\g/l{\grip/group{oa1gl}{oa1cp,oa1gb,oa1ps,oa1ad,oa1eg,oa1ep,oa1ea}{GCAN}{L\times}}
-  \let\fr/0{\grip/frame/wide{8.6}{0.76}{\w/eg#draw\w/w#draw\w/b#draw\w/x#draw\w/ys#draw\w/ei#draw\w/ep#draw\w/s#draw\w/ea#draw\b/io#draw\s/cp#draw\b/g#draw\b/ps#draw\b/ad#draw\b/pi#draw\g/l#draw}}
-  \fr/0#draw
-}
-
-\p{Because #{\mathrm{Pin}(3, 0, 1)} is non-abelian, learned motors yield joint
-#{(B, x)}-equivariance inside Circuits (\ref{grip-00C5}), whereas fixed scalar
-grade weights on Euclidean #{\mathrm{Cl}(n, 0)} yield input-only equivariance
-with a Strands linear/bilinear core (\ref{grip-00C9}).}
+\p{Non-abelian #{\mathrm{Pin}(3, 0, 1)} gives joint #{(B, x)}-equivariance for
+learned motors (\ref{grip-00C5}), while fixed Euclidean scalar weights give
+input-only equivariance with a Strands linear/bilinear core (\ref{grip-00C9}).}
