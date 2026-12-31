@@ -1,0 +1,79 @@
+\import{grip-macros}
+\import{grip-0002}
+\meta{agent-authored}{true}
+\tag{math}
+\tag{grip}
+\taxon{Example}
+\title{Anharmonic phi-4 lattice half-chain: nonlinear settled boundary by rule S9}
+\date{2026-12-30}
+
+\p{\strong{Setting:} Smooth band on #{X = \mathbb{R}} with mass #{m > 0} and
+small quartic coupling #{|\lambda|}, extending the massive quadratic half-chain
+of \ref{grip-00AR} via \ref{grip-00CU}.}
+
+\p{Equip one nearest-neighbor cell of the anharmonic #{\phi^4} half-chain with
+the symmetric half-site splitting (so gluing adjacent cells places the full
+site potential #{\tfrac{1}{2} m^2 u^2 + \tfrac{\lambda}{4!} u^4} on every
+interior site):}
+
+##{
+  S(u, v)
+  := \frac{1}{2}\Bigl[(u - v)^2 + \frac{m^2}{2}(u^2 + v^2)\Bigr]
+     + \frac{\lambda}{2 \cdot 4!}\bigl(u^4 + v^4\bigr).
+}
+
+\p{Write #{a := 1 + m^2 / 2 = \cosh\mu} for the unique #{\mu > 0}. At
+#{\lambda = 0}, the quadratic cell #{Q = \begin{pmatrix} a & -1 \\ -1 & a \end{pmatrix}}
+has unique positive settled boundary #{K_0 = \sinh\mu} and strictly contractive
+extension map #{M_0 = (a + K_0)^{-1} = e^{-\mu} < 1} (\ref{grip-00AR} (1)).
+Because #{V(u, v) := (u^4 + v^4) / (2 \cdot 4!)} is smooth and vanishes to
+third order at #{(0, 0)}, \ref{grip-00CU} (1) yields a unique local nonlinear
+settled boundary action #{K_{\infty}} on #{\overline{B}_R} for small
+#{|\lambda|}.}
+
+\p{Two anharmonic cells glued onto #{K_{\infty}} collapse in two local rule-S9
+steps with running scalar #{1}:}
+
+\grip/fig{
+  \let\w/u{\grip/even{p1u}{u}}
+  \let\w/v1{\grip/closed{\grip/even{p1v1}{v_1}}{4.0}}
+  \let\w/v2{\grip/closed{\grip/wire/span{\grip/even{p1v2}{}}{2.0}{}}{3.5}}
+  \let\b/s1{\grip/actionbox{p1s1}{p1u}{p1v1}{1}{S}}
+  \let\b/s2{\grip/actionbox{p1s2}{p1v1}{p1v2}{2}{S}}
+  \let\b/k{\grip/actionbox{p1k}{p1v2}{p1v2}{2.9}{K_{\infty}}}
+  \let\fr/0{\grip/frame/rows{4.4}{\w/u#draw\w/v1#draw\w/v2#draw\b/s1#draw\b/s2#draw\b/k#draw}}
+  \let\u/u{\grip/even{p2u}{u}}
+  \let\u/v1{\grip/closed{\grip/even{p2v1}{v_1}}{3.2}}
+  \let\b/s1b{\grip/actionbox{p2s1}{p2u}{p2v1}{1.3}{S}}
+  \let\b/kb{\grip/actionbox{p2k}{p2v1}{p2v1}{2.5}{K_{\infty}}}
+  \let\st/1{\grip/rewrite{\fr/0}{S9}{1}{p1s2,p1k,p1v2}{\u/u#draw\u/v1#draw\b/s1b#draw\b/kb#draw}}
+  \let\v/u{\grip/even{p3u}{u}}
+  \let\b/kc{\grip/actionbox{p3k}{p3u}{p3u}{2.0}{K_{\infty}}}
+  \let\st/2{\grip/rewrite{\st/1#target}{S9}{1}{p2s1,p2k,p2v1}{\v/u#draw\b/kc#draw}}
+  \let\ch/p{\grip/chain/prod{\st/1}{\st/2}{1}}
+  \ch/p#draw
+}
+
+\p{Evaluating the first-order perturbation series of \ref{grip-00CU} (2) along
+the geometric decay #{M_0^n u = e^{-n\mu} u} sums directly:}
+
+##{
+  \begin{aligned}
+    K_1(u)
+    &= \frac{1}{2 \cdot 4!} \sum_{n=0}^{\infty} \bigl(e^{-4n\mu} + e^{-4(n+1)\mu}\bigr)\, u^4 \\
+    &= \frac{1}{4!} \cdot \frac{1 + e^{-4\mu}}{2(1 - e^{-4\mu})}\, u^4
+     = \frac{1}{4!}\Bigl(\frac{1}{2}\coth(2\mu)\Bigr) u^4.
+  \end{aligned}
+}
+
+\p{Hence the nonlinear settled boundary action on the half-chain expands as}
+
+##{
+  K_{\infty}(u)
+  = \frac{1}{2}(\sinh\mu)\, u^2
+    + \frac{\lambda}{4!}\Bigl(\frac{1}{2}\coth(2\mu)\Bigr) u^4
+    + O(\lambda^2),
+}
+
+\p{with the quartic coefficient #{\tfrac{1}{2}\coth(2\mu)} matching the exact
+quartic tree-level boundary response on the infinite massive half-chain.}

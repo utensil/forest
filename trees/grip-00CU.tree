@@ -1,0 +1,310 @@
+\import{grip-macros}
+\import{grip-0002}
+\meta{agent-authored}{true}
+\tag{math}
+\tag{grip}
+\taxon{Proposition}
+\title{Local nonlinear settled-boundary elimination (rule S9)}
+\date{2026-12-30}
+
+\p{\strong{Setting:} Smooth band on a finite-dimensional real Euclidean space
+#{X} for (1)–(2), and formal power-series band on a finite free #{k}-module
+#{X} over a commutative unital ring #{k} with #{2 \in k^{\times}} for (3). Let
+#{S_0(x, y) := \tfrac{1}{2}\langle (x, y), Q(x, y) \rangle} be a quadratic
+gluing cell with symmetric block operator
+#{Q = \begin{pmatrix} A & B \\ B^* & D \end{pmatrix}} admitting a
+\vocabk{settled boundary}{grip-00AE} #{K_0 : X \to X^*} (#{K_0^* = K_0},
+#{D + K_0 : X \xrightarrow{\sim} X^*} invertible,
+#{A - B(D + K_0)^{-1} B^* = K_0}) with extension map
+#{M_0 := -(D + K_0)^{-1} B^*}. In (1)–(2) assume #{\rho(M_0) < 1}
+(\ref{grip-00AJ}, \ref{grip-00AK}).}
+
+\p{Consider a perturbed \vocabk{action box}{grip-00AX}
+#{S(x, y) := S_0(x, y) + \varepsilon V(x, y)} on
+#{\overline{B}_{R_0} \times \overline{B}_{R_0}} where #{V \in C^3} vanishes to
+second order at the origin:}
+
+##{
+  V(0, 0) = 0,
+  \qquad
+  D V(0, 0) = 0,
+  \qquad
+  D^2 V(0, 0) = 0.
+}
+
+\p{Equip #{X} with a Lyapunov norm #{\|\cdot\|} in which
+#{\|M_0\| = \|M_0^*\| \le \theta < 1} (for a chosen
+#{\theta \in (\rho(M_0), 1)}), and for #{0 < R \le R_0} and
+#{\delta, L_3 > 0} define the normalized Lipschitz-Hessian ball}
+
+##{
+  \begin{aligned}
+    \mathcal{B}_2 := \bigl\{K \in C^{2,1}(\overline{B}_R)
+      :\; & K(0) = 0,\; D K(0) = 0, \\
+          & \|D^2 K - K_0\|_{C^0} \le \delta,\; \operatorname{Lip}(D^2 K) \le L_3\bigr\}
+  \end{aligned}
+}
+
+\p{with the #{C^1} metric
+#{\|K_1 - K_2\|_{C^1} := \sup_{\overline{B}_R} \|D K_1 - D K_2\|_*}. Fix any
+#{L_3 > 0} and #{0 < R \le R_0}. Then for sufficiently small #{\delta > 0}
+(depending on #{Q, K_0, \theta}) and subsequently for all
+#{|\varepsilon| \le \varepsilon_0} with
+#{\varepsilon_0 = \varepsilon_0(\delta, R, L_3, V) > 0} sufficiently small
+(including #{\varepsilon = 0}):}
+
+\ol{
+  \li{\strong{Contractive nonlinear settling (rule S9).} The stationary gluing
+  operator}
+  ##{
+    \Phi_S(K)(x) := \operatorname{stat}_{y \in \overline{B}_R}\bigl[S(x, y) + K(y)\bigr]
+  }
+  \p{is well-defined on #{\mathcal{B}_2} (with invertible interior Hessian),
+  maps #{\mathcal{B}_2} into itself, and is a strict contraction in the #{C^1}
+  metric. Its unique fixed point #{K_{\infty} \in \mathcal{B}_2} obeys the
+  local absorption rule S9 with running scalar #{1} (reducing to rule C9 when
+  #{\varepsilon = 0}):}
+  \grip/fig{
+    \let\w/x{\grip/even{s9x}{X}}
+    \let\w/y{\grip/closed{\grip/even{s9y}{X}}{3.1}}
+    \let\b/s{\grip/actionbox{s9s}{s9x}{s9y}{1.0}{S}}
+    \let\b/k{\grip/actionbox{s9k}{s9y}{s9y}{2.2}{K_{\infty}}}
+    \let\fr/0{\grip/frame/wide{3.5}{0.95}{\w/x#draw\w/y#draw\b/s#draw\b/k#draw}}
+    \let\u/x{\grip/even{r9x}{X}}
+    \let\b/r{\grip/actionbox{r9k}{r9x}{r9x}{1.8}{K_{\infty}}}
+    \let\st/s9{\grip/rewrite{\fr/0}{S9}{1}{s9s,s9k,s9y}{\u/x#draw\b/r#draw}}
+    \let\sp/s9{\grip/step/prod{\st/s9}{1}}
+    \sp/s9#draw
+  }
+
+  \li{\strong{First-order perturbation expansion.} The series}
+  ##{
+    K_1(x) := \sum_{n=0}^{\infty} V\bigl(M_0^n x,\, M_0^{n+1} x\bigr)
+  }
+  \p{converges in #{C^3(\overline{B}_R)} and satisfies}
+  ##{
+    \bigl\|K_{\infty} - \bigl(\tfrac{1}{2}\langle \cdot, K_0 \cdot \rangle + \varepsilon K_1\bigr)\bigr\|_{C^1}
+    = O(\varepsilon^2)
+    \qquad (\varepsilon \to 0).
+  }
+
+  \li{\strong{Formal power-series band.} On a finite free #{k}-module #{X}
+  over a commutative unital ring #{k} with #{2 \in k^{\times}}, let
+  #{S = S_0 + \varepsilon V} with #{\varepsilon \in k} and
+  #{V \in k\lbrack\lbrack x, y \rbrack\rbrack} of order #{\ge 3}, and replace
+  #{\rho(M_0) < 1} by invertibility of
+  #{\grip/id - \operatorname{Sym}^d(M_0^*)} on #{\operatorname{Sym}^d(X^*)}
+  for every #{d \ge 3}. Then #{\Phi_S(K_{\infty}) = K_{\infty}} has a unique
+  formal power-series solution #{K_{\infty} \in k\lbrack\lbrack x \rbrack\rbrack}
+  agreeing with #{\tfrac{1}{2}\langle x, K_0 x \rangle} through degree #{2}.}
+}
+
+\proof{
+  \p{For the adapted norm, write #{\langle \cdot, \cdot \rangle_0} and
+  #{\|\cdot\|_0} for the initial Euclidean structure on #{X}, and define the
+  positive definite inner product}
+
+  ##{
+    \langle u, v \rangle_L := \sum_{n=0}^{\infty} \theta^{-2n} \langle M_0^n u, M_0^n v \rangle_0
+  }
+
+  \p{(convergent since #{\rho(M_0) < \theta}). Then}
+
+  ##{
+    \|M_0 u\|_L^2 = \theta^2\bigl(\|u\|_L^2 - \|u\|_0^2\bigr) \le \theta^2 \|u\|_L^2,
+  }
+
+  \p{so in the Lyapunov norm #{\|\cdot\| := \|\cdot\|_L} we have
+  #{\|M_0\| \le \theta < 1} and #{\|M_0^*\| = \|M_0\| \le \theta < 1}.}
+
+  \p{For completeness of #{(\mathcal{B}_2, \|\cdot\|_{C^1})}, let #{(K_j)} be
+  Cauchy in #{C^1(\overline{B}_R)}. Since #{K_j(0) = 0}, #{K_j \to K} in #{C^1}
+  with #{K(0) = 0} and #{D K(0) = 0}. Uniform bounds on #{D^2 K_j} and
+  #{\operatorname{Lip}(D^2 K_j) \le L_3} give a uniformly convergent
+  subsequence #{D^2 K_{j_r} \to H} on compact #{\overline{B}_R} by
+  Arzelà-Ascoli, with #{\|H - K_0\|_{C^0} \le \delta} and
+  #{\operatorname{Lip}(H) \le L_3}; the fundamental theorem of calculus gives
+  #{D^2 K = H}, so #{K \in \mathcal{B}_2}.}
+
+  \p{For (1), set #{\gamma := \|(D + K_0)^{-1}\|_{X^* \to X}} and
+  #{C_3 := \sup_{\overline{B}_{R_0}^2} \|D^3 V\|}. For #{K \in \mathcal{B}_2}
+  and #{x \in \overline{B}_R}, stationarity
+  #{\partial_y S(x, y) + D K(y) = 0} rewrites as the fixed-point map}
+
+  ##{
+    y = \Psi_{K, x}(y)
+    := M_0 x - (D + K_0)^{-1}\bigl(D K(y) - K_0 y + \varepsilon\,\partial_y V(x, y)\bigr).
+  }
+
+  \p{Because #{D K(0) = 0}, #{D V(0, 0) = 0}, and #{D^2 V(0, 0) = 0}, Taylor
+  bounds on #{\overline{B}_R} give #{\|D K(y) - K_0 y\|_* \le \delta R},
+  #{\|\partial_y V(x, y)\|_* \le 2 C_3 R^2}, and
+  #{\|D^2 V(x, y)\| \le 2 C_3 R}. Choosing #{\delta > 0} small and then
+  #{|\varepsilon| \le \varepsilon_0} small enough relative to #{R} and #{C_3}
+  that}
+
+  ##{
+    \bar{\theta} := \theta + \gamma\delta + 2\gamma |\varepsilon| C_3 R < 1,
+    \qquad
+    \gamma(\delta + 2|\varepsilon| C_3 R) \le \frac{1}{2},
+  }
+
+  \p{#{\Psi_{K, x}} contracts #{\overline{B}_R} into itself, yielding a unique
+  stationary point #{y_K^*(x) \in \overline{B}_R} with #{y_K^*(0) = 0},
+  #{\|y_K^*(x)\| \le \bar{\theta}\|x\|}, and invertible interior Hessian}
+
+  ##{
+    H_K(x)
+    := D + D^2 K\bigl(y_K^*(x)\bigr) + \varepsilon\,\partial^2_{yy} V\bigl(x, y_K^*(x)\bigr)
+    = (D + K_0) + O(\delta + |\varepsilon| R).
+  }
+
+  \p{Set #{\Phi_S(K)(x) := S(x, y_K^*(x)) + K(y_K^*(x))}. Then
+  #{\Phi_S(K)(0) = 0}, and the envelope theorem (\ref{grip-00BK}) gives}
+
+  ##{
+    D\Phi_S(K)(x) = A x + B y_K^*(x) + \varepsilon\,\partial_x V\bigl(x, y_K^*(x)\bigr),
+  }
+
+  \p{so #{D\Phi_S(K)(0) = 0}. Differentiating the stationarity equation gives}
+
+  ##{
+    M_K(x) := D y_K^*(x) = -H_K(x)^{-1}\partial^2_{yx} S,
+  }
+
+  \p{which obeys #{M_K(x) = M_0 + O(\delta + |\varepsilon| R)} with
+  #{\|M_K(x)\| \le \tilde{\theta} < 1}. By the Schur-complement Hessian formula
+  of \ref{grip-00AZ} (1),}
+
+  ##{
+    D^2 \Phi_S(K)(x)
+    = \partial^2_{xx} S\bigl(x, y_K^*(x)\bigr)
+      - \partial^2_{xy} S\bigl(x, y_K^*(x)\bigr)\, H_K(x)^{-1}\, \partial^2_{yx} S\bigl(x, y_K^*(x)\bigr).
+  }
+
+  \p{Writing #{\Delta := D^2 K - K_0} and expanding #{H_K^{-1}} around
+  #{(D + K_0)^{-1}} via the resolvent identity gives}
+
+  ##{
+    D^2 \Phi_S(K)(x) - K_0
+    = M_0^*\,\Delta\bigl(y_K^*(x)\bigr)\, M_0 + O(\delta^2 + |\varepsilon| R).
+  }
+
+  \p{Since #{\|M_0^* \Delta M_0\| \le \theta^2 \delta < \delta}, choosing
+  #{\delta > 0} small enough that #{\theta^2 \delta + C_1 \delta^2 < \delta}
+  and then choosing #{|\varepsilon| \le \varepsilon_0} small enough relative to
+  #{\delta} and #{R} ensures #{\|D^2 \Phi_S(K) - K_0\|_{C^0} \le \delta}. In
+  #{D^2 \Phi_S(K)(x_1) - D^2 \Phi_S(K)(x_2)}, the resolvent identity
+  #{H_1^{-1} - H_2^{-1} = -H_1^{-1}(H_1 - H_2) H_2^{-1}} isolates the sole
+  term containing differences of #{D^2 K}:}
+
+  ##{
+    M_K(x_1)^*\Bigl(D^2 K\bigl(y_K^*(x_1)\bigr) - D^2 K\bigl(y_K^*(x_2)\bigr)\Bigr) M_K(x_2),
+  }
+
+  \p{whose Lipschitz constant is at most #{\tilde{\theta}^3 L_3} (since
+  #{\operatorname{Lip}(y_K^*) \le \tilde{\theta}}), while all remaining terms
+  contribute #{O(|\varepsilon| C_3)}. Because #{\tilde{\theta}^3 < 1},
+  choosing #{\varepsilon_0} small enough relative to #{L_3} and #{C_3} ensures
+  #{\operatorname{Lip}(D^2 \Phi_S(K)) \le L_3}, so
+  #{\Phi_S(\mathcal{B}_2) \subseteq \mathcal{B}_2}.}
+
+  \p{For #{C^1} contractivity, let #{K_1, K_2 \in \mathcal{B}_2} with
+  stationary points #{y_1 := y_{K_1}^*(x)} and #{y_2 := y_{K_2}^*(x)}.
+  Subtracting the stationarity equations and applying the mean value theorem
+  gives}
+
+  ##{
+    y_1 - y_2
+    = -(D + K_0)^{-1}\bigl(D K_1(y_2) - D K_2(y_2)\bigr)
+      + O(\delta + |\varepsilon| R)\,\|K_1 - K_2\|_{C^1}.
+  }
+
+  \p{By the envelope formula,}
+
+  ##{
+    D\Phi_S(K_1)(x) - D\Phi_S(K_2)(x)
+    = B(y_1 - y_2) + \varepsilon\bigl(\partial_x V(x, y_1) - \partial_x V(x, y_2)\bigr).
+  }
+
+  \p{Substituting #{y_1 - y_2} and using #{-B(D + K_0)^{-1} = M_0^*} yields}
+
+  ##{
+    \|D\Phi_S(K_1)(x) - D\Phi_S(K_2)(x)\|_*
+    \le \bigl(\theta + C_2(\delta + |\varepsilon| R)\bigr)\,\|K_1 - K_2\|_{C^1}.
+  }
+
+  \p{Choosing #{\delta} small so that #{\theta + C_2\delta < 1} and then
+  #{\varepsilon_0} small gives
+  #{\kappa := \theta + C_2(\delta + \varepsilon_0 R) < 1}, so Banach's
+  fixed-point theorem yields a unique #{K_{\infty} \in \mathcal{B}_2} solving
+  #{\Phi_S(K_{\infty}) = K_{\infty}} and justifying rule S9.}
+
+  \p{For (2), since #{V} vanishes to second order at #{0} and
+  #{\|M_0\| \le \theta < 1}, each summand #{V(M_0^n x, M_0^{n+1} x)} and its
+  derivatives through order #{3} decay as #{O(\theta^{3n})}, so
+  #{K_1 \in C^3(\overline{B}_R)} obeys #{K_1(x) = V(x, M_0 x) + K_1(M_0 x)}.
+  Define the first-order approximation}
+
+  ##{
+    \widetilde{K}_{\varepsilon}(x)
+    := \frac{1}{2}\langle x, K_0 x \rangle + \varepsilon K_1(x) \in \mathcal{B}_2
+  }
+
+  \p{with stationary point #{\tilde{y}(x) := y_{\widetilde{K}_{\varepsilon}}^*(x)}.
+  Stationarity gives}
+
+  ##{
+    \tilde{y}(x) - M_0 x
+    = -\varepsilon(D + K_0)^{-1}\bigl(\partial_y V(x, M_0 x) + D K_1(M_0 x)\bigr)
+      + O(\varepsilon^2).
+  }
+
+  \p{Multiplying by #{B} (via #{-B(D + K_0)^{-1} = M_0^*}) and comparing with
+  the derivative of #{K_1(x) = V(x, M_0 x) + K_1(M_0 x)} gives}
+
+  ##{
+    D\Phi_S(\widetilde{K}_{\varepsilon})(x)
+    = K_0 x + \varepsilon\, D K_1(x) + O(\varepsilon^2)
+    = D\widetilde{K}_{\varepsilon}(x) + O(\varepsilon^2).
+  }
+
+  \p{Hence #{\|\Phi_S(\widetilde{K}_{\varepsilon}) - \widetilde{K}_{\varepsilon}\|_{C^1} = O(\varepsilon^2)},
+  and the #{C^1} contraction bound yields}
+
+  ##{
+    \|K_{\infty} - \widetilde{K}_{\varepsilon}\|_{C^1}
+    \le (1 - \kappa)^{-1}\|\Phi_S(\widetilde{K}_{\varepsilon}) - \widetilde{K}_{\varepsilon}\|_{C^1}
+    = O(\varepsilon^2).
+  }
+
+  \p{For (3), expand #{K_{\infty} = \sum_{d \ge 2} K^{(d)}} in
+  #{k\lbrack\lbrack x \rbrack\rbrack} with
+  #{K^{(2)}(x) = \tfrac{1}{2}\langle x, K_0 x \rangle}, and write the formal
+  stationary point as #{y^*(x) = M_0 x + \delta y(x)} where
+  #{\delta y = \sum_{j \ge 2} y^{(j)}} has order #{\ge 2}. Because
+  #{\partial_y(S_0 + K^{(2)})(x, M_0 x) = 0}, expanding the quadratic part
+  around #{y = M_0 x} kills the term linear in #{\delta y}:}
+
+  ##{
+    S_0(x, M_0 x + \delta y) + K^{(2)}(M_0 x + \delta y)
+    = K^{(2)}(x) + \frac{1}{2}\bigl\langle \delta y,\, (D + K_0)\delta y \bigr\rangle.
+  }
+
+  \p{Consequently, the degree-#{d} homogeneous component of
+  #{S(x, y^*(x)) + K_{\infty}(y^*(x))} does not involve #{y^{(d-1)}}: it
+  depends on #{y^*} only through #{y^{(1)}, \dots, y^{(d-2)}} (each uniquely
+  determined from #{\partial_y(S + K_{\infty}) = 0} via invertible #{D + K_0}
+  using only #{V} and #{K^{(2)}, \dots, K^{(d-1)}}), and depends on #{K^{(d)}}
+  solely through #{K^{(d)}(M_0 x) = \operatorname{Sym}^d(M_0^*) K^{(d)}(x)}.
+  At every degree #{d \ge 3}, the fixed-point equation therefore takes the
+  triangular form}
+
+  ##{
+    \bigl(\grip/id - \operatorname{Sym}^d(M_0^*)\bigr) K^{(d)} = R^{(d)},
+  }
+
+  \p{where #{R^{(d)}} depends only on #{V} and #{K^{(2)}, \dots, K^{(d-1)}}.
+  Invertibility of #{\grip/id - \operatorname{Sym}^d(M_0^*)} uniquely
+  determines #{K^{(d)}} by induction on #{d \ge 3}.}
+}

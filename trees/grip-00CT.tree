@@ -1,0 +1,114 @@
+\import{grip-macros}
+\meta{agent-authored}{true}
+\tag{math}
+\tag{grip}
+\taxon{Proposition}
+\title{Stationary closing as composition of Lagrangian correspondences}
+\date{2026-12-30}
+
+\p{\strong{Setting:} Smooth band on finite-dimensional real Euclidean spaces
+#{X}, #{Y}, and #{Z}, equipping each cotangent bundle #{T^* W = W \oplus W^*}
+with its canonical symplectic form}
+
+##{
+  \omega_W\bigl((w_1, p_1), (w_2, p_2)\bigr)
+  := \langle p_1, w_2 \rangle - \langle p_2, w_1 \rangle
+}
+
+\p{and denoting #{(T^* W, -\omega_W)} by #{\overline{T^* W}}, following
+\citek{marsden2001discrete}.}
+
+\p{Let #{A : U_X \times U_Y \to \mathbb{R}} and
+#{B : U_Y \times U_Z \to \mathbb{R}} be #{C^2} \vocabk{action boxes}{grip-00AX}
+on open neighborhoods of #{(x_0, y_0, z_0)} satisfying the stationarity
+equation #{\partial_y(A + B)(x_0, y_0, z_0) = 0}. Define their twisted
+Lagrangian graphs}
+
+##{
+  \begin{aligned}
+    L_A &:= \bigl\{(x, -\partial_x A(x, y);\, y, \partial_y A(x, y))\bigr\}
+      \subset T^* X \times \overline{T^* Y}, \\
+    L_B &:= \bigl\{(y, -\partial_y B(y, z);\, z, \partial_z B(y, z))\bigr\}
+      \subset T^* Y \times \overline{T^* Z},
+  \end{aligned}
+}
+
+\p{and let #{\Lambda := (L_A \times L_B) \cap (T^* X \times \Delta_{T^* Y} \times T^* Z)}
+be their fibered intersection along the diagonal #{\Delta_{T^* Y}}, containing
+the base point #{p_0} determined by #{(x_0, y_0, z_0)}. Then the upfront
+Hessian guard of rule S (\ref{grip-00AZ}), invertibility of
+#{\partial^2_{yy}(A + B)(x_0, y_0, z_0)}, holds if and only if both:}
+
+\ol{
+  \li{\strong{Lagrangian transversality.} #{L_A \times L_B} intersects
+  #{T^* X \times \Delta_{T^* Y} \times T^* Z} transversely at #{p_0}.}
+
+  \li{\strong{No-caustic base diffeomorphism.} The base projection
+  #{\pi_{X Z} : \Lambda \to X \times Z} is a local diffeomorphism near #{p_0}
+  (equivalently, the composed correspondence #{L_B \circ L_A \subset T^* X \times \overline{T^* Z}}
+  is locally the twisted graph #{L_C} of the rule-S reduced generating function
+  #{C(x, z) := (A + B)(x, y^*(x, z), z)}).}
+}
+
+\p{Both conditions are genuinely required: for #{X = Y = Z = \mathbb{R}} with
+#{A(x, y) = x y} and #{B(y, z) = y z}, the intersection #{\Lambda} is
+transverse (#{x + z = 0}, #{y \in \mathbb{R}}), yet
+#{\partial^2_{yy}(A + B) = 0} fails rule S and #{\pi_{X Z}(\Lambda)} collapses
+onto the caustic line #{x + z = 0}, where #{L_B \circ L_A} is a conormal bundle
+rather than a graph #{L_C}.}
+
+\proof{
+  \p{Parameterize #{L_A \times L_B} by #{(x, y_1, y_2, z) \in U_X \times U_Y \times U_Y \times U_Z}
+  via the twisted graph formulas. On #{L_A} we have
+  #{\omega_X - \omega_Y = -d(d A) = 0} and #{\dim L_A = \dim X + \dim Y}, so
+  #{L_A} (and likewise #{L_B}) is Lagrangian. The diagonal constraint
+  #{T^* X \times \Delta_{T^* Y} \times T^* Z} is cut out by the map
+  #{\Phi : U_X \times U_Y \times U_Y \times U_Z \to Y \times Y^*}:}
+
+  ##{
+    \Phi(x, y_1, y_2, z)
+    := \bigl(y_1 - y_2,\; \partial_y A(x, y_1) + \partial_y B(y_2, z)\bigr).
+  }
+
+  \p{Write #{H_{yy} := \partial^2_{yy}(A + B)(x_0, y_0, z_0)},
+  #{A_{yx} := \partial^2_{yx} A(x_0, y_0)}, and
+  #{B_{yz} := \partial^2_{yz} B(y_0, z_0)}. Substituting
+  #{\delta y_1 = \delta y_2 + u} in #{D\Phi(\delta x, \delta y_1, \delta y_2, \delta z) = (u, w)}
+  reduces surjectivity of #{D\Phi} at #{(x_0, y_0, y_0, z_0)} to surjectivity
+  of the linear map}
+
+  ##{
+    J(\delta x, \delta y, \delta z)
+    := A_{yx}\,\delta x + H_{yy}\,\delta y + B_{yz}\,\delta z
+    \qquad (X \oplus Y \oplus Z \longrightarrow Y^*).
+  }
+
+  \p{Whenever #{J} is surjective, #{\Lambda = \Phi^{-1}(0)} is locally a
+  #{C^1} manifold (smooth when #{A, B} are smooth) of dimension
+  #{\dim X + \dim Z} with tangent space}
+
+  ##{
+    T_{p_0}\Lambda
+    = \bigl\{(\delta x, \delta y, \delta y, \delta z)
+      : J(\delta x, \delta y, \delta z) = 0\bigr\},
+  }
+
+  \p{so the kernel of #{d\pi_{X Z}|_{T_{p_0}\Lambda}} consists precisely of
+  vectors #{(0, \delta y, \delta y, 0)} with #{H_{yy}\,\delta y = 0}.}
+
+  \p{If #{H_{yy}} is invertible, then #{J} is surjective already on
+  #{\{0\} \oplus Y \oplus \{0\}}, proving (1). Moreover,
+  #{\ker(d\pi_{X Z}|_{T_{p_0}\Lambda}) = \{0\}} between spaces of equal finite
+  dimension #{\dim X + \dim Z}, so #{d\pi_{X Z}|_{T_{p_0}\Lambda}} is an
+  isomorphism and #{\pi_{X Z}} is a local diffeomorphism by the inverse
+  function theorem. Writing #{y = y^*(x, z)} on #{\Lambda} and
+  #{C(x, z) := (A + B)(x, y^*(x, z), z)}, the envelope identity
+  #{\partial_y(A + B) = 0} gives #{-\partial_x C = -\partial_x A} and
+  #{\partial_z C = \partial_z B}, identifying #{L_B \circ L_A} locally with
+  #{L_C} and proving (2).}
+
+  \p{Conversely, if (1) and (2) hold, transversality makes #{J} surjective and
+  #{d\pi_{X Z}|_{T_{p_0}\Lambda}} is an isomorphism, forcing
+  #{\ker H_{yy} = \{0\}}. Since #{\dim Y = \dim Y^* < \infty}, #{H_{yy}} is
+  invertible.}
+}
