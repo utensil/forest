@@ -1,0 +1,47 @@
+\import{fask-macros}
+\meta{agent-authored}{true}
+\title{RSA trapdoor exponentiation}
+\tag{fask}
+\tag{math}
+\date{2027-01-01}
+
+\p{Multiplying two large primes #{p} and #{q} takes quadratic bit time, yet hiding
+#{(p, q)} conceals the group exponent #{\lambda(pq) = \lcm(p - 1, q - 1)} needed to invert
+a public exponent #{e}. Establishing universal RSA correctness across all of #{\ZZ_N},
+linking secret exponents back to factorization, and testing probable primes by strong
+compositeness tests forms the algebraic core of the RSA trapdoor.}
+
+\p{Why does RSA correctness across all of #{\ZZ_N} require #{N} to be squarefree and
+#{ed \equiv 1 \pmod{\lambda(N)}}, why does knowing any decryption exponent factor
+#{N = pq} in randomized polynomial time, and how do strong probable-prime tests defeat
+Carmichael composites such as #{561}?}
+
+\texfig{\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily,
+  box/.style={draw=black,line width=0.55pt,rounded corners=2pt,
+    execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000},
+    font=\sffamily\footnotesize,minimum height=1.35cm,inner sep=3.5pt,text width=#1,align=center},
+  trap/.style={draw=black,densely dashed,line width=0.55pt,rounded corners=2pt,
+    execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000},
+    font=\sffamily\footnotesize,minimum height=1.20cm,inner sep=4pt,text width=#1,align=center},
+  arr/.style={-{Stealth[length=2.1mm]},line width=0.6pt},
+  darr/.style={-{Stealth[length=2.1mm]},densely dashed,line width=0.6pt,black!70},
+  lab/.style={font=\sffamily\scriptsize\itshape,inner sep=1.5pt,align=center,
+    execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}}]
+\path (0,0.35) (11.55,-5.35);
+\node[font=\sffamily\footnotesize\bfseries,anchor=west] at (0.05,0.05) {RSA trapdoor exponentiation and CRT decryption ($N = 5 \cdot 11 = 55$, $e = 3$, $\lambda(55) = 20$, $d = 7$)};
+\node[box=1.85cm] (M) at (1.05,-1.35) {\textbf{Message $m$}\\ $m \in \mathbb{Z}_N$\\ e.g., $m = 17$};
+\node[box=2.55cm] (C) at (5.35,-1.35) {\textbf{Ciphertext $c$}\\ $c = m^e \bmod N$\\ $17^3 \equiv 18 \pmod{55}$};
+\node[box=2.65cm] (M2) at (10.05,-1.35) {\textbf{Recovered $m$}\\ $c^d \equiv m \pmod N$\\ $18^7 \equiv 17 \pmod{55}$};
+\node[trap=7.10cm] (T) at (7.65,-3.65) {\textbf{Secret trapdoor $(p, q)$}\\ $\lambda(N) = \operatorname{lcm}(p-1, q-1)$,\enspace $d = e^{-1} \bmod \lambda(N)$\\ CRT shortcut: $d_p = d \bmod (p-1)$,\enspace $d_q = d \bmod (q-1)$};
+\draw[arr] (M.east) -- node[lab,above=1.2mm] {public $(N, e)$\\ $O((\log N)^3)$} (C.west);
+\draw[arr] (C.east) -- node[lab,above=1.2mm] {trapdoor $d$\\ or CRT} (M2.west);
+\draw[darr] (T.north) -- node[lab,midway,right=2mm] {keyholder knows $(p, q)$} (7.65,-1.52);
+\node[lab] at (5.78,-4.95) {Universal correctness for all $m \in \mathbb{Z}_N$ ($e > 1$) holds iff $N$ is squarefree and $ed \equiv 1 \pmod{\lambda(N)}$};
+\end{tikzpicture}}
+
+\transclude{fask-0039}
+\transclude{fask-0040}
+\transclude{fask-0041}
+\transclude{fask-0042}
+\transclude{fask-0043}
+\transclude{fask-0044}

@@ -1,0 +1,46 @@
+\import{fask-macros}
+\meta{agent-authored}{true}
+\taxon{Theorem}
+\title{Universal RSA correctness on squarefree moduli}
+\tag{fask}
+\tag{math}
+\date{2027-01-01}
+
+\p{Let #{N \ge 2} and #{e, d \ge 1} be integers with #{ed \ge 2} (in particular whenever
+#{e > 1}). Then the congruence
+##{
+m^{ed} \equiv m \pmod N
+}
+holds for every residue #{m \in \ZZ_N} if and only if #{N} is squarefree and
+#{ed \equiv 1 \pmod{\lambda(N)}} \citet{§24.1}{galbraith2018mathematics},
+\citet{§10.3}{boneh2023graduate}.}
+
+\proof{
+\p{\strong{Necessity.} Assume #{m^{ed} \equiv m \pmod N} holds for all #{m \in \ZZ_N}.
+Suppose first that #{p^2 \mid N} for some prime #{p}, and write #{N = p^2 r} with
+#{r \ge 1}. Set #{m := pr}, so #{1 \le m < N} and hence #{m \not\equiv 0 \pmod N}. Yet
+#{m^2 = p^2 r^2 = N r} is divisible by #{N}; since #{ed \ge 2}, #{m^{ed} = m^{ed-2} m^2}
+satisfies #{m^{ed} \equiv 0 \not\equiv m \pmod N}, contradicting universal correctness.
+Thus #{N} must be squarefree.}
+
+\p{Restricting now to any unit #{m \in \ZZ_N^\times} and multiplying
+#{m^{ed} \equiv m \pmod N} by #{m^{-1}} yields #{m^{ed - 1} \equiv 1 \pmod N}. Because
+#{ed - 1 \ge 1} annihilates every element of the \vocabk{unit group}{fask-0010}
+#{\ZZ_N^\times}, \ref{fask-0016} forces #{\lambda(N) \mid (ed - 1)}, that is,
+#{ed \equiv 1 \pmod{\lambda(N)}}.}
+
+\p{\strong{Sufficiency.} Suppose #{N = p_1 \cdots p_k} is a product of #{k \ge 1} distinct
+primes and #{ed = 1 + t \lambda(N)} for some integer #{t \ge 1}. By \ref{fask-0017}, it
+suffices to verify #{m^{ed} \equiv m \pmod{p_i}} for each prime factor #{p_i} and every
+#{m \in \ZZ}.}
+
+\p{Fix #{i \in \{1, \dots, k\}}. If #{p_i \mid m}, then both #{m^{ed}} and #{m} are
+#{0 \bmod p_i}. If #{p_i \nmid m}, then \ref{fask-0016} and \ref{fask-0017} give
+#{(p_i - 1) = \lambda(p_i) \mid \lambda(N)}, so #{t \lambda(N) = s(p_i - 1)} for an
+integer #{s \ge 1}. Fermat's theorem (\ref{fask-0016}) therefore yields
+##{
+m^{ed} = m \cdot \bigl(m^{p_i - 1}\bigr)^s \equiv m \cdot 1^s = m \pmod{p_i}.
+}
+Combining all #{k} prime congruences via \ref{fask-0017} gives
+#{m^{ed} \equiv m \pmod N} for every #{m \in \ZZ_N}.}
+}

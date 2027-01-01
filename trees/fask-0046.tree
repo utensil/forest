@@ -1,0 +1,31 @@
+\import{fask-macros}
+\meta{agent-authored}{true}
+\taxon{Discussion}
+\title{Beyond trial division: smooth orders, cycles, and congruent squares}
+\tag{fask}
+\tag{math}
+\date{2027-01-01}
+
+\p{Every composite integer #{N} has a prime factor #{p \le \sqrt{N}}, so testing candidate
+divisors up to #{\lfloor \sqrt{N} \rfloor} splits #{N} in #{O(N^{1/2})} arithmetic steps.
+For a #{2048}-bit RSA modulus, #{N^{1/2} \approx 2^{1024}}, which is astronomically beyond
+any physical computation. If trial division were the best classical attack, even a #{256}-bit
+modulus would already deliver a #{128}-bit factoring barrier.}
+
+\p{Classical factoring algorithms beat trial division by exploiting algebraic structure inside
+#{\ZZ_N} instead of searching integers one by one. Three distinct mechanisms form the
+complexity ladder above. First, if a prime factor #{p} has a smooth multiplicative group
+order #{p - 1}, raising a base #{a} to a single public multiple #{M} of #{p - 1} collapses
+#{a^M \bmod p} to #{1} while leaving #{a^M \bmod q \neq 1}, revealing #{p} through
+#{\gcd(a^M - 1, N)}. Second, even when #{p - 1} has a large prime factor, a pseudorandom
+polynomial walk modulo #{N} projects to a walk modulo #{p} that collides after roughly
+#{\sqrt{\pi p / 2}} steps by the birthday paradox, lowering the worst-case search from
+#{O(N^{1/2})} to #{\tilde{O}(N^{1/4})} in constant memory.}
+
+\p{Third, and decisively for general semiprimes, constructing a nontrivial congruence of
+squares #{x^2 \equiv y^2 \pmod N} with #{x \not\equiv \pm y \pmod N} immediately splits #{N}
+via #{\gcd(x - y, N)}, the same mechanism that already powered [[fask-0042]]. When #{p} and
+#{q} sit close together, Fermat's identity #{N = a^2 - b^2} finds such a pair directly; for
+general balanced semiprimes, multiplying together many small residues that factor completely
+over a fixed prime base yields a linear system over #{\FF_2} whose kernel produces
+#{x^2 \equiv y^2 \pmod N} in subexponential time.}
