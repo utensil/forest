@@ -1,0 +1,622 @@
+\import{lens-macros}
+\meta{agent-authored}{true}
+\taxon{Example}
+\title{The Whitney umbrella: crossing seam, pinch point, and real handle}
+\tag{lens}
+\tag{math}
+\date{2027-01-01}
+
+\p{The standard [pinch point](lens-000F) is modeled globally by the smooth map
+#{f: \RR^2 \to \RR^3}, #{f(u, v) = (u v,\, u,\, v^2)}, whose image satisfies the real
+cubic equation
+##{
+x^2 = y^2 z
+}
+\citet{figs. 1:3 and 1:5}{francis1987topological}, \citet{sec. 1}{whitney1944singularities}.
+Its partial derivatives are #{\partial_u f = (v, 1, 0)} and #{\partial_v f = (u, 0, 2 v)}.
+Away from #{(u, v) = (0, 0)} these two vectors are linearly independent, so #{f} is an
+immersion everywhere except at the origin, where #{df_{(0,0)}} has rank one. For fixed
+#{v}, the line #{u \mapsto (u v, u, v^2)} sweeps a horizontal ruling at height #{z = v^2}
+with slope #{x / y = v}; pairs #{(0, v)} and #{(0, -v)} (#{v \neq 0}) map to the same
+point #{(0, 0, v^2)} with distinct tangent planes #{x = \pm v y}, creating a
+[transverse self-intersection](lens-000F) along the positive #{z}-axis.}
+
+\p{Slicing the full real zero locus #{W_\RR \subset \RR^3} of #{x^2 = y^2 z} by horizontal
+planes #{z = z_0} separates three regimes:}
+
+\ul{
+  \li{\strong{Crossing seam (#{z_0 > 0}).} The slice equation factors as
+  ##{
+  (x - \sqrt{z_0}\, y)(x + \sqrt{z_0}\, y) = 0,
+  }
+  a pair of real lines crossing transversely at #{(0, 0, z_0)}.}
+  \li{\strong{Pinch point (#{z_0 = 0}).} The two crossing lines coalesce into the double
+  line #{x^2 = 0}, terminating the self-intersection seam at #{(0, 0, 0)}.}
+  \li{\strong{Real handle (#{z_0 < 0}).} Since #{x^2 - z_0 y^2 = x^2 + |z_0| y^2 = 0}
+  forces #{x = y = 0}, the real algebraic locus includes the one-dimensional handle
+  #{\{(0, 0, z) \mid z < 0\}}, which lies outside the image of #{f(\RR^2)}.}
+}
+
+\texfig{\definecolor{lensBlue}{HTML}{2B6CB0}
+\definecolor{lensTeal}{HTML}{2C7A7B}
+\definecolor{lensRed}{HTML}{C53030}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily,
+  execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}]
+\path (0,-2.65) (11.40,2.55);
+% Left panel: Whitney umbrella f(u,v) = (u*v, u, v^2), x^2 = y^2 z
+\begin{scope}[shift={(2.15,-0.55)}]
+  \draw[lensRed,densely dashed,line width=1.15pt] (0.00,-1.16) -- (0.00,0.00);
+  \fill[black!17] (-0.06,1.32) -- (-0.07,1.42) -- (0.11,1.11) -- (0.10,1.02) -- cycle;
+  \draw[black!30,line width=0.3pt] (-0.06,1.32) -- (-0.07,1.42);
+  \draw[black,line width=0.85pt] (-0.07,1.42) -- (0.11,1.11);
+  \fill[black!19] (-0.22,1.68) -- (-0.26,1.79) -- (-0.07,1.42) -- (-0.06,1.32) -- cycle;
+  \draw[black,line width=0.85pt] (-0.26,1.79) -- (-0.07,1.42);
+  \fill[black!14] (0.10,1.02) -- (0.11,1.11) -- (0.30,0.86) -- (0.26,0.78) -- cycle;
+  \draw[black,line width=0.85pt] (0.11,1.11) -- (0.30,0.86);
+  \fill[black!21] (-0.39,2.11) -- (-0.45,2.21) -- (-0.26,1.79) -- (-0.22,1.68) -- cycle;
+  \draw[black!30,line width=0.3pt] (-0.39,2.11) -- (-0.45,2.21);
+  \draw[black,line width=0.85pt] (-0.45,2.21) -- (-0.26,1.79);
+  \draw[black,line width=0.85pt] (-0.39,2.11) -- (-0.45,2.21);
+  \fill[black!12] (0.26,0.78) -- (0.30,0.86) -- (0.49,0.67) -- (0.42,0.59) -- cycle;
+  \draw[black!30,line width=0.3pt] (0.26,0.78) -- (0.30,0.86);
+  \draw[black,line width=0.85pt] (0.30,0.86) -- (0.49,0.67);
+  \fill[black!10] (0.42,0.59) -- (0.49,0.67) -- (0.68,0.54) -- (0.58,0.47) -- cycle;
+  \draw[black,line width=0.85pt] (0.49,0.67) -- (0.68,0.54);
+  \fill[black!10] (0.58,0.47) -- (0.68,0.54) -- (0.87,0.47) -- (0.74,0.41) -- cycle;
+  \draw[black!30,line width=0.3pt] (0.58,0.47) -- (0.68,0.54);
+  \draw[black,line width=0.85pt] (0.68,0.54) -- (0.87,0.47);
+  \fill[black!18] (-0.05,1.23) -- (-0.06,1.32) -- (0.10,1.02) -- (0.08,0.93) -- cycle;
+  \draw[black!30,line width=0.3pt] (-0.05,1.23) -- (-0.06,1.32);
+  \draw[black!30,line width=0.3pt] (-0.05,1.23) -- (0.08,0.93);
+  \fill[black!15] (0.08,0.93) -- (0.10,1.02) -- (0.26,0.78) -- (0.22,0.69) -- cycle;
+  \draw[black!30,line width=0.3pt] (0.08,0.93) -- (0.22,0.69);
+  \fill[black!20] (-0.19,1.58) -- (-0.22,1.68) -- (-0.06,1.32) -- (-0.05,1.23) -- cycle;
+  \draw[black!30,line width=0.3pt] (-0.19,1.58) -- (-0.05,1.23);
+  \fill[black!12] (0.22,0.69) -- (0.26,0.78) -- (0.42,0.59) -- (0.35,0.52) -- cycle;
+  \draw[black!30,line width=0.3pt] (0.22,0.69) -- (0.26,0.78);
+  \draw[black!30,line width=0.3pt] (0.22,0.69) -- (0.35,0.52);
+  \fill[black!13] (0.74,0.41) -- (0.87,0.47) -- (1.05,0.46) -- (0.90,0.40) -- cycle;
+  \draw[black,line width=0.85pt] (0.87,0.47) -- (1.05,0.46);
+  \fill[black!22] (-0.32,2.00) -- (-0.39,2.11) -- (-0.22,1.68) -- (-0.19,1.58) -- cycle;
+  \draw[black!30,line width=0.3pt] (-0.32,2.00) -- (-0.39,2.11);
+  \draw[black!30,line width=0.3pt] (-0.32,2.00) -- (-0.19,1.58);
+  \draw[black,line width=0.85pt] (-0.32,2.00) -- (-0.39,2.11);
+  \fill[black!10] (0.35,0.52) -- (0.42,0.59) -- (0.58,0.47) -- (0.48,0.40) -- cycle;
+  \draw[black!30,line width=0.3pt] (0.35,0.52) -- (0.48,0.40);
+  \fill[black!10] (0.48,0.40) -- (0.58,0.47) -- (0.74,0.41) -- (0.62,0.34) -- cycle;
+  \draw[black!30,line width=0.3pt] (0.48,0.40) -- (0.58,0.47);
+  \draw[black!30,line width=0.3pt] (0.48,0.40) -- (0.62,0.34);
+  \fill[black!17] (0.90,0.40) -- (1.05,0.46) -- (1.24,0.51) -- (1.06,0.46) -- cycle;
+  \draw[black!30,line width=0.3pt] (0.90,0.40) -- (1.05,0.46);
+  \draw[black,line width=0.85pt] (1.05,0.46) -- (1.24,0.51);
+  \fill[black!13] (0.62,0.34) -- (0.74,0.41) -- (0.90,0.40) -- (0.75,0.34) -- cycle;
+  \draw[black!30,line width=0.3pt] (0.62,0.34) -- (0.75,0.34);
+  \fill[black!16] (0.06,0.84) -- (0.08,0.93) -- (0.22,0.69) -- (0.17,0.61) -- cycle;
+  \fill[black!13] (0.17,0.61) -- (0.22,0.69) -- (0.35,0.52) -- (0.28,0.44) -- cycle;
+  \draw[black!30,line width=0.3pt] (0.17,0.61) -- (0.22,0.69);
+  \fill[black!18] (-0.04,1.13) -- (-0.05,1.23) -- (0.08,0.93) -- (0.06,0.84) -- cycle;
+  \draw[black!30,line width=0.3pt] (-0.04,1.13) -- (-0.05,1.23);
+  \fill[black!11] (0.28,0.44) -- (0.35,0.52) -- (0.48,0.40) -- (0.39,0.32) -- cycle;
+  \fill[black!21] (-0.15,1.48) -- (-0.19,1.58) -- (-0.05,1.23) -- (-0.04,1.13) -- cycle;
+  \fill[black!21] (1.06,0.46) -- (1.24,0.51) -- (1.43,0.62) -- (1.23,0.57) -- cycle;
+  \draw[black,line width=0.85pt] (1.24,0.51) -- (1.43,0.62);
+  \fill[black!10] (0.39,0.32) -- (0.48,0.40) -- (0.62,0.34) -- (0.49,0.27) -- cycle;
+  \draw[black!30,line width=0.3pt] (0.39,0.32) -- (0.48,0.40);
+  \fill[black!18] (0.75,0.34) -- (0.90,0.40) -- (1.06,0.46) -- (0.89,0.40) -- cycle;
+  \draw[black!30,line width=0.3pt] (0.75,0.34) -- (0.90,0.40);
+  \draw[black!30,line width=0.3pt] (0.75,0.34) -- (0.89,0.40);
+  \fill[black!22] (-0.26,1.89) -- (-0.32,2.00) -- (-0.19,1.58) -- (-0.15,1.48) -- cycle;
+  \draw[black!30,line width=0.3pt] (-0.26,1.89) -- (-0.32,2.00);
+  \draw[black,line width=0.85pt] (-0.26,1.89) -- (-0.32,2.00);
+  \fill[black!13] (0.49,0.27) -- (0.62,0.34) -- (0.75,0.34) -- (0.60,0.28) -- cycle;
+  \fill[black!22] (0.89,0.40) -- (1.06,0.46) -- (1.23,0.57) -- (1.02,0.52) -- cycle;
+  \draw[black!30,line width=0.3pt] (0.89,0.40) -- (1.02,0.52);
+  \fill[black!14] (0.13,0.52) -- (0.17,0.61) -- (0.28,0.44) -- (0.21,0.36) -- cycle;
+  \draw[black!30,line width=0.3pt] (0.13,0.52) -- (0.17,0.61);
+  \draw[black!30,line width=0.3pt] (0.13,0.52) -- (0.21,0.36);
+  \fill[black!25] (1.23,0.57) -- (1.43,0.62) -- (1.62,0.79) -- (1.39,0.74) -- cycle;
+  \draw[black!30,line width=0.3pt] (1.23,0.57) -- (1.43,0.62);
+  \draw[black,line width=0.85pt] (1.43,0.62) -- (1.62,0.79);
+  \fill[black!17] (0.05,0.75) -- (0.06,0.84) -- (0.17,0.61) -- (0.13,0.52) -- cycle;
+  \draw[black!30,line width=0.3pt] (0.05,0.75) -- (0.13,0.52);
+  \fill[black!11] (0.21,0.36) -- (0.28,0.44) -- (0.39,0.32) -- (0.29,0.25) -- cycle;
+  \draw[black!30,line width=0.3pt] (0.21,0.36) -- (0.29,0.25);
+  \fill[black!19] (0.60,0.28) -- (0.75,0.34) -- (0.89,0.40) -- (0.71,0.34) -- cycle;
+  \draw[black!30,line width=0.3pt] (0.60,0.28) -- (0.75,0.34);
+  \fill[black!20] (-0.03,1.03) -- (-0.04,1.13) -- (0.06,0.84) -- (0.05,0.75) -- cycle;
+  \draw[black!30,line width=0.3pt] (-0.03,1.03) -- (-0.04,1.13);
+  \draw[black!30,line width=0.3pt] (-0.03,1.03) -- (0.05,0.75);
+  \fill[black!10] (0.29,0.25) -- (0.39,0.32) -- (0.49,0.27) -- (0.37,0.20) -- cycle;
+  \draw[black!30,line width=0.3pt] (0.29,0.25) -- (0.39,0.32);
+  \draw[black!30,line width=0.3pt] (0.29,0.25) -- (0.37,0.20);
+  \fill[black!22] (-0.11,1.38) -- (-0.15,1.48) -- (-0.04,1.13) -- (-0.03,1.03) -- cycle;
+  \draw[black!30,line width=0.3pt] (-0.11,1.38) -- (-0.03,1.03);
+  \fill[black!14] (0.37,0.20) -- (0.49,0.27) -- (0.60,0.28) -- (0.45,0.22) -- cycle;
+  \draw[black!30,line width=0.3pt] (0.37,0.20) -- (0.45,0.22);
+  \fill[black!24] (0.71,0.34) -- (0.89,0.40) -- (1.02,0.52) -- (0.82,0.47) -- cycle;
+  \fill[black!25] (1.02,0.52) -- (1.23,0.57) -- (1.39,0.74) -- (1.16,0.70) -- cycle;
+  \draw[black!30,line width=0.3pt] (1.02,0.52) -- (1.23,0.57);
+  \draw[black!30,line width=0.3pt] (1.02,0.52) -- (1.16,0.70);
+  \fill[black!23] (-0.19,1.78) -- (-0.26,1.89) -- (-0.15,1.48) -- (-0.11,1.38) -- cycle;
+  \draw[black!30,line width=0.3pt] (-0.19,1.78) -- (-0.26,1.89);
+  \draw[black!30,line width=0.3pt] (-0.19,1.78) -- (-0.11,1.38);
+  \draw[black,line width=0.85pt] (-0.19,1.78) -- (-0.26,1.89);
+  \fill[black!21] (0.45,0.22) -- (0.60,0.28) -- (0.71,0.34) -- (0.53,0.29) -- cycle;
+  \draw[black!30,line width=0.3pt] (0.45,0.22) -- (0.60,0.28);
+  \draw[black!30,line width=0.3pt] (0.45,0.22) -- (0.53,0.29);
+  \fill[black!23] (1.39,0.74) -- (1.62,0.79) -- (1.81,1.02) -- (1.55,0.98) -- cycle;
+  \draw[black,line width=0.85pt] (1.62,0.79) -- (1.81,1.02);
+  \fill[black!12] (0.14,0.28) -- (0.21,0.36) -- (0.29,0.25) -- (0.19,0.18) -- cycle;
+  \fill[black!16] (0.09,0.44) -- (0.13,0.52) -- (0.21,0.36) -- (0.14,0.28) -- cycle;
+  \draw[black!30,line width=0.3pt] (0.09,0.44) -- (0.13,0.52);
+  \fill[black!10] (0.19,0.18) -- (0.29,0.25) -- (0.37,0.20) -- (0.25,0.14) -- cycle;
+  \draw[black!30,line width=0.3pt] (0.19,0.18) -- (0.29,0.25);
+  \fill[black!18] (0.03,0.66) -- (0.05,0.75) -- (0.13,0.52) -- (0.09,0.44) -- cycle;
+  \fill[black!23] (0.82,0.47) -- (1.02,0.52) -- (1.16,0.70) -- (0.92,0.66) -- cycle;
+  \draw[black!30,line width=0.3pt] (0.82,0.47) -- (1.02,0.52);
+  \fill[black!25] (0.53,0.29) -- (0.71,0.34) -- (0.82,0.47) -- (0.61,0.42) -- cycle;
+  \draw[black!30,line width=0.3pt] (0.53,0.29) -- (0.61,0.42);
+  \fill[black!15] (0.25,0.14) -- (0.37,0.20) -- (0.45,0.22) -- (0.30,0.15) -- cycle;
+  \fill[black!21] (-0.02,0.94) -- (-0.03,1.03) -- (0.05,0.75) -- (0.03,0.66) -- cycle;
+  \draw[black!30,line width=0.3pt] (-0.02,0.94) -- (-0.03,1.03);
+  \fill[black!22] (1.16,0.70) -- (1.39,0.74) -- (1.55,0.98) -- (1.29,0.94) -- cycle;
+  \draw[black!30,line width=0.3pt] (1.16,0.70) -- (1.29,0.94);
+  \fill[black!24] (0.30,0.15) -- (0.45,0.22) -- (0.53,0.29) -- (0.35,0.23) -- cycle;
+  \draw[black!30,line width=0.3pt] (0.30,0.15) -- (0.45,0.22);
+  \fill[black!23] (-0.07,1.28) -- (-0.11,1.38) -- (-0.03,1.03) -- (-0.02,0.94) -- cycle;
+  \fill[black!21] (0.61,0.42) -- (0.82,0.47) -- (0.92,0.66) -- (0.69,0.61) -- cycle;
+  \draw[black!30,line width=0.3pt] (0.61,0.42) -- (0.82,0.47);
+  \draw[black!30,line width=0.3pt] (0.61,0.42) -- (0.69,0.61);
+  \fill[black!21] (1.55,0.98) -- (1.81,1.02) -- (1.99,1.30) -- (1.71,1.27) -- cycle;
+  \draw[black!30,line width=0.3pt] (1.55,0.98) -- (1.81,1.02);
+  \draw[black,line width=0.85pt] (1.81,1.02) -- (1.99,1.30);
+  \fill[black!22] (0.35,0.23) -- (0.53,0.29) -- (0.61,0.42) -- (0.41,0.37) -- cycle;
+  \fill[black!21] (0.92,0.66) -- (1.16,0.70) -- (1.29,0.94) -- (1.03,0.90) -- cycle;
+  \fill[black!14] (0.07,0.20) -- (0.14,0.28) -- (0.19,0.18) -- (0.10,0.10) -- cycle;
+  \draw[black!30,line width=0.3pt] (0.07,0.20) -- (0.10,0.10);
+  \fill[black!10] (0.10,0.10) -- (0.19,0.18) -- (0.25,0.14) -- (0.12,0.07) -- cycle;
+  \draw[black!30,line width=0.3pt] (0.10,0.10) -- (0.19,0.18);
+  \draw[black!30,line width=0.3pt] (0.10,0.10) -- (0.12,0.07);
+  \fill[black!18] (0.04,0.35) -- (0.09,0.44) -- (0.14,0.28) -- (0.07,0.20) -- cycle;
+  \draw[black!30,line width=0.3pt] (0.04,0.35) -- (0.09,0.44);
+  \draw[black!30,line width=0.3pt] (0.04,0.35) -- (0.07,0.20);
+  \fill[black!18] (0.12,0.07) -- (0.25,0.14) -- (0.30,0.15) -- (0.15,0.09) -- cycle;
+  \draw[black!30,line width=0.3pt] (0.12,0.07) -- (0.15,0.09);
+  \fill[black!24] (-0.13,1.67) -- (-0.19,1.78) -- (-0.11,1.38) -- (-0.07,1.28) -- cycle;
+  \draw[black!30,line width=0.3pt] (-0.13,1.67) -- (-0.19,1.78);
+  \draw[black,line width=0.85pt] (-0.13,1.67) -- (-0.19,1.78);
+  \fill[black!20] (0.02,0.57) -- (0.03,0.66) -- (0.09,0.44) -- (0.04,0.35) -- cycle;
+  \draw[black!30,line width=0.3pt] (0.02,0.57) -- (0.04,0.35);
+  \fill[black!23] (0.15,0.09) -- (0.30,0.15) -- (0.35,0.23) -- (0.18,0.18) -- cycle;
+  \draw[black!30,line width=0.3pt] (0.15,0.09) -- (0.30,0.15);
+  \draw[black!30,line width=0.3pt] (0.15,0.09) -- (0.18,0.18);
+  \fill[black!20] (1.29,0.94) -- (1.55,0.98) -- (1.71,1.27) -- (1.42,1.24) -- cycle;
+  \draw[black!30,line width=0.3pt] (1.29,0.94) -- (1.55,0.98);
+  \draw[black!30,line width=0.3pt] (1.29,0.94) -- (1.42,1.24);
+  \fill[black!19] (0.41,0.37) -- (0.61,0.42) -- (0.69,0.61) -- (0.46,0.57) -- cycle;
+  \draw[black!30,line width=0.3pt] (0.41,0.37) -- (0.61,0.42);
+  \fill[black!19] (0.69,0.61) -- (0.92,0.66) -- (1.03,0.90) -- (0.77,0.86) -- cycle;
+  \draw[black!30,line width=0.3pt] (0.69,0.61) -- (0.77,0.86);
+  \fill[black!22] (-0.01,0.84) -- (-0.02,0.94) -- (0.03,0.66) -- (0.02,0.57) -- cycle;
+  \draw[black!30,line width=0.3pt] (-0.01,0.84) -- (-0.02,0.94);
+  \draw[black!30,line width=0.3pt] (-0.01,0.84) -- (0.02,0.57);
+  \fill[black!20] (0.18,0.18) -- (0.35,0.23) -- (0.41,0.37) -- (0.20,0.32) -- cycle;
+  \draw[black!30,line width=0.3pt] (0.18,0.18) -- (0.20,0.32);
+  \fill[black!19] (1.03,0.90) -- (1.29,0.94) -- (1.42,1.24) -- (1.14,1.20) -- cycle;
+  \draw[black!30,line width=0.3pt] (1.03,0.90) -- (1.29,0.94);
+  \fill[black!13] (0.00,0.03) -- (0.10,0.10) -- (0.12,0.07) -- (0.00,0.00) -- cycle;
+  \draw[black!30,line width=0.3pt] (0.00,0.03) -- (0.10,0.10);
+  \fill[black!25] (0.00,0.00) -- (0.12,0.07) -- (0.15,0.09) -- (0.00,0.03) -- cycle;
+  \fill[black!19] (1.71,1.27) -- (1.99,1.30) -- (2.18,1.65) -- (1.87,1.62) -- cycle;
+  \draw[black,line width=0.85pt] (1.99,1.30) -- (2.18,1.65);
+  \draw[black,line width=0.85pt] (1.87,1.62) -- (2.18,1.65);
+  \fill[black!24] (-0.04,1.17) -- (-0.07,1.28) -- (-0.02,0.94) -- (-0.01,0.84) -- cycle;
+  \draw[black!30,line width=0.3pt] (-0.04,1.17) -- (-0.01,0.84);
+  \fill[black!18] (0.00,0.12) -- (0.07,0.20) -- (0.10,0.10) -- (0.00,0.03) -- cycle;
+  \fill[black!18] (0.46,0.57) -- (0.69,0.61) -- (0.77,0.86) -- (0.52,0.82) -- cycle;
+  \fill[black!17] (0.20,0.32) -- (0.41,0.37) -- (0.46,0.57) -- (0.23,0.52) -- cycle;
+  \draw[black!30,line width=0.3pt] (0.20,0.32) -- (0.41,0.37);
+  \draw[black!30,line width=0.3pt] (0.20,0.32) -- (0.23,0.52);
+  \fill[black!19] (0.00,0.03) -- (0.15,0.09) -- (0.18,0.18) -- (0.00,0.12) -- cycle;
+  \draw[black!30,line width=0.3pt] (0.00,0.03) -- (0.15,0.09);
+  \fill[black!20] (0.00,0.27) -- (0.04,0.35) -- (0.07,0.20) -- (0.00,0.12) -- cycle;
+  \draw[black!30,line width=0.3pt] (0.00,0.27) -- (0.04,0.35);
+  \fill[black!18] (0.77,0.86) -- (1.03,0.90) -- (1.14,1.20) -- (0.85,1.17) -- cycle;
+  \draw[black!30,line width=0.3pt] (0.77,0.86) -- (1.03,0.90);
+  \draw[black!30,line width=0.3pt] (0.77,0.86) -- (0.85,1.17);
+  \fill[black!17] (0.00,0.12) -- (0.18,0.18) -- (0.20,0.32) -- (0.00,0.27) -- cycle;
+  \fill[black!18] (1.42,1.24) -- (1.71,1.27) -- (1.87,1.62) -- (1.56,1.60) -- cycle;
+  \draw[black!30,line width=0.3pt] (1.42,1.24) -- (1.56,1.60);
+  \draw[black,line width=0.85pt] (1.56,1.60) -- (1.87,1.62);
+  \fill[black!22] (0.00,0.48) -- (0.02,0.57) -- (0.04,0.35) -- (0.00,0.27) -- cycle;
+  \fill[black!25] (-0.06,1.57) -- (-0.13,1.67) -- (-0.07,1.28) -- (-0.04,1.17) -- cycle;
+  \draw[black!30,line width=0.3pt] (-0.06,1.57) -- (-0.13,1.67);
+  \draw[black!30,line width=0.3pt] (-0.06,1.57) -- (-0.04,1.17);
+  \draw[black,line width=0.85pt] (-0.06,1.57) -- (-0.13,1.67);
+  \fill[black!16] (0.23,0.52) -- (0.46,0.57) -- (0.52,0.82) -- (0.26,0.78) -- cycle;
+  \draw[black!30,line width=0.3pt] (0.23,0.52) -- (0.26,0.78);
+  \fill[black!15] (0.00,0.27) -- (0.20,0.32) -- (0.23,0.52) -- (0.00,0.48) -- cycle;
+  \draw[black!30,line width=0.3pt] (0.00,0.27) -- (0.20,0.32);
+  \fill[black!16] (0.52,0.82) -- (0.77,0.86) -- (0.85,1.17) -- (0.57,1.14) -- cycle;
+  \draw[black!30,line width=0.3pt] (0.52,0.82) -- (0.77,0.86);
+  \fill[black!17] (1.14,1.20) -- (1.42,1.24) -- (1.56,1.60) -- (1.25,1.57) -- cycle;
+  \draw[black,line width=0.85pt] (1.25,1.57) -- (1.56,1.60);
+  \fill[black!23] (0.00,0.74) -- (-0.01,0.84) -- (0.02,0.57) -- (0.00,0.48) -- cycle;
+  \draw[black!30,line width=0.3pt] (0.00,0.74) -- (-0.01,0.84);
+  \fill[black!12] (-0.12,-0.07) -- (0.00,0.00) -- (0.00,0.03) -- (-0.15,-0.03) -- cycle;
+  \draw[black!30,line width=0.3pt] (-0.12,-0.07) -- (-0.15,-0.03);
+  \fill[black!25] (-0.10,-0.04) -- (0.00,0.03) -- (0.00,0.00) -- (-0.12,-0.07) -- cycle;
+  \draw[black!30,line width=0.3pt] (-0.10,-0.04) -- (0.00,0.03);
+  \draw[black!30,line width=0.3pt] (-0.10,-0.04) -- (-0.12,-0.07);
+  \fill[black!14] (-0.15,-0.03) -- (0.00,0.03) -- (0.00,0.12) -- (-0.18,0.06) -- cycle;
+  \draw[black!30,line width=0.3pt] (-0.15,-0.03) -- (0.00,0.03);
+  \draw[black!30,line width=0.3pt] (-0.15,-0.03) -- (-0.18,0.06);
+  \fill[black!22] (-0.07,0.04) -- (0.00,0.12) -- (0.00,0.03) -- (-0.10,-0.04) -- cycle;
+  \draw[black!30,line width=0.3pt] (-0.07,0.04) -- (-0.10,-0.04);
+  \fill[black!14] (-0.18,0.06) -- (0.00,0.12) -- (0.00,0.27) -- (-0.20,0.22) -- cycle;
+  \draw[black!30,line width=0.3pt] (-0.18,0.06) -- (-0.20,0.22);
+  \fill[black!15] (0.00,0.48) -- (0.23,0.52) -- (0.26,0.78) -- (0.00,0.74) -- cycle;
+  \fill[black!17] (0.85,1.17) -- (1.14,1.20) -- (1.25,1.57) -- (0.94,1.54) -- cycle;
+  \draw[black!30,line width=0.3pt] (0.85,1.17) -- (0.94,1.54);
+  \draw[black,line width=0.85pt] (0.94,1.54) -- (1.25,1.57);
+  \fill[black!15] (0.26,0.78) -- (0.52,0.82) -- (0.57,1.14) -- (0.28,1.10) -- cycle;
+  \draw[black!30,line width=0.3pt] (0.26,0.78) -- (0.52,0.82);
+  \draw[black!30,line width=0.3pt] (0.26,0.78) -- (0.28,1.10);
+  \fill[black!23] (-0.04,0.18) -- (0.00,0.27) -- (0.00,0.12) -- (-0.07,0.04) -- cycle;
+  \draw[black!30,line width=0.3pt] (-0.04,0.18) -- (0.00,0.27);
+  \draw[black!30,line width=0.3pt] (-0.04,0.18) -- (-0.07,0.04);
+  \fill[black!25] (0.00,1.07) -- (-0.04,1.17) -- (-0.01,0.84) -- (0.00,0.74) -- cycle;
+  \fill[black!14] (-0.20,0.22) -- (0.00,0.27) -- (0.00,0.48) -- (-0.23,0.43) -- cycle;
+  \draw[black!30,line width=0.3pt] (-0.20,0.22) -- (0.00,0.27);
+  \draw[black!30,line width=0.3pt] (-0.20,0.22) -- (-0.23,0.43);
+  \fill[black!16] (0.57,1.14) -- (0.85,1.17) -- (0.94,1.54) -- (0.62,1.51) -- cycle;
+  \draw[black,line width=0.85pt] (0.62,1.51) -- (0.94,1.54);
+  \fill[black!24] (-0.02,0.39) -- (0.00,0.48) -- (0.00,0.27) -- (-0.04,0.18) -- cycle;
+  \draw[black!30,line width=0.3pt] (-0.02,0.39) -- (-0.04,0.18);
+  \fill[black!11] (-0.30,-0.09) -- (-0.15,-0.03) -- (-0.18,0.06) -- (-0.35,0.01) -- cycle;
+  \draw[black!30,line width=0.3pt] (-0.30,-0.09) -- (-0.15,-0.03);
+  \fill[black!9] (-0.25,-0.14) -- (-0.12,-0.07) -- (-0.15,-0.03) -- (-0.30,-0.09) -- cycle;
+  \fill[black!13] (-0.23,0.43) -- (0.00,0.48) -- (0.00,0.74) -- (-0.26,0.71) -- cycle;
+  \draw[black!30,line width=0.3pt] (-0.23,0.43) -- (-0.26,0.71);
+  \fill[black!14] (0.00,0.74) -- (0.26,0.78) -- (0.28,1.10) -- (0.00,1.07) -- cycle;
+  \draw[black!30,line width=0.3pt] (0.00,0.74) -- (0.26,0.78);
+  \fill[black!12] (-0.35,0.01) -- (-0.18,0.06) -- (-0.20,0.22) -- (-0.41,0.17) -- cycle;
+  \fill[black!18] (-0.19,-0.12) -- (-0.10,-0.04) -- (-0.12,-0.07) -- (-0.25,-0.14) -- cycle;
+  \draw[black!30,line width=0.3pt] (-0.19,-0.12) -- (-0.10,-0.04);
+  \fill[black!25] (0.00,1.46) -- (-0.06,1.57) -- (-0.04,1.17) -- (0.00,1.07) -- cycle;
+  \draw[black!30,line width=0.3pt] (0.00,1.46) -- (-0.06,1.57);
+  \draw[black,line width=0.85pt] (0.00,1.46) -- (-0.06,1.57);
+  \fill[black!12] (-0.41,0.17) -- (-0.20,0.22) -- (-0.23,0.43) -- (-0.46,0.39) -- cycle;
+  \draw[black!30,line width=0.3pt] (-0.41,0.17) -- (-0.20,0.22);
+  \fill[black!15] (0.28,1.10) -- (0.57,1.14) -- (0.62,1.51) -- (0.31,1.49) -- cycle;
+  \draw[black!30,line width=0.3pt] (0.28,1.10) -- (0.31,1.49);
+  \draw[black,line width=0.85pt] (0.31,1.49) -- (0.62,1.51);
+  \fill[black!24] (-0.14,-0.04) -- (-0.07,0.04) -- (-0.10,-0.04) -- (-0.19,-0.12) -- cycle;
+  \fill[black!25] (0.01,0.65) -- (0.00,0.74) -- (0.00,0.48) -- (-0.02,0.39) -- cycle;
+  \draw[black!30,line width=0.3pt] (0.01,0.65) -- (0.00,0.74);
+  \draw[black!30,line width=0.3pt] (0.01,0.65) -- (-0.02,0.39);
+  \fill[black!13] (-0.26,0.71) -- (0.00,0.74) -- (0.00,1.07) -- (-0.28,1.04) -- cycle;
+  \draw[black!30,line width=0.3pt] (-0.26,0.71) -- (0.00,0.74);
+  \draw[black!30,line width=0.3pt] (-0.26,0.71) -- (-0.28,1.04);
+  \fill[black!12] (-0.46,0.39) -- (-0.23,0.43) -- (-0.26,0.71) -- (-0.52,0.67) -- cycle;
+  \fill[black!25] (-0.09,0.10) -- (-0.04,0.18) -- (-0.07,0.04) -- (-0.14,-0.04) -- cycle;
+  \draw[black!30,line width=0.3pt] (-0.09,0.10) -- (-0.04,0.18);
+  \fill[black!14] (0.00,1.07) -- (0.28,1.10) -- (0.31,1.49) -- (0.00,1.46) -- cycle;
+  \draw[black,line width=0.85pt] (0.00,1.46) -- (0.31,1.49);
+  \fill[black!9] (-0.45,-0.16) -- (-0.30,-0.09) -- (-0.35,0.01) -- (-0.53,-0.05) -- cycle;
+  \draw[black!30,line width=0.3pt] (-0.45,-0.16) -- (-0.30,-0.09);
+  \draw[black!30,line width=0.3pt] (-0.45,-0.16) -- (-0.53,-0.05);
+  \fill[black!10] (-0.53,-0.05) -- (-0.35,0.01) -- (-0.41,0.17) -- (-0.61,0.12) -- cycle;
+  \draw[black!30,line width=0.3pt] (-0.53,-0.05) -- (-0.61,0.12);
+  \fill[black!9] (-0.37,-0.20) -- (-0.25,-0.14) -- (-0.30,-0.09) -- (-0.45,-0.16) -- cycle;
+  \draw[black!30,line width=0.3pt] (-0.37,-0.20) -- (-0.45,-0.16);
+  \fill[black!11] (-0.61,0.12) -- (-0.41,0.17) -- (-0.46,0.39) -- (-0.69,0.34) -- cycle;
+  \draw[black!30,line width=0.3pt] (-0.61,0.12) -- (-0.41,0.17);
+  \draw[black!30,line width=0.3pt] (-0.61,0.12) -- (-0.69,0.34);
+  \fill[black!25] (0.04,0.97) -- (0.00,1.07) -- (0.00,0.74) -- (0.01,0.65) -- cycle;
+  \draw[black!30,line width=0.3pt] (0.04,0.97) -- (0.01,0.65);
+  \fill[black!12] (-0.52,0.67) -- (-0.26,0.71) -- (-0.28,1.04) -- (-0.57,1.01) -- cycle;
+  \draw[black!30,line width=0.3pt] (-0.52,0.67) -- (-0.26,0.71);
+  \fill[black!15] (-0.29,-0.19) -- (-0.19,-0.12) -- (-0.25,-0.14) -- (-0.37,-0.20) -- cycle;
+  \draw[black!30,line width=0.3pt] (-0.29,-0.19) -- (-0.19,-0.12);
+  \draw[black!30,line width=0.3pt] (-0.29,-0.19) -- (-0.37,-0.20);
+  \fill[black!25] (-0.03,0.29) -- (-0.02,0.39) -- (-0.04,0.18) -- (-0.09,0.10) -- cycle;
+  \fill[black!13] (-0.28,1.04) -- (0.00,1.07) -- (0.00,1.46) -- (-0.31,1.43) -- cycle;
+  \draw[black!30,line width=0.3pt] (-0.28,1.04) -- (-0.31,1.43);
+  \draw[black,line width=0.85pt] (-0.31,1.43) -- (0.00,1.46);
+  \fill[black!11] (-0.69,0.34) -- (-0.46,0.39) -- (-0.52,0.67) -- (-0.77,0.63) -- cycle;
+  \draw[black!30,line width=0.3pt] (-0.69,0.34) -- (-0.77,0.63);
+  \fill[black!21] (-0.21,-0.12) -- (-0.14,-0.04) -- (-0.19,-0.12) -- (-0.29,-0.19) -- cycle;
+  \draw[black!30,line width=0.3pt] (-0.21,-0.12) -- (-0.29,-0.19);
+  \fill[black!11] (-0.77,0.63) -- (-0.52,0.67) -- (-0.57,1.01) -- (-0.85,0.97) -- cycle;
+  \draw[black!30,line width=0.3pt] (-0.77,0.63) -- (-0.52,0.67);
+  \draw[black!30,line width=0.3pt] (-0.77,0.63) -- (-0.85,0.97);
+  \fill[black!9] (-0.71,-0.11) -- (-0.53,-0.05) -- (-0.61,0.12) -- (-0.82,0.07) -- cycle;
+  \fill[black!12] (-0.57,1.01) -- (-0.28,1.04) -- (-0.31,1.43) -- (-0.62,1.40) -- cycle;
+  \draw[black,line width=0.85pt] (-0.62,1.40) -- (-0.31,1.43);
+  \fill[black!10] (-0.82,0.07) -- (-0.61,0.12) -- (-0.69,0.34) -- (-0.92,0.30) -- cycle;
+  \draw[black!30,line width=0.3pt] (-0.82,0.07) -- (-0.61,0.12);
+  \fill[black!9] (-0.60,-0.22) -- (-0.45,-0.16) -- (-0.53,-0.05) -- (-0.71,-0.11) -- cycle;
+  \draw[black!30,line width=0.3pt] (-0.60,-0.22) -- (-0.45,-0.16);
+  \fill[black!25] (0.06,1.35) -- (0.00,1.46) -- (0.00,1.07) -- (0.04,0.97) -- cycle;
+  \draw[black!30,line width=0.3pt] (0.06,1.35) -- (0.00,1.46);
+  \draw[black!30,line width=0.3pt] (0.06,1.35) -- (0.04,0.97);
+  \draw[black,line width=0.85pt] (0.06,1.35) -- (0.00,1.46);
+  \fill[black!25] (0.02,0.55) -- (0.01,0.65) -- (-0.02,0.39) -- (-0.03,0.29) -- cycle;
+  \draw[black!30,line width=0.3pt] (0.02,0.55) -- (0.01,0.65);
+  \fill[black!10] (-0.92,0.30) -- (-0.69,0.34) -- (-0.77,0.63) -- (-1.03,0.59) -- cycle;
+  \fill[black!10] (-0.49,-0.27) -- (-0.37,-0.20) -- (-0.45,-0.16) -- (-0.60,-0.22) -- cycle;
+  \fill[black!23] (-0.13,0.01) -- (-0.09,0.10) -- (-0.14,-0.04) -- (-0.21,-0.12) -- cycle;
+  \draw[black!30,line width=0.3pt] (-0.13,0.01) -- (-0.09,0.10);
+  \draw[black!30,line width=0.3pt] (-0.13,0.01) -- (-0.21,-0.12);
+  \fill[black!12] (-0.85,0.97) -- (-0.57,1.01) -- (-0.62,1.40) -- (-0.94,1.38) -- cycle;
+  \draw[black!30,line width=0.3pt] (-0.85,0.97) -- (-0.94,1.38);
+  \draw[black,line width=0.85pt] (-0.94,1.38) -- (-0.62,1.40);
+  \fill[black!11] (-1.03,0.59) -- (-0.77,0.63) -- (-0.85,0.97) -- (-1.14,0.94) -- cycle;
+  \draw[black!30,line width=0.3pt] (-1.03,0.59) -- (-0.77,0.63);
+  \fill[black!14] (-0.39,-0.26) -- (-0.29,-0.19) -- (-0.37,-0.20) -- (-0.49,-0.27) -- cycle;
+  \draw[black!30,line width=0.3pt] (-0.39,-0.26) -- (-0.29,-0.19);
+  \fill[black!9] (-1.02,0.02) -- (-0.82,0.07) -- (-0.92,0.30) -- (-1.16,0.25) -- cycle;
+  \draw[black!30,line width=0.3pt] (-1.02,0.02) -- (-0.82,0.07);
+  \draw[black!30,line width=0.3pt] (-1.02,0.02) -- (-1.16,0.25);
+  \fill[black!8] (-0.89,-0.16) -- (-0.71,-0.11) -- (-0.82,0.07) -- (-1.02,0.02) -- cycle;
+  \draw[black!30,line width=0.3pt] (-0.89,-0.16) -- (-1.02,0.02);
+  \fill[black!24] (-0.05,0.20) -- (-0.03,0.29) -- (-0.09,0.10) -- (-0.13,0.01) -- cycle;
+  \draw[black!30,line width=0.3pt] (-0.05,0.20) -- (-0.13,0.01);
+  \fill[black!24] (0.07,0.87) -- (0.04,0.97) -- (0.01,0.65) -- (0.02,0.55) -- cycle;
+  \fill[black!9] (-1.16,0.25) -- (-0.92,0.30) -- (-1.03,0.59) -- (-1.29,0.55) -- cycle;
+  \draw[black!30,line width=0.3pt] (-1.16,0.25) -- (-1.29,0.55);
+  \fill[black!11] (-1.14,0.94) -- (-0.85,0.97) -- (-0.94,1.38) -- (-1.25,1.35) -- cycle;
+  \draw[black,line width=0.85pt] (-1.25,1.35) -- (-0.94,1.38);
+  \fill[black!8] (-0.75,-0.28) -- (-0.60,-0.22) -- (-0.71,-0.11) -- (-0.89,-0.16) -- cycle;
+  \draw[black!30,line width=0.3pt] (-0.75,-0.28) -- (-0.60,-0.22);
+  \draw[black!30,line width=0.3pt] (-0.75,-0.28) -- (-0.89,-0.16);
+  \fill[black!18] (-0.28,-0.20) -- (-0.21,-0.12) -- (-0.29,-0.19) -- (-0.39,-0.26) -- cycle;
+  \fill[black!10] (-1.29,0.55) -- (-1.03,0.59) -- (-1.14,0.94) -- (-1.42,0.91) -- cycle;
+  \draw[black!30,line width=0.3pt] (-1.29,0.55) -- (-1.03,0.59);
+  \draw[black!30,line width=0.3pt] (-1.29,0.55) -- (-1.42,0.91);
+  \fill[black!10] (-0.62,-0.34) -- (-0.49,-0.27) -- (-0.60,-0.22) -- (-0.75,-0.28) -- cycle;
+  \draw[black!30,line width=0.3pt] (-0.62,-0.34) -- (-0.75,-0.28);
+  \fill[black!10] (-1.42,0.91) -- (-1.14,0.94) -- (-1.25,1.35) -- (-1.56,1.32) -- cycle;
+  \draw[black!30,line width=0.3pt] (-1.42,0.91) -- (-1.56,1.32);
+  \draw[black,line width=0.85pt] (-1.56,1.32) -- (-1.25,1.35);
+  \fill[black!9] (-1.39,0.21) -- (-1.16,0.25) -- (-1.29,0.55) -- (-1.55,0.51) -- cycle;
+  \fill[black!8] (-1.23,-0.03) -- (-1.02,0.02) -- (-1.16,0.25) -- (-1.39,0.21) -- cycle;
+  \draw[black!30,line width=0.3pt] (-1.23,-0.03) -- (-1.02,0.02);
+  \fill[black!21] (-0.17,-0.07) -- (-0.13,0.01) -- (-0.21,-0.12) -- (-0.28,-0.20) -- cycle;
+  \draw[black!30,line width=0.3pt] (-0.17,-0.07) -- (-0.13,0.01);
+  \fill[black!24] (0.03,0.45) -- (0.02,0.55) -- (-0.03,0.29) -- (-0.05,0.20) -- cycle;
+  \draw[black!30,line width=0.3pt] (0.03,0.45) -- (0.02,0.55);
+  \draw[black!30,line width=0.3pt] (0.03,0.45) -- (-0.05,0.20);
+  \fill[black!9] (-1.55,0.51) -- (-1.29,0.55) -- (-1.42,0.91) -- (-1.71,0.87) -- cycle;
+  \draw[black!30,line width=0.3pt] (-1.55,0.51) -- (-1.29,0.55);
+  \fill[black!8] (-1.06,-0.22) -- (-0.89,-0.16) -- (-1.02,0.02) -- (-1.23,-0.03) -- cycle;
+  \fill[black!13] (-0.48,-0.34) -- (-0.39,-0.26) -- (-0.49,-0.27) -- (-0.62,-0.34) -- cycle;
+  \draw[black!30,line width=0.3pt] (-0.48,-0.34) -- (-0.39,-0.26);
+  \draw[black!30,line width=0.3pt] (-0.48,-0.34) -- (-0.62,-0.34);
+  \fill[black!24] (0.13,1.24) -- (0.06,1.35) -- (0.04,0.97) -- (0.07,0.87) -- cycle;
+  \draw[black!30,line width=0.3pt] (0.13,1.24) -- (0.06,1.35);
+  \draw[black,line width=0.85pt] (0.13,1.24) -- (0.06,1.35);
+  \fill[black!10] (-1.71,0.87) -- (-1.42,0.91) -- (-1.56,1.32) -- (-1.87,1.29) -- cycle;
+  \draw[black,line width=0.85pt] (-1.87,1.29) -- (-1.56,1.32);
+  \fill[black!9] (-0.90,-0.34) -- (-0.75,-0.28) -- (-0.89,-0.16) -- (-1.06,-0.22) -- cycle;
+  \draw[black!30,line width=0.3pt] (-0.90,-0.34) -- (-0.75,-0.28);
+  \fill[black!8] (-1.62,0.16) -- (-1.39,0.21) -- (-1.55,0.51) -- (-1.81,0.47) -- cycle;
+  \draw[black!30,line width=0.3pt] (-1.62,0.16) -- (-1.81,0.47);
+  \draw[black,line width=0.85pt] (-1.62,0.16) -- (-1.81,0.47);
+  \fill[black!17] (-0.35,-0.28) -- (-0.28,-0.20) -- (-0.39,-0.26) -- (-0.48,-0.34) -- cycle;
+  \draw[black!30,line width=0.3pt] (-0.35,-0.28) -- (-0.48,-0.34);
+  \fill[black!9] (-1.81,0.47) -- (-1.55,0.51) -- (-1.71,0.87) -- (-1.99,0.84) -- cycle;
+  \draw[black!30,line width=0.3pt] (-1.81,0.47) -- (-1.55,0.51);
+  \draw[black!30,line width=0.3pt] (-1.81,0.47) -- (-1.99,0.84);
+  \draw[black,line width=0.85pt] (-1.81,0.47) -- (-1.99,0.84);
+  \fill[black!22] (-0.06,0.11) -- (-0.05,0.20) -- (-0.13,0.01) -- (-0.17,-0.07) -- cycle;
+  \fill[black!10] (-0.74,-0.41) -- (-0.62,-0.34) -- (-0.75,-0.28) -- (-0.90,-0.34) -- cycle;
+  \fill[black!8] (-1.43,-0.09) -- (-1.23,-0.03) -- (-1.39,0.21) -- (-1.62,0.16) -- cycle;
+  \draw[black!30,line width=0.3pt] (-1.43,-0.09) -- (-1.23,-0.03);
+  \draw[black!30,line width=0.3pt] (-1.43,-0.09) -- (-1.62,0.16);
+  \draw[black,line width=0.85pt] (-1.43,-0.09) -- (-1.62,0.16);
+  \fill[black!9] (-1.99,0.84) -- (-1.71,0.87) -- (-1.87,1.29) -- (-2.18,1.27) -- cycle;
+  \draw[black!30,line width=0.3pt] (-1.99,0.84) -- (-2.18,1.27);
+  \draw[black,line width=0.85pt] (-1.99,0.84) -- (-2.18,1.27);
+  \draw[black,line width=0.85pt] (-2.18,1.27) -- (-1.87,1.29);
+  \fill[black!23] (0.11,0.77) -- (0.07,0.87) -- (0.02,0.55) -- (0.03,0.45) -- cycle;
+  \draw[black!30,line width=0.3pt] (0.11,0.77) -- (0.03,0.45);
+  \fill[black!8] (-1.24,-0.27) -- (-1.06,-0.22) -- (-1.23,-0.03) -- (-1.43,-0.09) -- cycle;
+  \draw[black!30,line width=0.3pt] (-1.24,-0.27) -- (-1.43,-0.09);
+  \draw[black,line width=0.85pt] (-1.24,-0.27) -- (-1.43,-0.09);
+  \fill[black!13] (-0.58,-0.41) -- (-0.48,-0.34) -- (-0.62,-0.34) -- (-0.74,-0.41) -- cycle;
+  \draw[black!30,line width=0.3pt] (-0.58,-0.41) -- (-0.48,-0.34);
+  \fill[black!9] (-1.05,-0.40) -- (-0.90,-0.34) -- (-1.06,-0.22) -- (-1.24,-0.27) -- cycle;
+  \draw[black!30,line width=0.3pt] (-1.05,-0.40) -- (-0.90,-0.34);
+  \draw[black!30,line width=0.3pt] (-1.05,-0.40) -- (-1.24,-0.27);
+  \draw[black,line width=0.85pt] (-1.05,-0.40) -- (-1.24,-0.27);
+  \fill[black!19] (-0.22,-0.16) -- (-0.17,-0.07) -- (-0.28,-0.20) -- (-0.35,-0.28) -- cycle;
+  \draw[black!30,line width=0.3pt] (-0.22,-0.16) -- (-0.17,-0.07);
+  \draw[black!30,line width=0.3pt] (-0.22,-0.16) -- (-0.35,-0.28);
+  \fill[black!22] (0.04,0.36) -- (0.03,0.45) -- (-0.05,0.20) -- (-0.06,0.11) -- cycle;
+  \draw[black!30,line width=0.3pt] (0.04,0.36) -- (0.03,0.45);
+  \fill[black!10] (-0.87,-0.47) -- (-0.74,-0.41) -- (-0.90,-0.34) -- (-1.05,-0.40) -- cycle;
+  \draw[black!30,line width=0.3pt] (-0.87,-0.47) -- (-1.05,-0.40);
+  \draw[black,line width=0.85pt] (-0.87,-0.47) -- (-1.05,-0.40);
+  \fill[black!16] (-0.42,-0.36) -- (-0.35,-0.28) -- (-0.48,-0.34) -- (-0.58,-0.41) -- cycle;
+  \fill[black!23] (0.19,1.13) -- (0.13,1.24) -- (0.07,0.87) -- (0.11,0.77) -- cycle;
+  \draw[black!30,line width=0.3pt] (0.19,1.13) -- (0.13,1.24);
+  \draw[black!30,line width=0.3pt] (0.19,1.13) -- (0.11,0.77);
+  \draw[black,line width=0.85pt] (0.19,1.13) -- (0.13,1.24);
+  \fill[black!21] (-0.08,0.02) -- (-0.06,0.11) -- (-0.17,-0.07) -- (-0.22,-0.16) -- cycle;
+  \draw[black!30,line width=0.3pt] (-0.08,0.02) -- (-0.22,-0.16);
+  \fill[black!12] (-0.68,-0.48) -- (-0.58,-0.41) -- (-0.74,-0.41) -- (-0.87,-0.47) -- cycle;
+  \draw[black!30,line width=0.3pt] (-0.68,-0.48) -- (-0.58,-0.41);
+  \draw[black!30,line width=0.3pt] (-0.68,-0.48) -- (-0.87,-0.47);
+  \draw[black,line width=0.85pt] (-0.68,-0.48) -- (-0.87,-0.47);
+  \fill[black!22] (0.15,0.66) -- (0.11,0.77) -- (0.03,0.45) -- (0.04,0.36) -- cycle;
+  \fill[black!18] (-0.26,-0.24) -- (-0.22,-0.16) -- (-0.35,-0.28) -- (-0.42,-0.36) -- cycle;
+  \draw[black!30,line width=0.3pt] (-0.26,-0.24) -- (-0.22,-0.16);
+  \fill[black!21] (0.05,0.26) -- (0.04,0.36) -- (-0.06,0.11) -- (-0.08,0.02) -- cycle;
+  \draw[black!30,line width=0.3pt] (0.05,0.26) -- (0.04,0.36);
+  \draw[black!30,line width=0.3pt] (0.05,0.26) -- (-0.08,0.02);
+  \fill[black!15] (-0.49,-0.44) -- (-0.42,-0.36) -- (-0.58,-0.41) -- (-0.68,-0.48) -- cycle;
+  \draw[black!30,line width=0.3pt] (-0.49,-0.44) -- (-0.68,-0.48);
+  \draw[black,line width=0.85pt] (-0.49,-0.44) -- (-0.68,-0.48);
+  \fill[black!20] (-0.10,-0.07) -- (-0.08,0.02) -- (-0.22,-0.16) -- (-0.26,-0.24) -- cycle;
+  \fill[black!22] (0.26,1.03) -- (0.19,1.13) -- (0.11,0.77) -- (0.15,0.66) -- cycle;
+  \draw[black!30,line width=0.3pt] (0.26,1.03) -- (0.19,1.13);
+  \draw[black,line width=0.85pt] (0.26,1.03) -- (0.19,1.13);
+  \fill[black!17] (-0.30,-0.33) -- (-0.26,-0.24) -- (-0.42,-0.36) -- (-0.49,-0.44) -- cycle;
+  \draw[black!30,line width=0.3pt] (-0.30,-0.33) -- (-0.26,-0.24);
+  \draw[black!30,line width=0.3pt] (-0.30,-0.33) -- (-0.49,-0.44);
+  \draw[black,line width=0.85pt] (-0.30,-0.33) -- (-0.49,-0.44);
+  \fill[black!21] (0.19,0.56) -- (0.15,0.66) -- (0.04,0.36) -- (0.05,0.26) -- cycle;
+  \draw[black!30,line width=0.3pt] (0.19,0.56) -- (0.05,0.26);
+  \fill[black!20] (0.06,0.17) -- (0.05,0.26) -- (-0.08,0.02) -- (-0.10,-0.07) -- cycle;
+  \draw[black!30,line width=0.3pt] (0.06,0.17) -- (0.05,0.26);
+  \fill[black!18] (-0.11,-0.16) -- (-0.10,-0.07) -- (-0.26,-0.24) -- (-0.30,-0.33) -- cycle;
+  \draw[black!30,line width=0.3pt] (-0.11,-0.16) -- (-0.30,-0.33);
+  \draw[black,line width=0.85pt] (-0.11,-0.16) -- (-0.30,-0.33);
+  \fill[black!21] (0.32,0.92) -- (0.26,1.03) -- (0.15,0.66) -- (0.19,0.56) -- cycle;
+  \draw[black!30,line width=0.3pt] (0.32,0.92) -- (0.26,1.03);
+  \draw[black!30,line width=0.3pt] (0.32,0.92) -- (0.19,0.56);
+  \draw[black,line width=0.85pt] (0.32,0.92) -- (0.26,1.03);
+  \fill[black!21] (0.22,0.46) -- (0.19,0.56) -- (0.05,0.26) -- (0.06,0.17) -- cycle;
+  \fill[black!19] (0.07,0.07) -- (0.06,0.17) -- (-0.10,-0.07) -- (-0.11,-0.16) -- cycle;
+  \draw[black!30,line width=0.3pt] (0.07,0.07) -- (0.06,0.17);
+  \draw[black!30,line width=0.3pt] (0.07,0.07) -- (-0.11,-0.16);
+  \draw[black,line width=0.85pt] (0.07,0.07) -- (-0.11,-0.16);
+  \fill[black!21] (0.39,0.81) -- (0.32,0.92) -- (0.19,0.56) -- (0.22,0.46) -- cycle;
+  \draw[black!30,line width=0.3pt] (0.39,0.81) -- (0.32,0.92);
+  \draw[black,line width=0.85pt] (0.39,0.81) -- (0.32,0.92);
+  \fill[black!20] (0.26,0.36) -- (0.22,0.46) -- (0.06,0.17) -- (0.07,0.07) -- cycle;
+  \draw[black!30,line width=0.3pt] (0.26,0.36) -- (0.07,0.07);
+  \draw[black,line width=0.85pt] (0.26,0.36) -- (0.07,0.07);
+  \fill[black!20] (0.45,0.70) -- (0.39,0.81) -- (0.22,0.46) -- (0.26,0.36) -- cycle;
+  \draw[black!30,line width=0.3pt] (0.45,0.70) -- (0.39,0.81);
+  \draw[black!30,line width=0.3pt] (0.45,0.70) -- (0.26,0.36);
+  \draw[black,line width=0.85pt] (0.45,0.70) -- (0.26,0.36);
+  \draw[black,line width=0.85pt] (0.45,0.70) -- (0.39,0.81);
+  \draw[lensBlue,line width=1.4pt] (0.00,0.00) -- (0.00,1.46);
+  \fill[lensRed] (0.00,0.00) circle (2.3pt);
+  \draw[->,lensBlue,line width=0.55pt] (1.35,2.30) node[right,font=\scriptsize,align=left] {crossing seam $z > 0$} -- (0.06,1.17);
+  \draw[->,lensRed,line width=0.55pt] (1.55,-0.02) node[right,font=\scriptsize] {pinch $(0,0,0)$} -- (0.10,0.00);
+  \draw[->,lensRed,line width=0.55pt] (1.55,-0.92) node[right,font=\scriptsize,align=left] {real handle $z < 0$} -- (0.08,-0.76);
+  \node[font=\footnotesize\bfseries] at (0.70,-1.82) {Whitney umbrella $x^2 = y^2 z$};
+\end{scope}
+% Right panel: three horizontal slices z = z_0
+\begin{scope}[shift={(9.55,0)}]
+  \begin{scope}[shift={(0,1.62)}]
+    \draw[->,black!40] (-0.85,0) -- (0.85,0) node[right,black,font=\scriptsize] {$y$};
+    \draw[->,black!40] (0,-0.48) -- (0,0.48) node[above,black,font=\scriptsize] {$x$};
+    \draw[lensBlue,line width=1.15pt] (-0.52,-0.42) -- (0.52,0.42);
+    \draw[lensTeal,line width=1.15pt] (-0.52,0.42) -- (0.52,-0.42);
+    \fill[lensRed] (0,0) circle (1.8pt);
+    \node[left,font=\scriptsize,align=right] at (-0.95,0.02) {$z_0 > 0$\\crossing lines};
+  \end{scope}
+  \begin{scope}[shift={(0,0.02)}]
+    \draw[->,black!40] (-0.85,0) -- (0.85,0) node[right,black,font=\scriptsize] {$y$};
+    \draw[->,black!40] (0,-0.46) -- (0,0.46) node[above,black,font=\scriptsize] {$x$};
+    \draw[lensBlue,line width=1.8pt] (-0.68,0) -- (0.68,0);
+    \fill[lensRed] (0,0) circle (2.1pt);
+    \node[left,font=\scriptsize,align=right] at (-0.95,0.02) {$z_0 = 0$\\double line $x^2=0$};
+  \end{scope}
+  \begin{scope}[shift={(0,-1.52)}]
+    \draw[->,black!40] (-0.85,0) -- (0.85,0) node[right,black,font=\scriptsize] {$y$};
+    \draw[->,black!40] (0,-0.46) -- (0,0.46) node[above,black,font=\scriptsize] {$x$};
+    \fill[lensRed] (0,0) circle (2.2pt);
+    \node[left,font=\scriptsize,align=right] at (-0.95,0.02) {$z_0 < 0$\\isolated point};
+  \end{scope}
+  \node[font=\footnotesize\bfseries] at (-0.50,-2.37) {Horizontal slices $z = z_0$};
+\end{scope}
+\end{tikzpicture}}
+
+\webonly{\figure{\shadertoy{iTime-0}\verb>>>|
+// Interactive raymarched Whitney umbrella: x^2 - y^2 * z = 0 (with pinch point and handle)
+float fUmbrella(vec3 p) {
+    return p.x * p.x - p.y * p.y * p.z;
+}
+
+vec3 gradUmbrella(vec3 p) {
+    return vec3(2.0 * p.x, -2.0 * p.y * p.z, -p.y * p.y);
+}
+
+void mainImage(out vec4 fragColor, in vec2 fragCoord) {
+    vec2 uv = (2.0 * fragCoord - iResolution.xy) / iResolution.y;
+    float ang = 0.50 * iTime + (iMouse.z > 0.0 ? 4.0 * (iMouse.x / iResolution.x - 0.5) : 0.6);
+    float el  = 0.34 + (iMouse.z > 0.0 ? 1.6 * (iMouse.y / iResolution.y - 0.5) : 0.0);
+    vec3 ro = 3.1 * vec3(cos(el) * cos(ang), cos(el) * sin(ang), sin(el));
+    vec3 target = vec3(0.0, 0.0, 0.20);
+    vec3 cw = normalize(target - ro);
+    vec3 cu = normalize(cross(cw, vec3(0.0, 0.0, 1.0)));
+    vec3 cv = cross(cu, cw);
+    vec3 rd = normalize(uv.x * cu + uv.y * cv + 1.85 * cw);
+
+    // Intersect bounding sphere centered at (0,0,0.2) radius 1.25
+    vec3 oc = ro - target;
+    float b = dot(oc, rd);
+    float c = dot(oc, oc) - 1.25 * 1.25;
+    float disc = b * b - c;
+    if (disc < 0.0) { fragColor = vec4(0.0); return; }
+    float tMin = max(0.0, -b - sqrt(disc));
+    float tMax = -b + sqrt(disc);
+
+    // Raymarch implicit sheet z >= 0 and real handle/seam cylinders
+    float bestT = 1e5;
+    vec3 bestCol = vec3(0.0);
+    int steps = 96;
+    float dt = (tMax - tMin) / float(steps);
+    float prevT = tMin;
+    vec3 prevP = ro + prevT * rd;
+    float prevF = fUmbrella(prevP);
+
+    for (int i = 1; i <= 96; i++) {
+        float curT = tMin + float(i) * dt;
+        vec3 curP = ro + curT * rd;
+        float curF = fUmbrella(curP);
+        if (prevF * curF <= 0.0 && curP.z >= -0.02) {
+            float a = prevT, bb = curT, fa = prevF;
+            for (int k = 0; k < 6; k++) {
+                float m = 0.5 * (a + bb);
+                float fm = fUmbrella(ro + m * rd);
+                if (fa * fm <= 0.0) { bb = m; } else { a = m; fa = fm; }
+            }
+            float ht = 0.5 * (a + bb);
+            vec3 hp = ro + ht * rd;
+            if (hp.z >= 0.0 && length(hp - target) < 1.18) {
+                bestT = ht;
+                vec3 n = normalize(gradUmbrella(hp) + 1e-6);
+                if (dot(n, rd) > 0.0) n = -n;
+                vec3 lig = normalize(vec3(0.55, -0.45, 0.75));
+                float dif = max(dot(n, lig), 0.0);
+                float grid = smoothstep(0.04, 0.06, abs(fract(hp.z * 4.0) - 0.5));
+                vec3 base = mix(vec3(0.55, 0.65, 0.75), vec3(0.84, 0.88, 0.92), grid);
+                bestCol = base * (0.30 + 0.70 * dif);
+                break;
+            }
+        }
+        prevT = curT; prevP = curP; prevF = curF;
+    }
+
+    // Pinch point sphere at origin and seam/handle axis
+    float t = tMin;
+    for (int i = 0; i < 48; i++) {
+        vec3 p = ro + t * rd;
+        float dPinch = length(p) - 0.065;
+        float dAxis = length(p.xy) - 0.024;
+        float dSeg = max(dAxis, max(-0.78 - p.z, p.z - 1.05));
+        float d = min(dPinch, dSeg);
+        if (d < 0.002 && t < bestT) {
+            bestT = t;
+            bestCol = (dPinch < dSeg || p.z < 0.0) ? vec3(0.78, 0.18, 0.18) : vec3(0.16, 0.42, 0.72);
+            break;
+        }
+        t += max(d, 0.01);
+        if (t > tMax || t > bestT) break;
+    }
+
+    if (bestT > 1e4) { fragColor = vec4(0.0); return; }
+    fragColor = vec4(pow(clamp(bestCol, 0.0, 1.0), vec3(0.4545)), 1.0);
+}
+>>>\figcaption{Interactive raymarched Whitney umbrella showing the two crossing sheets, the blue self-intersection seam (#{z > 0}), the red pinch point at the origin, and the red real handle (#{z < 0}).}}}
+
+\p{This singularity also appears as a standalone reference card in \ref{lens-000R}.}
+
+\related{\ref{ag-003Y}}
