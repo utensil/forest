@@ -1,0 +1,98 @@
+\import{fsip-macros}
+\meta{agent-authored}{true}
+\taxon{Example}
+\title{Minimal-coupling vacuum throat germ and dual pinching equator in 4 dimensions}
+\tag{fsip}
+\tag{math}
+\tag{string-theory}
+\tag{geometric-algebra}
+\date{2027-01-01}
+
+\p{Specialize \ref{fsip-00F1} and \ref{fsip-00F2} to #{D = 4} with minimal
+interaction #{\beta_1 > 0} and #{\beta_0 = \beta_2 = \beta_3 = \beta_4 = 0}
+(noting that proportional vacua #{g_2 = c^2 g_1} of minimal #{\beta_1} carry
+positive de Sitter cosmological constants, not Minkowski infinity). At an even
+throat #{l = 0}, the two radial constraints}
+
+##{
+\frac{1}{R_1(0)^2} = 16\pi G_1 m^4 \beta_1 (c_0 + 2 u_0),
+\qquad
+\frac{1}{u_0^2 R_1(0)^2} = \frac{16\pi G_2 m^4 \beta_1}{c_0 u_0^2}
+}
+
+\p{fix the coupling ratio #{G_2 / G_1 = c_0 (c_0 + 2 u_0)}. Enforcing the
+#{O(l)} radial conservation law of \ref{fsip-00F1} locks #{e_0} algebraically:}
+
+##{
+\begin{aligned}
+e_0 &= \frac{(c_0 + 2 u_0)\bigl(c_0^2 - 4 c_0 u_0 + u_0^2\bigr)}{c_0^2 - 7 u_0^2}, \\
+c_0 - e_0 &= \frac{2 u_0 (c_0 - u_0)(c_0 + u_0)}{c_0^2 - 7 u_0^2}.
+\end{aligned}
+}
+
+\p{Taking #{u_0 = 1} and #{c_0 = 1/2} gives #{G_2 / G_1 = 5/4} and the exact
+Bianchi-consistent root #{e_0 = 5/18 < c_0}, yielding a genuine local analytic
+throat germ with #{R_1(0)^{-2} = 40\pi G_1 m^4 \beta_1},}
+
+##{
+\begin{aligned}
+\frac{R_1''(0)}{R_1(0)} &= +\frac{16}{9}\pi G_1 m^4 \beta_1 > 0,
+\qquad
+\frac{R_2''(0)}{R_2(0)} = -\frac{100}{81}\pi G_1 m^4 \beta_1 < 0, \\
+\frac{A''(0)}{A(0)} &= -\frac{272}{9}\pi G_1 m^4 \beta_1,
+\qquad
+T^{(1)}(k_\perp, k_\perp) = +m^4 \beta_1 > 0.
+\end{aligned}
+}
+
+\p{Both #{O(l^2)} radial constraints vanish identically, and the #{O(l^3)}
+conservation law uniquely determines
+#{E''(0) = -\frac{32780}{19683}(8\pi G_1 m^4\beta_1)} together with a unique
+#{O(l^4)} Taylor continuation on a local neighborhood #{|l| \le l_*}.}
+
+\texfig{\begin{tikzpicture}[scale=0.95, >=Stealth, font=\footnotesize]
+  % Left panel: local throat neighborhood |l| <= l_* (x in [0, 4.8])
+  \fill[blue!8] (0.5, 0.45) rectangle (4.3, 3.35);
+  \draw[->, thick] (0.3, 0.45) -- (4.6, 0.45) node[right, font=\scriptsize] {$l$};
+  \draw[->, thick] (2.4, 0.25) -- (2.4, 3.65) node[above, font=\scriptsize] {$R_i(l)$};
+  \node[font=\scriptsize, above] at (2.4, 4.22) {Local germ ($|l| \le l_*$)};
+
+  % Vertical throat axis ticks
+  \draw (0.9, 0.45) -- (0.9, 0.35) node[below, font=\scriptsize] {$-l_*$};
+  \draw (2.4, 0.45) -- (2.4, 0.35) node[below, font=\scriptsize] {$0$};
+  \draw (3.9, 0.45) -- (3.9, 0.35) node[below, font=\scriptsize] {$+l_*$};
+
+  % Convex flaring throat R_1(l) = 1.9 + 0.42 * (l/1.5)^2
+  \draw[very thick, blue!75!black] plot[smooth] coordinates {
+    (0.9, 2.38) (1.4, 2.11) (1.9, 1.96) (2.4, 1.90) (2.9, 1.96) (3.4, 2.11) (3.9, 2.38)
+  };
+  % Concave pinching equator R_2(l) = 1.9 - 0.32 * (l/1.5)^2
+  \draw[very thick, dashed, red!75!black] plot[smooth] coordinates {
+    (0.9, 1.54) (1.4, 1.74) (1.9, 1.86) (2.4, 1.90) (2.9, 1.86) (3.4, 1.74) (3.9, 1.54)
+  };
+  \fill[black] (2.4, 1.90) circle (2pt);
+
+  \node[blue!75!black, above, font=\scriptsize] at (3.65, 2.52) {$R_1(l)$ ($R_1'' > 0$)};
+  \node[red!75!black, below, font=\scriptsize] at (3.65, 1.38) {$R_2(l)$ ($R_2'' < 0$)};
+
+  % Right panel: nested radial light cones at l = 0 (x in [6.2, 10.6])
+  \fill[orange!14] (8.4, 1.90) -- (6.5, 2.95) -- (10.3, 2.95) -- cycle;
+  \fill[orange!14] (8.4, 1.90) -- (6.5, 0.85) -- (10.3, 0.85) -- cycle;
+  \fill[blue!18] (8.4, 1.90) -- (7.35, 2.95) -- (9.45, 2.95) -- cycle;
+  \fill[blue!18] (8.4, 1.90) -- (7.35, 0.85) -- (9.45, 0.85) -- cycle;
+
+  \draw[->, thick] (6.1, 1.90) -- (10.7, 1.90) node[right, font=\scriptsize] {$l$};
+  \draw[->, thick] (8.4, 0.45) -- (8.4, 3.65) node[above, font=\scriptsize] {$t$};
+  \node[font=\scriptsize, above] at (8.4, 4.22) {Radial cones at $l = 0$ ($c_0 > e_0$)};
+
+  % g_2 wider cone (slope dt/dl = e_0/c_0 = 5/9)
+  \draw[very thick, dashed, orange!80!black] (6.5, 0.85) -- (10.3, 2.95);
+  \draw[very thick, dashed, orange!80!black] (6.5, 2.95) -- (10.3, 0.85);
+  % g_1 narrower cone (slope dt/dl = 1)
+  \draw[very thick, blue!75!black] (7.35, 0.85) -- (9.45, 2.95);
+  \draw[very thick, blue!75!black] (7.35, 2.95) -- (9.45, 0.85);
+  \fill[black] (8.4, 1.90) circle (2pt);
+
+  \node[blue!75!black, left, font=\scriptsize] at (8.25, 3.20) {$g_1$ cone};
+  \node[orange!80!black, right, font=\scriptsize] at (9.95, 2.60) {$g_2$ cone};
+\end{tikzpicture}}
