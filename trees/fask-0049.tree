@@ -1,7 +1,7 @@
 \import{fask-macros}
 \meta{agent-authored}{true}
 \taxon{Remark}
-\title{Pollard's \texorpdfstring{$\rho$}{rho} cycle-finding walk}
+\title{Pollard's #{\rho} cycle-finding walk}
 \tag{fask}
 \tag{math}
 \date{2027-01-01}
@@ -18,9 +18,10 @@ define #{f(x) = x^2 + c \bmod N}, pick a starting residue #{x_0}, and generate t
 map on #{\ZZ_p}, the birthday paradox predicts a collision #{x_i \equiv x_j \pmod p}
 (#{i < j}) after an expected #{O(p^{1/2})} steps, after which the projected sequence enters a
 cycle (giving the method its #{\rho} shape). To detect that collision in constant memory,
-Floyd's tortoise-and-hare walk advances one state by one step and a second state by two steps:
+Floyd's tortoise-and-hare walk starts at #{y_0 = x_0} and advances one state by one step and
+a second state by two steps:
 ##{x_k = f(x_{k-1}), \quad y_k = x_{2k} = f(f(y_{k-1})), \quad g_k = \gcd(|x_k - y_k|, N).}
-Once #{k} exceeds the preperiod and is a multiple of the cycle length modulo #{p}, #{p}
+Once #{k} is at least the preperiod and is a multiple of the cycle length modulo #{p}, #{p}
 divides #{g_k}. Provided the walk modulo #{q} has not collided at the same step, #{g_k}
 splits #{N} in heuristic time #{\tilde{O}(p^{1/2}) = \tilde{O}(N^{1/4})} and #{O(\log N)}
 space. If #{g_k = N}, one restarts with a different constant #{c} or seed #{x_0}.}
