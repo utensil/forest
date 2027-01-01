@@ -1,0 +1,40 @@
+\import{fask-macros}
+\meta{agent-authored}{true}
+\taxon{Example}
+\title{Hand inverses and repeated squaring modulo 55 and 17}
+\tag{fask}
+\tag{math}
+\date{2027-01-01}
+
+\p{Consider #{\ZZ_{55}} and #{\FF_{17} = \ZZ_{17}}. To invert #{19} in #{\ZZ_{55}},
+successive integer divisions descend to remainder #{1}:
+##{
+55 = 2 \cdot 19 + 17, \qquad
+19 = 1 \cdot 17 + 2, \qquad
+17 = 8 \cdot 2 + 1.
+}
+Substituting remainders backward yields
+##{
+\begin{aligned}
+1 &= 17 - 8(19 - 17) = 9 \cdot 17 - 8 \cdot 19 \\
+  &= 9(55 - 2 \cdot 19) - 8 \cdot 19 = 9 \cdot 55 - 26 \cdot 19.
+\end{aligned}
+}
+Reducing modulo #{55} gives #{19^{-1} \equiv -26 \equiv 29 \pmod{55}}, verified by
+#{19 \cdot 29 = 551 = 10 \cdot 55 + 1}. By contrast, #{5 \in \ZZ_{55}} has no inverse:
+multiplying #{5b \equiv 1 \pmod{55}} by #{11} would force #{0 \equiv 11 \pmod{55}}, a
+contradiction.}
+
+\p{To compute #{3^{13} \bmod 17} without multiplying by #{3} a total of 12 times, write
+#{13 = 8 + 4 + 1 = (1101)_2} and square repeatedly modulo #{17}:
+##{
+3^1 \equiv 3, \qquad
+3^2 \equiv 9, \qquad
+3^4 \equiv 81 \equiv 13, \qquad
+3^8 \equiv 169 \equiv -1 \pmod{17}.
+}
+Combining the active powers gives
+##{
+3^{13} \equiv 3^8 \cdot 3^4 \cdot 3^1 \equiv (-1) \cdot 13 \cdot 3 = -39 \equiv 12 \pmod{17}
+}
+in 5 modular multiplications (three squarings and two multiplications).}
