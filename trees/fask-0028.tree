@@ -1,0 +1,22 @@
+\import{fask-macros}
+\meta{agent-authored}{true}
+\taxon{Discussion}
+\title{Confidentiality, key transport, and active decryption oracles}
+\tag{fask}
+\tag{math}
+\date{2027-01-01}
+
+\p{Adding fresh randomness defeats the one-query attack of \ref{fask-0027}, yet real
+protocols face stronger adversaries that observe ciphertexts, submit chosen messages, and
+even feed modified ciphertexts into a decryption endpoint to see whether padding checks
+pass or fail. Separating passive eavesdropping from active decryption access therefore
+splits confidentiality into two distinct oracle models: one granting only encryption
+queries, and a stricter one granting a decryption oracle on every ciphertext except the
+challenge itself \citet{§9.2}{rosulek2021joy}, \citet{§12.1}{boneh2023graduate}.}
+
+\p{In practice, public-key primitives rarely encrypt long payloads directly. Instead, a
+public-key wrapper derives a fresh short symmetric session key, and a symmetric cipher
+protects the bulk data. Measuring that hybrid pipeline requires parallel oracle games on
+the symmetric side: keyed functions indistinguishable from uniformly random maps,
+invertible block ciphers indistinguishable from random bijections, and symmetric modes
+that guarantee both secrecy and resistance to ciphertext tampering.}

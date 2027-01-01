@@ -1,0 +1,64 @@
+\import{fask-macros}
+\meta{agent-authored}{true}
+\taxon{Proposition}
+\title{Hybrid triangle inequality and reduction tightness}
+\tag{fask}
+\tag{math}
+\date{2027-01-01}
+
+\p{Let #{H_0, H_1, \dots, H_m} (#{m \ge 1}) be a finite sequence of oracle experiments
+with a common interface, and let #{\mathcal{A}} be any probabilistic algorithm outputting
+a bit in #{\{0, 1\}}. Define the distinguishing advantage between #{H_i} and #{H_j} by
+##{
+\Adv_{i, j}(\mathcal{A}) := \bigl|\Pr[\mathcal{A}(H_i) = 1] - \Pr[\mathcal{A}(H_j) = 1]\bigr|.
+}
+Then the end-to-end advantage obeys the triangle bound
+##{
+\Adv_{0, m}(\mathcal{A}) \le \sum_{j=1}^m \Adv_{j-1, j}(\mathcal{A}).
+}
+Moreover, if an algorithm #{\mathcal{B}} playing a binary game #{(C_0, C_1)} samples a
+uniform index #{J \leftarrow \{1, \dots, m\}} and simulates #{H_{J-1}} under #{C_0} and
+#{H_J} under #{C_1} for #{\mathcal{A}}, then
+##{
+\Adv_{0, m}(\mathcal{A})
+= m \cdot \bigl|\Pr[\mathcal{B}(C_0) = 1] - \Pr[\mathcal{B}(C_1) = 1]\bigr|
+}
+\citet{§3.1, §5.2}{boneh2023graduate}, \citet{§2.4, §6.2}{rosulek2021joy}.}
+
+\proof{
+\p{For each step #{j \in \{1, \dots, m\}}, write the signed difference
+##{
+\Delta_j := \Pr[\mathcal{A}(H_{j-1}) = 1] - \Pr[\mathcal{A}(H_j) = 1].
+}
+Summing across all #{m} steps telescopes the intermediate probabilities, and the triangle
+inequality yields
+##{
+\Adv_{0, m}(\mathcal{A})
+= \left|\sum_{j=1}^m \Delta_j\right|
+\le \sum_{j=1}^m |\Delta_j|
+= \sum_{j=1}^m \Adv_{j-1, j}(\mathcal{A}).
+}}
+
+\p{Now condition #{\mathcal{B}}'s output on the uniform index #{J \in \{1, \dots, m\}}.
+Under challenge #{C_0}, #{\mathcal{B}} presents #{H_{J-1}} to #{\mathcal{A}}, and under
+#{C_1} it presents #{H_J}. By the law of total probability,
+##{
+\begin{aligned}
+\Pr[\mathcal{B}(C_0) = 1] &= \frac{1}{m} \sum_{j=1}^m \Pr[\mathcal{A}(H_{j-1}) = 1], \\
+\Pr[\mathcal{B}(C_1) = 1] &= \frac{1}{m} \sum_{j=1}^m \Pr[\mathcal{A}(H_j) = 1].
+\end{aligned}
+}}
+
+\p{Subtracting the two expectations and telescoping gives
+##{
+\begin{aligned}
+\Pr[\mathcal{B}(C_0) = 1] - \Pr[\mathcal{B}(C_1) = 1]
+&= \frac{1}{m} \sum_{j=1}^m \Delta_j \\
+&= \frac{1}{m}\bigl(\Pr[\mathcal{A}(H_0) = 1] - \Pr[\mathcal{A}(H_m) = 1]\bigr).
+\end{aligned}
+}
+Taking absolute values and multiplying by #{m} gives the stated identity. When each hybrid
+step embeds a hard-problem challenge, the factor #{m} measures the reduction's concrete
+tightness loss: a larger #{m} requires correspondingly stronger parameters to keep
+#{\Adv_{0, m}(\mathcal{A})} small.}
+}

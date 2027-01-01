@@ -1,0 +1,31 @@
+\import{fask-macros}
+\meta{agent-authored}{true}
+\taxon{Definition}
+\title{Negligible functions and one-way primitives}
+\tag{fask}
+\tag{math}
+\date{2027-01-01}
+
+\p{Let #{\lambda \in \NN} denote a security parameter, and let probabilistic
+polynomial-time (PPT) algorithms run in time #{\poly(\lambda)}.}
+
+\ol{
+  \li{A function #{\varepsilon : \NN \to \RR_{\ge 0}} is a \newvocab{negligible function}
+  if for every positive integer #{c} there exists #{\lambda_0 \in \NN} such that
+  #{\varepsilon(\lambda) < \lambda^{-c}} for all #{\lambda \ge \lambda_0}.}
+  \li{A polynomial-time computable map #{f : \{0, 1\}^* \to \{0, 1\}^*} is a
+  \newvocab{one-way function} if for every PPT algorithm #{\mathcal{A}},
+  ##{
+  \Pr\bigl[f(x') = f(x) : x \leftarrow \{0, 1\}^\lambda,\; x' \leftarrow \mathcal{A}(1^\lambda, f(x))\bigr]
+  }
+  is a negligible function of #{\lambda}.}
+  \li{A \newvocab{trapdoor permutation} is a family of bijections #{f_k : D_k \to D_k}
+  with PPT key generation #{(k, t) \leftarrow \operatorname{Gen}(1^\lambda)}, efficient
+  evaluation #{f_k(x)}, efficient inversion #{f_k^{-1}(y) = x} given the trapdoor #{t},
+  and negligible inversion probability for any PPT #{\mathcal{A}(k, f_k(x))} without #{t}.}
+  \li{A \newvocab{one-way group action} is an efficiently computable action
+  #{\star : G \times X \to X} of a finite \vocabk{group}{ca-000Q} #{G} on a finite set
+  #{X} with base point #{x_0 \in X} such that recovering #{g \in G} from #{(x_0, g \star x_0)}
+  for uniform #{g \leftarrow G} succeeds with negligible probability for every PPT
+  #{\mathcal{A}} \citet{§2.3, §10.2}{boneh2023graduate}, \citet{§§4.1–4.2}{rosulek2021joy}.}
+}
