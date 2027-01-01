@@ -25,15 +25,19 @@ less than #{N} because its leading byte is zero), encrypted as #{c = E^e \bmod N
 the zero padding, and the \code{0x01} delimiter in constant time and reports a single
 indistinguishable error on any failure to avoid Manger's oracle.}
 
-\p{\strong{RSASSA-PSS signature encoding (\citet{§§8.1, 9.1.1}{rfc8017}, \citet{§5.5}{fips1865}).}
-Given message #{M}, hash length #{h}, and salt length #{s} bytes, the signer computes
-#{v = H(M)}, draws a uniform #{s}-byte salt #{w}, forms
-#{M' = \mathtt{0x00}^8 \mathbin{\Vert} v \mathbin{\Vert} w}, and hashes #{t = H(M')}.
-Packing the salt into the data block and applying one mask gives
+\p{\strong{RSASSA-PSS signature encoding (\citet{§§8.1, 9.1.1}{rfc8017}, \citet{§5.4}{fips1865}).}
+For a byte-aligned #{8k}-bit modulus (#{2^{8k - 1} < N < 2^{8k}}), given message #{M}, hash
+length #{h}, and salt length #{s \le k - h - 2} bytes (further restricted to #{0 \le s \le h}
+in \citet{§5.4}{fips1865}), the signer computes #{v = H(M)}, draws a uniform #{s}-byte salt
+#{w}, forms #{M' = \mathtt{0x00}^8 \mathbin{\Vert} v \mathbin{\Vert} w}, and hashes
+#{t = H(M')}. Packing the salt into the data block and applying one mask gives
 ##{D = \mathtt{0x00}^{\,k - s - h - 2} \mathbin{\Vert} \mathtt{0x01} \mathbin{\Vert} w, \qquad
-   X = D \oplus G(t)}
-(clearing the #{8k - \lfloor \log_2 N \rfloor} leftmost bits of #{X} so #{E < N}), yielding
-the encoded representative #{E = X \mathbin{\Vert} t \mathbin{\Vert} \mathtt{0xbc}} and
-signature #{\sigma = E^d \bmod N}. Verification evaluates #{\sigma^e \bmod N}, unmasks #{D} using the
-trailing digest #{t}, extracts #{w}, and checks
-#{H(\mathtt{0x00}^8 \mathbin{\Vert} H(M) \mathbin{\Vert} w) = t}.}
+   X = D \oplus G(t).}
+Clearing the leftmost bit of #{X} ensures #{E = X \mathbin{\Vert} t \mathbin{\Vert} \mathtt{0xbc} < N}
+(for general moduli, \citet{§9.1.1}{rfc8017} sets the encoded byte length to
+#{\lceil \lfloor \log_2 N \rfloor / 8 \rceil} and clears the
+#{8 \lceil \lfloor \log_2 N \rfloor / 8 \rceil - \lfloor \log_2 N \rfloor} leftmost bits),
+and the signature is #{\sigma = E^d \bmod N}. Verification (\citet{§9.1.2}{rfc8017})
+evaluates #{\sigma^e \bmod N}, checks the trailing \code{0xbc} byte and cleared leading
+bit(s), unmasks #{D} using #{t}, verifies the zero padding and \code{0x01} delimiter,
+extracts #{w}, and checks #{H(\mathtt{0x00}^8 \mathbin{\Vert} H(M) \mathbin{\Vert} w) = t}.}

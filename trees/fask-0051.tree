@@ -5,10 +5,10 @@
 \tag{math}
 \date{2027-01-01}
 
-\p{Even when factoring #{N = pq} remains beyond the barriers of [[fask-0045]], raw modular
-exponentiation #{m \mapsto m^e \bmod N} fails the active security games of [[fask-0024]].
-Determinism and multiplicative homomorphism enable small-exponent broadcast recovery,
-chosen-ciphertext conformance-oracle attacks, and single-fault CRT key extraction.}
+\p{Even when factoring #{N = pq} remains beyond [[fask-0045]], raw modular exponentiation
+#{m \mapsto m^e \bmod N} fails the active security models of [[fask-0024]]. Determinism and
+multiplicative homomorphism enable small-exponent broadcast recovery, chosen-ciphertext
+conformance-oracle attacks, and single-fault CRT key extraction.}
 
 \p{How do algebraic attacks and partial-decryption oracles collapse naive RSA encryption and
 signatures without factoring #{N}, why does a single CRT computation fault recover #{p} and
@@ -39,7 +39,7 @@ definitions?}
 \node[side=10.40cm] (F) at (5.72,-4.20) {\textbf{Orthogonal implementation channel: CRT fault (Bellcore)}\\
   Corrupting $s_p$ while $s_q$ stays exact yields $\gcd(\tilde{s}^e - m, N) = q$ in one query;\\
   PSS salt hides $m$, and verifying $\tilde{s}^e \equiv m \pmod N$ before release detects faults};
-\draw[darr] (F.north) -- node[lab,midway,right=2mm] {breaks any deterministic $m$ regardless of padding} (5.72,-2.52);
+\draw[darr] (F.north) -- node[lab,midway,right=2mm] {breaks deterministic signatures (e.g., v1.5) when $m$ is known} (5.72,-2.52);
 \end{tikzpicture}}
 
 \transclude{fask-0052}

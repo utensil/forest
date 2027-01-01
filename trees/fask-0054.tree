@@ -7,7 +7,8 @@
 \date{2027-01-01}
 
 \p{Let #{N} be a #{k}-byte squarefree RSA modulus (#{2^{8(k-1)} \le N < 2^{8k}}, #{k \ge 3})
-with public exponent #{e \ge 2} and decryption exponent #{d}, and set #{B := 2^{8(k-2)}}.
+with public exponent #{e \ge 2} and decryption exponent #{d \ge 1} satisfying
+#{ed \equiv 1 \pmod{\lambda(N)}}, and set #{B := 2^{8(k-2)}}.
 Define the PKCS 1 v1.5 conformance oracle #{\mathcal{O}} to output #{1} on a ciphertext
 #{c'} if its canonical decryption #{m' = (c')^d \bmod N \in \{0, \dots, N - 1\}} satisfies
 ##{2B \le m' \le 3B - 1}
@@ -19,8 +20,8 @@ finite range
 such that #{m} belongs to the narrowed interval
 ##{\left[\max\Bigl(a,\, \left\lceil \frac{2B + rN}{s} \right\rceil\Bigr),\;
          \min\Bigl(b,\, \left\lfloor \frac{3B - 1 + rN}{s} \right\rfloor\Bigr)\right],}
-whose width is at most #{(B - 1) / s} \citet{§12.8.3}{boneh2023graduate},
-\citet{§5.3}{boneh1999twenty}.}
+whose width is at most #{(B - 1) / s} \citek{bleichenbacher1998chosen},
+\citet{§12.8.3}{boneh2023graduate}, \citet{§5.3}{boneh1999twenty}.}
 
 \proof{
   \p{By multiplicativity modulo #{N} and universal RSA correctness (\ref{fask-0041}),
@@ -44,14 +45,17 @@ whose width is at most #{(B - 1) / s} \citet{§12.8.3}{boneh2023graduate},
 
 \p{\strong{Adaptive convergence and contrast with CBC padding oracles.} Bleichenbacher's
 adaptive chosen-ciphertext attack maintains a union of candidate intervals for #{m} and
-iteratively searches for conforming multipliers. Once the union collapses to a single
-interval #{[a, b]}, choosing an integer
-##{r_i \ge \left\lceil \frac{2(b s_{i-1} - 2B)}{N} \right\rceil}
-and testing multipliers #{s_i} in the search range
+iteratively searches for conforming multipliers \citek{bleichenbacher1998chosen}. Once the
+union collapses to a single interval #{[a, b]} after a previous conforming multiplier
+#{s_{i-1}}, Step 2c starts at the integer
+##{r_i = \left\lceil \frac{2(b s_{i-1} - 2B)}{N} \right\rceil}
+and increments #{r_i} by #{1} sequentially, testing multipliers #{s_i} in
 ##{\left\lceil \frac{2B + r_i N}{b} \right\rceil \le s_i \le \left\lfloor \frac{3B - 1 + r_i N}{a} \right\rfloor}
-forces a unique integer #{r_i} and roughly halves the interval width per conforming hit,
-recovering #{m} in heuristic #{O(k)} hits (roughly #{10^6} oracle queries for #{1024}-bit
-RSA) \citet{§12.8.3}{boneh2023graduate}. Unlike symmetric CBC padding-oracle attacks—which
+until a conforming hit occurs. This roughly doubles #{s_i} while keeping
+#{(b - a) s_i + B - 1 < N} for small search increments so #{r = r_i} stays unique, halving
+the interval width per hit and recovering #{m} in roughly #{10^6} oracle queries for
+#{1024}-bit RSA \citek{bleichenbacher1998chosen} (several million queries at #{2048} bits,
+\citet{§12.8.3}{boneh2023graduate}). Unlike symmetric CBC padding-oracle attacks—which
 flip bytes of the preceding ciphertext block to read XOR masks byte by byte—this attack
 exploits the global multiplicative homomorphism #{c \mapsto c \cdot s^e \bmod N} across the
 full modulus and requires only a single-bit conformance signal, including timing differences.}
