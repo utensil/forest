@@ -1,0 +1,95 @@
+\import{fdip-macros}
+\meta{agent-authored}{true}
+\tag{fdip}
+\taxon{Theorem}
+\title{Bilayer link-action suppression, sparse persistence, and positive-action height-three explosion}
+\date{2027-01-01}
+
+\p{Under \ref{fdip-01WX}, consider the dimension-free link weight
+#{\exp\bigl(\beta(n - \kappa N_1(P))\bigr)} (#{\beta, \kappa > 0}) on
+labeled posets #{P \in \Omega_n}, and the rational Benincasa–Dowker
+action #{\widetilde{S}^{(d)}(P)} (#{d \ge 2}) of \ref{fdip-01WL}. Then:}
+
+\ol{
+\li{\strong{Exact bilayer link-action sum, dense suppression, and sparse
+persistence.} For any sub-ensemble #{\mathcal S \subseteq \Omega_n},
+define the link-action partition sum
+##{Z_{\mathcal S}(\beta, \kappa)
+:= \sum_{P \in \mathcal S} \exp\bigl(\beta(n - \kappa N_1(P))\bigr).}
+On any fixed ordered bipartition #{(A, B)} of #{\{1, \dots, n\}} with
+sizes #{(k, n - k)} and #{M := k(n - k) \le n^2 / 4}, write
+#{\mathcal B_{A, B} \subseteq \mathcal B_n} for the labeled bilayers
+with all links directed from #{A} to #{B}; then
+##{Z_{\mathcal B_{A, B}}(\beta, \kappa)
+= \ue^{\beta n}\bigl(1 + \ue^{-\beta\kappa}\bigr)^M
+\le \ue^{\beta n}\bigl(1 + \ue^{-\beta\kappa}\bigr)^{n^2 / 4}.}
+Summing over all #{2^n} bipartitions yields
+##{Z_{\mathcal B_n}(\beta, \kappa)
+\le (2\ue^\beta)^n\bigl(1 + \ue^{-\beta\kappa}\bigr)^{n^2 / 4}}
+(with isolated vertices overcounted). On the dense sub-ensemble
+##{\mathcal B_n(\delta) := \{P \in \mathcal B_n : N_1(P) \ge \delta n^2\}
+\qquad (0 < \delta \le 1 / 4),}
+whenever #{\beta > (\ln 2) / (4\kappa\delta)},
+##{Z_{\mathcal B_n(\delta)}(\beta, \kappa)
+\le \exp\Bigl(-n^2\Bigl(\beta\kappa\delta - \frac{\ln 2}{4}\Bigr)
++ n(\beta + \ln 2)\Bigr) \longrightarrow 0}
+super-exponentially (falling below #{1} and below the antichain weight
+#{\ue^{\beta n}} for #{n > (\beta + \ln 2) / (\beta\kappa\delta - (\ln 2) / 4)}).
+Conversely, for every fixed #{\beta > 0}, unrestricted sparse bilayers
+diverge super-exponentially:
+##{Z_{\mathcal B_n}(\beta, \kappa)
+\ge \ue^{\beta n}\bigl(1 + \ue^{-\beta\kappa}\bigr)^{\lfloor n^2 / 4 \rfloor}.}}
+\li{\strong{General-#{d} Benincasa–Dowker bilayer specialization.} On
+every bilayer poset #{P \in \mathcal B_n} and every integer #{d \ge 2},
+#{N_i(P) = 0} for all #{i \ge 2}, so
+#{\widetilde{S}^{(d)}(P) = n - \gamma_d N_1(P)} identically over #{\QQ}
+(specializing Item 1 to #{\kappa = \gamma_d}).}
+\li{\strong{Height-three positive-action counterexample (all #{d \ge 2}).}
+On the one-bottleneck three-layer poset #{K_{k, 1, k}} (#{n = 2 k + 1},
+#{N_1 = 2 k}, #{N_2 = k^2}, #{N_i = 0} for #{i \ge 3}), the coefficient
+#{\eta_d := (\beta_d / \alpha_d) C_2^{(d)}} is strictly positive for
+every integer #{d \ge 2}, giving
+##{\widetilde{S}^{(d)}(K_{k, 1, k})
+= \eta_d k^2 + (2 - 2\gamma_d) k + 1 = +\Theta(k^2) > 0}
+(explicitly #{4 k^2 - 2 k + 1} at #{d = 2}, #{\tfrac{27}{8} k^2 + 1} at
+#{d = 3}, and #{9 k^2 + 1} at #{d = 4}). Thus naive un-smeared damping
+#{\exp(+\beta\widetilde{S}^{(d)})} explodes super-exponentially on
+unconstrained height-three posets, explaining why suppression of
+bilayer (\citek{loomiscarlip2018suppression}) and three-layer orders
+(\citek{mathursinghsurya2021entropy},
+\citek{carlipcarlipsurya2023suppression}) requires the link action or
+mesoscale-smeared actions, while full oscillatory Lorentzian suppression
+and #{d = 4} selection remain open.}
+}
+
+\proof{
+\p{For Item 1, each subset of #{A \times B} of size #{E} contributes
+#{\exp(\beta(n - \kappa E))}, so the binomial theorem gives
+#{\ue^{\beta n}(1 + \ue^{-\beta\kappa})^M}, maximized at
+#{M \le n^2 / 4}. Since #{\mathcal B_n = \bigcup_{A \sqcup B} \mathcal B_{A, B}},
+the union bound over #{2^n} bipartitions gives the upper bound for
+#{Z_{\mathcal B_n}} (and taking a single balanced bipartition
+#{(k = \lfloor n / 2 \rfloor)} gives the sparse-bilayer lower bound).
+Restricting to #{E \ge \delta n^2} bounds each bipartition sum by
+##{2^M \exp(\beta n - \beta\kappa\delta n^2)
+\le \exp\Bigl(n^2\Bigl(\frac{\ln 2}{4} - \beta\kappa\delta\Bigr) + \beta n\Bigr),}
+and multiplying by #{2^n} yields the stated threshold.}
+
+\p{For Item 2, a height-at-most-two poset has no three-element chains,
+so every comparable pair is a link (#{N_i = 0} for #{i \ge 2}), leaving
+##{\widetilde{S}^{(d)}(P)
+= n + \frac{\beta_d}{\alpha_d} C_1^{(d)} N_1(P)
+= n - \gamma_d N_1(P)}
+since #{C_1^{(d)} = 1} (\ref{fdip-01WL}).}
+
+\p{For Item 3, in #{K_{k, 1, k}} every bottom-to-top pair has the unique
+middle bottleneck as its sole interior element, so #{N_1 = 2 k},
+#{N_2 = k^2}, and #{N_i = 0} (#{i \ge 3}). By \ref{fdip-01WL},
+#{\beta_d / \alpha_d < 0} for every #{d \ge 2}, while
+##{C_2^{(2 m)} = 1 - \binom{2 m + 1}{m + 1} < 0,
+\qquad
+C_2^{(2 m + 1)} = 1 - \prod_{j = 1}^{m + 1} \frac{j + d / 2}{j} < 0.}
+Hence #{\eta_d = (\beta_d / \alpha_d) C_2^{(d)} > 0} for every
+#{d \ge 2}; direct substitution at #{d = 2, 3, 4} gives the three
+formulas.}
+}
