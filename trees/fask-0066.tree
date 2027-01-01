@@ -1,0 +1,42 @@
+\import{fask-macros}
+\meta{agent-authored}{true}
+\taxon{Proposition}
+\title{Quadratic twists share the #{j}-invariant and sum to #{2p + 2} points}
+\tag{fask}
+\tag{math}
+\date{2027-01-01}
+
+\p{Let #{E : y^2 = x^3 + ax + b} be a smooth short Weierstrass curve over #{\FF_p}
+(#{p > 3}), and let #{d \in \FF_p^\times \setminus (\FF_p^\times)^2} be a quadratic
+non-residue. Define the \em{quadratic twist} of #{E} by #{d} as the smooth curve
+##{E^{(d)} : y^2 = x^3 + a d^2 x + b d^3}
+over #{\FF_p}. Then #{E^{(d)}} is isomorphic to #{E} over #{\FF_{p^2}} (so #{E} and
+#{E^{(d)}} have the same \vocabk{j-invariant}{ag-0090} over #{\overline{\FF}_p}, matching
+\ref{ag-0054}), while their #{\FF_p}-rational point counts satisfy
+##{|E(\FF_p)| + |E^{(d)}(\FF_p)| = 2p + 2}
+\citet{§9.5}{galbraith2018mathematics}, \citet{lecture 7}{sutherland2021elliptic}.}
+
+\proof{
+  \p{The discriminant of #{E^{(d)}} is
+  ##{\Delta_{E^{(d)}} = -16\bigl(4 (a d^2)^3 + 27 (b d^3)^2\bigr) = d^6 \Delta_E \neq 0,}
+  so #{E^{(d)}} is smooth over #{\FF_p}. Choose #{\delta \in \FF_{p^2}^\times} with
+  #{\delta^2 = d}. The map #{(x, y) \mapsto (d x, \delta^3 y)} (fixing #{\mathcal{O}}) sends
+  #{E} onto #{E^{(d)}}, because
+  ##{(\delta^3 y)^2 = d^3 y^2 = (d x)^3 + a d^2 (d x) + b d^3,}
+  with inverse #{(x', y') \mapsto (d^{-1} x', \delta^{-3} y')}. Hence #{E \cong E^{(d)}} over
+  #{\FF_{p^2}} and over #{\overline{\FF}_p}, giving #{j(E^{(d)}) = j(E)} (\ref{ag-0054}).}
+
+  \p{To count #{\FF_p}-rational points, write #{f(x) = x^3 + ax + b} and let
+  #{\chi : \FF_p \to \{-1, 0, 1\}} be the quadratic character (taking #{0} at #{0}, #{+1} on
+  nonzero squares, and #{-1} on non-squares). For every residue #{c}, the equation
+  #{y^2 = c} has #{1 + \chi(c)} solutions in #{\FF_p}. Summing over #{\FF_p} and including
+  #{\mathcal{O}} yields
+  ##{|E(\FF_p)| = 1 + \sum_{x \in \FF_p} \bigl(1 + \chi(f(x))\bigr) = p + 1 + \sum_{x \in \FF_p} \chi(f(x)).}
+  On #{E^{(d)}}, substituting #{x' = d x} (a bijection on #{\FF_p} since #{d \neq 0}) turns
+  the cubic into #{d^3 f(x)}. Multiplicativity of #{\chi} and #{\chi(d) = -1} give
+  ##{\chi\bigl(d^3 f(x)\bigr) = \chi(d)^3 \chi(f(x)) = -\chi(f(x)),}
+  and therefore
+  ##{|E^{(d)}(\FF_p)| = p + 1 - \sum_{x \in \FF_p} \chi(f(x)).}
+  Adding the two expressions cancels the character sum identically, proving
+  #{|E(\FF_p)| + |E^{(d)}(\FF_p)| = 2p + 2}.}
+}

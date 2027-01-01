@@ -1,0 +1,23 @@
+\import{fask-macros}
+\meta{agent-authored}{true}
+\taxon{Discussion}
+\title{Turning prime-order curve groups into key exchange and signatures}
+\tag{fask}
+\tag{math}
+\date{2027-01-01}
+
+\p{Once a curve #{E(\FF_p)} avoids smooth orders, low embedding degrees, and trace-one
+anomalies, a standard publishes domain parameters #{(p, E, G, n, h)}, where #{G \in E(\FF_p)}
+generates a prime-order subgroup #{\langle G \rangle} of large prime order #{n} and
+#{h = |E(\FF_p)| / n} is the small cofactor (\citet{§3.2}{sp800186}). Scalar multiplication
+#{x \mapsto x G} realizes the [one-way group action](fask-0026) of Part I.}
+
+\p{Moving from group-action hardness to active protocols introduces two interface hazards
+analogous to the active-query hazards of [[fask-0051]]. First, in key exchange, accepting an
+unvalidated point #{B} that lies outside #{\langle G \rangle}—either in a small-order
+cofactor subgroup of #{E(\FF_p)} or on the quadratic twist #{E^{(d)}(\FF_p)} (\ref{fask-0066})—can
+leak #{a \bmod \ell} for small divisors #{\ell}; implementations therefore validate
+#{B \in E(\FF_p)} (and clear or check cofactor #{h}) or use twist-secure Montgomery ladders.
+Second, in signature schemes built from an ephemeral point #{R = k G}, the scalar equation
+binds the signing key #{x} linearly to the ephemeral nonce #{k}, making nonce secrecy,
+uniqueness, and unbiased generation as critical as the discrete-log barrier itself.}

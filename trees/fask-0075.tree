@@ -1,0 +1,39 @@
+\import{fask-macros}
+\meta{agent-authored}{true}
+\taxon{Example}
+\title{Toy ECDSA on #{E(\FF_{17})}: malleability and nonce-reuse key recovery}
+\tag{fask}
+\tag{math}
+\date{2027-01-01}
+
+\p{Instantiate [ECDSA](fask-0074) on the prime-order curve #{E : y^2 = x^3 + 2x + 2} over
+#{\FF_{17}} from \ref{fask-0064} (#{n = 19}, #{G = (5, 1)}) with secret key #{x = 7} and
+public key #{Q = 7G = (0, 6)} \citet{§19.3}{boneh2023graduate},
+\citet{§22.2.2}{galbraith2018mathematics}.}
+
+\ul{
+  \li{\strong{Signing and verification.} On digest #{e_1 = 10}, choose nonce #{k = 5}. Then
+  #{R = 5G = (9, 16)}, so #{r = 9 \bmod 19 = 9}. Since #{5^{-1} \equiv 4 \pmod{19}},
+  ##{s_1 = 4(10 + 9 \cdot 7) = 4 \cdot 73 \equiv 4 \cdot 16 = 64 \equiv 7 \pmod{19},}
+  producing signature #{(9, 7)}. Verification sets #{w = 7^{-1} \equiv 11 \pmod{19}},
+  so #{e_1 w \equiv 15} and #{r w \equiv 4 \pmod{19}}, and evaluates
+  ##{15 G + 4 Q = (15 + 28) G = 43 G = 5 G = (9, 16),}
+  matching #{x_V = 9 = r}.}
+  \li{\strong{Signature malleability (EUF-CMA versus SUF-CMA).} Negating #{s_1} modulo #{19}
+  gives #{(9, -7 \bmod 19) = (9, 12)}, which verifies on the same message with
+  #{V' = -R = (9, 1)} having the identical #{x}-coordinate #{9}. As noted in \ref{fask-0031},
+  plain ECDSA therefore fails strong unforgeability unless protocols enforce a canonical
+  half-range (#{s \le (n - 1)/2}).}
+  \li{\strong{Catastrophic nonce reuse.} If the signer reuses #{k = 5} on a second digest
+  #{e_2 = 14}, the second signature shares #{r = 9} with
+  ##{s_2 = 4(14 + 63) = 4 \cdot 77 \equiv 4 \cdot 1 = 4 \pmod{19}.}
+  Subtracting #{k s_1 \equiv e_1 + r x} and #{k s_2 \equiv e_2 + r x} modulo #{19} eliminates
+  #{x} immediately:
+  ##{k = (e_1 - e_2)(s_1 - s_2)^{-1} \equiv (-4) \cdot 3^{-1} \equiv 15 \cdot 13 \equiv 5 \pmod{19},}
+  and substituting back recovers the private key:
+  ##{x = (s_1 k - e_1) r^{-1} \equiv (35 - 10) \cdot 9^{-1} \equiv 6 \cdot 17 = 102 \equiv 7 \pmod{19}.}}
+}
+
+\p{Even without full nonce reuse, leaking only a few bits of #{k} across multiple ECDSA (or
+SM2) signatures creates a hidden-number-problem instance solved by lattice basis reduction in
+Part V \citet{§22.3}{galbraith2018mathematics}.}

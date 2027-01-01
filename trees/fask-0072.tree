@@ -1,0 +1,42 @@
+\import{fask-macros}
+\meta{agent-authored}{true}
+\taxon{Remark}
+\title{Special-curve traps: low embedding degree and trace-one anomalous curves}
+\tag{fask}
+\tag{math}
+\date{2027-01-01}
+
+\p{A prime subgroup order #{n} defeats Pohlig–Hellman, yet two algebraic special cases still
+collapse the elliptic-curve discrete logarithm far below #{\Theta(\sqrt{n})}:}
+
+\ul{
+  \li{\strong{Low embedding degree (MOV and Frey–Rück).} When #{\gcd(n, p) = 1}, the
+  \em{embedding degree} of #{E(\FF_p)} with respect to #{n} is the smallest integer
+  #{k \ge 1} such that #{n \mid (p^k - 1)}. The Weil and Tate pairings construct an
+  efficiently computable, non-degenerate bilinear transfer from the #{n}-torsion subgroup
+  #{E(\FF_p)[n]} into the #{n}-th roots of unity #{\mu_n \le \FF_{p^k}^\times} (fixing an
+  auxiliary linearly independent #{n}-torsion point over #{\FF_{p^k}} to ensure
+  non-degeneracy on #{\langle P \rangle}) \citek{menezes1993reducing},
+  \citet{§§26.2–26.4, thm. 26.4.1}{galbraith2018mathematics}. Whenever #{k} is small, index
+  calculus in #{\FF_{p^k}^\times} solves ECDLP in subexponential time #{L_{p^k}[1/3, c]}. In
+  particular, supersingular curves over #{\FF_p} (#{p > 3}) have Frobenius trace #{t = 0}, so
+  #{|E(\FF_p)| = p + 1} forces #{n \mid (p + 1) \mid (p^2 - 1)} and #{k \le 2} (and in
+  general supersingular curves over any finite field satisfy #{k \le 6})
+  \citet{§9.11; §26.4, thm. 26.4.2}{galbraith2018mathematics}.}
+  \li{\strong{Trace-one anomalous curves (#{|E(\FF_p)| = p}).} When the Frobenius trace is
+  #{t = 1}, the curve has prime order #{n = p}, so #{\gcd(n, p) \neq 1} and pairing
+  transfers do not apply. Nevertheless, Smart and Satoh–Araki showed that lifting #{E} to a
+  curve #{\tilde{E}} over the #{p}-adic field #{\QQ_p} and composing with the formal-group
+  logarithm—while Semaev independently obtained an equivalent reduction directly in
+  characteristic #{p} via logarithmic differentials—produces an efficiently computable
+  isomorphism #{E(\FF_p) \xrightarrow{\sim} (\ZZ / p\ZZ, +)}, solving ECDLP in #{O(\log p)}
+  arithmetic operations modulo #{p^2} (or in #{\FF_p} for Semaev's method)
+  \citek{smart1999discrete}, \citet{§26.4.1}{galbraith2018mathematics}. Even the quadratic
+  twist #{E^{(3)}(\FF_{17})} of \ref{fask-0067} (#{|E^{(3)}(\FF_{17})| = 17 = p})
+  illustrates this trace-one trap.}
+}
+
+\p{Standardized non-pairing curves—such as NIST P-256, P-384, P-521, Curve25519
+(\citet{§3.2, app. C.1}{sp800186}) and SM2 (\citek{gbt32918})—explicitly require #{n \neq p}
+and a large embedding degree #{k} (on the order of #{n}), keeping both transfers out of
+reach.}

@@ -1,0 +1,33 @@
+\import{fask-macros}
+\meta{agent-authored}{true}
+\taxon{Example}
+\title{Smooth-order discrete-log collapse over #{\FF_{17}}}
+\tag{fask}
+\tag{math}
+\date{2027-01-01}
+
+\p{Changing only the constant term of the curve in \ref{fask-0064} from #{b = 2} to #{b = 7}
+produces #{E' : y^2 = x^3 + 2x + 7} over #{\FF_{17}}, whose group order is the smooth
+composite #{|E'(\FF_{17})| = 12 = 2^2 \cdot 3} \citet{§13.2}{galbraith2018mathematics}.
+The point #{P = (8, 5)} generates #{E'(\FF_{17})}. Given the target #{Q = (14, 5) = x P},
+\ref{fask-0070} recovers #{x} without searching modulo #{12}:}
+
+\ul{
+  \li{\strong{Modulo #{3}.} Projecting to the order-#{3} subgroup via multiplication by
+  #{12 / 3 = 4} gives #{4P = (12, 5)} and #{4Q = (12, 5) = 1 \cdot (4P)}, so
+  #{x \equiv 1 \pmod 3}.}
+  \li{\strong{Modulo #{4}.} Projecting to the order-#{4} subgroup gives #{3P = (16, 2)} and
+  #{3Q = (16, 15)}, with order-#{2} base #{P_0 = 6P = (11, 0)}. For the low bit #{b_0},
+  ##{6Q = (11, 0) = 1 \cdot P_0 \implies b_0 = 1.}
+  Subtracting #{b_0 P} and multiplying by #{12 / 4 = 3} yields
+  ##{3(Q - P) = 3Q - 3P = (16, 15) + (16, 15) = (11, 0) = 1 \cdot P_0 \implies b_1 = 1,}
+  so #{x \equiv b_0 + 2 b_1 = 3 \pmod 4}.}
+  \li{\strong{CRT recombination.} Combining #{x \equiv 1 \pmod 3} and #{x \equiv 3 \pmod 4}
+  via \ref{fask-0017} recovers #{x = 7 \pmod{12}} (confirming #{7P = (14, 5) = Q}).}
+}
+
+\p{By contrast, on the prime-order curve #{E(\FF_{17})} of \ref{fask-0064} (#{n = 19}),
+Pohlig–Hellman yields no factorization at all, forcing generic search such as BSGS with
+#{m = \lceil \sqrt{19} \rceil = 5} steps. Standardized curves therefore fix a large prime
+subgroup order #{n} (with tiny cofactor #{h = |E(\FF_p)| / n \in \{1, 4, 8\}})
+\citet{§3.2}{sp800186}.}

@@ -1,0 +1,27 @@
+\import{fask-macros}
+\meta{agent-authored}{true}
+\taxon{Discussion}
+\title{Plane cubics from real chords to discrete points over #{\FF_p}}
+\tag{fask}
+\tag{math}
+\date{2027-01-01}
+
+\p{Over the real numbers #{\RR}, the chord–tangent law on #{y^2 = x^3 + ax + b} has an
+immediate visual meaning: a line through two affine points #{P = (x_1, y_1)} and
+#{Q = (x_2, y_2)} meets the cubic in a third point #{R = (x_3, -y_3)}, and reflecting #{R}
+across the #{x}-axis produces #{P + Q = (x_3, y_3)} (with vertical lines meeting
+#{\mathcal{O}}, so #{-(x, y) = (x, -y)}) \citet{§15.1}{boneh2023graduate}.}
+
+\p{What makes this construction usable in cryptography is that the intersection calculation
+is purely rational algebra. Substituting #{y = \lambda(x - x_1) + y_1} into
+#{y^2 = x^3 + ax + b} produces a monic cubic in #{x} whose roots sum to #{\lambda^2}, giving
+##{x_3 = \lambda^2 - x_1 - x_2, \qquad y_3 = \lambda(x_1 - x_3) - y_1,}
+where the slope is #{\lambda = (y_2 - y_1)/(x_2 - x_1)} when #{x_1 \neq x_2} and the
+implicit-derivative tangent slope #{\lambda = (3 x_1^2 + a)/(2 y_1)} when #{P = Q} with
+#{y_1 \neq 0} (while #{P + (-P) = \mathcal{O}}) \citet{§9.1}{galbraith2018mathematics}.}
+
+\p{Evaluating these same rational formulas modulo a prime #{p > 3} replaces the continuous
+curve with a finite cloud of discrete points #{E(\FF_p)}—still a finite abelian group, yet
+one whose integer coordinates no longer reflect the additive ordering of multiples
+#{k G}. That decoupling between point representation and scalar index is what powers
+elliptic-curve cryptography.}

@@ -1,0 +1,51 @@
+\import{fask-macros}
+\meta{agent-authored}{true}
+\taxon{Definition}
+\title{ECDH, ECDSA, and EdDSA protocol equations}
+\tag{fask}
+\tag{math}
+\date{2027-01-01}
+
+\p{Fix elliptic-curve domain parameters #{(p, E, G, n, h)} with prime subgroup order
+#{n > 2}, base point #{G \in E(\FF_p)} of order #{n}, and cryptographic hash #{H}:}
+
+\ol{
+  \li{\strong{\newvocab{ECDH} (elliptic-curve Diffie–Hellman).} Two parties draw private
+  scalars #{a, b \leftarrow \{1, \dots, n - 1\}}, exchange public points #{A = a G} and
+  #{B = b G} (validating membership in #{\langle G \rangle} on short Weierstrass curves, or
+  relying on scalar clamping by #{h} and an all-zero output check on twist-secure
+  Montgomery curves such as X25519 and X448 \citek{rfc7748}), and derive the shared curve
+  point
+  ##{S = a B = b A = (a b \bmod n)\, G,}
+  hashing an encoding of #{S} (typically its #{x}-coordinate) into symmetric session keys
+  \citet{§10.4}{boneh2023graduate}.}
+  \li{\strong{\newvocab{ECDSA} (Elliptic Curve Digital Signature Algorithm).} A signer holds
+  secret key #{x \in \{1, \dots, n - 1\}} and public key #{Q = x G}. To sign a message #{M},
+  the signer converts the leftmost #{\lceil \log_2 n \rceil} bits of #{H(M)} (or all bits
+  when #{H(M)} is shorter) to an integer digest #{e}, draws a fresh ephemeral nonce
+  #{k \leftarrow \{1, \dots, n - 1\}}, computes #{R = k G = (x_R, y_R)} and
+  #{r = x_R \bmod n} (retrying if #{r = 0}), and outputs #{(r, s)} with
+  ##{s = k^{-1}(e + r x) \bmod n}
+  (retrying if #{s = 0}). Given #{(M, r, s)}, the verifier checks
+  #{r, s \in \{1, \dots, n - 1\}}, sets #{w = s^{-1} \bmod n}, computes
+  ##{V = (e w \bmod n)\, G + (r w \bmod n)\, Q,}
+  and accepts if and only if #{V \neq \mathcal{O}} and #{x_V \bmod n = r}
+  \citet{§§6.4.1–6.4.2}{fips1865}, \citet{§19.3}{boneh2023graduate},
+  \citet{§22.2.2}{galbraith2018mathematics}.}
+  \li{\strong{\newvocab{EdDSA} (Edwards-Curve Digital Signature Algorithm).} Over a twisted
+  Edwards curve with cofactor #{h} (such as Ed25519 with #{h = 8} or Ed448 with #{h = 4}),
+  the signer hashes a secret seed into a clamped secret scalar #{a} (satisfying #{h \mid a})
+  and a nonce prefix #{b}, publishes the byte-encoded point #{A = a G}, and signs #{M}
+  deterministically via
+  ##{\begin{aligned}
+    r &= H(b \mathbin{\Vert} M) \bmod n, & R &= r G, \\
+    c &= H(R \mathbin{\Vert} A \mathbin{\Vert} M) \bmod n, & s &= (r + c a) \bmod n,
+  \end{aligned}}
+  using byte encodings of #{R} and #{A} (and explicit domain separation for Ed448),
+  outputting #{(R, s)}. Verification decodes #{R} and #{A}, enforces #{0 \le s < n}
+  (preventing #{s \mapsto s + n} malleability), and checks the cofactored Schnorr-style
+  equation #{h s G = h R + h c A} (or the unfactored check #{s G = R + c A}, which implies
+  it; the two agree whenever #{R, A \in \langle G \rangle} but can diverge if either point
+  carries a small-order #{h}-torsion component) \citek{rfc8032}, \citet{§7}{fips1865}
+  (underlying Schnorr structure in \citet{§19.2}{boneh2023graduate}).}
+}
