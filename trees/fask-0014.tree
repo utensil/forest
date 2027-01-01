@@ -5,14 +5,44 @@
 \tag{math}
 \date{2027-01-01}
 
-\p{Composite moduli and prime-power byte fields behave in sharply different ways. This
-section establishes the exponent laws of #{\ZZ_N^\times}, proves the Chinese remainder
-ring isomorphism splitting coprime moduli into independent coordinates, and constructs
-finite extension fields #{\FF_p[x]/(f)} whose nonzero elements form a single cyclic
-group.}
+\p{Composite residue rings and prime-power fields behave in sharply different ways.
+Factoring a composite modulus into pairwise coprime factors splits #{\ZZ_M} into
+independent coordinates while keeping zero divisors intact, whereas dividing #{\FF_p[x]}
+by an irreducible polynomial eliminates zero divisors and produces a finite field whose
+nonzero elements form a single cyclic group.}
+
+\p{How do Euler's totient and the Carmichael exponent govern powers in #{\ZZ_N^\times},
+how does Chinese remaindering split coprime moduli into product rings, and why does every
+prime-power quotient field #{\FF_p[x]/(f)} have a cyclic multiplicative group?}
+
+\texfig{\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily,
+  box/.style={draw=black,line width=0.5pt,rounded corners=2pt,
+    execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000},
+    font=\sffamily\footnotesize,minimum height=1.25cm,inner sep=3pt,text width=#1,align=center},
+  arr/.style={-{Stealth[length=2.1mm]},line width=0.6pt},
+  lab/.style={font=\sffamily\scriptsize\itshape,inner sep=1.5pt,align=center,
+    execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}}]
+\path (0,0.20) (11.50,-5.05);
+\node[font=\sffamily\footnotesize\bfseries] at (2.85,-0.10) {Composite modulus $\mathbb{Z}_{55} \cong \mathbb{Z}_5 \times \mathbb{Z}_{11}$};
+\node[box=4.90cm,minimum height=1.30cm] (Z55) at (2.85,-1.20) {\textbf{Residue ring $\mathbb{Z}_{55}$ ($55 = 5 \cdot 11$)}\\ $18 \in \mathbb{Z}_{55}$;\enspace zero divisor $5 \cdot 11 = 0$};
+\node[box=2.20cm,minimum height=1.35cm] (Z5) at (1.50,-3.45) {\textbf{Factor $\mathbb{Z}_5$}\\ $18 \equiv 3 \pmod 5$\\ $|\mathbb{Z}_5^\times| = 4$};
+\node[box=2.20cm,minimum height=1.35cm] (Z11) at (4.20,-3.45) {\textbf{Factor $\mathbb{Z}_{11}$}\\ $18 \equiv 7 \pmod{11}$\\ $|\mathbb{Z}_{11}^\times| = 10$};
+\draw[arr] (1.50,0 |- Z55.south) -- node[lab,midway,left=1.5mm] {$\bmod\, 5$} (1.50,0 |- Z5.north);
+\draw[arr] (4.20,0 |- Z55.south) -- node[lab,midway,right=1.5mm] {$\bmod\, 11$} (4.20,0 |- Z11.north);
+\node[lab] at (2.85,-4.62) {Units split into independent cycles:\\ $\lambda(55) = \operatorname{lcm}(4, 10) = 20 < 40 = \varphi(55)$};
+\draw[black!35,line width=0.45pt] (5.88,-0.25) -- (5.88,-4.95);
+\node[font=\sffamily\footnotesize\bfseries] at (8.75,-0.10) {Quotient field $\mathbb{F}_8 = \mathbb{F}_2[x]/(x^3 + x + 1)$};
+\node[box=4.90cm,minimum height=1.30cm] (F8) at (8.75,-1.20) {\textbf{Irreducible modulus $f(x) = x^3 + x + 1$}\\ polynomial Bézout inverts\\ every nonzero class};
+\node[box=4.90cm,minimum height=1.35cm] (F8U) at (8.75,-3.45) {\textbf{Cyclic multiplicative group $\mathbb{F}_8^\times$}\\ $1 \to \beta \to \beta^2 \to \beta+1 \to \dots \to \beta^6 \to 1$};
+\draw[arr] (8.75,0 |- F8.south) -- node[lab,midway,right=2mm] {zero divisors absent} (8.75,0 |- F8U.north);
+\node[lab] at (8.75,-4.62) {Single cycle of all nonzero elements:\\ $\operatorname{ord}(\beta) = 7$};
+\end{tikzpicture}}
 
 \transclude{fask-0015}
 \transclude{fask-0016}
 \transclude{fask-0017}
 \transclude{fask-0018}
+\transclude{fask-0021}
 \transclude{fask-0019}
+\transclude{fask-0022}
+\transclude{fask-0023}

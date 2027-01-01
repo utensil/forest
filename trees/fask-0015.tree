@@ -1,24 +1,20 @@
 \import{fask-macros}
 \meta{agent-authored}{true}
 \taxon{Discussion}
-\title{Splitting composite moduli and building finite fields}
+\title{Splitting composite moduli into independent coordinates}
 \tag{fask}
 \tag{math}
 \date{2027-01-01}
 
-\p{Working inside #{\ZZ_{55}} reveals two structural features that drive the rest of these
-notes. First, #{55 = 5 \cdot 11} splits every residue class modulo #{55} into a pair of
-independent coordinates modulo #{5} and modulo #{11}. Even though #{\ZZ_{55}^\times} has
-#{4 \cdot 10 = 40} units, the two coordinates cycle with periods #{4} and #{10}, so every
-unit returns to #{1} after at most #{\lcm(4, 10) = 20} steps rather than #{40}. That
-distinction between group cardinality and group exponent governs RSA correctness in Part
-II, while coordinate splitting accelerates modular exponentiation and enables
-broadcast attacks.}
+\p{Working inside #{\ZZ_{55}} shows how a composite modulus decomposes into smaller
+arithmetic worlds. Because #{55 = 5 \cdot 11} has coprime factors, every residue class
+modulo #{55} is tracked simultaneously by its remainders modulo #{5} and modulo #{11},
+with addition and multiplication acting independently on each coordinate.}
 
-\p{Second, a composite residue ring cannot serve as a field. Block ciphers such as AES and
-SM4 operate on #{8}-bit bytes, where #{256 = 2^8} values must support invertible algebraic
-maps. In #{\ZZ_{256}}, every even residue lacks a multiplicative inverse because
-#{\gcd(2k, 256) \ge 2}. Constructing a finite [field](ag-002T) of size #{2^8} therefore
-replaces integer division modulo #{256} with polynomial division modulo an irreducible
-degree-#{8} polynomial over #{\FF_2}. The results below formalize both tools: coordinate
-splitting for composite moduli and quotient fields for prime powers.}
+\p{That coordinate split creates an immediate separation between group size and maximal
+multiplicative period. Although #{\ZZ_{55}^\times} holds #{4 \cdot 10 = 40} units, the
+two prime-modulus coordinates cycle with periods #{4} and #{10}. Every unit therefore
+returns to #{1} after at most #{\lcm(4, 10) = 20} steps rather than #{40}, so no single
+element generates all of #{\ZZ_{55}^\times}. Quantifying that period bound and proving the
+exact ring isomorphism between #{\ZZ_M} and its coprime factor rings sets up both RSA
+correctness and Chinese remainder acceleration in Part II.}

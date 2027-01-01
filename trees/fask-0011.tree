@@ -6,8 +6,9 @@
 \tag{math}
 \date{2027-01-01}
 
-\p{Consider #{\ZZ_{55}} and #{\FF_{17} = \ZZ_{17}}. To invert #{19} in #{\ZZ_{55}},
-successive integer divisions descend to remainder #{1}:
+\p{Consider #{\ZZ_{55}} and #{\FF_{17} = \ZZ_{17}}, along with their
+[unit groups](fask-0010) \citet{§§3.4, 4.2}{shoup2008computational}. To invert #{19} in
+#{\ZZ_{55}}, successive integer divisions descend to remainder #{1}:
 ##{
 55 = 2 \cdot 19 + 17, \qquad
 19 = 1 \cdot 17 + 2, \qquad
@@ -25,16 +26,15 @@ Reducing modulo #{55} gives #{19^{-1} \equiv -26 \equiv 29 \pmod{55}}, verified 
 multiplying #{5b \equiv 1 \pmod{55}} by #{11} would force #{0 \equiv 11 \pmod{55}}, a
 contradiction.}
 
-\p{To compute #{3^{13} \bmod 17} without multiplying by #{3} a total of 12 times, write
-#{13 = 8 + 4 + 1 = (1101)_2} and square repeatedly modulo #{17}:
+\p{To compute #{3^{13} \bmod 17} without multiplying by #{3} a total of 12 times, scan
+the binary expansion #{13 = (1101)_2} from most significant bit to least significant bit:
 ##{
-3^1 \equiv 3, \qquad
-3^2 \equiv 9, \qquad
-3^4 \equiv 81 \equiv 13, \qquad
-3^8 \equiv 169 \equiv -1 \pmod{17}.
+\begin{aligned}
+h_3 &= 3, &
+h_2 &= 3^2 \cdot 3 = 27 \equiv 10, \\
+h_1 &= 10^2 = 100 \equiv 15, &
+h_0 &= 15^2 \cdot 3 \equiv 4 \cdot 3 = 12 \pmod{17}.
+\end{aligned}
 }
-Combining the active powers gives
-##{
-3^{13} \equiv 3^8 \cdot 3^4 \cdot 3^1 \equiv (-1) \cdot 13 \cdot 3 = -39 \equiv 12 \pmod{17}
-}
-in 5 modular multiplications (three squarings and two multiplications).}
+This reaches #{3^{13} \equiv 12 \pmod{17}} in 5 modular multiplications (three squarings
+and two multiplications by #{3}).}

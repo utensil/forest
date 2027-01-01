@@ -1,45 +1,31 @@
 \import{fask-macros}
 \meta{agent-authored}{true}
 \taxon{Proposition}
-\title{Repeated squaring versus generic discrete-logarithm lower bounds}
+\title{Binary repeated squaring}
 \tag{fask}
 \tag{math}
 \date{2027-01-01}
 
-\p{Let #{G} be a finite multiplicative [group](ca-000Q) with identity #{1}.}
-
-\ol{
-  \li{\strong{Forward powering.} For any #{g \in G} and integer #{e \ge 1}, binary repeated
-  squaring computes #{g^e} using at most #{2\lfloor \log_2 e \rfloor} group
-  multiplications. When #{G = \ZZ_N^\times} and #{e < N}, this takes
-  #{O((\log N)^3)} bit operations with schoolbook modular multiplication
-  \citet{§3.4}{shoup2008computational}.}
-  \li{\strong{Generic discrete-logarithm barrier (cited, not proved here).} Suppose #{G} is
-  cyclic of order #{n} with generator #{g}, and let #{p} be the largest prime divisor of
-  #{n}. In the generic group model—where group elements are presented by random injective
-  encodings and accessed only through a group-operation oracle—any probabilistic algorithm
-  making #{Q} group-oracle queries recovers #{x \in \{0, \dots, n - 1\}} from encodings of
-  #{g} and #{g^x} with probability at most #{O(Q^2 / p)}; achieving constant success
-  probability therefore requires #{\Omega(\sqrt{p})} group operations
-  \citet{§2, thm. 1}{shoup1997lower}.}
-}
+\p{Let #{G} be a finite multiplicative \vocabk{group}{ca-000Q}. For any #{g \in G} and
+integer #{e \ge 1}, binary repeated squaring computes #{g^e} using at most
+#{2\lfloor \log_2 e \rfloor} group multiplications. In particular, for
+#{G = \ZZ_N^\times} and #{1 \le e < N}, modular exponentiation takes #{O((\log N)^3)} bit
+operations under schoolbook multiplication \citet{§3.4}{shoup2008computational}.}
 
 \proof{
 \p{Write the binary expansion #{e = \sum_{j=0}^{k} e_j 2^j} with #{e_j \in \{0, 1\}},
-#{e_k = 1}, and #{k = \lfloor \log_2 e \rfloor}. Initializing #{h := g} and iterating
-#{j = k - 1, k - 2, \dots, 0} by replacing #{h \leftarrow h^2} and, whenever #{e_j = 1},
-#{h \leftarrow h \cdot g} maintains the invariant
+#{e_k = 1}, and #{k = \lfloor \log_2 e \rfloor}. Initialize #{h := g} and iterate
+#{j = k - 1, k - 2, \dots, 0}, replacing #{h \leftarrow h^2} and, whenever #{e_j = 1},
+#{h \leftarrow h \cdot g}. Induction downward on #{j} preserves the loop invariant
 ##{
-h = g^{\sum_{i=j}^{k} e_i 2^{i - j}}.
+h = g^{\sum_{i=j}^{k} e_i 2^{i - j}},
 }
-At #{j = 0}, this returns #{g^e}. The loop performs exactly #{k} squarings and at most
-#{k} additional multiplications, for at most #{2k = 2\lfloor \log_2 e \rfloor} group
-operations. Each schoolbook multiplication and reduction modulo #{N} costs
-#{O((\log N)^2)} bit operations, giving #{O((\log N)^3)} total bit operations when
-#{e < N}.}
+which equals #{g^e} upon exiting at #{j = 0}.}
 
-\p{The generic lower bound in Part 2 is proved by simulating the group oracle with formal
-linear polynomials #{a_i + b_i X \in \ZZ_n[X]} and bounding the probability of a
-non-trivial collision across #{Q} queries by #{O(Q^2 / p)}; see
-\citet{§2, thm. 1}{shoup1997lower} and \citet{§11.2}{shoup2008computational}.}
+\p{Each of the #{k} iterations performs one squaring and at most one additional
+multiplication by #{g}, for at most #{2k = 2\lfloor \log_2 e \rfloor} group operations
+(and zero operations when #{e = 1}). Over #{\ZZ_N^\times}, each schoolbook multiplication
+and remainder modulo #{N} costs #{O((\log N)^2)} bit operations
+\citet{§3.3}{shoup2008computational}. Since #{k < \log_2 N}, the total bit complexity is
+#{O((\log N)^3)}.}
 }

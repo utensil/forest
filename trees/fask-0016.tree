@@ -7,16 +7,17 @@
 \date{2027-01-01}
 
 \p{For an integer #{N \ge 2}, let #{\varphi(N) := |\ZZ_N^\times|} denote Euler's totient
-function, and let #{\lambda(N)} denote the \em{Carmichael exponent} of #{N}, defined
-as the least positive integer #{m} such that #{a^m \equiv 1 \pmod N} for every
-#{a \in \ZZ_N^\times}. Then #{\lambda(N) \mid \varphi(N)}, and every
-#{a \in \ZZ_N^\times} satisfies
+function and let #{\lambda(N)} denote the \em{Carmichael exponent} of #{N}, defined as
+the least positive integer #{m} such that #{a^m \equiv 1 \pmod N} for every
+#{a \in \ZZ_N^\times}; by convention, set #{\varphi(1) := 1} and #{\lambda(1) := 1}. Then
+for every #{N \ge 2}, #{\lambda(N) \mid \varphi(N)} and every #{a \in \ZZ_N^\times}
+satisfies
 ##{
 a^{\lambda(N)} \equiv a^{\varphi(N)} \equiv 1 \pmod N.
 }
 In particular, when #{p} is prime, #{\lambda(p) = \varphi(p) = p - 1} and
 #{a^{p-1} \equiv 1 \pmod p} for every #{a \not\equiv 0 \pmod p}
-\citet{§§2.6–2.7, §7.5}{shoup2008computational}.}
+\citet{§§2.6–2.7, §6.5}{shoup2008computational}.}
 
 \proof{
 \p{Fix #{a \in \ZZ_N^\times}. Left multiplication #{x \mapsto ax} permutes the finite
@@ -29,16 +30,19 @@ units gives
 }
 Canceling the invertible product of all units yields #{a^{\varphi(N)} \equiv 1 \pmod N}.}
 
-\p{For each unit #{a}, let #{\ord_N(a)} denote its multiplicative order. Dividing
-#{\varphi(N)} by #{\ord_N(a)} leaves a smaller non-negative remainder #{r} with
-#{a^r \equiv 1 \pmod N}, forcing #{r = 0} and hence #{\ord_N(a) \mid \varphi(N)}.
-Because a positive integer annihilates every unit if and only if it is a common multiple
-of all element orders,
+\p{For any unit #{a} with multiplicative order #{\ord_N(a)} and any integer #{m \ge 1},
+dividing #{m = q\,\ord_N(a) + r} with #{0 \le r < \ord_N(a)} gives
+#{a^m \equiv a^r \pmod N}. Minimality of #{\ord_N(a)} therefore yields the equivalence
 ##{
-\lambda(N) = \lcm\{\ord_N(a) : a \in \ZZ_N^\times\}.
+a^m \equiv 1 \pmod N \iff \ord_N(a) \mid m.
 }
-Since each element order divides #{\varphi(N)}, their least common multiple
-#{\lambda(N)} divides #{\varphi(N)} as well.}
+Applying this at #{m = \varphi(N)} gives #{\ord_N(a) \mid \varphi(N)} for every unit
+#{a}. Because #{m} annihilates all of #{\ZZ_N^\times} if and only if #{\ord_N(a) \mid m}
+for every #{a \in \ZZ_N^\times},
+##{
+\lambda(N) = \lcm\{\ord_N(a) : a \in \ZZ_N^\times\},
+}
+which divides #{\varphi(N)} since every #{\ord_N(a)} does.}
 
 \p{When #{p} is prime, every nonzero residue is invertible, so #{\varphi(p) = p - 1}.
 Over the field #{\FF_p}, the polynomial #{x^{\lambda(p)} - 1} vanishes at all #{p - 1}

@@ -1,55 +1,33 @@
 \import{fask-macros}
 \meta{agent-authored}{true}
 \taxon{Proposition}
-\title{Quotient construction and multiplicative cyclicity of finite fields}
+\title{Quotient construction of prime-power finite fields}
 \tag{fask}
 \tag{math}
 \date{2027-01-01}
 
 \p{Let #{p} be prime and let #{f \in \FF_p[x]} be an irreducible polynomial of degree
-#{k \ge 1} in an [indeterminate](ag-002U) #{x}.}
+#{k \ge 1} in an \vocabk{indeterminate}{ag-002U} #{x}. Then the quotient ring
+#{\FF_p[x]/(f)} is a finite \vocabk{field}{ag-002T} of cardinality #{q = p^k}
+\citet{§§16.3–16.4, §17.3}{shoup2008computational}.}
 
-\ol{
-  \li{\strong{Quotient field.} The quotient ring #{\FF_p[x]/(f)} is a finite
-  [field](ag-002T) of cardinality #{q = p^k}.}
-  \li{\strong{Multiplicative cyclicity.} Every finite subgroup #{H} of the multiplicative
-  group #{K^\times} of a field #{K} is cyclic; in particular, #{\FF_q^\times} is cyclic
-  of order #{q - 1}.}
-}
-
-\p{Existence and uniqueness up to isomorphism of a finite field #{\FF_{p^k}} for every
-prime power #{p^k} are standard results cited, not proved here
-\citet{§§16.4, 19.1–19.3}{shoup2008computational}.}
+\p{Existence of an irreducible degree-#{k} polynomial over #{\FF_p} and uniqueness up to
+isomorphism of a finite field #{\FF_{p^k}} for every prime power #{p^k} are standard
+results cited, not proved here \citet{§§19.1–19.3}{shoup2008computational}.}
 
 \proof{
-\p{\strong{1.} Every polynomial in #{\FF_p[x]} divides uniquely by #{f} with a remainder
-of degree strictly less than #{k}. Since each of the #{k} remainder coefficients ranges
-over #{\FF_p}, the quotient ring #{\FF_p[x]/(f)} is a finite commutative ring with #{p^k}
+\p{Every polynomial in #{\FF_p[x]} divides uniquely by #{f} with a remainder of degree
+strictly less than #{k}. Since each of the #{k} remainder coefficients ranges over
+#{\FF_p}, the quotient ring #{\FF_p[x]/(f)} is a finite commutative ring with #{p^k}
 elements and #{1 \neq 0}.}
 
 \p{Take any nonzero residue class #{g + (f)}, so #{f \nmid g}. Because #{f} is
-irreducible in the Euclidean domain #{\FF_p[x]}, the polynomials #{g} and #{f} are
-coprime. The polynomial extended Euclidean algorithm therefore produces polynomials
-#{u, v \in \FF_p[x]} satisfying
+irreducible in the Euclidean domain #{\FF_p[x]}, the polynomials #{g} and #{f} have
+greatest common divisor #{1}. The polynomial extended Euclidean algorithm therefore
+produces polynomials #{u, v \in \FF_p[x]} satisfying
 ##{
 g u + f v = 1.
 }
 Reducing modulo #{f} shows that #{u + (f)} is the multiplicative inverse of #{g + (f)},
 so #{\FF_p[x]/(f)} is a field.}
-
-\p{\strong{2.} Let #{H \le K^\times} be a finite subgroup of order #{n}. For each divisor
-#{d \mid n}, write #{\psi(d)} for the number of elements in #{H} of exact order #{d}.
-Suppose #{\psi(d) > 0} and choose an element #{a \in H} of order #{d}. Its #{d} distinct
-powers #{1, a, \dots, a^{d-1}} are all roots of #{x^d - 1} in the field #{K}.}
-
-\p{Because a degree-#{d} polynomial over a field has at most #{d} roots, every element of
-#{H} whose order divides #{d} must lie inside the cyclic subgroup #{\langle a \rangle}.
-That subgroup contains exactly #{\varphi(d)} elements of exact order #{d}, giving
-#{\psi(d) \le \varphi(d)} for every divisor #{d \mid n}. Summing over all divisors yields
-##{
-n = \sum_{d \mid n} \psi(d) \le \sum_{d \mid n} \varphi(d) = n,
-}
-where the final equality partitions #{\ZZ_n} according to #{\gcd(j, n) = n / d}. Equality
-holds term by term, so #{\psi(n) = \varphi(n) \ge 1}. Thus #{H} contains an element of
-order #{n} and is cyclic.}
 }

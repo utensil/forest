@@ -1,50 +1,24 @@
 \import{fask-macros}
 \meta{agent-authored}{true}
 \taxon{Example}
-\title{Chinese remainder reconstruction modulo 55 and small binary fields}
+\title{Chinese remainder reconstruction and Carmichael exponent modulo 55}
 \tag{fask}
 \tag{math}
 \date{2027-01-01}
 
-\p{Take #{M = 55 = 5 \cdot 11} with #{m_1 = 5}, #{m_2 = 11}, #{M_1 = 11}, and #{M_2 = 5}.
-Inverting gives #{y_1 \equiv 11^{-1} \equiv 1 \pmod 5} and
-#{y_2 \equiv 5^{-1} \equiv 9 \pmod{11}} (since #{5 \cdot 9 = 45 \equiv 1 \pmod{11}}). To
-recover the unique residue #{x \in \ZZ_{55}} satisfying #{x \equiv 3 \pmod 5} and
-#{x \equiv 7 \pmod{11}}, \ref{fask-0017} yields
+\p{Take #{M = 55 = 5 \cdot 11} with #{m_1 = 5}, #{m_2 = 11}, #{M_1 = 11}, and #{M_2 = 5}
+\citet{§§2.4, 4.3}{shoup2008computational}. Inverting gives
+#{y_1 \equiv 11^{-1} \equiv 1 \pmod 5} and #{y_2 \equiv 5^{-1} \equiv 9 \pmod{11}}
+(since #{5 \cdot 9 = 45 \equiv 1 \pmod{11}}). To recover the unique residue
+#{x \in \ZZ_{55}} satisfying #{x \equiv 3 \pmod 5} and #{x \equiv 7 \pmod{11}},
+\ref{fask-0017} yields
 ##{
 x \equiv 3 \cdot 11 \cdot 1 + 7 \cdot 5 \cdot 9 = 33 + 315 = 348 \equiv 18 \pmod{55},
 }
-verified by #{18 = 3 \cdot 5 + 3} and #{18 = 1 \cdot 11 + 7}. In the unit group
-#{\ZZ_{55}^\times \cong \ZZ_5^\times \times \ZZ_{11}^\times}, Euler's totient is
-#{\varphi(55) = 4 \cdot 10 = 40}, whereas the Carmichael exponent is
-#{\lambda(55) = \lcm(4, 10) = 20}; indeed #{2 \in \ZZ_{55}^\times} attains order #{20}
-and every unit satisfies #{a^{20} \equiv 1 \pmod{55}}.}
+verified by #{18 = 3 \cdot 5 + 3} and #{18 = 1 \cdot 11 + 7}.}
 
-\p{By contrast, building a field of order #{4} uses the irreducible polynomial
-#{f(x) = x^2 + x + 1 \in \FF_2[x]}, which has no roots in #{\FF_2}. Writing #{\alpha} for
-the class of #{x} in #{\FF_4 := \FF_2[x]/(x^2 + x + 1)} gives #{\alpha^2 = \alpha + 1}
-and the multiplication table below:}
-
-\table{
-  \thead{
-    \tr{\th{#{\cdot}}\th{#{0}}\th{#{1}}\th{#{\alpha}}\th{#{\alpha + 1}}}
-  }
-  \tbody{
-    \tr{\td{#{0}}\td{#{0}}\td{#{0}}\td{#{0}}\td{#{0}}}
-    \tr{\td{#{1}}\td{#{0}}\td{#{1}}\td{#{\alpha}}\td{#{\alpha + 1}}}
-    \tr{\td{#{\alpha}}\td{#{0}}\td{#{\alpha}}\td{#{\alpha + 1}}\td{#{1}}}
-    \tr{\td{#{\alpha + 1}}\td{#{0}}\td{#{\alpha + 1}}\td{#{1}}\td{#{\alpha}}}
-  }
-}
-
-\p{Every nonzero element in #{\FF_4} is invertible (#{\alpha^{-1} = \alpha + 1}).
-Similarly, over #{\FF_8 := \FF_2[x]/(x^3 + x + 1)} with #{\beta := x \bmod (x^3 + x + 1)}
-satisfying #{\beta^3 = \beta + 1}, the successive powers are
-##{
-\begin{aligned}
-\beta^0 &= 1, & \beta^1 &= \beta, & \beta^2 &= \beta^2, & \beta^3 &= \beta + 1, \\
-\beta^4 &= \beta^2 + \beta, & \beta^5 &= \beta^2 + \beta + 1, & \beta^6 &= \beta^2 + 1.
-\end{aligned}
-}
-These 7 powers exhaust every nonzero element before #{\beta^7 = 1}, showing directly that
-#{\FF_8^\times} is cyclic of order #{7}.}
+\p{Restricting to units gives #{\ZZ_{55}^\times \cong \ZZ_5^\times \times \ZZ_{11}^\times}.
+By \ref{fask-0016} and \ref{fask-0017}, Euler's totient is #{\varphi(55) = 4 \cdot 10 = 40},
+whereas the Carmichael exponent is #{\lambda(55) = \lcm(4, 10) = 20}. Indeed,
+#{2 \in \ZZ_{55}^\times} attains order #{20} (with #{2^4 \equiv 1 \pmod 5} and
+#{2^{10} \equiv 1 \pmod{11}}), and every unit satisfies #{a^{20} \equiv 1 \pmod{55}}.}

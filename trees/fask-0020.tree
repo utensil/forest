@@ -1,0 +1,27 @@
+\import{fask-macros}
+\meta{agent-authored}{true}
+\taxon{Theorem}
+\title{Generic-group lower bound for discrete logarithms}
+\tag{fask}
+\tag{math}
+\date{2027-01-01}
+
+\p{Let #{G} be a cyclic \vocabk{group}{ca-000Q} of order #{n} with generator #{g}, and let
+#{p} be the largest prime divisor of #{n}. In the generic group model—where elements of
+#{G} are represented by a uniformly random injective encoding #{\sigma} into a set of bit
+strings and accessed solely through a group-operation oracle—suppose #{x} is chosen
+uniformly at random from #{\{0, \dots, n - 1\}}. Then any probabilistic algorithm making
+at most #{Q} group-oracle queries recovers #{x} from #{\sigma(g)} and #{\sigma(g^x)} with
+probability at most #{O(Q^2 / p)}, taken over #{x}, #{\sigma}, and the algorithm's random
+coins. In particular, achieving constant success probability requires #{\Omega(\sqrt{p})}
+group operations \citet{§2, thm. 1}{shoup1997lower}.}
+
+\p{This theorem is cited, not proved here; see also the optimality notes in
+\citet{§11.4}{shoup2008computational}. The proof splits #{n = p^t s} with
+#{\gcd(p, s) = 1}, simulates the #{\ZZ_s} component using a fixed random residue, and
+represents the #{\ZZ_{p^t}} component by formal linear polynomials
+#{a_i + b_i X \in \ZZ_{p^t}[X]}. Because any nonzero linear polynomial over #{\ZZ_{p^t}}
+vanishes at a uniform #{x \in \ZZ_{p^t}} with probability at most #{1/p}, a union bound
+over #{\binom{Q + 2}{2}} pairs of queried polynomials bounds any non-trivial collision by
+#{O(Q^2 / p)}. Together with \ref{fask-0013}, this separates #{O(\log n)} forward
+powering from #{\Omega(\sqrt{p})} generic inversion.}
