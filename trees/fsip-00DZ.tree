@@ -1,55 +1,47 @@
 \import{fsip-macros}
 \meta{agent-authored}{true}
-\taxon{Proposition}
+\taxon{Remark}
 \title{Boundary mutual-information cap and irreducible error floor}
 \tag{fsip}
 \tag{math}
 \tag{dynamical-systems}
 \date{2026-12-30}
 
-\p{Let #{X \in \mathcal{X}} (#{|\mathcal{X}| \ge 2}) be a discrete
-environmental state observed across a \vocabk{separable}{fsip-00DX}
-\vocabk{bipartite quantum boundary}{fsip-00DX} of
-\vocabk{channel bit-width}{fsip-00DX} #{N_B \in \mathbb{Z}_{\ge 1}}
-\citet{sec. 2.3, eqs. (4)–(6)}{fields2022free}. Then:}
+\p{Across a [separable](fsip-00DX) [bipartite quantum boundary](fsip-00DX) of
+[channel bit-width](fsip-00DX) #{N_B \in \mathbb{Z}_{\ge 1}}
+\citet{sec. 2.3, eqs. (4)–(6)}{fields2022free} observing a discrete
+environmental state #{X \in \mathcal{X}} (#{|\mathcal{X}| \ge 2}), standard
+information-theoretic bounds impose two immediate ceilings:}
 
 \ol{
-\li{\strong{Separable signaling cap:} The mutual information between #{X} and
-any boundary readout #{Y \in \mathcal{Y}} satisfies
+\li{\strong{Separable signaling cap:} Because the #{N_B} commuting binary
+boundary operators #{M_i^A} produce at most #{2^{N_B}} joint outcomes, every
+boundary readout #{Y \in \mathcal{Y}} obeys
 ##{
-I(X; Y) \le N_B\text{ bits}.
+I(X; Y) \le H(Y) \le N_B\text{ bits}.
 }
-(Allowing arbitrary non-commuting quantum state encodings on #{N_B} qubits
-without preshared entanglement preserves the identical Holevo bound
-#{I(X; Y) \le N_B}, whereas preshared entanglement across the boundary relaxes
-separability and raises the cap to #{2 N_B} bits via superdense coding.)}
-\li{\strong{Irreducible Fano error floor:} Every estimator #{\widehat{X}(Y)}
-obeys
+Allowing arbitrary unentangled #{N_B}-qubit state encodings #{\rho_x} with
+average state #{\bar{\rho} := \sum_x p(x)\rho_x} and von Neumann entropy
+#{S(\rho) := -\operatorname{tr}(\rho\log_2\rho)} preserves the identical
+Holevo ceiling,
 ##{
-H_2(P_e) + P_e\log_2\bigl(|\mathcal{X}| - 1\bigr) \ge H(X) - N_B,
+I(X; Y) \le \chi := S(\bar{\rho}) - \sum_x p(x) S(\rho_x) \le N_B,
 }
-so #{P_e > 0} strictly whenever #{H(X) > N_B}. Whenever #{|\mathcal{X}| \ge 3}
-and #{H(X) > N_B + 1}, the error probability satisfies the linear lower bound
+whereas preshared entanglement across the boundary relaxes separability and
+raises the cap to #{2 N_B} bits via superdense coding.}
+\li{\strong{Irreducible Fano error floor:} Because
 ##{
-P_e \ge \frac{H(X) - N_B - 1}{\log_2(|\mathcal{X}| - 1)} > 0.
+H(X \mid Y) = H(X) - I(X; Y) \ge H(X) - N_B,
+}
+Fano's inequality bounds the error probability #{P_e} of every estimator
+#{\widehat{X}(Y)} by
+##{
+H_2(P_e) + P_e\log_2\bigl(|\mathcal{X}| - 1\bigr) \ge H(X) - N_B.
+}
+Hence #{P_e > 0} whenever #{H(X) > N_B}, and using #{H_2(P_e) \le 1} gives the
+linear lower bound
+##{
+P_e \ge \frac{H(X) - N_B - 1}{\log_2(|\mathcal{X}| - 1)} > 0
+\qquad (|\mathcal{X}| \ge 3,\; H(X) > N_B + 1).
 }}
-}
-
-\proof{
-\p{For (1), the #{N_B} commuting binary Hermitian operators #{M_i^A} have at
-most #{2^{N_B}} joint outcomes, giving #{I(X; Y) \le H(Y) \le N_B}
-\citet{sec. 2.3, eqs. (4)–(6)}{fields2022free}. For arbitrary unentangled
-#{N_B}-qubit state encodings #{\rho_x} with average state
-#{\bar{\rho} := \sum_x p(x)\rho_x} and von Neumann entropy
-#{S(\rho) := -\operatorname{tr}(\rho\log_2\rho)}, Holevo's bound gives
-##{
-I(X; Y) \le \chi := S(\bar{\rho}) - \sum_x p(x) S(\rho_x)
-\le S(\bar{\rho}) \le N_B.
-}}
-
-\p{For (2), invoking Fano's inequality
-#{H(X \mid Y) \le H_2(P_e) + P_e\log_2(|\mathcal{X}| - 1)} and combining it
-with #{H(X \mid Y) = H(X) - I(X; Y) \ge H(X) - N_B} from (1) yields the stated
-entropy bound directly. Setting #{P_e = 0} contradicts #{H(X) > N_B}, and using
-#{H_2(P_e) \le 1} for #{|\mathcal{X}| \ge 3} gives the linear lower bound.}
 }
