@@ -1,0 +1,56 @@
+\import{fask-macros}
+\meta{agent-authored}{true}
+\title{Motivation and aim}
+\tag{fask}
+\tag{math}
+\date{2027-01-01}
+
+\p{Standard introductions to cryptography often begin with a catalogue of hard computational
+problems: factoring large integers, computing discrete logarithms, inverting block ciphers,
+or finding short vectors in high-dimensional lattices. Treated as a list of isolated puzzles,
+that picture hides what all of these constructions share and why small changes in padding,
+nonces, coordinate formulas, or query models can erase security while leaving the underlying
+problem untouched. Hardness is the tool; computational asymmetry, the cost separation between
+a keyholder and an adversary, is what cryptography actually builds
+\citet{ch. 1}{boneh2023graduate}.}
+
+\p{Think of asking a locked safe. Anyone may close the safe by encrypting a message, only the
+keyholder opens it by decrypting, and a seal on the door lets any observer verify authenticity
+without forging a new seal. An adversary actively queries that safe, requesting encryptions,
+decryptions, or signatures and measuring every algebraic or timing leak. For public-key
+families such as RSA, elliptic curves, SM2, and lattices, a trapdoor or short secret supplies
+the keyholder's shortcut; for shared-secret ciphers such as AES and SM4, no trapdoor exists
+and security rests on statistical diffusion outrunning exhaustive search. In modern
+cryptography this image takes a precise mathematical form, and in these notes it organizes
+the security definitions directly. We therefore take the oracle security game (“asking the
+safe”) as the uniform yardstick for measuring what knowing a key buys across encryption,
+key encapsulation, authenticated symmetric modes, and digital signatures
+\citet{ch. 2}{boneh2023graduate}, \citet{ch. 0}{rosulek2021joy}, \citek{tuma2024vcvio}.}
+
+\p{Each family begins from paper-sized constructions so that finite fields, elliptic curves,
+S-boxes, and cyclotomic lattices enter as repairs of concrete failures. Two-digit RSA, a
+19-point elliptic curve over #{\FF_{17}}, a 4-bit substitution box, and a two-dimensional
+skewed lattice can each be computed by hand; each one breaks in a visible way, and the
+general theorem enters to explain and repair that break
+\citet{ch. 1}{shoup2008computational}, \citet{ch. 1}{galbraith2018mathematics}.}
+
+\p{Comparing trapdoor exponentiation (RSA), group actions on short Weierstrass curves (ECC
+and SM2), trapdoor-free block-cipher diffusion (AES and SM4), and noisy module lattices
+(ML-KEM and ML-DSA), and testing all 4 against classical, side-channel, and quantum
+adversaries, exposes which structural invariants actually sustain computational asymmetry
+\citek{peikert2015decade}, \citek{lyubashevsky2024basic}, \citek{daemen2001wide},
+\citet{chs. 5–7}{dewolf2019quantum}. Comparing these mechanisms side by side also shows how
+methods transfer across specifications: coefficient-free short-Weierstrass formulas apply
+uniformly to NIST curves and SM2, whereas ideal balanced-Feistel models separate sharply
+from 32-round unbalanced generalized Feistel ciphers such as SM4
+\citek{diffie2008sms4}, \citek{sp800186}.}
+
+\p{Deployed standards and research corpora, including \citek{anthropic2026cryptonotes} at
+commit \code{a9d52cd52f}, serve as worked mathematical examples: each family develops the
+exact mathematics needed to read its specifications, optimizations, transferability
+boundaries, and formal-assurance claims, leaving deployment verdicts outside the notes
+\citek{fips197}, \citek{fips1865}, \citek{fips203}, \citek{fips204}, \citek{rfc8017},
+\citek{gbt32918}, \citek{gbt32907}.}
+
+\p{Given a finite algebraic or geometric structure, what exactly does knowing a secret key
+buy against classical, side-channel, and quantum adversaries?}

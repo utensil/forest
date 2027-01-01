@@ -1,0 +1,120 @@
+\import{fask-macros}
+\meta{agent-authored}{true}
+\title{How to read these notes}
+\tag{fask}
+\tag{math}
+\date{2027-01-01}
+
+\p{These notes open with the present unnumbered Introduction and organize their mathematical
+subject into a curated 6-part core ordered by how a secret creates and defends computational
+asymmetry. The overview diagram below traces the conceptual dependencies across those 6 parts.
+Solid arrows mark mathematical prerequisites, dashed arrows mark cross-family transfers where
+lattice reduction attacks classical public-key schemes, and dotted frames mark the overarching
+motivating question alongside post-core extensions. Prerequisites, notation, and naming
+conventions follow in [[fask-0005]], and the present boundaries of written coverage appear in
+[[fask-0006]].}
+
+\texfig{\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily,
+  box/.style={draw=black,line width=0.5pt,rounded corners=2pt,
+    execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000},
+    font=\sffamily\small,minimum height=7mm,inner sep=3pt,text width=#1,align=center},
+  ext/.style={draw=black,densely dotted,line width=0.45pt,rounded corners=2pt,
+    execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000},
+    font=\sffamily\small,text=black!70,minimum height=7mm,inner sep=3pt,text width=#1,align=center},
+  arr/.style={-{Stealth[length=2.2mm]},line width=0.6pt},
+  darr/.style={-{Stealth[length=2.2mm]},densely dashed,line width=0.55pt,black!65},
+  lab/.style={font=\sffamily\footnotesize\itshape,inner sep=1.5pt,align=left},
+  clab/.style={font=\sffamily\footnotesize\itshape,inner sep=1.5pt,align=center}]
+\path (0,0.20) (11.60,-15.90);
+\node[ext=10.5cm] (P0) at (5.80,-0.65) {\textbf{Motivating question}\\
+  {\footnotesize what does knowing a secret key buy against classical, side-channel, and quantum adversaries?}};
+\node[box=10.5cm] (PI) at (5.80,-2.95) {\textbf{Part I\enspace Asking the safe: finite arithmetic and security games}\\
+  {\footnotesize encoding · extended Euclid · CRT and \mbox{$\mathbb{F}_{p^k}$} · OWF, PKE/KEM, PRF/PRP, AE, hashes · reductions}};
+\node[box=4.35cm,minimum height=2.25cm] (PII) at (3.30,-6.15) {\textbf{Part II\enspace Trapdoor asymmetry\\ (RSA and factoring)}\\
+  {\footnotesize squarefree \mbox{$\lambda(N)$} · Miller–Rabin\\
+  Pollard, QS, NFS · Håstad CRT\\
+  Bleichenbacher · OAEP, PSS, KEM}};
+\node[box=4.35cm,minimum height=2.25cm] (PIII) at (8.30,-6.15) {\textbf{Part III\enspace Group-action asymmetry\\ (ECC and SM2)}\\
+  {\footnotesize \mbox{$E(\mathbb{F}_p)$} descent · twists · Hasse\\
+  BSGS, Pohlig–Hellman, MOV\\
+  4M+3S tangents · DERIVE · SM2}};
+\node[box=4.35cm,minimum height=2.25cm] (PIV) at (3.30,-10.15) {\textbf{Part IV\enspace Shared-secret asymmetry\\ (AES and SM4)}\\
+  {\footnotesize \mbox{$\mathbb{F}_{2^8}$} inversion · Nyberg parity\\
+  wide trail vs. 4-branch Feistel\\
+  Luby–Rackoff gap · CTR vs. AEAD}};
+\node[box=4.35cm,minimum height=2.25cm] (PV) at (8.30,-10.15) {\textbf{Part V\enspace Lattice geometry and\\ post-quantum asymmetry}\\
+  {\footnotesize Minkowski · LLL · Coppersmith/HNP\\
+  SIS/LWE · cyclotomic NTT rings\\
+  \mbox{$\operatorname{FO}^{\not\perp}$} ML-KEM · rejection ML-DSA}};
+\node[box=10.5cm] (PVI) at (5.80,-13.25) {\textbf{Part VI\enspace Quantum stress-tests of asymmetry}\\
+  {\footnotesize \mbox{$F_{2^t}$} and Shor (1D factoring, 2D ECDLP) · Grover Q1 vs. Simon Q2 · Regev DHSP and QROM}};
+\node[ext=10.5cm] (EXT) at (5.80,-15.15) {\textbf{Post-core extensions}\\
+  {\footnotesize full NFS · SEA and pairings · progressive BKZ · hash-based SLH-DSA · QROM reprogramming}};
+\draw[arr] (2.40,0 |- P0.south) -- node[lab,midway,right=2.5mm] {how is a cost gap measured cleanly?} (2.40,0 |- PI.north);
+\draw[arr] (3.30,0 |- PI.south) -- node[lab,midway,right=2mm] {trapdoor\\ modulus} (3.30,0 |- PII.north);
+\draw[arr] (8.30,0 |- PI.south) -- node[lab,midway,right=2mm] {rational curve\\ group action} (8.30,0 |- PIII.north);
+\draw[arr] (0.55,0 |- PI.south) |- (PIV.west);
+\draw[arr] (11.05,0 |- PI.south) |- (PV.east);
+\draw[darr] (7.10,0 |- PV.north) -- (7.10,-8.15) -- (4.50,-8.15) -- (4.50,0 |- PII.south);
+\draw[darr] (8.30,0 |- PV.north) -- node[lab,midway,right=2mm] {LLL/HNP} (8.30,0 |- PIII.south);
+\node[clab,fill=white,inner sep=1.5pt] at (5.80,-8.15) {LLL/Coppersmith};
+\draw[arr] (3.30,0 |- PIV.south) -- (3.30,0 |- PVI.north);
+\draw[arr] (8.30,0 |- PV.south) -- (8.30,0 |- PVI.north);
+\node[clab,text width=4.6cm] at (5.80,-11.92) {which gaps survive Q1 and Q2?};
+\draw[darr] (5.80,0 |- PVI.south) -- (5.80,0 |- EXT.north);
+\end{tikzpicture}}
+
+\p{\strong{Shared foundation and game spine (Part I).} Reading begins with integer encoding,
+modular arithmetic, the extended Euclidean algorithm, the Chinese remainder isomorphism, and
+finite fields \citet{chs. 1–4, 20}{shoup2008computational}. Existing Forest algebra trees
+supply definitions of groups, rings, fields, and polynomials; Part I ties them to the
+asymmetry between fast exponentiation and discrete-log inversion. Its closing section builds
+the security-game spine: negligible functions, one-way functions, trapdoor permutations,
+one-way group actions, encryption and key encapsulation, pseudorandom permutations,
+authenticated encryption, existential and strong signature unforgeability, collision-resistant
+hashes, sponge capacity, reductions, tightness, and random-oracle idealizations
+\citet{chs. 2–9}{boneh2023graduate}, \citet{chs. 2–10}{rosulek2021joy}.}
+
+\p{\strong{Trapdoor and group-action public-key families (Parts II and III).} Part II studies
+RSA modulo a squarefree composite #{N = pq}, covering universal correctness under the
+Carmichael exponent #{\lambda(N)}, deterministic versus randomized factoring reductions,
+strong primality testing, classical factoring barriers, small-exponent broadcast, conformance
+oracles, OAEP, PSS, and CRT faults \citet{ch. 24}{galbraith2018mathematics}, \citek{rfc8017}.
+Part III develops short Weierstrass curves over #{\FF_p}, descending from #{\overline{\FF}_p}
+to rational point groups and quadratic twists, then treating discrete-log barriers, Jacobian
+and coefficient-free tangent coordinates, single-square-root hash-to-curve maps, and the SM2
+profile \citet{lectures 1–6}{sutherland2021elliptic}, \citek{sp800186}, \citek{gbt32918}.}
+
+\p{\strong{Asymmetry without a trapdoor (Part IV).} Block ciphers contrast with Parts II and
+III because no reduction to a number-theoretic hard problem is known. Part IV develops binary
+extension fields #{\FF_{2^8}}, differential uniformity and nonlinearity of field inversion,
+affine invariance, differential and linear trails versus hulls, the wide-trail strategy of
+AES, and the 4-branch unbalanced generalized Feistel structure of SM4, contrasting ideal
+balanced-Feistel models against concrete 32-round ciphers and authenticated modes
+\citek{daemen2001wide}, \citek{diffie2008sms4}, \citek{fips197}, \citek{gbt32907},
+\citek{rfc8998}.}
+
+\p{\strong{Lattice geometry, cross-family attacks, and post-quantum schemes (Part V).}
+Lattices serve both attack and defense. After full-rank lattices, Minkowski's bound,
+2-dimensional reduction, and LLL, Part V reaches backward (the dashed arrows) to recover
+small RSA roots and biased ECDSA or SM2 nonces. Exponential Hermite factors then turn
+lattices into post-quantum defense through LWE, SIS, module lattices over power-of-two
+cyclotomic rings, negacyclic NTT splitting for ML-KEM and ML-DSA, implicit-rejection key
+encapsulation, and rejection-sampled signatures \citek{peikert2015decade},
+\citek{lyubashevsky2024basic}, \citek{fips203}, \citek{fips204}.}
+
+\p{\strong{Quantum stress-tests (Part VI).} The closing part tests all 4 families against
+quantum adversaries, separating offline Q1 algorithms on classical public inputs (Shor's
+factoring and 2-dimensional elliptic-curve hidden subgroup reductions, Grover search, and
+Kuperberg's dihedral sieve under Regev's reduction) from online Q2 superposition-oracle
+attacks (Simon's period attack on 3-round Feistel) and quantum random-oracle boundaries
+\citet{chs. 5–7}{dewolf2019quantum}.}
+
+\p{\strong{Reading cadence and selective paths.} Each section opens with a concrete
+discussion or hand-sized calculation before abstract definitions, keeps each proposition or
+theorem to one mathematical claim, and places named parameter sets in worked examples.
+Readers focused on elliptic curves and SM2 may follow Part I with Part III (and Part V for
+biased nonces); readers focused on post-quantum standards may follow Part I with Parts V and
+VI; readers focused on block ciphers and SM4 may follow Part I with Parts IV and VI. Deeper
+extensions (full number field sieve derivations, pairings, progressive BKZ estimators,
+hash-based signatures, and full quantum random-oracle reprogramming) sit outside the core.}
