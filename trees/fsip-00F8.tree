@@ -1,0 +1,178 @@
+\import{fsip-macros}
+\meta{agent-authored}{true}
+\taxon{Proposition}
+\title{Flat-slice vorticity energy identity and curved-slice mass dichotomy for warp shells}
+\tag{fsip}
+\tag{math}
+\tag{string-theory}
+\tag{geometric-algebra}
+\date{2027-01-01}
+
+\p{Let #{(M, g)} be an asymptotically flat #{D}-dimensional Lorentzian
+spacetime (#{D \ge 4}) satisfying Einstein's field equations with Eulerian
+energy density #{\rho := \gaT(n) \cdot n} relative to the unit timelike normal
+#{n} of a spacelike slice #{\Sigma \cong \mathbb{R}^{D - 1}}:}
+
+\ol{
+\li{\strong{General-dimension flat-slice vorticity-energy identity:} Suppose
+#{\Sigma} carries the flat Euclidean spatial metric #{\gamma_{ij} = \delta_{ij}},
+unit lapse #{N = 1}, and a smooth shift vector field #{\beta} on
+#{\mathbb{R}^{D - 1}} obeying #{|\beta(x)| = O(r^{-\alpha})} and
+#{|\nabla\beta(x)| = O(r^{-\alpha - 1})} with
+#{\alpha > \max(1, (D - 3) / 2)} (in particular, any compactly supported shift).
+Write #{K_{ij}} for the symmetric extrinsic curvature and #{\nabla\wedge\beta}
+for the shift vorticity bivector in #{\Cl(D - 1, 0)}, with squared norm
+##{
+|\nabla\wedge\beta|^2
+:= \bigl\langle(\nabla\wedge\beta)\widetilde{(\nabla\wedge\beta)}\bigr\rangle_0.
+}
+Then the extrinsic-curvature quadratic form obeys the exact pointwise identity
+##{
+K_{ij} K^{ij} - K^2
+= \frac{1}{2}\,|\nabla\wedge\beta|^2
+  + \nabla\cdot\Bigl((\beta\cdot\nabla)\beta - \beta(\nabla\cdot\beta)\Bigr).
+}
+Consequently, the ADM mass vanishes identically (#{M_\infty = 0}) and the
+integrated Eulerian energy obeys
+##{
+\int_{\mathbb{R}^{D - 1}} \rho\,dV
+= -\frac{1}{32\pi G_N}\int_{\mathbb{R}^{D - 1}} |\nabla\wedge\beta|^2\,dV
+\le 0,
+}
+strictly negative whenever #{\nabla\wedge\beta \not\equiv 0}. Moreover, even in
+the irrotational case (#{\nabla\wedge\beta \equiv 0}), every smooth nonzero
+decaying shift forces #{\rho < 0} on a nonempty open subset of
+#{\mathbb{R}^{D - 1}}, violating the \vocabk{weak energy condition}{fsip-003Q}.}
+\li{\strong{Curved-slice positive-ADM subluminal dichotomy:} Conversely,
+lifting #{\gamma_{ij} = \delta_{ij}} to a curved static spherically symmetric
+spatial metric
+##{
+ds^2 = -N(r)^2 dt^2 + \Lambda(r)\,dr^2 + r^2 d\Omega_{D - 2}^2
+}
+with flat interior (#{r \le r_1}: #{\Lambda = 1}, #{N = N_0 > 0} constant) and
+vacuum exterior (#{r \ge r_2}), integrating the radial Hamiltonian constraint
+gives
+##{
+\Lambda(r)^{-1}
+= 1 - \frac{16\pi G_N}{(D - 2)\,r^{D - 3}}
+  \int_0^r \rho(s)\,s^{D - 2}\,ds
+}
+\citet{sec. 3.1, eqs. (5)--(8)}{bobrick2021physical}. Every nontrivial shell
+with #{\rho \ge 0} carries strictly positive ADM mass
+##{
+M_\infty = \Omega_{D - 2}\int_{r_1}^{r_2} \rho(s)\,s^{D - 2}\,ds > 0
+}
+and curved exterior #{\Lambda(r) > 1} for all #{r \ge r_2}. Under an asymptotic
+subluminal Lorentz boost of speed #{v < 1}, it conserves ADM energy
+#{E_\infty = \gamma M_\infty} and inertial momentum
+#{P_\infty = \gamma M_\infty v} with #{\gamma = (1 - v^2)^{-1/2}}, requiring
+external momentum exchange to accelerate
+\citet{secs. 2.1, 3.1}{bobrick2021physical},
+\citet{secs. 2.3, 3.2, 4.1}{schuster2022adm}.}
+}
+
+\proof{
+\p{\strong{Part 1 (pointwise geometric-algebra identity).} On the flat slice
+#{(\mathbb{R}^{D - 1}, \delta_{ij})} with #{N = 1}, the spatial Ricci scalar
+vanishes (#{R^{(D - 1)} = 0}) and the shift extrinsic curvature is
+##{
+K_{ij} = \frac{1}{2}(\partial_i\beta_j + \partial_j\beta_i),
+\qquad
+K = \nabla\cdot\beta,
+}
+up to an overall sign that cancels quadratically. Expanding the quadratic sum
+gives
+##{
+K_{ij} K^{ij}
+= \frac{1}{2}\sum_{i, j} (\partial_i\beta_j)^2
+  + \frac{1}{2}\sum_{i, j} (\partial_i\beta_j)(\partial_j\beta_i).
+}}
+
+\p{Meanwhile, define #{W := (\beta\cdot\nabla)\beta - \beta(\nabla\cdot\beta)}.
+Using equality of mixed partials #{\partial_i\partial_j\beta_i = \partial_j\partial_i\beta_i},
+its divergence simplifies to
+##{
+\nabla\cdot W
+= \sum_{i, j} (\partial_i\beta_j)(\partial_j\beta_i) - (\nabla\cdot\beta)^2.
+}
+Subtracting #{\nabla\cdot W} from #{K_{ij} K^{ij} - K^2} leaves the pure
+antisymmetric square
+##{
+K_{ij} K^{ij} - K^2 - \nabla\cdot W
+= \frac{1}{4}\sum_{i, j} (\partial_i\beta_j - \partial_j\beta_i)^2
+= \frac{1}{2}\sum_{i < j} (\partial_i\beta_j - \partial_j\beta_i)^2.
+}
+In #{\Cl(D - 1, 0)}, the vorticity bivector has squared magnitude
+##{
+|\nabla\wedge\beta|^2 = \sum_{i < j}(\partial_i\beta_j - \partial_j\beta_i)^2,
+}
+establishing the pointwise identity.}
+
+\p{\strong{Part 1 (integral bound).} The flat-slice Hamiltonian constraint is
+##{
+16\pi G_N\,\rho
+= R^{(D - 1)} + K^2 - K_{ij} K^{ij}
+= -(K_{ij} K^{ij} - K^2).
+}
+On a sphere #{S_R^{D - 2}} of radius #{R}, the falloff hypothesis implies
+#{|W| = O(R^{-2\alpha - 1})} and therefore
+##{
+\left|\oint_{S_R^{D - 2}} W\cdot\hat{r}\,dA\right|
+= O\left(R^{D - 3 - 2\alpha}\right) \longrightarrow 0
+\qquad (R \to \infty)
+}
+because #{2\alpha > D - 3}. The ADM surface integral on the flat spatial metric
+#{\gamma_{ij} = \delta_{ij}} with falloff #{K_{ij} = O(r^{-\alpha - 1})}
+vanishes identically (#{M_\infty = 0}, contrasting with slower
+Painlevé–Gullstrand falloff #{|\beta| \sim r^{-(D - 3)/2}}
+\citet{secs. 2.3, 4.1}{schuster2022adm}), and integrating the Hamiltonian
+constraint over #{\mathbb{R}^{D - 1}} yields the stated vorticity integral.}
+
+\p{\strong{Part 1 (irrotational negativity).} Suppose #{\nabla\wedge\beta \equiv 0}
+with #{\beta \not\equiv 0}. Because #{\alpha > 1}, integrating #{\beta} along
+rays from spatial infinity yields a smooth potential
+#{\Phi \in C^2(\mathbb{R}^{D - 1})} satisfying #{\beta = \nabla\Phi} and
+#{\Phi(x) \to 0} as #{|x| \to \infty}. Replacing #{\Phi} by #{-\Phi} if needed,
+#{M := \sup\Phi > 0} is attained at some #{x_0}.}
+
+\p{Choose #{R > |x_0|} so that #{\Phi(x) \le M / 2} on #{|x| = R}, set
+#{\delta := M / (2 R^2) > 0}, and consider
+#{h(x) := \Phi(x) + \frac{\delta}{2}|x|^2} on the closed ball
+#{\overline{B_R(0)}}. On #{|x| = R}, #{h(x) \le \frac{3}{4} M < M \le h(x_0)},
+so #{h} attains its maximum at an interior point #{x_* \in B_R(0)}. There the
+Hessian satisfies #{D^2\Phi(x_*) + \delta\,I \le 0}, so every eigenvalue
+#{\lambda_a} of #{K_{ij}(x_*) = \partial_i\partial_j\Phi(x_*)} obeys
+#{\lambda_a \le -\delta < 0}. Hence
+##{
+\begin{aligned}
+16\pi G_N\,\rho(x_*)
+&= K(x_*)^2 - K_{ij}(x_*) K^{ij}(x_*) \\
+&= 2\sum_{1 \le a < b \le D - 1} \lambda_a\lambda_b
+\ge (D - 1)(D - 2)\,\delta^2 > 0.
+\end{aligned}
+}
+Because #{\rho(x_*) > 0} while #{\int_{\mathbb{R}^{D - 1}}\rho\,dV = 0},
+continuity forces #{\rho < 0} on a nonempty open subset.}
+
+\p{\strong{Part 2.} For the static spherically symmetric metric, the Eulerian
+Einstein component is
+##{
+\mathcal{G}^0{}_0
+= -\frac{D - 2}{2 r^{D - 2}}\frac{d}{dr}\Bigl(r^{D - 3}\bigl(1 - \Lambda(r)^{-1}\bigr)\Bigr)
+= -8\pi G_N\,\rho(r).
+}
+Integrating from #{r = 0} with interior regularity #{\Lambda = 1} on
+#{[0, r_1]} yields the formula for #{\Lambda(r)^{-1}}. On the vacuum exterior
+#{r \ge r_2}, Birkhoff's theorem fixes #{\Lambda(r)^{-1} = N(r)^2 = 1 - \mu / r^{D - 3}}
+with #{\mu = \frac{16\pi G_N M_\infty}{(D - 2)\Omega_{D - 2}}}.}
+
+\p{Every nontrivial #{\rho \ge 0} therefore forces #{M_\infty > 0} and
+#{\Lambda(r) > 1} throughout #{r \ge r_2}; conversely, forcing a flat exterior
+#{\Lambda \equiv 1} requires #{\int_{r_1}^{r_2}\rho\,s^{D - 2}\,ds = 0},
+reproducing the negative energy of truncated flat-exterior shells
+\citet{sec. 3.1, eqs. (6)--(7)}{bobrick2021physical}. Because the ADM
+4-momentum transforms as a Lorentz vector under asymptotic boosts of speed
+#{v < 1}, the boosted shell carries conserved energy #{E_\infty = \gamma M_\infty}
+and momentum #{P_\infty = \gamma M_\infty v}, so accelerating requires external
+momentum exchange.}
+}
