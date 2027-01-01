@@ -1,0 +1,114 @@
+\import{fsip-macros}
+\meta{agent-authored}{true}
+\taxon{Example}
+\title{Boost-invariant traversability corridor and pinch-off in Kruskal coordinates}
+\tag{fsip}
+\tag{math}
+\tag{string-theory}
+\tag{geometric-algebra}
+\date{2027-01-01}
+
+\p{Evaluate the boost-invariant margins of \ref{fsip-00EX} on the BTZ opening
+of \ref{fsip-00EW} with coupling turn-on #{U_0 = 1/2}, opening shift
+#{\Delta V_0 = -1}, and a right-to-left probe launched at #{V_p = 1/2}. Then
+#{U_0 V_p = 1/4 < 1} and the singularity-avoidance ceiling is
+#{V_p^{-1} - U_0 = 3/2}.}
+
+\p{In the test-probe limit #{\Delta U_p = 0}, the probe crosses #{U = 1/2} at
+#{(1/2, 1/2)}, jumps to #{V_+ = -1/2 < 0}, and exits the left boundary at
+#{U_L = 2} with #{M_p = 1}. At moderate backreaction #{\Delta U_p = 3/5}, the
+shockwave shifts to #{U_0 + \Delta U_p = 11/10}, keeping
+#{(U_0 + \Delta U_p) V_p = 11/20 < 1} with positive collision margin}
+
+##{
+M_p = 1 - \frac{3/5}{3/2} = \frac{3}{5} > 0,
+}
+
+\p{so the probe still avoids #{U V = 1} and reaches the left boundary. At
+#{\Delta U_p = 3/2}, #{(U_0 + \Delta U_p) V_p = 1} and #{M_p = 0}: the
+collision hits the future singularity and pinches off the throat.}
+
+\p{In rotated Kruskal coordinates #{x = (V - U)/\sqrt{2}} and
+#{y = (V + U)/\sqrt{2}} (#{U V = (y^2 - x^2)/2}), the figure plots the
+boundaries #{x = \pm\sqrt{2 + y^2}}, singularities #{y = \pm\sqrt{2 + x^2}},
+horizon #{U = 0}, opening shockwave #{U = U_0}, shaded corridor
+#{0 < V < |\Delta V_0|}, right-to-left probe #{V = V_p} with kick
+#{+\Delta U_p}, and critical pinch-off point #{M_p = 0}.}
+
+\texfig{\begin{tikzpicture}[scale=1.18, >=Stealth, font=\footnotesize]
+  % Shaded traversable corridor: 0 < V < 1, U < 0.5, clipped cleanly at y = -1.5 (drawn before axes)
+  \fill[teal!14]
+    (-0.354, 0.354) -- (0.354, 1.061) -- (1.414, 0.0)
+    -- (1.500, -0.500) -- (1.732, -1.000) -- (2.062, -1.500)
+    -- (1.500, -1.500) -- cycle;
+
+  % Singularity hyperbolas UV = +1: y = +/- sqrt(2 + x^2)
+  \draw[very thick, red!75!black, decorate, decoration={zigzag, segment length=4pt, amplitude=1.2pt}]
+    (-1.5, 2.062) -- (-1.1, 1.792) -- (-0.7, 1.578) -- (-0.3, 1.446)
+    -- (0.0, 1.414) -- (0.3, 1.446) -- (0.7, 1.578) -- (1.1, 1.792) -- (1.5, 2.062);
+  \draw[very thick, red!75!black, decorate, decoration={zigzag, segment length=4pt, amplitude=1.2pt}]
+    (-1.5, -2.062) -- (-1.1, -1.792) -- (-0.7, -1.578) -- (-0.3, -1.446)
+    -- (0.0, -1.414) -- (0.3, -1.446) -- (0.7, -1.578) -- (1.1, -1.792) -- (1.5, -2.062);
+
+  % Right and left AdS boundary hyperbolas UV = -1: x = +/- sqrt(2 + y^2)
+  \draw[very thick, black]
+    plot[smooth] coordinates {
+      (2.062, -1.5) (1.732, -1.0) (1.500, -0.5) (1.414, 0.0) (1.500, 0.5) (1.732, 1.0) (2.062, 1.5)
+    };
+  \draw[very thick, black]
+    plot[smooth] coordinates {
+      (-2.062, -1.5) (-1.732, -1.0) (-1.500, -0.5) (-1.414, 0.0) (-1.500, 0.5) (-1.732, 1.0) (-2.062, 1.5)
+    };
+
+  % Horizon axes U = 0 and V = 0 (clipped cleanly inside diamond)
+  \draw[dashed, black!55] (-1.50, -1.50) -- (1.50, 1.50);
+  \draw[dashed, black!55] (-1.50, 1.50) -- (1.50, -1.50);
+
+  % Opening shockwave U = U_0 = 0.5 (from left boundary to future singularity)
+  \draw[very thick, purple!75!black] (-1.768, -1.061) -- (1.061, 1.768);
+
+  % Kicked shockwave U = U_0 + Delta U_p = 1.1: starts strictly at post-collision (-0.424, 1.131) to singularity (-0.135, 1.421)
+  \draw[thick, densely dashed, purple!75!black] (-0.424, 1.131) -- (-0.135, 1.421);
+
+  % Probe-induced kick +Delta U_p along V = 0.5 from (0.000, 0.707) to (-0.424, 1.131)
+  \draw[very thick, magenta!80!black, ->] (0.000, 0.707) -- (-0.424, 1.131);
+
+  % Right-to-left probe ray V = 0.5: right boundary (1.768, -1.061) -> shockwave (0, 0.707)
+  \draw[very thick, blue!75!black, ->] (1.768, -1.061) -- (0.70, 0.007);
+  \draw[very thick, blue!75!black] (0.70, 0.007) -- (0.000, 0.707);
+  % Shift along U = U_0 from (0, 0.707) down-left to (-0.707, 0.000)
+  \draw[very thick, orange!85!black, ->] (0.000, 0.707) -- (-0.707, 0.000);
+  % Exit ray in left exterior V_+ = -0.5 from (-0.707, 0.000) to left boundary (-1.768, 1.061)
+  \draw[very thick, blue!75!black, ->] (-0.707, 0.000) -- (-1.768, 1.061);
+
+  % Critical pinch-off point (U = 2, V = 0.5) on future singularity: (-1.061, 1.768)
+  \fill[red!80!black] (-1.061, 1.768) circle (2.2pt);
+  \draw[thin, red!75!black, ->] (-1.95, 1.98) -- (-1.14, 1.79);
+
+  % Labels strictly in clear space (S13 >= 0.25 cm clearance)
+  \node[red!75!black, above, font=\scriptsize] at (0.0, 2.15) {future singularity $UV = 1$};
+  \node[red!75!black, below, font=\scriptsize] at (0.0, -2.15) {past singularity $UV = 1$};
+  \node[right, font=\scriptsize] at (1.62, 0.0) {$R$ boundary};
+  \node[left, font=\scriptsize] at (-1.62, 0.0) {$L$ boundary};
+  \node[blue!75!black, left, font=\scriptsize] at (-1.88, 1.06) {exit $t_L > t_0$};
+  \node[red!75!black, left, font=\scriptsize] at (-1.98, 2.02) {pinch-off $M_p = 0$};
+
+  % Pointer labels for interior lines/corridor so zero text touches curves
+  \node[purple!75!black, right, font=\scriptsize] at (1.88, 1.72) {$U = U_0$};
+  \draw[thin, purple!75!black, ->] (1.85, 1.72) -- (0.76, 1.46);
+
+  \node[black!70, right, font=\scriptsize] at (1.92, 1.05) {$U = 0$};
+  \draw[thin, black!60, ->] (1.89, 1.05) -- (1.12, 1.08);
+
+  \node[magenta!80!black, left, font=\scriptsize] at (-1.95, 1.54) {kick $+\Delta U_p$};
+  \draw[thin, magenta!80!black, ->] (-1.92, 1.54) -- (-0.28, 0.99);
+
+  \node[orange!85!black, left, font=\scriptsize] at (-1.92, 0.54) {shift $\Delta V_0$};
+  \draw[thin, orange!85!black, ->] (-1.89, 0.54) -- (-0.42, 0.34);
+
+  \node[blue!75!black, right, font=\scriptsize] at (2.02, -0.45) {probe $V = V_p$};
+  \draw[thin, blue!75!black, ->] (1.99, -0.45) -- (1.18, -0.47);
+
+  \node[teal!70!black, right, font=\scriptsize] at (2.02, -0.95) {$0 < V < |\Delta V_0|$};
+  \draw[thin, teal!70!black, ->] (1.99, -0.95) -- (1.28, -0.95);
+\end{tikzpicture}}
