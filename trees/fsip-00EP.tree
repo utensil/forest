@@ -1,0 +1,82 @@
+\import{fsip-macros}
+\meta{agent-authored}{true}
+\taxon{Example}
+\title{Redshifted coherent-feedback qubit and exact asymptotic power suppression}
+\tag{fsip}
+\tag{math}
+\tag{string-theory}
+\tag{geometric-algebra}
+\date{2027-01-01}
+
+\p{Realize \ref{fsip-00EO} on a two-level
+[Cl(0, 1)-module Hilbert space](fsip-0077) with #{H = \frac{\omega}{2}\sigma_z},
+#{A = \sigma_x}, #{F = \sigma_y}, and #{M = \sigma_z} (so #{A F + F A = 0},
+#{H_c = H}, and #{\lambda_F = 4}), coupled to a KMS thermal bath at Tolman
+temperature #{T_p = T_H / N_p} with raising and lowering rates
+#{\gamma_- + \gamma_+ = \gamma_0\coth(u)} and #{\gamma_- - \gamma_+ = \gamma_0},
+where #{u := \omega N_p / (2 T_H)}. Then #{M_b = -\mathrm{id}} with
+##{
+\mathcal{D}_b^\dagger(\sigma_z)
+= -\gamma_0\coth(u)\,\sigma_z - \gamma_0\,\mathrm{id}.
+}}
+
+\p{Solving the exact stationary Bloch equation #{\operatorname{tr}_J(\sigma_z\,d\rho_* / d\tau_p) = 0}
+gives the closed-form polarization #{z_*(\alpha) := \operatorname{tr}_J(\sigma_z\rho_*)}:}
+
+##{
+z_*(\alpha)
+= \frac{-4\eta k(2\alpha + \gamma_0)}
+       {\alpha^2 + 4\eta\gamma_0 k\coth(u) + 16\eta k^2}.
+}
+
+\p{Optimizing #{z_*(\alpha)} over all #{\alpha \in \mathbb{R}} yields the
+cooling extremum (#{\alpha_*^+ > 0}) and population-inversion extremum
+(#{\alpha_*^- < 0}):}
+
+##{
+\alpha_*^\pm
+= -\frac{\gamma_0}{2}
+  \pm \frac{1}{2}\sqrt{16\eta\gamma_0 k\coth(u) + 64\eta k^2 + \gamma_0^2}
+= \Theta\bigl(N_p^{-1/2}\bigr).
+}
+
+\p{As #{N_p \to 0^+}, optimal polarization scales as
+#{|z_*(\alpha_*^\pm)| \sim 2\sqrt{\eta k u / \gamma_0} = O(\sqrt{N_p})}, while
+the exact local heat flux extracted from the horizon bath,
+##{
+\dot{Q}_p = -\frac{\omega}{2}\gamma_0\bigl(1 + \coth(u)\,z_*\bigr),
+}
+reaches #{\dot{Q}_p(\alpha_*^+) \sim \omega\sqrt{\eta\gamma_0 k / u} = O(N_p^{-1/2})}
+and the asymptotic extraction power obeys
+#{\dot{Q}_\infty = N_p^2\dot{Q}_p = O(N_p^{3/2})}. Setting #{\eta = 1},
+#{k = \gamma_0}, and #{\omega / (2 T_H) = 1} (#{u = N_p}), exact evaluation
+gives #{|z_*(\alpha_*^+)| \approx 0.2010},
+#{\dot{Q}_p \approx 9.549\,\omega\gamma_0}, and
+#{\dot{Q}_\infty \approx 9.549 \times 10^{-4}\,\omega\gamma_0} at
+#{N_p = 10^{-2}}, dropping to #{|z_*(\alpha_*^+)| \approx 0.02005},
+#{\dot{Q}_p \approx 99.73\,\omega\gamma_0}, and
+#{\dot{Q}_\infty \approx 9.973 \times 10^{-7}\,\omega\gamma_0} at
+#{N_p = 10^{-4}}.}
+
+\texfig{\begin{tikzpicture}[scale=0.92, >=Stealth, font=\footnotesize]
+  \draw[thin, black!12] (0,0) grid[xstep=1.6, ystep=1.24] (6.4,3.72);
+  \draw[->, thick] (-0.2, 0) -- (6.9, 0) node[right] {$\log_{10} N_p$};
+  \draw[->, thick] (0, -0.2) -- (0, 4.15) node[above] {$\log_{10}(\text{value})$};
+  \draw (0.0, 0) -- (0.0, -0.09) node[below, font=\scriptsize] {$-4$};
+  \draw (1.6, 0) -- (1.6, -0.09) node[below, font=\scriptsize] {$-3$};
+  \draw (3.2, 0) -- (3.2, -0.09) node[below, font=\scriptsize] {$-2$};
+  \draw (4.8, 0) -- (4.8, -0.09) node[below, font=\scriptsize] {$-1$};
+  \draw (6.4, 0) -- (6.4, -0.09) node[below, font=\scriptsize] {$0$};
+  \draw (0, 0.00) -- (-0.09, 0.00) node[left, font=\scriptsize] {$-6$};
+  \draw (0, 1.24) -- (-0.09, 1.24) node[left, font=\scriptsize] {$-4$};
+  \draw (0, 2.48) -- (-0.09, 2.48) node[left, font=\scriptsize] {$-2$};
+  \draw (0, 3.72) -- (-0.09, 3.72) node[left, font=\scriptsize] {$0$};
+  \draw[very thick, blue!70!black] plot[smooth] coordinates {
+    (0.0, 2.67) (1.6, 2.98) (3.2, 3.29) (4.8, 3.57) (6.4, 3.71)
+  };
+  \draw[very thick, dashed, red!70!black] plot[smooth] coordinates {
+    (0.0, 0.00) (1.6, 0.93) (3.2, 1.85) (4.8, 2.71) (6.4, 3.18)
+  };
+  \node[blue!70!black, above left, font=\scriptsize] at (3.1, 3.36) {$|z_*(\alpha_*^+)| \propto N_p^{1/2}$};
+  \node[red!70!black, below right, font=\scriptsize] at (3.1, 1.65) {$\dot{Q}_\infty / (\omega\gamma_0) \propto N_p^{3/2}$};
+\end{tikzpicture}}
