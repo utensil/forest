@@ -1,0 +1,109 @@
+\import{lens-macros}
+\meta{agent-authored}{true}
+\taxon{Example}
+\title{Euler characteristic of 7 recurring surfaces}
+\tag{lens}
+\tag{math}
+\date{2027-01-01}
+
+\p{Evaluating #{V - E + F} on explicit polygonal decompositions verifies the classification
+formulas of \ref{lens-001S} across 7 recurring surfaces. Below, the pair of pants and the
+closed genus-2 surface illustrate polygonal gluing counts directly:}
+
+\texfig{\definecolor{sBlue}{HTML}{1F5A96}
+\definecolor{sTeal}{HTML}{1B8A7A}
+\definecolor{sOrange}{HTML}{C85A17}
+\definecolor{sRed}{HTML}{C53030}
+\definecolor{sFill}{HTML}{F1F5F9}
+\begin{tikzpicture}[x=1cm, y=1cm, font=\sffamily, execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000},
+  midarr/.style={postaction={decorate}, decoration={markings, mark=at position 0.56 with {\arrow{Stealth[length=1.8mm]}}}}]
+  % Left: Two mirror-paired hexagons glued along 3 alternating seam edges -> orientable Pair of pants Sigma_{0,3}
+  \begin{scope}[shift={(0.00, 0.00)}]
+    % Front face F1 at x = -1.25
+    \fill[sFill] (-0.37,0) -- (-0.81,0.762) -- (-1.69,0.762) -- (-2.13,0) -- (-1.69,-0.762) -- (-0.81,-0.762) -- cycle;
+    \draw[sBlue, line width=1.5pt, midarr]   (-0.37,0) -- (-0.81,0.762);
+    \draw[sTeal, line width=1.5pt, midarr]   (-1.69,0.762) -- (-2.13,0);
+    \draw[sOrange, line width=1.5pt, midarr] (-1.69,-0.762) -- (-0.81,-0.762);
+    \draw[black!80, densely dashed, line width=1.1pt] (-0.81,0.762) -- (-1.69,0.762);
+    \draw[black!80, densely dashed, line width=1.1pt] (-2.13,0) -- (-1.69,-0.762);
+    \draw[black!80, densely dashed, line width=1.1pt] (-0.81,-0.762) -- (-0.37,0);
+    \foreach \a in {0,60,120,180,240,300} { \fill[black] ({-1.25+0.88*cos(\a)},{0.88*sin(\a)}) circle (1.5pt); }
+    \node[font=\footnotesize\bfseries, text=black!75] at (-1.25,0) {$F_1$};
+    \node[sBlue, font=\scriptsize]   at (-0.40,0.48) {$s_1$};
+    \node[sTeal, font=\scriptsize]   at (-2.10,0.48) {$s_2$};
+    \node[sOrange, font=\scriptsize] at (-1.25,-0.98) {$s_3$};
+
+    % Back face F2 at x = +1.25 (mirror reflection across vertical line so gluing s1,s2,s3 produces orientable Sigma_{0,3})
+    \fill[sFill] (2.13,0) -- (1.69,0.762) -- (0.81,0.762) -- (0.37,0) -- (0.81,-0.762) -- (1.69,-0.762) -- cycle;
+    \draw[sBlue, line width=1.5pt, midarr]   (0.37,0) -- (0.81,0.762);
+    \draw[sTeal, line width=1.5pt, midarr]   (1.69,0.762) -- (2.13,0);
+    \draw[sOrange, line width=1.5pt, midarr] (1.69,-0.762) -- (0.81,-0.762);
+    \draw[black!80, densely dashed, line width=1.1pt] (0.81,0.762) -- (1.69,0.762);
+    \draw[black!80, densely dashed, line width=1.1pt] (2.13,0) -- (1.69,-0.762);
+    \draw[black!80, densely dashed, line width=1.1pt] (0.81,-0.762) -- (0.37,0);
+    \foreach \a in {0,60,120,180,240,300} { \fill[black] ({1.25+0.88*cos(\a)},{0.88*sin(\a)}) circle (1.5pt); }
+    \node[font=\footnotesize\bfseries, text=black!75] at (1.25,0) {$F_2$};
+    \node[sBlue, font=\scriptsize]   at (0.40,0.48) {$s_1$};
+    \node[sTeal, font=\scriptsize]   at (2.10,0.48) {$s_2$};
+    \node[sOrange, font=\scriptsize] at (1.25,-0.98) {$s_3$};
+
+    \node[font=\footnotesize\bfseries, align=center] at (0.00,-1.68) {(a) Pair of pants $\Sigma_{0,3}$\\[-1pt]\normalfont\scriptsize $V = 6,\; E = 9,\; F = 2,\; \chi = -1$};
+  \end{scope}
+
+  % Right: Genus-2 octagon (a1 b1 a1^-1 b1^-1 a2 b2 a2^-1 b2^-1 -> V=1, E=4, F=1, chi=-2)
+  \begin{scope}[shift={(5.85, 0.00)}]
+    \fill[sFill]
+      (22.5:1.05) -- (67.5:1.05) -- (112.5:1.05) -- (157.5:1.05) --
+      (202.5:1.05) -- (247.5:1.05) -- (292.5:1.05) -- (337.5:1.05) -- cycle;
+    \draw[sBlue, line width=1.45pt, midarr]   (22.5:1.05) -- (67.5:1.05);
+    \draw[sTeal, line width=1.45pt, midarr]   (67.5:1.05) -- (112.5:1.05);
+    \draw[sBlue, line width=1.45pt, midarr]   (157.5:1.05) -- (112.5:1.05);
+    \draw[sTeal, line width=1.45pt, midarr]   (202.5:1.05) -- (157.5:1.05);
+    \draw[sOrange, line width=1.45pt, midarr] (202.5:1.05) -- (247.5:1.05);
+    \draw[sRed, line width=1.45pt, midarr]    (247.5:1.05) -- (292.5:1.05);
+    \draw[sOrange, line width=1.45pt, midarr] (337.5:1.05) -- (292.5:1.05);
+    \draw[sRed, line width=1.45pt, midarr]    (22.5:1.05) -- (337.5:1.05);
+    \foreach \a in {22.5,67.5,112.5,157.5,202.5,247.5,292.5,337.5} {
+      \fill[black] (\a:1.05) circle (1.5pt);
+    }
+    \node[sBlue, font=\scriptsize]   at (45:1.25)  {$a_1$};
+    \node[sTeal, font=\scriptsize]   at (90:1.22)  {$b_1$};
+    \node[sBlue, font=\scriptsize]   at (135:1.27) {$a_1$};
+    \node[sTeal, font=\scriptsize]   at (180:1.25) {$b_1$};
+    \node[sOrange, font=\scriptsize] at (225:1.27) {$a_2$};
+    \node[sRed, font=\scriptsize]    at (270:1.18) {$b_2$};
+    \node[sOrange, font=\scriptsize] at (315:1.27) {$a_2$};
+    \node[sRed, font=\scriptsize]    at (0:1.25)   {$b_2$};
+    \node[font=\footnotesize\bfseries, text=black!75] at (0,0) {$\Sigma_2$};
+    \node[font=\footnotesize\bfseries, align=center] at (0.00,-1.68) {(b) Genus-2 octagon gluing\\[-1pt]\normalfont\scriptsize $V = 1,\; E = 4,\; F = 1,\; \chi = -2$};
+  \end{scope}
+\end{tikzpicture}}
+
+\ul{
+  \li{\strong{Two-sphere #{S^2}} (orientable, #{g = 0}, #{b = 0}). Realized as the
+  boundary of a tetrahedron (#{V = 4}, #{E = 6}, #{F = 4}), giving #{\chi(S^2) = 2}.}
+  \li{\strong{Torus #{T^2}} (orientable, #{g = 1}, #{b = 0}). The square gluing
+  #{a b a^{-1} b^{-1}} of \ref{lens-000Y} merges all 4 corners to 1 vertex and pairs
+  opposite sides into 2 edges (#{V = 1}, #{E = 2}, #{F = 1}), giving #{\chi(T^2) = 0}.}
+  \li{\strong{Pair of pants #{\Sigma_{0, 3}}} (orientable, #{g = 0}, #{b = 3}). Gluing 2
+  mirror-paired hexagons along 3 alternating seam edges leaves 3 circular boundary cuffs
+  of 2 edges each (#{V = 6}, #{E = 9}, #{F = 2}), giving #{\chi(\Sigma_{0, 3}) = -1},
+  matching #{2 - 2g - b}.}
+  \li{\strong{Möbius band #{N_{1, 1}}} (non-orientable, #{k = 1}, #{b = 1}). Identifying
+  opposite vertical sides of a rectangle with a half-twist (\ref{lens-000B}) yields 2
+  boundary vertices, 1 interior seam plus 2 boundary edges, and 1 face (#{V = 2}, #{E = 3},
+  #{F = 1}), giving #{\chi(N_{1, 1}) = 0}, matching #{2 - k - b}.}
+  \li{\strong{Real projective plane #{\PP^2_\RR}} (non-orientable, #{k = 1}, #{b = 0}).
+  The square gluing #{a b a b} of \ref{lens-000Y} merges diagonally opposite corners into
+  2 distinct vertices and pairs opposite sides (#{V = 2}, #{E = 2}, #{F = 1}), giving
+  #{\chi(\PP^2_\RR) = 1}.}
+  \li{\strong{Klein bottle #{K^2}} (non-orientable, #{k = 2}, #{b = 0}). The square gluing
+  #{a b a^{-1} b} of \ref{lens-000Y} merges all 4 corners into 1 vertex (#{V = 1},
+  #{E = 2}, #{F = 1}), giving #{\chi(K^2) = 0}. Although #{K^2}, #{T^2}, and #{N_{1, 1}}
+  all share #{\chi = 0}, orientability and boundary count separate all three.}
+  \li{\strong{Genus-2 closed surface #{\Sigma_2}} (orientable, #{g = 2}, #{b = 0}).
+  Gluing the 8 sides of an octagon via
+  #{a_1 b_1 a_1^{-1} b_1^{-1} a_2 b_2 a_2^{-1} b_2^{-1}} merges all 8 corners to 1 vertex
+  and pairs the sides into 4 edges (#{V = 1}, #{E = 4}, #{F = 1}), giving
+  #{\chi(\Sigma_2) = -2}.}
+}
