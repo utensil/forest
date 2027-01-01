@@ -6,21 +6,30 @@
 \tag{math}
 \date{2027-01-01}
 
-\p{The character-sum identity in the proof of \ref{fask-0066} writes
-#{|E(\FF_p)| = p + 1 - t}, where the \em{trace of Frobenius} is
-#{t = -\sum_{x \in \FF_p} \chi(x^3 + ax + b)}. Hasse's theorem—cited, not proved here—bounds
+\p{Writing #{f(x) = x^3 + ax + b}, the character-sum identity in the proof of \ref{fask-0066}
+gives #{|E(\FF_p)| = p + 1 - t}, where the \em{trace of Frobenius} is
+#{t = -\sum_{x \in \FF_p} \chi(f(x))}. Hasse's theorem—cited, not proved here—bounds
 this deviation tightly around #{p + 1}:
 ##{\bigl|\,|E(\FF_p)| - (p + 1)\,\bigr| = |t| \le 2\sqrt{p}}
-\citet{§9.10}{galbraith2018mathematics}, \citet{lecture 4}{sutherland2021elliptic}. In
-particular, for #{p = 17} the Hasse interval is #{[10, 26]}, which contains both
-#{|E(\FF_{17})| = 19} (#{t = -1}) and its twist #{|E^{(3)}(\FF_{17})| = 17} (#{t = +1}).}
+\citet{§9.10}{galbraith2018mathematics}, \citet{lecture 7}{sutherland2021elliptic}. Over
+#{\FF_{17}}, the Hasse interval is #{[10, 26]}. Taking the non-square #{d = 3} on
+#{E} (\ref{fask-0064}, order #{19}, #{t = -1}) produces the quadratic twist
+##{E^{(3)} : y^2 = x^3 + x + 3,}
+which has order #{17} (#{t = +1}, checking #{19 + 17 = 36}). In #{x}-coordinate-only
+protocols, an invalid input #{x} where #{x^3 + ax + b} is a non-square moves the
+computation onto #{E^{(d)}(\FF_p)}, so implementations either validate received points or
+choose curves whose twist order also has a large prime factor
+\citet{§15.3.2}{boneh2023graduate}.}
 
 \p{\strong{Schoof's polynomial-time algorithm.} To generate cryptographic curves of known
 prime order #{n} over #{256}-bit primes, one must compute #{t} exactly rather than
 enumerating #{O(p)} residues. Schoof's algorithm computes #{t \bmod \ell} for small primes
-#{\ell} by evaluating the Frobenius characteristic equation #{\phi^2 - t\phi + p = 0} on the
-#{\ell}-torsion division polynomial modulo #{\ell}, then reconstructs #{t} via the Chinese
+#{\ell \neq p} by testing the Frobenius characteristic equation
+##{\phi^2 - \tau\phi + p_\ell = 0 \quad \text{in } \FF_p[x, y] / \bigl(\psi_\ell(x),\, y^2 - x^3 - ax - b\bigr)}
+(with #{p_\ell \equiv p \pmod{\ell}} and #{\tau \in \{0, \dots, \ell - 1\}}) modulo the
+#{\ell}-th division polynomial #{\psi_\ell}, then reconstructs #{t} via the Chinese
 remainder theorem (\ref{fask-0017}) once #{\prod \ell > 4\sqrt{p}}
-\citet{§9.10.2}{galbraith2018mathematics}, \citet{lecture 9}{sutherland2021elliptic}. The
-resulting deterministic algorithm runs in polynomial time in #{\log p} (and the
-Schoof–Elkies–Atkin refinement used in practice sits outside the present core).}
+\citet{§9.10.2}{galbraith2018mathematics},
+\citet{lecture 8}{sutherland2021elliptic}. The resulting deterministic algorithm runs in
+polynomial time in #{\log p} (and the Schoof–Elkies–Atkin refinement used in practice sits
+outside the present core).}

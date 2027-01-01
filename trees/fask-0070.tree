@@ -19,7 +19,7 @@
   solving #{e_k} discrete-log instances in prime-order subgroups of order #{q_k} for each
   #{k} and combining the congruences via the Chinese remainder theorem (\ref{fask-0017}), in
   ##{O\left(\sum_{k=1}^r e_k \bigl(\log n + \sqrt{q_k}\bigr)\right)}
-  group operations \citet{§13.2, thm. 13.2.5}{galbraith2018mathematics},
+  group operations \citet{§13.2, rem. 13.2.8}{galbraith2018mathematics},
   \citet{§16.1.2}{boneh2023graduate}.}
 }
 
@@ -28,9 +28,10 @@
   with unique integers #{0 \le i, j < m}. Then #{Q = (i m + j) P} is equivalent to
   ##{Q - i(m P) = j P,}
   so the giant step at index #{i} collides with the baby-step entry #{j}, recovering
-  #{x = i m + j}. Building the table takes #{m - 1} additions and searching takes at most
-  #{m} additions (after computing #{m P} in #{O(\log m)} steps, or directly from the table),
-  giving #{O(\sqrt{n})} group operations and storage.}
+  #{x = i m + j}. Computing #{2 P, \dots, (m - 1) P} takes #{m - 2} additions,
+  #{m P = (m - 1) P + P} takes #{1} addition, and testing #{Q - i(m P)} for
+  #{i = 0, \dots, m - 1} takes at most #{m - 1} subtractions, totaling at most
+  #{2m - 2 < 2m} group operations and #{O(\sqrt{n})} storage.}
 
   \p{For part 2, fix a prime-power factor #{q^e \parallel n} and expand the residue modulo
   #{q^e} in base #{q}:

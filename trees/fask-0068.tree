@@ -18,25 +18,26 @@ discrete-log barrier, and how do ECDSA and EdDSA differ in malleability and nonc
 \texfig{\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily,
   box/.style={draw=black,line width=0.55pt,rounded corners=2pt,
     execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000},
-    font=\sffamily\footnotesize,minimum height=1.70cm,inner sep=3.5pt,text width=#1,align=center},
+    font=\sffamily\footnotesize,minimum height=1.75cm,inner sep=3.5pt,text width=#1,align=center},
   trap/.style={draw=black,densely dashed,line width=0.55pt,rounded corners=2pt,
     execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000},
-    font=\sffamily\footnotesize,minimum height=1.70cm,inner sep=3.5pt,text width=#1,align=center},
+    font=\sffamily\footnotesize,minimum height=1.55cm,inner sep=3pt,text width=#1,align=center},
   arr/.style={-{Stealth[length=2.1mm]},line width=0.6pt},
   darr/.style={-{Stealth[length=2.1mm]},densely dashed,line width=0.55pt,black!70},
   lab/.style={font=\sffamily\scriptsize\itshape,inner sep=1.5pt,align=center,
     execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}}]
-\path (0,0.40) (11.55,-5.35);
+\path (0,0.40) (11.55,-5.55);
 \node[font=\sffamily\footnotesize\bfseries,anchor=west] at (0.05,0.08) {Discrete-log cost landscape: why generic prime-order $E(\mathbb{F}_p)$ avoids index calculus};
-\node[box=3.45cm] (G1) at (1.82,-1.45) {\textbf{Prime-order $E(\mathbb{F}_p)$}\\ {\scriptsize $n$ prime, large $k$, $t \neq 1$}\\ generic $\Theta(\sqrt{n})$ (BSGS / $\rho$)\\ {\scriptsize $256$-bit field $\approx 128$-bit barrier}};
-\node[trap=3.15cm] (G2) at (5.82,-1.45) {\textbf{Smooth order $n$}\\ $n = \prod q_i^{e_i}$\\ Pohlig--Hellman + CRT\\ {\scriptsize drops to $O(\sum e_i \sqrt{q_i})$}};
-\node[trap=3.15cm] (G3) at (9.78,-1.45) {\textbf{Low $k$ or trace $t = 1$}\\ MOV pairing $\to \mathbb{F}_{p^k}^\times$\\ Smart $p$-adic lift\\ {\scriptsize subexp.\ or $O(\log p)$}};
-\draw[darr] (G1.east) -- (G2.west);
-\draw[darr] (G2.east) -- (G3.west);
-\node[box=10.75cm,minimum height=1.35cm] (P) at (5.78,-4.35) {\textbf{Protocol layer over a safe prime-order subgroup $\langle G \rangle \le E(\mathbb{F}_p)$}\\
+\node[box=3.35cm] (G1) at (1.78,-1.70) {\textbf{Prime-order $E(\mathbb{F}_p)$}\\ {\scriptsize $n$ prime, large $k$, $t \neq 1$}\\ generic $\Theta(\sqrt{n})$ (BSGS / $\rho$)\\ {\scriptsize $256$-bit field $\approx 128$-bit barrier}};
+\draw[black!45,densely dotted,line width=0.5pt,rounded corners=2.5pt] (4.55,-2.72) rectangle (11.45,-0.42);
+\node[font=\sffamily\scriptsize\bfseries,text=black!75] at (8.00,-0.65) {Independent traps ruled out by safe parameters};
+\node[trap=3.05cm] (G2) at (6.26,-1.76) {\textbf{Smooth order $n$}\\ $n = \prod q_i^{e_i}$\\ Pohlig--Hellman + CRT\\ {\scriptsize $O(\sum e_i(\log n + \sqrt{q_i}))$}};
+\node[trap=3.05cm] (G3) at (9.74,-1.76) {\textbf{Low $k$ or trace $t = 1$}\\ MOV pairing $\to \mathbb{F}_{p^k}^\times$\\ Smart / Semaev lift\\ {\scriptsize subexp.\ or $O(\log p)$}};
+\draw[darr] (G1.east) -- node[lab,above=1.5pt] {avoids} (4.55,-1.70);
+\node[box=10.75cm,minimum height=1.35cm] (P) at (5.78,-4.55) {\textbf{Protocol layer over a safe prime-order subgroup $\langle G \rangle \le E(\mathbb{F}_p)$}\\
   ECDH secret $ab G$;\quad ECDSA $(r, s)$ with nonce $k$ (malleable $(r, -s)$; reuse leaks $x$)\\
   EdDSA deterministic $s = r + H(R, A, M)a \bmod n$ on twisted Edwards curves};
-\draw[arr] (1.82,0 |- G1.south) -- node[lab,midway,right=2mm] {safe group parameters} (1.82,0 |- P.north);
+\draw[arr] (1.78,0 |- G1.south) -- node[lab,midway,right=2mm] {safe group parameters} (1.78,0 |- P.north);
 \end{tikzpicture}}
 
 \transclude{fask-0069}
