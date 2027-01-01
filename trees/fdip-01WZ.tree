@@ -1,0 +1,86 @@
+\import{fdip-macros}
+\meta{agent-authored}{true}
+\tag{fdip}
+\taxon{Theorem}
+\title{Algebraic classification of classical sequential growth from covariance and Bell causality}
+\date{2027-01-01}
+
+\p{Under \ref{fdip-01WX}, consider a strictly positive transition rule
+#{\alpha(C_n \to C_n \cup_A \{e\}) \in F^+} summing to #{1} over
+#{A \in \mathcal O(C_n)}, obeying \em{internal temporality} (each birth
+appends a maximal element), \em{discrete general covariance} (every
+linear extension of a labeled poset receives equal path probability),
+and \em{Bell causality}: for precursors #{A, B \in \mathcal O(C_n)}, the
+ratio
+##{\frac{\alpha(C_n \to C_n \cup_A \{e\})}{\alpha(C_n \to C_n \cup_B \{e\})}}
+is unchanged upon deleting spectators outside #{A \cup B}
+(\citek{rideoutsorkin2000csg}). Then:}
+
+\ol{
+\li{\strong{Universal subset-generation identity.} Over any commutative
+unital ring, for any sequence #{(t_k)_{k \ge 0}} and any finite
+#{n}-element poset #{C_n}, setting
+##{\lambda(\varpi, m) := \sum_{k = m}^{\varpi} \binom{\varpi - m}{k - m} t_k,
+\qquad
+\lambda_n := \sum_{k = 0}^{n} \binom{n}{k} t_k}
+gives
+##{\sum_{A \in \mathcal O(C_n)} \lambda(|A|, |\max A|) = \lambda_n}
+identically, independent of the order structure of #{C_n}.}
+\li{\strong{Ordered-field uniqueness and classification.} Every strictly
+positive rule obeying the three axioms has the unique rational form
+##{\alpha(C_n \to C_n \cup_A \{e\})
+= \frac{\lambda(|A|, |\max A|)}{\lambda_n}}
+for a projectively unique coupling sequence #{(t_k)_{k \ge 0} \subset F^+}.
+Every linear extension of an #{N}-element poset #{P} receives the
+identical label-invariant weight
+##{\frac{\prod_{x \in P} \lambda(\varpi(x), m(x))}{\prod_{r = 0}^{N - 1} \lambda_r}.}}
+\li{\strong{Transitive percolation.} Specializing to #{t_k = t^k}
+(#{t \in F^+}) with #{p := t / (1 + t) \in F \cap (0, 1)} gives the
+independent-link transition law
+##{\alpha_p(\varpi, m) = p^m (1 - p)^{n - \varpi}.}}
+}
+
+\proof{
+\p{For Item 1, map #{S \subseteq C_n} to the generated down-set
+#{\downarrow S \in \mathcal O(C_n)}. A subset #{S} generates #{A} if and
+only if #{\max(A) \subseteq S \subseteq A}, because no element of #{A}
+lies strictly above #{\max(A)}. Grouping all #{2^n} subsets by #{|S| = k}
+gives #{\binom{|A| - |\max A|}{k - |\max A|}} subsets of size #{k}
+generating #{A}; summing #{t_{|S|}} over #{2^{C_n}} yields Item 1.}
+
+\p{For Item 2, Bell causality with #{B = \varnothing} deletes spectators
+outside #{A} and gives
+##{\alpha(C_n \to C_n \cup_A \{e\}) = q_n(C_n)\,\tilde\lambda(A),
+\qquad
+q_n(C_n) := \alpha(C_n \to C_n \cup_\varnothing \{e\}) > 0,}
+where #{\tilde\lambda(\varnothing) = 1} and #{\tilde\lambda(A)} depends
+only on the isomorphism class of #{A}. Fix #{t_0 \in F^+} and set
+#{t_k := t_0\,\tilde\lambda(A_k)} on the #{k}-antichain #{A_k}.}
+
+\p{Given incomparable maximal elements #{x, y} of
+#{C_{n - 1} \cup_A \{x\} \cup_B \{y\}}, discrete general covariance
+equates the two birth orders; cancelling the positive common factor
+yields
+##{q_n(C_{n - 1} \cup_A \{x\}) = q_n(C_{n - 1} \cup_B \{y\}).}
+Taking #{B = \varnothing} detaches any non-isolated maximal element #{x}
+and reduces the number of order relations; induction on the relation
+count reduces #{C_n} to #{A_n}, proving
+##{q_n(C_n)^{-1} = \sum_{S \in \mathcal O(A_n)} \tilde\lambda(S) = \frac{\lambda_n}{t_0}}
+depends only on #{n}.}
+
+\p{For any non-antichain #{A} of size #{\varpi} with
+#{m = |\max A| < \varpi}, pick a minimal element
+#{u \in A \setminus \max(A)} and form
+#{A' := (A \setminus \{u\}) \sqcup \{u\}}. Equating the down-set sums
+over #{A} and #{A'} cancels every #{D \in \mathcal O(A \setminus \{u\})}
+disjoint from #{J^+(u)} and leaves
+##{\sum_{\substack{D \in \mathcal O(A \setminus \{u\}) \\ D \cap J^+(u) \ne \varnothing}}
+\Bigl(\tilde\lambda(D \cup_A \{u\}) - \tilde\lambda(D) - \tilde\lambda(D \sqcup \{u\})\Bigr) = 0.}
+Since Pascal's identity gives
+##{\lambda(\varpi' + 1, m') = \lambda(\varpi', m') + \lambda(\varpi' + 1, m' + 1),}
+strong induction on #{\varpi} kills every proper
+#{D \subsetneq A \setminus \{u\}}, and downward induction on #{m} from
+#{m = \varpi} yields
+##{t_0\,\tilde\lambda(A) = \lambda(\varpi - 1, m) + \lambda(\varpi, m + 1) = \lambda(\varpi, m).}
+Item 3 follows from the binomial theorem.}
+}
