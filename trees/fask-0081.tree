@@ -1,0 +1,38 @@
+\import{fask-macros}
+\meta{agent-authored}{true}
+\taxon{Remark}
+\title{Complete prime-order addition formulas versus Montgomery ladders}
+\tag{fask}
+\tag{math}
+\date{2027-01-01}
+
+\p{The tangent-coordinate doubling of \ref{fask-0080} eliminates #{a} and #{b} and cuts
+modular reductions, yet doubling and addition on short Weierstrass curves remain incomplete:
+they assume finite, non-exceptional inputs. Two alternative curve-arithmetic designs remove
+exceptional cases directly from the group law:}
+
+\ul{
+  \li{\strong{Complete prime-order short-Weierstrass formulas.} Renes, Costello, and Batina
+  derived projective addition formulas in #{\mathbb{P}^2_{\FF_p}} that evaluate #{P + Q}
+  correctly for \em{every} pair #{P, Q \in E(\FF_p)}—including #{P = Q}, #{P = -Q}, and
+  #{P = \mathcal{O}}—whenever #{E(\FF_p)} has odd prime order (so it has no #{\FF_p}-rational
+  #{2}-torsion points) \citek{renes2016complete}. Each complete addition uses 12 field
+  multiplications (with simplified variants when #{a = -3} or #{a = 0}). Because complete
+  formulas eliminate every branch check by construction, they simplify constant-time code,
+  at a measurable throughput cost: in the benchmarked P-384 and P-521 kernels of
+  \citek{anthropic2026cryptonotes} (note \code{000002}), switching from guarded incomplete
+  formulas to complete addition adds roughly 71 to 79 percent overhead to full scalar
+  multiplication.}
+  \li{\strong{Montgomery #{x}-coordinate ladders and twist security.} Over a Montgomery curve
+  #{B y^2 = x^3 + A x^2 + x} (which always carries a rational #{2}-torsion point #{(0, 0)},
+  forcing cofactor #{h \ge 4}), projective #{x}-line points #{(X : Z)} support differential
+  addition (\code{xADD}) and doubling (\code{xDBL}) without computing #{y}-coordinates
+  \citet{§9.12.1}{galbraith2018mathematics}, \citet{§§3–4}{costello2017montgomery}. The
+  Montgomery ladder maintains #{(R_0, R_1) = (m P, (m + 1) P)} using one \code{xDBL}, one
+  \code{xADD}, and constant-time conditional swaps per scalar bit, running uniformly for every
+  scalar bit pattern \citet{§§4.2, 5.3}{costello2017montgomery}. Because the #{x}-line
+  formulas depend only on #{x}, an invalid input #{x} where #{x^3 + A x^2 + x} is a non-square
+  evaluates on the quadratic twist (\ref{fask-0066}), so protocols such as X25519 and X448
+  (\citek{rfc7748}, \citet{§15.3.3}{boneh2023graduate}) choose twist-secure curves whose
+  twist also has large prime-order subgroup and clamp scalars by the cofactor.}
+}

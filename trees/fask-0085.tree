@@ -1,0 +1,32 @@
+\import{fask-macros}
+\meta{agent-authored}{true}
+\taxon{Definition}
+\title{SM2 digital signature equations}
+\tag{fask}
+\tag{math}
+\date{2027-01-01}
+
+\p{Fix prime-order curve domain parameters #{(p, E, G, n)} with cofactor #{1} (for
+\code{sm2p256v1}, #{E : y^2 = x^3 + a x + b}) and a #{256}-bit cryptographic hash #{H}
+(SM3 in \citek{gbt32918}). A signer draws a private key #{d \in \{1, \dots, n - 2\}} (the
+upper bound #{n - 2} ensures #{1 + d \not\equiv 0 \pmod{n}}) and publishes public key
+#{P = d G = (x_P, y_P)}:}
+
+\ol{
+  \li{\strong{\newvocab{SM2 identity digest}.} Given a user identifier byte string #{I} of bit
+  length #{L} encoded in two bytes, the signer and verifier precompute the domain-binding hash
+  ##{Z_I = H\bigl(L \mathbin{\Vert} I \mathbin{\Vert} a \mathbin{\Vert} b \mathbin{\Vert} x_G \mathbin{\Vert} y_G \mathbin{\Vert} x_P \mathbin{\Vert} y_P\bigr),}
+  and map a message #{M} to the integer digest #{e = H(Z_I \mathbin{\Vert} M)}
+  \citek{gbt32918} (Parts 1–2).}
+  \li{\strong{\newvocab{SM2 signature}.} To sign #{M}, the signer draws a fresh ephemeral
+  nonce #{k \leftarrow \{1, \dots, n - 1\}}, computes #{k G = (x_1, y_1)}, sets
+  ##{r = (e + x_1) \bmod n, \qquad s = (1 + d)^{-1}(k - r d) \bmod n,}
+  and rejects and retries with a fresh #{k} whenever #{r = 0}, #{r + k = n}, or #{s = 0}.
+  The signature is the pair #{(r, s)} \citek{gbt32918} (Part 2).}
+  \li{\strong{\newvocab{SM2 verification}.} Given #{(M, r, s)}, the verifier checks
+  #{r, s \in \{1, \dots, n - 1\}}, computes #{e = H(Z_I \mathbin{\Vert} M)} and
+  #{t = (r + s) \bmod n} (rejecting if #{t = 0}), evaluates
+  ##{(x_1, y_1) = s G + t P,}
+  and accepts if and only if #{(x_1, y_1) \neq \mathcal{O}} and
+  #{(e + x_1) \bmod n = r} \citek{gbt32918} (Part 2).}
+}

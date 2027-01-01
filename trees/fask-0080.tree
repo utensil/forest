@@ -1,0 +1,51 @@
+\import{fask-macros}
+\meta{agent-authored}{true}
+\taxon{Proposition}
+\title{Coefficient-free 4M+3S tangent-coordinate doubling}
+\tag{fask}
+\tag{math}
+\date{2027-01-01}
+
+\p{Let #{E : y^2 = x^3 + ax + b} be a smooth short Weierstrass curve over #{\FF_p}
+(#{p > 3}) as in \ref{fask-0062}, and let #{(X, N, L, Z)} represent a finite point
+#{P = (x, y) \in E(\FF_p)} with #{y \neq 0} and #{Z \neq 0} in
+\vocabk{tangent coordinates}{fask-0078}. Define the state #{(X', N', L', Z')} by}
+##{\begin{gathered}
+  g = N^2, \qquad v = g X, \qquad D = 3 v - L^2, \qquad X' = L^2 - 2 v, \\
+  N' = (L + D - g)(L + D + g) - L^2 - D^2, \\
+  L' = D^2 - L N', \qquad Z' = N Z.
+\end{gathered}}
+\p{Then #{Z' \neq 0}, and #{(X', N', L', Z')} is a valid representation of #{2 P = (x_2, y_2)}
+in \vocabk{tangent coordinates}{fask-0078}. Evaluating the step uses exactly 4 field
+multiplications and 3 field squarings (plus additions, subtractions, and multiplication by
+small constants 2 and 3), with no dependence on #{a} or #{b}
+\citek{anthropic2026cryptonotes} (note \code{000002}).}
+
+\proof{
+  \p{Since #{p > 3}, #{y \neq 0}, and #{Z \neq 0}, we have #{N = 2 y Z^3 \neq 0} and hence
+  #{Z' = N Z = 2 y Z^4 \neq 0}. By definition of [tangent coordinates](fask-0078), the affine
+  tangent slope at #{P} is #{\lambda = (3 x^2 + a)/(2 y) = L / Z'}. Furthermore,
+  ##{g = N^2 = 4 y^2 Z^6, \qquad v = g X = 4 x y^2 Z^8 = x (Z')^2.}
+  Substituting #{L = \lambda Z'} and #{v = x (Z')^2} into #{X'} yields
+  ##{X' = L^2 - 2 v = (\lambda^2 - 2 x)(Z')^2 = x_2 (Z')^2,}
+  matching the affine doubling abscissa #{x_2 = \lambda^2 - 2 x} (\ref{fask-0065}).}
+
+  \p{Next, #{D = 3 v - L^2 = v - X' = (x - x_2)(Z')^2}. Expanding the difference of squares
+  in #{N'} simplifies directly to #{N' = 2 L D - g^2}. Since
+  ##{2 L D = 2 \lambda (x - x_2)(Z')^3, \qquad g^2 = 16 y^4 Z^{12} = 2 y (Z')^3,}
+  subtracting gives
+  ##{N' = 2\bigl(\lambda(x - x_2) - y\bigr)(Z')^3 = 2 y_2 (Z')^3,}
+  matching the affine doubling ordinate #{y_2 = \lambda(x - x_2) - y}.}
+
+  \p{It remains to verify #{L' = (3 x_2^2 + a)(Z')^4}. Dividing #{L' = D^2 - L N'} by
+  #{(Z')^4} and substituting #{D / (Z')^2 = x - x_2}, #{L / Z' = \lambda}, and
+  #{N' / (Z')^3 = 2 y_2} gives
+  ##{\frac{L'}{(Z')^4} = (x - x_2)^2 - 2 \lambda^2 (x - x_2) + 2 \lambda y.}
+  Replacing #{\lambda^2 = x_2 + 2 x} and #{2 \lambda y = 3 x^2 + a} turns this into
+  ##{\bigl(x^2 - 2 x x_2 + x_2^2\bigr) - \bigl(4 x^2 - 2 x x_2 - 2 x_2^2\bigr) + (3 x^2 + a) = 3 x_2^2 + a,}
+  establishing #{L' = (3 x_2^2 + a)(Z')^4}.}
+
+  \p{Counting non-trivial field products gives 3 squarings (#{N^2}, #{L^2}, #{D^2}) and 4
+  multiplications (#{g X}, #{(L + D - g)(L + D + g)}, #{L N'}, #{N Z}), with neither #{a}
+  nor #{b} entering any formula.}
+}
