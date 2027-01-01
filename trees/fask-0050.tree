@@ -1,0 +1,53 @@
+\import{fask-macros}
+\meta{agent-authored}{true}
+\taxon{Remark}
+\title{Subexponential factoring barriers: Quadratic Sieve and Number Field Sieve}
+\tag{fask}
+\tag{math}
+\date{2027-01-01}
+
+\p{Pollard's #{\rho} method depends only on the smallest prime factor #{p} of #{N}, but for a
+balanced semiprime #{p \approx q \approx N^{1/2}} its #{\tilde{O}(N^{1/4})} complexity is
+still exponential in the bit length #{\log_2 N}. Modern general-purpose factoring algorithms
+break out of exponential time by combining smoothness estimates with linear algebra over
+#{\FF_2}, achieving subexponential running time expressed through the standard
+#{L}-notation \citet{§15.1, Def. 15.1.5}{galbraith2018mathematics}:
+##{L_N[\alpha, c] = \exp\Bigl((c + o(1)) (\ln N)^{\alpha} (\ln \ln N)^{1 - \alpha}\Bigr),
+\quad 0 \le \alpha \le 1,\; c > 0.}}
+
+\p{Here #{\alpha = 0} is polynomial in #{\ln N}, #{\alpha = 1} is exponential in #{\ln N}
+(polynomial in #{N}), and #{0 < \alpha < 1} interpolates strictly between the two.}
+
+\ul{
+  \li{\strong{Quadratic Sieve (QS).} Generalizing Dixon's random-squares method, QS searches
+  values #{Q(x) = (x + \lfloor \sqrt{N} \rfloor)^2 - N} near #{\sqrt{N}} that are
+  #{B}-smooth over a factor base #{\mathcal{B}} of primes up to #{B} for which #{N} is a
+  quadratic residue (of size at most #{\pi(B)}) \citet{§15.2}{galbraith2018mathematics},
+  \citet{§§15.3–15.4.2}{shoup2008computational}. Collecting more than #{|\mathcal{B}|} smooth
+  relations yields an exponent-vector matrix over #{\FF_2} with a nontrivial kernel vector;
+  multiplying the corresponding squares produces #{X^2 \equiv Y^2 \pmod N}, splitting #{N}
+  via #{\gcd(X - Y, N)} with probability at least #{1/2} for an odd composite with at least
+  two distinct prime factors. Balancing factor-base size against the smoothness density of
+  #{N^{1/2 + o(1)}}-sized values gives heuristic complexity #{L_N[1/2, 1]}.}
+  \li{\strong{General Number Field Sieve (GNFS).} Rather than sieving integers of size
+  #{N^{1/2}}, GNFS chooses a monic irreducible polynomial #{f(X) \in \ZZ[X]} of degree
+  #{d \approx (3 \ln N / \ln \ln N)^{1/3}} and a root #{m \in \ZZ} with
+  #{f(m) \equiv 0 \pmod N}, defining a ring homomorphism #{\ZZ[\theta] \to \ZZ_N} via
+  #{\theta \mapsto m} \citet{§15.4}{galbraith2018mathematics}, \citet{§15.5}{shoup2008computational}.
+  Sieving pairs #{(a, b)} (#{b \ge 1}) where both #{a - bm} and the algebraic norm
+  #{b^d f(a/b)} of #{a - b\theta} are simultaneously smooth shrinks the tested norms from
+  #{N^{1/2}} to #{N^{O(1/d)}}, lowering the heuristic complexity
+  \citet{§15.4}{galbraith2018mathematics}, \citet{§1.1}{boneh1999twenty} to
+  ##{L_N\bigl[1/3, (64/9)^{1/3}\bigr], \qquad (64/9)^{1/3} \approx 1.923.}}
+}
+
+\p{\strong{Security-parameter consequence and cross-family preview.} Because GNFS runs in
+#{L_N[1/3, (64/9)^{1/3}]} time rather than exponential time, achieving a #{128}-bit classical
+factoring barrier requires RSA moduli of roughly #{3072} bits (with #{2048}-bit moduli
+commonly placed near #{112} bits of classical strength), far larger than the #{256}-bit prime
+fields sufficient for elliptic-curve groups in Part III. Full GNFS algebraic-number-theory
+derivations (ideal class groups, quadratic characters, and block Lanczos linear algebra) sit
+outside the present scope; the closing chapter of Part II examines attacks that break RSA
+padding and implementations without factoring #{N}, Part V uses lattice basis reduction to
+recover small RSA roots and short decryption exponents, and Part VI shows how Shor's quantum
+algorithm collapses factoring to polynomial time.}

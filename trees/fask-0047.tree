@@ -1,0 +1,53 @@
+\import{fask-macros}
+\meta{agent-authored}{true}
+\taxon{Proposition}
+\title{Pollard's #{p - 1} smooth-order factoring criterion}
+\tag{fask}
+\tag{math}
+\date{2027-01-01}
+
+\p{Let #{N > 1} be a composite integer, let #{B \ge 2} be an integer smoothness bound, and
+let #{M \ge 1} be any multiple of
+##{L_B = \lcm\{1, 2, \dots, B\} = \prod_{r \le B\text{ prime}} r^{\lfloor \log_r B \rfloor},}
+for example #{M = L_B} or #{M = B!}. Suppose #{N} has a prime factor #{p} whose
+multiplicative group order #{p - 1} is #{B}-powersmooth (every prime power dividing
+#{p - 1} is at most #{B}), and choose a base #{a \in \{2, \dots, N - 1\}}
+\citet{§12.3}{galbraith2018mathematics}. Then:}
+\ul{
+  \li{either #{\gcd(a, N)} is already a nontrivial divisor of #{N};}
+  \li{or #{\gcd(a, N) = 1}, and #{p} divides #{g = \gcd(a^M - 1, N)}.}
+}
+\p{In the second case, if #{N} has another prime factor #{q} such that the multiplicative
+order #{\ord_q(a)} of #{a} modulo #{q} does not divide #{M}, then #{g} is a nontrivial
+divisor of #{N}.}
+
+\proof{
+  \p{If #{\gcd(a, N) > 1}, then because #{1 < a < N} we have #{1 < \gcd(a, N) \le a < N},
+  so #{\gcd(a, N)} is already a nontrivial divisor of #{N}.}
+
+  \p{Assume instead that #{\gcd(a, N) = 1}, which implies #{\gcd(a, p) = 1}. Factor
+  #{p - 1} into powers of distinct primes (the empty product when #{p = 2}):
+  ##{p - 1 = \prod_i r_i^{k_i}.}
+  By the powersmoothness hypothesis, every prime power #{r_i^{k_i}} is at most #{B}, so each
+  divides #{L_B}. Because these prime powers are pairwise coprime, their product #{p - 1}
+  divides #{L_B} and hence divides #{M}.}
+
+  \p{Write #{M = c(p - 1)} for a positive integer #{c}. By Fermat's theorem
+  (\ref{fask-0016}), #{a^{p - 1} \equiv 1 \pmod p}. Raising both sides to the #{c}-th power
+  yields
+  ##{a^M = (a^{p - 1})^c \equiv 1 \pmod p.}
+  Thus #{p} divides both #{a^M - 1} and #{N}, giving #{p \mid g} and therefore #{g \ge p > 1}.}
+
+  \p{Finally, suppose #{N} has a prime factor #{q} such that the multiplicative order of #{a}
+  modulo #{q} does not divide #{M}. Then #{a^M \not\equiv 1 \pmod q}, so #{q} divides neither
+  #{a^M - 1} nor #{g}. Since #{q \mid N}, this forces #{g < N}, proving #{1 < g < N}.}
+}
+
+\p{\strong{Arithmetic cost.} Evaluating #{a^M \bmod N} by binary repeated squaring
+(\ref{fask-0013}) requires #{O((\log M)(\log N)^2)} bit operations. For the least common
+multiple #{L_B}, Chebyshev's bound gives #{\log L_B = O(B)} \citet{§5.1}{shoup2008computational},
+so the work grows linearly in the smoothness bound #{B} rather than exponentially in #{\log p}
+\citet{§12.3, lem. 12.3.5 and ex. 12.3.6}{galbraith2018mathematics}. When #{N} is squarefree
+and every prime factor of #{N} has a #{B}-powersmooth order (or more generally whenever
+#{a^M \equiv 1 \pmod N}), the greatest common divisor equals #{N}, and one backs up through
+intermediate exponents or switches to another base.}

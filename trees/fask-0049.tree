@@ -1,0 +1,36 @@
+\import{fask-macros}
+\meta{agent-authored}{true}
+\taxon{Remark}
+\title{Pollard's #{\rho} cycle-finding walk}
+\tag{fask}
+\tag{math}
+\date{2027-01-01}
+
+\p{Even when every prime factor #{p} of #{N} has a large prime divisor in #{p - 1}, a
+polynomial iteration modulo #{N} still beats trial division dramatically
+\citet{§14.9}{galbraith2018mathematics}. Fix a small constant #{c \not\equiv 0, -2 \pmod N},
+define #{f(x) = x^2 + c \bmod N}, pick a starting residue #{x_0}, and generate the sequence
+#{x_{i+1} = f(x_i)}. Because reduction modulo #{p} is a ring homomorphism
+#{\ZZ_N \to \ZZ_p}, the hidden projected sequence #{x_i \bmod p} evolves under the same map
+#{x \mapsto x^2 + c \bmod p} on a set of size #{p}.}
+
+\p{\strong{Birthday heuristic and Floyd's cycle detector.} Modeling #{f \bmod p} as a random
+map on #{\ZZ_p}, the birthday paradox predicts a collision #{x_i \equiv x_j \pmod p}
+(#{i < j}) after an expected #{O(p^{1/2})} steps, after which the projected sequence enters a
+cycle (giving the method its #{\rho} shape). To detect that collision in constant memory,
+Floyd's tortoise-and-hare walk starts at #{y_0 = x_0} and advances one state by one step and
+a second state by two steps:
+##{x_k = f(x_{k-1}), \quad y_k = x_{2k} = f(f(y_{k-1})), \quad g_k = \gcd(|x_k - y_k|, N).}
+Once #{k} is at least the preperiod and is a multiple of the cycle length modulo #{p}, #{p}
+divides #{g_k}. Provided the walk modulo #{q} has not collided at the same step, #{g_k}
+splits #{N} in heuristic time #{\tilde{O}(p^{1/2}) = \tilde{O}(N^{1/4})} and #{O(\log N)}
+space. If #{g_k = N}, one restarts with a different constant #{c} or seed #{x_0}.}
+
+\p{\strong{Paper-sized trace on #{N = 91 = 7 \cdot 13}.} Set #{f(x) = x^2 + 1 \bmod 91} and
+#{x_0 = 2}. The sequence modulo #{91} begins #{2, 5, 26, 40, 54, 5, \dots}. Modulo #{7} this
+projects to #{2, 5, 5, 5, \dots} (entering a fixed point at step #{1}), whereas modulo #{13}
+it projects to #{2, 5, 0, 1, 2, 5, \dots} (period #{4}). Already at Floyd step #{k = 1}, the
+tortoise sits at #{x_1 = 5} and the hare at #{y_1 = x_2 = 26}, giving
+##{\gcd(|26 - 5|, 91) = \gcd(21, 91) = 7,}
+which recovers #{91 = 7 \cdot 13} immediately. (By contrast, advancing to #{k = 4} reaches
+#{x_4 = y_4 = 54} and #{\gcd(0, 91) = 91}, illustrating simultaneous collision.)}

@@ -1,0 +1,55 @@
+\import{fask-macros}
+\meta{agent-authored}{true}
+\taxon{Proposition}
+\title{Las Vegas factoring from a multiple of the Carmichael exponent}
+\tag{fask}
+\tag{math}
+\date{2027-01-01}
+
+\p{Let #{N = pq} be a product of two distinct odd primes, and let #{k > 0} be any
+positive multiple of #{\lambda(N)} (in particular #{k = ed - 1} for any RSA exponent pair
+with #{ed > 1} and #{ed \equiv 1 \pmod{\lambda(N)}}). Write #{k = 2^s t} with #{s \ge 1}
+and #{t} odd. Choose #{a} uniformly at random from #{\{1, \dots, N - 1\}}: if
+#{\gcd(a, N) > 1}, it yields a prime factor directly; otherwise, computing
+#{y_j := a^{2^j t} \bmod N} for #{j = 0, \dots, s - 1} finds an index #{j} with
+#{y_j \not\equiv \pm 1 \pmod N} and #{y_j^2 \equiv 1 \pmod N}—yielding
+#{\gcd(y_j - 1, N) \in \{p, q\}}—with probability at least #{1/2}
+\citet{§10.4}{shoup2008computational}, \citet{§1.1, fact 1}{boneh1999twenty}.}
+
+\proof{
+\p{Any draw with #{\gcd(a, N) > 1} factors #{N} immediately; condition therefore on a
+uniform #{a \leftarrow \ZZ_N^\times}. Write #{p - 1 = 2^u m_p} and #{q - 1 = 2^v m_q}
+with #{m_p, m_q} odd and #{u, v \ge 1}, assuming without loss of generality that
+#{u \le v}. Under \ref{fask-0017}, #{\ZZ_N^\times \cong \ZZ_p^\times \times \ZZ_q^\times},
+and by \ref{fask-0023} each factor is cyclic, splitting into its #{2}-primary and
+odd-order parts.}
+
+\p{Because #{\lambda(N) = \lcm(p - 1, q - 1)} divides #{k = 2^s t}, both odd parts
+#{m_p} and #{m_q} divide #{t}, while #{\gcd(t, 2) = 1} and #{s \ge v}. Raising a
+uniform unit #{a} to the power #{t} therefore annihilates the odd-order factors and maps
+#{\ZZ_N^\times} surjectively onto the #{2}-Sylow subgroup #{C_{2^u} \times C_{2^v}}, so
+#{(a^t \bmod p,\, a^t \bmod q)} is uniformly distributed over #{C_{2^u} \times C_{2^v}}.}
+
+\p{Let #{\nu_p := \log_2 \ord_p(a^t) \in \{0, \dots, u\}} and
+#{\nu_q := \log_2 \ord_q(a^t) \in \{0, \dots, v\}}. Whenever #{\nu_p \neq \nu_q}, set
+#{j := \max(\nu_p, \nu_q) - 1 \in \{0, \dots, v - 1\}}. On the side with larger order,
+#{y_j = a^{2^j t}} has order #{2} and hence equals #{-1} modulo that prime, while on the
+other side it equals #{+1}. Thus #{y_j \not\equiv \pm 1 \pmod N}, #{y_j^2 \equiv 1 \pmod N},
+and #{\gcd(y_j - 1, N)} recovers the prime where #{y_j \equiv 1}.}
+
+\p{In #{C_{2^u}}, there is #{1} element with #{\nu_p = 0} and #{2^{i - 1}} elements with
+#{\nu_p = i} for each #{1 \le i \le u}, and similarly for #{C_{2^v}}. Independence across
+the two CRT coordinates gives
+##{
+\begin{aligned}
+\Pr[\nu_p = \nu_q]
+&= \frac{1}{2^{u + v}}\left(1 + \sum_{i=1}^u 2^{i - 1} \cdot 2^{i - 1}\right)
+ = \frac{1}{2^{u + v}}\left(1 + \frac{4^u - 1}{3}\right) \\
+&= \frac{4^u + 2}{3 \cdot 2^{u + v}}
+ \le \frac{4^u + 2}{3 \cdot 4^u}
+ = \frac{1}{3} + \frac{2}{3 \cdot 4^u} \le \frac{1}{2},
+\end{aligned}
+}
+since #{u \le v} and #{u \ge 1}. Therefore #{\Pr[\nu_p \neq \nu_q] \ge 1/2}, and repeating
+#{r} independent trials factors #{N} with probability at least #{1 - 2^{-r}}.}
+}

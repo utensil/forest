@@ -1,0 +1,25 @@
+\import{fask-macros}
+\meta{agent-authored}{true}
+\taxon{Discussion}
+\title{Hiding the Carmichael exponent behind a semiprime}
+\tag{fask}
+\tag{math}
+\date{2027-01-01}
+
+\p{In \ref{fask-0017}, factoring a product #{N = pq} of two distinct primes splits the unit
+group into #{\ZZ_N^\times \cong \ZZ_p^\times \times \ZZ_q^\times}, exposing both Euler's
+totient #{\varphi(N) = (p - 1)(q - 1)} and the Carmichael exponent
+#{\lambda(N) = \lcm(p - 1, q - 1)}.
+Given a public exponent #{e > 1} coprime to #{\lambda(N)}, the keyholder runs
+\ref{fask-0012} to compute #{d = e^{-1} \bmod \lambda(N)} in #{O((\log N)^2)} bit
+operations and recovers #{m} from #{c = m^e \bmod N} via #{c^d \bmod N}
+\citet{§24.1}{galbraith2018mathematics}, \citet{§10.3}{boneh2023graduate}.}
+
+\p{Knowing #{\varphi(N)} reveals #{p} and #{q} immediately and deterministically: since
+#{p + q = N - \varphi(N) + 1} and #{pq = N}, the prime factors are the roots of
+#{X^2 - (N - \varphi(N) + 1)X + N = 0}. For #{N = 55} and #{\varphi(55) = 40}, this gives
+#{X^2 - 16X + 55 = (X - 5)(X - 11)}. Three structural questions then govern the RSA
+trapdoor: whether #{m^{ed} \equiv m \pmod N} still holds when #{\gcd(m, N) > 1} or when
+#{N} has a repeated prime factor, whether knowing only #{(e, d)} suffices to factor #{N},
+and how key generation tests large random primes without being fooled by composite
+pseudoprimes.}

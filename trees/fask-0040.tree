@@ -1,0 +1,38 @@
+\import{fask-macros}
+\meta{agent-authored}{true}
+\taxon{Example}
+\title{Hand-worked RSA at modulus 55, CRT decryption, and failure at 25}
+\tag{fask}
+\tag{math}
+\date{2027-01-01}
+
+\p{Set #{p = 5}, #{q = 11}, #{N = 55}, and #{e = 3} \citet{§24.1}{galbraith2018mathematics}.
+By \ref{fask-0017}, #{\varphi(55) = 40} and #{\lambda(55) = \lcm(4, 10) = 20}. Inverting
+#{e = 3} gives #{d = 7 \bmod \lambda(55)} (since #{3 \cdot 7 = 21 \equiv 1 \pmod{20}})
+and #{d' = 27 \bmod \varphi(55)} (since #{3 \cdot 27 = 81 \equiv 1 \pmod{40}}). Both
+exponents invert #{c = 17^3 \equiv 18 \pmod{55}}:
+##{
+18^7 \equiv 17 \pmod{55}, \qquad
+18^{27} \equiv 17 \pmod{55}.
+}
+Even a non-unit such as #{m = 5} survives: #{5^3 = 125 \equiv 15 \pmod{55}} and
+#{15^7 \equiv 5 \pmod{55}}.}
+
+\p{Using \ref{fask-0017}, the keyholder accelerates decryption by reducing the exponent
+modulo #{p - 1 = 4} and #{q - 1 = 10}, setting #{d_p := 7 \bmod 4 = 3},
+#{d_q := 7 \bmod 10 = 7}, and #{y := q^{-1} \bmod p = 11^{-1} \bmod 5 = 1}. For #{c = 18}:
+##{
+\begin{aligned}
+m_p &= (18 \bmod 5)^3 \equiv 3^3 \equiv 2 \pmod 5, \\
+m_q &= (18 \bmod 11)^7 \equiv 7^7 \equiv 6 \pmod{11}, \\
+m   &= m_q + \bigl(y(m_p - m_q) \bmod p\bigr) q = 6 + 1 \cdot 11 = 17.
+\end{aligned}
+}
+For a #{k}-bit modulus #{N = pq} with balanced #{(k/2)}-bit primes, two #{(k/2)}-bit
+exponentiations cut schoolbook decryption cost roughly by a factor of 4 compared to direct
+powering modulo #{N}.}
+
+\p{By contrast, take the non-squarefree modulus #{N = 25 = 5^2} with #{\lambda(25) = 20},
+#{e = 3}, and #{d = 7}. Although #{ed = 21 \equiv 1 \pmod{\lambda(25)}} inverts every
+unit in #{\ZZ_{25}^\times}, the non-unit #{m = 5} fails completely:
+#{5^{21} \equiv 0 \not\equiv 5 \pmod{25}}.}

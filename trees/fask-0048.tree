@@ -1,0 +1,39 @@
+\import{fask-macros}
+\meta{agent-authored}{true}
+\taxon{Example}
+\title{Factoring #{299 = 13 \cdot 23} by #{p - 1} and Fermat squares}
+\tag{fask}
+\tag{math}
+\date{2027-01-01}
+
+\p{The composite #{N = 299 = 13 \cdot 23} illustrates two distinct structural weaknesses of
+an unprotected semiprime: one factor has a smooth group order #{p - 1}, and the two factors
+lie close together.}
+
+\p{\strong{Pollard's #{p - 1} method.} Observe that #{13 - 1 = 12 = 2^2 \cdot 3} is
+#{4}-powersmooth, while #{23 - 1 = 22 = 2 \cdot 11} contains the larger prime factor #{11}.
+Take base #{a = 2} and smoothness bound #{B = 4}. Both standard choices of exponent
+#{M} from \ref{fask-0047} \citet{§12.3}{galbraith2018mathematics} split #{299} immediately:}
+\ul{
+  \li{With the least common multiple #{M = \lcm\{1, 2, 3, 4\} = 12}, repeated squaring
+  modulo #{299} gives #{2^4 = 16}, #{2^8 = 256 \equiv -43 \pmod{299}}, and
+  ##{2^{12} = 2^8 \cdot 2^4 \equiv (-43) \cdot 16 = -688 \equiv 209 \pmod{299}.}
+  Componentwise, #{2^{12} \equiv 1 \pmod{13}}, while #{2^{11} = 2048 = 23 \cdot 89 + 1}
+  implies #{2^{12} \equiv 2 \pmod{23}}. Therefore the greatest common divisor extracts #{13}:
+  ##{\gcd(209 - 1, 299) = \gcd(208, 299) = 13.}}
+  \li{With the simpler factorial exponent #{M = 4! = 24}, one further squaring yields
+  ##{2^{24} \equiv 209^2 = 43681 \equiv 27 \pmod{299},}
+  matching #{27 \equiv 1 \pmod{13}} and #{27 \equiv 4 \pmod{23}}. Taking the greatest common
+  divisor again splits the modulus:
+  ##{\gcd(27 - 1, 299) = \gcd(26, 299) = 13, \qquad 299 / 13 = 23.}}
+}
+
+\p{\strong{Fermat's difference of squares.} Any odd composite #{N = pq} satisfies
+##{N = \left(\frac{p + q}{2}\right)^2 - \left(\frac{q - p}{2}\right)^2 = x^2 - y^2.}
+Searching integers #{x \ge \lceil \sqrt{N} \rceil} until #{x^2 - N} is a perfect square
+succeeds quickly whenever #{|q - p|} is small compared to #{N^{1/4}}. For #{N = 299},
+#{\lfloor \sqrt{299} \rfloor = 17}, so the very first candidate is #{x = 18}:
+##{18^2 - 299 = 324 - 299 = 25 = 5^2,}
+yielding #{299 = (18 - 5)(18 + 5) = 13 \cdot 23} in a single step. Together these two
+calculations explain why RSA prime generators avoid primes that are unusually close to one
+another as well as primes whose #{p - 1} splits into tiny factors.}

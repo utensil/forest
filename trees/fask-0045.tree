@@ -1,0 +1,41 @@
+\import{fask-macros}
+\meta{agent-authored}{true}
+\title{Integer factorization barriers}
+\tag{fask}
+\tag{math}
+\date{2027-01-01}
+
+\p{The trapdoor of [[fask-0038]] holds only if recovering #{p} and #{q} from #{N = pq}
+remains far harder than modular exponentiation. Trial division costs #{O(N^{1/2})}, yet
+algebraic structure in #{\ZZ_N^\times}, pseudorandom walks modulo an unknown factor, and
+smoothness of small quadratic or algebraic residues lower the classical factoring barrier
+from exponential to subexponential time.}
+
+\p{How do smooth group orders, pseudorandom cycle finding, and congruent squares progressively
+reduce the asymptotic cost of factoring a composite modulus #{N}, and why does the General
+Number Field Sieve set the classical size requirement for RSA moduli?}
+
+\texfig{\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily,
+  box/.style={draw=black,line width=0.55pt,rounded corners=2pt,
+    execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000},
+    font=\sffamily\footnotesize,minimum height=1.45cm,inner sep=3pt,text width=#1,align=center},
+  arr/.style={-{Stealth[length=2.1mm]},line width=0.6pt},
+  lab/.style={font=\sffamily\scriptsize\itshape,inner sep=1.5pt,align=center,
+    execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}}]
+\path (0,0.35) (11.55,-4.00);
+\node[font=\sffamily\footnotesize\bfseries,anchor=west] at (0.05,0.05) {Classical integer-factorization complexity ladder for a balanced semiprime $N = pq$};
+\node[box=2.00cm] (B1) at (1.06,-1.55) {\textbf{Trial division}\\ $O(N^{1/2})$\\ {\scriptsize exponential}};
+\node[box=2.40cm] (B2) at (3.94,-1.55) {\textbf{Pollard $\rho$ / $p-1$}\\ $\tilde{O}(N^{1/4})$ / $\tilde{O}(B)$\\ {\scriptsize cycle or $B$-smooth}};
+\node[box=2.25cm] (B3) at (6.94,-1.55) {\textbf{Quadratic Sieve}\\ $L_N[1/2, 1]$\\ {\scriptsize congruent squares}};
+\node[box=2.66cm] (B4) at (10.08,-1.55) {\textbf{Number Field Sieve}\\ $L_N[1/3, (64/9)^{1/3}]$\\ {\scriptsize algebraic smooth}};
+\draw[arr] (B1.east) -- (B2.west);
+\draw[arr] (B2.east) -- (B3.west);
+\draw[arr] (B3.east) -- (B4.west);
+\draw[arr] (1.06,-3.05) -- node[lab,below=1.5mm] {faster asymptotic factoring (requires larger RSA modulus $N$ to maintain $128$-bit classical security)} (10.08,-3.05);
+\end{tikzpicture}}
+
+\transclude{fask-0046}
+\transclude{fask-0047}
+\transclude{fask-0048}
+\transclude{fask-0049}
+\transclude{fask-0050}
