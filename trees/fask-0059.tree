@@ -1,0 +1,23 @@
+\import{fask-macros}
+\meta{agent-authored}{true}
+\taxon{Remark}
+\title{Machine-checked RSA specifications in the pinned cryptography corpus}
+\tag{fask}
+\tag{math}
+\date{2027-01-01}
+
+\p{The pinned research corpus \citek{anthropic2026cryptonotes} (commit \code{a9d52cd52f})
+illustrates how modern formalization work interacts with standardized RSA specifications in
+its note \code{000014-standards} (\em{Cryptographic standards in Lean, clause by clause}). That
+library transcribes #{88} published standards—including \citek{fips1865} (RSA, ECDSA, EdDSA,
+and prime generation), \citek{rfc8017} (PKCS 1 v2.2), and \citek{rfc9474} (RSA blind
+signatures)—into executable Lean 4 definitions paired with per-clause conformance tables.}
+
+\p{\strong{What is verified and what is not.} Within the RSA family, \code{000014-standards}
+checks cross-document agreement—proving that blind RSA signatures produced under
+\citek{rfc9474} are accepted by the \citek{rfc8017} verifier—and records exact specification
+ambiguities uncovered during transcription, notably that \citek{rfc9474} blind-signature
+encoding uses one bit fewer than the modulus bit length whereas §4.2 of the printed RFC
+states the full modulus length. At the same time, the corpus explicitly draws its evidence
+boundary: \code{000014-standards} formalizes functional input–output specifications without
+game-based security proofs, constant-time guarantees, or any new results on [[fask-0045]].}

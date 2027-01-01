@@ -1,0 +1,52 @@
+\import{fask-macros}
+\meta{agent-authored}{true}
+\title{RSA padding games and faults}
+\tag{fask}
+\tag{math}
+\date{2027-01-01}
+
+\p{Even when factoring #{N = pq} remains beyond [[fask-0045]], raw modular exponentiation
+#{m \mapsto m^e \bmod N} fails the active security models of [[fask-0024]]. Determinism and
+multiplicative homomorphism enable small-exponent broadcast recovery, chosen-ciphertext
+conformance-oracle attacks, and single-fault CRT key extraction.}
+
+\p{How do algebraic attacks and partial-decryption oracles collapse naive RSA encryption and
+signatures without factoring #{N}, why does a single CRT computation fault recover #{p} and
+#{q}, and how do OAEP, PSS, and RSA-KEM restructure the interface to meet active game
+definitions?}
+
+\texfig{\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily,
+  box/.style={draw=black,line width=0.55pt,rounded corners=2pt,
+    execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000},
+    font=\sffamily\footnotesize,minimum height=1.65cm,inner sep=3.5pt,text width=#1,align=center},
+  def/.style={draw=black,line width=0.65pt,rounded corners=2pt,
+    execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000},
+    font=\sffamily\footnotesize,minimum height=1.65cm,inner sep=3.5pt,text width=#1,align=center},
+  side/.style={draw=black,densely dashed,line width=0.55pt,rounded corners=2pt,
+    execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000},
+    font=\sffamily\footnotesize,minimum height=1.25cm,inner sep=4.5pt,text width=#1,align=center},
+  arr/.style={-{Stealth[length=2.1mm]},line width=0.6pt},
+  darr/.style={-{Stealth[length=2.1mm]},densely dashed,line width=0.55pt,black!70},
+  lab/.style={font=\sffamily\scriptsize\itshape,inner sep=1.5pt,align=center,
+    execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}}]
+\path (0,0.40) (11.55,-5.20);
+\node[font=\sffamily\footnotesize\bfseries,anchor=west] at (0.05,0.08) {From textbook RSA to active-query defenses: attacks and structural repairs};
+\node[box=2.40cm] (R1) at (1.25,-1.60) {\textbf{Textbook RSA}\\ $m \mapsto m^e \bmod N$\\ {\scriptsize deterministic,}\\ {\scriptsize homomorphic}};
+\node[box=2.50cm] (R2) at (5.68,-1.60) {\textbf{PKCS \#1 v1.5}\\ {\scriptsize\texttt{00||02||PS||00||M}}\\ {\scriptsize randomized,}\\ {\scriptsize non-CCA}};
+\node[def=2.65cm] (R3) at (10.18,-1.60) {\textbf{OAEP, PSS, KEM}\\ {\scriptsize Feistel mask or $H(r)$}\\ {\scriptsize IND-CCA /}\\ {\scriptsize EUF-CMA in ROM}};
+\draw[arr] (R1.east) -- node[lab,above=1.2mm] {malleability\\ Håstad CRT} (R2.west);
+\draw[arr] (R2.east) -- node[lab,above=1.2mm] {conformance\\ oracle} (R3.west);
+\node[side=10.40cm] (F) at (5.72,-4.20) {\textbf{Orthogonal implementation channel: CRT fault (Bellcore)}\\
+  Corrupting $s_p$ while $s_q$ stays exact yields $\gcd(\tilde{s}^e - m, N) = q$ in one query;\\
+  PSS salt hides $m$, and verifying $\tilde{s}^e \equiv m \pmod N$ before release detects faults};
+\draw[darr] (F.north) -- node[lab,midway,right=2mm] {breaks deterministic signatures (e.g., v1.5) when $m$ is known} (5.72,-2.52);
+\end{tikzpicture}}
+
+\transclude{fask-0052}
+\transclude{fask-0053}
+\transclude{fask-0054}
+\transclude{fask-0055}
+\transclude{fask-0056}
+\transclude{fask-0057}
+\transclude{fask-0058}
+\transclude{fask-0059}

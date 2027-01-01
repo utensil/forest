@@ -1,0 +1,47 @@
+\import{fask-macros}
+\meta{agent-authored}{true}
+\taxon{Example}
+\title{Multiplicative malleability and Håstad's broadcast attack at #{e = 3}}
+\tag{fask}
+\tag{math}
+\date{2027-01-01}
+
+\p{Two paper-sized calculations show how textbook RSA collapses under small public exponents
+and active decryption queries without factoring any modulus
+\citet{§24.4.1, ex. 24.4.1}{galbraith2018mathematics}, \citet{§§2.2, 4.2}{boneh1999twenty}.}
+
+\p{\strong{Chosen-ciphertext blinding at #{N = 55}.} Take the key from \ref{fask-0040}
+(#{N = 55 = 5 \cdot 11}, #{e = 3}, #{d = 7}) and challenge ciphertext
+#{c = 17^3 \equiv 18 \pmod{55}}. Forbidden from querying #{c} itself, an IND-CCA adversary
+picks #{r = 2}, forms the blinded ciphertext
+##{c' = c \cdot 2^3 \equiv 18 \cdot 8 = 144 \equiv 34 \pmod{55},}
+and submits #{c' \neq c} to the decryption oracle. The oracle returns
+#{m' = 34^7 \equiv 34 \pmod{55}}. Multiplying by #{2^{-1} \equiv 28 \pmod{55}} recovers
+#{m \equiv 34 \cdot 28 = 952 \equiv 17 \pmod{55}}.}
+
+\p{\strong{Håstad's CRT broadcast recovery at #{e = 3}.} Suppose the same unpadded message
+#{m} is encrypted with #{e = 3} under three pairwise coprime RSA moduli:
+##{N_1 = 5 \cdot 11 = 55, \quad N_2 = 17 \cdot 23 = 391, \quad N_3 = 29 \cdot 41 = 1189.}
+Every prime factor here satisfies #{p \equiv 2 \pmod 3}, so #{\gcd(3, \lambda(N_i)) = 1} for
+all three keys. Take #{m = 37 < \min(N_1, N_2, N_3)}. The broadcast ciphertexts are
+##{
+\begin{aligned}
+c_1 &= 37^3 \equiv 53 \pmod{55}, \\
+c_2 &= 37^3 \equiv 214 \pmod{391}, \\
+c_3 &= 37^3 \equiv 715 \pmod{1189}.
+\end{aligned}
+}
+Because #{N_1, N_2, N_3} are pairwise coprime with product
+#{N^* = N_1 N_2 N_3 = 25{,}569{,}445}, applying the Chinese remainder theorem (\ref{fask-0017})
+with #{M_i = N^* / N_i} and inverses #{y_i = M_i^{-1} \bmod N_i} (giving #{y_1 = 24},
+#{y_2 = 4}, #{y_3 = 658}) reconstructs the unique residue #{C \in \{0, \dots, N^* - 1\}}
+satisfying #{C \equiv c_i \pmod{N_i}}:
+##{
+\begin{aligned}
+C &= (53 \cdot 464{,}899 \cdot 24 + 214 \cdot 65{,}395 \cdot 4 + 715 \cdot 21{,}505 \cdot 658) \bmod N^* \\
+  &= 50{,}653.
+\end{aligned}
+}
+Since #{0 \le m < N_i} for each #{i}, we have #{m^3 < N^*}, so no modular wraparound
+occurred and #{C = m^3} holds over #{\ZZ}. Taking the ordinary integer cube root yields
+#{m = C^{1/3} = 37} immediately, without factoring any #{N_i}.}

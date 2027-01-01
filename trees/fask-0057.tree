@@ -1,0 +1,48 @@
+\import{fask-macros}
+\meta{agent-authored}{true}
+\taxon{Remark}
+\title{OAEP IND-CCA in the random-oracle model versus PSS and RSA-KEM}
+\tag{fask}
+\tag{math}
+\date{2027-01-01}
+
+\p{Replacing deterministic or unauthenticated PKCS 1 v1.5 encodings with provably secure
+constructions exposed subtle obstructions in how trapdoor permutations interact with random
+oracles. Three distinct design paths clarify what security proof each RSA standard actually
+enjoys:}
+
+\ul{
+  \li{\strong{OAEP: Shoup's separation and the FOPS rescue.} Bellare and Rogaway introduced
+  Optimal Asymmetric Encryption Padding (OAEP) as a two-round Feistel mask over a random
+  seed, aiming to lift any one-way trapdoor permutation to [IND-CCA security](fask-0029) in
+  the random-oracle model (\ref{fask-0036}). Shoup \citek{shoup2001oaep} demonstrated a
+  black-box separation: there exist one-way trapdoor permutations for which plain OAEP is
+  not IND-CCA secure, while proposing a strengthened variant OAEP+ that avoids the
+  obstruction \citet{§12.8.5}{boneh2023graduate}. Fujisaki, Okamoto, Pointcheval, and Stern
+  \citek{fujisaki2001rsa} then proved that OAEP achieves IND-CCA security in the
+  random-oracle model whenever the underlying trapdoor permutation is \em{partial-domain
+  one-way} (finding even the masked data-block portion of the preimage—the leading bits in
+  Bellare–Rogaway's layout or the trailing bits in \citek{rfc8017}—is hard), and showed that
+  the RSA function itself reduces partial-domain one-wayness back to standard RSA
+  inversion—rescuing RSA-OAEP at the cost of a non-tight quadratic security loss
+  \citet{§12.8.4, thm. 12.13}{boneh2023graduate}, \citet{§24.7.2}{galbraith2018mathematics}.
+  Even so, RSA-OAEP remains sensitive to implementation side channels: Manger's attack shows
+  that leaking merely whether the leading byte of #{(c')^d \bmod N} is \code{0x00} restores a
+  Bleichenbacher-style decryption oracle \citet{§12.8.4}{boneh2023graduate}.}
+  \li{\strong{Tight RSA signatures (PSS).} Plain Full-Domain Hash signatures
+  (#{s = H(M)^d \bmod N}) suffer a tightness loss proportional to the number of hash or
+  signing queries in the random-oracle reduction
+  \citet{§24.6.1, thm. 24.6.1}{galbraith2018mathematics}, \citet{§13.3.1}{boneh2023graduate}.
+  Incorporating a fresh random salt per signature achieves a tight [EUF-CMA](fask-0033)
+  reduction to the RSA assumption in the random-oracle model—analyzed for salted FDH in
+  \citet{§13.5}{boneh2023graduate} and realized without expanding signature size by RSA-PSS
+  \citet{§24.6.1}{galbraith2018mathematics}, \citet{§8.1}{rfc8017}.}
+  \li{\strong{Padding-free key encapsulation (RSA-KEM).} Rather than encoding an arbitrary
+  message into #{\ZZ_N}, RSA-KEM picks a uniformly random #{r \leftarrow \ZZ_N}, outputs the
+  encapsulation #{c = r^e \bmod N}, and derives the symmetric key as #{K = H(r)} for a
+  [key encapsulation mechanism](fask-0029) paired with [authenticated encryption](fask-0030)
+  (hybrid pipeline, \ref{fask-0028}) \citek{shoup2001kem}, \citet{§12.3.1}{boneh2023graduate}.
+  Because every #{c \in \ZZ_N} decapsulates cleanly with no padding format to parse or
+  reject, RSA-KEM eliminates conformance-oracle surfaces altogether and enjoys a tight
+  IND-CCA proof directly from the standard RSA assumption in the random-oracle model.}
+}
