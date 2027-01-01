@@ -904,6 +904,22 @@ vec3 gradRoman(vec3 p) {
     );
 }
 
+float dAxes(vec3 p) {
+    vec3 a = abs(p);
+    float dx = a.x <= 0.505 ? length(p.yz) : length(vec3(a.x - 0.505, p.yz));
+    float dy = a.y <= 0.505 ? length(p.zx) : length(vec3(p.x, a.y - 0.505, p.z));
+    float dz = a.z <= 0.505 ? length(p.xy) : length(vec3(p.xy, a.z - 0.505));
+    return min(dx, min(dy, dz));
+}
+
+float dPinches(vec3 p) {
+    vec3 a = abs(p);
+    return min(
+        length(vec3(a.x - 0.5, p.yz)),
+        min(length(vec3(p.x, a.y - 0.5, p.z)), length(vec3(p.xy, a.z - 0.5)))
+    );
+}
+
 void mainImage(out vec4 fragColor, in vec2 fragCoord) {
     vec2 uv = (2.0 * fragCoord - iResolution.xy) / iResolution.y;
     float ang = 0.48 * iTime + 0.63;
@@ -924,15 +940,18 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord) {
 
     float bestT = 1e5;
     vec3 bestCol = vec3(0.0);
-    int steps = 112;
+    int steps = 180;
     float dt = (tMax - tMin) / float(steps);
     float prevT = tMin;
     float prevF = fRoman(ro + prevT * rd);
+    float prev2F = prevF;
 
-    for (int i = 1; i <= 112; i++) {
+    for (int i = 1; i <= 180; i++) {
         float curT = tMin + float(i) * dt;
         vec3 curP = ro + curT * rd;
         float curF = fRoman(curP);
+        bool hit = false;
+        float ht = curT;
         if (prevF * curF <= 0.0) {
             float a = prevT, bb = curT, fa = prevF;
             for (int k = 0; k < 6; k++) {
@@ -940,9 +959,21 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord) {
                 float fm = fRoman(ro + m * rd);
                 if (fa * fm <= 0.0) { bb = m; } else { a = m; fa = fm; }
             }
-            float ht = 0.5 * (a + bb);
+            ht = 0.5 * (a + bb);
+            hit = true;
+        } else if (prevF < prev2F && prevF < curF && prevF < 2.5e-4) {
+            float a = prevT - dt, bb = curT;
+            for (int k = 0; k < 6; k++) {
+                float m1 = a + 0.382 * (bb - a);
+                float m2 = a + 0.618 * (bb - a);
+                if (abs(fRoman(ro + m1 * rd)) < abs(fRoman(ro + m2 * rd))) { bb = m2; } else { a = m1; }
+            }
+            ht = 0.5 * (a + bb);
+            if (abs(fRoman(ro + ht * rd)) < 1.2e-4) { hit = true; }
+        }
+        if (hit) {
             vec3 hp = ro + ht * rd;
-            if (max(abs(hp.x), max(abs(hp.y), abs(hp.z))) <= 0.51) {
+            if (max(abs(hp.x), max(abs(hp.y), abs(hp.z))) <= 0.505) {
                 bestT = ht;
                 vec3 g = gradRoman(hp);
                 vec3 n = length(g) > 1e-5 ? normalize(g) : vec3(0.0, 0.0, 1.0);
@@ -950,18 +981,36 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord) {
                 vec3 lig = normalize(vec3(0.55, -0.45, 0.78));
                 float dif = max(dot(n, lig), 0.0);
                 float rim = pow(max(1.0 - max(dot(n, -rd), 0.0), 0.0), 2.5);
-                vec3 base = vec3(0.72, 0.79, 0.86);
-                bestCol = base * (0.28 + 0.72 * dif) + vec3(0.22) * rim;
+                float seam = 1.0 - smoothstep(0.014, 0.036, dAxes(hp));
+                vec3 base = mix(vec3(0.72, 0.79, 0.86), vec3(0.16, 0.42, 0.70), seam);
+                bestCol = base * (0.28 + 0.72 * dif) + vec3(0.20) * rim;
                 break;
             }
         }
+        prev2F = prevF;
         prevT = curT;
         prevF = curF;
+    }
+
+    // Highlight the three orthogonal self-crossing axes (blue) and 6 pinch points (red)
+    float t = tMin;
+    for (int i = 0; i < 72; i++) {
+        vec3 p = ro + t * rd;
+        float da = dAxes(p) - 0.011;
+        float dp = dPinches(p) - 0.025;
+        float d = min(da, dp);
+        if (d < 0.0015 && t < bestT + 0.015) {
+            bestT = t;
+            bestCol = (dp < da) ? vec3(0.78, 0.18, 0.18) : vec3(0.16, 0.42, 0.72);
+            break;
+        }
+        t += max(d, 0.002);
+        if (t > tMax || t > bestT + 0.015) break;
     }
 
     if (bestT > 1e4) { fragColor = vec4(0.0); return; }
     fragColor = vec4(pow(clamp(bestCol, 0.0, 1.0), vec3(0.4545)), 1.0);
 }
->>>\figcaption{Interactive raymarched Steiner Roman surface showing its 4 tetrahedral lobes and the three orthogonal self-crossing axes meeting at the origin (hover to orbit).}}}
+>>>\figcaption{Interactive raymarched Steiner Roman surface showing its 4 tetrahedral lobes, the three orthogonal self-crossing axes (blue), and the 6 pinch points (red) (hover to orbit).}}}
 
 \related{\ref{ag-004T}}
