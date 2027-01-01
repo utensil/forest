@@ -1,0 +1,76 @@
+\import{fdip-macros}
+\meta{agent-authored}{true}
+\tag{fdip}
+\taxon{Proposition}
+\title{Nilpotent strictly causal incidence propagators and alternating commutator forms}
+\date{2027-01-01}
+
+\p{Under \ref{fdip-01X5}, let #{F} be any commutative unital ring, let
+#{I(P; F)} be Rota's incidence algebra (\citek{rota1964foundations}, as
+in \vocabk{equivariant causal-star soldering}{fdip-01WQ}), and define
+the \em{strictly causal ideal}
+##{J(P; F) := \bigl\{X \in I(P; F) : X(x, x) = 0 \text{ for all } x \in P\bigr\}}
+(which equals the Jacobson radical of #{I(P; F)} whenever #{F} is a
+field). Then:}
+
+\ol{
+\li{\strong{Universal nilpotency and polynomial retarded propagators.}
+The ideal #{J(P; F)} is nilpotent of index at most #{h(P)}:
+##{J(P; F)^{h(P)} = 0.}
+Consequently, for every strictly causal kernel #{X \in J(P; F)} and
+every #{a, b \in F}, the element #{1 - b X} is invertible in #{I(P; F)}
+and defines an exact finite polynomial retarded propagator
+##{G_R(X) := a X (1 - b X)^{-1}
+= a \sum_{k = 1}^{h(P) - 1} b^{k - 1} X^k \in J(P; F).}
+This covers simultaneously Johnston's #{2}-dimensional causal-relation
+kernel (#{X = C}, where #{C(x, y) = 1} for #{x \prec y}) and
+#{4}-dimensional Huygens covering-link kernel (#{X = L}, where
+#{L(x, y) = 1} for #{x \lessdot y}; \citek{johnston2008propagators},
+\citek{johnston2009propagator}).}
+\li{\strong{Alternating scalar Pauli–Jordan operator without
+automorphisms or complex numbers.} Define the retarded operator
+#{T_R \in \operatorname{End}_F(F^P)} on #{C^0(\Delta(P); F) = F^P} by
+##{(T_R f)(y) := \sum_{x \prec y} G_R(X)(x, y)\, f(x),}
+and define the opposite-algebra advanced transpose
+#{G_A \in J(P^{\mathrm{op}}; F)} by #{G_A(y, x) := G_R(X)(x, y)} for
+#{x \prec y}, acting by
+##{(T_A f)(x) := \sum_{y \succ x} G_A(y, x)\, f(y)
+= \sum_{y \succ x} G_R(X)(x, y)\, f(y).}
+With respect to the counting pairing
+##{\langle u, v \rangle := \sum_{x \in P} u(x) v(x)
+\qquad \bigl(u, v \in F^P\bigr),}
+the Pauli–Jordan commutator operator
+#{\Delta_X := T_R - T_A \in \operatorname{End}_F(F^P)} is strictly
+alternating in every characteristic (including #{\operatorname{char} F = 2}):
+##{\langle u, \Delta_X u \rangle = 0 \qquad \bigl(u \in F^P\bigr).}
+The construction requires zero poset automorphisms, zero matrix
+representations, and zero complex numbers. It acts on the scalar
+#{0}-cochain carrier #{C^0(\Delta(P); F)}; internal group or spinor
+fibers remain separate.}
+}
+
+\proof{
+\p{For Item 1, by definition of incidence convolution, for any
+#{X_1, \dots, X_r \in J(P; F)} and #{x \preceq y},
+##{(X_1 * \dots * X_r)(x, y)
+= \sum_{x = z_0 \prec z_1 \prec \dots \prec z_r = y}
+X_1(z_0, z_1) \cdots X_r(z_{r - 1}, z_r),}
+because every factor vanishes on diagonal pairs #{z_{j - 1} = z_j}. Each
+summand corresponds to a strictly increasing #{(r + 1)}-chain in #{P}.
+Since no chain in #{P} has more than #{h(P)} elements, the sum is empty
+for #{r = h(P)}, proving #{J(P; F)^{h(P)} = 0}. Direct multiplication
+gives
+##{(1 - b X)\sum_{k = 0}^{h(P) - 1} b^k X^k
+= 1 - b^{h(P)} X^{h(P)} = 1,}
+establishing the polynomial formula for #{G_R(X)}.}
+
+\p{For Item 2, expanding the counting pairing for any #{u \in F^P} gives
+##{\langle u, T_R u \rangle
+= \sum_{y \in P} u(y) \sum_{x \prec y} G_R(X)(x, y)\, u(x)
+= \sum_{x \prec y} G_R(X)(x, y)\, u(x) u(y).}
+Reordering the identical finite sum by #{x} yields
+##{\sum_{x \in P} u(x) \sum_{y \succ x} G_R(X)(x, y)\, u(y)
+= \langle u, T_A u \rangle.}
+Subtracting proves #{\langle u, \Delta_X u \rangle = 0} over every
+commutative unital ring #{F}.}
+}
