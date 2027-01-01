@@ -1,0 +1,38 @@
+\import{fask-macros}
+\meta{agent-authored}{true}
+\taxon{Proposition}
+\title{Bellcore CRT fault factorization from a single corrupted signature}
+\tag{fask}
+\tag{math}
+\date{2027-01-01}
+
+\p{Let #{N = pq} be a product of two distinct odd primes, let #{e \ge 2} satisfy
+#{\gcd(e, \lambda(N)) = 1} with decryption exponent #{d = e^{-1} \bmod \lambda(N)}, and let
+#{m \in \ZZ_N} be a known message representative. Suppose a signer computes
+#{s_p = m^{d \bmod (p - 1)} \bmod p} and #{s_q = m^{d \bmod (q - 1)} \bmod q} and recombines
+them via the Chinese remainder theorem (\ref{fask-0017}), but a transient fault corrupts
+exactly one branch—producing #{\tilde{s}_p \not\equiv s_p \pmod p} while keeping
+#{\tilde{s}_q \equiv s_q \pmod q}. Then the resulting faulty signature #{\tilde{s} \in \ZZ_N}
+splits #{N} in a single greatest common divisor computation
+\citet{§16.4.3}{boneh2023graduate}, \citet{§5.2}{boneh1999twenty}, \citek{boneh1997faults}:
+##{\gcd(\tilde{s}^e - m, N) = q.}}
+
+\proof{
+  \p{Write #{d_p := d \bmod (p - 1)} and #{d_q := d \bmod (q - 1)}. Because
+  #{ed \equiv 1 \pmod{\lambda(N)}} and both #{p - 1} and #{q - 1} divide #{\lambda(N)}, we
+  have #{e d_p \equiv 1 \pmod{p - 1}} and #{e d_q \equiv 1 \pmod{q - 1}}. Since #{e \ge 2}
+  and #{d_p, d_q \ge 1}, both products satisfy #{e d_p \ge 2} and #{e d_q \ge 2}.}
+
+  \p{Applying universal RSA correctness (\ref{fask-0041}) to the prime modulus #{q} gives
+  ##{\tilde{s}^e \equiv \tilde{s}_q^e \equiv s_q^e \equiv m^{e d_q} \equiv m \pmod q,}
+  so #{q} divides #{\tilde{s}^e - m}.}
+
+  \p{Applying \ref{fask-0041} to the prime modulus #{p} likewise shows that
+  #{x \mapsto x^{d_p} \bmod p} is a two-sided inverse to #{x \mapsto x^e \bmod p} on all of
+  #{\ZZ_p}; in particular, #{x \mapsto x^e \bmod p} is injective on #{\ZZ_p}. Since
+  #{\tilde{s}_p \not\equiv s_p \pmod p}, it follows that
+  ##{\tilde{s}^e \equiv \tilde{s}_p^e \not\equiv s_p^e \equiv m \pmod p,}
+  so #{p} does not divide #{\tilde{s}^e - m}. Because #{N = pq} with distinct primes
+  #{p} and #{q}, the only common divisor of #{\tilde{s}^e - m} and #{N} greater than #{1} is
+  #{q}, proving #{\gcd(\tilde{s}^e - m, N) = q}.}
+}

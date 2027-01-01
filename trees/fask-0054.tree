@@ -1,0 +1,57 @@
+\import{fask-macros}
+\meta{agent-authored}{true}
+\taxon{Proposition}
+\title{Homomorphic conformance-oracle interval narrowing on PKCS 1 v1.5}
+\tag{fask}
+\tag{math}
+\date{2027-01-01}
+
+\p{Let #{N} be a #{k}-byte squarefree RSA modulus (#{2^{8(k-1)} \le N < 2^{8k}}, #{k \ge 3})
+with public exponent #{e \ge 2} and decryption exponent #{d}, and set #{B := 2^{8(k-2)}}.
+Define the PKCS 1 v1.5 conformance oracle #{\mathcal{O}} to output #{1} on a ciphertext
+#{c'} if its canonical decryption #{m' = (c')^d \bmod N \in \{0, \dots, N - 1\}} satisfies
+##{2B \le m' \le 3B - 1}
+(matching the leading bytes #{\mathtt{0x00} \mathbin{\Vert} \mathtt{0x02}}) and #{0} otherwise. Let #{c = m^e \bmod N}
+with #{m} known to lie in #{[a, b] \subseteq [2B, 3B - 1]}. If an integer #{s \ge 1}
+satisfies #{\mathcal{O}(c \cdot s^e \bmod N) = 1}, then there exists an integer #{r} in the
+finite range
+##{\left\lceil \frac{as - 3B + 1}{N} \right\rceil \le r \le \left\lfloor \frac{bs - 2B}{N} \right\rfloor}
+such that #{m} belongs to the narrowed interval
+##{\left[\max\Bigl(a,\, \left\lceil \frac{2B + rN}{s} \right\rceil\Bigr),\;
+         \min\Bigl(b,\, \left\lfloor \frac{3B - 1 + rN}{s} \right\rfloor\Bigr)\right],}
+whose width is at most #{(B - 1) / s} \citet{§12.8.3}{boneh2023graduate},
+\citet{§5.3}{boneh1999twenty}.}
+
+\proof{
+  \p{By multiplicativity modulo #{N} and universal RSA correctness (\ref{fask-0041}),
+  decrypting #{c' = c \cdot s^e \bmod N} yields #{m' = ((m s)^e)^d \bmod N = m s \bmod N}.
+  Because #{\mathcal{O}(c') = 1}, there exists a unique integer #{r} such that
+  #{m' = ms - rN} satisfies
+  ##{2B \le ms - rN \le 3B - 1,}
+  or equivalently #{2B + rN \le ms \le 3B - 1 + rN}.}
+
+  \p{Since #{a \le m \le b} and #{s \ge 1}, we have #{as \le ms \le bs}. Combining these
+  bounds with the inequality above yields
+  ##{as - (3B - 1) \le rN \le bs - 2B.}
+  Dividing by #{N > 0} and using that #{r} is an integer restricts #{r} to the stated finite
+  range.}
+
+  \p{For this integer #{r}, dividing by #{s \ge 1} and using that #{m} is an integer forces
+  ##{\left\lceil \frac{2B + rN}{s} \right\rceil \le m \le \left\lfloor \frac{3B - 1 + rN}{s} \right\rfloor.}
+  Intersecting with #{[a, b]} yields the stated interval, whose width is at most
+  ##{\frac{3B - 1 + rN}{s} - \frac{2B + rN}{s} = \frac{B - 1}{s}.}}
+}
+
+\p{\strong{Adaptive convergence and contrast with CBC padding oracles.} Bleichenbacher's
+adaptive chosen-ciphertext attack maintains a union of candidate intervals for #{m} and
+iteratively searches for conforming multipliers. Once the union collapses to a single
+interval #{[a, b]}, choosing an integer
+##{r_i \ge \left\lceil \frac{2(b s_{i-1} - 2B)}{N} \right\rceil}
+and testing multipliers #{s_i} in the search range
+##{\left\lceil \frac{2B + r_i N}{b} \right\rceil \le s_i \le \left\lfloor \frac{3B - 1 + r_i N}{a} \right\rfloor}
+forces a unique integer #{r_i} and roughly halves the interval width per conforming hit,
+recovering #{m} in heuristic #{O(k)} hits (roughly #{10^6} oracle queries for #{1024}-bit
+RSA) \citet{§12.8.3}{boneh2023graduate}. Unlike symmetric CBC padding-oracle attacks—which
+flip bytes of the preceding ciphertext block to read XOR masks byte by byte—this attack
+exploits the global multiplicative homomorphism #{c \mapsto c \cdot s^e \bmod N} across the
+full modulus and requires only a single-bit conformance signal, including timing differences.}

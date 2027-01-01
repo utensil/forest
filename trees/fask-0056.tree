@@ -1,0 +1,40 @@
+\import{fask-macros}
+\meta{agent-authored}{true}
+\taxon{Example}
+\title{CRT fault key recovery on #{N = 55} and the role of PSS salt}
+\tag{fask}
+\tag{math}
+\date{2027-01-01}
+
+\p{Return to the RSA key of \ref{fask-0040}: #{N = 5 \cdot 11 = 55}, #{e = 3}, #{d = 7},
+with CRT parameters #{d_5 = 3}, #{d_{11} = 7}, and #{y = 11^{-1} \bmod 5 = 1}
+\citet{§16.4.3}{boneh2023graduate}, \citek{boneh1997faults}. Suppose the signer signs the
+known deterministic message representative #{m = 17}:}
+\ul{
+  \li{\strong{Fault-free CRT signature.} Computing modulo #{5} and #{11} separately gives
+  ##{
+  \begin{aligned}
+  s_5    &= (17 \bmod 5)^3 = 2^3 \equiv 3 \pmod 5, \\
+  s_{11} &= (17 \bmod 11)^7 = 6^7 \equiv 8 \pmod{11}.
+  \end{aligned}
+  }
+  CRT recombination produces #{s = 8 + (1 \cdot (3 - 8) \bmod 5) \cdot 11 = 8}, which
+  verifies via #{8^3 = 512 \equiv 17 \pmod{55}}.}
+  \li{\strong{Single-branch fault extraction.} Suppose a hardware glitch flips #{s_5} from
+  #{3} to #{\tilde{s}_5 = 4} while leaving #{\tilde{s}_{11} = 8} intact. Recombination emits
+  ##{\tilde{s} = 8 + \bigl(1 \cdot (4 - 8) \bmod 5\bigr) \cdot 11 = 8 + 1 \cdot 11 = 19.}
+  Observing only #{(N, e, m, \tilde{s})}, the attacker computes
+  #{\tilde{s}^3 = 19^3 = 6859 \equiv 39 \pmod{55}} and applies \ref{fask-0055}:
+  ##{\gcd(39 - 17, 55) = \gcd(22, 55) = 11, \qquad 55 / 11 = 5.}}
+}
+
+\p{\strong{Why randomized PSS mitigates—and verification prevents—the attack.} The formula
+#{\gcd(\tilde{s}^e - m, N)} requires the attacker to know the exact encoded representative
+#{m \in \ZZ_N}. Deterministic signature encodings (such as PKCS 1 v1.5 signatures) expose
+#{m} directly from the message #{M}. By contrast, randomized RSASSA-PSS (\citek{rfc8017},
+\citek{fips1865}) hashes a fresh random salt into #{m} and masks it inside the encoded
+block: when #{\tilde{s}} is corrupted modulo #{p}, computing #{\tilde{s}^e \bmod N} destroys
+the mask across all bytes, hiding the salt and hence #{m} from an attacker unless the salt
+leaks or is reused. Independent of padding, checking #{\tilde{s}^e \equiv m \pmod N}
+before releasing #{\tilde{s}} detects any single-branch CRT fault at the cost of one fast
+public exponentiation.}

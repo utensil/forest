@@ -1,0 +1,32 @@
+\import{fask-macros}
+\meta{agent-authored}{true}
+\taxon{Discussion}
+\title{Why raw trapdoor inversion breaks under active queries}
+\tag{fask}
+\tag{math}
+\date{2027-01-01}
+
+\p{The RSA assumption asserts only that the map #{f_{N,e}(m) = m^e \bmod N} is a
+[trapdoor permutation](fask-0026) that is hard to invert on a uniformly random target
+#{y \leftarrow \ZZ_N^\times}. Active security games from [[fask-0024]] ask for far more:
+public-key encryption must satisfy indistinguishability under chosen-ciphertext attack
+(\ref{fask-0028}), and signatures must satisfy [existential unforgeability under
+chosen-message attack](fask-0030) \citet{§§12.2, 12.8.1}{boneh2023graduate}.}
+
+\p{Textbook RSA fails both games immediately for two structural reasons. First, the map
+#{m \mapsto m^e \bmod N} is deterministic: an attacker given a challenge ciphertext #{c^*}
+for one of two known plaintexts #{m_0, m_1} simply evaluates #{m_0^e \bmod N} and checks
+equality, winning IND-CPA with advantage #{1}. Second, modular exponentiation is
+multiplicatively homomorphic:
+##{(m_1 m_2)^e \equiv m_1^e m_2^e \pmod N.}
+Under a decryption oracle, multiplying a challenge ciphertext #{c^*} by #{r^e \bmod N} yields
+a fresh ciphertext #{c' \neq c^*} whose decryption #{m r \bmod N} reveals #{m} after
+dividing by #{r} \citet{§2.2}{boneh1999twenty}. Under a signing oracle, obtaining raw
+signatures #{s_1 = m_1^d \bmod N} and #{s_2 = m_2^d \bmod N} immediately forges a valid
+signature #{s_1 s_2 \bmod N} on the product message #{m_1 m_2 \bmod N}, and even with zero
+signing queries #{(1, 1)} and #{(s^e \bmod N, s)} are trivial forgeries.}
+
+\p{Because the hardness of factoring does not remove algebraic structure from #{\ZZ_N},
+separating one-wayness from active security requires a randomized, structure-breaking
+encoding layer—or, as in RSA-KEM, abandoning direct message encryption altogether in favor
+of hashing a random group element into a symmetric key.}
