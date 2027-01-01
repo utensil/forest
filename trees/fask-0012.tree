@@ -1,0 +1,80 @@
+\import{fask-macros}
+\meta{agent-authored}{true}
+\taxon{Proposition}
+\title{Extended Euclidean algorithm and modular inversion}
+\tag{fask}
+\tag{math}
+\date{2027-01-01}
+
+\p{Let #{a, b \in \ZZ} be not both zero with #{|a| \ge |b|}. The extended Euclidean
+algorithm computes integers #{g = \gcd(a, b)}, #{u}, and #{v} satisfying the Bézout
+identity
+##{
+au + bv = g
+}
+in #{O((\log(|a| + 2))^2)} bit operations. Consequently, for any integer #{N \ge 2}, a
+residue class #{a \bmod N} lies in the \vocabk{unit group}{fask-0010} #{\ZZ_N^\times} if
+and only if #{\gcd(a, N) = 1}, and its inverse modulo #{N} is computable in
+#{O((\log N)^2)} bit operations \citet{§§3.3, 4.1–4.3}{shoup2008computational}.}
+
+\proof{
+\p{Replacing #{a, b} by #{|a|, |b|} adjusts only signs in #{u, v}, so assume
+#{a \ge b \ge 0} with #{a > 0}. If #{b = 0}, returning #{(a, 1, 0)} satisfies
+#{au + bv = a} immediately; assume therefore that #{a \ge b \ge 1}. Initialize
+#{(r_0, u_0, v_0) := (a, 1, 0)} and #{(r_1, u_1, v_1) := (b, 0, 1)}. While #{r_i > 0},
+set #{q_i := \lfloor r_{i-1} / r_i \rfloor} and update
+##{
+\begin{aligned}
+r_{i+1} &:= r_{i-1} - q_i r_i, \\
+u_{i+1} &:= u_{i-1} - q_i u_i, \qquad
+v_{i+1} := v_{i-1} - q_i v_i.
+\end{aligned}
+}}
+
+\p{Because remainders satisfy #{0 \le r_{i+1} < r_i} for all #{i \ge 1}, the loop halts
+at some index #{t \ge 1} with #{r_{t+1} = 0}. Induction preserves #{r_i = a u_i + b v_i},
+and the relation #{r_{i-1} = q_i r_i + r_{i+1}} ensures that #{(r_{i-1}, r_i)} and
+#{(r_i, r_{i+1})} share the exact same set of common divisors. Thus #{r_t} divides both
+#{a} and #{b} while every common divisor of #{a} and #{b} divides #{r_t}, giving
+#{r_t = \gcd(a, b)} and #{a u_t + b v_t = r_t}.}
+
+\p{At each step with #{r_{i+1} > 0}, either #{r_i \le r_{i-1}/2} (forcing
+#{r_{i+1} < r_{i-1}/2}) or #{r_i > r_{i-1}/2} (forcing #{q_i = 1} and
+#{r_{i+1} = r_{i-1} - r_i < r_{i-1}/2}). Remainders therefore halve every two steps,
+giving #{t = O(\log(b + 2))}.}
+
+\p{To bound the Bézout coefficients, induction from #{u_0 v_1 - v_0 u_1 = 1} yields the
+determinant invariant
+##{
+u_{i-1} v_i - v_{i-1} u_i = (-1)^{i-1} \qquad (1 \le i \le t + 1).
+}
+Eliminating #{b} and #{a} between the Bézout identities at steps #{i - 1} and #{i}, and
+noting that the signs of #{u_i} and #{v_i} alternate for #{i \ge 1} while
+#{r_{i-1} \ge 1}, gives
+##{
+\begin{aligned}
+a &= |v_i r_{i-1} - v_{i-1} r_i| = |v_i|\,r_{i-1} + |v_{i-1}|\,r_i \ge |v_i|, \\
+b &= |u_{i-1} r_i - u_i r_{i-1}| = |u_i|\,r_{i-1} + |u_{i-1}|\,r_i \ge |u_i|
+\end{aligned}
+}
+for every index #{1 \le i \le t + 1}.}
+
+\p{Write #{\ell(m) := \lfloor \log_2 m \rfloor + 1} for the bit length of #{m \ge 1}. By
+schoolbook division and multiplication \citet{§3.3}{shoup2008computational}, step #{i}
+uses #{O(\ell(q_i)\,\ell(a))} bit operations. The quotients telescope against #{r_0 = a}:
+##{
+\prod_{i=1}^t q_i \le \prod_{i=1}^t \frac{r_{i-1}}{r_i} = \frac{r_0}{r_t} \le a.
+}
+Taking logarithms and summing over all #{t} steps gives
+##{
+\sum_{i=1}^t \ell(q_i)\,\ell(a)
+\le \ell(a)\left(\sum_{i=1}^t \log_2 q_i + t\right)
+= O\bigl((\log(a + 2))^2\bigr).
+}}
+
+\p{Finally, if #{ab \equiv 1 \pmod N}, then #{ab + Nk = 1} for some integer #{k}, forcing
+#{\gcd(a, N) = 1}. Conversely, when #{\gcd(a, N) = 1}, replacing #{a} by its canonical
+representative in #{\{0, \dots, N - 1\}} and running the algorithm on #{(N, a)} yields
+#{Nu + av = 1}, so #{v \bmod N} satisfies #{av \equiv 1 \pmod N} in #{O((\log N)^2)} bit
+operations.}
+}

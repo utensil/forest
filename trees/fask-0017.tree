@@ -1,0 +1,49 @@
+\import{fask-macros}
+\meta{agent-authored}{true}
+\taxon{Theorem}
+\title{Chinese remainder ring isomorphism}
+\tag{fask}
+\tag{math}
+\date{2027-01-01}
+
+\p{Let #{k \ge 1}, let #{m_1, \dots, m_k \ge 2} be pairwise coprime integers, and set
+#{M := \prod_{i=1}^k m_i}. The reduction map
+##{
+\Psi : \ZZ_M \longrightarrow \prod_{i=1}^k \ZZ_{m_i}, \qquad
+x \bmod M \longmapsto (x \bmod m_1, \dots, x \bmod m_k),
+}
+is a ring isomorphism with explicit inverse sending #{(r_1, \dots, r_k)} to
+##{
+x \equiv \sum_{i=1}^k r_i M_i y_i \pmod M,
+}
+where #{M_i := M / m_i} and #{M_i y_i \equiv 1 \pmod{m_i}}. Restricting #{\Psi} to units
+gives a group isomorphism #{\ZZ_M^\times \cong \prod_{i=1}^k \ZZ_{m_i}^\times};
+consequently, #{\varphi(M) = \prod_{i=1}^k \varphi(m_i)} and
+#{\lambda(M) = \lcm(\lambda(m_1), \dots, \lambda(m_k))}
+\citet{§§2.4–2.6, §4.3, §6.5}{shoup2008computational}.}
+
+\proof{
+\p{If #{x \equiv x' \pmod M}, then #{m_i \mid M \mid (x - x')} for each #{i}, so #{\Psi}
+is well defined. Because reduction modulo #{m_i} preserves addition, multiplication, and
+#{1}, #{\Psi} is a ring homomorphism.}
+
+\p{For each #{i}, pairwise coprimality implies #{\gcd(M_i, m_i) = 1}, so \ref{fask-0012}
+produces an integer #{y_i} with #{M_i y_i \equiv 1 \pmod{m_i}}. For #{j \neq i},
+#{m_j \mid M_i}, hence #{M_i y_i \equiv 0 \pmod{m_j}}. Given any tuple
+#{(r_1, \dots, r_k) \in \prod_{i=1}^k \ZZ_{m_i}}, the sum
+#{x := \sum_{i=1}^k r_i M_i y_i} satisfies
+##{
+x \equiv r_j M_j y_j \equiv r_j \pmod{m_j}
+}
+for every #{j = 1, \dots, k}. Thus #{\Psi} is surjective. Because both #{\ZZ_M} and
+#{\prod_{i=1}^k \ZZ_{m_i}} have finite cardinality #{M}, #{\Psi} is bijective and
+therefore a ring isomorphism with the stated inverse.}
+
+\p{A ring isomorphism maps invertible elements bijectively onto invertible elements, and
+a tuple in #{\prod_{i=1}^k \ZZ_{m_i}} is invertible if and only if each coordinate is
+invertible. Thus #{\ZZ_M^\times \cong \prod_{i=1}^k \ZZ_{m_i}^\times}, which yields
+#{\varphi(M) = \prod_{i=1}^k \varphi(m_i)}. By \ref{fask-0016}, a positive integer #{m}
+satisfies #{(u_1, \dots, u_k)^m = (1, \dots, 1)} for all units if and only if
+#{\lambda(m_i) \mid m} for every #{i}; hence
+#{\lambda(M) = \lcm(\lambda(m_1), \dots, \lambda(m_k))}.}
+}

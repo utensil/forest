@@ -1,0 +1,31 @@
+\import{fask-macros}
+\meta{agent-authored}{true}
+\taxon{Proposition}
+\title{Binary repeated squaring}
+\tag{fask}
+\tag{math}
+\date{2027-01-01}
+
+\p{Let #{G} be a finite multiplicative \vocabk{group}{ca-000Q}. For any #{g \in G} and
+integer #{e \ge 1}, binary repeated squaring computes #{g^e} using at most
+#{2\lfloor \log_2 e \rfloor} group multiplications. In particular, for
+#{G = \ZZ_N^\times} and #{1 \le e < N}, modular exponentiation takes #{O((\log N)^3)} bit
+operations under schoolbook multiplication \citet{§3.4}{shoup2008computational}.}
+
+\proof{
+\p{Write the binary expansion #{e = \sum_{j=0}^{k} e_j 2^j} with #{e_j \in \{0, 1\}},
+#{e_k = 1}, and #{k = \lfloor \log_2 e \rfloor}. Initialize #{h := g} and iterate
+#{j = k - 1, k - 2, \dots, 0}, replacing #{h \leftarrow h^2} and, whenever #{e_j = 1},
+#{h \leftarrow h \cdot g}. Induction downward on #{j} preserves the loop invariant
+##{
+h = g^{\sum_{i=j}^{k} e_i 2^{i - j}},
+}
+which equals #{g^e} upon exiting at #{j = 0}.}
+
+\p{Each of the #{k} iterations performs one squaring and at most one additional
+multiplication by #{g}, for at most #{2k = 2\lfloor \log_2 e \rfloor} group operations
+(and zero operations when #{e = 1}). Over #{\ZZ_N^\times}, each schoolbook multiplication
+and remainder modulo #{N} costs #{O((\log N)^2)} bit operations
+\citet{§3.3}{shoup2008computational}. Since #{k < \log_2 N}, the total bit complexity is
+#{O((\log N)^3)}.}
+}

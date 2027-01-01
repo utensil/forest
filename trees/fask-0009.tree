@@ -1,0 +1,29 @@
+\import{fask-macros}
+\meta{agent-authored}{true}
+\taxon{Discussion}
+\title{From byte strings to modular powering}
+\tag{fask}
+\tag{math}
+\date{2027-01-01}
+
+\p{Cryptographic messages arrive as finite sequences of bytes rather than abstract numbers.
+Interpreting an #{\ell}-byte string #{(b_{\ell-1}, \dots, b_1, b_0)} in big-endian radix
+#{256} sends it bijectively to the unsigned integer
+##{
+m = \sum_{j=0}^{\ell-1} b_j \, 256^j \in \{0, 1, \dots, 256^\ell - 1\}.
+}
+For example, the two-byte string #{\texttt{0x13 0x05}} encodes #{19 \cdot 256 + 5 = 4869}.
+Ordinary integer arithmetic grows without bound under repeated multiplication, so
+cryptographic maps reduce every intermediate product by its remainder after division by a
+fixed modulus #{N \ge 2}, keeping values inside #{0, 1, \dots, N-1}
+\citet{§3.3}{shoup2008computational}.}
+
+\p{Wrap-around arithmetic already separates easy from hard operations on paper. Modulo
+#{17}, computing #{3^7 \bmod 17} needs only a few squarings and products to reach #{11}.
+Reversing that map (recovering the exponent #{x} from #{3^x \equiv 11 \pmod{17}}) offers
+no obvious shortcut beyond searching across powers of #{3}. Modulo a composite such as
+#{55 = 5 \cdot 11}, a second phenomenon appears: #{3} has a multiplicative partner #{37}
+with #{3 \cdot 37 = 111 = 2 \cdot 55 + 1}, whereas #{5} has none because
+#{5 \cdot 11 = 55} collapses to zero. Separating invertible residues from zero divisors,
+bounding the bit cost of inversion and powering, and pinning down the generic reversal
+barrier are the first exact tasks of finite arithmetic.}
