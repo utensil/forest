@@ -22,8 +22,11 @@ queries already cross a 50 percent collision threshold: #{p(20, 256) \approx 0.5
 \p{In \citek{fips202}, SHA-3 instantiates a #{b = 1600}-bit Keccak permutation with
 [sponge capacity](fask-0033) set to twice the output length. For SHA3-256, the rate is
 #{r = 1088} bits and the capacity is #{c = 512} bits, so generic inner-state collisions
-carry advantage #{O(q^2 / 2^{512})}, keeping internal collision probability below the
-#{2^{-256}} preimage target and well below the #{2^{-128}} output-birthday threshold. For
-SHA3-512, narrowing the rate to #{r = 576} raises the capacity to #{c = 1024} bits,
-preserving the same margin at #{512}-bit output length \citet{§8.8}{boneh2023graduate},
+carry advantage #{O(q^2 / 2^{512})} across #{q} permutation queries. Reaching constant
+inner-state collision probability therefore requires #{q = \Theta(2^{256})} permutation
+calls—matching the #{2^{256}}-query preimage target (with #{q^2 / 2^{512} \le q / 2^{256}}
+for all #{1 \le q \le 2^{256}}) and sitting far beyond the #{2^{128}}-query
+output-birthday threshold. For SHA3-512, narrowing the rate to #{r = 576} raises the
+capacity to #{c = 1024} bits, matching the #{2^{512}}-query preimage target at
+#{512}-bit output length \citet{§§8.8, 8.10.3}{boneh2023graduate},
 \citek{bertoni2008sponge}.}

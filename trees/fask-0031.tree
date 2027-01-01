@@ -7,23 +7,28 @@
 \date{2027-01-01}
 
 \p{Two one-step attacks illustrate why [chosen-plaintext security](fask-0029) does not
-imply [ciphertext integrity](fask-0030), and why existential unforgeability differs from
-strong unforgeability \citet{§9.1, §13.1}{boneh2023graduate},
+imply [ciphertext integrity](fask-0030), and why [existential unforgeability](fask-0033)
+differs from [strong unforgeability](fask-0033) \citet{§§3.3.2, 9.2, §19.3}{boneh2023graduate},
 \citet{§12.1}{rosulek2021joy}.}
 
 \p{\strong{Counter-mode malleability.} Given a [pseudorandom function](fask-0030) #{F}
-with key #{k}, raw one-block counter mode encrypts a message #{m \in \{0, 1\}^n} using a
-fresh nonce #{r} as #{c = (r, F(k, r) \oplus m)}, and decrypts #{(r, y)} to
-#{F(k, r) \oplus y} without rejecting any pair. Querying the encryption oracle on #{m} to
-receive #{(r, y)} and outputting #{c^* := (r, y \oplus \Delta)} for any nonzero mask
-#{\Delta \in \{0, 1\}^n} produces a fresh ciphertext #{c^* \neq c} that decrypts cleanly
-to #{m \oplus \Delta \neq \perp}. Thus raw counter mode breaks ciphertext integrity with
-probability #{1} despite satisfying chosen-plaintext security.}
+with uniform secret key #{k}, randomized one-block counter mode encrypts a message
+#{m \in \{0, 1\}^n} using a uniform random nonce #{r} as
+#{c = (r, F(k, r) \oplus m)}, and decrypts #{(r, y)} to #{F(k, r) \oplus y} without
+rejecting any pair. Querying the encryption oracle on #{m} to receive #{(r, y)} and
+outputting #{c^* := (r, y \oplus \Delta)} for any nonzero mask #{\Delta \in \{0, 1\}^n}
+produces a fresh ciphertext #{c^* \neq c} that decrypts cleanly to #{m \oplus \Delta \neq \perp}.
+Thus raw counter mode breaks ciphertext integrity with probability #{1} despite
+satisfying chosen-plaintext security.}
 
-\p{\strong{Signature negation.} In textbook elliptic-curve signatures modulo a prime
-subgroup order #{n}, a valid signature is a pair #{(r, s)} satisfying a verification
-equation invariant under #{s \mapsto -s \bmod n}. Given a single valid signature #{(r, s)}
-on a queried message #{m}, an adversary computes #{(r, n - s)} without knowing the secret
-key. Because #{m} was already queried, #{(r, n - s)} is not an existential forgery on a
-fresh message, yet it is a fresh valid signature on #{m} and therefore breaks strong
-unforgeability immediately.}
+\p{\strong{Signature negation.} In textbook elliptic-curve signatures over a subgroup of
+odd prime order #{n > 2}, a valid signature is a pair #{(r, s)} with
+#{r, s \in \{1, \dots, n - 1\}} verified by computing
+#{P := (H(m) s^{-1}) G + (r s^{-1}) Q} and checking #{x(P) \equiv r \pmod n}. Replacing
+#{s} with #{n - s \equiv -s \pmod n} maps #{P \mapsto -P} while leaving its
+#{x}-coordinate unchanged (#{x(-P) = x(P)}). Because #{n} is odd and #{s \neq 0}, the
+negated value satisfies #{n - s \in \{1, \dots, n - 1\}} and #{n - s \neq s}. Given one
+valid signature #{(r, s)} on a queried message #{m}, an adversary computes #{(r, n - s)}
+without knowing the secret key: #{m} was already queried, so #{(r, n - s)} is not an
+existential forgery on a fresh message, yet it is a fresh valid signature on #{m} and
+breaks strong unforgeability immediately.}

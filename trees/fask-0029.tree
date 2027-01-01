@@ -6,31 +6,35 @@
 \tag{math}
 \date{2027-01-01}
 
-\p{All advantages below are required to be \vocabk{negligible functions}{fask-0026} of
-the security parameter #{\lambda} for every PPT adversary #{\mathcal{A}}.}
+\p{All algorithms below are PPT, and all advantages are required to be
+\vocabk{negligible functions}{fask-0026} of #{\lambda} for every PPT adversary
+#{\mathcal{A}}.}
 
 \ol{
   \li{A \newvocab{public-key encryption} (PKE) scheme is a triple
   #{(\operatorname{Gen}, \operatorname{Enc}, \operatorname{Dec})} where
   #{\operatorname{Gen}(1^\lambda)} outputs #{(k, s)}, #{\operatorname{Enc}(k, m)} is
-  randomized, and #{\operatorname{Dec}(s, \operatorname{Enc}(k, m)) = m} (up to at most
-  negligible decryption failure).}
+  randomized, and #{\operatorname{Dec}(s, \operatorname{Enc}(k, m)) = m} holds up to at
+  most negligible decryption failure.}
   \li{A \newvocab{key encapsulation mechanism} (KEM) is a triple
   #{(\operatorname{Gen}, \operatorname{Encaps}, \operatorname{Decaps})} where
   #{\operatorname{Encaps}(k)} outputs a ciphertext #{c} and session key
-  #{K \in \mathcal{K}}, and #{\operatorname{Decaps}(s, c)} recovers #{K} (or a failure
-  symbol #{\perp}).}
+  #{K \in \mathcal{K}}, and #{\operatorname{Decaps}(s, c)} returns #{K} (or a failure
+  symbol #{\perp}) with probability at least #{1 - \negl(\lambda)}.}
   \li{A PKE scheme satisfies \newvocab{chosen-plaintext security} (IND-CPA) if, given
   #{k} and a challenge #{c^* \leftarrow \operatorname{Enc}(k, m_b)} for equal-length
   #{(m_0, m_1)} chosen by #{\mathcal{A}} and uniform #{b \leftarrow \{0, 1\}}, the
   advantage #{|\Pr[\mathcal{A} = 1 \mid b = 0] - \Pr[\mathcal{A} = 1 \mid b = 1]|} is
-  negligible. (In the symmetric setting, #{\mathcal{A}} additionally queries a left-or-right
-  encryption oracle.)}
+  negligible. In the symmetric setting, #{k} is kept secret and #{\mathcal{A}} queries a
+  left-or-right encryption oracle on equal-length message pairs instead of receiving
+  #{k}.}
   \li{A PKE scheme satisfies \newvocab{chosen-ciphertext security} (IND-CCA) if the same
-  advantage stays negligible when #{\mathcal{A}} may query #{\operatorname{Dec}(s, c)} on
-  any #{c \neq c^*}. A KEM satisfies IND-CCA if, given #{(k, c^*, K_b)} where
+  advantage stays negligible when #{\mathcal{A}} may adaptively query
+  #{\operatorname{Dec}(s, c)} before and after receiving #{c^*} (for any #{c \neq c^*}
+  afterward). A KEM satisfies IND-CCA if, given #{(k, c^*, K_b)} where
   #{(c^*, K_0) \leftarrow \operatorname{Encaps}(k)} and #{K_1 \leftarrow \mathcal{K}} is
-  independent uniform, #{\mathcal{A}} has negligible advantage even with access to
-  #{\operatorname{Decaps}(s, c)} for all #{c \neq c^*}
-  \citet{§§11.2, 11.4, §§12.1–12.2}{boneh2023graduate}, \citet{§§9.3, 15.1, 15.4}{rosulek2021joy}.}
+  independent uniform, #{\mathcal{A}} has negligible advantage even with adaptive access
+  to #{\operatorname{Decaps}(s, c)} before and after #{c^*} (with #{c \neq c^*} afterward)
+  \citet{§§11.2, 11.3.2, §§12.1–12.2}{boneh2023graduate},
+  \citet{§§9.3, 15.1}{rosulek2021joy}, \citek{fips203}.}
 }

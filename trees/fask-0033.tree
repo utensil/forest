@@ -6,28 +6,33 @@
 \tag{math}
 \date{2027-01-01}
 
-\p{All success probabilities below are required to be
+\p{All algorithms below are PPT, and all success probabilities are required to be
 \vocabk{negligible functions}{fask-0026} of #{\lambda} for every PPT adversary
 #{\mathcal{A}}.}
 
 \ol{
   \li{A digital signature scheme #{(\operatorname{Gen}, \operatorname{Sign}, \operatorname{Verify})}
-  achieves \newvocab{existential unforgeability} under chosen-message attack (EUF-CMA) if,
-  given public key #{k} and signing oracle #{\operatorname{Sign}(s, \cdot)} queried on
-  messages #{Q}, #{\mathcal{A}} has negligible probability of outputting #{(m^*, \sigma^*)}
-  with #{\operatorname{Verify}(k, m^*, \sigma^*) = 1} and #{m^* \notin Q}.}
+  with key generation #{(k, s) \leftarrow \operatorname{Gen}(1^\lambda)} and
+  #{\operatorname{Verify}(k, m, \operatorname{Sign}(s, m)) = 1} achieves
+  \newvocab{existential unforgeability} under chosen-message attack (EUF-CMA) if, given
+  #{k} and oracle #{\operatorname{Sign}(s, \cdot)} queried on messages #{Q}, #{\mathcal{A}}
+  has negligible probability of outputting #{(m^*, \sigma^*)} with
+  #{\operatorname{Verify}(k, m^*, \sigma^*) = 1} and #{m^* \notin Q}.}
   \li{The scheme achieves \newvocab{strong unforgeability} (SUF-CMA) if the same holds
   when the winning condition is weakened to #{(m^*, \sigma^*)} not appearing among the
-  queried pairs #{(m_i, \sigma_i)}.}
-  \li{A keyed hash family #{H_k : \{0, 1\}^* \to \{0, 1\}^\ell} satisfies
-  \newvocab{collision resistance} if, given #{k}, #{\mathcal{A}} has negligible probability
-  of finding #{x \neq x'} with #{H_k(x) = H_k(x')} (and preimage or second-preimage
-  resistance when inverting a random digest #{y} or matching a fixed input #{x} is
-  similarly infeasible).}
+  message-signature pairs #{(m_i, \sigma_i)} returned by the signing oracle.}
+  \li{A keyed hash family #{H_k : \{0, 1\}^* \to \{0, 1\}^{\ell(\lambda)}} with
+  #{k \leftarrow \operatorname{Gen}(1^\lambda)} satisfies \newvocab{collision resistance}
+  if, given #{k}, #{\mathcal{A}} has negligible probability of finding #{x \neq x'} with
+  #{H_k(x) = H_k(x')} (and preimage or second-preimage resistance when inverting
+  #{y = H_k(x)} or finding #{x' \neq x} with #{H_k(x') = H_k(x)} for a randomly sampled
+  input #{x} is similarly infeasible).}
   \li{A sponge construction iterates a fixed #{b}-bit permutation #{f} over a state split
   into a rate of #{r} bits and a hidden \newvocab{sponge capacity} of #{c = b - r} bits,
-  absorbing and squeezing only through the #{r}-bit rate. Modeling #{f} as a random
-  permutation makes the sponge indifferentiable from a random oracle up to advantage
-  #{O(q^2 / 2^c)} across #{q} queries \citet{§§8.1, 8.8, §13.1}{boneh2023graduate},
-  \citet{§11.1}{rosulek2021joy}, \citek{fips202}, \citek{bertoni2008sponge}.}
+  absorbing and squeezing only through the #{r}-bit rate under a sponge-compliant padding
+  rule. By \citek{bertoni2008sponge}, modeling #{f} as a random permutation makes the
+  sponge indifferentiable from a random oracle up to advantage #{O(q^2 / 2^c)} across
+  #{q} total queries to #{f} and #{f^{-1}}
+  \citet{§§8.1, 8.8, 8.10.3, §13.1}{boneh2023graduate}, \citet{§11.1}{rosulek2021joy},
+  \citek{fips202}.}
 }
