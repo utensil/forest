@@ -1,0 +1,71 @@
+\import{fask-macros}
+\meta{agent-authored}{true}
+\title{Short Weierstrass curves over #{\FF_p}}
+\tag{fask}
+\tag{math}
+\date{2027-01-01}
+
+\p{A smooth plane cubic over a finite prime field #{\FF_p} (#{p > 3}) turns elementary
+polynomial algebra into a finite abelian group #{E(\FF_p)}. Linking the algebraic-geometry
+chord–tangent law over #{\overline{\FF}_p} down to #{\FF_p}-rational points, computing
+quadratic-twist orders, and bounding #{|E(\FF_p)|} via Hasse's theorem establish the
+geometric foundation of elliptic-curve cryptography.}
+
+\p{Why do the chord–tangent formulas over #{\overline{\FF}_p} close on #{\FF_p}-rational
+points and inherit associativity automatically, why do quadratic twists share the same
+#{j}-invariant while summing to #{2p + 2} points, and how tightly does Hasse's bound pin down
+#{|E(\FF_p)|}?}
+
+\texfig{\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily,
+  arr/.style={-{Stealth[length=1.9mm]},line width=0.55pt},
+  lab/.style={font=\sffamily\scriptsize\itshape,inner sep=1.2pt,align=center,
+    execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}}]
+\path (0,0.45) (11.55,-5.15);
+\node[font=\sffamily\footnotesize\bfseries,anchor=west] at (0.05,0.12) {Chord--tangent group law: smooth cubic over $\mathbb{R}$ vs. discrete points on $E(\mathbb{F}_{17})$};
+\draw[black!35,line width=0.45pt,rounded corners=2pt] (0.15,-4.95) rectangle (5.25,-0.32);
+\node[font=\sffamily\scriptsize\bfseries] at (2.70,-0.60) {Real cubic $y^2 = x^3 - 2x + 2$};
+\begin{scope}[shift={(2.45,-2.62)},scale=0.60]
+  \draw[black!35,->] (-2.6,0) -- (3.1,0) node[right,font=\sffamily\tiny] {$x$};
+  \draw[black!35,->] (0,-2.45) -- (0,2.45) node[above,font=\sffamily\tiny] {$y$};
+  \draw[black,line width=0.75pt,smooth] plot coordinates {
+    (-1.769,0.000) (-1.75,0.375) (-1.65,0.900) (-1.50,1.275) (-1.25,1.596)
+    (-1.00,1.732) (-0.60,1.727) (-0.20,1.547) (0.20,1.268) (0.60,1.008)
+    (0.85,0.956) (1.00,1.000) (1.25,1.205) (1.50,1.541) (1.80,2.057) (1.95,2.348)
+  };
+  \draw[black,line width=0.75pt,smooth] plot coordinates {
+    (-1.769,0.000) (-1.75,-0.375) (-1.65,-0.900) (-1.50,-1.275) (-1.25,-1.596)
+    (-1.00,-1.732) (-0.60,-1.727) (-0.20,-1.547) (0.20,-1.268) (0.60,-1.008)
+    (0.85,-0.956) (1.00,-1.000) (1.25,-1.205) (1.50,-1.541) (1.80,-2.057) (1.95,-2.348)
+  };
+  \draw[black!75,line width=0.55pt] (-2.20,0.52) -- (2.25,2.30);
+  \fill (-1.69,0.724) circle (2.2pt) node[above left,font=\sffamily\scriptsize] {$P$};
+  \fill (0.013,1.405) circle (2.2pt) node[above right,font=\sffamily\scriptsize] {$Q$};
+  \fill (1.838,2.135) circle (2.2pt) node[left=2pt,font=\sffamily\scriptsize] {$R$};
+  \draw[densely dashed,black!65,line width=0.55pt] (1.838,2.135) -- (1.838,-2.135);
+  \fill (1.838,-2.135) circle (2.3pt) node[right=2pt,font=\sffamily\scriptsize] {$P{+}Q$};
+\end{scope}
+\node[lab] at (2.70,-4.68) {secant meets $R$, reflect across $x$-axis};
+\draw[black!35,line width=0.45pt,rounded corners=2pt] (6.30,-4.95) rectangle (11.40,-0.32);
+\node[font=\sffamily\scriptsize\bfseries] at (8.85,-0.60) {Discrete $E(\mathbb{F}_{17}): y^2 = x^3 + 2x + 2$};
+\begin{scope}[shift={(6.85,-4.08)},x=0.242cm,y=0.172cm]
+  \draw[black!25,->] (-0.6,0) -- (17.2,0) node[right,font=\sffamily\tiny] {$x$};
+  \draw[black!25,->] (0,-0.6) -- (0,17.0) node[above,font=\sffamily\tiny] {$y$};
+  \fill[black!35] (0,6) circle (1.4pt) (0,11) circle (1.4pt) (3,1) circle (1.4pt) (3,16) circle (1.4pt) (5,16) circle (1.4pt) (6,14) circle (1.4pt);
+  \fill[black!35] (7,6) circle (1.4pt) (7,11) circle (1.4pt) (9,1) circle (1.4pt) (9,16) circle (1.4pt) (13,7) circle (1.4pt) (13,10) circle (1.4pt) (16,4) circle (1.4pt) (16,13) circle (1.4pt);
+  \fill[black] (5,1) circle (2.3pt) node[below left=0.5pt,font=\sffamily\scriptsize] {$G$};
+  \fill[black] (6,3) circle (2.3pt) node[right=2pt,font=\sffamily\scriptsize] {$2G$};
+  \fill[black] (10,11) circle (1.9pt) node[above=1.5pt,font=\sffamily\scriptsize] {$-3G$};
+  \fill[black] (10,6) circle (2.5pt) node[right=2pt,font=\sffamily\scriptsize] {$3G$};
+  \draw[black!75,line width=0.55pt] (5,1) -- (6,3) -- (10,11);
+  \draw[densely dashed,black!65,line width=0.55pt] (10,11) -- (10,6);
+\end{scope}
+\node[lab] at (8.85,-4.68) {mod $17$ chord law ($\#=19$, $G{+}2G=3G$)};
+\draw[arr] (5.33,-2.62) -- node[lab,above=1mm] {same law\\ over $\mathbb{F}_p$} (6.22,-2.62);
+\end{tikzpicture}}
+
+\transclude{fask-0062}
+\transclude{fask-0063}
+\transclude{fask-0064}
+\transclude{fask-0065}
+\transclude{fask-0066}
+\transclude{fask-0067}

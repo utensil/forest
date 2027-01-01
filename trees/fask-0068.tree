@@ -1,0 +1,48 @@
+\import{fask-macros}
+\meta{agent-authored}{true}
+\title{ECDLP barriers and curve protocols}
+\tag{fask}
+\tag{math}
+\date{2027-01-01}
+
+\p{The cryptographic appeal of [[fask-0061]] rests on a stark algorithmic contrast: while
+discrete logarithms in #{\FF_p^\times} succumb to subexponential index calculus, generic
+prime-order elliptic-curve groups #{E(\FF_p)} retain a #{\Theta(\sqrt{n})} classical barrier.
+Sustaining that barrier requires avoiding smooth orders, low embedding degrees, and trace-one
+anomalous curves, after which prime-order subgroups directly support ECDH, ECDSA, and EdDSA.}
+
+\p{Why does index calculus fail on general elliptic curves over #{\FF_p}, how do baby-step
+giant-step and Pohlig–Hellman split composite orders, which special curves collapse the
+discrete-log barrier, and how do ECDSA and EdDSA differ in malleability and nonce sensitivity?}
+
+\texfig{\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily,
+  box/.style={draw=black,line width=0.55pt,rounded corners=2pt,
+    execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000},
+    font=\sffamily\footnotesize,minimum height=1.70cm,inner sep=3.5pt,text width=#1,align=center},
+  trap/.style={draw=black,densely dashed,line width=0.55pt,rounded corners=2pt,
+    execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000},
+    font=\sffamily\footnotesize,minimum height=1.70cm,inner sep=3.5pt,text width=#1,align=center},
+  arr/.style={-{Stealth[length=2.1mm]},line width=0.6pt},
+  darr/.style={-{Stealth[length=2.1mm]},densely dashed,line width=0.55pt,black!70},
+  lab/.style={font=\sffamily\scriptsize\itshape,inner sep=1.5pt,align=center,
+    execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}}]
+\path (0,0.40) (11.55,-5.35);
+\node[font=\sffamily\footnotesize\bfseries,anchor=west] at (0.05,0.08) {Discrete-log cost landscape: why generic prime-order $E(\mathbb{F}_p)$ avoids index calculus};
+\node[box=3.45cm] (G1) at (1.82,-1.45) {\textbf{Prime-order $E(\mathbb{F}_p)$}\\ {\scriptsize $n$ prime, large $k$, $t \neq 1$}\\ generic $\Theta(\sqrt{n})$ (BSGS / $\rho$)\\ {\scriptsize $256$-bit field $\approx 128$-bit barrier}};
+\node[trap=3.15cm] (G2) at (5.82,-1.45) {\textbf{Smooth order $n$}\\ $n = \prod q_i^{e_i}$\\ Pohlig--Hellman + CRT\\ {\scriptsize drops to $O(\sum e_i \sqrt{q_i})$}};
+\node[trap=3.15cm] (G3) at (9.78,-1.45) {\textbf{Low $k$ or trace $t = 1$}\\ MOV pairing $\to \mathbb{F}_{p^k}^\times$\\ Smart $p$-adic lift\\ {\scriptsize subexp.\ or $O(\log p)$}};
+\draw[darr] (G1.east) -- (G2.west);
+\draw[darr] (G2.east) -- (G3.west);
+\node[box=10.75cm,minimum height=1.35cm] (P) at (5.78,-4.35) {\textbf{Protocol layer over a safe prime-order subgroup $\langle G \rangle \le E(\mathbb{F}_p)$}\\
+  ECDH secret $ab G$;\quad ECDSA $(r, s)$ with nonce $k$ (malleable $(r, -s)$; reuse leaks $x$)\\
+  EdDSA deterministic $s = r + H(R, A, M)a \bmod n$ on twisted Edwards curves};
+\draw[arr] (1.82,0 |- G1.south) -- node[lab,midway,right=2mm] {safe group parameters} (1.82,0 |- P.north);
+\end{tikzpicture}}
+
+\transclude{fask-0069}
+\transclude{fask-0070}
+\transclude{fask-0071}
+\transclude{fask-0072}
+\transclude{fask-0073}
+\transclude{fask-0074}
+\transclude{fask-0075}

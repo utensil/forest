@@ -1,0 +1,39 @@
+\import{fask-macros}
+\meta{agent-authored}{true}
+\taxon{Example}
+\title{Hand-computed elliptic-curve group over #{\FF_{17}}}
+\tag{fask}
+\tag{math}
+\date{2027-01-01}
+
+\p{Consider the short Weierstrass curve #{E : y^2 = x^3 + 2x + 2} over #{\FF_{17}}
+\citet{§9.1}{galbraith2018mathematics}. Its discriminant is
+##{\Delta_E = -16\bigl(4 \cdot 2^3 + 27 \cdot 2^2\bigr) = -16 \cdot 140 \equiv 4 \neq 0 \pmod{17},}
+so #{E} is smooth. Testing which residues #{x^3 + 2x + 2 \bmod 17} are quadratic residues
+for #{x \in \{0, \dots, 16\}} yields #{18} affine points—#{9} conjugate pairs
+#{(x, \pm y)}—plus #{\mathcal{O}}, giving prime group order #{|E(\FF_{17})| = 19}.}
+
+\p{Since #{19} is prime, every affine point generates #{E(\FF_{17})}. Take #{G = (5, 1)}
+(checking #{1^2 \equiv 125 + 10 + 2 = 137 \equiv 1 \pmod{17}}) and compute its first few
+multiples:}
+\ul{
+  \li{\strong{Doubling #{2G}.} The tangent slope at #{G = (5, 1)} uses
+  #{2^{-1} \equiv 9 \pmod{17}}:
+  ##{\lambda = \frac{3 \cdot 5^2 + 2}{2 \cdot 1} \equiv 77 \cdot 9 \equiv 9 \cdot 9 = 81 \equiv 13 \pmod{17}.}
+  Evaluating the affine coordinates gives #{2G = (6, 3)}:
+  ##{\begin{aligned}
+    x_2 &= 13^2 - 10 = 159 \equiv 6 \pmod{17}, \\
+    y_2 &= 13(5 - 6) - 1 = -14 \equiv 3 \pmod{17}.
+  \end{aligned}}}
+  \li{\strong{Adding #{3G = G + 2G}.} The chord through #{(5, 1)} and #{(6, 3)} has slope
+  #{\lambda = (3 - 1)(6 - 5)^{-1} = 2}. Thus
+  ##{\begin{aligned}
+    x_3 &= 2^2 - 5 - 6 = -7 \equiv 10 \pmod{17}, \\
+    y_3 &= 2(5 - 10) - 1 = -11 \equiv 6 \pmod{17},
+  \end{aligned}}
+  giving #{3G = (10, 6)} (reflecting the third intersection point #{-3G = (10, 11)} across
+  the symmetry axis #{y \mapsto -y \bmod 17}).}
+  \li{\strong{Full cycle.} Continuing by repeated addition gives #{5G = (9, 16)},
+  #{7G = (0, 6)}, #{18G = (5, 16) = -G}, and #{19G = \mathcal{O}}, confirming that
+  #{E(\FF_{17}) \cong \ZZ_{19}}.}
+}
