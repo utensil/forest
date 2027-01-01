@@ -1,0 +1,28 @@
+\import{fask-macros}
+\meta{agent-authored}{true}
+\taxon{Example}
+\title{Deterministic encryption fails indistinguishability in one query}
+\tag{fask}
+\tag{math}
+\date{2027-01-01}
+
+\p{Suppose a public-key encryption algorithm #{\operatorname{Enc}} is deterministic with
+exact decryption correctness: given public key #{k} and message #{m}, it always outputs
+the same ciphertext #{c = \operatorname{Enc}(k, m)}. Consider the indistinguishability
+game in which a challenger generates #{(k, s)}, gives #{k} to an adversary #{\mathcal{A}},
+receives two equal-length challenge messages #{m_0 \neq m_1}, flips a uniform bit
+#{b \leftarrow \{0, 1\}}, and returns #{c^* = \operatorname{Enc}(k, m_b)}
+\citet{§7.1}{rosulek2021joy}, \citet{§§11.2, 11.3.1}{boneh2023graduate}.}
+
+\p{Because #{\mathcal{A}} holds #{k}, it computes #{c_0 := \operatorname{Enc}(k, m_0)}
+locally, outputs #{0} if #{c^* = c_0}, and outputs #{1} otherwise. Exact decryption
+correctness forces #{\operatorname{Enc}(k, m_0) \neq \operatorname{Enc}(k, m_1)}, so this
+distinguisher guesses #{b} with probability #{1} and advantage
+##{
+\Adv(\mathcal{A}) := \bigl|\Pr[\mathcal{A} = 1 \mid b = 0] - \Pr[\mathcal{A} = 1 \mid b = 1]\bigr| = 1
+}
+using one local evaluation and zero decryption queries (even with decryption failure
+probability #{\delta}, the same distinguisher achieves advantage at least #{1 - 2\delta}).
+No deterministic public-key scheme—including textbook RSA #{m \mapsto m^e \bmod N}—can
+hide even a single bit under chosen-plaintext queries; fresh per-message randomness is
+structurally mandatory.}

@@ -1,0 +1,32 @@
+\import{fask-macros}
+\meta{agent-authored}{true}
+\taxon{Example}
+\title{Birthday collisions and SHA-3 capacity margins}
+\tag{fask}
+\tag{math}
+\date{2027-01-01}
+
+\p{For an #{\ell}-bit output space of size #{N = 2^\ell}, evaluating an ideal hash on
+#{q} distinct inputs produces a collision with exact probability
+##{
+p(q, N) = 1 - \prod_{i=0}^{q-1} \left(1 - \frac{i}{N}\right)
+\le \frac{q(q - 1)}{2N}
+}
+and approximation #{1 - \exp(-q(q - 1)/(2N))} \citet{§8.3}{boneh2023graduate},
+\citet{§4.4}{rosulek2021joy}. On an #{8}-bit toy digest (#{N = 256}), just #{q = 20}
+queries already cross a 50 percent collision threshold: #{p(20, 256) \approx 0.5332}
+(approximated by #{1 - e^{-190/256} \approx 0.5239}, below the union bound
+#{190/256 \approx 0.7422}). Consequently, achieving #{128}-bit
+[collision resistance](fask-0033) requires at least #{\ell = 256} output bits.}
+
+\p{In \citek{fips202}, SHA-3 instantiates a #{b = 1600}-bit Keccak permutation with
+[sponge capacity](fask-0033) set to twice the output length. For SHA3-256, the rate is
+#{r = 1088} bits and the capacity is #{c = 512} bits, so generic inner-state collisions
+carry advantage #{O(q^2 / 2^{512})} across #{q} permutation queries. Reaching constant
+inner-state collision probability therefore requires #{q = \Theta(2^{256})} permutation
+calls—matching the #{2^{256}}-query preimage target (with #{q^2 / 2^{512} \le q / 2^{256}}
+for all #{1 \le q \le 2^{256}}) and sitting far beyond the #{2^{128}}-query
+output-birthday threshold. For SHA3-512, narrowing the rate to #{r = 576} raises the
+capacity to #{c = 1024} bits, matching the #{2^{512}}-query preimage target at
+#{512}-bit output length \citet{§§8.8, 8.10.3}{boneh2023graduate},
+\citek{bertoni2008sponge}.}

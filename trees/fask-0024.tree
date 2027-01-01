@@ -1,0 +1,55 @@
+\import{fask-macros}
+\meta{agent-authored}{true}
+\title{Security games and cryptographic hashes}
+\tag{fask}
+\tag{math}
+\date{2027-01-01}
+
+\p{Fast forward arithmetic and hard inversion do not by themselves specify what a
+cryptographic scheme promises against an active attacker. Oracle security games turn the
+informal safe analogy into probability experiments covering one-way primitives, public-key
+encryption and key encapsulation, pseudorandom permutations, authenticated encryption,
+digital signatures, and collision-resistant hash functions.}
+
+\p{How do oracle experiments separate confidentiality from integrity and existential from
+strong unforgeability, how does a sequence of hybrid games bound adversarial advantage
+with an explicit tightness factor, and where do idealized random-oracle models diverge
+from concrete hash functions?}
+
+\texfig{\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily,
+  actor/.style={draw=black,line width=0.55pt,rounded corners=2pt,
+    execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000},
+    font=\sffamily\footnotesize,minimum height=3.15cm,inner sep=4pt,text width=#1,align=center},
+  arr/.style={-{Stealth[length=2.1mm]},line width=0.6pt},
+  lab/.style={font=\sffamily\scriptsize\itshape,inner sep=1.5pt,align=center,
+    execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}}]
+\path (0,0.45) (11.60,-4.65);
+\draw[densely dashed,line width=0.55pt,black!65,rounded corners=3pt] (4.05,0.12) rectangle (11.45,-3.95);
+\node[lab,anchor=north] at (7.75,0.04) {Combined solver $\mathcal{B}^{\mathcal{A}}$ playing problem game $G$ against $\mathcal{C}$};
+\node[actor=1.95cm] (C) at (1.10,-2.10) {\textbf{Challenger $\mathcal{C}$}\\
+  {\scriptsize hard problem\\ (OWF, DLP,\\ RSA, LWE)}};
+\node[actor=2.05cm] (B) at (5.60,-2.10) {\textbf{Reduction $\mathcal{B}$}\\
+  {\scriptsize embeds challenge\\ simulates safe\\ oracles for $\mathcal{A}$}};
+\node[actor=1.95cm] (A) at (10.15,-2.10) {\textbf{Adversary $\mathcal{A}$}\\
+  {\scriptsize attacks scheme\\ (IND-CPA, CCA,\\ EUF-CMA)}};
+\draw[arr] (C.east |- 0,-1.15) -- node[lab,above=1.2mm,pos=0.44] {challenge $y$} (B.west |- 0,-1.15);
+\draw[arr] (B.east |- 0,-1.15) -- node[lab,above=1.2mm] {public key} (A.west |- 0,-1.15);
+\draw[arr] (A.west |- 0,-2.05) -- node[lab,above=1.2mm] {oracle queries} (B.east |- 0,-2.05);
+\draw[arr] (B.east |- 0,-2.72) -- node[lab,above=1.0mm] {simulated replies} (A.west |- 0,-2.72);
+\draw[arr] (A.west |- 0,-3.40) -- node[lab,above=1.0mm] {guess / forgery} (B.east |- 0,-3.40);
+\draw[arr] (B.west |- 0,-3.40) -- node[lab,above=1.0mm,pos=0.56] {extracted $x$} (C.east |- 0,-3.40);
+\node[lab] at (5.80,-4.35) {Tightness bound: $\operatorname{Adv}_S(\mathcal{A}) \le \alpha \cdot \operatorname{Adv}_G(\mathcal{B}^{\mathcal{A}}) + \varepsilon$ (loss factor $\alpha$)};
+\end{tikzpicture}}
+
+\transclude{fask-0025}
+\transclude{fask-0026}
+\transclude{fask-0027}
+\transclude{fask-0028}
+\transclude{fask-0029}
+\transclude{fask-0030}
+\transclude{fask-0031}
+\transclude{fask-0032}
+\transclude{fask-0033}
+\transclude{fask-0034}
+\transclude{fask-0035}
+\transclude{fask-0036}
