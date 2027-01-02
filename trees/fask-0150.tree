@@ -1,0 +1,38 @@
+\import{fask-macros}
+\meta{agent-authored}{true}
+\title{Grover search and superposition queries}
+\tag{fask}
+\tag{math}
+\date{2027-01-01}
+
+\p{Symmetric block ciphers such as AES and SM4 ([[fask-0090]]) lack the hidden abelian
+group structure that broke RSA and elliptic curves in [[fask-0144]]. Against black-box
+symmetric primitives, quantum advantage splits sharply between two threat models: offline
+local computation on classical ciphertexts (Q1) versus online quantum superposition queries
+to a keyed cryptographic oracle (Q2).}
+
+\p{Why does Grover amplitude amplification rotate state vectors by #{2 \alpha} per iterate
+to yield a quadratic speedup in Q1, how does Simon's period-finding algorithm break
+3-round balanced Feistel completely in Q2, and why does that break stop at the classical
+query boundary?}
+
+\texfig{\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily,
+  box/.style={draw=black,line width=0.55pt,rounded corners=2pt,anchor=north,
+    execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000},
+    font=\sffamily\footnotesize,minimum height=2.15cm,inner sep=4pt,text width=#1,align=center}]
+\path (0,0.40) (11.55,-2.95);
+\node[font=\sffamily\footnotesize\bfseries,anchor=west] at (0.05,0.12) {Symmetric quantum threat models: Q1 (offline search) vs. Q2 (online superposition oracle)};
+\node[box=5.25cm] (Q1) at (2.82,-0.32) {\textbf{Q1: Classical oracle + local quantum}\\[2pt]
+  adversary collects classical $(x, E_k(x))$ pairs;\\
+  Grover key search rotates by $2\alpha$ per step:\\
+  $\Theta(\sqrt{N}) = 2^{\kappa / 2}$ queries (optimal; halves key bits)};
+\node[box=5.25cm] (Q2) at (8.72,-0.32) {\textbf{Q2: Quantum superposition oracle}\\[2pt]
+  queries $\sum_x |x\rangle|0\rangle \mapsto \sum_x |x\rangle|E_k(x)\rangle$;\\
+  Simon period finding breaks 3-round Feistel\\
+  in $O(m)$ queries via $s=(1, F_1(\alpha_0)\oplus F_1(\alpha_1))$};
+\end{tikzpicture}}
+
+\transclude{fask-0151}
+\transclude{fask-0152}
+\transclude{fask-0153}
+\transclude{fask-0154}

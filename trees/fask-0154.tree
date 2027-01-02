@@ -1,0 +1,34 @@
+\import{fask-macros}
+\meta{agent-authored}{true}
+\taxon{Example}
+\title{Sixteen-item Grover amplitudes and a three-round toy Feistel period}
+\tag{fask}
+\tag{math}
+\date{2027-01-01}
+
+\p{Two concrete calculations contrast the Q1 quadratic speedup of \ref{fask-0152} against
+the Q2 exponential break of \ref{fask-0153}:}
+
+\ul{
+  \li{\strong{Grover search on #{N = 16} items with #{M = 1}.} The initial angle is
+  #{\alpha = \arcsin(1 / 4) \approx 0.2527\text{ rad}}, and
+  #{\lfloor \pi / (4 \alpha) \rfloor = 3} iterates rotate the state to angle #{7 \alpha}:
+  ##{\begin{aligned}
+    p_1 &= \sin^2(3 \alpha) \approx 0.473, \\
+    p_2 &= \sin^2(5 \alpha) \approx 0.908, \qquad p_3 = \sin^2(7 \alpha) \approx 0.9613.
+  \end{aligned}}
+  Thus #{3} oracle calls locate the marked item with probability #{96.1} percent, compared with
+  #{8.5} expected classical queries. Against a #{128}-bit block cipher key, the same
+  square-root factor lowers exhaustive search to roughly #{2^{64}} sequential circuit
+  evaluations (and #{2^{128}} for a #{256}-bit key).}
+  \li{\strong{Three-round toy Feistel hidden period.} Take #{m = 3} (6-bit blocks) with
+  round-1 table #{F_1 = (3, 1, 7, 4, 2, 6, 0, 5)} on #{0, \dots, 7} and fixed constants
+  #{\alpha_0 = 2}, #{\alpha_1 = 5}. Since #{F_1(2) = 7} and #{F_1(5) = 6}, we obtain
+  #{F_1(\alpha_0) \oplus F_1(\alpha_1) = 7 \oplus 6 = 1}, so the hidden period is
+  #{s = (1, 1)}. Checking all #{16} inputs #{(b, x) \in \{0, 1\} \times \{0, \dots, 7\}}
+  confirms #{g(b, x) = g(b \oplus 1, x \oplus 1)} identically for any #{F_2, F_3}.}
+}
+
+\p{Crucially, recovering #{s} in polynomial time requires querying the secret-keyed cipher
+in coherent quantum superposition (Q2). Under realistic classical network queries (Q1),
+no polynomial-time quantum attack is known against AES or 32-round SM4.}

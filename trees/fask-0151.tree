@@ -1,0 +1,29 @@
+\import{fask-macros}
+\meta{agent-authored}{true}
+\taxon{Discussion}
+\title{Offline quantum key search (Q1) versus superposition-oracle attacks (Q2)}
+\tag{fask}
+\tag{math}
+\date{2027-01-01}
+
+\p{Evaluating a public-key map such as #{x \mapsto a^x \bmod N} or #{(a, b) \mapsto [a] G + [b] Q}
+requires only public parameters, so a quantum adversary can build the entire unitary
+circuit locally on its own hardware. Evaluating a keyed block cipher #{E(k, \cdot)} with a
+secret key #{k} held by an honest server is fundamentally different: the adversary must
+specify what kind of access to #{E(k, \cdot)} the threat model grants
+\citek{kaplan2016breaking}:}
+
+\ul{
+  \li{\strong{The Q1 model (classical queries, local quantum computation).} The adversary
+  receives classical plaintext–ciphertext pairs from the honest device and runs an arbitrary
+  quantum algorithm offline. Because the cipher circuit #{k \mapsto E(k, x_0)} is public as
+  a function of the candidate key #{k}, the adversary can run Grover search over the key
+  space, reducing exhaustive search over #{2^\kappa} keys to #{O(2^{\kappa / 2})} sequential
+  evaluations—doubling key length restores the original security level.}
+  \li{\strong{The Q2 model (online quantum superposition queries).} The adversary is allowed
+  to query the keyed device on coherent superpositions
+  #{\sum_x \alpha_x |x\rangle |0\rangle \mapsto \sum_x \alpha_x |x\rangle |E(k, x)\rangle}.
+  In this much stronger model, quantum period finding over #{\FF_2^m} breaks classical
+  constructions—including 3-round balanced Feistel—in polynomial time, showing that
+  classical PRP bounds (\ref{fask-0105}) do not automatically survive Q2 queries.}
+}

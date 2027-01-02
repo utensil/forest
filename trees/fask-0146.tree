@@ -1,0 +1,57 @@
+\import{fask-macros}
+\meta{agent-authored}{true}
+\taxon{Proposition}
+\title{Unitarity of the power-of-two quantum Fourier transform and peak concentration}
+\tag{fask}
+\tag{math}
+\date{2027-01-01}
+
+\p{Fix #{Q = 2^t} and #{\omega = e^{2 \pi i / Q}}, and define the #{Q}-point quantum
+Fourier transform #{F_Q} on computational basis states #{|x\rangle}
+(#{0 \le x < Q}) by
+##{F_Q |x\rangle = \frac{1}{\sqrt{Q}} \sum_{y=0}^{Q - 1} \omega^{x y} |y\rangle.}
+Then:}
+
+\ol{
+  \li{\strong{Unitarity.} #{F_Q^\dagger F_Q = I_Q} (and #{F_Q} can be implemented by
+  #{O(t^2)} elementary quantum operations; cited, not proved here).}
+  \li{\strong{Periodic peak concentration.} Let #{|S\rangle = M^{-1/2} \sum_{j=0}^{M-1} |x_0 + j r\rangle}
+  be a uniform periodic state with offset #{0 \le x_0 < r} and count
+  #{M = \lfloor (Q - 1 - x_0) / r \rfloor + 1}. Measuring #{F_Q |S\rangle} yields each
+  integer #{y} with probability
+  ##{p(y) = \frac{1}{M Q} \left|\sum_{j=0}^{M-1} \omega^{j r y}\right|^2.}
+  When #{r \mid Q}, #{p(y) = 1 / r} on every multiple #{y \in (Q / r) \ZZ} and #{0}
+  elsewhere. For any #{Q \ge 2 r} and each nearest integer #{y = \lfloor k Q / r \rceil}
+  (#{0 \le k < r}),
+  ##{p(y) \ge \frac{4}{\pi^2 r}\,\frac{(1 - r / Q)^2}{1 + r / Q}}}
+}
+\p{(\citet{chs. 4–5}{dewolf2019quantum}).}
+
+\proof{
+  \p{For (1), the #{(x, x')}-entry of #{F_Q^\dagger F_Q} equals
+  ##{\langle x | F_Q^\dagger F_Q | x' \rangle = \frac{1}{Q} \sum_{y=0}^{Q - 1} \omega^{(x' - x) y}.}
+  When #{x' = x}, each summand is #{1} and the sum equals #{1}. When #{x' \neq x},
+  #{\omega^{x' - x} \neq 1} is a #{Q}-th root of unity, so the geometric series sums to
+  #{(1 - \omega^{(x' - x) Q}) / (1 - \omega^{x' - x}) = 0}, proving #{F_Q^\dagger F_Q = I_Q}.}
+
+  \p{For (2), applying #{F_Q} to #{|S\rangle} gives amplitude
+  #{(M Q)^{-1/2} \omega^{x_0 y} \sum_{j=0}^{M-1} \omega^{j r y}} on #{|y\rangle}; taking
+  squared modulus cancels #{|\omega^{x_0 y}| = 1} and yields #{p(y)}. If #{r \mid Q}, then
+  #{M = Q / r} and #{\omega^{r y} = e^{2 \pi i y / M}}, so the geometric sum equals #{M}
+  when #{M \mid y} (giving #{p(y) = 1 / r}) and #{0} otherwise.}
+
+  \p{In general, fix #{Q \ge 2 r} and #{y = \lfloor k Q / r \rceil}, and set
+  #{\theta = r y / Q - k} so #{|\theta| \le r / (2 Q)}. Note that
+  #{Q / r - 1 < M < Q / r + 1}. If #{\theta = 0}, then #{p(y) = M / Q \ge (1 - r / Q) / r}.
+  Otherwise, using #{|\sin(\pi \theta)| \le \pi |\theta|},
+  ##{p(y) = \frac{\sin^2(\pi M \theta)}{M Q \sin^2(\pi \theta)}.}}
+
+  \p{If #{|M \theta| \le 1 / 2}, then #{|\sin(\pi M \theta)| \ge 2 M |\theta|} gives
+  ##{p(y) \ge \frac{4 M}{\pi^2 Q} \ge \frac{4}{\pi^2 r}\left(1 - \frac{r}{Q}\right).}
+  If #{|M \theta| > 1 / 2}, set #{\delta = |M \theta| - 1 / 2}; then
+  #{\delta \le r / (2 Q) \le 1 / 4}, so
+  ##{|\sin(\pi M \theta)| = \cos(\pi \delta) \ge 1 - 2 \delta \ge 1 - \frac{r}{Q}.}
+  Combining with #{|\theta| \le r / (2 Q)} and #{M \le (Q / r)(1 + r / Q)} yields
+  ##{p(y) \ge \frac{(1 - r / Q)^2}{M Q (\pi r / (2 Q))^2} \ge \frac{4}{\pi^2 r}\,\frac{(1 - r / Q)^2}{1 + r / Q},}
+  which holds in both cases and approaches #{4 / (\pi^2 r)} in Shor's regime #{Q > r^2}.}
+}
