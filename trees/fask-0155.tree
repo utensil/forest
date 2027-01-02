@@ -1,0 +1,54 @@
+\import{fask-macros}
+\meta{agent-authored}{true}
+\title{Lattice resilience, QROM, and synthesis}
+\tag{fask}
+\tag{math}
+\date{2027-01-01}
+
+\p{Having tested RSA, elliptic curves, and block ciphers against quantum interference and
+amplitude amplification in [[fask-0144]] and [[fask-0150]], we return to the module
+lattices of [[fask-0113]] and synthesize how every cryptographic family behaves across the
+classical, Q1, and Q2 threat models.}
+
+\p{Why does additive noise block Shor-style abelian period finding on LWE, why does
+Kuperberg's subexponential dihedral sieve still scale exponentially in lattice dimension,
+and how do the 4 cryptographic families compare across classical, Q1, and Q2 adversaries?}
+
+\texfig{\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily,
+  hdr/.style={font=\sffamily\footnotesize\bfseries,align=center},
+  fam/.style={draw=black,line width=0.55pt,rounded corners=2pt,fill=black!4,
+    execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000},
+    font=\sffamily\footnotesize\bfseries,minimum height=0.88cm,text width=2.45cm,align=center},
+  cell/.style={draw=black!65,line width=0.45pt,rounded corners=2pt,
+    execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000},
+    font=\sffamily\scriptsize,minimum height=0.88cm,text width=2.68cm,align=center}]
+\path (0,0.62) (11.55,-4.90);
+\node[hdr] at (1.35,0.18) {Family};
+\node[hdr] at (4.25,0.18) {Classical};
+\node[hdr] at (7.15,0.18) {Q1\\{\scriptsize offline quantum}};
+\node[hdr] at (10.05,0.18) {Q2 / QROM\\{\scriptsize quantum oracle}};
+% Row 1: RSA (Part II)
+\node[fam] at (1.35,-0.80) {RSA (Part II)};
+\node[cell] at (4.25,-0.80) {Subexp. NFS\\$L_N[1/3]$};
+\node[cell,fill=red!8] at (7.15,-0.80) {\textbf{Broken (poly)}\\Shor 1D order};
+\node[cell,fill=red!8] at (10.05,-0.80) {\textbf{Broken (poly)}\\already broken in Q1};
+% Row 2: ECC / SM2 (Part III)
+\node[fam] at (1.35,-1.95) {ECC / SM2 (Part III)};
+\node[cell] at (4.25,-1.95) {Exp. generic\\$O(\sqrt{n})$ BSGS/Pollard};
+\node[cell,fill=red!8] at (7.15,-1.95) {\textbf{Broken (poly)}\\Shor 2D abelian HSP};
+\node[cell,fill=red!8] at (10.05,-1.95) {\textbf{Broken (poly)}\\already broken in Q1};
+% Row 3: AES / SM4 (Part IV)
+\node[fam] at (1.35,-3.10) {AES / SM4 (Part IV)};
+\node[cell] at (4.25,-3.10) {Exp. search $2^\kappa$\\wide-trail / 32 rds};
+\node[cell,fill=yellow!14] at (7.15,-3.10) {Quadratic speedup\\Grover $O(2^{\kappa / 2})$};
+\node[cell,fill=yellow!14] at (10.05,-3.10) {Simon breaks 3-rd\\ideal Feistel in $O(m)$};
+% Row 4: ML-KEM / ML-DSA (Part V)
+\node[fam] at (1.35,-4.25) {ML-KEM/ML-DSA\\(Part V)};
+\node[cell,fill=green!8] at (4.25,-4.25) {Exp. BKZ / sieve\\$2^{\Theta(\beta)}$ ($\beta > 350$)};
+\node[cell,fill=green!8] at (7.15,-4.25) {\textbf{Survives (exp.)}\\sieve / DHSP $2^{\Theta(n)}$};
+\node[cell,fill=green!8] at (10.05,-4.25) {\textbf{Survives (QROM)}\\public hash: $\FO^{\not\perp}$, FS};
+\end{tikzpicture}}
+
+\transclude{fask-0156}
+\transclude{fask-0157}
+\transclude{fask-0158}

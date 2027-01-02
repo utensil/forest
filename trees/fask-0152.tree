@@ -1,0 +1,46 @@
+\import{fask-macros}
+\meta{agent-authored}{true}
+\taxon{Theorem}
+\title{Amplitude amplification rotation and query optimality}
+\tag{fask}
+\tag{math}
+\date{2027-01-01}
+
+\p{Let #{f : \{0, 1\}^n \to \{0, 1\}} be an unstructured search predicate with #{M} marked
+inputs among #{N = 2^n} (#{0 < M < N}), accessed through the phase oracle
+#{O |x\rangle = (-1)^{f(x)} |x\rangle}. Set #{\alpha = \arcsin(\sqrt{M / N}) \in (0, \pi / 2)}
+and let #{|u\rangle = N^{-1/2} \sum_{x} |x\rangle} be the uniform superposition, with
+diffusion reflection #{D = 2 |u\rangle \langle u| - I}:}
+
+\ol{
+  \li{\strong{Exact #{2 \alpha} rotation.} After #{k} applications of the Grover iterate
+  #{G_0 = D O} to #{|u\rangle}, measuring yields a marked item with probability
+  ##{p_k = \sin^2\bigl((2 k + 1) \alpha\bigr),}
+  attaining #{p_k \ge 1 - M / N} at #{k = \lfloor \pi / (4 \alpha) \rfloor} (which scales as
+  #{\Theta(\sqrt{N / M})} for #{M \le N / 2}) \citek{grover1996fast},
+  \citet{ch. 7}{dewolf2019quantum}.}
+  \li{\strong{Query optimality.} For #{1 \le M \le N / 3}, any quantum algorithm
+  identifying a marked input with probability at least #{2 / 3} requires
+  #{\Omega(\sqrt{N / M})} oracle queries (cited, not proved here;
+  \citet{ch. 11}{dewolf2019quantum}).}
+}
+
+\proof{
+  \p{Partition #{\{0, 1\}^n} into marked inputs #{T = f^{-1}(1)} (size #{M}) and unmarked
+  inputs #{U = f^{-1}(0)} (size #{N - M}), and define the two orthonormal unit vectors
+  ##{|B\rangle = \frac{1}{\sqrt{N - M}} \sum_{x \in U} |x\rangle, \qquad |G\rangle = \frac{1}{\sqrt{M}} \sum_{x \in T} |x\rangle.}
+  Then #{|u\rangle = \cos\alpha\, |B\rangle + \sin\alpha\, |G\rangle} lies inside the
+  two-dimensional real plane #{V = \operatorname{span}\{|B\rangle, |G\rangle\}}.}
+
+  \p{Both #{O} and #{D} preserve #{V}. On #{V}, #{O} maps #{|B\rangle \mapsto |B\rangle}
+  and #{|G\rangle \mapsto -|G\rangle}, which is reflection across #{|B\rangle}: for any
+  angle #{\theta},
+  ##{O\bigl(\cos\theta\, |B\rangle + \sin\theta\, |G\rangle\bigr) = \cos(-\theta)\, |B\rangle + \sin(-\theta)\, |G\rangle.}
+  Similarly, #{D = 2 |u\rangle \langle u| - I} reflects across #{|u\rangle} (angle
+  #{\alpha}), mapping angle #{\phi} to #{2 \alpha - \phi}. Composing both reflections gives
+  ##{G_0\bigl(\cos\theta\, |B\rangle + \sin\theta\, |G\rangle\bigr) = \cos(\theta + 2 \alpha)\, |B\rangle + \sin(\theta + 2 \alpha)\, |G\rangle,}
+  a pure rotation by #{2 \alpha}. By induction on #{k}, #{G_0^k |u\rangle} has angle
+  #{(2 k + 1) \alpha}, giving success probability #{\sin^2((2 k + 1) \alpha)}. Choosing
+  #{k = \lfloor \pi / (4 \alpha) \rfloor} keeps #{|(2 k + 1) \alpha - \pi / 2| \le \alpha},
+  so #{p_k \ge \cos^2 \alpha = 1 - M / N}.}
+}

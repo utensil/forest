@@ -1,0 +1,44 @@
+\import{fask-macros}
+\meta{agent-authored}{true}
+\taxon{Theorem}
+\title{Quantum period finding for factoring and elliptic-curve discrete logarithms}
+\tag{fask}
+\tag{math}
+\date{2027-01-01}
+
+\p{Using quantum Fourier transforms (exact over finite abelian groups or approximated by
+#{F_{2^t}} from \ref{fask-0146} with #{Q = 2^t > N^2} or #{Q > n^2}), a polynomial-size
+quantum circuit solves both classical public-key hard problems of Parts II and III
+\citek{shor1995polynomial}, \citet{chs. 5–6}{dewolf2019quantum}:}
+
+\ol{
+  \li{\strong{1D order finding and integer factoring.} First filter out even integers and
+  prime powers #{N = p^k} (#{k \ge 2}) classically. Given an odd non-prime-power composite
+  #{N} and random #{a \in \ZZ_N^\times}, evaluating #{x \mapsto a^x \bmod N} in
+  superposition on #{\ZZ_Q} (#{Q = 2^t > N^2}), applying #{F_Q}, and expanding #{y / Q} by
+  continued fractions recovers the multiplicative order #{r = \ord_N(a)} with probability
+  #{\Omega(1 / \log \log N)} per run (whenever #{\gcd(k, r) = 1}, giving constant success
+  probability after #{O(\log \log N)} runs or via the least common multiple of two
+  independent runs) using #{O((\log N)^3)} quantum operations. By the same #{2}-Sylow
+  valuation-splitting mechanism as \ref{fask-0042}, #{r} is even and
+  #{a^{r / 2} \not\equiv -1 \pmod N} with probability at least #{1 / 2}, in which case
+  #{\gcd(a^{r / 2} \pm 1, N)} splits #{N} in polynomial quantum time.}
+  \li{\strong{2D abelian hidden subgroup and ECDLP.} Given a prime-order cyclic elliptic
+  curve subgroup #{\langle G \rangle} of order #{n} and target #{Q_0 = [d] G}, define
+  #{f(a, b) = [a] G + [b] Q_0} on #{\ZZ_n \times \ZZ_n}. Then
+  #{f(a', b') = f(a, b)} iff #{[a' - a + d (b' - b)] G = \mathcal{O}} iff
+  #{(a' - a, b' - b) \equiv (-d t, t) \pmod n} for #{t = b' - b}, so #{f} is constant on
+  cosets of the hidden subgroup
+  ##{H = \bigl\{(-d t,\, t) \bmod n : t \in \ZZ_n\bigr\} \le \ZZ_n \times \ZZ_n}
+  and distinct across cosets. Applying the exact group transform #{F_n \otimes F_n} yields
+  a uniform dual pair #{(u, v) \in H^\perp} satisfying #{-d u + v \equiv 0 \pmod n} (and
+  using the power-of-two approximation #{F_{2^t} \otimes F_{2^t}} on #{\ZZ_Q^2} concentrates
+  amplitude near #{(Q / n)(u, v)}, recovering #{(u, v)} by rounding or continued fractions);
+  any sample with #{u \not\equiv 0 \pmod n} recovers #{d \equiv v u^{-1} \pmod n} in
+  polynomial quantum time.}
+}
+
+\p{Both algorithms require only classical public inputs (#{N}, or #{G, Q_0}) with zero
+online secret-key queries: they operate entirely in the offline Q1 quantum model.
+(Complete continued-fraction and approximate-QFT error analyses are cited, not proved here;
+\citek{shor1995polynomial}, \citet{chs. 5–6}{dewolf2019quantum}.)}

@@ -1,0 +1,36 @@
+\import{fask-macros}
+\meta{agent-authored}{true}
+\title{Quantum Fourier transforms and Shor}
+\tag{fask}
+\tag{math}
+\date{2027-01-01}
+
+\p{Both RSA ([[fask-0037]]) and elliptic-curve cryptography ([[fask-0060]]) rest on
+hidden periodicities inside finite abelian groups: multiplicative orders in #{\ZZ_N^\times}
+and two-dimensional discrete-log kernels in #{\ZZ_n \times \ZZ_n}. A quantum computer
+evaluates the group operation in uniform superposition and applies the quantum Fourier
+transform #{F_{2^t}} to concentrate amplitude on the dual period lattice.}
+
+\p{Why is #{F_{2^t}} unitary, how do its interference peaks solve one-dimensional order
+finding and two-dimensional elliptic-curve discrete logarithms in polynomial time, and what
+fault-tolerant qubit counts govern concrete 2048-bit RSA factoring estimates?}
+
+\texfig{\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily,
+  box/.style={draw=black,line width=0.55pt,rounded corners=2pt,
+    execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000},
+    font=\sffamily\footnotesize,minimum height=1.25cm,inner sep=3pt,text width=#1,align=center},
+  arr/.style={-{Stealth[length=2.0mm]},line width=0.58pt}]
+\path (0,0.35) (11.55,-2.55);
+\node[font=\sffamily\footnotesize\bfseries,anchor=west] at (0.05,0.05) {Quantum period-finding pipeline for abelian hidden subgroups};
+\node[box=3.10cm] (S1) at (1.72,-1.25) {\textbf{1. Superposition}\\evaluate $f$ on $\mathbb{Z}_Q$ or $\mathbb{Z}_n^2$;\\measure output $\to$ coset};
+\node[box=3.15cm] (S2) at (5.78,-1.25) {\textbf{2. QFT $F_{2^t}$ or $F_n^{\otimes 2}$}\\unitary interference peaks\\at $y \approx k Q / r$ or $(u,v) \in H^\perp$};
+\node[box=3.20cm] (S3) at (9.82,-1.25) {\textbf{3. Classical post}\\continued fractions $\to r$\\or $d \equiv v u^{-1} \pmod n$};
+\draw[arr] (S1.east) -- (S2.west);
+\draw[arr] (S2.east) -- (S3.west);
+\end{tikzpicture}}
+
+\transclude{fask-0145}
+\transclude{fask-0146}
+\transclude{fask-0147}
+\transclude{fask-0148}
+\transclude{fask-0149}

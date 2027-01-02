@@ -1,0 +1,44 @@
+\import{fask-macros}
+\meta{agent-authored}{true}
+\taxon{Theorem}
+\title{Quantum period attack on three-round balanced Feistel in Q2}
+\tag{fask}
+\tag{math}
+\date{2027-01-01}
+
+\p{Let #{\Psi_3 : \{0, 1\}^{2 m} \to \{0, 1\}^{2 m}} be the 3-round balanced Feistel
+permutation of \ref{fask-0105} with round functions #{F_1, F_2, F_3 : \{0, 1\}^m \to \{0, 1\}^m},
+writing #{L_3(L_0, R_0)} for the left #{m}-bit output half of #{\Psi_3(L_0, R_0)}. Fix any
+two distinct constants #{\alpha_0 \neq \alpha_1 \in \{0, 1\}^m} and define
+#{g : \{0, 1\} \times \{0, 1\}^m \to \{0, 1\}^m} by
+##{g(b, x) = L_3(x, \alpha_b) \oplus \alpha_b.}
+Then #{g} is periodic under XOR with nonzero hidden period
+##{s = \bigl(1,\; F_1(\alpha_0) \oplus F_1(\alpha_1)\bigr) \in \{0, 1\}^{m + 1}}
+(strictly #{2}-to-#{1} whenever #{F_2} is a permutation, and with bounded accidental
+collisions for a random round function #{F_2}), so an online Q2 adversary running Simon's
+quantum period-finding algorithm distinguishes #{\Psi_3} from a uniform random permutation
+using #{O(m)} quantum superposition queries \citek{kuwakado2010quantum},
+\citek{kaplan2016breaking}, \citet{ch. 3}{dewolf2019quantum}.}
+
+\proof{
+  \p{Trace the 3 Feistel rounds on input #{(L_0, R_0) = (x, \alpha_b)}:
+  round 1 gives #{(L_1, R_1) = (\alpha_b,\, x \oplus F_1(\alpha_b))}, round 2 gives
+  #{(L_2, R_2) = (R_1,\, \alpha_b \oplus F_2(x \oplus F_1(\alpha_b)))}, and round 3 places
+  #{L_3 = R_2} in the left output half. Canceling #{\alpha_b} therefore gives
+  ##{g(b, x) = L_3(x, \alpha_b) \oplus \alpha_b = F_2\bigl(x \oplus F_1(\alpha_b)\bigr).}}
+
+  \p{Now evaluate #{g} shifted by #{s = (1,\, F_1(\alpha_0) \oplus F_1(\alpha_1))}. For
+  either bit #{b \in \{0, 1\}}, we have
+  #{F_1(\alpha_0) \oplus F_1(\alpha_1) \oplus F_1(\alpha_{b \oplus 1}) = F_1(\alpha_b)},
+  and therefore
+  ##{g\bigl(b \oplus 1,\; x \oplus F_1(\alpha_0) \oplus F_1(\alpha_1)\bigr) = F_2\bigl(x \oplus F_1(\alpha_b)\bigr) = g(b, x)}
+  for every #{(b, x) \in \{0, 1\} \times \{0, 1\}^m}.}
+
+  \p{Because #{s} has leading bit #{1}, #{s \neq 0}. Applying Simon's algorithm (Hadamard
+  transform over #{\FF_2^{m + 1}}, cited from \citet{ch. 3}{dewolf2019quantum}, with the
+  bounded-collision relaxation for random round functions #{F_2} from
+  \citek{kaplan2016breaking}) to superposition queries of #{g} produces #{O(m)} vectors
+  orthogonal to #{s}, recovering #{s} in polynomial time via linear algebra over #{\FF_2}; a
+  uniform random permutation exhibits no such global XOR period except with negligible
+  probability.}
+}
