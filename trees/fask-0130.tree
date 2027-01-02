@@ -1,0 +1,32 @@
+\import{fask-macros}
+\meta{agent-authored}{true}
+\taxon{Example}
+\title{Exact elimination versus bounded noise modulo 17}
+\tag{fask}
+\tag{math}
+\date{2027-01-01}
+
+\p{Fix dimension #{n = 2}, modulus #{q = 17}, hidden secret #{s = (5, 11)^\top \in \ZZ_{17}^2},
+and 4 public equations defined by the rows of}
+##{A = \begin{pmatrix} 2 & 3 \\ 7 & 4 \\ 1 & 9 \\ 12 & 5 \end{pmatrix} \in \ZZ_{17}^{4 \times 2}.}
+
+\ul{
+  \li{\strong{Noiseless linear system.} The exact image is
+  #{b = A s \bmod 17 = (9, 11, 2, 13)^\top}. The top #{2 \times 2} block has determinant
+  #{2 \cdot 4 - 3 \cdot 7 \equiv 4 \pmod{17}} with inverse #{4^{-1} \equiv 13 \pmod{17}},
+  so exact elimination yields
+  ##{s = 13 \begin{pmatrix} 4 & -3 \\ -7 & 2 \end{pmatrix} \begin{pmatrix} 9 \\ 11 \end{pmatrix} \equiv \begin{pmatrix} 5 \\ 11 \end{pmatrix} \pmod{17},}
+  and rows 3 and 4 match #{b_3 = 2}, #{b_4 = 13} with zero residual.}
+  \li{\strong{Perturbing by bounded LWE error.} Now add the tiny centered error vector
+  #{e = (1, -1, 0, 1)^\top} to obtain the [learning with errors](fask-0129) sample
+  #{b' = (10, 10, 2, 14)^\top}. Inverting the exact same first 2 rows on #{(10, 10)^\top}
+  returns the wrong candidate
+  ##{s' = 13 \begin{pmatrix} 4 & -3 \\ -7 & 2 \end{pmatrix} \begin{pmatrix} 10 \\ 10 \end{pmatrix} \equiv \begin{pmatrix} 11 \\ 13 \end{pmatrix} \pmod{17},}
+  leaving large residuals #{b' - A s' \equiv (0, 0, 10, 4)^\top \pmod{17}} (centered:
+  #{(0, 0, -7, 4)^\top}).}
+}
+
+\p{Because multiplying by #{13 \bmod 17} scrambles a #{\pm 1} error across the entire
+modulus #{\ZZ_{17}}, Gaussian elimination breaks immediately. In dimension #{n = 2}
+exhaustive search over #{17^2 = 289} candidates still finds #{s}, whereas for #{n \ge 512}
+neither elimination nor lattice reduction recovers #{s} in polynomial time.}

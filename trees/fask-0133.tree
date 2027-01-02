@@ -1,0 +1,41 @@
+\import{fask-macros}
+\meta{agent-authored}{true}
+\taxon{Example}
+\title{ML-KEM and ML-DSA negacyclic transforms and modular reduction}
+\tag{fask}
+\tag{math}
+\date{2027-01-01}
+
+\p{Both NIST post-quantum lattice standards fix #{n = 256} (#{2 n = 512}) in
+#{R_q = \ZZ_q[x] / (x^{256} + 1)}, yet they land on opposite sides of the dichotomy in
+\ref{fask-0132}:}
+
+\ul{
+  \li{\strong{FIPS 203 ML-KEM (partial quadratic NTT).} ML-KEM chooses the small prime
+  #{q = 3329} (#{3328 = 13 \cdot 256}, so #{q \equiv 1 + 256 \pmod{512}};
+  \citet{§§2.4.5, 4.3}{fips203}). By \ref{fask-0132}, #{x^{256} + 1} splits into 128
+  irreducible quadratics using the primitive 256-th root #{\zeta = 17 \in \FF_q^\times}
+  (#{17^{128} \equiv -1} and #{17^{1664} \equiv -1 \pmod q}):
+  ##{R_{3329} \;\cong\; \prod_{i=0}^{127} \frac{\FF_{3329}[x]}{(x^2 - 17^{2 \brv_7(i) + 1})}.}
+  Using 7 butterfly layers transforms a polynomial into 128 degree-1 residues, where
+  multiplication costs one schoolbook quadratic product modulo #{x^2 - \gamma_i} per slot.}
+  \li{\strong{FIPS 204 ML-DSA (full linear NTT).} ML-DSA chooses #{q = 8380417}
+  (#{8380416 = 16368 \cdot 512}, so #{q \equiv 1 \pmod{512}};
+  \citet{§§2.5, 4, 7.5}{fips204}). Using the primitive 512-th root
+  #{\zeta = 1753 \in \FF_q^\times} (#{1753^{256} \equiv -1 \pmod q}), 8 butterfly layers
+  split #{R_{8380417}} completely into 256 scalar coordinates indexed by
+  #{1753^{2 \brv_8(i) + 1}}, reducing ring multiplication to 256 pointwise products in
+  #{\FF_q}.}
+  \li{\strong{Constant-time modular reduction.} Inside every butterfly, hardware division
+  by #{q} is avoided because it is slow and often data-dependent. Montgomery reduction fixes
+  a power-of-two radix #{M} (taking #{2^{16}} for ML-KEM and #{2^{32}} for ML-DSA;
+  \citet{app. A}{fips204}) and precomputed #{q' \equiv -q^{-1} \pmod M}, computing
+  ##{r = \frac{t + (t q' \bmod M) q}{M} \equiv t M^{-1} \pmod q.}
+  For unsigned inputs #{0 \le t < q M} (taking the nonnegative residue modulo #{M}), the
+  reduced value #{r} lies in the nonnegative range below #{2 q} and needs at most one
+  conditional subtraction of #{q}; for signed inputs #{|t| < q M / 2} with centered residue,
+  #{r} lies strictly between #{-q} and #{q}. Similarly, for unsigned inputs #{0 \le t < 2^w},
+  Barrett reduction estimates the quotient by
+  ##{\hat{k} = \left\lfloor \frac{t \cdot \lfloor 2^w / q \rfloor}{2^w} \right\rfloor, \qquad 0 \le t - \hat{k} q < 2 q,}
+  leaving at most one conditional subtraction of #{q}.}
+}
