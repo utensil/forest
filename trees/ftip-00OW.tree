@@ -15,18 +15,19 @@ or evaluator coordinate; every other coordinate is held fixed. The four
 readouts below keep distribution fit, action behavior, verification, and
 replay evidence distinct.}
 
-\p{\strong{Protocol estimands.} For a declared finite output set #{\mathcal Y}, target law
+\p{\strong{Protocol readouts and empirical estimators.} For a declared finite output set #{\mathcal Y}, target law
 #{P^*\in\mathsf{Prob}(\mathcal Y)}, sample size #{n\geq1}, and realized
-outputs #{Y_1,\ldots,Y_n\in\mathcal Y}, define the \newvocab{target-distribution
-fit} readout by}
+outputs #{Y_1,\ldots,Y_n\in\mathcal Y}, define the empirical
+\newvocab{target-distribution fit} readout by}
 ##{
 \widehat P_{I,n}(y)=\frac1n\sum_{j=1}^{n}{\bf1}\{Y_j=y\},\qquad
 E_{\rm dist}(I)=d(\widehat P_{I,n},P^*),
 }
 \p{where #{d} is a declared divergence or goodness-of-fit functional on
-#{\mathsf{Prob}(\mathcal Y)}. The task law, output serializer, sample size and
-random-source law are part of the intervention record; logits alone do not
-determine this readout.}
+#{\mathsf{Prob}(\mathcal Y)}. This finite-sample readout estimates the
+population divergence #{d(P_I,P^*)} of the induced output law #{P_I}; the task
+law, output serializer, sample size, and random-source law are part of the
+intervention record, and logits alone do not determine it.}
 
 \p{For horizon #{T\geq1}, public histories #{H_t\in\mathcal H_t}, and
 serialized actions #{A_t\in\mathcal A_t}, the \newvocab{action-law readout} is
@@ -67,7 +68,7 @@ the replay identity. The theorem in \ref{ftip-00C9} then gives equal
 materialized state; replay identity still does not imply correctness, as
 \ref{ftip-00HH} records.}
 
-\p{\strong{Protocol proposal.} The transition boundary is typed by the following finite sequence. The
+\p{\strong{Transition boundary.} The transition boundary is typed by the following finite sequence. The
 protocol computes logits from the model, task input and current public history;
 the sampler #{Q_I} consumes those logits and random source #{\rho_I} to produce
 #{A_t}; the event constructor records #{e_t=\operatorname{event}(H_t,A_t)} and
@@ -98,11 +99,10 @@ persistent experiment state to the harness while Advisor and Worker calls are
 stateless (arXiv:2610.07625v1, PDF pp. 3-12;
 \citet{Sections 2.2, 3.1-3.2, and 4.2-4.3}{zhang2026statelessagents}).}
 
-\p{\strong{FTIP deduction.} These observations justify separating the model,
+\p{\strong{Scope boundary.} These observations motivate separating the model,
 serializer, sampler, random source, harness, verifier, and lifecycle ledger.
-The empirical protocol itself has no corresponding Lean declaration in the
-searched Forest, formal-math, TauCetiReview, or TauCetiWorker revisions;
-\ref{ftip-00C9} supports only the deterministic event-folding sub-result.}
+No machine-checked Lean declaration covers this empirical protocol;
+\ref{ftip-00C9} covers only the deterministic event-folding sub-result.}
 
 \p{\strong{Finite replay check.} Take #{\mathcal A_0=\{0,1\}}, horizon
 #{T=2}, #{h_0=()}, and events #{e_0=\operatorname{call}(0)} and

@@ -4,8 +4,13 @@
 \title{Nested wrapper composition}
 \tag{ftip}
 \tag{finite-result}
-\p{If every wrapper leaves its inner solver and earlier libraries unchanged,
-then induction on #{d} gives}
-##{S_d=M_d\circ M_{d-1}\circ\cdots\circ M_2\circ S_1.}
-\p{Proof. The case #{d=2} is the definition. Substituting the induction
-hypothesis into #{S_d=M_d(C_d,S_{d-1})} gives the displayed composition.}
+\p{For each depth #{k\geq2} in \vocabk{recursive layer state}{ftip-00EJ}, fix the
+layer artifact #{C_k} and define the unary wrapper operator
+#{W_k(\cdot):=M_k(C_k,\cdot)} acting on solvers. If every wrapper leaves its
+inner solver and earlier layer artifacts unchanged, then for every #{d\geq2},}
+##{S_d=(W_d\circ W_{d-1}\circ\cdots\circ W_2)(S_1).}
+\proof{\p{For the base case #{d=2}, the recursion in [recursive layer
+state](ftip-00EJ) gives #{S_2=M_2(C_2,S_1)=W_2(S_1)}. For #{d>2}, assuming
+#{S_{d-1}=(W_{d-1}\circ\cdots\circ W_2)(S_1)} and substituting into
+#{S_d=M_d(C_d,S_{d-1})=W_d(S_{d-1})} yields
+#{S_d=(W_d\circ W_{d-1}\circ\cdots\circ W_2)(S_1)}.}}
