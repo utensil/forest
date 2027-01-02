@@ -14,29 +14,27 @@ subclasses #{\mathfrak P_1\cup\mathfrak P_2\subseteq\mathfrak P(M_0,h_0)}:}
   \li{\strong{Monotonicity:} for every budget #{\mathbf B},
   #{\max\{\Phi_1(\mathbf B),\Phi_2(\mathbf B)\}\leq\Phi(M_0,h_0;\mathbf B)}.}
   \li{\strong{Supermodular unlocking identity:} for any pair #{(M_1,h_1)},
-  defining the interaction synergy}
-}
-
-##{
-\Delta
-:=
-J_{\mathrm{ev}}(M_1,h_1)+J_{\mathrm{ev}}(M_0,h_0)
--J_{\mathrm{ev}}(M_1,h_0)-J_{\mathrm{ev}}(M_0,h_1),
-}
-
-\p{the marginal value of editing the harness after weight training satisfies}
-
-##{
-J_{\mathrm{ev}}(M_1,h_1)-J_{\mathrm{ev}}(M_1,h_0)
-=\bigl(J_{\mathrm{ev}}(M_0,h_1)-J_{\mathrm{ev}}(M_0,h_0)\bigr)+\Delta.
+  defining the interaction synergy
+  ##{
+  \Delta
+  :=
+  J_{\mathrm{ev}}(M_1,h_1)+J_{\mathrm{ev}}(M_0,h_0)
+  -J_{\mathrm{ev}}(M_1,h_0)-J_{\mathrm{ev}}(M_0,h_1),
+  }
+  the marginal value of editing the harness after weight training satisfies
+  ##{
+  J_{\mathrm{ev}}(M_1,h_1)-J_{\mathrm{ev}}(M_1,h_0)
+  =\bigl(J_{\mathrm{ev}}(M_0,h_1)-J_{\mathrm{ev}}(M_0,h_0)\bigr)+\Delta.
+  }}
 }
 
 \p{Moreover, if #{(M_1,h_0)} attains #{\Phi_1(\mathbf B)} and #{(M_0,h_1)}
 attains #{\Phi_2(\mathbf B)} with
 #{J_{\mathrm{ev}}(M_0,h_0)\leq\min\{\Phi_1(\mathbf B),\Phi_2(\mathbf B)\}},
-#{\Delta>0}, and a joint protocol reaches #{(M_1,h_1)} within #{\mathbf B}
-(including weight, harness, and switching or re-evaluation overhead
-#{\mathbf c_1+\mathbf c_2+\mathbf c_s\leq\mathbf B}), then}
+#{\Delta>0}, and there exists a joint protocol #{P\in\mathfrak P(M_0,h_0)}
+outputting #{(M_1,h_1)} that satisfies #{\mathsf{Trust}(P)} and
+#{\mathbb E[C(P)]\leq\mathbf B} (charging weight, harness, switching, and
+evaluation blocks inside #{C(P)}), then}
 
 ##{
 \Phi(M_0,h_0;\mathbf B)-\max\{\Phi_1(\mathbf B),\Phi_2(\mathbf B)\}
@@ -48,8 +46,9 @@ attains #{\Phi_2(\mathbf B)} with
 immediately yields #{\max\{\Phi_1(\mathbf B),\Phi_2(\mathbf B)\}\leq\Phi(M_0,h_0;\mathbf B)}.
 Rearranging the definition of #{\Delta} gives the unlocking identity directly.}
 
-\p{Under the matched-budget hypotheses, feasibility of #{(M_1,h_1)} at
-#{\mathbf B} implies #{\Phi(M_0,h_0;\mathbf B)\geq J_{\mathrm{ev}}(M_1,h_1)}.
+\p{Under the matched-budget hypotheses, admissibility, trust, and budget
+feasibility of #{P} at #{\mathbf B} imply
+#{\Phi(M_0,h_0;\mathbf B)\geq J_{\mathrm{ev}}(P)=J_{\mathrm{ev}}(M_1,h_1)}.
 By the definition of #{\Delta},}
 
 ##{
@@ -66,9 +65,11 @@ J_{\mathrm{ev}}(M_1,h_1)
 \p{which yields the strict separation #{\Phi(M_0,h_0;\mathbf B)-\max\{\Phi_1(\mathbf B),\Phi_2(\mathbf B)\}\geq\Delta>0}.}
 }
 
-\p{Strict positivity of #{\Delta} guarantees separation of the joint optimum
-from both frozen-axis optima, but it does not guarantee that greedy alternating
-ascent reaches #{(M_1,h_1)}: in a coordination valley where both
+\p{Strict positivity of #{\Delta} alone neither guarantees matched-budget
+separation (without budget feasibility of #{P} and non-degradation relative to
+#{(M_0,h_0)}) nor guarantees that greedy alternating ascent reaches
+#{(M_1,h_1)}: in a coordination valley where both
 #{J_{\mathrm{ev}}(M_1,h_0)<J_{\mathrm{ev}}(M_0,h_0)} and
-#{J_{\mathrm{ev}}(M_0,h_1)<J_{\mathrm{ev}}(M_0,h_0)}, single-coordinate greedy
-updates stall at #{(M_0,h_0)} (compare \citek{kim2026whale}).}
+#{J_{\mathrm{ev}}(M_0,h_1)<J_{\mathrm{ev}}(M_0,h_0)} (even when
+#{J_{\mathrm{ev}}(M_1,h_1)>J_{\mathrm{ev}}(M_0,h_0)}), single-coordinate
+greedy updates stall at #{(M_0,h_0)} (compare \citek{kim2026whale}).}

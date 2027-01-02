@@ -8,26 +8,30 @@
 \date{2027-01-02}
 
 \p{Let #{\mathcal H=\{h_1,\ldots,h_K\}} be a predeclared finite pool of
-#{K\geq 1} candidate harnesses (with fixed weights #{M_0} and baseline #{h_0}),
-evaluated on #{n\geq 1} independent identically distributed tasks drawn from
-#{\mathcal D_0} with bounded per-task scores #{U_i(h)\in[0,1]} (task draws may
-be shared across #{h\in\mathcal H}). Write #{J_0(h):=\mathbb E_{\mathcal D_0}[U_1(h)]},
+#{K\geq 1} candidate harnesses (with fixed weights #{M_0}, suppressed in
+#{J_0(h), J_1(h), \widehat J_n(h)}, and baseline #{h_0}), evaluated on
+#{n\geq 1} training tasks drawn from #{\mathcal D_0} such that the score tuples
+#{(U_i(h))_{h\in\mathcal H\cup\{h_0\}}\in[0,1]^{K+1}} are independent and
+identically distributed across #{i=1,\ldots,n} (task draws may be shared across
+#{h\in\mathcal H\cup\{h_0\}}). Write
+#{\widehat J_n(h):=\frac{1}{n}\sum_{i=1}^n U_i(h)},
+#{J_0(h):=\mathbb E_{\mathcal D_0}[U_1(h)]},
+#{\widehat\Delta_n(h):=\widehat J_n(h)-\widehat J_n(h_0)},
 #{\Delta_0(h):=J_0(h)-J_0(h_0)}, and select
 #{\widehat h\in\arg\max_{h\in\mathcal H}\widehat J_n(h)}. Then for every
-#{\delta\in(0,1)}, with probability at least #{1-\delta}:}
+#{\delta\in(0,1)}, each of the following two bounds holds individually with
+probability at least #{1-\delta} (and both hold simultaneously with probability
+at least #{1-2\delta}):}
 
 \ol{
-  \li{\strong{Single-harness optimism:}}
-}
-
-##{
-\widehat J_n(\widehat h)-J_0(\widehat h)\leq\sqrt{\frac{\log(K/\delta)}{2n}}.
-}
-
-\p{\strong{Paired lift optimism:}}
-
-##{
-\widehat\Delta_n(\widehat h)-\Delta_0(\widehat h)\leq\sqrt{\frac{2\log(K/\delta)}{n}}.
+  \li{\strong{Single-harness optimism:}
+  ##{
+  \widehat J_n(\widehat h)-J_0(\widehat h)\leq\sqrt{\frac{\log(K/\delta)}{2n}}.
+  }}
+  \li{\strong{Paired lift optimism:}
+  ##{
+  \widehat\Delta_n(\widehat h)-\Delta_0(\widehat h)\leq\sqrt{\frac{2\log(K/\delta)}{n}}.
+  }}
 }
 
 \p{Under distribution shift #{\mathcal D_0\neq\mathcal D_1}, the full
