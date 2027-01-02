@@ -1,0 +1,93 @@
+\import{ftip-macros}
+\meta{agent-authored}{true}
+\taxon{Example}
+\title{Post-training amortization break-even and price reversal}
+\tag{ftip}
+\tag{compute}
+\tag{optimization}
+\date{2027-01-02}
+
+\p{Compare a baseline deployment protocol #{P_1} (zero post-training overhead,
+per-query cost #{\mathbf c_1\in\mathbb R_+^d}) against a post-trained protocol
+#{P_2} incurring a one-off training cost #{\mathbf C_0\in\mathbb R_+^d},
+per-query cost #{\mathbf c_2\in\mathbb R_+^d}, and per-query evaluation utility
+change #{\Delta J:=J_{\mathrm{ev}}(P_2)-J_{\mathrm{ev}}(P_1)}. Over #{N}
+deployment queries at declared price vector #{\boldsymbol\lambda\in\mathbb R_+^d},
+the net priced advantage of #{P_2} over #{P_1} is}
+
+##{
+N\bigl(\Delta J+\boldsymbol\lambda\cdot(\mathbf c_1-\mathbf c_2)\bigr)
+-\boldsymbol\lambda\cdot\mathbf C_0.
+}
+
+\p{When the per-query priced margin
+#{\Delta J+\boldsymbol\lambda\cdot(\mathbf c_1-\mathbf c_2)} is strictly
+positive, post-training breaks even at}
+
+##{
+N^\star(\boldsymbol\lambda)
+=
+\frac{\boldsymbol\lambda\cdot\mathbf C_0}
+{\Delta J+\boldsymbol\lambda\cdot(\mathbf c_1-\mathbf c_2)},
+}
+
+\p{and strictly improves priced net value for all #{N>N^\star(\boldsymbol\lambda)}.
+When the denominator is nonpositive and #{\boldsymbol\lambda\cdot\mathbf C_0>0},
+#{P_2} never breaks even at any query volume (if #{\boldsymbol\lambda\cdot\mathbf C_0=0}
+and the denominator vanishes, the priced advantage is identically #{0}).}
+
+\p{Specialize to #{d=3} with coordinates #{(\text{train},\text{latency},\text{energy})}
+(reflecting the latency-versus-energy split in \citek{fernandez2026energy}),
+matched quality #{\Delta J=0}, one-off cost #{\mathbf C_0=(100,0,0)}, baseline
+per-query cost #{\mathbf c_1=(0,10,4)}, and post-trained per-query cost
+#{\mathbf c_2=(0,4,7)}, so #{\mathbf c_1-\mathbf c_2=(0,6,-3)}. Post-training
+reduces per-query latency by #{6} units while increasing per-query energy by
+#{3} units.}
+
+\texfig{\begin{tikzpicture}[
+  lbl/.style={font=\scriptsize, inner sep=1.5pt},
+  axis/.style={-{Stealth[length=1.8mm]}, semithick}
+]
+\begin{scope}[x=0.19cm, y=0.0068cm]
+  \draw[axis] (0,0) -- (22,0) node[right, font=\scriptsize] {$N$};
+  \draw[axis] (0,0) -- (0,645) node[left, font=\scriptsize] {Cost};
+  \foreach \n in {0,5,10,15,20} {
+    \draw (\n,10) -- (\n,-10) node[below, font=\scriptsize] {$\n$};
+  }
+  \foreach \c in {200,400,600} {
+    \draw (0.35,\c) -- (-0.35,\c) node[left, font=\scriptsize] {$\c$};
+  }
+  \draw[thick, dashed] (0,0) -- (20,480);
+  \draw[thick] (0,100) -- (20,400);
+  \draw[densely dotted, black!65] (11.11,0) -- (11.11,266.67);
+  \fill (11.11,266.67) circle (1.8pt);
+  \node[lbl, anchor=west] at (11.6,95) {$N^\star=\tfrac{100}{9}$};
+  \node[lbl, anchor=south east] at (19.8,495) {base ($24N$)};
+  \node[lbl, align=left, anchor=north west] at (13.4,285) {post-trained\\($100+15N$)};
+  \node[font=\scriptsize\bfseries, anchor=south] at (10.5,690) {Latency-weighted $\boldsymbol{\lambda}^{(1)}=(1,2,1)$};
+\end{scope}
+\begin{scope}[xshift=5.3cm, x=0.19cm, y=0.0068cm]
+  \draw[axis] (0,0) -- (22,0) node[right, font=\scriptsize] {$N$};
+  \draw[axis] (0,0) -- (0,645) node[left, font=\scriptsize] {Cost};
+  \foreach \n in {0,5,10,15,20} {
+    \draw (\n,10) -- (\n,-10) node[below, font=\scriptsize] {$\n$};
+  }
+  \foreach \c in {200,400,600} {
+    \draw (0.35,\c) -- (-0.35,\c) node[left, font=\scriptsize] {$\c$};
+  }
+  \draw[thick, dashed] (0,0) -- (20,440);
+  \draw[thick] (0,100) -- (20,600);
+  \node[lbl, anchor=south east] at (18.4,575) {post-trained ($100+25N$)};
+  \node[lbl, anchor=north west] at (10.2,205) {base ($22N$)};
+  \node[lbl, align=left, anchor=west, text=black!75] at (1.0,465) {diverging\\(no break-even)};
+  \node[font=\scriptsize\bfseries, anchor=south] at (10.5,690) {Energy-weighted $\boldsymbol{\lambda}^{(2)}=(1,1,3)$};
+\end{scope}
+\end{tikzpicture}}
+
+\p{Under latency-weighted prices #{\boldsymbol\lambda^{(1)}=(1,2,1)}, the
+per-query saving is #{2(6)+1(-3)=9}, giving #{N^\star=\tfrac{100}{9}}:
+post-training amortizes cleanly for every #{N\geq 12}. Under energy-weighted
+prices #{\boldsymbol\lambda^{(2)}=(1,1,3)}, the per-query margin flips sign to
+#{1(6)+3(-3)=-3<0}, so the cost lines diverge and post-training never breaks
+even. Whenever #{\mathbf c_1-\mathbf c_2} has mixed signs, amortization depends
+on the declared price vector rather than on query volume alone.}

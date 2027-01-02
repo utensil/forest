@@ -1,0 +1,43 @@
+\import{ftip-macros}
+\meta{agent-authored}{true}
+\taxon{Definition}
+\title{Inference resource coordinates and price-conditioned protocols}
+\tag{ftip}
+\tag{compute}
+\tag{evaluation}
+\date{2027-01-02}
+
+\p{To separate latency, energy, and evidence trade-offs at deployment time,
+refine the inference-time compute, latency, energy, and verifier coordinates of
+the \vocabk{lifecycle cost vector}{ftip-005H} into three
+\newvocab{inference resource coordinates} (\citet{Resource costs in neural
+computation}{butkus2026multiresource}; \citek{fernandez2026energy}):}
+
+\ol{
+  \li{\newvocab{Sequential depth}: critical-path computation steps or wall-clock
+  latency along serial dependencies.}
+  \li{\newvocab{Total activity}: aggregate arithmetic operations, token
+  generations, or measured energy across parallel and sequential branches.}
+  \li{\newvocab{Per-decision evidence}: context tokens, retrieved artifacts, or
+  tool and verifier calls consumed for a single task decision.}
+}
+
+\p{Let #{\Lambda\subseteq\mathbb R_+^d} be a measurable set of declared price
+vectors equipped with a deployment price law #{\nu}. A
+\newvocab{price-conditioned protocol family} is a map
+#{\boldsymbol\lambda\mapsto P_{\boldsymbol\lambda}\in\mathfrak P_f(M_0)} on
+#{\Lambda} such that #{\boldsymbol\lambda\mapsto J_{\mathrm{ev}}(P_{\boldsymbol\lambda})}
+and #{\boldsymbol\lambda\mapsto\mathbb E[C(P_{\boldsymbol\lambda})]} are
+#{\nu}-integrable, together with a charged one-off control-and-adaptation
+overhead #{\mathbf C_{\mathrm{ctrl}}\in\mathbb R_+^d} entering the
+#{\nu}-averaged lifecycle cost
+#{\mathbf C_{\mathrm{ctrl}}+\int_\Lambda \mathbb E[C(P_{\boldsymbol\lambda})]\,d\nu(\boldsymbol\lambda)}
+(\citet{Trial-adaptive use of resources}{butkus2026multiresource}).}
+
+\p{Evaluating a price-conditioned protocol family when #{\boldsymbol\lambda} is
+declared as an input is a well-posed normative comparison, provided
+#{\mathbf C_{\mathrm{ctrl}}} is charged to the lifecycle vector. The inverse
+problem of inferring an implicit price vector #{\boldsymbol\lambda} from
+observed behavior is non-identifiable at Pareto vertices (where an entire cone
+of prices selects the same point) and impossible at unsupported non-convex
+points such as #{B} in \ref{ftip-00PO}.}
