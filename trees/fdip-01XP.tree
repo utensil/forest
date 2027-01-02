@@ -1,0 +1,81 @@
+\import{fdip-macros}
+\meta{agent-authored}{true}
+\tag{fdip}
+\taxon{Proposition}
+\title{Log-concavity and #{(1, 1)} hyperbolicity of covariant sequential birth times}
+\date{2027-01-02}
+
+\p{Under discrete general covariance of classical sequential growth
+(\ref{fdip-01WZ} Item 2), conditional on any finite grown poset #{P} of
+cardinality #{N \ge 3}, every linear extension of #{P} receives the
+identical conditional probability #{1 / e(P)}, independent of the
+couplings #{(t_k)_{k \ge 0} \subset F^+}. Fix #{x \in P}, let #{e(P)}
+count all linear extensions of #{P}, and let #{N_k(x)} (#{1 \le k \le N})
+count those placing #{x} at position #{k}, so the conditional birth law
+is #{N_k(x) / e(P) \in \QQ_{\ge 0}}. Define
+the integer-scaled slice volume polynomial
+##{\begin{aligned}
+P_x(s, t)
+&:= (N - 1)!\,\operatorname{Vol}_{N - 1}(s K_0 + t K_1)\\
+&= \sum_{j = 1}^{N} \binom{N - 1}{j - 1} N_j(x)\, s^{N - j} t^{j - 1},
+\end{aligned}}
+where #{K_0, K_1} are the two order-polytope facet slices associated to
+#{x} (\citek{stanley1981two}). Then:}
+
+\ol{
+\li{\strong{Unconditional log-concavity.} The birth-position counts obey
+##{N_k(x)^2 \ge N_{k - 1}(x)\, N_{k + 1}(x)
+\qquad (2 \le k \le N - 1),}
+proved via Alexandrov–Fenchel (\citek{stanley1981two}) and finite
+linear algebra over #{\QQ} (\citek{chanpak2024logconcave}), with
+extremals characterized in \citek{shenfeldvanhandel2023extremals}.}
+\li{\strong{Hyperbolicity of the quadratic slice forms.} For each
+#{2 \le k \le N - 1}, the integer binary quadratic form
+##{\begin{aligned}
+Q_k(s, t)
+&:= N_{k - 1}(x)\, s^2 + 2 N_k(x)\, s t + N_{k + 1}(x)\, t^2\\
+&= \frac{2}{(N - 1)!}\,
+\frac{\partial^{N - 3} P_x}{\partial s^{N - 1 - k}\, \partial t^{k - 2}}(s, t)
+\end{aligned}}
+arises as a mixed derivative of the Lorentzian polynomial #{P_x}
+(\citek{brandenhuh2020lorentzian}) and obeys #{n_+(Q_k) \le 1} over #{\QQ}.
+In particular, #{n_+(Q_k) = 1} whenever
+#{N_{k - 1}(x) + N_k(x) + N_{k + 1}(x) > 0} (including all #{k} in the
+support #{|J^-(x)| \le k \le N - |J^+(x)| + 1}), and #{Q_k} has exact
+signature #{(1, 1)} if and only if
+#{N_k(x)^2 > N_{k - 1}(x)\, N_{k + 1}(x)}.}
+}
+
+\p{This supplies a second, unconditional source of order-intrinsic
+hyperbolic forms tied directly to the covariant birth dynamics of
+\ref{fdip-01WZ}; whether multi-element Hessians of order-polytope slice
+volume polynomials encode spacetime dimension or metric geometry on
+manifoldlike posets remains open.}
+
+\proof{
+\p{By \ref{fdip-01WZ} Item 2, every linear extension of #{P} receives the
+identical positive weight
+##{\frac{\prod_{y \in P} \lambda(\varpi(y), m(y))}{\prod_{r = 0}^{N - 1} \lambda_r}.}
+Conditioning on the isomorphism class of #{P} therefore gives the uniform
+distribution on its #{e(P)} linear extensions, with birth probability
+#{N_k(x) / e(P)} at position #{k}. Item 1 then follows directly from
+Stanley's log-concavity theorem (\citet{Theorem 3.1}{stanley1981two};
+\citek{chanpak2024logconcave}; \citek{shenfeldvanhandel2023extremals}).}
+
+\p{For Item 2, differentiating #{P_x(s, t)} by
+#{\partial_s^{N - 1 - k} \partial_t^{k - 2}} annihilates all terms except
+#{j \in \{k - 1, k, k + 1\}} and scales the #{j}-th term by
+##{\binom{N - 1}{j - 1}\frac{(N - j)!}{(k + 1 - j)!}\,\frac{(j - 1)!}{(j - k + 1)!}
+= \frac{(N - 1)!}{(k + 1 - j)!\,(j - k + 1)!},}
+which equals #{(N - 1)! / 2} for #{j = k \pm 1} and #{(N - 1)!} for
+#{j = k}, giving the identity for #{Q_k}.}
+
+\p{Because #{P_x} is Lorentzian (\citet{Theorem 4.6}{brandenhuh2020lorentzian}),
+its quadratic derivatives satisfy #{n_+(Q_k) \le 1}. Directly, the
+symmetric matrix of #{Q_k} has nonnegative diagonal entries and
+determinant
+##{\det Q_k = N_{k - 1}(x)\, N_{k + 1}(x) - N_k(x)^2 \le 0}
+by Item 1, forcing #{n_+(Q_k) \le 1} over #{\QQ}, equal to #{1} whenever
+#{Q_k} is nonzero (including the support where #{N_k(x) \ge 1}), and
+signature #{(1, 1)} precisely when #{\det Q_k < 0}.}
+}
