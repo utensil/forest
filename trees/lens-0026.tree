@@ -1,0 +1,65 @@
+\import{lens-macros}
+\meta{agent-authored}{true}
+\taxon{Theorem}
+\title{Conformal invariance and the round-circle minimum of the Möbius energy}
+\tag{lens}
+\tag{math}
+\date{2027-01-01}
+
+\p{Let #{\gamma: \RR / L\ZZ \to \RR^3} be a regular #{C^2} simple closed curve, and let
+#{T} be a conformal Möbius transformation of #{S^3 = \RR^3 \cup \{\infty\}} realized by a
+real versor in #{\Cl(4, 1)} (\ref{lens-0025}). Then the \vocabk{Möbius energy}{lens-0022}
+satisfies \citet{thm. 2.1}{freedman1994mobius}:}
+
+\ol{
+  \li{If #{T(\gamma) \subset \RR^3} stays bounded, then #{E(T(\gamma)) = E(\gamma)}.}
+  \li{If #{T} sends a smooth point #{p \in \gamma} to #{\infty}, then the resulting open
+  asymptotically straight curve #{\tilde{\gamma} = T(\gamma \setminus \{p\})} satisfies
+  ##{
+  E(\tilde{\gamma}) = E(\gamma) - 4 \ge 0.
+  }}
+  \li{Every regular #{C^2} simple closed curve satisfies #{E(\gamma) \ge 4}, with equality
+  if and only if #{\gamma} is a round circle.}
+}
+
+\p{\strong{Proof sketch (versor inversion and cutoff shift).} Every conformal versor of
+#{\Cl(4, 1)} factors into Euclidean similarities (which manifestly preserve #{E}) and
+inversions #{T} in spheres of radius #{R} centered at #{a \in \RR^3}. Under inversion in a
+sphere, chords and arc-length elements transform with local conformal factor
+#{\lambda(s) = R^2 / |\gamma(s) - a|^2}:
+##{
+|T(\gamma(s)) - T(\gamma(t))| = \sqrt{\lambda(s)\lambda(t)}\,|\gamma(s) - \gamma(t)|,
+\qquad d\tilde{s} = \lambda(s)\,ds.
+}
+Consequently, the singular repulsion density is pointwise invariant:
+##{
+\frac{d\tilde{s}\,d\tilde{t}}{|T(\gamma(s)) - T(\gamma(t))|^2}
+= \frac{ds\,dt}{|\gamma(s) - \gamma(t)|^2}.
+}
+For a closed curve of length #{L}, excising the #{\delta}-neighborhood #{D(s, t) < \delta}
+gives the exact regularization integral
+##{
+\iint_{D(s, t) \ge \delta} \frac{ds\,dt}{D(s, t)^2}
+= \int_0^L 2 \int_\delta^{L / 2} \frac{du}{u^2}\,ds
+= \frac{2L}{\delta} - 4.
+}
+Because a #{C^2} curve satisfies #{|\gamma(s) - \gamma(t)| = D(s, t) + O(D^3)}, replacing
+the intrinsic #{\delta}-cutoff by a Euclidean ball cutoff #{|\gamma(s) - \gamma(t)| \ge \varepsilon}
+changes the integral by #{O(\varepsilon) \to 0}. Under #{T}, a ball cutoff #{\varepsilon} maps locally to
+#{\tilde{\varepsilon}(s) = \lambda(s)\varepsilon}, so the divergent boundary terms cancel
+identically:
+##{
+\int_0^{\tilde{L}} \frac{2\,d\tilde{s}}{\lambda(s)\varepsilon}
+= \int_0^L \frac{2\,ds}{\varepsilon}.
+}}
+
+\p{Comparing the finite constant term separates the bounded and unbounded cases. When
+#{a \notin \gamma}, both #{\gamma} and #{T(\gamma)} are closed and carry the same
+constant #{-4}, proving #{E(T(\gamma)) = E(\gamma)}. When #{a = p \in \gamma}, excising a
+small #{\eta}-neighborhood of #{p} before taking #{\varepsilon \to 0} and then
+#{\eta \to 0} yields an infinite-length image #{\tilde{\gamma}} whose open-curve
+regularization #{2 \int_{\tilde{\delta}}^\infty u^{-2}\,du = 2 / \tilde{\delta}} has no
+#{-4} term; hence #{E(\tilde{\gamma}) = E(\gamma) - 4}. Because chord length never exceeds
+arc length along an open curve, the integrand of #{E(\tilde{\gamma})} is pointwise
+nonnegative, forcing #{E(\gamma) \ge 4} with equality if and only if #{\tilde{\gamma}} is a
+straight line—that is, if and only if #{\gamma} is a round circle.}

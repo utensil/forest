@@ -1,0 +1,82 @@
+\import{lens-macros}
+\meta{agent-authored}{true}
+\taxon{Example}
+\title{Breakdown of self-avoidance below the critical exponent}
+\tag{lens}
+\tag{math}
+\date{2027-01-01}
+
+\p{To determine which exponents #{\alpha} in the [O'Hara repulsive energy](lens-0022)
+actually prevent strand crossing, model two distant arcs of a knot approaching one another
+along perpendicular lines #{\gamma_1(x) = (x, 0, \varepsilon)} and #{\gamma_2(y) = (0, y, 0)} with
+#{(x, y)} in the unit disk #{r^2 = x^2 + y^2 \le 1} and vertical gap #{\varepsilon > 0}.
+Because the two arcs are separated by a positive intrinsic distance along the knot, the
+regularization term #{-D^{-\alpha}} stays bounded as #{\varepsilon \to 0}, and the singular
+contribution is governed by the polar contact integral}
+
+##{
+I_\alpha(\varepsilon)
+= \iint_{x^2 + y^2 \le 1} \frac{dx\,dy}{(x^2 + y^2 + \varepsilon^2)^{\alpha / 2}}
+= \int_0^1 \frac{2\pi r\,dr}{(r^2 + \varepsilon^2)^{\alpha / 2}}.
+}
+
+\texfig{\definecolor{bBlue}{HTML}{1F5A96}
+\definecolor{bTeal}{HTML}{1B8A7A}
+\definecolor{bOrange}{HTML}{C85A17}
+\definecolor{bRed}{HTML}{C53030}
+\begin{tikzpicture}[x=1cm, y=1cm, font=\sffamily, execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}]
+  % Left: Two perpendicular strands separated by vertical gap eps
+  \begin{scope}[shift={(0.00, 0.00)}]
+    % Bottom strand along y-axis (tilted perspective)
+    \draw[bTeal, line width=1.8pt, line cap=round] (-0.95,-0.50) -- (0.62,0.23);
+    % Vertical gap segment eps
+    \draw[bRed, densely dashed, line width=0.95pt] (0.00,-0.065) -- (0.00,0.68);
+    \fill[bRed] (0.00,-0.065) circle (1.6pt);
+    \fill[bRed] (0.00,0.68) circle (1.6pt);
+    \node[bRed, right, font=\scriptsize\bfseries] at (0.08,0.32) {$\varepsilon$};
+    % Top strand along x-axis (tilted perspective)
+    \draw[bBlue, line width=1.8pt, line cap=round] (-0.95,1.02) -- (0.62,0.46);
+    \node[bBlue, above, font=\scriptsize] at (-0.52,0.96) {strand 1};
+    \node[bTeal, below right, font=\scriptsize] at (0.18,-0.12) {strand 2};
+    \node[font=\footnotesize\bfseries, align=center] at (0.00,-1.08) {(a) Near-contact geometry\\[-1pt]\normalfont\scriptsize perpendicular strands at distance $\varepsilon$};
+  \end{scope}
+
+  % Right: Plot of local contact integral I_alpha(eps) as eps -> 0
+  \begin{scope}[shift={(3.10, -0.58)}]
+    \draw[-{Stealth[length=1.8mm]}, black!75, line width=0.65pt] (0,0) -- (3.80,0) node[right, font=\scriptsize] {$\varepsilon$};
+    \draw[-{Stealth[length=1.8mm]}, black!75, line width=0.65pt] (0,0) -- (0,2.35) node[above, font=\scriptsize] {$I_\alpha(\varepsilon)$};
+    % Finite limit line for alpha = 1.5: I_{1.5}(0) = 4*pi ~ 12.566 -> y = 1.081
+    \draw[bOrange, densely dotted, line width=0.7pt] (0,1.081) -- (3.50,1.081);
+    \node[bOrange, left, font=\scriptsize] at (-0.05,1.081) {$4\pi$};
+    % Curves
+    \draw[bBlue, line width=1.5pt, line join=round] (0.070,2.114) -- (0.071,2.106) -- (0.074,2.084) -- (0.079,2.050) -- (0.086,2.004) -- (0.095,1.951) -- (0.105,1.893) -- (0.118,1.831) -- (0.133,1.767) -- (0.150,1.703) -- (0.169,1.640) -- (0.189,1.577) -- (0.212,1.516) -- (0.237,1.457) -- (0.263,1.400) -- (0.292,1.345) -- (0.322,1.291) -- (0.355,1.240) -- (0.389,1.190) -- (0.426,1.142) -- (0.464,1.096) -- (0.505,1.052) -- (0.547,1.010) -- (0.591,0.969) -- (0.638,0.929) -- (0.686,0.891) -- (0.736,0.854) -- (0.788,0.819) -- (0.843,0.785) -- (0.899,0.752) -- (0.957,0.720) -- (1.017,0.690) -- (1.079,0.660) -- (1.143,0.632) -- (1.209,0.605) -- (1.277,0.579) -- (1.347,0.553) -- (1.419,0.529) -- (1.493,0.506) -- (1.569,0.483) -- (1.647,0.461) -- (1.726,0.441) -- (1.808,0.421) -- (1.892,0.402) -- (1.978,0.383) -- (2.065,0.366) -- (2.155,0.349) -- (2.247,0.333) -- (2.340,0.317) -- (2.436,0.303) -- (2.533,0.288) -- (2.633,0.275) -- (2.734,0.262) -- (2.838,0.250) -- (2.943,0.238) -- (3.051,0.227) -- (3.160,0.216) -- (3.271,0.206) -- (3.385,0.196) -- (3.500,0.187);
+    \draw[bOrange, line width=1.5pt, line join=round] (0.070,0.928) -- (0.071,0.927) -- (0.074,0.924) -- (0.079,0.919) -- (0.086,0.912) -- (0.095,0.903) -- (0.105,0.893) -- (0.118,0.882) -- (0.133,0.870) -- (0.150,0.858) -- (0.169,0.844) -- (0.189,0.830) -- (0.212,0.816) -- (0.237,0.801) -- (0.263,0.786) -- (0.292,0.771) -- (0.322,0.755) -- (0.355,0.739) -- (0.389,0.724) -- (0.426,0.708) -- (0.464,0.692) -- (0.505,0.676) -- (0.547,0.660) -- (0.591,0.644) -- (0.638,0.628) -- (0.686,0.613) -- (0.736,0.597) -- (0.788,0.581) -- (0.843,0.566) -- (0.899,0.550) -- (0.957,0.535) -- (1.017,0.520) -- (1.079,0.505) -- (1.143,0.491) -- (1.209,0.476) -- (1.277,0.462) -- (1.347,0.448) -- (1.419,0.435) -- (1.493,0.421) -- (1.569,0.408) -- (1.647,0.395) -- (1.726,0.382) -- (1.808,0.370) -- (1.892,0.358) -- (1.978,0.346) -- (2.065,0.334) -- (2.155,0.323) -- (2.247,0.312) -- (2.340,0.302) -- (2.436,0.291) -- (2.533,0.281) -- (2.633,0.272) -- (2.734,0.262) -- (2.838,0.253) -- (2.943,0.244) -- (3.051,0.236) -- (3.160,0.228) -- (3.271,0.220) -- (3.385,0.212) -- (3.500,0.204);
+    \node[bBlue, right, font=\scriptsize\bfseries] at (0.32,1.98) {$\alpha = 2$ (diverges as $\sim 2\pi\log\tfrac{1}{\varepsilon}$)};
+    \node[bOrange, right, font=\scriptsize\bfseries] at (1.18,0.82) {$\alpha = 3/2$ (bounded as $\varepsilon \to 0$)};
+    \node[font=\footnotesize\bfseries, align=center] at (1.85,-0.50) {(b) Contact barrier vs. breakdown\\[-1pt]\normalfont\scriptsize finite barrier requires $2 \le \alpha < 3$};
+  \end{scope}
+\end{tikzpicture}}
+
+\ul{
+  \li{\strong{Subcritical breakdown (#{\alpha < 2}).} Evaluating the radial integral yields
+  ##{
+  I_\alpha(\varepsilon)
+  = \frac{2\pi}{2 - \alpha}\Bigl((1 + \varepsilon^2)^{1 - \alpha / 2} - \varepsilon^{2 - \alpha}\Bigr)
+  \xrightarrow{\varepsilon \to 0} \frac{2\pi}{2 - \alpha} < +\infty.
+  }
+  For example, at #{\alpha = 3 / 2} the near-contact interaction stays strictly below
+  #{4\pi} all the way to self-contact #{\varepsilon = 0}. Hence #{E_\alpha} fails
+  [self-avoidance](lens-001X) whenever #{\alpha < 2}: a knot can pass through itself at
+  finite energy \citek{ohara1992family}.}
+  \li{\strong{Critical barrier (#{\alpha = 2}) and upper ceiling (#{\alpha < 3}).} At the
+  critical exponent #{\alpha = 2}, the integral becomes
+  ##{
+  I_2(\varepsilon) = \pi\log\bigl(1 + \varepsilon^{-2}\bigr) \sim 2\pi\log(1 / \varepsilon) \to +\infty
+  }
+  as #{\varepsilon \to 0}. Any sequence of embedded curves approaching a transverse
+  self-intersection must pay infinite energy, erecting an impassable topological barrier
+  while simultaneously achieving [scale invariance](lens-001X) \citek{ohara1991energy}.
+  Combining this contact threshold with the diagonal integrability bound #{\alpha < 3}
+  of \ref{lens-0020} restricts finite self-avoiding single-power energies to
+  #{2 \le \alpha < 3} \citek{ohara1992family}.}
+}
