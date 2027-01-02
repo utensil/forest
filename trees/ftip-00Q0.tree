@@ -9,8 +9,10 @@
 
 \p{Under the setup of \vocabk{response coverage}{ftip-00PV}, assume finite base
 coverage #{C_0<\infty} (so #{p_0(x):=\pi_0(\mathcal Y_x^\star\mid x)>0}
-#{\mu}-almost surely) and step size #{\eta>0}. Define the exact reference-reset
-policy mirror descent sequence inductively by}
+#{\mu}-almost surely) and step size (inverse KL penalty) #{\eta>0}. Define the
+exact reference-reset policy mirror descent sequence inductively by maximizing
+#{J_x(\pi)-\eta^{-1}D_{\mathrm{KL}}(\pi\Vert\pi_t(\cdot\mid x))}, which yields
+the closed-form Gibbs update}
 
 ##{
 \begin{aligned}
@@ -30,8 +32,9 @@ and horizon #{T\geq 1} satisfy:}
   \li{\strong{Monotone coverage:} #{p_{t+1}(x)\geq p_t(x)} #{\mu}-almost
   surely, hence #{C_{\pi_t}\leq C_0}.}
   \li{\strong{Monotone reward:}
-  #{J_x(\pi_{t+1})-J_x(\pi_t)=\eta^{-1}J(\pi_t,\pi_{t+1})\geq 0} (suppressing
-  conditioning on #{x} in Jeffreys divergence).}
+  #{J_x(\pi_{t+1})-J_x(\pi_t)=\eta^{-1}D_{\mathrm{J}}(\pi_t,\pi_{t+1})\geq 0},
+  where #{D_{\mathrm{J}}(P,Q):=D_{\mathrm{KL}}(P\Vert Q)+D_{\mathrm{KL}}(Q\Vert P)}
+  is the [Jeffreys divergence](ftip-008M) (suppressing conditioning on #{x}).}
   \li{\strong{Global rate:} #{J^\star-J(\pi_T)\leq\frac{\log C_0}{\eta T}}.}
 }
 
@@ -55,13 +58,13 @@ p_{t+1}(x)
 
 \p{so #{p_t(x)} is nondecreasing and #{C_{\pi_t}\leq C_0} for all #{t}.}
 
-\p{For fixed #{x}, #{\pi_{t+1}(\cdot\mid x)} is the exponential tilt of
-#{\pi_t(\cdot\mid x)} at inverse penalty #{\beta=\eta^{-1}}, so
-\ref{ftip-008O} yields directly}
+\p{For fixed #{x}, #{\pi_{t+1}(\cdot\mid x)} is the [aligned law](ftip-008K) of
+#{\pi_t(\cdot\mid x)} at KL penalty #{\beta=\eta^{-1}}, so \ref{ftip-008O}
+yields directly}
 
 ##{
 J_x(\pi_{t+1})-J_x(\pi_t)
-=\eta^{-1}J\bigl(\pi_t(\cdot\mid x),\pi_{t+1}(\cdot\mid x)\bigr)
+=\eta^{-1}D_{\mathrm{J}}\bigl(\pi_t(\cdot\mid x),\pi_{t+1}(\cdot\mid x)\bigr)
 \geq 0.
 }
 

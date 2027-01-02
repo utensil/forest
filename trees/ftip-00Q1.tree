@@ -8,10 +8,11 @@
 \date{2027-01-02}
 
 \p{Under the setup of \vocabk{response coverage}{ftip-00PV}, assume
-#{C_0<\infty}, step size #{\eta>0}, and a sequence of policies #{\pi_0,\ldots,\pi_T}
-with #{\pi_t(y\mid x)>0} on #{\operatorname{supp}(\pi_0(\cdot\mid x))}. For
-each #{0\leq t\leq T-1}, let #{\pi_{\eta,t}^\star} denote the exact mirror step
-from #{\pi_t} in \ref{ftip-00Q0}, define the per-prompt inner approximation
+#{C_0<\infty}, step size #{\eta>0}, and any sequence of policies
+#{\pi_0,\ldots,\pi_T} (for finite #{\varepsilon_t(x)} below,
+#{\operatorname{supp}(\pi_{t+1}(\cdot\mid x))\subseteq\operatorname{supp}(\pi_t(\cdot\mid x))}).
+For each #{0\leq t\leq T-1}, let #{\pi_{\eta,t}^\star} denote the exact mirror
+step from #{\pi_t} in \ref{ftip-00Q0}, define the per-prompt inner approximation
 error}
 
 ##{
@@ -48,7 +49,10 @@ the squared Hellinger distance}
 H^2(P,Q):=\frac12\sum_y\bigl(\sqrt{P(y)}-\sqrt{Q(y)}\bigr)^2,
 }
 
-\p{the elementary inequality #{-\log u\geq 2(1-\sqrt{u})} (#{u>0}) implies
+\p{the elementary inequality #{-\log u\geq 2(1-\sqrt{u})} (#{u>0}), applied at
+#{u=Q(y)/P(y)} on #{\operatorname{supp}(P)} (and trivially if
+#{\operatorname{supp}(P)\not\subseteq\operatorname{supp}(Q)}, where
+#{D_{\mathrm{KL}}(P\Vert Q)=+\infty}), implies
 #{2H^2(P,Q)\leq D_{\mathrm{KL}}(P\Vert Q)}. Applying data processing to the
 indicator of #{\mathcal Y_x^\star} gives}
 
@@ -72,7 +76,9 @@ indicator of #{\mathcal Y_x^\star} gives}
 }
 
 \p{Summing over #{s=0,\ldots,t-1} gives the pointwise lower bound. For the
-high-probability bound, if #{p_t(x)<c\,p_0(x)} for some #{t\leq T}, then}
+high-probability bound, since #{C_0<\infty} implies #{p_0(x)>0} #{\mu}-almost
+surely, if #{p_t(x)<c\,p_0(x)} for some #{t\leq T}, dividing by #{\sqrt{p_0(x)}}
+yields (#{\mu}-almost surely)}
 
 ##{
 \frac{1}{\sqrt{p_0(x)}}\sum_{s=0}^{T-1}\sqrt{\varepsilon_s(x)}
