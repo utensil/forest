@@ -1,0 +1,59 @@
+\import{fask-macros}
+\meta{agent-authored}{true}
+\taxon{Proposition}
+\title{Signed odd-digit scalar recoding and exceptional-case avoidance}
+\tag{fask}
+\tag{math}
+\date{2027-01-01}
+
+\p{Fix a window width #{w \ge 2} and a length #{\ell \ge 1}, and define the signed odd
+digit alphabet
+##{\mathcal{D}_w = \{\pm 1, \pm 3, \dots, \pm(2^w - 1)\}.}
+Then every odd integer #{k} with #{|k| < 2^{\ell w}} admits a unique length-#{\ell}
+signed odd-digit expansion
+##{k = \sum_{j=0}^{\ell - 1} d_j 2^{j w}, \qquad d_j \in \mathcal{D}_w.}}
+
+\p{Moreover, let #{P \in E(\FF_p)} have odd prime order #{n} and set
+#{\ell = \lceil (\log_2 n) / w \rceil}. For any odd scalar #{k \in \{1, \dots, n - 1\}},
+the top digit satisfies #{d_{\ell - 1} \ge 1}. Evaluating #{k P} from #{d_{\ell - 1}} down
+to #{d_0} via #{B_{\ell - 1} = d_{\ell - 1}}, #{A_m = 2^w B_{m+1}}, and
+#{B_m = A_m + d_m} guarantees that every interior index #{m \in \{1, \dots, \ell - 2\}}
+satisfies
+##{1 \le A_m - |d_m| < A_m + |d_m| \le 2^{(\ell - 1) w} - 1 < n.}
+Consequently, #{A_m \not\equiv 0, \pm d_m \pmod{n}}, so incomplete addition of #{A_m P} and
+#{d_m P} cannot hit #{\mathcal{O}}, doubling, or negation inside the interior loop
+(cf. \citet{§11.1}{galbraith2018mathematics}; \citek{anthropic2026cryptonotes}, note
+\code{000002}).}
+
+\proof{
+  \p{We prove existence and uniqueness by induction on #{\ell}. For #{\ell = 1}, the odd
+  integers with #{|k| < 2^w} are precisely the elements of #{\mathcal{D}_w}. Suppose the
+  claim holds for #{\ell - 1 \ge 1}, and let #{k} be odd with #{|k| < 2^{\ell w}}. Because
+  the #{2^w} digits in #{\mathcal{D}_w} form a complete set of odd residues modulo
+  #{2^{w+1}}, there is a unique #{d_0 \in \mathcal{D}_w} such that
+  #{k' = (k - d_0) / 2^w} is an odd integer.}
+
+  \p{Since #{|k| \le 2^{\ell w} - 1} and #{|d_0| \le 2^w - 1}, we have
+  ##{|k'| \le \frac{(2^{\ell w} - 1) + (2^w - 1)}{2^w} = 2^{(\ell - 1) w} + 1 - \frac{2}{2^w} < 2^{(\ell - 1) w} + 1.}
+  Because #{k'} is odd, #{|k'| \le 2^{(\ell - 1) w} - 1}. Applying the induction hypothesis
+  to #{k'} yields unique digits #{d_1, \dots, d_{\ell - 1} \in \mathcal{D}_w} with
+  #{k = d_0 + 2^w k'}.}
+
+  \p{Now suppose #{k \ge 1}. If #{d_{\ell - 1} \le -1}, then
+  ##{k \le -2^{(\ell - 1) w} + (2^w - 1) \sum_{j=0}^{\ell - 2} 2^{j w} = -1 < 0,}
+  a contradiction, so #{d_{\ell - 1} \ge 1}. The same geometric-series bound shows that every
+  partial accumulator
+  ##{B_{m+1} = \sum_{j=m+1}^{\ell - 1} d_j 2^{(j - m - 1) w}}
+  satisfies #{1 \le B_{m+1} \le 2^{(\ell - m - 1) w} - 1}.}
+
+  \p{Multiplying by #{2^w} gives #{A_m = 2^w B_{m+1} \ge 2^w}, whence
+  #{A_m - |d_m| \ge 1}. On the upper side, any interior index #{m \ge 1} satisfies
+  #{\ell - m \le \ell - 1} and therefore
+  ##{A_m + |d_m| \le 2^w \bigl(2^{(\ell - m - 1) w} - 1\bigr) + (2^w - 1) = 2^{(\ell - m) w} - 1 \le 2^{(\ell - 1) w} - 1 < n,}
+  because #{\ell = \lceil (\log_2 n) / w \rceil} implies #{(\ell - 1) w < \log_2 n}. Thus
+  #{A_m}, #{A_m - d_m}, and #{A_m + d_m} all lie strictly between #{0} and #{n}, ruling out
+  every exceptional input to incomplete addition for #{m = \ell - 2, \dots, 1}. Even scalars
+  #{k \in \{2, \dots, n - 1\}} are handled in constant time via #{n - k} and final negation,
+  leaving only the last addition at #{m = 0} to guard when #{k = n - 2 |d_0|} (within
+  #{2(2^w - 1)} of #{n} whenever #{n > 2^{w+1}}).}
+}

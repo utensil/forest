@@ -1,0 +1,43 @@
+\import{fask-macros}
+\meta{agent-authored}{true}
+\taxon{Proposition}
+\title{SM2 signature verification and nonce-reuse key recovery}
+\tag{fask}
+\tag{math}
+\date{2027-01-01}
+
+\p{Under the \vocabk{SM2 signature}{fask-0085} and \vocabk{SM2 verification}{fask-0085}
+equations over a prime-order group #{\langle G \rangle} of order #{n} with private key
+#{d \in \{1, \dots, n - 2\}} and public key #{P = d G}:}
+\ol{
+  \li{\strong{Correctness.} Every valid signature #{(r, s)} generated with nonce
+  #{k \in \{1, \dots, n - 1\}} satisfies #{t = (r + s) \bmod n \neq 0} and
+  #{s G + t P = k G}, so verification accepts.}
+  \li{\strong{Nonce-reuse key recovery.} If two signatures #{(r_1, s_1)} and #{(r_2, s_2)} on
+  digests #{e_1 \not\equiv e_2 \pmod{n}} reuse the same ephemeral nonce #{k}, then
+  #{s_1 - s_2 + r_1 - r_2 \not\equiv 0 \pmod{n}} and the private key is recovered directly as
+  ##{d \equiv -(s_1 - s_2)(s_1 - s_2 + r_1 - r_2)^{-1} \pmod{n}}
+  \citek{gbt32918} (Part 2).}
+}
+
+\proof{
+  \p{For part 1, the signing congruence #{s \equiv (1 + d)^{-1}(k - r d) \pmod{n}} rearranges
+  to #{(1 + d) s \equiv k - r d \pmod{n}}, and collecting multiples of #{d} gives
+  ##{s + (r + s) d \equiv k \pmod{n}.}
+  If #{t = (r + s) \bmod n} were #{0}, then #{s \equiv k \pmod{n}} and
+  #{r \equiv -s \equiv -k \pmod{n}}, contradicting the signing rejection check
+  #{r + k \neq n}. Hence #{t \neq 0}, and
+  ##{s G + t P = (s + t d) G = k G = (x_1, y_1) \neq \mathcal{O},}
+  so #{(e + x_1) \bmod n = r} holds identically.}
+
+  \p{For part 2, reusing #{k} produces the same #{x_1} in both signatures, so
+  #{r_1 - r_2 \equiv e_1 - e_2 \not\equiv 0 \pmod{n}}. Subtracting
+  #{(1 + d) s_1 \equiv k - r_1 d} and #{(1 + d) s_2 \equiv k - r_2 d} modulo #{n} eliminates
+  #{k}:
+  ##{(1 + d)(s_1 - s_2) \equiv -(r_1 - r_2) d \pmod{n}.}
+  Rearranging gives #{(s_1 - s_2 + r_1 - r_2) d \equiv -(s_1 - s_2) \pmod{n}}. Moreover,
+  substituting #{s_1 - s_2 \equiv -(1 + d)^{-1} d (r_1 - r_2)} shows
+  ##{s_1 - s_2 + r_1 - r_2 \equiv \bigl(1 - (1 + d)^{-1} d\bigr)(r_1 - r_2) = (1 + d)^{-1}(r_1 - r_2) \not\equiv 0 \pmod{n},}
+  because #{1 + d \not\equiv 0} and #{r_1 - r_2 \not\equiv 0 \pmod{n}}. Inverting this
+  nonzero denominator modulo #{n} recovers #{d} uniquely.}
+}

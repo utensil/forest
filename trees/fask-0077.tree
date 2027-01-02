@@ -1,0 +1,32 @@
+\import{fask-macros}
+\meta{agent-authored}{true}
+\taxon{Discussion}
+\title{Eliminating inversions and secret-dependent branches in scalar multiplication}
+\tag{fask}
+\tag{math}
+\date{2027-01-01}
+
+\p{Computing a scalar multiple #{k P} over a #{256}-bit or #{384}-bit prime field requires
+hundreds of point doublings and tens of point additions. In affine coordinates
+#{(x, y)}, every group operation computes a slope #{\lambda} by inverting either
+#{x_2 - x_1} or #{2 y_1} modulo #{p}. Even with fast constant-time inversion—via Fermat's
+little theorem (\ref{fask-0016}, computing #{z^{p-2} \bmod p}) or a constant-time binary
+GCD—one modular inversion costs tens of field multiplications (typically #{30} to #{100}
+depending on field size and platform), dominating the runtime if performed at every step
+\citek{cohen1998efficient}.}
+
+\p{A second hazard is side-channel leakage. Naive double-and-add executes a point addition
+only when a bit of the secret scalar #{k} equals #{1}, exposing the bit pattern of #{k}
+through timing, power, or cache traces. Likewise, incomplete addition formulas branch when
+two inputs are equal (#{P = Q}), opposite (#{P = -Q}), or equal to #{\mathcal{O}}; if an
+exceptional branch depends on the secret scalar or an attacker-chosen point, execution time
+leaks secret state \citet{§5.3}{costello2017montgomery}.}
+
+\p{Modern curve arithmetic solves both problems together. Representing points with an
+explicit denominator coordinate #{Z} trades every intermediate inversion for a handful of
+field multiplications, leaving only a single inversion at the end of scalar multiplication
+\citet{§9.1}{galbraith2018mathematics}, \citek{cohen1998efficient}.
+Branch elimination then follows one of three architectural paths: complete formulas that
+handle every input uniformly, #{x}-coordinate Montgomery ladders with constant-time swaps,
+or fast incomplete projective representations paired with a fixed-length signed odd-digit
+scalar recoding that provably avoids exceptional inputs inside the main loop.}

@@ -1,0 +1,32 @@
+\import{fask-macros}
+\meta{agent-authored}{true}
+\taxon{Remark}
+\title{Transfer boundary for machine-checked ECC notes on SM2}
+\tag{fask}
+\tag{math}
+\date{2027-01-01}
+
+\p{The pinned cryptography corpus \citek{anthropic2026cryptonotes} (commit \code{a9d52cd52f})
+contains zero direct specifications or implementations of SM2 or SM3, targeting NIST P-384
+and P-521 in notes \code{000002} and \code{000016} alongside generic prime-field curve
+definitions in \code{000014} and an x86-64/AArch64 instruction model in \code{000015}.
+Because \code{sm2p256v1} shares the geometric profile of \ref{fask-0084}, the boundary
+between what transfers and what must be built anew splits cleanly along the curve layer:}
+
+\ul{
+  \li{\strong{Transfers directly.} The coefficient-free 4M+3S tangent doubling
+  (\ref{fask-0080}), common-denominator multi-point addition trees, the signed odd-digit
+  recoding argument (\ref{fask-0082}, re-evaluated for SM2's order #{n}), and the
+  single-square-root map of \ref{fask-0088} (using #{48}-byte input halves per \ref{fask-0086})
+  all apply verbatim to \code{sm2p256v1}. At the verification layer, the generic prime-field
+  Weierstrass domain in \code{000014}, the curve-agnostic instruction model in \code{000015},
+  and the constant-time taint checks in \code{tools/ct} transfer as reusable infrastructure.}
+  \li{\strong{Does not transfer.} Prime-specific Solinas field reduction modulo
+  #{p = 2^{256} - 2^{224} - 2^{96} + 2^{64} - 1}, generated assembly kernels, machine-code
+  proofs, and P-384/P-521 benchmark ratios do not carry over and must be re-engineered and
+  re-proved for SM2. At the protocol layer, SM3 and the user identity digest of
+  [SM2 signatures](fask-0085) require new specifications, and SM2 key exchange and public-key
+  encryption (\citek{gbt32918}, Parts 3–4) feed \em{both} #{x}- and #{y}-coordinates of the
+  shared point into their key-derivation functions, preventing direct reuse of #{x}-only
+  ECDH routines.}
+}

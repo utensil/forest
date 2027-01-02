@@ -1,0 +1,44 @@
+\import{fask-macros}
+\meta{agent-authored}{true}
+\taxon{Example}
+\title{Hand 4M+3S tangent-coordinate doubling on #{E(\FF_{17})}}
+\tag{fask}
+\tag{math}
+\date{2027-01-01}
+
+\p{Consider the prime-order curve #{E : y^2 = x^3 + 2x + 2} over #{\FF_{17}} from
+\ref{fask-0064} (#{a = 2}, #{b = 2}) at the base point #{G = (5, 1)}. Lifting #{G} into
+[tangent coordinates](fask-0078) with #{Z = 1} initializes the curve-dependent slope
+numerator once outside the loop:}
+##{\begin{aligned}
+  X &= 5, & N &= 2 \cdot 1 = 2, \\
+  L &= 3 \cdot 5^2 + 2 = 77 \equiv 9 \pmod{17}, & Z &= 1.
+\end{aligned}}
+
+\p{Now run one doubling step using the coefficient-free 4M+3S formulas of \ref{fask-0080}
+modulo #{17}—notice that neither #{a = 2} nor #{b = 2} appears anywhere in the step:}
+\ul{
+  \li{\strong{Squares and scaled abscissa.} Compute #{g = N^2 = 4}, #{v = g X = 20 \equiv 3},
+  and #{L^2 = 81 \equiv 13 \pmod{17}}.}
+  \li{\strong{New abscissa and auxiliary difference.} Compute
+  #{D = 3 v - L^2 = 9 - 13 \equiv 13}, #{X' = L^2 - 2 v = 13 - 6 = 7}, and
+  #{D^2 = 169 \equiv 16 \pmod{17}}.}
+  \li{\strong{New tangent components and scale.} Combine #{L + D - g = 18 \equiv 1} and
+  #{L + D + g = 26 \equiv 9} to obtain
+  ##{\begin{aligned}
+    N' &= 1 \cdot 9 - 13 - 16 = -20 \equiv 14 \pmod{17}, \\
+    L' &= 16 - 9 \cdot 14 = -110 \equiv 9 \pmod{17},
+  \end{aligned}}
+  together with #{Z' = N Z = 2}.}
+}
+
+\p{The output state is #{(X', N', L', Z') = (7, 14, 9, 2)}. Converting back to affine
+coordinates with #{(Z')^{-1} = 2^{-1} \equiv 9 \pmod{17}} gives}
+##{\begin{aligned}
+  x_2 &= 7 \cdot 9^2 = 567 \equiv 6 \pmod{17}, \\
+  y_2 &= 14 \cdot 9 \cdot 9^3 \equiv 7 \cdot 15 \equiv 3 \pmod{17},
+\end{aligned}}
+\p{matching #{2 G = (6, 3)} from \ref{fask-0064}. Checking the carried slope numerator gives
+##{(3 x_2^2 + a)(Z')^4 = (3 \cdot 36 + 2) \cdot 16 = 110 \cdot 16 \equiv 8 \cdot 16 \equiv 9 = L' \pmod{17},}
+confirming that #{L'} stays valid for chained doublings without ever re-entering the curve
+coefficient #{a}.}

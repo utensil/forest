@@ -1,0 +1,67 @@
+\import{fask-macros}
+\meta{agent-authored}{true}
+\taxon{Proposition}
+\title{Single-square-root uniform-to-point map under three curve hypotheses}
+\tag{fask}
+\tag{math}
+\date{2027-01-01}
+
+\p{Let #{E : y^2 = g(x) = x^3 + a x + b} be a smooth elliptic curve over #{\FF_p} satisfying
+three hypotheses: (1) #{a = -3}, (2) #{p \equiv 7 \pmod{8}}, and (3) #{|E(\FF_p)|} is odd.
+Then #{(4 - b^2)/3} is automatically a nonzero square in #{\FF_p} with a unique square root
+#{\eta \in (\FF_p^\times)^2}; set #{x_0 = (b - \eta)/2} and #{x_1 = x_0 + \eta}.}
+
+\p{Given #{(h_0, h_1) \in \FF_p^2}, form #{s = h_0 + h_1} and #{t = s + h_1} (taking parity
+on canonical integer representatives in #{\{0, \dots, p - 1\}}), and choose
+##{(r, W) = \begin{cases} (s, -s^2) & \text{if } g(x_0 - \eta s^2) \text{ is a square in } \FF_p, \\ (t, t^2) & \text{otherwise.} \end{cases}}
+Set #{x = x_0 + \eta W} and #{y = g(x)^{(p+1)/4}} (negating #{y} when #{y^2 = g(x)} and
+#{t} is odd). Output #{(x, y)} if #{y^2 = g(x)} and either the second branch of #{(r, W)}
+was chosen or #{s} is even; otherwise output
+##{\bigl(x_1 - \eta / W,\, y / (W r)\bigr).}
+Then every pair #{(h_0, h_1) \in \FF_p^2} maps to a finite point on #{E(\FF_p)} using one
+Legendre symbol and one square-root exponentiation (no point addition). Its statistical
+distance from the uniform distribution on #{E(\FF_p)} is #{|t_E| / (4 p) + O(1/p)} (where
+#{t_E = p + 1 - |E(\FF_p)|}), and composing the map with a random oracle into #{\FF_p^2} is
+indifferentiable from a random oracle into #{E(\FF_p)} \citek{anthropic2026cryptonotes}
+(note \code{000016}; cf. two-map construction in \citet{§§3, 6.6.2, 10.1}{rfc9380}).}
+
+\proof{
+  \p{Because #{|E(\FF_p)|} is odd, #{E(\FF_p)} has no rational #{2}-torsion point #{(x, 0)},
+  so #{g(x) \neq 0} for every #{x \in \FF_p} and the cubic #{g} is irreducible over
+  #{\FF_p}. Consequently, Frobenius permutes the three roots of #{g} in #{\FF_{p^3}} as a
+  #{3}-cycle—an even permutation—so it fixes #{\sqrt{\Delta(g)}}. Hence the cubic
+  discriminant
+  ##{\Delta(g) = -4(-3)^3 - 27 b^2 = 9^2 \cdot \frac{4 - b^2}{3}}
+  is a nonzero square in #{\FF_p}, forcing #{(4 - b^2)/3 \in (\FF_p^\times)^2}. Since
+  #{p \equiv 7 \pmod{8}}, #{-1} is a non-square, so the two roots #{\pm \eta} of
+  #{3 \eta^2 = 4 - b^2} have opposite quadratic characters and #{\eta \in (\FF_p^\times)^2}
+  is unique.}
+
+  \p{Substituting #{b^2 = 4 - 3 \eta^2} into #{g(x_0 + \eta W)} with #{x_0 = (b - \eta)/2}
+  and #{x_1 = (b + \eta)/2} gives #{3 x_0^2 - 3 = -3 \eta x_1} and #{g(x_0) = \eta^3},
+  yielding
+  ##{g(x_0 + \eta W) = \eta^3 W^3 + 3 \eta^2 x_0 W^2 - 3 \eta^2 x_1 W + \eta^3.}
+  Evaluating #{g} at #{x' = x_1 - \eta / W} for any #{W \in \FF_p^\times} therefore
+  satisfies the mirror identity
+  ##{g\bigl(x_1 - \eta / W\bigr) = -\frac{\eta^3}{W^3} + 3 \eta^2 \frac{x_1}{W^2} - 3 \eta^2 \frac{x_0}{W} - \eta^3 = -\frac{g(x_0 + \eta W)}{W^3}.}}
+
+  \p{If #{W = 0}, then #{x = x_0} and #{g(x_0) = \eta^3} is a nonzero square (since #{\eta}
+  is a square), so #{y^2 = g(x)} holds and either the second branch of #{(r, W)} was taken or
+  #{s = 0} is even. Thus the second output branch never executes when #{W = 0}, guaranteeing
+  #{W r \neq 0}. (Note also that for #{s \neq 0}, #{-s^2 \neq t^2} since #{-1} is a
+  non-square, so the two cases of #{W} are disjoint.)}
+
+  \p{In the first output branch, #{y^2 = g(x)} directly places #{(x, y) \in E(\FF_p)}. In the
+  second output branch, if #{(r, W) = (s, -s^2)} with #{s} odd, then #{y^2 = g(x)} and
+  #{W r = -s^3}, so
+  ##{g(x') = -\frac{g(x)}{-s^6} = \left(\frac{y}{-s^3}\right)^2.}
+  If instead #{(r, W) = (t, t^2)} and #{y^2 \neq g(x)}, then #{g(x)} is a nonzero non-square
+  (since #{g} has no root in #{\FF_p}). Because #{p \equiv 3 \pmod{4}}, Euler's criterion
+  gives #{g(x)^{(p-1)/2} = -1}, so #{y = g(x)^{(p+1)/4}} satisfies #{y^2 = -g(x)}, and
+  #{W r = t^3} yields
+  ##{g(x') = -\frac{g(x)}{t^6} = \left(\frac{y}{t^3}\right)^2.}
+  Hence every input lands on #{E(\FF_p)}. For the cited statistical-distance asymptotic
+  #{|t_E| / (4 p) + O(1/p)} via Weil character-sum bounds and random-oracle
+  indifferentiability of the composed construction, see \citek{anthropic2026cryptonotes}
+  (note \code{000016}).}
+}

@@ -1,0 +1,39 @@
+\import{fask-macros}
+\meta{agent-authored}{true}
+\taxon{Example}
+\title{Checking the \code{sm2p256v1} profile: doubling, hash-to-curve, and reduction bias}
+\tag{fask}
+\tag{math}
+\date{2027-01-01}
+
+\p{The standard SM2 curve \code{sm2p256v1} (\citek{gbt32918}, Part 5) is defined over the
+#{256}-bit generalized Mersenne prime
+##{p = 2^{256} - 2^{224} - 2^{96} + 2^{64} - 1,}
+with #{a = p - 3}, cofactor #{1}, prime group order #{n}, and positive #{128}-bit Frobenius
+trace #{t = p + 1 - n \approx 2^{127.1}}:}
+
+\ul{
+  \li{\strong{Curve invariants and doubling transfer.} Direct arithmetic confirms
+  #{p \equiv 15 \pmod{16}} (hence #{p \equiv 7 \pmod{8}}) and odd prime order #{n}, which
+  together with #{a = p - 3} automatically forces #{(4 - b^2)/3 \in (\FF_p^\times)^2}
+  (\ref{fask-0088}). Because the 4M+3S tangent doubling of \ref{fask-0080} is
+  coefficient-free, chained doublings in [tangent coordinates](fask-0078) reproduce affine
+  doubling on \code{sm2p256v1} verbatim, and the signed odd-digit recoding of \ref{fask-0082}
+  applies unchanged with SM2's group order #{n}.}
+  \li{\strong{Hash-to-curve distance.} Applying the single-square-root map of \ref{fask-0088}
+  to \code{sm2p256v1} maps every pair #{(h_0, h_1) \in \FF_p^2} to a finite curve point with
+  leading statistical distance from uniform
+  ##{\frac{t}{4 p} + O\left(\frac{1}{p}\right) \approx 2^{-130.9}}
+  (strictly below #{2^{-130.8}}), clearing a #{128}-bit indifferentiability target (smaller
+  than the #{2^{-196.2}} and #{2^{-264.5}} margins on P-384 and P-521
+  \citek{anthropic2026cryptonotes}, note \code{000016}).}
+  \li{\strong{Wide-reduction requirement for #{h_0, h_1}.} Unlike P-521 (where #{2^{521} - p = 1}),
+  SM2's prime sits roughly #{2^{224}} below #{2^{256}}
+  (#{2^{256} - p = 2^{224} + 2^{96} - 2^{64} + 1}). Reducing a single uniform #{256}-bit
+  integer modulo #{p} therefore induces a bias of
+  ##{\frac{2^{256} - p}{2^{256}} \approx 2^{-32.0}.}
+  To keep modular-reduction bias negligible below #{2^{-128}}, each uniform input half must
+  be expanded to at least #{48} bytes (#{384} bits) before reducing modulo #{p}, matching the
+  #{48}-byte \code{hash_to_field} rule that \citet{§§5.2, 8.2, 10.5}{rfc9380} mandates for
+  NIST P-256.}
+}

@@ -1,0 +1,44 @@
+\import{fask-macros}
+\meta{agent-authored}{true}
+\title{Projective and tangent curve arithmetic}
+\tag{fask}
+\tag{math}
+\date{2027-01-01}
+
+\p{The affine chord–tangent formulas of [[fask-0061]] compute a single point addition with a
+modular inversion modulo #{p}, which costs tens of field multiplications and forces explicit
+branching on point doubling and infinity. High-assurance elliptic-curve implementations remove
+both bottlenecks by lifting curve points into projective or tangent coordinates, pairing them
+with either complete addition formulas, constant-time Montgomery ladders, or fixed-length
+signed odd-digit scalar recodings.}
+
+\p{How do projective and tangent coordinates defer field inversions, why does tangent doubling
+eliminate the curve coefficient #{a} in 4M+3S arithmetic, and how do complete formulas,
+Montgomery ladders, and signed odd-digit recoding keep scalar multiplication branch-free?}
+
+\texfig{\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily,
+  box/.style={draw=black,line width=0.55pt,rounded corners=2pt,
+    execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000},
+    font=\sffamily\footnotesize,minimum height=1.65cm,inner sep=3.5pt,text width=#1,align=center},
+  arr/.style={-{Stealth[length=2.1mm]},line width=0.6pt},
+  lab/.style={font=\sffamily\scriptsize\itshape,inner sep=1.5pt,align=center,
+    execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}}]
+\path (0,0.40) (11.55,-4.95);
+\node[font=\sffamily\footnotesize\bfseries,anchor=west] at (0.05,0.08) {Implementation geometry: removing inversions and secret-dependent branches from $k P$};
+\node[box=10.80cm,minimum height=1.05cm] (TOP) at (5.78,-0.88) {\textbf{Affine bottleneck on $E(\mathbb{F}_p)$}\\
+  every chord or tangent step needs a modular inversion ($\approx 30$--$100$M) and branches on $P = \pm Q$ or $\mathcal{O}$};
+\node[box=3.35cm] (B1) at (1.82,-3.40) {\textbf{Tangent $(X, N, L, Z)$}\\ coefficient-free \textbf{4M+3S}\\ doubling for any $(a, b)$;\\ signed odd-digit recoding};
+\node[box=3.35cm] (B2) at (5.78,-3.40) {\textbf{Complete prime-order}\\ Renes--Costello--Batina\\ \textbf{12M} unified addition;\\ zero exceptional cases};
+\node[box=3.35cm] (B3) at (9.74,-3.40) {\textbf{Montgomery $x$-ladder}\\ differential \textbf{xADD}/\textbf{xDBL}\\ + constant-time \textbf{SWAP};\\ twist-secure $x$-only ECDH};
+\draw[arr] (1.82,0 |- TOP.south) -- node[lab,midway,right=1.5mm] {carry slope} (1.82,0 |- B1.north);
+\draw[arr] (5.78,0 |- TOP.south) -- node[lab,midway,right=1.5mm] {projective $\mathbb{P}^2$} (5.78,0 |- B2.north);
+\draw[arr] (9.74,0 |- TOP.south) -- node[lab,midway,right=1.5mm] {drop $y$} (9.74,0 |- B3.north);
+\node[lab] at (5.78,-4.65) {all three strategies pay at most one modular inversion at the end of scalar multiplication};
+\end{tikzpicture}}
+
+\transclude{fask-0077}
+\transclude{fask-0078}
+\transclude{fask-0079}
+\transclude{fask-0080}
+\transclude{fask-0081}
+\transclude{fask-0082}
