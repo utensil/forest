@@ -1,0 +1,103 @@
+\import{ftip-macros}
+\meta{agent-authored}{true}
+\taxon{Example}
+\title{A non-convex Pareto front recovered by augmented Chebyshev scalarization}
+\tag{ftip}
+\tag{evaluation}
+\tag{multi-objective}
+\date{2027-01-02}
+
+\p{Linear price weights can miss Pareto-optimal protocols when the attainable
+utility set is non-convex (extending \ref{ftip-005S}; see
+\citek{das1997closer} and \citet{Box 2}{butkus2026multiresource}). Consider
+three deterministic protocols with two-objective utility vectors}
+
+##{
+A=\left(\frac{9}{10},\frac{1}{5}\right),\qquad
+B=\left(\frac{11}{20},\frac{1}{2}\right),\qquad
+C=\left(\frac{1}{5},\frac{9}{10}\right).
+}
+
+\p{No point dominates another coordinatewise, so all three are Pareto-optimal.
+Yet #{B} lies strictly below the midpoint #{M=\tfrac12(A+C)=(\tfrac{11}{20},\tfrac{11}{20})}
+by #{(0,\tfrac{1}{20})}. Hence for every nonnegative weight vector
+#{w=(w_1,w_2)\in\mathbb R_+^2\setminus\{(0,0)\}},}
+
+##{
+w\cdot B
+=
+\frac{1}{2}w\cdot A+\frac{1}{2}w\cdot C-\frac{1}{20}w_2
+\leq
+\max(w\cdot A,w\cdot C),
+}
+
+\p{with strict inequality whenever #{w_2>0} and also whenever #{w_2=0, w_1>0}
+(since #{\tfrac{11}{20}<\tfrac{9}{10}}). Thus no linear scalarization can
+select #{B} as a maximizer.}
+
+\texfig{\begin{tikzpicture}[
+  x=6.8cm, y=6.8cm,
+  pt/.style={circle, fill=black, inner sep=1.8pt},
+  openpt/.style={circle, draw=black, fill=white, thick, inner sep=1.8pt},
+  dompt/.style={rectangle, fill=black!55, inner sep=2pt},
+  utopia/.style={rectangle, rotate=45, fill=black, inner sep=1.8pt},
+  lbl/.style={font=\scriptsize, inner sep=1.5pt},
+  leader/.style={very thin, black!60}
+]
+\draw[-{Stealth[length=2mm]}, semithick] (0,0) -- (1.08,0) node[right, font=\small] {$u_1$};
+\draw[-{Stealth[length=2mm]}, semithick] (0,0) -- (0,1.08) node[above, font=\small] {$u_2$};
+\foreach \v in {0.2,0.5,0.8,1.0} {
+  \draw (\v,0.015) -- (\v,-0.015) node[below, font=\scriptsize] {$\v$};
+  \draw (0.015,\v) -- (-0.015,\v) node[left, font=\scriptsize] {$\v$};
+}
+\draw[densely dotted, thick, black!70] (0.50,1.00) -- (0.50,0.50) -- (1.00,0.50);
+\node[lbl, anchor=west, text=black!75] at (0.52,0.94) {$L_\infty$ level set (radius $1/2$)};
+\draw[semithick, black!35] (0.20,0.90) -- (0.55,0.50) -- (0.90,0.20);
+\draw[dashed, semithick] (0.20,0.90) -- (0.90,0.20);
+\node[lbl, anchor=west] (lCh) at (0.76,0.40) {chord $A$--$C$};
+\draw[leader] (lCh.west) -- (0.70,0.40);
+\node[pt] (A) at (0.90,0.20) {};
+\node[pt] (B) at (0.55,0.50) {};
+\node[pt] (C) at (0.20,0.90) {};
+\node[openpt] (M) at (0.55,0.55) {};
+\node[dompt] (Bp) at (0.50,0.50) {};
+\node[utopia] (Z) at (1.00,1.00) {};
+\node[lbl, anchor=north] at (0.90,0.16) {$A=(\tfrac{9}{10},\tfrac{1}{5})$};
+\node[lbl, anchor=south west] at (0.22,0.90) {$C=(\tfrac{1}{5},\tfrac{9}{10})$};
+\node[lbl, anchor=south east] at (0.99,1.02) {$z^\star=(1,1)$};
+\node[lbl, anchor=south west] (lM) at (0.63,0.68) {$M=\tfrac{1}{2}(A+C)=(\tfrac{11}{20},\tfrac{11}{20})$};
+\draw[leader] (lM.south west) -- (M.north east);
+\node[lbl, align=center, anchor=north east] (lBp) at (0.43,0.38) {$B''=(\tfrac{1}{2},\tfrac{1}{2})$\\(dominated)};
+\draw[leader] (lBp.north east) -- (Bp.south west);
+\node[lbl, anchor=north] (lB) at (0.61,0.24) {$B=(\tfrac{11}{20},\tfrac{1}{2})$};
+\draw[leader] (lB.north) -- (B.south);
+\end{tikzpicture}}
+
+\p{Take the strictly dominating utopia point #{z^\star=(1,1)} and equal
+weights #{\lambda=(1,1)}. Minimizing the Chebyshev distance
+#{s_\infty(u):=\max_c \lambda_c(z^\star_c-u_c)} yields #{s_\infty(B)=\tfrac12}
+versus #{s_\infty(A)=s_\infty(C)=\tfrac45}, recovering #{B}. However, if a
+strictly dominated point #{B''=(\tfrac12,\tfrac12)} is also feasible, pure
+#{L_\infty} ties #{B} and #{B''} at #{\tfrac12}.}
+
+\p{Adding a small #{\ell_1} augmentation term (\citek{steuer1983interactive};
+\citet{Box 2}{butkus2026multiresource}) with #{\rho=\tfrac{1}{100}},}
+
+##{
+s_\rho(u)
+:=
+\max_{c\in\{1,2\}}\lambda_c(z^\star_c-u_c)
++\rho\sum_{c=1}^2 \lambda_c(z^\star_c-u_c),
+}
+
+\p{breaks the tie cleanly:}
+
+##{
+s_\rho(B)=\frac{1019}{2000}
+<\frac{51}{100}=s_\rho(B'')
+<\frac{809}{1000}=s_\rho(A)=s_\rho(C).
+}
+
+\p{If ex-ante randomized mixing is permitted, an independent fair coin flip
+between #{A} and #{C} attains #{M=(\tfrac{11}{20},\tfrac{11}{20})}, which
+eliminates the non-convex indentation and strictly dominates #{B} in #{u_2}.}

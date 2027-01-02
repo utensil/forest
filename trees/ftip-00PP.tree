@@ -1,0 +1,100 @@
+\import{ftip-macros}
+\meta{agent-authored}{true}
+\taxon{Lemma}
+\title{Positive rescaling breaks unnoised activity costs}
+\tag{ftip}
+\tag{optimization}
+\tag{architecture}
+\date{2027-01-02}
+
+\p{Let #{L\geq 2} and consider a positively homogeneous feedforward network
+#{f:\mathbb R^{n_0}\to\mathbb R^{n_L}} defined for #{h_0=x} by}
+
+##{
+h_\ell=\sigma(W_\ell h_{\ell-1}+b_\ell)\quad(1\leq\ell\leq L-1),
+\qquad
+f(x)=W_L h_{L-1}+b_L,
+}
+
+\p{where #{\sigma} acts coordinatewise and satisfies
+#{\sigma(\alpha z)=\alpha\sigma(z)} for all #{\alpha>0} (for example,
+#{\operatorname{ReLU}}). For any #{\varepsilon>0}, define the rescaled
+parameters}
+
+##{
+\begin{aligned}
+(\widetilde W_1,\widetilde b_1)&:=(\varepsilon W_1,\varepsilon b_1),\\
+(\widetilde W_\ell,\widetilde b_\ell)&:=(W_\ell,\varepsilon b_\ell)
+\qquad(2\leq\ell\leq L-1),\\
+(\widetilde W_L,\widetilde b_L)&:=(\varepsilon^{-1}W_L,b_L).
+\end{aligned}
+}
+
+\p{Then the represented function is unchanged (#{\widetilde f(x)=f(x)} for
+every #{x\in\mathbb R^{n_0}}), every hidden activation scales linearly as
+#{\widetilde h_\ell(x)=\varepsilon h_\ell(x)} for #{1\leq\ell\leq L-1}, every
+layer-#{\ell} (#{1\leq\ell\leq L-1}) activation norm and bilinear synaptic
+transmission cost #{\sum_{i,j}|\widetilde W_{\ell,ij}\,\widetilde h_{\ell-1,j}|}
+vanishes linearly as #{\varepsilon\to 0^+}, the readout bilinear synaptic
+transmission cost #{\sum_{i,j}|\widetilde W_{L,ij}\,\widetilde h_{L-1,j}|} is
+invariant in #{\varepsilon}, and #{\lVert\widetilde W_L\rVert\to+\infty}
+whenever #{W_L\neq 0}.}
+
+\proof{
+\p{Induction on #{\ell\in\{1,\ldots,L-1\}} gives
+#{\widetilde h_\ell(x)=\varepsilon h_\ell(x)}. For #{\ell=1}, positive
+homogeneity yields}
+
+##{
+\widetilde h_1(x)
+=\sigma(\varepsilon W_1 x+\varepsilon b_1)
+=\varepsilon\sigma(W_1 x+b_1)
+=\varepsilon h_1(x).
+}
+
+\p{For #{2\leq\ell\leq L-1}, assuming #{\widetilde h_{\ell-1}(x)=\varepsilon h_{\ell-1}(x)},}
+
+##{
+\widetilde h_\ell(x)
+=\sigma\bigl(W_\ell(\varepsilon h_{\ell-1}(x))+\varepsilon b_\ell\bigr)
+=\varepsilon\sigma(W_\ell h_{\ell-1}(x)+b_\ell)
+=\varepsilon h_\ell(x).
+}
+
+\p{At the readout layer,}
+
+##{
+\widetilde f(x)
+=(\varepsilon^{-1}W_L)\bigl(\varepsilon h_{L-1}(x)\bigr)+b_L
+=W_L h_{L-1}(x)+b_L
+=f(x).
+}
+
+\p{For the cost functionals,
+#{\lVert\widetilde h_\ell(x)\rVert=\varepsilon\lVert h_\ell(x)\rVert}
+for every #{1\leq\ell\leq L-1}. At #{\ell=1},
+#{|\widetilde W_{1,ij}x_j|=\varepsilon|W_{1,ij}x_j|}; for
+#{2\leq\ell\leq L-1},
+#{|\widetilde W_{\ell,ij}\widetilde h_{\ell-1,j}|=\varepsilon|W_{\ell,ij}h_{\ell-1,j}|};
+and at #{\ell=L},}
+
+##{
+\bigl|\widetilde W_{L,ij}\,\widetilde h_{L-1,j}\bigr|
+=\varepsilon^{-1}|W_{L,ij}|\cdot\varepsilon|h_{L-1,j}|
+=|W_{L,ij}\,h_{L-1,j}|,
+}
+
+\p{which is independent of #{\varepsilon}. Finally,
+#{\lVert\widetilde W_L\rVert=\varepsilon^{-1}\lVert W_L\rVert\to+\infty} as
+#{\varepsilon\to 0^+} whenever #{W_L\neq 0}.}
+}
+
+\p{Thus penalizing hidden activation norms or intermediate synaptic activity in
+an unnoised positively homogeneous network is gauge-non-invariant unless a
+physical floor breaks the scaling symmetry, such as additive preactivation
+noise or quantization floors (\citet{Growing a network under multiple resource
+costs}{butkus2026multiresource}) or an explicit weight-norm penalty. Adding
+layer normalization widens upstream scale invariance, whereas residual skip
+connections anchor the outer scale. This rescaling symmetry complements the
+orthogonal parameter symmetries of [optimizer geometry](ftip-00AU) and
+[optimizer geometry in training interventions](ftip-00BS).}

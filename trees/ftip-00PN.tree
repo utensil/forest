@@ -1,0 +1,131 @@
+\import{ftip-macros}
+\meta{agent-authored}{true}
+\taxon{Theorem}
+\title{Randomized mixing yields concavity and dual attainment}
+\tag{ftip}
+\tag{optimization}
+\tag{compute}
+\date{2027-01-02}
+
+\p{Fix #{M_0} and cost dimension #{d\geq 1} under the setup of
+\vocabk{priced dual potential}{ftip-00PK}. Assume:}
+
+\ol{
+  \li{\strong{Ex-ante mixture closure.} For any #{P_1,P_2\in\mathfrak P_f(M_0)}
+  and #{t\in[0,1]}, the ex-ante independent randomized mixture #{P_t} that
+  executes #{P_1} with probability #{t} and #{P_2} with probability #{1-t}
+  (recording the mixing law and selector draw inside #{\mathsf{Trust}}) belongs
+  to #{\mathfrak P_f(M_0)}, with affine utility and expected cost:}
+
+##{
+\begin{aligned}
+J_{\mathrm{ev}}(P_t)&=tJ_{\mathrm{ev}}(P_1)+(1-t)J_{\mathrm{ev}}(P_2),\\
+\mathbb E[C(P_t)]&=t\mathbb E[C(P_1)]+(1-t)\mathbb E[C(P_2)].
+\end{aligned}
+}
+
+  \li{\strong{Properness.} #{\Phi(M_0,\mathbf B)<+\infty} for all
+  #{\mathbf B\in\mathbb R_+^d}, and the effective domain
+  #{\operatorname{dom}\Phi:=\{\mathbf B\in\mathbb R_+^d:\Phi(M_0,\mathbf B)>-\infty\}}
+  is nonempty.}
+}
+
+\p{Then #{\mathbf B\mapsto\Phi(M_0,\mathbf B)} is concave and coordinatewise
+nondecreasing on #{\mathbb R_+^d}. Moreover, at every Euclidean interior point
+#{\mathbf B\in\operatorname{int}_{\mathbb R^d}(\operatorname{dom}\Phi)}
+(equivalently, whenever there exist #{\delta>0} and #{P\in\mathfrak P_f(M_0)}
+with #{\mathbb E[C(P)]\leq\mathbf B-\delta\mathbf 1}), strong duality holds
+with dual attainment:}
+
+##{
+\Phi(M_0,\mathbf B)
+=
+\min_{\boldsymbol\lambda\in\mathbb R_+^d}
+\bigl\{\Psi(M_0,\boldsymbol\lambda)+\boldsymbol\lambda\cdot\mathbf B\bigr\}.
+}
+
+\proof{
+\p{\strong{Monotonicity and concavity.} If #{\mathbf B_1\leq\mathbf B_2}
+coordinatewise, every protocol feasible at #{\mathbf B_1} is feasible at
+#{\mathbf B_2}, so #{\Phi(M_0,\mathbf B_1)\leq\Phi(M_0,\mathbf B_2)}. For
+concavity, take #{\mathbf B_1,\mathbf B_2\in\operatorname{dom}\Phi} and
+#{t\in[0,1]}. For any feasible #{P_1} at #{\mathbf B_1} and #{P_2} at
+#{\mathbf B_2}, the mixture #{P_t\in\mathfrak P_f(M_0)} satisfies}
+
+##{
+\mathbb E[C(P_t)]
+=t\mathbb E[C(P_1)]+(1-t)\mathbb E[C(P_2)]
+\leq t\mathbf B_1+(1-t)\mathbf B_2.
+}
+
+\p{Hence}
+
+##{
+\Phi\bigl(M_0,t\mathbf B_1+(1-t)\mathbf B_2\bigr)
+\geq
+tJ_{\mathrm{ev}}(P_1)+(1-t)J_{\mathrm{ev}}(P_2).
+}
+
+\p{Taking the supremum independently over #{P_1} and #{P_2} gives concavity of
+#{\Phi(M_0,\cdot)} on #{\mathbb R_+^d}.}
+
+\p{\strong{Interiority and dual attainment.} Extend #{\Phi(M_0,\cdot)} to all
+of #{\mathbb R^d} by setting #{\Phi(M_0,\mathbf B):=-\infty} for
+#{\mathbf B\notin\mathbb R_+^d}, so #{f(\mathbf B):=-\Phi(M_0,\mathbf B)} is a
+proper convex function on #{\mathbb R^d}. If #{\mathbf B\in\operatorname{int}_{\mathbb R^d}(\operatorname{dom}\Phi)},
+then #{f} is subdifferentiable at #{\mathbf B} by
+\citet{Theorem 23.4}{rockafellar1970convex}: there exists
+#{\boldsymbol\lambda^\star\in\mathbb R^d} such that}
+
+##{
+\Phi(M_0,\mathbf B')
+\leq
+\Phi(M_0,\mathbf B)+\boldsymbol\lambda^\star\cdot(\mathbf B'-\mathbf B)
+\qquad
+\text{for all }\mathbf B'\in\mathbb R^d.
+}
+
+\p{Testing #{\mathbf B'=\mathbf B+e_j} for each standard basis vector #{e_j}
+and using coordinatewise monotonicity gives}
+
+##{
+0\leq\Phi(M_0,\mathbf B+e_j)-\Phi(M_0,\mathbf B)\leq\lambda^\star_j,
+}
+
+\p{so #{\boldsymbol\lambda^\star\in\mathbb R_+^d}.}
+
+\p{For any #{P\in\mathfrak P_f(M_0)}, setting #{\mathbf B'=\mathbb E[C(P)]\in\mathbb R_+^d}
+gives}
+
+##{
+J_{\mathrm{ev}}(P)
+\leq\Phi\bigl(M_0,\mathbb E[C(P)]\bigr)
+\leq\Phi(M_0,\mathbf B)
++\boldsymbol\lambda^\star\cdot\bigl(\mathbb E[C(P)]-\mathbf B\bigr).
+}
+
+\p{Rearranging and taking the supremum over #{P\in\mathfrak P_f(M_0)} yields}
+
+##{
+\Psi(M_0,\boldsymbol\lambda^\star)+\boldsymbol\lambda^\star\cdot\mathbf B
+\leq
+\Phi(M_0,\mathbf B).
+}
+
+\p{Combining this inequality with weak duality (\ref{ftip-00PL}) proves
+equality and attainment at #{\boldsymbol\lambda^\star\in\mathbb R_+^d}.}
+
+\p{\strong{Slater equivalence.} If #{\mathbf B\in\operatorname{int}_{\mathbb R^d}(\operatorname{dom}\Phi)},
+then #{\mathbf B-\delta\mathbf 1\in\operatorname{dom}\Phi} for some #{\delta>0},
+so a feasible #{P\in\mathfrak P_f(M_0)} satisfies #{\mathbb E[C(P)]\leq\mathbf B-\delta\mathbf 1}.
+Conversely, if such #{P} and #{\delta>0} exist, then #{\mathbb E[C(P)]+\mathbb R_+^d\subseteq\operatorname{dom}\Phi}
+contains an open Euclidean ball around #{\mathbf B}.}
+}
+
+\p{Three concrete boundaries break the hypotheses above: almost-sure hard caps
+as in [finite coordination under hard budgets](ftip-00M3) disallow
+expected-cost mixing; single-artifact provenance contracts in
+\vocabk{trust contract}{ftip-005K} may reject randomized protocol selectors; and
+nonlinear summaries such as [worst-group utility](ftip-005R) or
+[successful-support coverage](ftip-005V) need not be affine under ex-ante
+mixing.}
