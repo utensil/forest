@@ -1,0 +1,109 @@
+\import{ftip-macros}
+\meta{agent-authored}{true}
+\taxon{Example}
+\title{Harmonic-mean observational equivalence across regimes}
+\tag{ftip}
+\tag{economics}
+\date{2027-01-02}
+
+\p{Consider #{n=2} tasks with the symmetric harmonic-mean aggregator
+#{L(x_1,x_2):=2/(x_1^{-1}+x_2^{-1})}, acted on by the swap group #{G=S_2}
+(\citet{Example 3.2 and Appendix A.4, Example A.14}{aparicio2026economics}).
+Each of two human populations contains 6 coders, 6 writers, and 2 coordinators
+with task vector #{(1,1)}. Assign coordination #{y_*=\tfrac34} to all 12
+specialists and #{y_*=\tfrac{97}{100}} to the 2 coordinators, giving common
+mean coordination}
+
+##{
+\bar Z_H
+=\frac{12\cdot\frac{3}{4}+2\cdot\frac{97}{100}}{14}
+=\frac{547}{700}.
+}
+
+\p{Now vary specialist dispersion while holding the specialist orbit mean
+fixed at #{(5,5)}. In Economy 1, coders #{(9,1)} and writers #{(1,9)} each
+have individual competence #{L(9,1)=\tfrac95} and best-human threshold
+#{b^{(1)}=9}. In Economy 2, coders #{(8,2)} and writers #{(2,8)} each have
+#{L(8,2)=\tfrac{16}{5}} and #{b^{(2)}=8}. Their population mean competencies
+are}
+
+##{
+\bar L_H^{(1)}
+=\frac{12\cdot\frac{9}{5}+2\cdot 1}{14}
+=\frac{59}{35},
+\qquad
+\bar L_H^{(2)}
+=\frac{12\cdot\frac{16}{5}+2\cdot 1}{14}
+=\frac{101}{35}.
+}
+
+\p{Because both populations share the same #{S_2}-orbits, orbit masses, orbit
+coordinations, and orbit mean #{(5,5)}, \ref{ftip-00QL} implies that they
+share common symmetric supporting-price equilibria and identical market
+observables for any symmetric machine vector #{\theta=(\theta_0,\theta_0)}.
+Yet their [capability regimes](ftip-00QH) diverge:}
+
+\ul{
+  \li{At #{\theta=(2,2)} and #{z_M=\tfrac45} (so #{L_M=2} and
+  #{z_M>\bar Z_H}), Economy 1 satisfies #{\tfrac{59}{35}\leq 2<9} (minimal
+  AGI), whereas Economy 2 satisfies #{2<\tfrac{101}{35}} (pre-AGI).}
+  \li{At #{\theta=(\tfrac{17}{2},\tfrac{17}{2})} and #{z_M=\tfrac45},
+  Economy 2 satisfies #{\tfrac{17}{2}>8} (supercompetent), whereas Economy 1
+  satisfies #{\tfrac{17}{2}<9} (minimal AGI; raising #{z_M} to #{1} pushes
+  Economy 1 to pre-AGI by the boundary rule of [capability regimes](ftip-00QH)).}
+}
+
+\texfig{\begin{tikzpicture}[
+  x=0.72cm, y=0.72cm,
+  pt/.style={circle, fill=black, inner sep=1.9pt},
+  openpt/.style={circle, draw=black, fill=white, thick, inner sep=1.9pt},
+  midpt/.style={rectangle, rotate=45, fill=black, inner sep=1.9pt},
+  lbl/.style={font=\scriptsize, inner sep=1.5pt},
+  axis/.style={-{Stealth[length=2mm]}, semithick}
+]
+\draw[axis] (0,0) -- (10.5,0) node[right, font=\small] {$y_1$};
+\draw[axis] (0,0) -- (0,10.5) node[above, font=\small] {$y_2$};
+\foreach \v in {2,5,8,9} {
+  \draw (\v,0.14) -- (\v,-0.14) node[below, font=\scriptsize] {$\v$};
+  \draw (0.14,\v) -- (-0.14,\v) node[left, font=\scriptsize] {$\v$};
+}
+
+% Diagonal y1 = y2 and chord y1 + y2 = 10
+\draw[densely dotted, black!50] (0,0) -- (8.8,8.8);
+\draw[dashed, semithick] (1,9) -- (9,1);
+
+% Convex harmonic-mean level curves
+\draw[thick] plot[smooth] coordinates {(1.000,9.000) (1.143,4.229) (1.287,2.995) (1.430,2.428) (1.573,2.103) (1.717,1.892) (1.860,1.744) (2.003,1.634) (2.147,1.550) (2.290,1.483) (2.433,1.428) (2.577,1.383) (2.720,1.345) (2.863,1.313) (3.007,1.284) (3.150,1.260) (3.293,1.238) (3.437,1.219) (3.580,1.202) (3.723,1.187) (3.867,1.173) (4.010,1.160) (4.153,1.149) (4.297,1.138) (4.440,1.129) (4.583,1.120) (4.727,1.112) (4.870,1.104) (5.013,1.097) (5.157,1.090) (5.300,1.084) (5.443,1.078) (5.587,1.073) (5.730,1.068) (5.873,1.063) (6.017,1.058) (6.160,1.054) (6.303,1.050) (6.447,1.046) (6.590,1.042) (6.733,1.039) (6.877,1.036) (7.020,1.032) (7.163,1.029) (7.307,1.026) (7.450,1.024) (7.593,1.021) (7.737,1.018) (7.880,1.016) (8.023,1.014) (8.167,1.011) (8.310,1.009) (8.453,1.007) (8.597,1.005) (8.740,1.003) (8.883,1.001) (9.027,1.000) (9.170,0.998) (9.313,0.996) (9.457,0.995) (9.600,0.993)};
+\draw[thick, black!65] plot[smooth] coordinates {(2.000,8.000) (2.127,6.461) (2.253,5.518) (2.380,4.882) (2.507,4.424) (2.633,4.077) (2.760,3.807) (2.887,3.590) (3.013,3.411) (3.140,3.262) (3.267,3.136) (3.393,3.028) (3.520,2.933) (3.647,2.851) (3.773,2.778) (3.900,2.713) (4.027,2.655) (4.153,2.603) (4.280,2.555) (4.407,2.512) (4.533,2.473) (4.660,2.437) (4.787,2.403) (4.913,2.373) (5.040,2.344) (5.167,2.318) (5.293,2.293) (5.420,2.270) (5.547,2.249) (5.673,2.228) (5.800,2.210) (5.927,2.192) (6.053,2.175) (6.180,2.159) (6.307,2.144) (6.433,2.130) (6.560,2.116) (6.687,2.103) (6.813,2.091) (6.940,2.079) (7.067,2.068) (7.193,2.058) (7.320,2.048) (7.447,2.038) (7.573,2.029) (7.700,2.020) (7.827,2.011) (7.953,2.003) (8.080,1.995) (8.207,1.987) (8.333,1.980) (8.460,1.973) (8.587,1.966) (8.713,1.960) (8.840,1.954) (8.967,1.948) (9.093,1.942) (9.220,1.936) (9.347,1.930) (9.473,1.925) (9.600,1.920)};
+
+% Points
+\node[pt] at (9,1) {};
+\node[pt] at (1,9) {};
+\node[openpt] at (8,2) {};
+\node[openpt] at (2,8) {};
+\node[midpt] at (5,5) {};
+\fill (1.8,1.8) circle (1.4pt);
+\fill[black!65] (3.2,3.2) circle (1.4pt);
+
+% Labels with generous clearance
+\node[lbl, anchor=west] at (1.3,9.25) {$(1,9)$};
+\node[lbl, anchor=west] at (2.35,8.25) {$(2,8)$};
+\node[lbl, anchor=south west] at (5.2,5.15) {orbit mean $(5,5)$};
+\node[lbl, anchor=south west] at (8.18,2.22) {$(8,2)$};
+\node[lbl, anchor=south west] at (9.2,1.05) {$(9,1)$};
+
+\node[lbl, anchor=north] at (5.6,0.72) {$L=\tfrac{9}{5}$ (Econ.~1)};
+\draw[very thin, black!60] (4.7,0.74) -- (4.3,1.14);
+\node[lbl, align=center, anchor=west, text=black!75] at (4.15,3.25) {$L=\tfrac{16}{5}$\\(Econ.~2)};
+\draw[very thin, black!60] (4.55,2.82) -- (4.35,2.52);
+\end{tikzpicture}}
+
+\p{Distinct from the symmetry mechanism of \ref{ftip-00QL}, under complete
+human displacement (\citet{Proposition B' and Appendix A.9, Remark A.31}{aparicio2026economics}),
+uneven machine profiles #{\theta_A=(\tfrac{12}{5},4)} and
+#{\theta_B=(\tfrac95,9)} with #{\bar Z_H\leq z_M<1} share aggregate competence
+#{L(\theta_A)=L(\theta_B)=3} and identical machine-only equilibria while
+flipping supercompetent versus minimal AGI against a human benchmark #{(2,2)}.
+By contrast, when mixed firms employ humans alongside machines, equilibrium
+wages can separate #{\theta_A} and #{\theta_B}
+(\citet{Appendix A.8, Remark A.28(a)}{aparicio2026economics}).}
