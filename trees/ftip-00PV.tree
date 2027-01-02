@@ -1,0 +1,42 @@
+\import{ftip-macros}
+\meta{agent-authored}{true}
+\taxon{Definition}
+\title{Response coverage and likelihood quantile}
+\tag{ftip}
+\tag{support}
+\tag{optimization}
+\date{2027-01-02}
+
+\p{Fix a prompt space #{\mathcal X} with prompt law #{\mu}, a nonempty finite
+response set #{\mathcal Y}, and a bounded reward
+#{r:\mathcal X\times\mathcal Y\to[0,1]}. For each prompt #{x\in\mathcal X}, let
+#{\mathcal Y_x^\star:=\arg\max_{y\in\mathcal Y} r(x,y)} be the nonempty optimal
+response set and write #{p_\pi(x):=\pi(\mathcal Y_x^\star\mid x)} for the
+optimal-response mass under policy #{\pi}.}
+
+\ol{
+  \li{The \newvocab{response coverage} of #{\pi} is
+  #{C_\pi:=\mathbb E_{x\sim\mu}[p_\pi(x)^{-1}]\in[1,+\infty]} (with the
+  convention #{0^{-1}:=+\infty}), writing #{C_0:=C_{\pi_0}} for the base policy
+  #{\pi_0} (\citet{Definition 1.1}{huang2026coverage}).}
+  \li{For #{\varepsilon\in(0,1)}, the \newvocab{likelihood quantile} of #{\pi}
+  is
+  ##{
+  Q_\pi(\varepsilon)
+  :=
+  \sup\Bigl\{\alpha\in[0,1] : \Pr_{x\sim\mu}\bigl(p_\pi(x)\leq\alpha\bigr)\leq\varepsilon\Bigr\}
+  }
+  with #{\sup\varnothing:=0}, writing #{Q_0:=Q_{\pi_0}} for the base policy
+  (\citet{Section 3.2}{mousavihosseini2026posttraining}).}
+}
+
+\p{Comparing directly with \vocabk{successful-support coverage}{ftip-005V},
+#{Q_\pi(\varepsilon)} (with #{\sup\varnothing:=0}) is the generalized inverse
+of the tail defect #{1-\operatorname{Cov}_\alpha(\pi)}: it gives the largest
+likelihood threshold cleared by at least a #{1-\varepsilon} prompt fraction.}
+
+\p{A post-training algorithm is \newvocab{coverage-preserving} if, for a
+declared policy class and target suboptimality #{\varepsilon>0}, its sample and
+update complexity scales polynomially in #{C_0}, #{\varepsilon^{-1}}, and
+policy-class complexity rather than exponentially in #{C_0} or #{\varepsilon^{-1}}
+(\citet{Section 1}{huang2026coverage}).}

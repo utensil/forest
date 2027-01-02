@@ -1,0 +1,82 @@
+\import{ftip-macros}
+\meta{agent-authored}{true}
+\taxon{Proposition}
+\title{Information projection preserves within-class base diversity}
+\tag{ftip}
+\tag{optimization}
+\tag{alignment}
+\date{2027-01-02}
+
+\p{Let #{\mathcal Y=C\sqcup B} be a finite response set with binary reward
+#{r=\mathbf 1_C}, let #{\pi_0\in\Delta(\mathcal Y)} have base accuracy
+#{q_0:=\pi_0(C)\in(0,1)} with conditional laws #{\rho_0:=\pi_0(\cdot\mid C)}
+and #{\sigma_0:=\pi_0(\cdot\mid B)}, and let #{\pi\in\Delta(\mathcal Y)}
+satisfy #{\operatorname{supp}(\pi)\subseteq\operatorname{supp}(\pi_0)} (otherwise
+#{D_{\mathrm{KL}}(\pi\Vert\pi_0)=+\infty}). Write #{q:=\pi(C)}.}
+
+\p{If #{q\in(0,1)} with conditionals #{\rho:=\pi(\cdot\mid C)} and
+#{\sigma:=\pi(\cdot\mid B)}, then}
+
+##{
+D_{\mathrm{KL}}(\pi\Vert\pi_0)
+=
+D_{\mathrm{KL}}(q\Vert q_0)
++q\,D_{\mathrm{KL}}(\rho\Vert\rho_0)
++(1-q)\,D_{\mathrm{KL}}(\sigma\Vert\sigma_0),
+}
+
+\p{where #{D_{\mathrm{KL}}(q\Vert q_0)} denotes binary relative entropy. This
+divergence is uniquely minimized at fixed accuracy #{q} by the
+within-class-preserving policy #{\pi^{\star,q}} with
+#{\pi^{\star,q}(y)=\frac{q}{q_0}\pi_0(y)} on #{C} and
+#{\frac{1-q}{1-q_0}\pi_0(y)} on #{B}. For #{q\in(q_0,1)}, #{\pi^{\star,q}}
+coincides with the [aligned law](ftip-008K) (whose reward gain is given by
+\ref{ftip-008O}) in the \vocabk{finite KL-alignment instance}{ftip-008I} with
+KL penalty #{\beta>0} given by}
+
+##{
+\beta^{-1}=\log\frac{q(1-q_0)}{q_0(1-q)}.
+}
+
+\p{At the boundary #{q=1}, #{D_{\mathrm{KL}}(\pi\Vert\pi_0)=\log(1/q_0)+D_{\mathrm{KL}}(\rho\Vert\rho_0)},
+which is uniquely minimized by #{\rho_0} at divergence
+#{\log(1/q_0)=\log C_0} (connecting directly to the single-prompt
+[response coverage](ftip-00PV) #{C_0=1/q_0};
+\citet{Proposition 4.1}{hou2026diversity}).}
+
+\proof{
+\p{For #{q\in(0,1)}, writing #{\pi(y)=q\rho(y)} on #{C} and
+#{\pi(y)=(1-q)\sigma(y)} on #{B} (and analogously for #{\pi_0}) splits the sum
+for #{D_{\mathrm{KL}}(\pi\Vert\pi_0)} into}
+
+##{
+\begin{aligned}
+D_{\mathrm{KL}}(\pi\Vert\pi_0)
+&=\sum_{y\in C}q\rho(y)\log\frac{q\rho(y)}{q_0\rho_0(y)}
++\sum_{y\in B}(1-q)\sigma(y)\log\frac{(1-q)\sigma(y)}{(1-q_0)\sigma_0(y)}\\
+&=D_{\mathrm{KL}}(q\Vert q_0)
++q\,D_{\mathrm{KL}}(\rho\Vert\rho_0)
++(1-q)\,D_{\mathrm{KL}}(\sigma\Vert\sigma_0).
+\end{aligned}
+}
+
+\p{Nonnegativity of relative entropy with equality iff #{\rho=\rho_0} and
+#{\sigma=\sigma_0} establishes unique optimality of #{\pi^{\star,q}}. For
+#{q\in(q_0,1)}, #{\log\frac{q(1-q_0)}{q_0(1-q)}>0} defines #{\beta>0}, and
+#{\pi_0(y)\exp(\beta^{-1}\mathbf 1_C(y))} normalizes to #{\pi^{\star,q}}.}
+
+\p{At #{q=1}, #{\pi} is supported on #{C}, so}
+
+##{
+D_{\mathrm{KL}}(\pi\Vert\pi_0)
+=\sum_{y\in C}\rho(y)\log\frac{\rho(y)}{q_0\rho_0(y)}
+=\log\frac{1}{q_0}+D_{\mathrm{KL}}(\rho\Vert\rho_0),
+}
+
+\p{which is uniquely minimized at #{\rho=\rho_0}.}
+}
+
+\p{For general bounded rewards, this optimality is an instance of Csiszár's
+I-projection Pythagorean theorem (\citet{Theorem 3.1}{csiszar1975idivergence}),
+and its continuous-time #{\beta}-Bregman projection flow is analyzed in
+\citet{Theorem 4.2 and Proposition 4.3}{hou2026diversity}.}

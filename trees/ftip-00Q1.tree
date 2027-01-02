@@ -1,0 +1,107 @@
+\import{ftip-macros}
+\meta{agent-authored}{true}
+\taxon{Theorem}
+\title{Approximate policy mirror descent preserves coverage under bounded inner KL error}
+\tag{ftip}
+\tag{optimization}
+\tag{support}
+\date{2027-01-02}
+
+\p{Under the setup of \vocabk{response coverage}{ftip-00PV}, assume
+#{C_0<\infty}, step size #{\eta>0}, and any sequence of policies
+#{\pi_0,\ldots,\pi_T} (for finite #{\varepsilon_t(x)} below,
+#{\operatorname{supp}(\pi_{t+1}(\cdot\mid x))\subseteq\operatorname{supp}(\pi_t(\cdot\mid x))}).
+For each #{0\leq t\leq T-1}, let #{\pi_{\eta,t}^\star} denote the exact mirror
+step from #{\pi_t} in \ref{ftip-00Q0}, define the per-prompt inner approximation
+error}
+
+##{
+\varepsilon_t(x)
+:=
+D_{\mathrm{KL}}\bigl(\pi_{t+1}(\cdot\mid x)\Vert\pi_{\eta,t}^\star(\cdot\mid x)\bigr),
+}
+
+\p{and let #{\bar\varepsilon_t:=\mathbb E_{x\sim\mu}[\varepsilon_t(x)]}. Then
+for every prompt #{x} and every #{0\leq t\leq T},}
+
+##{
+\sqrt{p_t(x)}
+\geq
+\sqrt{p_0(x)}-\sum_{s=0}^{t-1}\sqrt{\varepsilon_s(x)}.
+}
+
+\p{Consequently, for every threshold #{c\in(0,1)},}
+
+##{
+\Pr_{x\sim\mu}\bigl(\forall t\leq T,\ p_t(x)\geq c\,p_0(x)\bigr)
+\geq
+1-\frac{\sqrt{C_0}}{1-\sqrt{c}}\sum_{t=0}^{T-1}\sqrt{\bar\varepsilon_t}
+}
+
+\p{(\citet{Theorem 3.1, Lemma D.5, and Theorem D.1 Eq. (71)}{huang2026coverage}).}
+
+\proof{
+\p{Fix #{x} and #{0\leq s\leq T-1}, and set #{a:=p_{s+1}(x)} and
+#{b:=p_{\eta,s}^\star(x):=\pi_{\eta,s}^\star(\mathcal Y_x^\star\mid x)}. For
+the squared Hellinger distance}
+
+##{
+H^2(P,Q):=\frac12\sum_y\bigl(\sqrt{P(y)}-\sqrt{Q(y)}\bigr)^2,
+}
+
+\p{the elementary inequality #{-\log u\geq 2(1-\sqrt{u})} (#{u>0}), applied at
+#{u=Q(y)/P(y)} on #{\operatorname{supp}(P)} (and trivially if
+#{\operatorname{supp}(P)\not\subseteq\operatorname{supp}(Q)}, where
+#{D_{\mathrm{KL}}(P\Vert Q)=+\infty}), implies
+#{2H^2(P,Q)\leq D_{\mathrm{KL}}(P\Vert Q)}. Applying data processing to the
+indicator of #{\mathcal Y_x^\star} gives}
+
+##{
+\begin{aligned}
+(\sqrt{a}-\sqrt{b})^2
+&\leq (\sqrt{a}-\sqrt{b})^2+(\sqrt{1-a}-\sqrt{1-b})^2\\
+&=2H^2\bigl(\operatorname{Bern}(a),\operatorname{Bern}(b)\bigr)\\
+&\leq D_{\mathrm{KL}}\bigl(\operatorname{Bern}(a)\Vert\operatorname{Bern}(b)\bigr)
+\leq\varepsilon_s(x).
+\end{aligned}
+}
+
+\p{Taking square roots and using #{p_{\eta,s}^\star(x)\geq p_s(x)} from
+\ref{ftip-00Q0} yields}
+
+##{
+\sqrt{p_{s+1}(x)}-\sqrt{p_s(x)}
+\geq \sqrt{p_{s+1}(x)}-\sqrt{p_{\eta,s}^\star(x)}
+\geq -\sqrt{\varepsilon_s(x)}.
+}
+
+\p{Summing over #{s=0,\ldots,t-1} gives the pointwise lower bound. For the
+high-probability bound, since #{C_0<\infty} implies #{p_0(x)>0} #{\mu}-almost
+surely, if #{p_t(x)<c\,p_0(x)} for some #{t\leq T}, dividing by #{\sqrt{p_0(x)}}
+yields (#{\mu}-almost surely)}
+
+##{
+\frac{1}{\sqrt{p_0(x)}}\sum_{s=0}^{T-1}\sqrt{\varepsilon_s(x)}
+>1-\sqrt{c}.
+}
+
+\p{Applying Markov's inequality and then Cauchy-Schwarz to each summand yields}
+
+##{
+\begin{aligned}
+\Pr_{x\sim\mu}\bigl(\exists t\leq T : p_t(x)<c\,p_0(x)\bigr)
+&\leq\frac{1}{1-\sqrt{c}}\sum_{t=0}^{T-1}
+\mathbb E_\mu\Bigl[p_0(X)^{-1/2}\sqrt{\varepsilon_t(X)}\Bigr]\\
+&\leq\frac{1}{1-\sqrt{c}}\sum_{t=0}^{T-1}
+\sqrt{\mathbb E_\mu[p_0(X)^{-1}]}\,\sqrt{\mathbb E_\mu[\varepsilon_t(X)]}\\
+&=\frac{\sqrt{C_0}}{1-\sqrt{c}}\sum_{t=0}^{T-1}\sqrt{\bar\varepsilon_t}.
+\end{aligned}
+}
+}
+
+\p{Repeatedly resetting the KL anchor to #{\pi_t} eliminates fixed-base bias
+and permits stronger per-step regularization #{\eta^{-1}}, trading fixed-base
+collapse (\ref{ftip-00PZ}) against inner-error compounding: controlling
+#{\bar\varepsilon_t\leq(64 C_0 T^2\log(eT))^{-1}} keeps coverage near #{C_0}
+while preserving global suboptimality guarantees (see
+\citet{Theorem D.1 Eq. (70)}{huang2026coverage}).}

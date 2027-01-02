@@ -1,0 +1,86 @@
+\import{ftip-macros}
+\meta{agent-authored}{true}
+\taxon{Proposition}
+\title{Instantaneous coverage drop under tabular softmax policy gradient}
+\tag{ftip}
+\tag{optimization}
+\tag{support}
+\date{2027-01-02}
+
+\p{Fix a finite response set #{\mathcal Y}, reward #{r:\mathcal Y\to[0,1]} with
+nonempty optimal set #{\mathcal Y^\star:=\arg\max_{y\in\mathcal Y} r(y)} and
+optimal value #{r^\star}, and tabular softmax policy}
+
+##{
+\pi_\theta(y):=\frac{\exp(\theta_y)}{\sum_{y'\in\mathcal Y}\exp(\theta_{y'})}.
+}
+
+\p{Write #{\bar r:=\mathbb E_{y\sim\pi_\theta}[r(y)]} and #{J(\pi_\theta):=\bar r},
+with exact policy gradient}
+
+##{
+g(y):=\frac{\partial J}{\partial\theta_y}=\pi_\theta(y)\bigl(r(y)-\bar r\bigr).
+}
+
+\p{Then the instantaneous log optimal-mass derivative along #{g} obeys}
+
+##{
+\left.\frac{d}{ds}\log\pi_{\theta+sg}(\mathcal Y^\star)\right|_{s=0}
+=
+\frac{\sum_{y^\star\in\mathcal Y^\star}\pi_\theta(y^\star)^2}
+{\pi_\theta(\mathcal Y^\star)}(r^\star-\bar r)
+-\sum_{y\in\mathcal Y}\pi_\theta(y)^2(r(y)-\bar r).
+}
+
+\p{Because single-prompt [response coverage](ftip-00PV) satisfies
+#{C_{\pi_\theta}=\pi_\theta(\mathcal Y^\star)^{-1}}, its log-derivative is
+#{\frac{d}{ds}\log C_{\pi_{\theta+sg}}\big|_{s=0}=-\frac{d}{ds}\log\pi_{\theta+sg}(\mathcal Y^\star)\big|_{s=0}}.
+In particular, optimal-set mass strictly decreases (so coverage #{C_{\pi_\theta}}
+strictly deteriorates) at #{s=0} whenever the second sum exceeds the first, even
+though expected reward is nondecreasing:}
+
+##{
+\left.\frac{d}{ds}J(\pi_{\theta+sg})\right|_{s=0}
+=\sum_{y\in\mathcal Y}g(y)^2\geq 0.
+}
+
+\p{Moreover, consider fixed-reference KL-regularized REINFORCE maximizing
+#{J_\eta(\pi_\theta):=J(\pi_\theta)-\eta^{-1}D_{\mathrm{KL}}(\pi_\theta\Vert\pi_0)}
+with inverse KL penalty #{0<\eta\leq+\infty} (using the convention
+#{(+\infty)^{-1}:=0} for the unregularized limit). Because the KL gradient
+vanishes at #{\pi_\theta=\pi_0}, this exact derivative governs fixed-reference
+KL-regularized REINFORCE at initialization #{\pi_0} for every
+#{0<\eta\leq+\infty} (\citet{Section 2}{huang2026coverage}).}
+
+\proof{
+\p{Differentiating #{\log\pi_\theta(y)=\theta_y-\log\sum_{y'}e^{\theta_{y'}}}
+along direction #{g} gives}
+
+##{
+\left.\frac{d}{ds}\pi_{\theta+sg}(y)\right|_{s=0}
+=\pi_\theta(y)\biggl(g(y)-\sum_{y'\in\mathcal Y}\pi_\theta(y')g(y')\biggr).
+}
+
+\p{Summing over #{y^\star\in\mathcal Y^\star} and dividing by
+#{\pi_\theta(\mathcal Y^\star)} yields}
+
+##{
+\left.\frac{d}{ds}\log\pi_{\theta+sg}(\mathcal Y^\star)\right|_{s=0}
+=\frac{\sum_{y^\star\in\mathcal Y^\star}\pi_\theta(y^\star)g(y^\star)}
+{\pi_\theta(\mathcal Y^\star)}
+-\sum_{y'\in\mathcal Y}\pi_\theta(y')g(y').
+}
+
+\p{Substituting #{g(y)=\pi_\theta(y)(r(y)-\bar r)} and #{r(y^\star)=r^\star}
+for #{y^\star\in\mathcal Y^\star} produces the displayed identity. Since
+#{g=\nabla_\theta J(\pi_\theta)}, the chain rule gives}
+
+##{
+\left.\frac{d}{ds}J(\pi_{\theta+sg})\right|_{s=0}=\lVert g\rVert_2^2\geq 0.
+}
+
+\p{Finally, the divergence #{D_{\mathrm{KL}}(\pi_\theta\Vert\pi_0)} attains its
+global minimum #{0} at #{\pi_\theta=\pi_0} on the interior simplex, so its
+gradient vanishes at #{\pi_0} and the initial KL-regularized ascent direction
+coincides with #{g}.}
+}

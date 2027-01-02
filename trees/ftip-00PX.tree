@@ -1,0 +1,78 @@
+\import{ftip-macros}
+\meta{agent-authored}{true}
+\taxon{Example}
+\title{Over-sharpening pays excess divergence and erases pass-at-k diversity}
+\tag{ftip}
+\tag{optimization}
+\tag{alignment}
+\date{2027-01-02}
+
+\p{Take #{\mathcal Y=\{y_1,y_2,y_3\}} with correct set #{C=\{y_1,y_2\}}, base
+policy #{\pi_0=(\tfrac18,\tfrac18,\tfrac34)} (so #{q_0=\tfrac14} and uniform
+correct conditional #{\rho_0=(\tfrac12,\tfrac12)}), and target accuracy
+#{q=\tfrac34\in(\tfrac14,1)}.}
+
+\p{By \ref{ftip-00PW}, the unique information projection is
+#{\pi^{\star,q}=(\tfrac38,\tfrac38,\tfrac14)}, corresponding to the
+[aligned law](ftip-008K) with #{\beta^{-1}=\log 9=2\log 3} and verifying the
+[Jeffreys divergence](ftip-008M) identity of \ref{ftip-008O}:}
+
+##{
+\beta J(\pi_0,\pi^{\star,q})
+=\frac{1}{2\log 3}\left(\frac12\log 3+\frac12\log 3\right)
+=\frac12
+=q-q_0.
+}
+
+\p{Its divergence from #{\pi_0} is}
+
+##{
+D_{\mathrm{KL}}(\pi^{\star,q}\Vert\pi_0)=\frac12\log 3\approx 0.549\text{ nats},
+}
+
+\p{and the probability of discovering both distinct correct solutions in
+#{k=2} independent draws is #{2\cdot\tfrac38\cdot\tfrac38=\tfrac{9}{32}}.}
+
+\texfig{\begin{tikzpicture}[
+  x=8.2cm, y=2.5cm,
+  lbl/.style={font=\scriptsize, inner sep=1.5pt},
+  axis/.style={-{Stealth[length=2mm]}, semithick}
+]
+\draw[axis] (0.20,0) -- (1.06,0) node[right, font=\small] {$q$};
+\draw[axis] (0.20,0) -- (0.20,2.25) node[above, font=\small] {$D_{\mathrm{KL}}(\pi\Vert\pi_0)$ (nats)};
+\draw (0.25,0.03) -- (0.25,-0.03) node[below, font=\scriptsize] {$\tfrac{1}{4}$};
+\draw (0.50,0.03) -- (0.50,-0.03) node[below, font=\scriptsize] {$\tfrac{1}{2}$};
+\draw (0.75,0.03) -- (0.75,-0.03) node[below, font=\scriptsize] {$\tfrac{3}{4}$};
+\draw (1.00,0.03) -- (1.00,-0.03) node[below, font=\scriptsize] {$1$};
+\foreach \y in {0.5,1.0,1.5,2.0} {
+  \draw (0.212,\y) -- (0.188,\y) node[left, font=\scriptsize] {$\y$};
+}
+\draw[thick] plot[smooth] coordinates {(0.2500,0.0000) (0.2750,0.0016) (0.3000,0.0064) (0.3250,0.0142) (0.3500,0.0247) (0.3750,0.0381) (0.4000,0.0541) (0.4250,0.0727) (0.4500,0.0939) (0.4750,0.1176) (0.5000,0.1438) (0.5250,0.1726) (0.5500,0.2038) (0.5750,0.2375) (0.6000,0.2738) (0.6250,0.3128) (0.6500,0.3543) (0.6750,0.3987) (0.7000,0.4458) (0.7250,0.4960) (0.7500,0.5493) (0.7750,0.6059) (0.8000,0.6662) (0.8250,0.7303) (0.8500,0.7988) (0.8750,0.8722) (0.9000,0.9514) (0.9250,1.0375) (0.9500,1.1328) (0.9750,1.2419) (1.0000,1.3863)};
+\draw[thick, dashed] plot[smooth] coordinates {(0.2500,0.1733) (0.2750,0.1922) (0.3000,0.2143) (0.3250,0.2394) (0.3500,0.2674) (0.3750,0.2980) (0.4000,0.3314) (0.4250,0.3673) (0.4500,0.4058) (0.4750,0.4469) (0.5000,0.4904) (0.5250,0.5365) (0.5500,0.5850) (0.5750,0.6361) (0.6000,0.6897) (0.6250,0.7460) (0.6500,0.8049) (0.6750,0.8665) (0.7000,0.9310) (0.7250,0.9985) (0.7500,1.0692) (0.7750,1.1431) (0.8000,1.2207) (0.8250,1.3022) (0.8500,1.3880) (0.8750,1.4787) (0.9000,1.5752) (0.9250,1.6787) (0.9500,1.7913) (0.9750,1.9177) (1.0000,2.0794)};
+\fill (0.75,0.5493) circle (1.8pt);
+\fill (0.75,1.0692) circle (1.8pt);
+\draw[{Stealth[length=1.5mm]}-{Stealth[length=1.5mm]}, semithick, black!75]
+  (0.75,0.58) -- (0.75,1.04);
+\draw[densely dotted, black!55] (0.75,0) -- (0.75,0.5493);
+\node[lbl, align=left, anchor=east] at (0.73,1.52) {over-sharpened $\tilde\pi$\\$D_{\mathrm{KL}}(q\Vert\tfrac{1}{4})+q\log 2$};
+\draw[very thin, black!60] (0.73,1.46) -- (0.81,1.25);
+\node[lbl, align=left, anchor=west] at (0.78,0.26) {I-projection $\pi^{\star,q}$\\$D_{\mathrm{KL}}(q\Vert\tfrac{1}{4})$};
+\draw[very thin, black!60] (0.77,0.36) -- (0.68,0.41);
+\node[lbl, align=right, anchor=east] at (0.58,0.96) {excess $+\tfrac{3}{4}\log 2$};
+\draw[very thin, black!60] (0.59,0.93) -- (0.74,0.81);
+\node[lbl, anchor=south east] at (0.99,2.10) {$\log 8$};
+\node[lbl, anchor=west] at (1.01,1.39) {$\log 4$};
+\end{tikzpicture}}
+
+\p{By contrast, the over-sharpened policy #{\tilde\pi=(\tfrac34,0,\tfrac14)}
+achieves the same single-sample accuracy #{q=\tfrac34} while collapsing onto
+#{y_1}. Its divergence rises to}
+
+##{
+D_{\mathrm{KL}}(\tilde\pi\Vert\pi_0)
+=\frac12\log 3+\frac34\log 2\approx 1.069\text{ nats}
+}
+
+\p{(an excess penalty of #{\tfrac34\log 2\approx 0.520} nats), and its
+two-solution discovery probability drops to #{0}
+(compare \citet{Section 4}{hou2026diversity}).}

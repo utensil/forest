@@ -1,0 +1,59 @@
+\import{ftip-macros}
+\meta{agent-authored}{true}
+\taxon{Conjecture}
+\title{Coverage-governed post-training potential}
+\tag{ftip}
+\tag{optimization}
+\tag{support}
+\date{2027-01-02}
+
+\p{Fix a difficulty-indexed family of verifiable outcome-feedback task laws
+#{\{\mathcal D_N\}_{N\geq 1}} with binary verifiable rewards
+#{r_N:\mathcal X_N\times\mathcal Y_N\to\{0,1\}} over response horizon #{N}, a
+starting artifact #{M_0} with base policy #{\pi_0}, optimal value
+#{J_N^\star:=\mathbb E_{x\sim\mathcal D_N}[\max_y r_N(x,y)]}, and a sequence of
+target capability thresholds #{\tau_N\in(J_{\mathrm{ev}}(M_0),J_N^\star)} with
+#{\delta_N:=J_N^\star-\tau_N\in(0,1)} (measuring evaluation utility
+#{J_{\mathrm{ev}}} as in \ref{ftip-005E}). Restrict attention to trusted
+fixed-harness outcome-feedback post-training protocols
+#{P\in\mathfrak P_0(M_0)\subseteq\mathfrak P(M_0)} (under
+\vocabk{admissible protocol class}{ftip-005J} and
+\vocabk{trust contract}{ftip-005K}) whose non-rollout resource coordinates stay
+within polynomial caps in #{N}. Let #{C_2(P)} and #{C_3(P)} denote the feedback
+and rollout coordinates of the [lifecycle cost vector](ftip-005H), and define
+the scalar outcome-work threshold (mirroring the
+[costed post-training potential](ftip-005M) and scalar work-threshold form of
+\ref{ftip-00MN})}
+
+##{
+\begin{aligned}
+B_N(M_0,\tau_N)
+:=\inf\Bigl\{B :\ &\exists P\in\mathfrak P_0(M_0),\ \mathsf{Trust}(P),\\
+&\mathbb E[C_2(P)+C_3(P)]\leq B,\ J_{\mathrm{ev}}(P)\geq\tau_N\Bigr\},
+\end{aligned}
+}
+
+\p{with #{\inf\varnothing=+\infty}. Write #{C_{0,N}} for base
+[response coverage](ftip-00PV) and #{Q_{0,N}(\cdot)} for the base
+[likelihood quantile](ftip-00PV) on #{\mathcal D_N}, assuming
+#{(1\pm o(1))\delta_N\in(0,1)}. Conjecture the following two falsifiable
+regimes:}
+
+\ol{
+  \li{\strong{On-support amplification.} Whenever #{Q_{0,N}((1-o(1))\delta_N)}
+  is bounded below by #{1/\operatorname{poly}(N)} (or
+  #{C_{0,N}\leq\operatorname{poly}(N)} for #{\tau_N\to J_N^\star}),
+  \vocabk{coverage-preserving}{ftip-00PV} protocols (\ref{ftip-00Q1}) attain
+  #{J_{\mathrm{ev}}(P)\geq\tau_N} with #{B_N(M_0,\tau_N)} polynomial in
+  #{Q_{0,N}((1-o(1))\delta_N)^{-1}} (or #{C_{0,N}}), #{\delta_N^{-1}}, and
+  policy-class complexity.}
+  \li{\strong{Off-support outcome barrier.} Whenever #{Q_{0,N}((1+o(1))\delta_N)}
+  decays superpolynomially in #{N} and no cross-prompt transfer shortcut in
+  #{\mathfrak P_0(M_0)} lifts optimal-response mass on fresh prompts, every
+  admissible outcome-feedback protocol in #{\mathfrak P_0(M_0)} requires
+  superpolynomial work #{B_N(M_0,\tau_N)}. Crossing the threshold affordably
+  then requires enlarging the intervention class: dense process feedback
+  ([process-supervised feedback](ftip-003V)), deployment or harness search
+  ([agent state](ftip-00JD)), or cross-generation representation change
+  (\ref{ftip-00MN}).}
+}
