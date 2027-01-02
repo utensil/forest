@@ -1,0 +1,39 @@
+\import{fask-macros}
+\meta{agent-authored}{true}
+\taxon{Theorem}
+\title{Polynomial-time lattice basis reduction bound}
+\tag{fask}
+\tag{math}
+\date{2027-01-01}
+
+\p{Let #{B = (b_1, \dots, b_n)} be a basis of a \vocabk{full-rank lattice}{fask-0116}
+#{\Lambda \subset \RR^n} with Gram–Schmidt vectors #{b_1^*, \dots, b_n^*} and coefficients
+#{\mu_{i,j}}. The basis #{B} is \em{LLL-reduced} (with parameter #{\delta = 3/4}) if
+#{|\mu_{i,j}| \le 1/2} for all #{1 \le j < i \le n} (size reduction) and
+##{\|b_i^*\|^2 \ge \left(\frac{3}{4} - \mu_{i, i-1}^2\right) \|b_{i-1}^*\|^2, \qquad i = 2, \dots, n}
+(Lovász condition). Any LLL-reduced basis satisfies
+##{\|b_1\| \le 2^{(n - 1) / 4}\,\det(\Lambda)^{1 / n}, \qquad \|b_1\| \le 2^{(n - 1) / 2}\,\lambda_1(\Lambda),}
+and for any integer input basis, the Lenstra–Lenstra–Lovász algorithm computes such a
+basis in polynomial time in #{n} and the bit-length of the entries (cited, not proved
+here; \citek{lll1982factoring}, \citet{§§17.2, 17.4–17.5}{galbraith2018mathematics}).}
+
+\proof{
+  \p{We prove both norm bounds from the LLL conditions. Because #{|\mu_{i, i-1}| \le 1/2},
+  we have #{\frac{3}{4} - \mu_{i, i-1}^2 \ge \frac{1}{2}}, so the Lovász condition implies
+  ##{\|b_i^*\|^2 \ge \frac{1}{2}\,\|b_{i-1}^*\|^2, \qquad i = 2, \dots, n.}
+  By induction on #{i - j}, every pair #{1 \le j \le i \le n} satisfies
+  ##{\|b_j^*\|^2 \le 2^{i - j}\,\|b_i^*\|^2.}}
+
+  \p{Setting #{j = 1} (where #{b_1^* = b_1}) and multiplying across #{i = 1, \dots, n}
+  gives
+  ##{\|b_1\|^{2 n} = \prod_{i=1}^n \|b_1^*\|^2 \le \prod_{i=1}^n \bigl(2^{i - 1}\,\|b_i^*\|^2\bigr) = 2^{n(n - 1)/2} \det(\Lambda)^2,}
+  since the [lattice determinant](fask-0116) satisfies
+  #{\det(\Lambda) = \prod_{i=1}^n \|b_i^*\|}. Taking #{2n}-th
+  roots yields #{\|b_1\| \le 2^{(n - 1) / 4}\,\det(\Lambda)^{1 / n}}.}
+
+  \p{For the second bound, let #{v = \sum_{i=1}^k z_i b_i \in \Lambda \setminus \{0\}} attain
+  #{\lambda_1(\Lambda)} with #{z_k \neq 0}. Expressing #{v} in the orthogonal basis
+  #{b_1^*, \dots, b_k^*} gives coefficient #{z_k} on #{b_k^*}, so
+  ##{\lambda_1(\Lambda)^2 = \|v\|^2 \ge z_k^2 \|b_k^*\|^2 \ge \|b_k^*\|^2 \ge 2^{-(k - 1)} \|b_1\|^2 \ge 2^{-(n - 1)} \|b_1\|^2.}
+  Taking square roots gives #{\|b_1\| \le 2^{(n - 1) / 2}\,\lambda_1(\Lambda)}.}
+}

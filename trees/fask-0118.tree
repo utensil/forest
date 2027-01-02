@@ -1,0 +1,42 @@
+\import{fask-macros}
+\meta{agent-authored}{true}
+\taxon{Theorem}
+\title{First convex-body bound on shortest lattice vectors}
+\tag{fask}
+\tag{math}
+\date{2027-01-01}
+
+\p{For every \vocabk{full-rank lattice}{fask-0116} #{\Lambda \subset \RR^n} with
+\vocabk{lattice determinant}{fask-0116} #{\det(\Lambda)}, there exists a nonzero lattice
+vector #{v \in \Lambda \setminus \{0\}} satisfying Minkowski's bound
+##{\lambda_1(\Lambda) \le \|v\| \le \sqrt{n}\,\det(\Lambda)^{1/n}}
+\citek{minkowski1896geometrie}, \citet{§16.2}{galbraith2018mathematics}.}
+
+\proof{
+  \p{Fix any #{\varepsilon > 0} and set #{r = (1 + \varepsilon)\det(\Lambda)^{1/n}}. Consider
+  the half-open hypercube #{S = \{x \in \RR^n : 0 \le x_i < r\}}, whose volume satisfies
+  ##{\operatorname{vol}(S) = r^n = (1 + \varepsilon)^n \det(\Lambda) > \det(\Lambda).}
+  Fix a basis #{B} of #{\Lambda} with fundamental parallelepiped #{\mathcal{P}(B)} of volume
+  #{\det(\Lambda)}. Because the translates #{\mathcal{P}(B) + w} for #{w \in \Lambda}
+  partition #{\RR^n}, restricting the quotient map #{\pi : \RR^n \to \mathcal{P}(B)} (sending
+  #{x} to its unique representative #{x - w \in \mathcal{P}(B)}) to #{S} cannot be injective:
+  if #{\pi} were injective on #{S}, then the disjoint translates #{(S \cap (\mathcal{P}(B) + w)) - w}
+  would pack inside #{\mathcal{P}(B)} with combined volume #{\operatorname{vol}(S) > \det(\Lambda)},
+  a contradiction.}
+
+  \p{Hence there exist distinct points #{x, y \in S} with #{\pi(x) = \pi(y)}, meaning
+  #{v_\varepsilon = x - y \in \Lambda \setminus \{0\}}. Since #{x, y \in S}, every
+  coordinate obeys #{|x_i - y_i| < r}, giving #{\|v_\varepsilon\|_\infty < (1 + \varepsilon)\det(\Lambda)^{1/n}}.
+  For #{0 < \varepsilon \le 1}, all such vectors #{v_\varepsilon} lie inside the compact box
+  #{[-2 \det(\Lambda)^{1/n},\, 2 \det(\Lambda)^{1/n}]^n}, which contains only finitely many
+  points of the discrete subgroup #{\Lambda}.}
+
+  \p{Letting #{\varepsilon \to 0^+}, some fixed nonzero vector #{v \in \Lambda \setminus \{0\}}
+  appears infinitely often and therefore satisfies #{\|v\|_\infty \le \det(\Lambda)^{1/n}}.
+  Comparing Euclidean and sup norms yields
+  ##{\|v\| = \left(\sum_{i=1}^n v_i^2\right)^{1/2} \le \sqrt{n}\,\|v\|_\infty \le \sqrt{n}\,\det(\Lambda)^{1/n}.}
+  (Replacing the cube by an origin-centered Euclidean ball sharpens the volume bound
+  asymptotically to #{\sqrt{2 n / (\pi e)}\,\det(\Lambda)^{1/n}}, and tighter
+  sphere-packing arguments give Hermite's constant #{\gamma_n \le n / (\pi e)(1 + o(1))};
+  \citet{§16.2}{galbraith2018mathematics}.)}
+}

@@ -1,0 +1,31 @@
+\import{fask-macros}
+\meta{agent-authored}{true}
+\taxon{Discussion}
+\title{Good versus skewed bases: trapdoor and cryptanalytic weapon}
+\tag{fask}
+\tag{math}
+\date{2027-01-01}
+
+\p{A discrete grid of integer combinations of #{n} linearly independent vectors in #{\RR^n}
+looks geometrically simple, yet its computational difficulty depends dramatically on which
+basis describes it. Multiplying a nearly orthogonal basis by a unimodular integer matrix of
+determinant #{\pm 1} leaves the point set unchanged while stretching its basis vectors into
+long, nearly parallel needles.}
+
+\p{That contrast creates a geometric form of asymmetry. Anyone holding a short, nearly
+orthogonal basis can round a slightly perturbed target vector straight back to the nearest
+lattice point, whereas an adversary holding only a skewed basis sees rounding cells so thin
+that even tiny perturbations cross cell boundaries. In cryptography, the same mechanism acts
+in two opposite directions:}
+
+\ul{
+  \li{\strong{As an attack tool.} Many algebraic secrets—small-exponent RSA plaintexts
+  (extending \ref{fask-0053}) or private signing keys leaked through partially biased
+  [ECDSA](fask-0074) or [SM2](fask-0085) nonces—can be encoded as an unusually
+  short vector inside a publicly known lattice of modest dimension. Running basis reduction
+  recovers that short vector directly \citet{chs. 19, 21–22}{galbraith2018mathematics}.}
+  \li{\strong{As a post-quantum foundation.} When the lattice dimension reaches several
+  hundred, polynomial-time basis reduction suffers an exponential approximation loss,
+  leaving short-vector and noisy-linear decoding intractable even for quantum algorithms
+  \citet{§2.2}{peikert2015decade}.}
+}

@@ -1,0 +1,34 @@
+\import{fask-macros}
+\meta{agent-authored}{true}
+\taxon{Proposition}
+\title{Two-dimensional greedy lattice basis reduction}
+\tag{fask}
+\tag{math}
+\date{2027-01-01}
+
+\p{Let #{(u_1, u_2)} be any basis of a two-dimensional
+\vocabk{full-rank lattice}{fask-0116} #{\Lambda \subset \RR^2}. Repeatedly updating
+#{u_2 \leftarrow u_2 - q u_1} with #{q = \lfloor \langle u_1, u_2 \rangle / \|u_1\|^2 \rceil}
+(nearest integer), swapping #{u_1 \leftrightarrow u_2} whenever #{\|u_2\| < \|u_1\|}, and
+stopping as soon as no swap occurs (#{\|u_2\| \ge \|u_1\|}) terminates in finitely many
+steps with a basis #{(b_1, b_2)} of #{\Lambda} satisfying
+#{\|b_1\| \le \|b_2\|} and #{|\langle b_1, b_2 \rangle| \le \frac{1}{2} \|b_1\|^2}.
+Moreover, #{b_1} solves the \vocabk{shortest vector problem}{fask-0116}:
+#{\|b_1\| = \lambda_1(\Lambda)} \citet{§17.1}{galbraith2018mathematics}.}
+
+\proof{
+  \p{Each subtraction #{u_2 \leftarrow u_2 - q u_1} and each swap is a unimodular integer
+  operation, so #{(u_1, u_2)} always generates #{\Lambda}. Whenever a swap occurs, the
+  norm #{\|u_1\|} strictly decreases. Because #{\Lambda} is discrete, only finitely many
+  lattice vectors lie in the disk of radius equal to the initial #{\min(\|u_1\|, \|u_2\|)},
+  so the loop must terminate after finitely many swaps.}
+
+  \p{At termination, no swap occurs, so #{\|b_1\| \le \|b_2\|}. Also #{q} minimizes
+  #{|\langle b_1, b_2 \rangle / \|b_1\|^2|}, leaving #{|\langle b_1, b_2 \rangle| \le \frac{1}{2} \|b_1\|^2}.
+  To verify optimality, take any nonzero lattice vector #{v = x b_1 + y b_2} with
+  #{(x, y) \in \ZZ^2 \setminus \{(0, 0)\}}. Expanding its squared norm and applying
+  #{\|b_2\| \ge \|b_1\|} together with #{2|\langle b_1, b_2 \rangle| \le \|b_1\|^2} gives
+  ##{\|v\|^2 = x^2 \|b_1\|^2 + 2 x y \langle b_1, b_2 \rangle + y^2 \|b_2\|^2 \ge \bigl(x^2 - |x y| + y^2\bigr) \|b_1\|^2.}
+  Since #{x^2 - |x y| + y^2 = (|x| - |y|)^2 + |x y| \ge 1} for every nonzero integer pair
+  #{(x, y)}, we obtain #{\|v\| \ge \|b_1\|}, proving #{\|b_1\| = \lambda_1(\Lambda)}.}
+}

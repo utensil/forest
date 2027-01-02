@@ -1,0 +1,92 @@
+\import{fask-macros}
+\meta{agent-authored}{true}
+\title{Lattices, basis reduction, and attacks}
+\tag{fask}
+\tag{math}
+\date{2027-01-01}
+
+\p{Every full-rank lattice #{\Lambda \subset \RR^n} admits infinitely many bases related by
+unimodular integer transformations. A nearly orthogonal basis makes nearest-point decoding
+immediate, whereas a highly skewed basis hides the same lattice points inside needle-thin
+parallelepipeds.}
+
+\p{How do two-dimensional greedy reduction and the LLL algorithm transform a skewed basis
+into a short one, how do those short vectors solve small-root RSA equations and biased-nonce
+ECDSA or SM2 instances, and why does the same approximation factor stop working in high
+dimension?}
+
+\texfig{\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily,
+  lab/.style={font=\sffamily\scriptsize,inner sep=1.2pt,align=center,
+    execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}},
+  arr/.style={-{Stealth[length=2.0mm]},line width=0.78pt}]
+\path (0,0.45) (11.55,-5.55);
+% Left panel: orthogonal basis b1=(3,1), b2=(-1,3)
+\draw[black!35,rounded corners=2.5pt,line width=0.45pt] (0.05,0.32) rectangle (5.45,-5.35);
+\node[font=\sffamily\footnotesize\bfseries] at (2.75,-0.02) {Orthogonal basis $(b_1, b_2)$: Babai succeeds};
+\begin{scope}[shift={(1.92,-3.92)},scale=0.31]
+  % Fundamental cell centered at (5,5) = 2 b1 + 1 b2
+  \fill[black!10] (4.0,3.0) -- (7.0,4.0) -- (6.0,7.0) -- (3.0,6.0) -- cycle;
+  \draw[black!40,densely dashed,line width=0.4pt] (4.0,3.0) -- (7.0,4.0) -- (6.0,7.0) -- (3.0,6.0) -- cycle;
+  \foreach \i in {-1,0,1,2,3}{
+    \foreach \j in {-1,0,1,2,3}{
+      \pgfmathsetmacro{\px}{3*\i - \j}
+      \pgfmathsetmacro{\py}{\i + 3*\j}
+      \pgfmathparse{(\px>=-3.2 && \px<=9.2 && \py>=-1.0 && \py<=8.4) ? 1 : 0}
+      \ifnum\pgfmathresult=1
+        \fill[black!75] (\px,\py) circle (4.8pt);
+      \fi
+    }
+  }
+  \draw[arr] (0,0) -- (3,1);
+  \draw[arr] (0,0) -- (-1,3);
+  \node[lab,below=1.4mm] at (2.4,0.4) {$b_1=(3,1)$};
+  \node[lab,left=1.0mm] at (-0.8,2.6) {$b_2=(-1,3)$};
+  \fill[red!75!black] (6,5) circle (5.6pt);
+  \draw[red!75!black,line width=0.65pt] (6,5) -- (5,5);
+  \node[lab,below right=0.6mm,text=red!75!black] at (6.0,4.9) {$t=(6,5)$};
+  \node[lab,above left=0.8mm] at (5.0,5.1) {$(5,5)$};
+\end{scope}
+\node[lab,text width=5.2cm] at (2.75,-5.00) {Rounding $(2.3,\,0.9)\to(2,1)$\\finds nearest $(5,5)$ ($d=1$)};
+% Right panel: skewed basis u1=(3,1), u2=(29,13)
+\draw[black!35,rounded corners=2.5pt,line width=0.45pt] (6.10,0.32) rectangle (11.50,-5.35);
+\node[font=\sffamily\footnotesize\bfseries] at (8.80,-0.02) {Skewed basis $(u_1, u_2)$: Babai misses};
+\begin{scope}[shift={(7.97,-3.92)},scale=0.31]
+  \begin{scope}
+    \clip (-3.2,-1.0) rectangle (9.2,8.4);
+    \fill[black!10] (-8.0,-1.0) -- (-5.0,0.0) -- (24.0,13.0) -- (21.0,12.0) -- cycle;
+    \draw[black!40,densely dashed,line width=0.4pt] (-8.0,-1.0) -- (21.0,12.0);
+    \draw[black!40,densely dashed,line width=0.4pt] (-5.0,0.0) -- (24.0,13.0);
+  \end{scope}
+  \foreach \i in {-1,0,1,2,3}{
+    \foreach \j in {-1,0,1,2,3}{
+      \pgfmathsetmacro{\px}{3*\i - \j}
+      \pgfmathsetmacro{\py}{\i + 3*\j}
+      \pgfmathparse{(\px>=-3.2 && \px<=9.2 && \py>=-1.0 && \py<=8.4) ? 1 : 0}
+      \ifnum\pgfmathresult=1
+        \fill[black!75] (\px,\py) circle (4.8pt);
+      \fi
+    }
+  }
+  \draw[arr] (0,0) -- (3,1);
+  \draw[arr,densely dashed] (0,0) -- (8.8,3.94);
+  \node[lab,below=1.2mm] at (2.6,0.2) {$u_1=(3,1)$};
+  \node[lab] at (6.7,0.8) {$\to u_2=(29,13)$};
+  \fill[red!75!black] (6,5) circle (5.6pt);
+  \draw[red!75!black,line width=0.65pt] (6,5) -- (8,6);
+  \node[lab,above left=0.8mm,text=red!75!black] at (6.0,5.2) {$t=(6,5)$};
+  \node[lab,above=1.3mm] at (8.0,6.1) {$(8,6)$};
+\end{scope}
+\node[lab,text width=5.2cm] at (8.80,-5.00) {Rounding $(-6.7,\,0.9)\to(-7,1)$\\gives $(8,6)$ ($d=\sqrt{5}$)};
+\end{tikzpicture}}
+
+\transclude{fask-0115}
+\transclude{fask-0116}
+\transclude{fask-0117}
+\transclude{fask-0118}
+\transclude{fask-0119}
+\transclude{fask-0120}
+\transclude{fask-0121}
+\transclude{fask-0122}
+\transclude{fask-0123}
+\transclude{fask-0124}
+\transclude{fask-0125}
