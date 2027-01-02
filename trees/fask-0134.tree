@@ -27,8 +27,8 @@ and what scope boundaries govern modern machine-checked PQC implementations?}
 % Left panel: ML-KEM pipeline
 \draw[black!35,rounded corners=2.5pt,line width=0.45pt] (0.05,0.32) rectangle (5.50,-5.45);
 \node[font=\sffamily\footnotesize\bfseries] at (2.78,-0.02) {FIPS 203 ML-KEM (IND-CCA KEM)};
-\node[box=4.70cm] (K1) at (2.78,-1.05) {Module-LWE PKE ($q=3329,\; R_q^k$)\\{\scriptsize noisy inner product $v - s^\top u = \lceil q/2\rceil m + \eta$}};
-\node[box=4.70cm] (K2) at (2.78,-2.78) {Rounding compression ($d_u, d_v$)\\{\scriptsize $\|\eta\|_\infty < (q-1)/4$ except with prob. $\delta \approx 2^{-164}$}};
+\node[box=4.70cm] (K1) at (2.78,-1.05) {Module-LWE PKE ($q=3329,\; R_q^k$)\\{\scriptsize $v - s^\top u \equiv \lceil q/2\rceil m + \eta \pmod q$}};
+\node[box=4.70cm] (K2) at (2.78,-2.78) {Rounding compression ($d_u, d_v$)\\{\scriptsize $\|\eta\|_\infty < (q-1)/4$; ML-KEM-768 $\delta \approx 2^{-164.8}$}};
 \node[box=4.70cm] (K3) at (2.78,-4.55) {$\FO^{\not\perp}$ re-encrypt + fallback $\bar{K}=J(z\|c)$\\{\scriptsize couples $\delta$ into ROM/QROM IND-CCA bound}};
 \draw[arr] (K1.south) -- (K2.north);
 \draw[arr] (K2.south) -- (K3.north);
@@ -37,7 +37,7 @@ and what scope boundaries govern modern machine-checked PQC implementations?}
 \node[font=\sffamily\footnotesize\bfseries] at (8.78,-0.02) {FIPS 204 ML-DSA (EUF/SUF-CMA)};
 \node[box=4.70cm] (D1) at (8.78,-1.05) {Key $t = A s_1 + s_2$ ($q=8380417$)\\{\scriptsize \texttt{Power2Round} drops $d=13$ bits from $t$}};
 \node[box=4.70cm] (D2) at (8.78,-2.78) {Response $z = y + c s_1$, reject if $\|z\|_\infty \ge \gamma_1-\beta$\\{\scriptsize accepted $z$ is uniform on box, independent of $s_1$}};
-\node[box=4.70cm] (D3) at (8.78,-4.55) {Fiat--Shamir + \texttt{MakeHint} ($\le \omega$ bits)\\{\scriptsize unforgeability from SelfTargetMSIS / Module-SIS}};
+\node[box=4.70cm] (D3) at (8.78,-4.55) {Fiat--Shamir + \texttt{MakeHint} ($\le \omega$ ones)\\{\scriptsize unforgeability from SelfTargetMSIS / Module-SIS}};
 \draw[arr] (D1.south) -- (D2.north);
 \draw[arr] (D2.south) -- (D3.north);
 \end{tikzpicture}}
