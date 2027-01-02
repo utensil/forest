@@ -25,12 +25,12 @@ infrastructure carry over to SM4 despite the ideal-model boundary?}
     execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}}]
 \path (0,0.40) (11.60,-4.65);
 \node[font=\sffamily\footnotesize\bfseries,anchor=west] at (0.05,0.08) {From a $128$-bit PRP to authenticated, constant-time symmetric encryption};
-\node[box=2.25cm,minimum height=1.55cm] (PRP) at (1.30,-1.25) {\textbf{$128$-bit PRP $E_k$}\\
+\node[box=2.25cm,minimum height=1.35cm] (PRP) at (1.30,-1.05) {\textbf{$128$-bit PRP $E_k$}\\
   AES or SM4\\
   fixed block,\\
   no integrity};
 \node[box=3.15cm,minimum height=1.35cm] (CTR) at (4.95,-1.05) {\textbf{CTR mode}\\
-  IND-CPA ($\le 2q^2\ell^2/2^n$)\\
+  IND-CPA (birthday bound)\\
   fails INT-CTXT (XOR flip)};
 \node[box=3.20cm,minimum height=1.35cm] (AEAD) at (9.80,-1.05) {\textbf{GCM / CCM (AEAD)}\\
   IND-CPA + INT-CTXT\\
@@ -38,7 +38,7 @@ infrastructure carry over to SM4 despite the ideal-model boundary?}
 \node[box=7.95cm,minimum height=1.30cm] (CT) at (7.45,-3.48) {\textbf{Implementation layer: microarchitectural side channels}\\
   secret-indexed S-box T-tables leak key bytes via cache timing;\\
   constant-time bitslicing + taint checks (\texttt{tools/ct}) close the address channel};
-\draw[arr] (PRP.east) -- ++(0.28,0) |- (CTR.west);
+\draw[arr] (PRP.east) -- (CTR.west);
 \draw[arr] (CTR.east) -- node[lab,midway,above=1.8mm] {+ auth tag} (AEAD.west);
 \draw[arr] (PRP.south) |- (CT.west);
 \node[lab,anchor=north] at (2.36,-3.64) {software\\[-0.5pt]evaluation};
