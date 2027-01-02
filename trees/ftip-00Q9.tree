@@ -1,0 +1,47 @@
+\import{ftip-macros}
+\meta{agent-authored}{true}
+\taxon{Example}
+\title{A complementary weight-harness task with switching overhead}
+\tag{ftip}
+\tag{agent}
+\tag{optimization}
+\date{2027-01-02}
+
+\p{Consider a two-by-two model-and-harness grid with evaluation utilities}
+
+##{
+\begin{aligned}
+J(\theta_0,h_0)&=\frac{1}{4}, & J(\theta_1,h_0)&=\frac{3}{10},\\
+J(\theta_0,h_1)&=\frac{3}{10}, & J(\theta_1,h_1)&=\frac{4}{5},
+\end{aligned}
+}
+
+\p{giving interaction synergy #{\Delta=\tfrac{9}{20}>0}. Suppose a single weight update costs #{c_1=1}, a single harness edit costs
+#{c_2=1}, and alternating between the two coordinates incurs an explicit
+switching and re-evaluation overhead #{c_s\geq 0} under a shared scalar budget
+cap #{B}.}
+
+\texfig{\begin{tikzpicture}[
+  box/.style={draw, rounded corners=2pt, align=center, font=\scriptsize,
+    minimum width=24mm, minimum height=11mm, inner sep=3pt},
+  opt/.style={box, very thick, fill=black!5},
+  steparr/.style={-{Stealth[length=2mm]}, semithick},
+  lbl/.style={font=\scriptsize, inner sep=1.5pt}
+]
+\node[box] (00) at (0,0) {$(\theta_0,h_0)$\\$J=\tfrac{1}{4}=0.25$};
+\node[box] (10) at (5.8,0) {$(\theta_1,h_0)$\\$J=\tfrac{3}{10}=0.30$};
+\node[box] (01) at (0,2.5) {$(\theta_0,h_1)$\\$J=\tfrac{3}{10}=0.30$};
+\node[opt] (11) at (5.8,2.5) {$(\theta_1,h_1)$\\$J=\tfrac{4}{5}=0.80$};
+\draw[steparr] (00.east) -- (10.west) node[midway, below=2pt, lbl] {weight update ($c_1=1$)};
+\draw[steparr] (00.north) -- (01.south) node[midway, left=3pt, lbl, align=right] {harness edit\\($c_2=1$)};
+\draw[steparr, dashed] (10.north) -- (11.south) node[midway, right=3pt, lbl, align=left] {harness edit\\$+c_s$ switch};
+\draw[steparr, dashed] (01.east) -- (11.west) node[midway, above=2pt, lbl] {weight update $+c_s$};
+\node[lbl, align=center, text=black!80] at (2.9,1.25) {synergy $\Delta=\tfrac{9}{20}$\\joint wins iff $B\ge 2+c_s$};
+\end{tikzpicture}}
+
+\p{For any budget #{B\geq 1}, each frozen-coordinate optimum stalls at
+#{\Phi_1(B)=\Phi_2(B)=\tfrac{3}{10}}. Reaching the complementary optimum
+#{(\theta_1,h_1)} requires total cost #{c_1+c_2+c_s=2+c_s}, so joint
+co-adaptation beats frozen optimization (with gain #{\tfrac12>\Delta},
+confirming \ref{ftip-00Q8}) if and only if #{B\geq 2+c_s}. Whenever switching
+overhead exceeds #{B-2}, the joint advantage vanishes under a matched budget.}

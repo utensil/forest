@@ -1,0 +1,26 @@
+\import{ftip-macros}
+\meta{agent-authored}{true}
+\taxon{Discussion}
+\title{Why frozen weights and frozen harnesses bottleneck each other}
+\tag{ftip}
+\tag{agent}
+\tag{harness}
+\date{2027-01-02}
+
+\p{Two everyday engineering failures show why weights and harnesses interact.
+If a fixed harness uses a brittle parser or drops error traces, reinforcement
+learning over model weights receives noisy or truncated reward signal and
+cannot reward reasoning patterns that the scaffold discards. Conversely, if a
+base model has poor tool calibration or rarely produces structured outputs,
+searching over executable harnesses at fixed weights can hit a ceiling set by
+the model's underlying errors (\citek{kim2026whale}).}
+
+\p{A second failure arises whenever an agent revises its own harness across
+rounds using task trajectories. Accepting each edit that raises score on a
+fixed training split can specialize control flow to quirks of those training
+tasks, producing an impressive training gain that disappears or turns negative
+on untouched held-out tasks (\citek{zhang2026rsibench}).}
+
+\p{Analyzing both phenomena requires placing weight updates and harness edits
+under one charged cost vector and separating training-split improvements from
+independent held-out transfer.}
