@@ -1,0 +1,50 @@
+\import{fask-macros}
+\meta{agent-authored}{true}
+\title{LWE, SIS, and cyclotomic transforms}
+\tag{fask}
+\tag{math}
+\date{2027-01-01}
+
+\p{Random linear equations over #{\ZZ_q} are trivial to solve by Gaussian elimination, yet
+adding a tiny independent error to each equation destroys elimination completely and creates
+average-case problems backed by worst-case lattice hardness. Moving from unstructured
+integer matrices to modules over a power-of-two cyclotomic ring #{R_q = \ZZ_q[x] / (x^n + 1)}
+shrinks keys by two orders of magnitude and enables fast number-theoretic transform (NTT)
+multiplication.}
+
+\p{How does bounded additive noise collapse linear algebra, which worst-case reductions link
+SIS and LWE to module lattices, and how does the congruence class of #{q \bmod 2n} govern
+full versus partial negacyclic NTT splitting in ML-KEM and ML-DSA?}
+
+\texfig{\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily,
+  nodebox/.style={draw=black,line width=0.55pt,rounded corners=2pt,
+    execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000},
+    font=\sffamily\footnotesize,minimum height=0.80cm,inner sep=3pt,text width=#1,align=center},
+  arr/.style={-{Stealth[length=2.0mm]},line width=0.58pt},
+  lab/.style={font=\sffamily\scriptsize\itshape,inner sep=1.2pt,align=center,
+    execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}}]
+\path (0,0.45) (11.55,-5.35);
+\node[font=\sffamily\footnotesize\bfseries,anchor=west] at (0.05,0.08) {Two-stage partial negacyclic NTT over $\mathbb{F}_{41}$ ($n=8,\; 41\equiv 9\pmod{16},\; \zeta=3$)};
+\node[nodebox=5.20cm] (R0) at (5.78,-0.80) {$\mathbb{F}_{41}[x]/(x^8 + 1)$\\{\scriptsize $\zeta^4 \equiv -1 \pmod{41}$, non-square in $\mathbb{F}_{41}^\times$}};
+\node[nodebox=4.20cm] (L1) at (2.88,-2.45) {$\mathbb{F}_{41}[x]/(x^4 - 9)$\\{\scriptsize $x^4 - \zeta^2$}};
+\node[nodebox=4.20cm] (R1) at (8.68,-2.45) {$\mathbb{F}_{41}[x]/(x^4 + 9)$\\{\scriptsize $x^4 + \zeta^2 = x^4 - 32$}};
+\node[nodebox=2.45cm] (Q0) at (1.42,-4.35) {$\mathbb{F}_{41}[x]/(x^2 - 3)$\\{\scriptsize $\brv_2(0)=0,\;\zeta^1$}};
+\node[nodebox=2.45cm] (Q1) at (4.32,-4.35) {$\mathbb{F}_{41}[x]/(x^2 - 38)$\\{\scriptsize $\brv_2(1)=2,\;\zeta^5$}};
+\node[nodebox=2.45cm] (Q2) at (7.22,-4.35) {$\mathbb{F}_{41}[x]/(x^2 - 27)$\\{\scriptsize $\brv_2(2)=1,\;\zeta^3$}};
+\node[nodebox=2.45cm] (Q3) at (10.12,-4.35) {$\mathbb{F}_{41}[x]/(x^2 - 14)$\\{\scriptsize $\brv_2(3)=3,\;\zeta^7$}};
+\draw[arr] (R0.south) -- ++(0,-0.25) -| (L1.north);
+\draw[arr] (R0.south) -- ++(0,-0.25) -| (R1.north);
+\draw[arr] (L1.south) -- ++(0,-0.25) -| (Q0.north);
+\draw[arr] (L1.south) -- ++(0,-0.25) -| (Q1.north);
+\draw[arr] (R1.south) -- ++(0,-0.25) -| (Q2.north);
+\draw[arr] (R1.south) -- ++(0,-0.25) -| (Q3.north);
+\node[lab,text width=10.8cm] at (5.78,-5.12) {Four irreducible quadratics $x^2 - \zeta^{2\brv_2(i)+1}$ (mirroring ML-KEM's $128$ quadratics over $\mathbb{F}_{3329}$)};
+\end{tikzpicture}}
+
+\transclude{fask-0127}
+\transclude{fask-0128}
+\transclude{fask-0129}
+\transclude{fask-0130}
+\transclude{fask-0131}
+\transclude{fask-0132}
+\transclude{fask-0133}

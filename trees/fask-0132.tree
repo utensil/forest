@@ -1,0 +1,57 @@
+\import{fask-macros}
+\meta{agent-authored}{true}
+\taxon{Theorem}
+\title{Negacyclic Chinese remainder dichotomy over prime fields}
+\tag{fask}
+\tag{math}
+\date{2027-01-01}
+
+\p{Let #{n = 2^k \ge 2} and let #{q} be an odd prime, with
+#{R_q = \FF_q[x] / (x^n + 1)} as in \ref{fask-0127}:}
+
+\ol{
+  \li{\strong{Full linear splitting.} The polynomial #{x^n + 1} factors into #{n} distinct
+  linear factors over #{\FF_q} iff #{q \equiv 1 \pmod{2 n}}. Writing #{\zeta \in \FF_q^\times}
+  for a primitive #{2n}-th root of unity, the Chinese remainder map yields the ring
+  isomorphism
+  ##{R_q \;\cong\; \prod_{j=0}^{n-1} \frac{\FF_q[x]}{(x - \zeta^{2 j + 1})} \;\cong\; \FF_q^n.}}
+  \li{\strong{Partial binomial-quadratic splitting.} The polynomial #{x^n + 1} factors into
+  #{n / 2} distinct irreducible binomial quadratics #{x^2 - \gamma_j} over #{\FF_q} iff
+  #{q \equiv 1 + n \pmod{2 n}}. Writing #{\zeta \in \FF_q^\times} for a primitive #{n}-th
+  root of unity (necessarily a quadratic non-residue in #{\FF_q^\times}), one obtains
+  ##{R_q \;\cong\; \prod_{j=0}^{n/2 - 1} \frac{\FF_q[x]}{(x^2 - \zeta^{2 j + 1})}}}
+}
+\p{(\citet{§2.4.5, §4.3}{fips203}, \citet{§7.5}{fips204},
+\citet{§4.2}{lyubashevsky2024basic}).}
+
+\proof{
+  \p{Because #{n = 2^k} is a power of #{2}, any element #{\alpha \in \FF_q^\times} satisfies
+  #{\alpha^n = -1} iff #{\ord(\alpha) = 2 n}: indeed, #{\alpha^n = -1 \neq 1} implies
+  #{\alpha^{2 n} = 1} while every proper divisor of #{2 n} divides #{n}. By cyclicity of
+  #{\FF_q^\times} (\ref{fask-0023}), an element of order #{2 n} exists iff
+  #{2 n \mid (q - 1)}, that is, #{q \equiv 1 \pmod{2 n}}.}
+
+  \p{For (1), if #{q \equiv 1 \pmod{2 n}}, pick #{\zeta \in \FF_q^\times} of order #{2 n}.
+  The #{n} odd powers #{\zeta^{2 j + 1}} (#{0 \le j < n}) are pairwise distinct roots, so
+  ##{x^n + 1 = \prod_{j=0}^{n-1} \bigl(x - \zeta^{2 j + 1}\bigr).}
+  Conversely, any root #{\alpha \in \FF_q^\times} of #{x^n + 1} has order #{2 n}, forcing
+  #{q \equiv 1 \pmod{2 n}}. Pairwise coprimality of distinct linear factors in #{\FF_q[x]}
+  gives the Chinese remainder isomorphism (the polynomial analogue of \ref{fask-0017}).}
+
+  \p{For (2), #{q \equiv 1 + n \pmod{2 n}} holds iff #{n \mid (q - 1)} and
+  #{2 n \nmid (q - 1)}. Given this, pick #{\zeta \in \FF_q^\times} of order #{n} (so
+  #{\zeta^{n/2} = -1}). When #{n = 2}, #{\zeta = -1} gives #{x^2 + 1 = x^2 - \zeta^1}
+  directly; for #{n \ge 4}, applying (1) with #{n/2} in place of #{n} and setting
+  #{y = x^2} yields
+  ##{x^n + 1 = \prod_{j=0}^{n/2 - 1} \bigl(x^2 - \zeta^{2 j + 1}\bigr).}
+  Each quadratic #{x^2 - \zeta^{2 j + 1}} is irreducible over #{\FF_q}: any root
+  #{\beta \in \FF_q} would satisfy #{\beta^n = (-1)^{2 j + 1} = -1}, contradicting
+  #{2 n \nmid (q - 1)}.}
+
+  \p{Conversely, if #{x^n + 1} factors into #{n/2} irreducible quadratics #{x^2 - \gamma_j}
+  over #{\FF_q}, then setting #{y = x^2} shows each #{\gamma_j} satisfies
+  #{\gamma_j^{n/2} = -1}, so #{\ord(\gamma_j) = n} and #{n \mid (q - 1)}; irreducibility
+  ensures #{x^n + 1} has no root in #{\FF_q}, so #{2 n \nmid (q - 1)}, giving
+  #{q \equiv 1 + n \pmod{2 n}}. Pairwise coprimality of the distinct irreducible quadratics
+  yields the product isomorphism.}
+}

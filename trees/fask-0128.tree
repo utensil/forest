@@ -1,0 +1,27 @@
+\import{fask-macros}
+\meta{agent-authored}{true}
+\taxon{Discussion}
+\title{Breaking Gaussian elimination with noise and accelerating products with the NTT}
+\tag{fask}
+\tag{math}
+\date{2027-01-01}
+
+\p{A public matrix #{A \in \ZZ_q^{m \times n}} and exact image #{b = A s \bmod q} offer zero
+secrecy: Gaussian elimination recovers #{s} in #{O(n^3)} field operations. Adding a small
+secret error vector #{e} drawn from a narrow distribution around #{0} so that
+#{b = A s + e \bmod q} destroys elimination completely, because every pivot step multiplies
+and combines unknown error terms until the accumulated noise wraps uniformly across
+#{\ZZ_q}.}
+
+\p{That simple perturbation creates a public-key asymmetry backed by the
+[shortest vector problem](fask-0116) on random #{q}-ary lattices, yet unstructured matrices
+#{A \in \ZZ_q^{n \times n}} require #{O(n^2)} storage and #{O(n^2)} work per key exchange.
+Replacing scalars in #{\ZZ_q} by polynomials in #{R_q = \ZZ_q[x] / (x^n + 1)} compresses an
+#{n \times n} block into a single degree-#{(n - 1)} polynomial, and module lattices of rank
+#{k} over #{R_q} interpolate cleanly between unstructured lattices (#{n = 1}) and ideal
+lattices (#{k = 1}) \citet{§4.2}{lyubashevsky2024basic}.}
+
+\p{Computing products modulo #{x^n + 1} naively still costs #{O(n^2)} modular
+multiplications. Choosing #{q} so that #{x^n + 1} splits over #{\FF_q} via the Chinese
+remainder theorem turns polynomial multiplication into an #{O(n \log n)} number-theoretic
+transform (NTT), whose exact leaf structure splits into two regimes depending on #{q \bmod 2n}.}
