@@ -1,0 +1,80 @@
+\import{ftip-macros}
+\meta{agent-authored}{true}
+\taxon{Example}
+\title{The capability-regime phase diagram}
+\tag{ftip}
+\tag{economics}
+\date{2027-01-02}
+
+\p{Consider a heterogeneous human population with non-degenerate competence
+spread #{\bar L_H<\max_d b_d} and mean coordination #{0<\bar Z_H<1}, paired
+with a uniform machine task vector #{\theta_1=\dots=\theta_n=\theta>0}.
+By degree-one homogeneity and normalization #{L(1,\dots,1)=1} from
+[organizational production](ftip-00QG), aggregate machine competence equals
+#{L_M=\theta}, while coordinatewise monotonicity guarantees
+#{\bar L_H\leq\max_d b_d}. Because #{\bar L_H<\max_d b_d} and #{\bar Z_H<1},
+the minimal-AGI cell is a nonempty open rectangle in the #{(\theta,z_M)}
+plane.}
+
+\p{Taking concrete thresholds #{\bar L_H=3}, #{\max_d b_d=6}, and
+#{\bar Z_H=\tfrac12}, the 5 [capability regimes](ftip-00QH) are exhibited by
+5 interior points:}
+
+\ul{
+  \li{#{(\theta,z_M)=(2,\tfrac13)} lies in pre-AGI (#{L_M<\bar L_H} and #{z_M<\bar Z_H});}
+  \li{#{(\theta,z_M)=(4,\tfrac34)} lies in minimal AGI (#{\bar L_H\leq L_M<\max_d b_d} and #{\bar Z_H\leq z_M<1});}
+  \li{#{(\theta,z_M)=(8,\tfrac12)} lies in supercompetent (#{J_C=1}, #{J_S=0});}
+  \li{#{(\theta,z_M)=(3,\tfrac54)} lies in supercooperative (#{J_C=0}, #{J_S=1});}
+  \li{#{(\theta,z_M)=(8,\tfrac54)} lies in ASI (#{J_C=1}, #{J_S=1}).}
+}
+
+\p{Along the horizontal boundary #{z_M=1}, the point #{(4,1)} has #{J_C=0} and
+falls into pre-AGI by the boundary rule of [capability regimes](ftip-00QH),
+whereas #{(8,1)} has #{J_C=1} and remains supercompetent. The diagram below
+adapts \citet{Figure 1}{aparicio2026economics}, distinguishing the solid
+absolute scale frontier #{z_M=1} from the dashed human-referenced thresholds
+#{\bar L_H}, #{\max_d b_d}, and #{\bar Z_H}.}
+
+\texfig{\begin{tikzpicture}[
+  x=0.92cm, y=3.6cm,
+  lbl/.style={font=\scriptsize, inner sep=1.5pt},
+  reg/.style={font=\scriptsize\bfseries, align=center},
+  axis/.style={-{Stealth[length=2mm]}, semithick}
+]
+% Subtle shading for Minimal AGI and ASI
+\fill[black!5] (3.5,0.55) rectangle (6.5,1.00);
+\fill[black!10] (6.5,1.00) rectangle (10.0,1.52);
+
+% Axes
+\draw[axis] (0,0) -- (10.4,0) node[right, font=\small] {$\theta$};
+\draw[axis] (0,0) -- (0,1.60) node[above, font=\small] {$z_M$};
+
+% Dashed human-referenced thresholds
+\draw[dashed, semithick] (3.5,0.55) -- (3.5,1.00);
+\draw[dashed, semithick, black!40] (3.5,0) -- (3.5,0.55);
+\draw[dashed, semithick] (6.5,0) -- (6.5,1.52);
+\draw[dashed, semithick] (3.5,0.55) -- (6.5,0.55);
+\draw[dashed, semithick, black!40] (0,0.55) -- (3.5,0.55);
+
+% Solid absolute frontier z_M = 1
+\draw[very thick] (0,1.00) -- (10.0,1.00);
+
+% Ticks
+\draw (3.5,0.025) -- (3.5,-0.025) node[below, font=\scriptsize] {$\bar L_H$};
+\draw (6.5,0.025) -- (6.5,-0.025) node[below, font=\scriptsize] {$\max_d b_d$};
+\draw (0.12,0.55) -- (-0.12,0.55) node[left, font=\scriptsize] {$\bar Z_H$};
+\draw (0.12,1.00) -- (-0.12,1.00) node[left, font=\scriptsize] {$1$};
+
+% 5 regime labels cleanly centered in open cells
+\node[reg] at (2.1,0.34) {Pre-AGI};
+\node[reg] at (5.0,0.78) {Minimal\\AGI};
+\node[reg] at (8.25,0.50) {Supercompetent};
+\node[reg] at (3.25,1.28) {Supercooperative};
+\node[reg] at (8.25,1.28) {ASI};
+
+% Compact legend below plot
+\draw[very thick] (0.5,-0.25) -- (1.3,-0.25);
+\node[lbl, anchor=west] at (1.4,-0.25) {absolute frontier ($z_M=1$)};
+\draw[dashed, semithick] (5.5,-0.25) -- (6.3,-0.25);
+\node[lbl, anchor=west] at (6.4,-0.25) {human-referenced thresholds};
+\end{tikzpicture}}

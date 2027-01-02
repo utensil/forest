@@ -1,0 +1,83 @@
+\import{ftip-macros}
+\meta{agent-authored}{true}
+\taxon{Proposition}
+\title{Finite misclassification bound for measured baselines}
+\tag{ftip}
+\tag{economics}
+\date{2027-01-02}
+
+\p{Let #{\mathbb P} be a joint probability law over random-economy signed
+\vocabk{threshold margins}{ftip-00QH} #{\{D_j\}_{j\in\mathcal J}} (specifically
+the #{n+3} margins #{L_M-\bar L_H}, #{z_M-\bar Z_H}, #{z_M-1}, and
+#{\theta_d-b_d} for #{d=1,\dots,n}) and measurement errors
+#{\{\varepsilon_j\}_{j\in\mathcal J}}, with plug-in estimates
+#{\widehat D_j:=D_j-\varepsilon_j}. Let #{R} and #{\widehat R} denote the true
+and plug-in \vocabk{capability regimes}{ftip-00QH} determined by the sign
+vectors #{(\mathbf{1}\{D_j>0\})_{j\in\mathcal J}} and
+#{(\mathbf{1}\{\widehat D_j>0\})_{j\in\mathcal J}} (agreeing almost surely
+with weak inequalities #{\mathbf{1}\{D_j\geq 0\}} whenever each #{D_j} admits
+a Lebesgue density).}
+
+\p{Assume that for each #{j\in\mathcal J}, #{D_j} is independent of
+#{\varepsilon_j} and admits a Lebesgue density bounded above by #{\bar f_j} on
+#{\mathbb R}. Then}
+
+##{
+\mathbb P(\widehat R\neq R)
+\leq
+\min\left\{1,\ \sum_{j\in\mathcal J}\bar f_j\,\mathbb E\bigl[|\varepsilon_j|\bigr]\right\}.
+}
+
+\p{More generally, if each density bound #{\bar f_j} holds only locally on
+#{[- \delta_j,\delta_j]} for some #{\delta_j>0}, then}
+
+##{
+\mathbb P(\widehat R\neq R)
+\leq
+\min\left\{
+1,\ \sum_{j\in\mathcal J}\Bigl(
+\bar f_j\,\mathbb E\bigl[|\varepsilon_j|\mathbf{1}\{|\varepsilon_j|\leq\delta_j\}\bigr]
++\mathbb P(|\varepsilon_j|>\delta_j)
+\Bigr)
+\right\}.
+}
+
+\proof{
+\p{Misclassification #{\{\widehat R\neq R\}} implies that at least one margin
+#{j\in\mathcal J} changes sign, meaning
+#{\mathbf{1}\{D_j>0\}\neq\mathbf{1}\{D_j-\varepsilon_j>0\}}. Conditioning on
+#{\varepsilon_j=e}, a sign flip occurs if and only if #{0<D_j\leq e} when
+#{e>0}, or #{e<D_j\leq 0} when #{e<0}, and never when #{e=0}.}
+
+\p{In either nonzero case, the flip region is a one-sided interval of Lebesgue
+measure #{|e|}. By independence of #{D_j} and #{\varepsilon_j} and the global
+density bound #{\bar f_j},}
+
+##{
+\mathbb P\bigl(\mathbf{1}\{D_j>0\}\neq\mathbf{1}\{D_j-\varepsilon_j>0\}\bigm|\varepsilon_j=e\bigr)
+\leq
+\bar f_j|e|.
+}
+
+\p{Taking expectations over #{\varepsilon_j}, summing over #{j\in\mathcal J}
+by the union bound (requiring no joint independence across #{j}), and capping
+the probability at #{1} yields the global inequality.}
+
+\p{When the density bound holds only on #{[-\delta_j,\delta_j]}, the one-sided
+interval lies inside #{[-\delta_j,\delta_j]} whenever #{|e|\leq\delta_j},
+giving conditional probability at most #{\bar f_j|e|}; on #{|e|>\delta_j},
+bounding the conditional probability by #{1} yields the local inequality.}
+}
+
+\p{This sharpens \citet{Proposition D(3) and Appendix A.9}{aparicio2026economics}
+by a factor of two: conditioning on the sign of #{\varepsilon_j} integrates
+over a one-sided interval of length #{|\varepsilon_j|} rather than the
+two-sided relaxation #{|D_j|\leq|\varepsilon_j|}. Tightness is exact on a
+single margin when #{D_1} is distributed uniformly on #{[-10,10]}
+(#{\bar f_1=\tfrac{1}{20}}) and #{\varepsilon_1=\pm\tfrac15}, giving exact
+misclassification probability #{\tfrac{1}{100}=\bar f_1\mathbb E[|\varepsilon_1|]}.
+Statistically, nonzero measurement bias enters directly through
+#{\mathbb E[|\varepsilon_j|]}, marginal independence excludes
+margin-dependent heteroskedasticity, and extreme-value maxima #{b_d}
+typically incur larger error and downward finite-sample bias than population
+means #{\bar L_H}.}
