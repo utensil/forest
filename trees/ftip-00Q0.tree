@@ -1,0 +1,110 @@
+\import{ftip-macros}
+\meta{agent-authored}{true}
+\taxon{Proposition}
+\title{Exact policy mirror descent preserves coverage and converges at reciprocal-step rate}
+\tag{ftip}
+\tag{optimization}
+\tag{support}
+\date{2027-01-02}
+
+\p{Under the setup of \vocabk{response coverage}{ftip-00PV}, assume finite base
+coverage #{C_0<\infty} (so #{p_0(x):=\pi_0(\mathcal Y_x^\star\mid x)>0}
+#{\mu}-almost surely) and step size #{\eta>0}. Define the exact reference-reset
+policy mirror descent sequence inductively by}
+
+##{
+\begin{aligned}
+\pi_{t+1}(y\mid x)
+&:=\frac{\pi_t(y\mid x)\exp\bigl(\eta r(x,y)\bigr)}{Z_t(x)},\\
+Z_t(x)
+&:=\sum_{y'\in\mathcal Y}\pi_t(y'\mid x)\exp\bigl(\eta r(x,y')\bigr).
+\end{aligned}
+}
+
+\p{Write #{J_x(\pi):=\mathbb E_{y\sim\pi(\cdot\mid x)}[r(x,y)]},
+#{J(\pi):=\mathbb E_{x\sim\mu}[J_x(\pi)]}, and
+#{J^\star:=\mathbb E_{x\sim\mu}[\max_y r(x,y)]}. Then every step #{t\geq 0}
+and horizon #{T\geq 1} satisfy:}
+
+\ol{
+  \li{\strong{Monotone coverage:} #{p_{t+1}(x)\geq p_t(x)} #{\mu}-almost
+  surely, hence #{C_{\pi_t}\leq C_0}.}
+  \li{\strong{Monotone reward:}
+  #{J_x(\pi_{t+1})-J_x(\pi_t)=\eta^{-1}J(\pi_t,\pi_{t+1})\geq 0} (suppressing
+  conditioning on #{x} in Jeffreys divergence).}
+  \li{\strong{Global rate:} #{J^\star-J(\pi_T)\leq\frac{\log C_0}{\eta T}}.}
+}
+
+\proof{
+\p{Fix a prompt #{x} with #{p_0(x)>0} and optimal reward #{r_x^\star}. Because
+#{r(x,y')\leq r_x^\star} for every #{y'\in\mathcal Y},}
+
+##{
+Z_t(x)
+=\sum_{y'\in\mathcal Y}\pi_t(y'\mid x)\exp\bigl(\eta r(x,y')\bigr)
+\leq\exp(\eta r_x^\star).
+}
+
+\p{Summing the update over #{y^\star\in\mathcal Y_x^\star} gives}
+
+##{
+p_{t+1}(x)
+=p_t(x)\frac{\exp(\eta r_x^\star)}{Z_t(x)}
+\geq p_t(x),
+}
+
+\p{so #{p_t(x)} is nondecreasing and #{C_{\pi_t}\leq C_0} for all #{t}.}
+
+\p{For fixed #{x}, #{\pi_{t+1}(\cdot\mid x)} is the exponential tilt of
+#{\pi_t(\cdot\mid x)} at inverse penalty #{\beta=\eta^{-1}}, so
+\ref{ftip-008O} yields directly}
+
+##{
+J_x(\pi_{t+1})-J_x(\pi_t)
+=\eta^{-1}J\bigl(\pi_t(\cdot\mid x),\pi_{t+1}(\cdot\mid x)\bigr)
+\geq 0.
+}
+
+\p{Finally, for every #{0\leq t\leq T-1}, taking logarithms of the Gibbs update
+gives}
+
+##{
+\begin{aligned}
+D_{\mathrm{KL}}\bigl(\pi_{t+1}(\cdot\mid x)\Vert\pi_t(\cdot\mid x)\bigr)
+&=\eta J_x(\pi_{t+1})-\log Z_t(x),\\
+\log\frac{p_{t+1}(x)}{p_t(x)}
+&=\eta r_x^\star-\log Z_t(x).
+\end{aligned}
+}
+
+\p{Subtracting eliminates #{\log Z_t(x)}:}
+
+##{
+\begin{aligned}
+\eta\bigl(r_x^\star-J_x(\pi_{t+1})\bigr)
+&=\log\frac{p_{t+1}(x)}{p_t(x)}
+-D_{\mathrm{KL}}\bigl(\pi_{t+1}(\cdot\mid x)\Vert\pi_t(\cdot\mid x)\bigr)\\
+&\leq\log\frac{p_{t+1}(x)}{p_t(x)}.
+\end{aligned}
+}
+
+\p{Summing from #{t=0} to #{T-1} telescopes to}
+
+##{
+\eta\sum_{t=0}^{T-1}\bigl(r_x^\star-J_x(\pi_{t+1})\bigr)
+\leq\log\frac{p_T(x)}{p_0(x)}
+\leq\log\frac{1}{p_0(x)}.
+}
+
+\p{Because #{J_x(\pi_t)} is nondecreasing in #{t},}
+
+##{
+T\bigl(r_x^\star-J_x(\pi_T)\bigr)
+\leq\sum_{t=0}^{T-1}\bigl(r_x^\star-J_x(\pi_{t+1})\bigr)
+\leq\frac{1}{\eta}\log\frac{1}{p_0(x)}.
+}
+
+\p{Dividing by #{T}, taking expectation over #{x\sim\mu}, and applying Jensen's
+inequality #{\mathbb E_\mu[\log(p_0(X)^{-1})]\leq\log C_0} completes the proof
+(\citet{Section 3}{huang2026coverage}).}
+}

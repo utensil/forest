@@ -1,0 +1,31 @@
+\import{ftip-macros}
+\meta{agent-authored}{true}
+\taxon{Remark}
+\title{Reference resets, search-state resets, and process-reward boundaries}
+\tag{ftip}
+\tag{optimization}
+\tag{evaluation}
+\date{2027-01-02}
+
+\p{Three structural boundaries separate reference-reset policy optimization from
+neighboring mechanisms in the suite:}
+
+\ol{
+  \li{\strong{Optimization anchor versus inference state.} Reference resets in
+  \ref{ftip-00Q1} update the training KL anchor #{\pi_t} across parameter
+  updates, whereas [controlled reset of search state](ftip-00P0) clears
+  deployment context and candidate buffers while holding model weights fixed.}
+  \li{\strong{Outcome rewards versus process rewards.} In linear autoregressive
+  models over horizon #{N}, outcome-reward policy gradients face an
+  exponential-in-#{N} base-model barrier governed by the
+  [likelihood quantile](ftip-00PV), whereas dense token-level process rewards
+  replace that sequence-level barrier with a token-level quantile
+  (\citet{Section 3.2, Corollaries 4-5, Theorem 6, and Theorems
+  10-12}{mousavihosseini2026posttraining}; compare [process-supervised
+  feedback](ftip-003V) and [reward-resolution limits](ftip-00A8)).}
+  \li{\strong{Zero-label self-evolution.} Replacing ground-truth verifiers with
+  majority-vote or deliberative self-consistency can compile verification
+  behavior into weights while shrinking pass-at-#{k} response diversity
+  (\citek{liu2026compiling}), reinforcing the distinction between
+  [elicitation](ftip-0005) and transferable [acquisition](ftip-0007).}
+}

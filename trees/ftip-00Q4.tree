@@ -1,0 +1,52 @@
+\import{ftip-macros}
+\meta{agent-authored}{true}
+\taxon{Conjecture}
+\title{Coverage-governed post-training potential}
+\tag{ftip}
+\tag{optimization}
+\tag{support}
+\date{2027-01-02}
+
+\p{Fix a difficulty-indexed family of verifiable outcome-feedback task laws
+#{\{\mathcal D_N\}_{N\geq 1}} with bounded rewards
+#{r:\mathcal X_N\times\mathcal Y_N\to[0,1]} over response horizon #{N}, a
+starting artifact #{M_0} with base policy #{\pi_0}, optimal value
+#{J^\star:=\mathbb E_{x\sim\mathcal D_N}[\max_y r(x,y)]}, and a target
+capability threshold #{\tau\in(J_{\mathrm{ev}}(M_0),J^\star)}. Restrict
+attention to trusted fixed-harness outcome-feedback post-training protocols
+#{P\in\mathfrak P_0(M_0)} whose non-rollout resource coordinates stay within
+polynomial caps in #{N}. Let #{C_2(P)} and #{C_3(P)} denote the feedback and
+rollout coordinates of the [lifecycle cost vector](ftip-005H), and
+define the scalar outcome-work threshold}
+
+##{
+\begin{aligned}
+B_q(M_0,\tau)
+:=\inf\Bigl\{B :\ &\exists P\in\mathfrak P_0(M_0),\ \mathsf{Trust}(P),\\
+&\mathbb E[C_2(P)+C_3(P)]\leq B,\ J_{\mathrm{ev}}(P)\geq\tau\Bigr\},
+\end{aligned}
+}
+
+\p{with #{\inf\varnothing=+\infty} (mirroring the scalar work-threshold form of
+\ref{ftip-00MN}). Write #{\delta:=J^\star-\tau>0}, #{C_0} for base
+[response coverage](ftip-00PV), and #{Q_0(\cdot)} for the base
+[likelihood quantile](ftip-00PV). Conjecture the following two
+falsifiable regimes:}
+
+\ol{
+  \li{\strong{On-support amplification.} Whenever #{Q_0((1-o(1))\delta)} is
+  bounded below by #{1/\operatorname{poly}(N)} (or #{C_0\leq\operatorname{poly}(N)}
+  for #{\tau\to J^\star}), coverage-preserving protocols (\ref{ftip-00Q1})
+  attain #{J_{\mathrm{ev}}(P)\geq\tau} with #{B_q(M_0,\tau)} polynomial in
+  #{Q_0((1-o(1))\delta)^{-1}} (or #{C_0}), #{\delta^{-1}}, and policy-class
+  complexity.}
+  \li{\strong{Off-support outcome barrier.} Whenever #{Q_0((1+o(1))\delta)}
+  decays superpolynomially in #{N} and no cross-prompt transfer shortcut in
+  #{\mathfrak P_0(M_0)} lifts optimal-response mass on fresh prompts, every
+  admissible outcome-feedback protocol in #{\mathfrak P_0(M_0)} requires
+  superpolynomial work #{B_q(M_0,\tau)}. Crossing the threshold affordably
+  then requires enlarging the intervention class: dense process feedback
+  ([process-supervised feedback](ftip-003V)), deployment or harness search
+  ([agent state](ftip-00JD)), or cross-generation representation change
+  (\ref{ftip-00MN}).}
+}
