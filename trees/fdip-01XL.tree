@@ -5,7 +5,7 @@
 \title{Graded rank-one collapse, exact diamond pairing, and bottleneck failure}
 \date{2027-01-02}
 
-\p{Three exact finite evaluations over #{\QQ} test the observables
+\p{Exact finite evaluations over #{\QQ} test the observables
 #{\sigma_\tau}, #{\sigma_e}, and #{\sigma_d} of the [causal-interval Gram
 form](fdip-01XI) on two-dimensional diamonds and bottlenecks:}
 
@@ -19,15 +19,33 @@ rank function #{\rho}, longest-chain proper time
 ##{G_{\sigma_\tau}(\delta_i, \delta_j)
 = \frac{1}{2}\Bigl(\tau_{0 i}^2 + \tau_{0 j}^2 - (\tau_{0 j} - \tau_{0 i})^2\Bigr)
 = \tau_{0 i} \tau_{0 j},}
-which collapses to rank #{1} and signature #{(1, 0, m - 1)}. Because the
-diamond grid #{D_k = \{1, \dots, k\}^2} is graded yet satisfies
-[order-intrinsic scale manifoldlikeness](fdip-01X7) at #{d = 2}
-(\ref{fdip-01X9}), #{G_{\sigma_\tau}} fails to recover signature #{(1, 1)}
-on general manifoldlike posets. Along a lightlike chain #{x_i = (1, 1 + i s)} in #{D_k} (#{s \ge 1},
+which collapses to rank #{1} and signature #{(1, 0, m - 1)} (preserving
+#{n_+ = 1} while collapsing the spatial complement). Separately, along
+a lightlike chain #{x_i = (1, 1 + i s)} in #{D_k} (#{s \ge 1},
 #{k \ge 1 + m s}), interval counts are additive, giving
 ##{G_{\sigma_2}(\delta_i, \delta_j) = s \min(i, j)}
-of Euclidean signature #{(m, 0)} and showing why a positive volume floor
-excluding near-null chains is essential.}
+of Euclidean signature #{(m, 0)}.}
+\li{\strong{Failure of chain-volume concordance on #{D_k}.} Although
+#{D_k = \{1, \dots, k\}^2} satisfies
+[order-intrinsic scale manifoldlikeness](fdip-01X7) at dimension 2
+(\ref{fdip-01X9}), its longest chain measures taxicab distance rather
+than proper time, violating Brightwell–Gregory chain-volume concordance
+(\citek{brightwellgregory1991structure}). For an interval #{I} of side
+counts #{r, s \ge 1} (#{|I| = r s}),
+##{\frac{d_\tau(I)^2}{|I|} = \frac{(r + s - 2)^2}{r s},
+\qquad
+\frac{d_\tau^2}{100} \in \Bigl\{\frac{81}{25},\, 25,\, \frac{9801}{100}\Bigr\}}
+at #{|I| = 100} (#{k \ge 100}) for #{(r, s) \in \{(10, 10), (2, 50), (1, 100)\}}.
+Fix #{\kappa > 0}, #{\varepsilon \in (0, 1)}, and
+#{C := (1 + \varepsilon)\kappa} with #{k \ge 4 L}. Summing #{L / r} over
+#{1 \le r \le L / 2} puts #{\Omega(k^2 L \ln L)} intervals in
+#{\mathcal W_L(D_k)}; by contrast, #{d_\tau(I)^2 / |I| \le C} excludes
+#{\min(r, s) = 1} for #{L > 2 C + 4} and otherwise forces
+##{\frac{1}{4}\Bigl(\frac{r}{s} + \frac{s}{r}\Bigr) < C,
+\qquad
+\sqrt{\frac{L}{8 C}} < r < \sqrt{8 C L},}
+leaving #{O_C(k^2 L)} intervals; hence the concordant fraction decays as
+#{O_C(1 / \ln L) \to 0}.}
 \li{\strong{Exact #{G_{\sigma_e}} on #{D_k}.} On #{D_k}, interval
 cardinality is #{(\Delta u + 1)(\Delta v + 1)} and
 #{d_\tau = \Delta u + \Delta v}, giving #{\sigma_e(x, y) = \Delta u\,\Delta v}.
@@ -40,19 +58,21 @@ vector addition. For example, the chain
 ##{(1, 1) \prec (2, 3) \prec (4, 4) \prec (7, 6)}
 in #{D_{10}} has leading minors #{(2, -9 / 4, 0)} and exact signature
 #{(1, 1, 1)}.}
-\li{\strong{Incomparable-count bottleneck obstruction for #{\sigma_e}.}
-On any finite poset #{P} and #{x \prec y \prec z}, set
+\li{\strong{Incomparable-mass criterion and bottleneck obstruction for
+#{\sigma_e}.} On any finite poset #{P} and #{x \prec y \prec z}, set
 ##{\begin{aligned}
 W(x, y, z) &:= \bigl|\lbrack x, z \rbrack \setminus (\lbrack x, y \rbrack \cup \lbrack y, z \rbrack)\bigr|,\\
 \Delta_\tau(x, y, z) &:= d_\tau(x, z) - d_\tau(x, y) - d_\tau(y, z) \ge 0.
 \end{aligned}}
 Inclusion–exclusion on #{\lbrack x, y \rbrack \cap \lbrack y, z \rbrack = \{y\}}
-gives
-##{\sigma_e(x, z) - \sigma_e(x, y) - \sigma_e(y, z)
-= W(x, y, z) - \Delta_\tau(x, y, z).}
-On the #{7}-element bottleneck #{D_2 \oplus_y D_2} formed by gluing the
-top of one copy of #{D_2} (bottom #{x}) to the bottom of a second copy
-(top #{z}) at #{y}, both #{W} and #{\Delta_\tau} vanish, so
+gives #{\sigma_e(x, z) - \sigma_e(x, y) - \sigma_e(y, z) = W - \Delta_\tau}.
+Thus #{\sigma_e} obeys the reverse triangle inequality if and only if
+##{W \ge \Delta_\tau,
+\qquad
+(W - \Delta_\tau)^2 \ge 4 \sigma_e(x, y)\,\sigma_e(y, z),}
+requiring incomparable mass #{W} to dominate chain excess #{\Delta_\tau}.
+On the #{7}-element bottleneck #{D_2 \oplus_y D_2} gluing two copies of
+#{D_2} at #{y}, both #{W} and #{\Delta_\tau} vanish, giving
 #{\sigma_e(x, y) = \sigma_e(y, z) = 1}, #{\sigma_e(x, z) = 2}, and
 ##{G_{\sigma_e} = \begin{pmatrix} 1 & 1 \\ 1 & 2 \end{pmatrix},
 \qquad \det G_{\sigma_e} = 1 > 0,}
