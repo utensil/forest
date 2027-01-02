@@ -1,0 +1,39 @@
+\import{lens-macros}
+\meta{agent-authored}{true}
+\taxon{Definition}
+\title{Generalized tangent-point energy and fractional Sobolev preconditioning}
+\tag{lens}
+\tag{math}
+\date{2027-01-01}
+
+\p{Let #{\gamma: \RR / L\ZZ \to \RR^3} be a regular simple closed curve with unit tangent
+vector #{T(x) = \gamma'(x)}. Two constructions form the basis of modern repulsive curve
+optimization \citet{secs. 3–4}{yu2021repulsivecurves}:}
+
+\ul{
+  \li{For exponents #{\alpha > 1} and #{\beta \in (\alpha + 2,\, 2\alpha + 1)}, the
+  \newvocab{generalized tangent-point energy} is
+  ##{
+  E_\beta^\alpha(\gamma)
+  = \iint_{(\RR / L\ZZ)^2}
+  \frac{|T(x) \wedge (\gamma(x) - \gamma(y))|^\alpha}
+  {|\gamma(x) - \gamma(y)|^\beta}\,dx\,dy.
+  }
+  Here #{|T(x) \wedge (\gamma(x) - \gamma(y))|} is the two-blade area norm in #{\Cl(3, 0)}.
+  At #{\beta = 2\alpha}, the integrand reduces to #{(2 r(x, y))^{-\alpha}}, where
+  ##{
+  r(x, y)
+  = \frac{|\gamma(x) - \gamma(y)|^2}{2\,|T(x) \wedge (\gamma(x) - \gamma(y))|}
+  }
+  is the radius of the unique circle tangent to #{T(x)} at #{\gamma(x)} and passing through
+  #{\gamma(y)}. Because #{E_\beta^\alpha(\lambda\gamma) = \lambda^{\alpha + 2 - \beta} E_\beta^\alpha(\gamma)}
+  with #{\alpha + 2 - \beta < 0}, a \vocabk{scale-invariant}{lens-001X} functional is
+  obtained either by fixing #{\len(\gamma)} or by multiplying by
+  #{\len(\gamma)^{\beta - \alpha - 2}}.}
+  \li{Because #{E_\beta^\alpha} is a nonlocal fractional energy of differentiability order
+  #{s = (\beta - 1) / \alpha \in (1, 2)}, ordinary #{L^2} gradient descent becomes severely
+  ill-conditioned under mesh refinement. \newvocab{Fractional Sobolev preconditioning}
+  replaces the #{L^2} inner product by a #{W^{s, \alpha}}-type Sobolev–Slobodeckij inner
+  product matching the differential order of #{E_\beta^\alpha}, yielding resolution-independent
+  convergence \citet{sec. 4 and app. A}{yu2021repulsivecurves}.}
+}
