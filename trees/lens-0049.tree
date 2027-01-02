@@ -1,0 +1,71 @@
+\import{lens-macros}
+\meta{agent-authored}{true}
+\title{Distinguishing torus, satellite, and hyperbolic knots}
+\taxon{Discussion}
+\tag{lens}
+\tag{math}
+\date{2027-01-02}
+
+\p{A knot exterior #{X_K} cannot admit a complete finite-volume hyperbolic metric if it
+contains an embedded essential torus (incompressible and not boundary-parallel) or an
+essential annulus: hyperbolic geometry forbids #{\ZZ^2} subgroups of #{\pi_1(X_K)} other
+than the boundary cusp torus itself. Two geometric constructions produce exactly those
+obstructions: winding a knot around the surface of an unknotted torus (torus knots) or
+threading a pattern knot inside the solid-torus neighborhood of a nontrivial companion
+knot (satellite knots, which include all composite knots).}
+
+\p{Remarkably, Thurston proved that these two visible obstructions are the \em{only} ones
+for nontrivial knots in #{S^3}: every knot that is neither torus nor satellite carries a
+unique complete finite-volume hyperbolic structure.}
+
+\texfig{\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily]
+  \path (-0.2,-1.95) (11.6,1.75);
+
+  % Panel (a): Torus knot on standard torus (exact parametric (2,3) curve inside torus silhouette)
+  \begin{scope}[shift={(1.75,0.20)}]
+    \draw[black!35, line width=0.65pt] (0,0) ellipse (1.42 and 0.90);
+    \draw[black!35, line width=0.65pt] (-0.52,0.03) .. controls (-0.24,-0.22) and (0.24,-0.22) .. (0.52,0.03);
+    \draw[black!35, line width=0.65pt] (-0.42,-0.04) .. controls (-0.20,0.14) and (0.20,0.14) .. (0.42,-0.04);
+    % Three front arcs wrapping around the torus tube cleanly inside the ellipse
+    \draw[blue!70!black, line width=1.25pt] (-1.22,-0.26) .. controls (-0.98,0.54) and (-0.28,0.82) .. (0.24,0.68);
+    \draw[blue!70!black, line width=1.25pt] (0.18,0.14) .. controls (0.64,0.34) and (1.16,0.22) .. (1.28,-0.16);
+    \draw[blue!70!black, line width=1.25pt] (-0.26,-0.78) .. controls (0.28,-0.80) and (0.76,-0.46) .. (0.44,-0.02);
+    % Three matching back arcs (dashed) strictly inside the torus ellipse
+    \draw[blue!70!black, line width=0.95pt, densely dashed, opacity=0.65] (0.24,0.68) .. controls (0.42,0.44) and (0.04,0.26) .. (0.18,0.14);
+    \draw[blue!70!black, line width=0.95pt, densely dashed, opacity=0.65] (1.28,-0.16) .. controls (1.14,-0.62) and (0.54,-0.72) .. (-0.26,-0.78);
+    \draw[blue!70!black, line width=0.95pt, densely dashed, opacity=0.65] (0.44,-0.02) .. controls (-0.08,0.38) and (-0.94,0.24) .. (-1.22,-0.26);
+    \node[font=\scriptsize, blue!70!black] at (0,1.16) {lies on standard $T^2$};
+    \node[font=\footnotesize\bfseries, align=center] at (0,-1.45) {(a) Torus knot\\[-1pt]\normalfont\scriptsize Seifert fibered (essential annulus)};
+  \end{scope}
+
+  % Panel (b): Satellite knot inside essential companion torus
+  \begin{scope}[shift={(5.70,0.20)}]
+    \draw[teal!70!black, line width=0.9pt, densely dashed] (0,0) ellipse (1.42 and 0.96);
+    \draw[teal!70!black, line width=0.9pt, densely dashed] (0,0) ellipse (0.68 and 0.42);
+    \draw[orange!80!black, line width=1.25pt] (1.05,0) .. controls (1.05,0.58) and (0.45,0.74) .. (0,0.70)
+      .. controls (-0.52,0.65) and (-1.12,0.40) .. (-1.10,0)
+      .. controls (-1.08,-0.46) and (-0.42,-0.72) .. (0.12,-0.68)
+      .. controls (0.68,-0.64) and (1.20,-0.30) .. (1.22,0.06)
+      .. controls (1.24,0.46) and (0.58,0.82) .. (-0.08,0.78)
+      .. controls (-0.75,0.74) and (-1.22,0.34) .. (-1.20,-0.08)
+      .. controls (-1.18,-0.52) and (-0.58,-0.80) .. (0.05,-0.78)
+      .. controls (0.64,-0.76) and (1.05,-0.42) .. (1.05,0);
+    \node[font=\scriptsize, teal!65!black] at (0,1.16) {essential companion $T^2$};
+    \node[font=\footnotesize\bfseries, align=center] at (0,-1.45) {(b) Satellite knot\\[-1pt]\normalfont\scriptsize pattern inside knotted tube};
+  \end{scope}
+
+  % Panel (c): Hyperbolic knot exterior (ideal triangulation schematic)
+  \begin{scope}[shift={(9.65,0.20)}]
+    \draw[black!55, line width=0.7pt] (0,0.92) -- (-1.15,-0.62) -- (1.15,-0.62) -- cycle;
+    \draw[black!55, line width=0.7pt] (0,0.92) -- (0.18,-0.16);
+    \draw[black!55, line width=0.7pt] (-1.15,-0.62) -- (0.18,-0.16);
+    \draw[black!55, line width=0.7pt] (1.15,-0.62) -- (0.18,-0.16);
+    \foreach \vtx in {(0,0.92), (-1.15,-0.62), (1.15,-0.62), (0.18,-0.16)} {
+      \fill[purple!70!black] \vtx circle (1.7pt);
+    }
+    \draw[purple!70!black, line width=0.85pt, bend left=16] (-0.55,0.18) to (0.58,0.14);
+    \draw[purple!70!black, line width=0.85pt, bend right=18] (-0.52,-0.62) to (0.66,-0.18);
+    \node[font=\scriptsize, purple!70!black] at (0,1.16) {no essential $T^2$ or annulus};
+    \node[font=\footnotesize\bfseries, align=center] at (0,-1.45) {(c) Hyperbolic knot\\[-1pt]\normalfont\scriptsize unique finite-volume $\mathbb{H}^3$ exterior};
+  \end{scope}
+\end{tikzpicture}}

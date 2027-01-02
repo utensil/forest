@@ -1,0 +1,173 @@
+\import{lens-macros}
+\meta{agent-authored}{true}
+\title{Gluing ideal tetrahedra around edges and horospheric cusps}
+\taxon{Discussion}
+\tag{lens}
+\tag{math}
+\date{2027-01-02}
+
+\p{Because every two ideal triangles in #{\HH^3} are isometric, face pairings between
+ideal tetrahedra always match isometrically across each triangular face. What can fail when
+gluing tetrahedra around a shared edge—or when developing the truncated vertex triangles
+into a Euclidean torus around a cusp—is smooth closure. Around every edge, the cyclic
+product of dihedral shape parameters must close back to the identity with total angle
+#{2\pi}; around every cusp torus, the horospheric similarities must act purely by
+Euclidean translations with no residual scaling or rotation. The diagram below displays
+both halves of that geometry for the two-tetrahedron decomposition of #{S^3 \setminus 4_1}.}
+
+\texfig{\definecolor{hBlue}{HTML}{1F5A96}
+\definecolor{hTeal}{HTML}{1B8A7A}
+\definecolor{hOrange}{HTML}{C85A17}
+\begin{tikzpicture}[x=1cm, y=1cm, font=\sffamily, execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}]
+  % Panel (a): Two regular ideal tetrahedra T_1 and T_2 with edge shape z_1 = z_2 = e^(pi/3 I_2)
+  \begin{scope}[shift={(0.00, 0.25)}]
+    % T_1 (left): 3-edge blue path (C1-B1-D1-A1) + complementary 3-edge orange path (B1-A1-C1-D1)
+    \coordinate (A1) at (0.00, 0.35);
+    \coordinate (B1) at (1.75, 0.15);
+    \coordinate (C1) at (1.10, 1.05);
+    \coordinate (D1) at (0.85, 2.25);
+    \fill[hBlue!14] (A1) -- (B1) -- (D1) -- cycle;
+    \fill[hBlue!7]  (A1) -- (C1) -- (D1) -- cycle;
+    \draw[hOrange!75, densely dashed, line width=0.85pt] (A1) -- (C1);
+    \draw[hBlue!75, densely dashed, line width=0.85pt] (B1) -- (C1);
+    \draw[hOrange!75, densely dashed, line width=0.85pt] (C1) -- (D1);
+    \draw[hOrange, line width=1.25pt] (A1) -- (B1);
+    \draw[hBlue, line width=1.25pt] (B1) -- (D1) -- (A1);
+    \fill[white, draw=black!75, line width=0.7pt] (A1) circle (2.0pt);
+    \fill[white, draw=black!75, line width=0.7pt] (B1) circle (2.0pt);
+    \fill[white, draw=black!75, line width=0.7pt] (C1) circle (2.0pt);
+    \fill[white, draw=black!75, line width=0.7pt] (D1) circle (2.0pt);
+    \node[hBlue, font=\footnotesize\bfseries] at (0.88, -0.25) {$T_1$};
+    \node[black!70, font=\scriptsize] at (0.88, -0.62) {$z_1 = e^{(\pi / 3) I_2}$};
+
+    % T_2 (right): 3-edge orange path (C2-B2-D2-A2) + complementary 3-edge blue path (B2-A2-C2-D2)
+    \coordinate (A2) at (2.55, 0.35);
+    \coordinate (B2) at (4.30, 0.15);
+    \coordinate (C2) at (3.65, 1.05);
+    \coordinate (D2) at (3.40, 2.25);
+    \fill[hOrange!15] (A2) -- (B2) -- (D2) -- cycle;
+    \fill[hOrange!8]  (A2) -- (C2) -- (D2) -- cycle;
+    \draw[hBlue!75, densely dashed, line width=0.85pt] (A2) -- (C2);
+    \draw[hOrange!75, densely dashed, line width=0.85pt] (B2) -- (C2);
+    \draw[hBlue!75, densely dashed, line width=0.85pt] (C2) -- (D2);
+    \draw[hBlue, line width=1.25pt] (A2) -- (B2);
+    \draw[hOrange, line width=1.25pt] (B2) -- (D2) -- (A2);
+    \fill[white, draw=black!75, line width=0.7pt] (A2) circle (2.0pt);
+    \fill[white, draw=black!75, line width=0.7pt] (B2) circle (2.0pt);
+    \fill[white, draw=black!75, line width=0.7pt] (C2) circle (2.0pt);
+    \fill[white, draw=black!75, line width=0.7pt] (D2) circle (2.0pt);
+    \node[hOrange, font=\footnotesize\bfseries] at (3.43, -0.25) {$T_2$};
+    \node[black!70, font=\scriptsize] at (3.43, -0.62) {$z_2 = e^{(\pi / 3) I_2}$};
+
+    % Gluing arrow between T_1 and T_2
+    \draw[{Stealth[length=1.7mm]}-{Stealth[length=1.7mm]}, black!55, line width=0.75pt] (1.65, 1.38) -- (2.65, 1.38) node[midway, above=2pt, font=\tiny] {4 face pairs};
+    \node[black!70, font=\scriptsize] at (2.15, 2.68) {all dihedral angles $\pi / 3$, 2 edge classes};
+    \node[font=\footnotesize\bfseries, align=center] at (2.15, -1.25) {(a) Two regular ideal tetrahedra\\[-1pt]\normalfont\scriptsize $\operatorname{Vol}(S^3 \setminus 4_1) = 6\Lambda(\pi / 3) \approx 2.030$};
+  \end{scope}
+
+  % Panel (b): 8-equilateral-triangle hexagonal cusp triangulation
+  \begin{scope}[shift={(7.15, 0.00)}]
+    \begin{scope}
+      \clip (-0.506,-0.020) rectangle (1.426,3.207);
+      \draw[black!22, line width=0.5pt] (-1.840,0.000) -- (-0.920,0.000) -- (-1.380,0.797) -- cycle;
+      \draw[black!22, line width=0.5pt] (-2.300,0.797) -- (-1.380,0.797) -- (-1.840,0.000) -- cycle;
+      \draw[black!22, line width=0.5pt] (-0.920,0.000) -- (0.000,0.000) -- (-0.460,0.797) -- cycle;
+      \draw[black!22, line width=0.5pt] (-1.380,0.797) -- (-0.460,0.797) -- (-0.920,0.000) -- cycle;
+      \draw[black!22, line width=0.5pt] (0.000,0.000) -- (0.920,0.000) -- (0.460,0.797) -- cycle;
+      \draw[black!22, line width=0.5pt] (-0.460,0.797) -- (0.460,0.797) -- (0.000,0.000) -- cycle;
+      \draw[black!22, line width=0.5pt] (0.920,0.000) -- (1.840,0.000) -- (1.380,0.797) -- cycle;
+      \draw[black!22, line width=0.5pt] (0.460,0.797) -- (1.380,0.797) -- (0.920,0.000) -- cycle;
+      \draw[black!22, line width=0.5pt] (1.840,0.000) -- (2.760,0.000) -- (2.300,0.797) -- cycle;
+      \draw[black!22, line width=0.5pt] (1.380,0.797) -- (2.300,0.797) -- (1.840,0.000) -- cycle;
+      \draw[black!22, line width=0.5pt] (2.760,0.000) -- (3.680,0.000) -- (3.220,0.797) -- cycle;
+      \draw[black!22, line width=0.5pt] (2.300,0.797) -- (3.220,0.797) -- (2.760,0.000) -- cycle;
+      \draw[black!22, line width=0.5pt] (-1.380,0.797) -- (-0.460,0.797) -- (-0.920,1.593) -- cycle;
+      \draw[black!22, line width=0.5pt] (-1.840,1.593) -- (-0.920,1.593) -- (-1.380,0.797) -- cycle;
+      \draw[black!22, line width=0.5pt] (-0.460,0.797) -- (0.460,0.797) -- (0.000,1.593) -- cycle;
+      \draw[black!22, line width=0.5pt] (-0.920,1.593) -- (0.000,1.593) -- (-0.460,0.797) -- cycle;
+      \draw[black!22, line width=0.5pt] (0.460,0.797) -- (1.380,0.797) -- (0.920,1.593) -- cycle;
+      \draw[black!22, line width=0.5pt] (0.000,1.593) -- (0.920,1.593) -- (0.460,0.797) -- cycle;
+      \draw[black!22, line width=0.5pt] (1.380,0.797) -- (2.300,0.797) -- (1.840,1.593) -- cycle;
+      \draw[black!22, line width=0.5pt] (0.920,1.593) -- (1.840,1.593) -- (1.380,0.797) -- cycle;
+      \draw[black!22, line width=0.5pt] (2.300,0.797) -- (3.220,0.797) -- (2.760,1.593) -- cycle;
+      \draw[black!22, line width=0.5pt] (1.840,1.593) -- (2.760,1.593) -- (2.300,0.797) -- cycle;
+      \draw[black!22, line width=0.5pt] (3.220,0.797) -- (4.140,0.797) -- (3.680,1.593) -- cycle;
+      \draw[black!22, line width=0.5pt] (2.760,1.593) -- (3.680,1.593) -- (3.220,0.797) -- cycle;
+      \draw[black!22, line width=0.5pt] (-1.840,1.593) -- (-0.920,1.593) -- (-1.380,2.390) -- cycle;
+      \draw[black!22, line width=0.5pt] (-2.300,2.390) -- (-1.380,2.390) -- (-1.840,1.593) -- cycle;
+      \draw[black!22, line width=0.5pt] (-0.920,1.593) -- (0.000,1.593) -- (-0.460,2.390) -- cycle;
+      \draw[black!22, line width=0.5pt] (-1.380,2.390) -- (-0.460,2.390) -- (-0.920,1.593) -- cycle;
+      \draw[black!22, line width=0.5pt] (0.000,1.593) -- (0.920,1.593) -- (0.460,2.390) -- cycle;
+      \draw[black!22, line width=0.5pt] (-0.460,2.390) -- (0.460,2.390) -- (0.000,1.593) -- cycle;
+      \draw[black!22, line width=0.5pt] (0.920,1.593) -- (1.840,1.593) -- (1.380,2.390) -- cycle;
+      \draw[black!22, line width=0.5pt] (0.460,2.390) -- (1.380,2.390) -- (0.920,1.593) -- cycle;
+      \draw[black!22, line width=0.5pt] (1.840,1.593) -- (2.760,1.593) -- (2.300,2.390) -- cycle;
+      \draw[black!22, line width=0.5pt] (1.380,2.390) -- (2.300,2.390) -- (1.840,1.593) -- cycle;
+      \draw[black!22, line width=0.5pt] (2.760,1.593) -- (3.680,1.593) -- (3.220,2.390) -- cycle;
+      \draw[black!22, line width=0.5pt] (2.300,2.390) -- (3.220,2.390) -- (2.760,1.593) -- cycle;
+      \draw[black!22, line width=0.5pt] (-1.380,2.390) -- (-0.460,2.390) -- (-0.920,3.187) -- cycle;
+      \draw[black!22, line width=0.5pt] (-1.840,3.187) -- (-0.920,3.187) -- (-1.380,2.390) -- cycle;
+      \draw[black!22, line width=0.5pt] (-0.460,2.390) -- (0.460,2.390) -- (0.000,3.187) -- cycle;
+      \draw[black!22, line width=0.5pt] (-0.920,3.187) -- (0.000,3.187) -- (-0.460,2.390) -- cycle;
+      \draw[black!22, line width=0.5pt] (0.460,2.390) -- (1.380,2.390) -- (0.920,3.187) -- cycle;
+      \draw[black!22, line width=0.5pt] (0.000,3.187) -- (0.920,3.187) -- (0.460,2.390) -- cycle;
+      \draw[black!22, line width=0.5pt] (1.380,2.390) -- (2.300,2.390) -- (1.840,3.187) -- cycle;
+      \draw[black!22, line width=0.5pt] (0.920,3.187) -- (1.840,3.187) -- (1.380,2.390) -- cycle;
+      \draw[black!22, line width=0.5pt] (2.300,2.390) -- (3.220,2.390) -- (2.760,3.187) -- cycle;
+      \draw[black!22, line width=0.5pt] (1.840,3.187) -- (2.760,3.187) -- (2.300,2.390) -- cycle;
+      \draw[black!22, line width=0.5pt] (3.220,2.390) -- (4.140,2.390) -- (3.680,3.187) -- cycle;
+      \draw[black!22, line width=0.5pt] (2.760,3.187) -- (3.680,3.187) -- (3.220,2.390) -- cycle;
+    \end{scope}
+    \begin{scope}
+      \clip (0.000,0.000) rectangle (0.920,3.187);
+      \filldraw[fill=hBlue!22, draw=hBlue!80, line width=0.75pt] (-0.920,0.000) -- (0.000,0.000) -- (-0.460,0.797) -- cycle;
+      \filldraw[fill=hOrange!22, draw=hOrange!80, line width=0.75pt] (-1.380,0.797) -- (-0.460,0.797) -- (-0.920,0.000) -- cycle;
+      \filldraw[fill=hBlue!22, draw=hBlue!80, line width=0.75pt] (0.000,0.000) -- (0.920,0.000) -- (0.460,0.797) -- cycle;
+      \filldraw[fill=hOrange!22, draw=hOrange!80, line width=0.75pt] (-0.460,0.797) -- (0.460,0.797) -- (0.000,0.000) -- cycle;
+      \filldraw[fill=hBlue!22, draw=hBlue!80, line width=0.75pt] (0.920,0.000) -- (1.840,0.000) -- (1.380,0.797) -- cycle;
+      \filldraw[fill=hOrange!22, draw=hOrange!80, line width=0.75pt] (0.460,0.797) -- (1.380,0.797) -- (0.920,0.000) -- cycle;
+      \filldraw[fill=hBlue!22, draw=hBlue!80, line width=0.75pt] (1.840,0.000) -- (2.760,0.000) -- (2.300,0.797) -- cycle;
+      \filldraw[fill=hOrange!22, draw=hOrange!80, line width=0.75pt] (1.380,0.797) -- (2.300,0.797) -- (1.840,0.000) -- cycle;
+      \filldraw[fill=hBlue!22, draw=hBlue!80, line width=0.75pt] (-0.460,0.797) -- (0.460,0.797) -- (0.000,1.593) -- cycle;
+      \filldraw[fill=hOrange!22, draw=hOrange!80, line width=0.75pt] (-0.920,1.593) -- (0.000,1.593) -- (-0.460,0.797) -- cycle;
+      \filldraw[fill=hBlue!22, draw=hBlue!80, line width=0.75pt] (0.460,0.797) -- (1.380,0.797) -- (0.920,1.593) -- cycle;
+      \filldraw[fill=hOrange!22, draw=hOrange!80, line width=0.75pt] (0.000,1.593) -- (0.920,1.593) -- (0.460,0.797) -- cycle;
+      \filldraw[fill=hBlue!22, draw=hBlue!80, line width=0.75pt] (1.380,0.797) -- (2.300,0.797) -- (1.840,1.593) -- cycle;
+      \filldraw[fill=hOrange!22, draw=hOrange!80, line width=0.75pt] (0.920,1.593) -- (1.840,1.593) -- (1.380,0.797) -- cycle;
+      \filldraw[fill=hBlue!22, draw=hBlue!80, line width=0.75pt] (2.300,0.797) -- (3.220,0.797) -- (2.760,1.593) -- cycle;
+      \filldraw[fill=hOrange!22, draw=hOrange!80, line width=0.75pt] (1.840,1.593) -- (2.760,1.593) -- (2.300,0.797) -- cycle;
+      \filldraw[fill=hBlue!22, draw=hBlue!80, line width=0.75pt] (-0.920,1.593) -- (0.000,1.593) -- (-0.460,2.390) -- cycle;
+      \filldraw[fill=hOrange!22, draw=hOrange!80, line width=0.75pt] (-1.380,2.390) -- (-0.460,2.390) -- (-0.920,1.593) -- cycle;
+      \filldraw[fill=hBlue!22, draw=hBlue!80, line width=0.75pt] (0.000,1.593) -- (0.920,1.593) -- (0.460,2.390) -- cycle;
+      \filldraw[fill=hOrange!22, draw=hOrange!80, line width=0.75pt] (-0.460,2.390) -- (0.460,2.390) -- (0.000,1.593) -- cycle;
+      \filldraw[fill=hBlue!22, draw=hBlue!80, line width=0.75pt] (0.920,1.593) -- (1.840,1.593) -- (1.380,2.390) -- cycle;
+      \filldraw[fill=hOrange!22, draw=hOrange!80, line width=0.75pt] (0.460,2.390) -- (1.380,2.390) -- (0.920,1.593) -- cycle;
+      \filldraw[fill=hBlue!22, draw=hBlue!80, line width=0.75pt] (1.840,1.593) -- (2.760,1.593) -- (2.300,2.390) -- cycle;
+      \filldraw[fill=hOrange!22, draw=hOrange!80, line width=0.75pt] (1.380,2.390) -- (2.300,2.390) -- (1.840,1.593) -- cycle;
+      \filldraw[fill=hBlue!22, draw=hBlue!80, line width=0.75pt] (-0.460,2.390) -- (0.460,2.390) -- (0.000,3.187) -- cycle;
+      \filldraw[fill=hOrange!22, draw=hOrange!80, line width=0.75pt] (-0.920,3.187) -- (0.000,3.187) -- (-0.460,2.390) -- cycle;
+      \filldraw[fill=hBlue!22, draw=hBlue!80, line width=0.75pt] (0.460,2.390) -- (1.380,2.390) -- (0.920,3.187) -- cycle;
+      \filldraw[fill=hOrange!22, draw=hOrange!80, line width=0.75pt] (0.000,3.187) -- (0.920,3.187) -- (0.460,2.390) -- cycle;
+      \filldraw[fill=hBlue!22, draw=hBlue!80, line width=0.75pt] (1.380,2.390) -- (2.300,2.390) -- (1.840,3.187) -- cycle;
+      \filldraw[fill=hOrange!22, draw=hOrange!80, line width=0.75pt] (0.920,3.187) -- (1.840,3.187) -- (1.380,2.390) -- cycle;
+      \filldraw[fill=hBlue!22, draw=hBlue!80, line width=0.75pt] (2.300,2.390) -- (3.220,2.390) -- (2.760,3.187) -- cycle;
+      \filldraw[fill=hOrange!22, draw=hOrange!80, line width=0.75pt] (1.840,3.187) -- (2.760,3.187) -- (2.300,2.390) -- cycle;
+    \end{scope}
+    \fill[hBlue] (0.000,0.000) circle (1.9pt);
+    \fill[hBlue] (0.920,0.000) circle (1.9pt);
+    \fill[hBlue] (0.000,1.593) circle (1.9pt);
+    \fill[hBlue] (0.920,1.593) circle (1.9pt);
+    \fill[hBlue] (0.000,3.187) circle (1.9pt);
+    \fill[hBlue] (0.920,3.187) circle (1.9pt);
+    \fill[hOrange] (0.460,0.797) circle (1.9pt);
+    \fill[hOrange] (0.460,2.390) circle (1.9pt);
+    \draw[black!85, line width=1.25pt] (0.000,0.000) rectangle (0.920,3.187);
+    \draw[{Stealth[length=1.7mm]}-{Stealth[length=1.7mm]}, hBlue, line width=0.85pt] (0.000,-0.32) -- (0.920,-0.32) node[midway, below=1pt, font=\scriptsize] {$\mu = 1$};
+    \draw[{Stealth[length=1.7mm]}-{Stealth[length=1.7mm]}, hOrange, line width=0.85pt] (1.656,0.000) -- (1.656,3.187) node[midway, right=2pt, font=\scriptsize, align=left] {$\lambda = 2\sqrt{3}\,I_2$};
+    \filldraw[fill=hBlue!22, draw=hBlue!80, line width=0.6pt] (-1.242,2.151) -- (-0.966,2.151) -- (-1.104,2.358) -- cycle;
+    \node[right, font=\scriptsize, text=hBlue] at (-0.920,2.247) {$T_1$};
+    \filldraw[fill=hOrange!22, draw=hOrange!80, line width=0.6pt] (-1.242,1.721) -- (-0.966,1.721) -- (-1.104,1.514) -- cycle;
+    \node[right, font=\scriptsize, text=hOrange] at (-0.920,1.617) {$T_2$};
+    \node[font=\footnotesize\bfseries, align=center] at (0.46, -1.00) {(b) Rectangular cusp triangulation\\[-1pt]\normalfont\scriptsize 8 equilateral triangles, aspect $1 : 2\sqrt{3}$};
+  \end{scope}
+\end{tikzpicture}}
