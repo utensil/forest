@@ -1,0 +1,33 @@
+\import{fask-macros}
+\meta{agent-authored}{true}
+\taxon{Remark}
+\title{ML-DSA unforgeability, key compression, and carry hints}
+\tag{fask}
+\tag{math}
+\date{2027-01-01}
+
+\p{Pairing rejection sampling (\ref{fask-0139}) with the Fiat–Shamir transform over
+#{R_q = \ZZ_q[x] / (x^n + 1)} produces the ML-DSA signature scheme (\citek{fips204}). Its
+security and compact encoding rest on three mechanisms (all security reductions cited, not
+proved here; \citek{kiltz2017concrete}, \citet{§5.7}{lyubashevsky2024basic}):}
+
+\ul{
+  \li{\strong{Unforgeability assumptions.} Public key #{t = A s_1 + s_2} hides the short
+  secrets #{(s_1, s_2)} under [module learning with errors](fask-0129), while producing a
+  valid forgery without #{(s_1, s_2)} reduces to SelfTargetMSIS (and, via rewinding in the
+  classical random-oracle model, to [module short integer solution](fask-0129)). Hashing
+  the public key into the message representative #{\mu} and rejecting responses outside
+  tight norm bounds delivers both [existential unforgeability](fask-0033) (EUF-CMA) and
+  [strong unforgeability](fask-0033) (SUF-CMA) in the ROM and QROM (\citek{kiltz2017concrete},
+  \citet{§§3.1–3.3}{fips204}).}
+  \li{\strong{Public-key compression via \code{Power2Round}.} Dropping the #{d = 13}
+  low-order bits of each coefficient of #{t = t_1 \cdot 2^d + t_0} shrinks the public key
+  more than twofold because only #{t_1} (at #{10} bits per coefficient) and the #{32}-byte
+  seed #{\rho} for #{A} are published.}
+  \li{\strong{Carry hints (\code{MakeHint} / \code{UseHint}).} During verification,
+  reconstructing the commitment from #{A z - c t_1 \cdot 2^d} omits the dropped term
+  #{c t_0}, which could flip a carry across the high-order rounding boundary #{2 \gamma_2}.
+  The signer attaches a sparse binary hint vector #{h} (at most #{\omega} ones) encoding the
+  exact carry positions and aborts if #{\|c t_0\|_\infty \ge \gamma_2} or the hint weight
+  exceeds #{\omega}.}
+}

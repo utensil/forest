@@ -1,0 +1,38 @@
+\import{fask-macros}
+\meta{agent-authored}{true}
+\taxon{Proposition}
+\title{Rejection sampling eliminates secret-key bias in lattice responses}
+\tag{fask}
+\tag{math}
+\date{2027-01-01}
+
+\p{Fix integers #{\gamma_1 > \beta \ge 0} and dimension #{D = n \ell}. Let
+#{s \in \ZZ^D} and challenge vector #{c s \in \ZZ^D} satisfy #{\|c s\|_\infty \le \beta}.
+Sample a masking vector #{y} uniformly from the hypercube
+#{H = \{-\gamma_1 + 1, \dots, \gamma_1\}^D} (size #{(2 \gamma_1)^D}), set
+#{z = y + c s}, and accept iff #{z} lies in the centered inner box
+##{B = \bigl\{z \in \ZZ^D : \|z\|_\infty < \gamma_1 - \beta\bigr\}}
+(\citet{§§5.2.1, 5.6}{lyubashevsky2024basic}, \citet{§6.2, alg. 7}{fips204}). Then:}
+
+\ol{
+  \li{The acceptance probability depends only on #{(D, \gamma_1, \beta)} and equals
+  ##{p = \Pr[z \in B] = \left(\frac{2 (\gamma_1 - \beta) - 1}{2 \gamma_1}\right)^D.}}
+  \li{Conditioned on acceptance (#{z \in B}), the response #{z} is uniformly distributed on
+  #{B} and statistically independent of both #{s} and #{c}.}
+}
+
+\proof{
+  \p{Fix any target point #{z \in B}. Each coordinate satisfies
+  #{|z_i| \le \gamma_1 - \beta - 1}, and by assumption #{|(c s)_i| \le \beta}. By the
+  triangle inequality, the unique candidate mask #{y^* = z - c s} satisfies
+  ##{-\gamma_1 + 1 \le z_i - (c s)_i \le \gamma_1 - 1 < \gamma_1, \qquad i = 1, \dots, D,}
+  so #{y^* \in H} for every #{z \in B}.}
+
+  \p{Because #{y} is uniform on #{H} and the shift #{y \mapsto y + c s} is injective, every
+  #{z \in B} occurs with the exact same probability
+  ##{\Pr[z = z_0] = \Pr[y = z_0 - c s] = \frac{1}{(2 \gamma_1)^D}, \qquad \forall\, z_0 \in B.}
+  Summing over all #{|B| = (2 (\gamma_1 - \beta) - 1)^D} points in #{B} yields the
+  secret-independent acceptance probability #{p = |B| / (2 \gamma_1)^D}. Dividing gives the
+  conditional probability #{\Pr[z = z_0 \mid z \in B] = 1 / |B|}, which is uniform on #{B}
+  and independent of #{(s, c)}.}
+}

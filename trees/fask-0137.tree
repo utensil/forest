@@ -1,0 +1,41 @@
+\import{fask-macros}
+\meta{agent-authored}{true}
+\taxon{Theorem}
+\title{Implicit-rejection key encapsulation transform and failure coupling}
+\tag{fask}
+\tag{math}
+\date{2027-01-01}
+
+\p{Let #{\Pi = (\operatorname{Gen}, \operatorname{Enc}, \operatorname{Dec})} be a
+\vocabk{public-key encryption}{fask-0029} scheme satisfying
+\vocabk{chosen-plaintext security}{fask-0029} and #{\delta}-correctness—expected over key
+generation and worst-case over plaintexts:
+##{\mathbb{E}_{(p, s) \leftarrow \operatorname{Gen}}\Bigl[\max_{m} \Pr_{r}\bigl[\operatorname{Dec}(s, \operatorname{Enc}(p, m; r)) \neq m\bigr]\Bigr] \le \delta.}
+Modeling hash functions #{G, H, J} as random oracles (\ref{fask-0036}), the key-binding
+implicit-rejection Fujisaki–Okamoto transform #{\FO^{\not\perp}[\Pi, G, H, J]} (the
+ciphertext-omitting instantiation used in ML-KEM, \citet{§6}{fips203}) constructs a
+\vocabk{key encapsulation mechanism}{fask-0029} whose decapsulation key stores
+#{(s, p, H(p), z)} for a uniform secret fallback seed #{z}:}
+
+\ol{
+  \li{\strong{Encapsulation.} Sample uniform #{m}, derive #{(K, r) = G(m \| H(p))}, set
+  #{c = \operatorname{Enc}(p, m; r)}, and output #{(c, K)}.}
+  \li{\strong{Implicit-rejection decapsulation.} Recover #{m' = \operatorname{Dec}(s, c)},
+  compute #{(K', r') = G(m' \| H(p))}, re-encrypt #{c' = \operatorname{Enc}(p, m'; r')},
+  and return #{K'} if #{c' = c} or the pseudorandom fallback #{\bar{K} = J(z \| c)}
+  otherwise (in constant time, without exposing which branch was taken).}
+}
+
+\p{Then #{\FO^{\not\perp}[\Pi, G, H, J]} achieves \vocabk{IND-CCA security}{fask-0029} in
+both the classical random-oracle model (ROM; modular framework of
+\citek{hofheinz2017modular}) and the quantum random-oracle model (QROM; subsequent
+tightenings removing the extra confirmation hash, \citek{bindel2019tighter}), with concrete
+security loss adding a failure-amplification term scaling as #{O(Q \delta)} in the ROM and
+#{O(Q \sqrt{\delta})} in the QROM for an adversary making #{Q} hash queries (cited, not
+proved here).}
+
+\p{This coupling explains why lattice KEM parameters engineer #{\delta} far below typical
+cryptographic thresholds (e.g., #{\delta \approx 2^{-164.8}} in ML-KEM-768,
+\citet{§3.2, table 1}{fips203}): a quantum adversary using Grover search over encryption
+randomness can search for failing ciphertexts with square-root speedup, magnifying
+#{\delta} into #{\sqrt{\delta}}.}

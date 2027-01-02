@@ -1,0 +1,26 @@
+\import{fask-macros}
+\meta{agent-authored}{true}
+\taxon{Discussion}
+\title{Turning noisy inner products into CCA encapsulation and aborting signatures}
+\tag{fask}
+\tag{math}
+\date{2027-01-01}
+
+\p{Both RSA and elliptic-curve cryptography rely on exact algebraic identities: decrypting
+an honest ciphertext always recovers the exact plaintext, and adding a uniform blinding
+nonce modulo the group order hides a signing key with zero aborts. Lattice schemes over
+#{R_q = \ZZ_q[x] / (x^n + 1)} (\ref{fask-0127}) cannot mimic either behavior because
+security rests on keeping secrets and masking vectors \em{small} inside #{\ZZ_q}.}
+
+\p{In encryption, small secret errors accumulate when an inner product cancels the public
+matrix term, leaving a residual noise polynomial #{\eta} that stays small with overwhelming
+probability yet retains a tiny tail capable of flipping a message bit. Worse, an active
+chosen-ciphertext adversary can probe for failing ciphertexts to leak the secret key unless
+decapsulation verifies re-encryption and substitutes a pseudorandom fallback key on any
+mismatch \citek{hofheinz2017modular}.}
+
+\p{In signatures, masking a small secret #{c s_1} with a bounded nonce #{y} instead of a
+uniform element of #{\ZZ_q} leaves the sum #{z = y + c s_1} skewed toward #{c s_1}. Over
+many signatures, averaging #{z} would expose #{s_1}. The remedy is Fiat–Shamir with aborts:
+reject and restart whenever #{z} lands outside a centered inner box whose probability
+distribution is completely independent of #{s_1} \citet{§§5.6–5.7}{lyubashevsky2024basic}.}

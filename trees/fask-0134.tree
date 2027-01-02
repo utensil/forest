@@ -1,0 +1,52 @@
+\import{fask-macros}
+\meta{agent-authored}{true}
+\title{ML-KEM, ML-DSA, and PQC transfer}
+\tag{fask}
+\tag{math}
+\date{2027-01-01}
+
+\p{With [module learning with errors](fask-0129), [module short integer solution](fask-0129),
+and negacyclic NTT multiplication in place from [[fask-0126]], we assemble the two primary
+standardized lattice schemes: key encapsulation (FIPS 203 ML-KEM) and rejection-sampled
+digital signatures (FIPS 204 ML-DSA). Both schemes face failure and leakage modes absent
+from RSA and elliptic-curve protocols: nonzero decryption failure under ciphertext
+compression and secret-key bias in unrejected linear responses.}
+
+\p{How does ciphertext rounding fix the decryption-failure margin of an implicit-rejection
+KEM, why does rejection sampling erase secret-key bias completely from lattice signatures,
+and what scope boundaries govern modern machine-checked PQC implementations?}
+
+\texfig{\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily,
+  box/.style={draw=black,line width=0.55pt,rounded corners=2pt,
+    execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000},
+    font=\sffamily\footnotesize,minimum height=0.80cm,inner sep=3pt,text width=#1,align=center},
+  arr/.style={-{Stealth[length=2.0mm]},line width=0.58pt},
+  lab/.style={font=\sffamily\scriptsize\itshape,inner sep=1.2pt,align=center,
+    execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}}]
+\path (0,0.45) (11.55,-5.65);
+% Left panel: ML-KEM pipeline
+\draw[black!35,rounded corners=2.5pt,line width=0.45pt] (0.05,0.32) rectangle (5.50,-5.45);
+\node[font=\sffamily\footnotesize\bfseries] at (2.78,-0.02) {FIPS 203 ML-KEM (IND-CCA KEM)};
+\node[box=4.70cm] (K1) at (2.78,-1.05) {Module-LWE PKE ($q=3329,\; R_q^k$)\\{\scriptsize $v - s^\top u \equiv \lceil q/2\rceil m + \eta \pmod q$}};
+\node[box=4.70cm] (K2) at (2.78,-2.78) {Rounding compression ($d_u, d_v$)\\{\scriptsize $\|\eta\|_\infty < (q-1)/4$; ML-KEM-768 $\delta \approx 2^{-164.8}$}};
+\node[box=4.70cm] (K3) at (2.78,-4.55) {$\FO^{\not\perp}$ re-encrypt + fallback $\bar{K}=J(z\|c)$\\{\scriptsize couples $\delta$ into ROM/QROM IND-CCA bound}};
+\draw[arr] (K1.south) -- (K2.north);
+\draw[arr] (K2.south) -- (K3.north);
+% Right panel: ML-DSA pipeline
+\draw[black!35,rounded corners=2.5pt,line width=0.45pt] (6.05,0.32) rectangle (11.50,-5.45);
+\node[font=\sffamily\footnotesize\bfseries] at (8.78,-0.02) {FIPS 204 ML-DSA (EUF/SUF-CMA)};
+\node[box=4.70cm] (D1) at (8.78,-1.05) {Key $t = A s_1 + s_2$ ($q=8380417$)\\{\scriptsize \texttt{Power2Round} drops $d=13$ bits from $t$}};
+\node[box=4.70cm] (D2) at (8.78,-2.78) {Response $z = y + c s_1$, reject if $\|z\|_\infty \ge \gamma_1-\beta$\\{\scriptsize accepted $z$ is uniform on box, independent of $s_1$}};
+\node[box=4.70cm] (D3) at (8.78,-4.55) {Fiat--Shamir + \texttt{MakeHint} ($\le \omega$ ones)\\{\scriptsize unforgeability from SelfTargetMSIS / Module-SIS}};
+\draw[arr] (D1.south) -- (D2.north);
+\draw[arr] (D2.south) -- (D3.north);
+\end{tikzpicture}}
+
+\transclude{fask-0135}
+\transclude{fask-0136}
+\transclude{fask-0137}
+\transclude{fask-0138}
+\transclude{fask-0139}
+\transclude{fask-0140}
+\transclude{fask-0141}
+\transclude{fask-0142}
