@@ -1,0 +1,49 @@
+\import{fask-macros}
+\meta{agent-authored}{true}
+\taxon{Example}
+\title{AES post-affine versus SM4 double-affine #{\FF_{2^8}} S-boxes}
+\tag{fask}
+\tag{math}
+\date{2027-01-01}
+
+\p{Both AES and SM4 instantiate their #{8}-bit S-boxes from the #{\FF_{2^8}} inversion map
+#{I} of \ref{fask-0095}, wrapped in invertible #{\FF_2}-affine transformations to break
+algebraic simplicity (such as the fixed point #{I(0) = 0} and sparse #{\FF_{2^8}} polynomial
+expressions) without degrading differential or linear resistance:}
+
+\ul{
+  \li{\strong{AES S-box (\citet{§5.1.1}{fips197}, \citek{daemen2001wide}).} AES represents
+  #{\FF_{2^8}} as #{\FF_2[x] / (x^8 + x^4 + x^3 + x + 1)} and composes inversion with a
+  single post-affine map #{S_A(x) = A_0(I(x))}, where #{A_0(y)} applies an invertible
+  circulant #{\FF_2}-matrix (summing left cyclic rotations by #{0, 1, 2, 3, 4} bits in
+  standard byte bit order, matching \citet{§5.1.1, eq. (5.3)}{fips197}) and XORs the
+  constant byte #{\mathtt{0x63}}. In particular, #{S_A(\mathtt{0x00}) = \mathtt{0x63}},
+  #{S_A(\mathtt{0x01}) = \mathtt{0x7c}}, and the choice of #{\mathtt{0x63}} eliminates all
+  fixed points (#{S_A(x) = x}) and opposite fixed points
+  (#{S_A(x) = x \oplus \mathtt{0xff}}).}
+  \li{\strong{SM4 S-box (\citek{gbt32907}, \citek{diffie2008sms4}).} SM4 represents
+  #{\FF_{2^8}} via the irreducible polynomial #{x^8 + x^7 + x^6 + x^5 + x^4 + x^2 + 1} and
+  applies the \em{same} invertible #{\FF_2}-affine map #{A_1} (MSB-first right-circulant
+  matrix with first row #{\mathtt{0xd3}}, plus constant #{\mathtt{0xd3}}) both before and
+  after inversion:
+  ##{S_B(x) = \bigl(A_1 \circ I \circ A_1\bigr)(x).}
+  Evaluating at key bytes gives #{S_B(\mathtt{0x00}) = \mathtt{0xd6}},
+  #{S_B(\mathtt{0x01}) = \mathtt{0x90}}, and #{S_B(\mathtt{0xff}) = \mathtt{0x48}} (unlike
+  AES, SM4's S-box retains one fixed point, #{S_B(\mathtt{0xab}) = \mathtt{0xab}}, and zero
+  opposite fixed points).}
+}
+
+\p{Because all finite fields of order #{2^8} are isomorphic (\ref{fask-0019}), changing
+between the AES and SM4 irreducible polynomials is itself an invertible #{\FF_2}-linear
+change of basis on #{\FF_2^8}. By \ref{fask-0095} and \ref{fask-0096}, both S-boxes inherit
+#{\delta = 4} (peak differential probability #{4/256 = 2^{-6}}) from #{\FF_{2^8}} inversion,
+which is optimal among power permutations on even-degree binary fields (dropping the
+power-map restriction opens the \em{Big APN Problem}: an APN permutation on #{\FF_{2^6}} was
+found by \citek{browning2010apn}, while existence on #{\FF_{2^8}} remains open). Likewise,
+the binary Kloosterman-sum bound (cited, not proved here) gives
+#{|W_I(a, b) - 1| \le 2^{n/2 + 1}} for #{a, b \neq 0}, which tightens to
+#{|W_I(a, b)| \le 2^{n/2 + 1}} for even #{n \ge 2} because #{W_I(a, b) \equiv 0 \pmod{4}};
+at #{n = 8} the bound #{+32} is attained (\citek{nyberg1994differentially}), so both S-boxes
+share #{\nl = 112} (maximum linear correlation #{32/256 = 2^{-3}}). Their cryptographic
+divergence comes not from the S-box layer, but from how rounds combine S-boxes across the
+#{128}-bit state in the round diffusion layer.}

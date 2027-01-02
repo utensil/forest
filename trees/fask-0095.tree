@@ -1,0 +1,56 @@
+\import{fask-macros}
+\meta{agent-authored}{true}
+\taxon{Theorem}
+\title{Differential uniformity of finite-field inversion on #{\FF_{2^n}}}
+\tag{fask}
+\tag{math}
+\date{2027-01-01}
+
+\p{For any integer #{n \ge 1}, define the inversion permutation #{I : \FF_{2^n} \to \FF_{2^n}}
+by #{I(0) = 0} and #{I(x) = x^{-1}} for #{x \in \FF_{2^n}^\times} (equivalently,
+#{I(x) = x^{2^n - 2}} for all #{n \ge 2}). Then its \vocabk{differential uniformity}{fask-0093}
+is determined solely by the parity of #{n}:
+##{\delta(I) = \begin{cases} 2 & \text{if } n \text{ is odd (APN)}, \\ 4 & \text{if } n \text{ is even} \end{cases}}
+\citek{nyberg1994differentially}.}
+
+\proof{
+  \p{Fix #{\alpha \in \FF_{2^n}^\times} and #{\beta \in \FF_{2^n}}, and count solutions
+  #{x \in \FF_{2^n}} to #{I(x + \alpha) + I(x) = \beta} (in characteristic #{2}, addition
+  and subtraction coincide). When #{\beta = 0}, bijectivity of #{I} and #{\alpha \neq 0}
+  yield #{0} solutions, so assume #{\beta \neq 0}.}
+
+  \p{First test the two pole points #{x \in \{0, \alpha\}}. Both satisfy
+  #{I(x + \alpha) + I(x) = \alpha^{-1}}, so #{0} and #{\alpha} are solutions if and only if
+  #{\beta = \alpha^{-1}} (contributing #{2} solutions in that case and #{0} otherwise).}
+
+  \p{Next test #{x \in \FF_{2^n} \setminus \{0, \alpha\}}. Multiplying
+  #{(x + \alpha)^{-1} + x^{-1} = \beta} by #{x(x + \alpha)} yields
+  #{\alpha = \beta(x^2 + \alpha x)}. Setting #{z = x / \alpha} (so #{z \notin \{0, 1\}}) and
+  #{c = (\alpha \beta)^{-1} \in \FF_{2^n}^\times} transforms the equation into the quadratic
+  ##{z^2 + z = c.}}
+
+  \p{Consider the #{\FF_2}-linear map #{\wp(z) = z^2 + z} and the field trace
+  #{\Tr(z) = \sum_{i=0}^{n-1} z^{2^i}} on #{\FF_{2^n}}. On #{\FF_{2^n}} we have
+  ##{\Tr(z)^2 + \Tr(z) = \Tr(z^2 + z) = z^{2^n} + z = 0,}
+  so #{\Tr} maps #{\FF_{2^n}} into #{\FF_2} and vanishes on #{\operatorname{im}(\wp)}. The
+  kernel of #{\wp} is #{\FF_2} of dimension #{1}, so #{\operatorname{im}(\wp)} has dimension
+  #{n - 1}; meanwhile, #{\Tr} is nonzero (a degree-#{2^{n-1}} polynomial cannot vanish on
+  all #{2^n} elements), so #{\ker(\Tr)} also has dimension #{n - 1}.}
+
+  \p{Equality of dimensions therefore forces #{\operatorname{im}(\wp) = \ker(\Tr)}. Hence
+  #{z^2 + z = c} has #{2} distinct solutions in #{\FF_{2^n}} if #{\Tr(c) = 0} and #{0}
+  solutions if #{\Tr(c) = 1}.}
+
+  \p{When #{\beta \neq \alpha^{-1}}, the pole points fail and #{z^2 + z = c} contributes at
+  most #{2} solutions, so #{D_I(\alpha, \beta) \le 2}. When #{\beta = \alpha^{-1}}, the
+  pole points supply #{2} solutions and #{c = 1} yields #{z^2 + z = 1} (whose roots cannot
+  be #{0} or #{1}), with trace
+  ##{\Tr(1) = \sum_{i=0}^{n-1} 1 = n \bmod 2.}}
+
+  \p{If #{n} is odd, #{\Tr(1) = 1}, so #{z^2 + z = 1} has no root in #{\FF_{2^n}} and
+  #{D_I(\alpha, \alpha^{-1}) = 2}, proving #{\delta(I) = 2}. If #{n} is even,
+  #{\Tr(1) = 0}, so #{z^2 + z = 1} has #{2} distinct roots #{\omega, \omega^2 \in \FF_{2^n}}
+  generating #{\FF_4 \subseteq \FF_{2^n}}, giving the #{4} distinct solutions
+  ##{x \in \{0,\, \alpha,\, \alpha \omega,\, \alpha \omega^2\}}
+  and proving #{\delta(I) = 4}.}
+}

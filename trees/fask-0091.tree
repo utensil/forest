@@ -1,0 +1,47 @@
+\import{fask-macros}
+\meta{agent-authored}{true}
+\title{Binary fields and inversion S-boxes}
+\tag{fask}
+\tag{math}
+\date{2027-01-01}
+
+\p{Both AES and SM4 isolate all nonlinearity inside an #{8}-bit substitution box (S-box)
+built from multiplicative inversion in #{\FF_{2^8}}. Quantifying S-box resistance through
+differential uniformity and Walsh–Hadamard nonlinearity explains why inversion is optimal
+among even-dimension power permutations and why AES and SM4 achieve identical local metrics
+despite choosing different irreducible polynomials and affine wrappers.}
+
+\p{How are differential uniformity and nonlinearity defined on #{\FF_2^n}, why does
+#{\FF_{2^n}} inversion achieve #{\delta = 2} for odd #{n} versus #{\delta = 4} for even
+#{n}, and why do AES's post-affine map and SM4's double-affine map preserve both metrics?}
+
+\texfig{\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily,
+  box/.style={draw=black,line width=0.55pt,rounded corners=2pt,
+    execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000},
+    font=\sffamily\footnotesize,minimum height=1.55cm,inner sep=3.5pt,text width=#1,align=center},
+  arr/.style={-{Stealth[length=2.1mm]},line width=0.6pt},
+  lab/.style={font=\sffamily\scriptsize\itshape,inner sep=1.5pt,align=center,
+    execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}}]
+\path (0,0.40) (11.55,-4.95);
+\node[font=\sffamily\footnotesize\bfseries,anchor=west] at (0.05,0.08) {Inversion S-boxes: affine invariance preserves $\delta = 4$ and $\operatorname{nl} = 112$ across AES and SM4};
+\node[box=10.80cm,minimum height=1.05cm] (INV) at (5.78,-0.88) {\textbf{Core nonlinear map $I(x) = x^{254}$ on $\mathbb{F}_{2^8}$ ($0 \mapsto 0$, $x \mapsto x^{-1}$)}\\
+  Nyberg parity ($n = 8$ even): $\delta(I) = 4$ ($\mathbb{F}_4 \subseteq \mathbb{F}_{2^8}$),\quad Kloosterman spectrum: $\operatorname{nl}(I) = 112$};
+\node[box=5.10cm] (AES) at (2.90,-3.55) {\textbf{AES S-box (FIPS 197)}\\
+  $\mathbb{F}_2[x]/(x^8{+}x^4{+}x^3{+}x{+}1)$\\
+  post-affine $S_A = A_0 \circ I$ ($c_0 = \mathtt{0x63}$)\\
+  $\delta = 4$,\quad $\operatorname{nl} = 112$,\quad $0$ fixed points};
+\node[box=5.10cm] (SM4) at (8.66,-3.55) {\textbf{SM4 S-box (GB/T 32907)}\\
+  $\mathbb{F}_2[x]/(x^8{+}x^7{+}x^6{+}x^5{+}x^4{+}x^2{+}1)$\\
+  double-affine $S_B = A_1 \circ I \circ A_1$ ($c_1 = \mathtt{0xd3}$)\\
+  $\delta = 4$,\quad $\operatorname{nl} = 112$,\quad $1$ fixed point ($\mathtt{0xab}$)};
+\draw[arr] (2.90,0 |- INV.south) -- node[lab,midway,right=1.5mm] {post-affine} (2.90,0 |- AES.north);
+\draw[arr] (8.66,0 |- INV.south) -- node[lab,midway,right=1.5mm] {basis change + double-affine} (8.66,0 |- SM4.north);
+\node[lab] at (5.78,-4.65) {field isomorphism and invertible $\mathbb{F}_2$-affine wrappers leave DDT and Walsh spectra invariant};
+\end{tikzpicture}}
+
+\transclude{fask-0092}
+\transclude{fask-0093}
+\transclude{fask-0094}
+\transclude{fask-0095}
+\transclude{fask-0096}
+\transclude{fask-0097}
