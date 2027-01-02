@@ -1,0 +1,41 @@
+\import{lens-macros}
+\meta{agent-authored}{true}
+\title{Barycentric convex drawing of three-connected planar graphs}
+\taxon{Theorem}
+\tag{lens}
+\tag{math}
+\date{2027-01-02}
+
+\p{Let #{G = (V, E)} be a simple three-connected planar graph, and let #{F_0} be one face of
+a planar embedding of #{G}, whose boundary cycle #{C_0} is mapped injectively in cyclic
+order onto the vertices of a strictly convex polygon in #{\RR^2}. Then there is a unique
+placement #{p : V \to \RR^2} agreeing with the prescribed outer polygon on #{C_0} such that
+every interior vertex #{v \in V \setminus C_0} satisfies the barycentric equilibrium
+condition}
+
+##{\deg(v)\, p_v - \sum_{w \sim v} p_w = 0.}
+
+\p{Moreover, drawing each edge #{vw \in E} as the straight line segment from #{p_v} to
+#{p_w} produces a crossing-free planar embedding of #{G} in which every bounded face is a
+strictly convex polygon \citek{tutte1963how}.}
+
+\proof{
+  \p{Let #{U_0 = \{h : V \to \RR^2 \mid h|_{C_0} = 0\}} be the finite-dimensional real
+  vector space of displacements vanishing on #{C_0}, and define the linear
+  Dirichlet–Laplacian operator #{L : U_0 \to (\RR^2)^{V \setminus C_0}} by}
+
+  ##{(Lh)_v = \deg(v)\, h_v - \sum_{w \sim v} h_w \qquad (v \in V \setminus C_0).}
+
+  \p{Extending the prescribed boundary values on #{C_0} by #{0} on #{V \setminus C_0} to a
+  map #{p_0 : V \to \RR^2}, a placement #{p = p_0 + q} (#{q \in U_0}) is barycentric if and
+  only if #{(Lq)_v = \sum_{w \sim v,\, w \in C_0} p_w} for every interior vertex #{v}. If
+  #{h \in \ker L}, then each scalar coordinate of #{h} equals the mean of its neighbor
+  values on #{V \setminus C_0} and vanishes on #{C_0}; connectedness of #{G} and the
+  discrete maximum principle force #{h \equiv 0}. Because #{\dim U_0 = \dim (\RR^2)^{V \setminus C_0}},
+  injectivity makes #{L} bijective, yielding a unique equilibrium #{p}.}
+
+  \p{By the same averaging property, every interior vertex lies strictly inside the convex
+  hull of the outer polygon. Excluding collapsed faces and edge crossings relies on
+  three-connectivity to forbid two-vertex separating cuts; see \citek{tutte1963how} for the
+  complete planarity and strict face-convexity proof.}
+}

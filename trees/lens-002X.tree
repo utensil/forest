@@ -1,0 +1,81 @@
+\import{lens-macros}
+\meta{agent-authored}{true}
+\title{Balancing planar triangulations by barycenters and tangent circles}
+\taxon{Discussion}
+\tag{lens}
+\tag{math}
+\date{2027-01-02}
+
+\p{Suppose a simple planar graph or triangulation #{G = (V, E)} is given only by its
+incidence list, with no vertex coordinates. Two canonical constructions illustrate the
+spectrum from chosen boundary conditions to discrete conformal rigidity. In a
+\strong{barycentric drawing} (or harmonic spring layout), one pins the vertices of one
+chosen outer face to a strictly convex polygon and minimizes the quadratic edge energy}
+
+##{E(p) = \frac{1}{2} \sum_{vw \in E} |p_v - p_w|^2,}
+
+\p{so that every interior vertex sits at the average of its neighbors. In a
+\strong{circle packing}, each vertex #{v \in V} is realized by a disk #{D_v} with
+disjoint interiors such that two disks are externally tangent whenever their vertices share
+an edge. The visual below places both constructions side by side on the octahedral graph
+#{K_{2,2,2}}.}
+
+\texfig{\definecolor{vBlue}{HTML}{1F5A96}
+\definecolor{vTeal}{HTML}{1B8A7A}
+\definecolor{vOrange}{HTML}{C85A17}
+\begin{tikzpicture}[x=1cm, y=1cm, font=\sffamily, execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}]
+  \begin{scope}[shift={(0.00, 0.00)}]
+    \draw[vBlue, line width=1.45pt] (0.000,1.450) -- (-1.256,-0.725);
+    \draw[vBlue, line width=1.45pt] (-1.256,-0.725) -- (1.256,-0.725);
+    \draw[vBlue, line width=1.45pt] (1.256,-0.725) -- (0.000,1.450);
+    \draw[vTeal, line width=1.15pt] (-0.000,-0.290) -- (-1.256,-0.725);
+    \draw[vTeal, line width=1.15pt] (-0.000,-0.290) -- (1.256,-0.725);
+    \draw[vTeal, line width=1.15pt] (0.251,0.145) -- (1.256,-0.725);
+    \draw[vTeal, line width=1.15pt] (0.251,0.145) -- (0.000,1.450);
+    \draw[vTeal, line width=1.15pt] (-0.251,0.145) -- (0.000,1.450);
+    \draw[vTeal, line width=1.15pt] (-0.251,0.145) -- (-1.256,-0.725);
+    \draw[vOrange, line width=1.25pt] (-0.000,-0.290) -- (0.251,0.145);
+    \draw[vOrange, line width=1.25pt] (0.251,0.145) -- (-0.251,0.145);
+    \draw[vOrange, line width=1.25pt] (-0.251,0.145) -- (-0.000,-0.290);
+    \fill[vBlue] (0.000,1.450) circle (2.3pt);
+    \fill[vBlue] (-1.256,-0.725) circle (2.3pt);
+    \fill[vBlue] (1.256,-0.725) circle (2.3pt);
+    \fill[vOrange] (-0.000,-0.290) circle (2.3pt);
+    \fill[vOrange] (0.251,0.145) circle (2.3pt);
+    \fill[vOrange] (-0.251,0.145) circle (2.3pt);
+    \node[font=\footnotesize\bfseries, align=center] at (0.00,-1.88) {(a) Tutte barycentric balance\\[-1pt]\normalfont\scriptsize exact $r = \tfrac{1}{5} R$ on $K_{2,2,2}$};
+  \end{scope}
+  \begin{scope}[shift={(5.35, 0.00)}]
+    \fill[vBlue!10] (0,0) circle (1.480);
+    \draw[vBlue, line width=1.35pt, densely dashed] (0,0) circle (1.480);
+    \fill[vTeal!18] (0.867,0.000) circle (0.613);
+    \draw[vTeal, line width=1.25pt] (0.867,0.000) circle (0.613);
+    \fill[vTeal!18] (0.000,0.867) circle (0.613);
+    \draw[vTeal, line width=1.25pt] (0.000,0.867) circle (0.613);
+    \fill[vTeal!18] (-0.867,0.000) circle (0.613);
+    \draw[vTeal, line width=1.25pt] (-0.867,0.000) circle (0.613);
+    \fill[vTeal!18] (0.000,-0.867) circle (0.613);
+    \draw[vTeal, line width=1.25pt] (0.000,-0.867) circle (0.613);
+    \fill[vOrange!24] (0,0) circle (0.254);
+    \draw[vOrange, line width=1.30pt] (0,0) circle (0.254);
+    \draw[black!55, line width=0.75pt] (0.867,0.000) -- (0.000,0.867);
+    \draw[black!55, line width=0.75pt] (0,0) -- (0.867,0.000);
+    \draw[vBlue!80, densely dotted, line width=0.8pt, -{Stealth[length=1.4mm]}] (0.867,0.000) -- (1.480,0.000);
+    \fill[vTeal] (0.867,0.000) circle (2.0pt);
+    \draw[black!55, line width=0.75pt] (0.000,0.867) -- (-0.867,0.000);
+    \draw[black!55, line width=0.75pt] (0,0) -- (0.000,0.867);
+    \draw[vBlue!80, densely dotted, line width=0.8pt, -{Stealth[length=1.4mm]}] (0.000,0.867) -- (0.000,1.480);
+    \fill[vTeal] (0.000,0.867) circle (2.0pt);
+    \draw[black!55, line width=0.75pt] (-0.867,0.000) -- (0.000,-0.867);
+    \draw[black!55, line width=0.75pt] (0,0) -- (-0.867,0.000);
+    \draw[vBlue!80, densely dotted, line width=0.8pt, -{Stealth[length=1.4mm]}] (-0.867,0.000) -- (-1.480,0.000);
+    \fill[vTeal] (-0.867,0.000) circle (2.0pt);
+    \draw[black!55, line width=0.75pt] (0.000,-0.867) -- (0.867,0.000);
+    \draw[black!55, line width=0.75pt] (0,0) -- (0.000,-0.867);
+    \draw[vBlue!80, densely dotted, line width=0.8pt, -{Stealth[length=1.4mm]}] (0.000,-0.867) -- (0.000,-1.480);
+    \fill[vTeal] (0.000,-0.867) circle (2.0pt);
+    \fill[vOrange] (0,0) circle (2.0pt);
+    \node[font=\scriptsize, text=vBlue] at (1.58,1.22) {$C_\infty$};
+    \node[font=\footnotesize\bfseries, align=center] at (0.00,-1.88) {(b) Tangent circle packing\\[-1pt]\normalfont\scriptsize radii $\sqrt{2}-1$, $1$, outer $\sqrt{2}+1$};
+  \end{scope}
+\end{tikzpicture}}
