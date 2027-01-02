@@ -1,0 +1,33 @@
+\import{fask-macros}
+\meta{agent-authored}{true}
+\taxon{Example}
+\title{ML-DSA-65 norm checks, abort rate, and threshold-signing cost}
+\tag{fask}
+\tag{math}
+\date{2027-01-01}
+
+\p{NIST FIPS 204 ML-DSA-65 targets NIST Category 3 over #{R_{8380417} = \ZZ_q[x]/(x^{256}+1)}
+with matrix dimensions #{(k, \ell) = (6, 5)}, dropped public-key bits #{d = 13}, secret
+bound #{\eta = 4}, challenge Hamming weight #{\tau = 49} (#{\beta = \tau \eta = 196}),
+masking bound #{\gamma_1 = 2^{19}}, low-order rounding range
+#{\gamma_2 = (q - 1) / 32 = 261888}, and hint cap #{\omega = 55}
+(\citet{§4, tables 1–2}{fips204}). Its public key occupies #{1952} bytes and each signature
+occupies #{3309} bytes:}
+
+\ul{
+  \li{\strong{Quantifying the abort rate.} In \ref{fask-0139}, the masking dimension is
+  #{D = n \ell = 256 \cdot 5 = 1280}. The #{z}-norm check #{\|z\|_\infty < \gamma_1 - \beta}
+  alone accepts with probability
+  ##{p_z = \left(\frac{2 (2^{19} - 196) - 1}{2^{20}}\right)^{1280} \approx \exp\left(-\frac{1280 \cdot 196.5}{2^{19}}\right) \approx 0.619.}
+  Combining this with the low-order #{r_0} rejection check
+  (#{\|r_0\|_\infty < \gamma_2 - \beta} across #{6 \cdot 256 = 1536} coefficients) and the
+  hint-weight check (#{\le \omega = 55}) brings the overall acceptance probability to roughly
+  #{1 / 5.1}, giving an expected #{5.1} signing iterations per signature.}
+  \li{\strong{Why aborts dominate threshold signing.} In single-party signing, #{5.1}
+  in-memory loops add negligible latency. In a distributed threshold protocol where #{t}
+  signers jointly produce a standard FIPS 204 ML-DSA signature without modifying the
+  verifier, every rejection forces the parties to discard their commitments and run a fresh
+  multi-round interaction (or pre-commit multiple parallel mask batches). Designing
+  low-round threshold ML-DSA protocols around this rejection cost is the central focus of
+  note \code{000001} in \citek{anthropic2026cryptonotes}.}
+}

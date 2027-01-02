@@ -1,0 +1,50 @@
+\import{fask-macros}
+\meta{agent-authored}{true}
+\taxon{Proposition}
+\title{Rounding compression and decryption-failure threshold for Module-LWE encryption}
+\tag{fask}
+\tag{math}
+\date{2027-01-01}
+
+\p{Over #{R_q = \ZZ_q[x] / (x^n + 1)} (\ref{fask-0127}) with odd prime #{q} and module rank
+#{k}, consider Module-LWE public-key encryption with public key #{(A, t = A s + e)} and
+encryption of a bit vector #{m \in \{0, 1\}^n} using small polynomials #{r, e_1 \in R^k}
+and #{e_2 \in R}:
+##{u' = A^\top r + e_1, \qquad v' = t^\top r + e_2 + \left\lceil \frac{q}{2} \right\rceil m.}
+Ciphertext coefficients are compressed and decompressed by
+##{C_d(x) = \left\lfloor \frac{2^d}{q}\,x \right\rceil \bmod 2^d, \qquad D_d(y) = \left\lfloor \frac{q}{2^d}\,y \right\rceil,}
+yielding reconstructed vectors #{u = D_{d_u}(C_{d_u}(u')) = u' + \Delta_u} and
+#{v = D_{d_v}(C_{d_v}(v')) = v' + \Delta_v}. Then:}
+
+\ol{
+  \li{Every compression error coefficient satisfies
+  ##{|\Delta_{u, i}| \le \left\lfloor \frac{q}{2^{d_u + 1}} + \frac{1}{2} \right\rfloor, \qquad |\Delta_{v, i}| \le \left\lfloor \frac{q}{2^{d_v + 1}} + \frac{1}{2} \right\rfloor.}}
+  \li{Decryption computes #{w = v - s^\top u = \lceil q / 2 \rceil m + \eta \bmod q} with
+  combined noise
+  ##{\eta = e^\top r + e_2 + \Delta_v - s^\top (e_1 + \Delta_u),}
+  and nearest-endpoint decoding recovers all #{n} bits of #{m} unambiguously whenever
+  #{\|\eta\|_\infty < (q - 1) / 4}, giving decryption-failure probability
+  #{\delta = \Pr\bigl[\|\eta\|_\infty \ge (q - 1) / 4\bigr]}}
+}
+\p{(\citet{§§4.2.1, 5.1–5.3}{fips203}, \citet{§4.3}{lyubashevsky2024basic}).}
+
+\proof{
+  \p{For (1), set #{\tilde{y} = \lfloor (2^d / q) x \rceil}, so
+  #{|\tilde{y} - (2^d / q) x| \le 1 / 2} (taking #{y = \tilde{y} \bmod 2^d} wraps
+  #{\tilde{y} = 2^d} to #{y = 0}, which shifts #{(q / 2^d)\tilde{y} = q} to #{0 \equiv q \pmod q}).
+  Multiplying by #{q / 2^d} yields #{|(q / 2^d) \tilde{y} - x| \le q / 2^{d + 1}}, and
+  rounding #{(q / 2^d) y} to the nearest integer adds at most #{1 / 2}. Because the centered
+  residual modulo #{q} is an integer, its magnitude is at most
+  #{\lfloor q / 2^{d + 1} + 1 / 2 \rfloor}.}
+
+  \p{For (2), substituting #{t = A s + e}, #{u = A^\top r + e_1 + \Delta_u}, and
+  #{v = t^\top r + e_2 + \lceil q / 2 \rceil m + \Delta_v} cancels the public matrix term
+  #{(A s)^\top r = s^\top A^\top r}:
+  ##{w = v - s^\top u = \left\lceil \frac{q}{2} \right\rceil m + \bigl(e^\top r + e_2 + \Delta_v - s^\top (e_1 + \Delta_u)\bigr) = \left\lceil \frac{q}{2} \right\rceil m + \eta.}}
+
+  \p{For an odd prime #{q}, #{\lceil q / 2 \rceil = (q + 1) / 2}, whose distance from #{0}
+  on the circle #{\ZZ_q} is #{(q - 1) / 2}. Whenever #{|\eta_i| < (q - 1) / 4}, the
+  centered residue #{w_i} stays strictly closer to #{0} (for #{m_i = 0}) or to
+  #{(q + 1) / 2} (for #{m_i = 1}) than to the opposite endpoint, so rounding recovers
+  #{m_i} without error.}
+}

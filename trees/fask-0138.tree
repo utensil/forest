@@ -1,0 +1,33 @@
+\import{fask-macros}
+\meta{agent-authored}{true}
+\taxon{Example}
+\title{ML-KEM-768 encapsulation, compression, and implicit rejection walkthrough}
+\tag{fask}
+\tag{math}
+\date{2027-01-01}
+
+\p{NIST FIPS 203 recommends ML-KEM-768 as its default post-quantum key encapsulation
+parameter set (\citet{§§6, 8, tables 2–3}{fips203}). It works in
+#{R_{3329} = \ZZ_{3329}[x] / (x^{256} + 1)} with module rank #{k = 3}, centered binomial
+noise parameters #{\eta_1 = \eta_2 = 2} (coefficients in #{\{-2, -1, 0, 1, 2\}}), and
+compression bit-widths #{d_u = 10}, #{d_v = 4}:}
+
+\ul{
+  \li{\strong{Key and ciphertext sizes.} The public encapsulation key encodes the #{3}
+  uncompressed polynomials of #{t} at #{12} bits per coefficient plus a #{32}-byte matrix
+  seed: #{384 \cdot 3 + 32 = 1184} bytes. Compressing #{u'} to #{d_u = 10} bits and #{v'}
+  to #{d_v = 4} bits packs the ciphertext into #{32 (10 \cdot 3 + 4) = 1088} bytes, while
+  the decapsulation key occupies #{768 \cdot 3 + 96 = 2400} bytes and the shared secret
+  #{K} is #{32} bytes.}
+  \li{\strong{Rounding error versus decoding margin.} By \ref{fask-0136}, compression
+  introduces coefficient errors bounded by
+  #{\lfloor 3329 / 2^{11} + 1/2 \rfloor = 2} in #{\Delta_u} and
+  #{\lfloor 3329 / 2^{5} + 1/2 \rfloor = 104} in #{\Delta_v}, leaving ample headroom below
+  the unambiguous decoding threshold #{(3329 - 1) / 4 = 832} (every noise magnitude up to
+  #{831} decodes cleanly). Tail analysis of the centered binomial products puts the
+  decryption-failure rate at #{\delta \approx 2^{-164}}.}
+  \li{\strong{Constant-time implicit rejection.} During decapsulation (\citet{alg. 18}{fips203}),
+  both the candidate key #{K'} and the fallback #{\bar{K} = J(z \| c)} are computed before
+  selecting between them in constant time according to #{c' = c}, ensuring the rejection
+  flag never leaks through timing or output errors (\ref{fask-0137}).}
+}

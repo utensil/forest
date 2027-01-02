@@ -1,0 +1,34 @@
+\import{fask-macros}
+\meta{agent-authored}{true}
+\taxon{Remark}
+\title{Post-quantum verification scope and the hash-based contrast}
+\tag{fask}
+\tag{math}
+\date{2027-01-01}
+
+\p{Standardized lattice schemes form the largest applied focus of the pinned corpus
+\citek{anthropic2026cryptonotes} (commit \code{a9d52cd52f}), making the boundary between
+engineering optimization, machine-checked specification, and formal trust base especially
+concrete:}
+
+\ul{
+  \li{\strong{Optimized NTT, Keccak, and Lean specifications.} Note \code{000003} develops
+  vectorized constant-time implementations of ML-KEM, ML-DSA, and SHA-3 (combining
+  multi-state Keccak pipelining with an inverse NTT that eliminates almost all intermediate
+  modular reductions) paired with Lean 4 functional proofs over C and assembly, while note
+  \code{000014} transcribes FIPS 203 (\citek{fips203}), FIPS 204 (\citek{fips204}), and
+  FIPS 205 (\citek{fips205}) clause by clause.}
+  \li{\strong{Binary-level security proof scope (\code{000007} and \code{000015}).} Note
+  \code{000007} proves EUF-CMA security directly over compiled ML-DSA machine code on top
+  of the x86-64/AArch64 processor semantics of \code{000015}. That machine-level guarantee
+  carries explicit scope boundaries: it covers the internal algorithms (Algorithms 6–8 of
+  \citek{fips204}), relies on the trusted instruction semantics and equal-trace
+  constant-time assumption of \code{000015}, and leaves the runtime of the security
+  reduction unbounded rather than proving a tight concrete execution-time bound.}
+  \li{\strong{Hash-only backup (FIPS 205 SLH-DSA).} Should an unexpected algebraic break
+  ever weaken module lattices over #{R_q}, NIST standardized a parallel stateless
+  hash-based signature family, SLH-DSA (\citek{fips205}), whose security rests solely on
+  symmetric hash properties (\ref{fask-0034}) at the cost of much larger signatures and
+  slower signing; its Merkle-tree and few-time signature machinery lies outside the present
+  core.}
+}

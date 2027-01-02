@@ -1,0 +1,35 @@
+\import{fask-macros}
+\meta{agent-authored}{true}
+\taxon{Theorem}
+\title{Implicit-rejection key encapsulation transform and failure coupling}
+\tag{fask}
+\tag{math}
+\date{2027-01-01}
+
+\p{Let #{\Pi = (\operatorname{Gen}, \operatorname{Enc}, \operatorname{Dec})} be a
+\vocabk{public-key encryption}{fask-0029} scheme satisfying
+\vocabk{chosen-plaintext security}{fask-0029} with worst-case decryption-failure probability
+at most #{\delta} (over honest encryption randomness). Modeling hash functions #{G, H, J} as
+random oracles (\ref{fask-0036}), the implicit-rejection Fujisaki–Okamoto transform
+#{\FO^{\not\perp}[\Pi, G, H, J]} constructs a \vocabk{key encapsulation mechanism}{fask-0029}
+whose decapsulation key stores #{(s, k, H(k), z)} for a uniform secret fallback seed #{z}:}
+
+\ol{
+  \li{\strong{Encapsulation.} Sample uniform #{m}, derive #{(K, r) = G(m \| H(k))}, set
+  #{c = \operatorname{Enc}(k, m; r)}, and output #{(c, K)}.}
+  \li{\strong{Implicit-rejection decapsulation.} Recover #{m' = \operatorname{Dec}(s, c)},
+  compute #{(K', r') = G(m' \| H(k))}, re-encrypt #{c' = \operatorname{Enc}(k, m'; r')},
+  and return #{K'} if #{c' = c} or the pseudorandom fallback #{\bar{K} = J(z \| c)}
+  otherwise (in constant time, without exposing which branch was taken).}
+}
+
+\p{Then #{\FO^{\not\perp}[\Pi, G, H, J]} achieves IND-CCA security in
+both the classical random-oracle model (ROM) and the quantum random-oracle model (QROM),
+with concrete security loss adding a failure-amplification term scaling as #{O(q \delta)}
+in the ROM and #{O(q \sqrt{\delta})} in the QROM for an adversary making #{q} hash queries
+(cited, not proved here; \citek{hofheinz2017modular}, \citet{§6}{fips203}).}
+
+\p{This coupling explains why lattice KEM parameters engineer #{\delta} far below typical
+cryptographic thresholds (e.g., #{\delta \approx 2^{-164}} in ML-KEM-768): a quantum
+adversary using Grover search over encryption randomness can search for failing ciphertexts
+with square-root speedup, magnifying #{\delta} into #{\sqrt{\delta}}.}
