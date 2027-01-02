@@ -8,8 +8,9 @@
 \date{2027-01-02}
 
 \p{To separate latency, energy, and evidence trade-offs at deployment time,
-refine the inference coordinates of the \vocabk{lifecycle cost vector}{ftip-005H}
-into three distinct components (\citet{Resource costs in neural
+refine the inference-time compute, latency, energy, and verifier coordinates of
+the \vocabk{lifecycle cost vector}{ftip-005H} into three
+\newvocab{inference resource coordinates} (\citet{Resource costs in neural
 computation}{butkus2026multiresource}; \citek{fernandez2026energy}):}
 
 \ol{
@@ -21,19 +22,22 @@ computation}{butkus2026multiresource}; \citek{fernandez2026energy}):}
   tool and verifier calls consumed for a single task decision.}
 }
 
-\p{Let #{\Lambda\subseteq\mathbb R_+^d} be a declared set of price vectors
-equipped with a deployment price law #{\nu}. A
-\newvocab{price-conditioned protocol family} is a measurable map
-#{\boldsymbol\lambda\mapsto P(\cdot\,;\boldsymbol\lambda)\in\mathfrak P_f(M_0)}
-that receives the declared price vector #{\boldsymbol\lambda\in\Lambda} as an
-explicit control input, together with a charged control-and-adaptation overhead
-#{C_0(P)\in\mathbb R_+^d} (\citet{Trial-adaptive use of
-resources}{butkus2026multiresource}).}
+\p{Let #{\Lambda\subseteq\mathbb R_+^d} be a measurable set of declared price
+vectors equipped with a deployment price law #{\nu}. A
+\newvocab{price-conditioned protocol family} is a map
+#{\boldsymbol\lambda\mapsto P_{\boldsymbol\lambda}\in\mathfrak P_f(M_0)} on
+#{\Lambda} such that #{\boldsymbol\lambda\mapsto J_{\mathrm{ev}}(P_{\boldsymbol\lambda})}
+and #{\boldsymbol\lambda\mapsto\mathbb E[C(P_{\boldsymbol\lambda})]} are
+#{\nu}-integrable, together with a charged one-off control-and-adaptation
+overhead #{\mathbf C_{\mathrm{ctrl}}\in\mathbb R_+^d} entering the
+#{\nu}-averaged lifecycle cost
+#{\mathbf C_{\mathrm{ctrl}}+\int_\Lambda \mathbb E[C(P_{\boldsymbol\lambda})]\,d\nu(\boldsymbol\lambda)}
+(\citet{Trial-adaptive use of resources}{butkus2026multiresource}).}
 
-\p{Evaluating a price-conditioned protocol when #{\boldsymbol\lambda} is
-declared as an input is a well-posed normative comparison, provided #{C_0(P)}
-is charged to the lifecycle vector. The inverse problem of inferring an
-implicit price vector #{\boldsymbol\lambda} from observed behavior is
-non-identifiable at Pareto vertices (where an entire cone of
-prices selects the same point) and impossible at unsupported non-convex points
-such as #{B} in \ref{ftip-00PO}.}
+\p{Evaluating a price-conditioned protocol family when #{\boldsymbol\lambda} is
+declared as an input is a well-posed normative comparison, provided
+#{\mathbf C_{\mathrm{ctrl}}} is charged to the lifecycle vector. The inverse
+problem of inferring an implicit price vector #{\boldsymbol\lambda} from
+observed behavior is non-identifiable at Pareto vertices (where an entire cone
+of prices selects the same point) and impossible at unsupported non-convex
+points such as #{B} in \ref{ftip-00PO}.}

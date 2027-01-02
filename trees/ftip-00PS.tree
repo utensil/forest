@@ -9,16 +9,17 @@
 
 \p{Let #{\mathcal X} be a finite benchmark of #{M\geq 1} questions equipped
 with the uniform evaluation law #{\mu=\operatorname{Unif}(\mathcal X)}. For
-each test-time budget #{k\in\{1,\ldots,K\}}, let #{p_k(x)\in[0,1]} denote the
-success probability on question #{x\in\mathcal X}, with benchmark accuracy
-#{\theta_k:=\mathbb E_\mu[p_k(X)]} and mean within-question Bernoulli variance
-#{\bar v_k:=\mathbb E_\mu[p_k(X)(1-p_k(X))]}. Fix #{r\geq 1} trials per
-question (#{Mr} total draws) and compare:}
+each test-time budget #{k\in\{1,\ldots,K\}} (#{K\geq 1}), let #{p_k(x)\in[0,1]}
+denote the success probability on question #{x\in\mathcal X}, with benchmark
+accuracy #{\theta_k:=\mathbb E_\mu[p_k(X)]} and mean within-question Bernoulli
+variance #{\bar v_k:=\mathbb E_\mu[p_k(X)(1-p_k(X))]}. Fix #{r\geq 1} trials
+per question (#{Mr} total draws) and compare:}
 
 \ol{
-  \li{\strong{Balanced stratified sampling:} for each #{x\in\mathcal X}, draw
-  #{r} independent Bernoulli outcomes #{Y_{x,j}\sim\operatorname{Bern}(p_k(x))}
-  and average over all #{Mr} trials to form #{\widehat\theta_k}.}
+  \li{\strong{Balanced stratified sampling:} draw mutually independent Bernoulli
+  outcomes #{Y_{x,j}\sim\operatorname{Bern}(p_k(x))} across all #{x\in\mathcal X}
+  and #{j\in\{1,\ldots,r\}}, and average over all #{Mr} trials to form
+  #{\widehat\theta_k}.}
   \li{\strong{Random-question sampling:} draw #{Mr} independent pairs
   #{(X_i,Y_i)} with #{X_i\sim\mu} and #{Y_i\mid X_i\sim\operatorname{Bern}(p_k(X_i))}
   and average over #{i=1,\ldots,Mr} to form #{\widetilde\theta_k}.}
@@ -36,9 +37,10 @@ satisfy}
 }
 
 \p{Moreover, if simultaneous confidence bands #{[l_k,u_k]} cover #{\theta_k}
-for all #{k\in\{1,\ldots,K\}} with half-width #{u_k-l_k\leq 2\varepsilon} and
-midpoints #{\bar\theta_k:=\tfrac12(l_k+u_k)}, then for any declared budget cost
-#{c:\{1,\ldots,K\}\to\mathbb R_+} and any price #{\lambda\geq 0}, selecting
+for all #{k\in\{1,\ldots,K\}} with half-width at most #{\varepsilon} (that is,
+#{u_k-l_k\leq 2\varepsilon}) and midpoints #{\bar\theta_k:=\tfrac12(l_k+u_k)},
+then for any declared budget cost #{c:\{1,\ldots,K\}\to\mathbb R_+} and any
+price #{\lambda\geq 0}, selecting
 #{\widehat k\in\arg\max_k\{\bar\theta_k-\lambda c(k)\}} achieves}
 
 ##{
@@ -106,10 +108,13 @@ holds simultaneously for all #{\lambda\geq 0}.}
 \p{The variance identity explains why fixed exact-binomial intervals overpay
 for benchmark certification: they treat between-question heterogeneity
 #{\operatorname{Var}_\mu(p_k(X))} as sampling noise even though the question
-list #{\mathcal X} is fixed. Realizing that reduction inside a certified
-confidence band requires variance-adaptive anytime-valid confidence sequences
-built from paired independent draws and nonnegative exponential
-supermartingales via Ville's inequality (see \citet{Lemma 7 and Theorems 4, 6,
-and 9}{sarkar2026cheap}), because fixed-variance exact-binomial bounds cannot
-detect a smaller #{\bar v_k}. This connects directly to the
+list #{\mathcal X} is fixed, so tighter within-question intervals directly
+shrink the certified half-width #{\varepsilon} entering the #{2\varepsilon}
+selection bound above. Realizing that reduction inside a certified confidence
+band requires variance-adaptive anytime-valid confidence sequences built from
+paired independent draws and nonnegative exponential supermartingales via
+Ville's inequality (\citet{Lemma 7 and Theorems 6 and 9}{sarkar2026cheap};
+compare the fixed-list minimax lower bound of
+\citet{Theorem 4}{sarkar2026cheap}), because fixed-variance exact-binomial
+bounds cannot detect a smaller #{\bar v_k}. This connects directly to the
 [uncertainty bands on the frontier](ftip-00LK).}
