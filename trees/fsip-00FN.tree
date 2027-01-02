@@ -11,12 +11,13 @@
 \p{Integrate the boundary-value problem of \ref{fsip-00FM} in the massless
 quartic limit #{\beta = 0} using the asymptotic Robin condition
 #{X N(X) h'(X) = 1 - h(X)} (capturing the algebraic #{1 / x} scalar tail,
-converged to 5 digits across #{X \in [150, 400]}). Across the regular
-ground-state branch from #{\alpha \to 0^+} toward gravitational collapse at
-#{\alpha_c(0) \approx 1.403} \citet{sec. 3}{lee1992black}, the ADM mass
-parameter #{\mu_\infty} and minimum metric factor #{N_0 = \inf_{x > 0} N(x)}
-obey the curved Bogomol'nyi sandwich #{\sqrt{N_0} \le \mu_\infty < 1} at every
-point:}
+converging #{\mu_\infty} to 5 digits and #{N_0} to 4–5 digits across
+#{X \in [150, 400]}). Across the regular ground-state branch from
+#{\alpha \to 0^+} toward gravitational collapse at #{\alpha_c(0) \approx 1.403}
+\citet{sec. 6}{breitenlohner1995gravitating}, the ADM mass parameter
+#{\mu_\infty}, minimum metric factor #{N_0 = \inf_{x > 0} N(x)}, and continuous
+minimum location #{x_m} obey the curved Bogomol'nyi sandwich
+#{\sqrt{N_0} \le \mu_\infty < 1} at every point:}
 
 \table{
   \thead{
@@ -29,21 +30,25 @@ point:}
     }
   }
   \tbody{
-    \tr{\td{#{0.001}}\td{#{1.00000}}\td{#{1.00000}}\td{#{2.764}}\td{#{1.00000}}}
-    \tr{\td{#{0.500}}\td{#{0.96347}}\td{#{0.89732}}\td{#{2.690}}\td{#{0.94727}}}
-    \tr{\td{#{1.000}}\td{#{0.85526}}\td{#{0.58337}}\td{#{2.413}}\td{#{0.76379}}}
-    \tr{\td{#{1.200}}\td{#{0.79198}}\td{#{0.38553}}\td{#{2.194}}\td{#{0.62091}}}
-    \tr{\td{#{1.350}}\td{#{0.73571}}\td{#{0.18093}}\td{#{1.906}}\td{#{0.42536}}}
+    \tr{\td{#{0.001}}\td{#{1.00000}}\td{#{1.00000}}\td{#{2.748}}\td{#{1.00000}}}
+    \tr{\td{#{0.500}}\td{#{0.96347}}\td{#{0.89731}}\td{#{2.674}}\td{#{0.94727}}}
+    \tr{\td{#{1.000}}\td{#{0.85526}}\td{#{0.58337}}\td{#{2.408}}\td{#{0.76379}}}
+    \tr{\td{#{1.200}}\td{#{0.79198}}\td{#{0.38553}}\td{#{2.196}}\td{#{0.62091}}}
+    \tr{\td{#{1.350}}\td{#{0.73571}}\td{#{0.18093}}\td{#{1.909}}\td{#{0.42536}}}
   }
 }
 
-\p{Increasing the quartic self-coupling #{\beta > 0} concentrates energy toward
-the core and depresses #{N_0} more rapidly: at #{\beta = 1} and #{\alpha = 1.000},
-#{\mu_\infty \approx 0.973} and #{N_0 \approx 0.173} (with collapse near
-#{\alpha_c(1) \approx 1.05}), decreasing monotonically through
-#{\alpha_c(3) \approx 0.88} and #{\alpha_c(10) \approx 0.79} toward the
-stiff-Higgs ceiling #{1 / \sqrt{2} \approx 0.7071} of \ref{fsip-00FM}
-\citet{sec. 6}{breitenlohner1995gravitating}.}
+\p{Increasing the quartic self-coupling #{\beta = \sqrt{\lambda} / g > 0}
+(related to the mass-ratio convention of
+\citet{sec. 6}{breitenlohner1995gravitating} by #{\beta_H = \sqrt{2}\,\beta},
+and to \citet{sec. 3}{lee1992black} by #{\lambda_1 / e^2 = \frac{1}{2}\beta^2})
+concentrates energy toward the core and lowers the collapse ceiling
+#{\alpha_c(\beta)} monotonically: at #{\beta = 1}, #{N_0} falls through
+#{0.7647} (#{\alpha = 0.50}), #{0.1725} (#{\alpha = 1.00}), and #{0.0479}
+(#{\alpha = 1.10}) toward collapse near #{\alpha_c(1) \approx 1.14}, continuing
+through #{\alpha_c(2) \approx 1.01}, #{\alpha_c(3) \approx 0.94}, and
+#{\alpha_c(10) \approx 0.81}–#{0.82} toward the stiff-Higgs ceiling
+#{1 / \sqrt{2} \approx 0.7071} of \ref{fsip-00FS}.}
 
 \texfig{
 \begin{tikzpicture}[x=1cm, y=1cm, >=stealth, line cap=round, line join=round, font=\scriptsize]
@@ -67,11 +72,13 @@ stiff-Higgs ceiling #{1 / \sqrt{2} \approx 0.7071} of \ref{fsip-00FM}
     \fill[blue!75!black] (3.60,1.157) circle (1.5pt);
     \fill[blue!75!black] (4.05,0.543) circle (1.5pt);
     \node[blue!75!black, anchor=west] at (3.25,2.35) {$\beta = 0$};
-    % beta = 1 curve
+    % beta = 1 curve: (0,1), (0.5,0.765), (0.75,0.495), (1.0,0.173), (1.10,0.048), (1.14,0)
     \draw[very thick, red!75!black, dashed]
-      plot[smooth] coordinates {(0,3.00) (1.50,2.31) (2.40,1.32) (3.00,0.518) (3.15,0)};
+      plot[smooth] coordinates {(0,3.00) (1.50,2.294) (2.25,1.485) (3.00,0.518) (3.30,0.144) (3.42,0)};
+    \fill[red!75!black] (1.50,2.294) circle (1.5pt);
     \fill[red!75!black] (3.00,0.518) circle (1.5pt);
-    \node[red!75!black, anchor=east] at (1.92,1.05) {$\beta = 1$};
+    \fill[red!75!black] (3.30,0.144) circle (1.5pt);
+    \node[red!75!black, anchor=east] at (1.92,1.02) {$\beta = 1$};
   \end{scope}
 
   % Right panel: (alpha, beta) phase plane
@@ -84,11 +91,12 @@ stiff-Higgs ceiling #{1 / \sqrt{2} \approx 0.7071} of \ref{fsip-00FM}
     \draw (0,1.05) -- (-0.09,1.05) node[left] {$1$};
     \draw (0,2.10) -- (-0.09,2.10) node[left] {$2$};
     \draw (0,3.15) -- (-0.09,3.15) node[left] {$3$};
-    % Shaded regular-monopole region alpha < alpha_c(beta)
+    % Shaded regular-monopole region alpha < alpha_c(beta):
+    % Verified boundary: (1.403,0), (1.25,0.5), (1.14,1.0), (1.01,2.0), (0.94,3.0)
     \fill[blue!14]
-      (0,0) -- (4.209,0) -- (3.85,0.24) -- (3.54,0.525) -- (3.32,0.78) -- (3.15,1.05) -- (2.96,1.55) -- (2.82,2.10) -- (2.72,2.62) -- (2.64,3.15) -- (0,3.15) -- cycle;
+      (0,0) -- (4.209,0) -- (3.95,0.26) -- (3.75,0.525) -- (3.57,0.79) -- (3.42,1.05) -- (3.20,1.575) -- (3.03,2.10) -- (2.91,2.625) -- (2.82,3.15) -- (0,3.15) -- cycle;
     \draw[very thick, blue!75!black]
-      plot[smooth] coordinates {(4.209,0) (3.54,0.525) (3.15,1.05) (2.82,2.10) (2.64,3.15)};
+      plot[smooth] coordinates {(4.209,0) (3.75,0.525) (3.42,1.05) (3.03,2.10) (2.82,3.15)};
     % Three stiff-Higgs (beta -> inf) vertical dashed asymptotes
     \draw[dashed, black!70] (2.121,0) -- (2.121,3.15);
     \draw[dashed, teal!75!black] (2.598,0) -- (2.598,3.15);
@@ -99,7 +107,7 @@ stiff-Higgs ceiling #{1 / \sqrt{2} \approx 0.7071} of \ref{fsip-00FM}
     \node[red!75!black, anchor=south west] at (3.05,3.20) {$1$};
     % Clean interior labels
     \node[blue!65!black, align=center] at (1.02,1.85) {Regular\\monopoles};
-    \node[black!75, align=center] at (4.10,2.15) {Horizon\\collapse};
+    \node[black!75, align=center] at (4.15,2.15) {Horizon\\collapse};
   \end{scope}
 \end{tikzpicture}
 }
