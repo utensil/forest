@@ -1,0 +1,64 @@
+\import{lens-macros}
+\meta{agent-authored}{true}
+\taxon{Example}
+\title{Failure of pure arc length and pure bending energy}
+\tag{lens}
+\tag{math}
+\date{2027-01-01}
+
+\p{Two of the most familiar geometric functionals on smooth space curves fail the
+requirements for [geometric knot functionals](lens-001X) for complementary reasons:}
+
+\texfig{\definecolor{fBlue}{HTML}{1F5A96}
+\definecolor{fOrange}{HTML}{C85A17}
+\definecolor{fRed}{HTML}{C53030}
+\definecolor{fGray}{HTML}{94A3B8}
+\begin{tikzpicture}[x=1cm, y=1cm, font=\sffamily, execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}]
+  % Panel (a): Pure arc-length shrinks knot to zero scale
+  \begin{scope}[shift={(0.00, 0.00)}]
+    \draw[fBlue, line width=1.45pt] (-1.35,0) circle (0.68);
+    \draw[fBlue!65, line width=1.25pt, densely dashed] (-1.35,0) circle (0.40);
+    \draw[fBlue!45, line width=1.05pt, dotted] (-1.35,0) circle (0.16);
+    \draw[-{Stealth[length=1.8mm]}, fRed, line width=0.8pt] (-0.82,0.52) -- (-1.18,0.16);
+    \draw[-{Stealth[length=1.8mm]}, fRed, line width=0.8pt] (-1.88,-0.52) -- (-1.52,-0.16);
+    \fill[fRed] (-1.35,0) circle (1.8pt);
+    \node[font=\footnotesize\bfseries, align=center] at (-1.35,-1.18) {(a) Pure arc length $\operatorname{len}(\gamma)$\\[-1pt]\normalfont\scriptsize scales down to $0$; no minimizer};
+  \end{scope}
+
+  % Panel (b): Pure bending energy allows smooth strand pass-through
+  \begin{scope}[shift={(4.45, 0.00)}]
+    % Left: over-crossing
+    \draw[fGray, dashed, line width=0.55pt] (-1.45,0) circle (0.58);
+    \draw[fBlue, line width=1.5pt, line cap=round] (-1.82,-0.38) -- (-1.08,0.38);
+    \draw[white, line width=4.2pt, line cap=butt] (-1.82,0.38) -- (-1.08,-0.38);
+    \draw[fOrange, line width=1.5pt, line cap=round] (-1.82,0.38) -- (-1.08,-0.38);
+    \draw[-{Stealth[length=1.8mm]}, black!70, line width=0.75pt] (-0.76,0) -- (-0.42,0);
+    % Middle: self-intersection at finite curvature
+    \draw[fRed!75, dashed, line width=0.65pt] (0.25,0) circle (0.58);
+    \draw[fBlue, line width=1.5pt, line cap=round] (-0.12,-0.38) -- (0.62,0.38);
+    \draw[fOrange, line width=1.5pt, line cap=round] (-0.12,0.38) -- (0.62,-0.38);
+    \fill[fRed] (0.25,0) circle (2.3pt);
+    \draw[-{Stealth[length=1.8mm]}, black!70, line width=0.75pt] (0.94,0) -- (1.28,0);
+    % Right: flipped crossing
+    \draw[fGray, dashed, line width=0.55pt] (1.95,0) circle (0.58);
+    \draw[fOrange, line width=1.5pt, line cap=round] (1.58,0.38) -- (2.32,-0.38);
+    \draw[white, line width=4.2pt, line cap=butt] (1.58,-0.38) -- (2.32,0.38);
+    \draw[fBlue, line width=1.5pt, line cap=round] (1.58,-0.38) -- (2.32,0.38);
+    \node[font=\footnotesize\bfseries, align=center] at (0.25,-1.18) {(b) Pure bending $\int \kappa^2\,ds$\\[-1pt]\normalfont\scriptsize finite cost through self-intersection};
+  \end{scope}
+\end{tikzpicture}}
+
+\ul{
+  \li{\strong{Pure arc length #{\len(\gamma)}.} Because #{\len(\lambda\gamma) = \lambda\len(\gamma)},
+  rescaling any [tame knot](lens-0019) by #{\lambda \to 0} drives its length to #{0} while
+  remaining inside the same isotopy class. Arc length lacks [scale invariance](lens-001X)
+  and admits no nontrivial [energy minimizer](lens-001X) unless paired with a thickness
+  constraint (as in ropelength later in this chapter).}
+  \li{\strong{Pure bending energy #{B(\gamma) = \int_\gamma \kappa^2\,ds} (with fixed
+  length).} Even when rescaled to the scale-invariant total squared curvature
+  #{\len(\gamma)\int_\gamma \kappa^2\,ds}, bending energy sees only local curvature and is
+  blind to distant strands. Passing one smooth arc transversely through another—flipping an
+  over-crossing to an under-crossing—keeps curvature uniformly bounded throughout the
+  passage, so #{B(\gamma)} fails [self-avoidance](lens-001X) and allows a knotted curve to
+  pass smoothly into a round circle.}
+}
