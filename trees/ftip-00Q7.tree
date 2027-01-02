@@ -1,0 +1,48 @@
+\import{ftip-macros}
+\meta{agent-authored}{true}
+\taxon{Definition}
+\title{Joint harness-weight potential}
+\tag{ftip}
+\tag{agent}
+\tag{optimization}
+\date{2027-01-02}
+
+\p{Fix a starting model-and-harness pair #{(M_0,h_0)} (taking the executable
+model and persistent harness coordinates of
+\vocabk{four-layer harness state}{ftip-00C4}) and an admissible class
+#{\mathfrak P(M_0,h_0)} of joint protocols acting on pairs #{(M,h)}. For
+positive integers #{d_1,d_2,d_3\geq 1}, decompose each protocol's realized
+[lifecycle cost vector](ftip-005H) into three explicit blocks,}
+
+##{
+C(P)=\bigl(C_1(P),C_2(P),C_3(P)\bigr)\in\mathbb R_+^{d_1+d_2+d_3},
+}
+
+\p{recording respectively model weight-update work #{C_1(P)} (including
+rollouts consumed during weight training), harness-search, harness-rollout,
+switching, and re-evaluation work #{C_2(P)}, and independent evaluation work
+#{C_3(P)}, with zero uncharged search or re-evaluation steps. Write
+#{J_{\mathrm{ev}}(P)} for [expected evaluation performance](ftip-005E),
+abbreviating #{J_{\mathrm{ev}}(M,h)} when a protocol outputs a deterministic
+pair #{(M,h)}. For a finite budget #{\mathbf B\in\mathbb R_+^{d_1+d_2+d_3}}
+(with componentwise inequality #{\mathbb E[C(P)]\leq\mathbf B} in
+#{[0,+\infty]^{d_1+d_2+d_3}}) and [trust contract](ftip-005K)
+#{\mathsf{Trust}}, the \newvocab{joint harness-weight potential} (extending the
+[costed post-training potential](ftip-005M) with #{\sup\varnothing=-\infty}) is}
+
+##{
+\Phi(M_0,h_0;\mathbf B)
+:=
+\sup_{P\in\mathfrak P(M_0,h_0)}
+\bigl\{
+J_{\mathrm{ev}}(P) :
+\mathsf{Trust}(P),\ \mathbb E[C(P)]\leq\mathbf B
+\bigr\}
+\in\overline{\mathbb R}.
+}
+
+\p{Let #{\mathfrak P_1\subseteq\mathfrak P(M_0,h_0)} be the frozen-harness
+subclass holding #{h\equiv h_0} and #{\mathfrak P_2\subseteq\mathfrak P(M_0,h_0)}
+the frozen-weight subclass holding #{M\equiv M_0}, and abbreviate their
+restricted suprema (suppressing #{(M_0,h_0)}) as #{\Phi_1(\mathbf B)} and
+#{\Phi_2(\mathbf B)} (compare \citek{kim2026whale}).}

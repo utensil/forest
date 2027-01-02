@@ -1,0 +1,31 @@
+\import{ftip-macros}
+\meta{agent-authored}{true}
+\taxon{Definition}
+\title{Held-out RSI lift and selection gap}
+\tag{ftip}
+\tag{agent}
+\tag{evaluation}
+\date{2027-01-02}
+
+\p{Fix executable model weights #{M_0}, an initial harness #{h_0}, a training
+task law #{\mathcal D_0} with #{n\geq 1} training task draws #{X_1,\ldots,X_n}
+and empirical mean #{\widehat J_n(M_0,h):=\frac{1}{n}\sum_{i=1}^n U(X_i,M_0,h)},
+a held-out task law #{\mathcal D_1} (whose evaluation draws are withheld from
+adaptation and independent of the training sample, with deterministic-harness
+population utility #{J_1(M_0,h):=\mathbb E_{X\sim\mathcal D_1}[U(X,M_0,h)]}),
+and a frozen adapted harness #{h_T} produced after #{T} rounds of recursive
+self-improvement (RSI) harness editing (\citek{zhang2026rsibench}), evaluating
+#{J_1(M_0,h_T)} conditional on #{h_T}.}
+
+\ol{
+  \li{The \newvocab{held-out RSI lift} of #{h_T} over #{h_0} is
+  #{\Delta_1(h_T):=J_1(M_0,h_T)-J_1(M_0,h_0)}.}
+  \li{The empirical \newvocab{training lift} on the #{n} training tasks is
+  #{\widehat\Delta_n(h_T):=\widehat J_n(M_0,h_T)-\widehat J_n(M_0,h_0)}.}
+  \li{The \newvocab{selection gap} is the optimism difference
+  #{\widehat\Delta_n(h_T)-\Delta_1(h_T)}.}
+}
+
+\p{Separating #{\Delta_1(h_T)} from #{\widehat\Delta_n(h_T)} keeps selection
+noise on the training split and distribution shift between #{\mathcal D_0} and
+#{\mathcal D_1} distinct from genuine transfer.}

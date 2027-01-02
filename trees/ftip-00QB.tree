@@ -1,0 +1,89 @@
+\import{ftip-macros}
+\meta{agent-authored}{true}
+\taxon{Proposition}
+\title{Finite-sample selection-bias bound for predeclared harness pools}
+\tag{ftip}
+\tag{agent}
+\tag{evaluation}
+\date{2027-01-02}
+
+\p{Let #{\mathcal H=\{h_1,\ldots,h_K\}} be a predeclared finite pool of
+#{K\geq 1} candidate harnesses (with fixed weights #{M_0}, suppressed in
+#{J_0(h), J_1(h), \widehat J_n(h)}, and baseline #{h_0}), evaluated on
+#{n\geq 1} training tasks drawn from #{\mathcal D_0} such that the score tuples
+#{(U_i(h))_{h\in\mathcal H\cup\{h_0\}}\in[0,1]^{K+1}} are independent and
+identically distributed across #{i=1,\ldots,n} (task draws may be shared across
+#{h\in\mathcal H\cup\{h_0\}}). Write
+#{\widehat J_n(h):=\frac{1}{n}\sum_{i=1}^n U_i(h)},
+#{J_0(h):=\mathbb E_{\mathcal D_0}[U_1(h)]},
+#{\widehat\Delta_n(h):=\widehat J_n(h)-\widehat J_n(h_0)},
+#{\Delta_0(h):=J_0(h)-J_0(h_0)}, and select
+#{\widehat h\in\arg\max_{h\in\mathcal H}\widehat J_n(h)}. Then for every
+#{\delta\in(0,1)}, each of the following two bounds holds individually with
+probability at least #{1-\delta} (and both hold simultaneously with probability
+at least #{1-2\delta}):}
+
+\ol{
+  \li{\strong{Single-harness optimism:}
+  ##{
+  \widehat J_n(\widehat h)-J_0(\widehat h)\leq\sqrt{\frac{\log(K/\delta)}{2n}}.
+  }}
+  \li{\strong{Paired lift optimism:}
+  ##{
+  \widehat\Delta_n(\widehat h)-\Delta_0(\widehat h)\leq\sqrt{\frac{2\log(K/\delta)}{n}}.
+  }}
+}
+
+\p{Under distribution shift #{\mathcal D_0\neq\mathcal D_1}, the full
+\vocabk{selection gap}{ftip-00QA} satisfies the exact identity}
+
+##{
+\widehat\Delta_n(\widehat h)-\Delta_1(\widehat h)
+=
+\bigl(\widehat\Delta_n(\widehat h)-\Delta_0(\widehat h)\bigr)
++\bigl(J_0(\widehat h)-J_1(\widehat h)\bigr)
+-\bigl(J_0(h_0)-J_1(h_0)\bigr).
+}
+
+\proof{
+\p{For each fixed #{h\in\mathcal H}, the independent variables #{U_1(h),\ldots,U_n(h)}
+take values in #{[0,1]} (range #{1}), so Hoeffding's inequality gives}
+
+##{
+\Pr\bigl(\widehat J_n(h)-J_0(h)\geq\varepsilon\bigr)
+\leq\exp(-2n\varepsilon^2)
+}
+
+\p{for every #{\varepsilon>0}. Applying a union bound over all #{K} candidates
+in #{\mathcal H} and setting #{K\exp(-2n\varepsilon^2)=\delta} yields}
+
+##{
+\max_{h\in\mathcal H}\bigl(\widehat J_n(h)-J_0(h)\bigr)
+\leq\sqrt{\frac{\log(K/\delta)}{2n}}
+}
+
+\p{with probability at least #{1-\delta}, which in particular bounds
+#{\widehat h\in\mathcal H}.}
+
+\p{For paired lift, the per-task differences #{D_i(h):=U_i(h)-U_i(h_0)} are
+independent across #{i=1,\ldots,n} and take values in #{[-1,1]} (range #{2}),
+so Hoeffding's inequality gives}
+
+##{
+\Pr\bigl(\widehat\Delta_n(h)-\Delta_0(h)\geq\varepsilon\bigr)
+\leq\exp\left(-\frac{n\varepsilon^2}{2}\right).
+}
+
+\p{A union bound over #{K} candidates yields #{\sqrt{2\log(K/\delta)/n}}.
+Adding and subtracting #{\Delta_0(\widehat h)} produces the shift decomposition
+(connecting directly to [evaluation transport](ftip-00F9)).}
+}
+
+\p{The union bound requires #{\mathcal H} to be fixed before observing the
+#{n} training outcomes. In adaptive iterative harness rewriting where
+#{h_{t+1}} depends on training trajectories of #{h_0,\ldots,h_t}
+(\citek{zhang2026rsibench}), fixed-pool Hoeffding no longer controls
+training-split optimism; one-shot evaluation of the frozen final harness on an
+untouched split #{\mathcal D_1} remains unbiased for #{\Delta_1}, while
+sequential stopping requires anytime-valid confidence sequences (compare
+\ref{ftip-00PS}).}
