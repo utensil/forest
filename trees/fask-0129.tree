@@ -6,10 +6,13 @@
 \tag{math}
 \date{2027-01-01}
 
-\p{Fix dimension #{n}, sample count #{m}, odd prime modulus #{q}, norm bound #{\beta > 0},
-and a centered error distribution #{\chi} on #{\ZZ} (or coefficient-wise on #{R} from
-\ref{fask-0127}) \citet{§§4.1–4.4}{peikert2015decade},
-\citet{§§2.3, 3.2, 4.2}{lyubashevsky2024basic}:}
+\p{Fix integers #{n, m \ge 1}, modulus #{q \ge 2}, nontrivial norm bound #{0 < \beta < q}
+(ruling out the trivial solution #{(q, 0, \dots, 0)^\top}), and a centered error
+distribution #{\chi} on #{\ZZ} (or coefficient-wise on #{R} from \ref{fask-0127}). For a
+vector #{z = (z_1, \dots, z_m) \in R^m}, write
+#{\|z\|_2 = \bigl(\sum_{i=1}^m \|z_i\|_2^2\bigr)^{1/2}} for the coefficient Euclidean norm
+(schemes such as ML-DSA alternatively constrain #{\|z\|_\infty = \max_i \|z_i\|_\infty};
+\citet{§§4.1–4.4}{peikert2015decade}, \citet{§§2.3, 3.2, 4.2}{lyubashevsky2024basic}):}
 
 \ol{
   \li{Given uniform #{A \leftarrow \ZZ_q^{m \times n}}, secret #{s \leftarrow \ZZ_q^n},
@@ -19,15 +22,16 @@ and a centered error distribution #{\chi} on #{\ZZ} (or coefficient-wise on #{R}
   \citek{regev2005lattices}.}
   \li{Given uniform #{A \leftarrow \ZZ_q^{n \times m}}, the
   \newvocab{short integer solution} (SIS) problem asks for a nonzero integer vector
-  #{z \in \ZZ^m \setminus \{0\}} satisfying #{A z \equiv 0 \pmod q} and #{\|z\| \le \beta}
+  #{z \in \ZZ^m \setminus \{0\}} satisfying #{A z \equiv 0 \pmod q} and #{\|z\|_2 \le \beta}
   \citek{ajtai1996generating}.}
-  \li{Over the cyclotomic quotient #{R_q = \ZZ_q[x] / (x^n + 1)} with module rank #{k},
-  \newvocab{module learning with errors} (Module-LWE) asks to recover a short or uniform
-  secret #{s \in R_q^k} (search) or distinguish #{(A, A s + e)} from uniform #{(A, u)}
-  (decision) for uniform #{A \leftarrow R_q^{m \times k}} and small #{e \leftarrow \chi^m}
-  \citek{langlois2012worst}.}
-  \li{Given uniform #{A \leftarrow R_q^{k \times m}},
+  \li{With #{R_q = \ZZ_q[x] / (x^n + 1)} as in \ref{fask-0127} and module rank #{k \ge 1},
+  \newvocab{module learning with errors} (Module-LWE) samples uniform
+  #{A \leftarrow R_q^{m \times k}}, secret #{s \leftarrow R_q^k} (uniform) or
+  #{s \leftarrow \chi^k} (short), and small error #{e \leftarrow \chi^m}, asking to recover
+  #{s} (search) or distinguish #{(A, A s + e)} from uniform
+  #{(A, u) \leftarrow R_q^{m \times k} \times R_q^m} (decision) \citek{langlois2012worst}.}
+  \li{Over #{R_q = \ZZ_q[x] / (x^n + 1)} with uniform #{A \leftarrow R_q^{k \times m}},
   \newvocab{module short integer solution} (Module-SIS) asks for a nonzero vector
   #{z \in R^m \setminus \{0\}} satisfying #{A z \equiv 0 \pmod q} in #{R_q^k} and
-  #{\|z\| \le \beta} \citek{langlois2012worst}.}
+  #{\|z\|_2 \le \beta} \citek{langlois2012worst}.}
 }
