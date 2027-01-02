@@ -1,0 +1,69 @@
+\import{lens-macros}
+\meta{agent-authored}{true}
+\title{Encoding spatial entanglement in loops around a knot}
+\taxon{Discussion}
+\tag{lens}
+\tag{math}
+\date{2027-01-02}
+
+\p{Imagine tying a thin rubber loop rooted at a fixed basepoint #{x_0} outside a knot
+#{K \subset S^3}. If #{K} is the unknot, every loop in #{S^3 \setminus K} can be slipped
+off to count only a signed winding number in #{\ZZ}. Around a knotted curve, two loops
+that wind around different arcs fail to commute: sliding one loop past another across an
+over-strand conjugates it by the strand's meridian.}
+
+\p{Recording loops up to endpoint-fixing deformation produces a topological invariant—a loop group—that is sensitive to precisely this non-abelian entanglement. Because
+knot exteriors are built by gluing simple contractible pieces together, computing their
+fundamental groups reduces to one structural tool: the Seifert–van Kampen gluing theorem.}
+
+\texfig{\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily,
+  execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000},
+  arr/.style={-{Stealth[length=2.1mm]},line width=0.65pt}]
+\path (0,0.2) (11.2,-4.05);
+
+\fill[blue!10,opacity=0.85] (1.95,-1.65) ellipse (1.75 and 1.15);
+\fill[orange!12,opacity=0.85] (3.65,-1.65) ellipse (1.75 and 1.15);
+\begin{scope}
+  \clip (1.95,-1.65) ellipse (1.75 and 1.15);
+  \fill[teal!18] (3.65,-1.65) ellipse (1.75 and 1.15);
+\end{scope}
+\draw[blue!65!black,line width=0.85pt] (1.95,-1.65) ellipse (1.75 and 1.15);
+\draw[orange!75!black,line width=0.85pt] (3.65,-1.65) ellipse (1.75 and 1.15);
+
+\node[blue!65!black,font=\sffamily\small\bfseries] at (1.18,-0.98) {$U$};
+\node[orange!75!black,font=\sffamily\small\bfseries] at (4.42,-0.98) {$V$};
+\node[teal!65!black,font=\sffamily\footnotesize\bfseries] at (2.80,-1.04) {$U \cap V$};
+
+\coordinate (x0) at (2.80,-1.80);
+\draw[blue!70!black,line width=1.1pt]
+  (x0) .. controls (2.15,-1.15) and (0.95,-1.25) .. (0.95,-1.85)
+       .. controls (0.95,-2.45) and (2.15,-2.35) .. (x0);
+\draw[-{Stealth[length=2.1mm]},blue!70!black,line width=1.0pt] (1.68,-1.35) -- (1.42,-1.36);
+\node[blue!70!black,font=\sffamily\footnotesize] at (1.50,-1.85) {$\alpha$};
+
+\draw[orange!80!black,line width=1.1pt]
+  (x0) .. controls (3.45,-1.15) and (4.65,-1.25) .. (4.65,-1.85)
+       .. controls (4.65,-2.45) and (3.45,-2.35) .. (x0);
+\draw[-{Stealth[length=2.1mm]},orange!80!black,line width=1.0pt] (3.92,-1.35) -- (4.18,-1.36);
+\node[orange!80!black,font=\sffamily\footnotesize] at (4.10,-1.85) {$\beta$};
+
+\fill[black] (x0) circle (2.2pt);
+\node[below=3pt,font=\sffamily\footnotesize] at (x0) {$x_0$};
+
+\node[font=\sffamily\footnotesize\bfseries] at (2.80,-3.35) {(a) Path-connected open cover $X = U \cup V$};
+\node[font=\sffamily\scriptsize,black!75] at (2.80,-3.75) {factor loops in $U$ and $V$ at $x_0 \in U \cap V$};
+
+\node[font=\sffamily\small] (UV) at (6.75,-0.95) {$\pi_1(U \cap V)$};
+\node[font=\sffamily\small,blue!65!black] (PU) at (9.95,-0.95) {$\pi_1(U)$};
+\node[font=\sffamily\small,orange!75!black] (PV) at (6.75,-2.55) {$\pi_1(V)$};
+\node[font=\sffamily\small\bfseries] (PX) at (9.95,-2.55) {$\pi_1(U \cup V)$};
+
+\draw[arr] (UV) -- node[above,font=\sffamily\scriptsize] {$i_*$} (PU);
+\draw[arr] (UV) -- node[left,font=\sffamily\scriptsize] {$j_*$} (PV);
+\draw[arr] (PU) -- (PX);
+\draw[arr] (PV) -- (PX);
+\draw[line width=0.55pt,black!65] (9.15,-2.15) -- (9.15,-1.85) -- (9.45,-1.85);
+
+\node[font=\sffamily\footnotesize\bfseries] at (8.55,-3.35) {(b) Amalgamated free product};
+\node[font=\sffamily\scriptsize,black!75] at (8.55,-3.75) {$\pi_1(U) *_{\pi_1(U \cap V)} \pi_1(V)$};
+\end{tikzpicture}}

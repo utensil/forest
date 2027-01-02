@@ -1,0 +1,79 @@
+\import{lens-macros}
+\meta{agent-authored}{true}
+\title{Unwrapping loops into covering spaces and rotation rotors}
+\taxon{Discussion}
+\tag{lens}
+\tag{math}
+\date{2027-01-02}
+
+\p{A continuous surjection #{p : \widetilde{X} \to X} is a \strong{covering map} when every
+point #{x \in X} admits an open neighborhood #{U} whose preimage #{p^{-1}(U)} is a disjoint
+union of open sheets each mapped homeomorphically onto #{U}. Walking along a closed loop in
+#{X} lifts uniquely to a path in #{\widetilde{X}} starting at a chosen sheet, yet the lifted
+path need not close up: it closes if and only if the loop lies in the subgroup
+#{p_*(\pi_1(\widetilde{X})) \le \pi_1(X)}.}
+
+\p{This unwrapping turns algebraic subgroups into concrete geometric spaces. Unwrapping
+the rotation group #{\SO(3)} produces its universal double cover #{\Spin(3) \cong S^3}
+inside the real even Clifford algebra #{\Cl^+(3, 0)}; unwrapping a knot exterior along the
+abelianization map #{\pi_1(X_K) \to \ZZ} yields the infinite cyclic cover whose homology
+governs the Alexander polynomial in the second half of this chapter.}
+
+\texfig{\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily,
+  execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000},
+  arr/.style={-{Stealth[length=2.1mm]},line width=0.65pt}]
+\path (0,0.35) (11.2,-4.75);
+
+\draw[black!75,line width=0.95pt] (2.75,-3.18) ellipse (1.30 and 0.36);
+\draw[teal!70!black,line width=1.25pt,-{Stealth[length=2.1mm]}] (3.42,-3.49) arc (-58:-15:1.30 and 0.36);
+\fill[black] (4.05,-3.18) circle (2.2pt);
+\node[right=3pt,font=\sffamily\footnotesize] at (4.05,-3.18) {$x_0$};
+\node[left=4pt,font=\sffamily\small\bfseries] at (1.42,-3.18) {$S^1$};
+\node[font=\sffamily\scriptsize,teal!70!black] at (2.75,-3.76) {loop $\gamma$};
+
+\draw[arr,black!65] (0.58,-1.55) -- node[left,font=\sffamily\footnotesize] {$p$} (0.58,-2.75);
+\draw[densely dashed,black!45,line width=0.55pt] (4.05,-3.08) -- (4.05,-0.25);
+
+\draw[blue!55!black,line width=0.8pt,opacity=0.42,domain=0:180,samples=40,smooth]
+  plot ({2.75 + 1.30*cos(\x)}, {-2.05 + 0.30*sin(\x) + 0.68*(\x / 360)});
+\draw[blue!75!black,line width=1.25pt,domain=180:360,samples=40,smooth]
+  plot ({2.75 + 1.30*cos(\x)}, {-2.05 + 0.30*sin(\x) + 0.68*(\x / 360)});
+\draw[blue!55!black,line width=0.8pt,opacity=0.42,domain=360:540,samples=40,smooth]
+  plot ({2.75 + 1.30*cos(\x)}, {-2.05 + 0.30*sin(\x) + 0.68*(\x / 360)});
+\draw[blue!75!black,line width=0.95pt,domain=540:720,samples=40,smooth]
+  plot ({2.75 + 1.30*cos(\x)}, {-2.05 + 0.30*sin(\x) + 0.68*(\x / 360)});
+
+\fill[blue!80!black] (4.05,-2.05) circle (2.2pt);
+\fill[orange!85!black] (4.05,-1.37) circle (2.2pt);
+\fill[blue!80!black] (4.05,-0.69) circle (2.0pt);
+\node[right=3pt,font=\sffamily\scriptsize,blue!80!black] at (4.05,-2.05) {$\tilde{x}_0$};
+\node[right=3pt,font=\sffamily\scriptsize,orange!85!black] at (4.05,-1.37) {$\tilde{x}_1$};
+\node[right=3pt,font=\sffamily\scriptsize,blue!80!black] at (4.05,-0.69) {$\tilde{x}_2$};
+\node[left=4pt,font=\sffamily\small\bfseries,blue!75!black] at (1.42,-1.05) {$\mathbb{R}$};
+\node[font=\sffamily\scriptsize,blue!75!black] at (2.75,-2.52) {open lift $\tilde{\gamma}$};
+
+\node[font=\sffamily\footnotesize\bfseries] at (2.75,-4.22) {(a) Universal cover $\mathbb{R} \to S^1$};
+\node[font=\sffamily\scriptsize,black!75] at (2.75,-4.58) {non-trivial loops lift to open paths};
+
+\draw[black!75,line width=0.9pt] (8.55,-1.80) circle (1.36);
+\draw[black!28,densely dashed,line width=0.5pt] (7.19,-1.80) arc (180:360:1.36 and 0.24);
+\draw[black!28,densely dotted,line width=0.5pt] (7.19,-1.80) arc (180:0:1.36 and 0.24);
+
+\draw[teal!75!black,line width=1.35pt,-{Stealth[length=2.2mm]}] (9.91,-1.80) arc (0:92:1.36);
+\draw[teal!75!black,line width=1.35pt] (8.55,-0.44) arc (90:180:1.36);
+\draw[orange!80!black,line width=1.25pt,densely dashed,-{Stealth[length=2.2mm]}] (7.19,-1.80) arc (180:272:1.36);
+\draw[orange!80!black,line width=1.25pt,densely dashed] (8.55,-3.16) arc (270:360:1.36);
+
+\fill[blue!80!black] (9.91,-1.80) circle (2.4pt);
+\fill[orange!85!black] (7.19,-1.80) circle (2.4pt);
+\node[right=3pt,font=\sffamily\footnotesize\bfseries,blue!80!black] at (9.91,-1.80) {$+1$};
+\node[left=3pt,font=\sffamily\footnotesize\bfseries,orange!85!black] at (7.19,-1.80) {$-1$};
+
+\node[above=3pt,font=\sffamily\scriptsize,teal!75!black] at (8.55,-0.42) {$2\pi$ turn: $+1 \to -1$ (open)};
+\node[below=3pt,font=\sffamily\scriptsize,orange!80!black] at (8.55,-3.18) {second $2\pi$ turn: $-1 \to +1$ (closed)};
+\node[font=\sffamily\scriptsize,black!80] at (8.55,-1.16) {$\cos\tfrac{\theta}{2} - \hat{B}\sin\tfrac{\theta}{2}$};
+\node[font=\sffamily\scriptsize,black!65] at (8.55,-2.30) {$\pm R$ give same turn};
+
+\node[font=\sffamily\footnotesize\bfseries] at (8.55,-4.22) {(b) Rotor double cover $\operatorname{Spin}(3) \to \operatorname{SO}(3)$};
+\node[font=\sffamily\scriptsize,black!75] at (8.55,-4.58) {$\pi_1(\operatorname{SO}(3)) \cong \mathbb{Z}/2$ (plate trick)};
+\end{tikzpicture}}
