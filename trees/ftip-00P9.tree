@@ -14,9 +14,13 @@ n^{\rm prod})_{t=0}^{H_a}},
 a task label #{q_{a,i}}, a strategy label #{s_{a,i}}, a measurable task-value
 score #{u_{a,i}(t)}, a declared saturation threshold #{u_a^{\rm sat}}, and a
 typed held-out outcome #{Y_{a,i}\in\mathcal Y_a\cup\{\bot\}}, final verifier
-outcome #{v_{a,i}}, and complete-admission indicator #{A_{a,i}}. Define
-#{A_{a,i}:=\mathbf 1[q_{a,i}\in Q_{\rm hold,a}\land v_{a,i}=1
+outcome #{v_{a,i}}, pre-outcome protocol-eligibility indicator
+#{E_{a,i}:=\mathbf 1[q_{a,i}\in Q_{\rm hold,a}]}, and verified-admission
+indicator #{A_{a,i}:=\mathbf 1[E_{a,i}=1\land v_{a,i}=1
 \land Y_{a,i}\in\mathcal Y_a]}; when #{A_{a,i}=0}, set #{Y_{a,i}:=\bot}.
+Extend the declared scalarization #{g_a} to #{\mathcal Y_a\cup\{\bot\}} by
+fixing a finite failure/timeout value #{g_a(\bot)\in\mathbb R} (for example
+#{g_a(\bot)=0} for a #{[0,1]}-valued score).
 The receipt contract emits a terminal
 event by #{H_a}; an execution that would not terminate naturally receives a
 timeout terminal event at #{H_a} and #{A_{a,i}=0}. Put
@@ -43,9 +47,11 @@ I^{\rm prod}_{a,i}&:=\mathbf 1[\tau^{\rm ev}_{a,i}<\tau^{\rm end}_{a,i}
 \land\tau^{\rm pass}_{a,i}<\tau^{\rm end}_{a,i}
 \land(\tau^{\rm fail}_{a,i}\geq\tau^{\rm end}_{a,i}
 \lor I^{\rm rec}_{a,i}=1)],\\
-I^{\rm over}_{a,i}&:=\mathbf 1[\tau^{\rm sat}_{a,i}<\tau^{\rm end}_{a,i}
-\land\sum_{t=\tau^{\rm sat}_{a,i}}^{\tau^{\rm end}_{a,i}-1}
- n^{\rm prod}_{a,i}(t)=0].
+I^{\rm over}_{a,i}&:=\begin{cases}
+\mathbf 1\biggl[\sum_{t=\tau^{\rm sat}_{a,i}}^{\tau^{\rm end}_{a,i}-1}
+ n^{\rm prod}_{a,i}(t)=0\biggr], & \tau^{\rm sat}_{a,i}<\tau^{\rm end}_{a,i},\\[6pt]
+0, & \tau^{\rm sat}_{a,i}\geq\tau^{\rm end}_{a,i}.
+\end{cases}
 \end{aligned}
 }
 \p{Here #{n^{\rm prod}_{a,i}(t)} is a declared productive-novelty indicator
@@ -73,13 +79,14 @@ denominator #{N_a}:}
 receipt reports both positive denominators and the admission rule.}
 
 \p{For two paired arms #{a} and #{a'} that differ in one declared factor,
-let #{N:=\min(N_a,N_{a'})}. Define the common admitted index set
-#{J_{a,a'}:=\{i\leq N:A_{a,i}=A_{a',i}=1\}} and
-#{N_{\rm pair}:=|J_{a,a'}|}. For #{i\in J_{a,a'}}, let #{Y_{a,i}} and
-#{Y_{a',i}} be their admitted held-out outcomes under the shared pairing
-law #{\Lambda_{a,a'}}, so #{q_{a,i}=q_{a',i}}. Compare their declared
-scalarizations #{g_a(Y_{a,i})} and #{g_{a'}(Y_{a',i})}. When
-#{N_{\rm pair}\geq2}, the primary finite contrast and
+let #{N:=\min(N_a,N_{a'})}. To avoid post-treatment collider bias from
+conditioning on verifier passage #{v_{a,i}=1}, define the primary paired index
+set by pre-outcome eligibility,
+#{J_{a,a'}:=\{i\leq N:E_{a,i}=E_{a',i}=1\}}, with #{N_{\rm pair}:=|J_{a,a'}|}.
+For #{i\in J_{a,a'}}, let #{Y_{a,i}} and #{Y_{a',i}} be their held-out
+outcomes under the shared pairing law #{\Lambda_{a,a'}}, so
+#{q_{a,i}=q_{a',i}}, with non-passing or timeout runs scored at #{g_a(\bot)}
+and #{g_{a'}(\bot)}. When #{N_{\rm pair}\geq2}, the primary finite contrast and
 its paired sample variance are}
 ##{
 \widehat\Delta_{a,a'}:=
@@ -89,8 +96,10 @@ its paired sample variance are}
 \frac1{N_{\rm pair}-1}\sum_{i\in J_{a,a'}}
 \bigl((g_a(Y_{a,i})-g_{a'}(Y_{a',i}))-\widehat\Delta_{a,a'}\bigr)^2.
 }
-\p{When #{N_{\rm pair}=1}, report the single paired contrast but set
+\p{When #{N_{\rm pair}=1}, report the single paired contrast and set
 #{\widehat V_{a,a'}:=\bot}; when #{N_{\rm pair}=0}, the paired contrast is
-undefined and the missingness is reported. These are finite estimators under
-the declared arm, split, admission rule, and coupling; they are not a
-universal selector law.}
+undefined and the missingness is reported. Restricting to the jointly passing
+subset #{J^{\rm pass}_{a,a'}:=\{i\leq N:A_{a,i}=A_{a',i}=1\}} may be reported
+separately as a conditional-on-pass diagnostic, not as the primary contrast.
+These are finite estimators under the declared arm, split, eligibility rule,
+and coupling; they are not a universal selector law.}
