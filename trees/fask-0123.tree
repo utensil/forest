@@ -1,0 +1,32 @@
+\import{fask-macros}
+\meta{agent-authored}{true}
+\taxon{Example}
+\title{Three-dimensional basis reduction recovering a small modular root}
+\tag{fask}
+\tag{math}
+\date{2027-01-01}
+
+\p{Suppose we seek an unknown small integer root #{|x_0| \le X = 5} of the monic quadratic
+#{f(x) = x^2 + 330 x + 2 \equiv 0 \pmod{N}} modulo the composite #{N = 1001} without
+factoring #{N}. Every integer combination of #{N}, #{N x}, and #{f(x)} vanishes modulo
+#{N} at #{x_0}. Scaling variable #{x} by #{X = 5} yields the #{3}-dimensional lattice
+spanned by the rows of}
+##{B = \begin{pmatrix} 1001 & 0 & 0 \\ 0 & 5005 & 0 \\ 2 & 1650 & 25 \end{pmatrix}.}
+
+\ul{
+  \li{\strong{LLL extracts a short polynomial.} Running the basis reduction algorithm of
+  \ref{fask-0121} (#{\delta = 3/4}) produces the short lattice vector
+  ##{v_0 = (-6,\; 55,\; -75) = b_2 - 3 b_3,}
+  corresponding to the integer polynomial #{h(x) = -3 x^2 + 11 x - 6}.}
+  \li{\strong{Integer-root lift.} The norm of #{v_0} satisfies
+  ##{\|v_0\| = \sqrt{36 + 3025 + 5625} = \sqrt{8686} \approx 93.20 < \frac{1001}{\sqrt{3}} \approx 577.93.}
+  By \ref{fask-0122}, #{h(x_0) = 0} over #{\ZZ}. Factoring
+  #{h(x) = -(3 x - 2)(x - 3)} immediately recovers the unique integer root #{x_0 = 3},
+  and indeed #{3^2 + 330 \cdot 3 + 2 = 1001 \equiv 0 \pmod{1001}}.}
+}
+
+\p{In the same way, Coppersmith's method builds shift lattices from powers #{f(x)^i N^{m-i}}
+to recover stereotyped-message RSA plaintexts #{(M_0 + x)^e - c \equiv 0 \pmod N} whenever
+the unknown suffix satisfies #{|x| < N^{1/e}}, extending the low-exponent broadcast failure
+of \ref{fask-0053} to a single ciphertext (\citek{coppersmith1997small},
+\citek{boneh1999twenty}, \citet{§§19.1, 19.4}{galbraith2018mathematics}).}

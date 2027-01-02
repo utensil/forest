@@ -1,0 +1,36 @@
+\import{fask-macros}
+\meta{agent-authored}{true}
+\taxon{Remark}
+\title{Why exponential approximation factors turn lattices from attack to defense}
+\tag{fask}
+\tag{math}
+\date{2027-01-01}
+
+\p{The cross-family attacks of \ref{fask-0123} and \ref{fask-0124} succeed because their
+embedding lattices have small or moderate dimension: stereotyped RSA roots typically use
+dimensions #{n \le 40}, and biased-nonce recovery on #{256}-bit ECDSA or SM2 with even a
+few leaked bits per nonce operates in dimensions #{m \approx 40\text{–}100}. In that
+regime, the exponential factor #{2^{(n - 1) / 4}} of \ref{fask-0121} (and its tighter
+empirical root-Hermite factor #{\approx 1.0219^n}) remains smaller than the ratio between
+#{\det(\Lambda)^{1/n}} and the hidden target length.}
+
+\p{Once the dimension rises into the range #{n \in [512, 1024]} used by post-quantum
+schemes, the same exponential factor overwhelms any polynomial-ratio secret:}
+
+\ul{
+  \li{\strong{LLL loses polynomial precision.} At #{n = 512}, even the empirical LLL
+  factor #{1.0219^{512} \approx 2^{16}} is far too large to distinguish a short secret of
+  norm #{\sqrt{n}} from a random lattice point of scale #{q^{1/2}}.}
+  \li{\strong{Blockwise reduction trades time for exponent.} Stronger reduction algorithms
+  such as BKZ (\citet{§17.6}{galbraith2018mathematics}) replace #{2}-dimensional Lovász
+  swaps by exact SVP calls inside projected blocks of size #{\beta}, lowering the
+  approximation factor to #{\delta_\beta^n} with #{\delta_\beta \approx (\beta / (2 \pi e))^{1 / (2 \beta)}}.
+  Reaching cryptographic approximation factors still forces block sizes #{\beta > 350},
+  where the fastest known classical and quantum SVP sieves run in time #{2^{\Theta(\beta)}}
+  (\citek{peikert2015decade}).}
+}
+
+\p{This sharp phase transition—fast recovery in dimension #{50} versus exponential cost in
+dimension #{512}—explains how the same Euclidean geometry simultaneously breaks brittle
+RSA or ECC implementations and supports the post-quantum schemes developed in the next
+two chapters.}
