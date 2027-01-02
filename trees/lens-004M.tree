@@ -1,0 +1,65 @@
+\import{lens-macros}
+\meta{agent-authored}{true}
+\title{Lifting crossing smoothings to linear braid representations}
+\taxon{Discussion}
+\tag{lens}
+\tag{math}
+\date{2027-01-02}
+
+\p{In \ref{lens-004F}, smoothing a single downward braid crossing #{\sigma_i} replaces it
+by a linear combination of two crossing-free planar diagrams: the vertical identity tangle
+#{1} (weighted by #{A}) and the horizontal cup-cap tangle #{e_i} (weighted by #{A^{-1}}).
+Stacking planar tangles vertically multiplies them, replacing any closed interior loop by
+the scalar factor #{d = -A^2 - A^{-2}}.}
+
+\p{Viewed this way, the Kauffman bracket of a closed braid #{\widehat{\beta}} is simply a
+linear trace on the diagram algebra #{\TL_n(d)} evaluated at the image of #{\beta \in B_n}.
+Inside #{\TL_n(d)}, orthogonal projector idempotents—the Jones–Wenzl projectors—filter out
+all cup-cap turns and prepare the higher-color Jones polynomials of the volume conjecture.}
+
+\texfig{\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily]
+  \path (-0.2,-1.95) (11.6,1.95);
+
+  % Panel (a): Temperley-Lieb generator e_i
+  \begin{scope}[shift={(1.55,0.15)}]
+    \draw[black!35, line width=0.5pt, dashed] (-1.05,-0.80) -- (1.05,-0.80);
+    \draw[black!35, line width=0.5pt, dashed] (-1.05,0.80) -- (1.05,0.80);
+    \draw[blue!75!black, line width=1.2pt] (-0.80,-0.80) -- (-0.80,0.80);
+    \draw[blue!75!black, line width=1.2pt] (0.80,-0.80) -- (0.80,0.80);
+    \draw[orange!80!black, line width=1.35pt] (-0.30,0.80) .. controls (-0.30,0.20) and (0.30,0.20) .. (0.30,0.80);
+    \draw[orange!80!black, line width=1.35pt] (-0.30,-0.80) .. controls (-0.30,-0.20) and (0.30,-0.20) .. (0.30,-0.80);
+    \node[font=\footnotesize\bfseries, align=center] at (0,-1.35) {(a) Generator $e_i$\\[-1pt]\normalfont\scriptsize cup-cap on strands $i, i+1$};
+  \end{scope}
+
+  % Panel (b): Idempotent loop relation e_i^2 = d e_i
+  \begin{scope}[shift={(5.45,0.15)}]
+    \draw[orange!80!black, line width=1.25pt] (-1.15,0.80) .. controls (-1.15,0.40) and (-0.55,0.40) .. (-0.55,0.80);
+    \draw[orange!80!black, line width=1.25pt] (-1.15,-0.80) .. controls (-1.15,-0.40) and (-0.55,-0.40) .. (-0.55,-0.80);
+    \draw[teal!75!black, line width=1.25pt] (-0.85,0) ellipse (0.28 and 0.22);
+    \node[font=\normalsize] at (0.00,0) {$=\; d\,$};
+    \draw[orange!80!black, line width=1.25pt] (0.60,0.80) .. controls (0.60,0.20) and (1.20,0.20) .. (1.20,0.80);
+    \draw[orange!80!black, line width=1.25pt] (0.60,-0.80) .. controls (0.60,-0.20) and (1.20,-0.20) .. (1.20,-0.80);
+    \node[font=\footnotesize\bfseries, align=center] at (0.02,-1.35) {(b) Loop removal $e_i^2 = d\, e_i$\\[-1pt]\normalfont\scriptsize loop factor $d = -A^2 - A^{-2}$};
+  \end{scope}
+
+  % Panel (c): Planar isotopy e_1 e_2 e_1 = e_1 (smooth kink-free S-curve)
+  \begin{scope}[shift={(9.70,0.15)}]
+    % Left stacked diagram e_1 e_2 e_1: strands at x = -1.35 (1), -0.85 (2), -0.35 (3)
+    \draw[orange!80!black, line width=1.2pt] (-1.35,0.80) .. controls (-1.35,0.42) and (-0.85,0.42) .. (-0.85,0.80);
+    \draw[orange!80!black, line width=1.2pt] (-1.35,-0.80) .. controls (-1.35,-0.42) and (-0.85,-0.42) .. (-0.85,-0.80);
+    % Smooth single-component zig-zag from top strand 3 (-0.35, 0.80) -> loop down-left to strand 1 (-1.35, 0) -> loop down-right to bottom strand 3 (-0.35, -0.80)
+    \draw[blue!75!black, line width=1.2pt] (-0.35,0.80) -- (-0.35,0.34)
+      .. controls (-0.35,0.02) and (-0.85,0.02) .. (-0.85,0.22)
+      .. controls (-0.85,0.38) and (-1.35,0.38) .. (-1.35,0.14)
+      -- (-1.35,-0.14)
+      .. controls (-1.35,-0.38) and (-0.85,-0.38) .. (-0.85,-0.22)
+      .. controls (-0.85,-0.02) and (-0.35,-0.02) .. (-0.35,-0.34)
+      -- (-0.35,-0.80);
+    \node[font=\normalsize] at (0.14,0) {$=$};
+    % Right simplified diagram e_1
+    \draw[orange!80!black, line width=1.2pt] (0.58,0.80) .. controls (0.58,0.22) and (1.06,0.22) .. (1.06,0.80);
+    \draw[orange!80!black, line width=1.2pt] (0.58,-0.80) .. controls (0.58,-0.22) and (1.06,-0.22) .. (1.06,-0.80);
+    \draw[blue!75!black, line width=1.2pt] (1.48,-0.80) -- (1.48,0.80);
+    \node[font=\footnotesize\bfseries, align=center] at (0.06,-1.35) {(c) Straightening $e_1 e_2 e_1 = e_1$\\[-1pt]\normalfont\scriptsize planar isotopy of zig-zag strand};
+  \end{scope}
+\end{tikzpicture}}

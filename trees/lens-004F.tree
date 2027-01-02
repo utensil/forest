@@ -1,0 +1,71 @@
+\import{lens-macros}
+\meta{agent-authored}{true}
+\title{Crossing smoothings and state sums that detect chirality}
+\taxon{Discussion}
+\tag{lens}
+\tag{math}
+\date{2027-01-02}
+
+\p{At any classical crossing in an unoriented planar link diagram, rotating the
+over-strand counterclockwise toward the under-strand sweeps out two opposite local regions,
+labeled #{A}, leaving the remaining two regions labeled #{B}. Resolving the crossing
+without self-intersection offers exactly two choices: the #{A}-smoothing #{L_0} merges
+the two #{A}-regions, while the #{B}-smoothing #{L_\infty} merges the two
+#{B}-regions. Because mirror reflection swaps the counterclockwise #{A}-regions with the
+#{B}-regions, weighting #{L_0} by an indeterminate #{A} and #{L_\infty} by
+#{A^{-1}} records handedness at every single crossing.}
+
+\texfig{\definecolor{kBlue}{HTML}{1F5A96}
+\definecolor{kTeal}{HTML}{1B8A7A}
+\definecolor{kOrange}{HTML}{C85A17}
+\begin{tikzpicture}[x=1cm, y=1cm, font=\sffamily, execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}]
+  % Bracket 1: Crossing L_+ inside dashed disk
+  \begin{scope}[shift={(0.00, 0.00)}]
+    \node[font=\large] at (-1.18, 0.00) {$\Big\langle$};
+    \node[font=\large] at (1.18, 0.00) {$\Big\rangle$};
+    % Shade A-regions (North and South wedges) lightly
+    \fill[kTeal!14] (0,0) -- (45:0.88) arc[start angle=45, end angle=135, radius=0.88] -- cycle;
+    \fill[kTeal!14] (0,0) -- (225:0.88) arc[start angle=225, end angle=315, radius=0.88] -- cycle;
+    \draw[black!40, densely dashed, line width=0.6pt] (0,0) circle (0.88);
+    % Under-strand SE--NW with gap
+    \draw[kBlue, line width=1.8pt, line cap=round] (135:0.86) -- (135:0.20);
+    \draw[kBlue, line width=1.8pt, line cap=round] (-45:0.20) -- (-45:0.86);
+    % Over-strand SW--NE
+    \draw[kBlue, line width=1.8pt, line cap=round] (225:0.86) -- (45:0.86);
+    % Small CCW sweep arrows inside North & South A-regions
+    \draw[-{Stealth[length=1.4mm]}, kTeal, line width=0.75pt] (56:0.46) arc[start angle=56, end angle=124, radius=0.46];
+    \node[kTeal, font=\scriptsize\bfseries] at (0, 0.67) {$A$};
+    \node[kTeal, font=\scriptsize\bfseries] at (0, -0.67) {$A$};
+    \node[black!70, font=\scriptsize] at (0, -1.25) {CCW $A$-regions};
+  \end{scope}
+
+  % Equals + A
+  \node[font=\normalsize] at (2.05, 0.00) {$=\; A$};
+
+  % Bracket 2: A-smoothing L_0 (vertical arcs joining North & South A-regions)
+  \begin{scope}[shift={(3.95, 0.00)}]
+    \node[font=\large] at (-1.18, 0.00) {$\Big\langle$};
+    \node[font=\large] at (1.18, 0.00) {$\Big\rangle$};
+    \draw[black!40, densely dashed, line width=0.6pt] (0,0) circle (0.88);
+    % Left vertical arc NW -- SW bowing inward
+    \draw[kTeal, line width=1.8pt, line cap=round] (135:0.86) .. controls (-0.18, 0.20) and (-0.18, -0.20) .. (225:0.86);
+    % Right vertical arc NE -- SE bowing inward
+    \draw[kTeal, line width=1.8pt, line cap=round] (45:0.86) .. controls (0.18, 0.20) and (0.18, -0.20) .. (-45:0.86);
+    \node[black!70, font=\scriptsize] at (0, -1.25) {$L_0$ (joins $A$)};
+  \end{scope}
+
+  % Plus + A^{-1}
+  \node[font=\normalsize] at (6.05, 0.00) {$+\; A^{-1}$};
+
+  % Bracket 3: B-smoothing L_infty (horizontal arcs joining West & East B-regions)
+  \begin{scope}[shift={(8.15, 0.00)}]
+    \node[font=\large] at (-1.18, 0.00) {$\Big\langle$};
+    \node[font=\large] at (1.18, 0.00) {$\Big\rangle$};
+    \draw[black!40, densely dashed, line width=0.6pt] (0,0) circle (0.88);
+    % Top horizontal arc NW -- NE bowing inward
+    \draw[kOrange, line width=1.8pt, line cap=round] (135:0.86) .. controls (-0.20, 0.18) and (0.20, 0.18) .. (45:0.86);
+    % Bottom horizontal arc SW -- SE bowing inward
+    \draw[kOrange, line width=1.8pt, line cap=round] (225:0.86) .. controls (-0.20, -0.18) and (0.20, -0.18) .. (-45:0.86);
+    \node[black!70, font=\scriptsize] at (0, -1.25) {$L_\infty$ (joins $B$)};
+  \end{scope}
+\end{tikzpicture}}
