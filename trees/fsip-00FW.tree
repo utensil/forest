@@ -1,0 +1,183 @@
+\import{fsip-macros}
+\meta{agent-authored}{true}
+\taxon{Example}
+\title{Flux-arrested compactifications and decompactification boundary}
+\tag{fsip}
+\tag{math}
+\tag{string-theory}
+\tag{geometric-algebra}
+\date{2027-01-02}
+
+\p{Evaluating the exact bounds of \ref{fsip-00FU} and \ref{fsip-00FV} across
+three canonical #{(d, q)} compactifications illustrates how internal flux both
+stabilizes de Sitter windows and blocks smooth bubbles of nothing:}
+
+\table{
+  \thead{
+    \tr{
+      \th{#{(d, q)}}
+      \th{#{b}}
+      \th{#{\gamma_K = b - a}}
+      \th{#{\xi_c / \xi_0}}
+      \th{#{a_Q}}
+    }
+  }
+  \tbody{
+    \tr{
+      \td{#{(4, 2)}}
+      \td{#{1 / 2}}
+      \td{#{1}}
+      \td{#{4 / 3 \approx 1.3333}}
+      \td{#{-3.0000}}
+    }
+    \tr{
+      \td{#{(4, 3)}}
+      \td{#{\sqrt{2 / 15}}}
+      \td{#{\sqrt{5 / 6} \approx 0.9129}}
+      \td{#{125 / 81 \approx 1.5432}}
+      \td{#{-3.2863}}
+    }
+    \tr{
+      \td{#{(5, 2)}}
+      \td{#{\sqrt{3 / 10}}}
+      \td{#{\sqrt{5 / 6} \approx 0.9129}}
+      \td{#{25 / 16 = 1.5625}}
+      \td{#{-2.9212}}
+    }
+  }
+}
+
+\p{For #{(d, q) = (4, 2)} with unit flux #{Q = 1} and #{y = e^{\varphi / 2}},
+the Einstein-frame potential takes the explicit form
+##{
+V(y) = \frac{1}{2} y^{-6} - y^{-4} + \Lambda y^{-2}.
+}
+At #{\Lambda = 0}, the anti-de Sitter minimum lies at
+#{y_* = \sqrt{3} / 2 \approx 0.8660} (#{\varphi_* \approx -0.2877},
+#{V_* = -16 / 27 \approx -0.5926}) with #{m_\varphi^2 L_A^2 = 18}. Tuning
+#{\Lambda = 1 / 2} (#{\xi_0 = 1 / 2}) places the Minkowski minimum at
+#{y_0 = 1}. Across #{1 / 2 < \Lambda < 2 / 3} the minimum lifts to a metastable
+de Sitter vacuum (for #{\Lambda = 7 / 12}, #{\xi / \xi_0 = 7 / 6}: minimum at
+#{\varphi_* \approx 0.1027}, #{V_* \approx 0.0795}; barrier at
+#{\varphi \approx 0.8417}, #{V \approx 0.1057}) until the inflection point at
+#{\Lambda_c = 2 / 3} (#{\xi_c / \xi_0 = 4 / 3}, #{\varphi_c \approx 0.4055}).}
+
+\p{With #{\gamma_K = 1} in #{(4, 2)}, keeping the Kaluza–Klein tower above
+#{\Lambda_c = e^{-1} m_K(\varphi_*)} enforces #{\Delta\varphi_K = 1.0000}.
+Simultaneously, #{a_Q = -3 < -\sqrt{6}} and non-zero #{S^2} flux forbid smooth
+uncharged bubbles of nothing by \ref{fsip-00FV} Part 1; even when a charged
+2-brane discharges #{F_2}, every tension #{\sigma_w \ge 0} strictly quenches
+thin-wall decay of the anti-de Sitter and Minkowski vacua by \ref{fsip-00FV}
+Part 2.}
+
+\texfig{
+\begin{tikzpicture}[scale=1.0, every node/.style={font=\scriptsize}]
+  % Panel L: (d,q)=(4,2) radion potential V(phi)
+  \draw[->] (0.55,0.55) -- (5.25,0.55) node[right] {$\varphi$};
+  \draw[->] (0.60,0.50) -- (0.60,4.25) node[above] {$V(\varphi)$};
+  \draw[gray!60, densely dotted] (0.60,3.15) -- (5.15,3.15);
+  \node[left, gray!80!black] at (0.58,3.15) {$0$};
+  \node[left] at (0.58,0.78) {$-0.6$};
+  \node[left] at (0.58,3.95) {$0.2$};
+  \draw (1.56,0.50) -- (1.56,0.60) node[below=4pt] {$0$};
+  \draw (3.47,0.50) -- (3.47,0.60) node[below=4pt] {$1$};
+
+  % Vertical dashed KK cutoff line for dS (phi_* + 1.0 = 1.103 -> X=3.67)
+  \draw[violet!80!black, dashed, thick] (3.67,2.15) -- (3.67,4.12);
+  \node[above, violet!80!black] at (3.67,4.12) {$\varphi_* + \Delta\varphi_K$};
+
+  % AdS (Lambda=0): blue solid
+  \draw[blue!75!black, thick] plot[smooth] coordinates {
+    (0.60,1.24) (0.85,0.83) (1.10,0.80) (1.35,0.95) (1.60,1.19)
+    (1.85,1.47) (2.10,1.74) (2.35,1.98) (2.60,2.19) (2.85,2.38)
+    (3.10,2.53) (3.35,2.66) (3.60,2.76) (3.85,2.84) (4.10,2.91)
+    (4.35,2.96) (4.60,3.00) (4.85,3.03) (5.10,3.06)
+  };
+  \fill[blue!75!black] (1.01,0.78) circle (1.3pt);
+
+  % Minkowski (Lambda=1/2): teal dashed
+  \draw[teal!80!black, thick, dashed] plot[smooth] coordinates {
+    (0.85,3.73) (1.10,3.33) (1.35,3.18) (1.60,3.15) (1.85,3.18)
+    (2.10,3.24) (2.35,3.30) (2.60,3.35) (2.85,3.40) (3.10,3.42)
+    (3.35,3.44) (3.60,3.45) (3.85,3.44) (4.10,3.44) (4.35,3.42)
+    (4.60,3.41) (4.85,3.39) (5.10,3.37)
+  };
+  \fill[teal!80!black] (1.56,3.15) circle (1.3pt);
+
+  % Metastable dS (xi/xi_0 = 7/6): orange solid
+  \draw[orange!85!black, thick] plot[smooth] coordinates {
+    (1.10,3.76) (1.35,3.55) (1.60,3.48) (1.85,3.47) (2.10,3.49)
+    (2.35,3.52) (2.60,3.55) (2.85,3.57) (3.10,3.57) (3.35,3.57)
+    (3.60,3.56) (3.85,3.54) (4.10,3.52) (4.35,3.50) (4.60,3.48)
+    (4.85,3.45) (5.10,3.43)
+  };
+  \fill[orange!85!black] (1.75,3.47) circle (1.3pt);
+
+  % Inflection (xi/xi_0 = 4/3): red dotted
+  \draw[red!80!black, very thick, dotted] plot[smooth] coordinates {
+    (1.35,3.92) (1.60,3.80) (1.85,3.76) (2.10,3.74) (2.35,3.74)
+    (2.60,3.74) (2.85,3.73) (3.10,3.72) (3.35,3.70) (3.60,3.68)
+    (3.85,3.65) (4.10,3.61) (4.35,3.58) (4.60,3.54) (4.85,3.51)
+    (5.10,3.48)
+  };
+  \fill[red!80!black] (2.33,3.74) circle (1.3pt);
+
+  % Clean compact legend in lower-right open space of Panel L
+  \draw[gray!50, fill=white] (2.65,0.68) rectangle (5.15,2.04);
+  \draw[blue!75!black, thick] (2.78,1.84) -- (3.18,1.84);
+  \node[right] at (3.22,1.84) {AdS ($\Lambda = 0$)};
+  \draw[teal!80!black, thick, dashed] (2.78,1.52) -- (3.18,1.52);
+  \node[right] at (3.22,1.52) {Mink. ($\xi / \xi_0 = 1$)};
+  \draw[orange!85!black, thick] (2.78,1.20) -- (3.18,1.20);
+  \node[right] at (3.22,1.20) {dS ($\xi / \xi_0 = 7/6$)};
+  \draw[red!80!black, very thick, dotted] (2.78,0.88) -- (3.18,0.88);
+  \node[right] at (3.22,0.88) {Infl. ($\xi / \xi_0 = 4/3$)};
+
+  % Panel R: xi_c / xi_0 vs internal sphere dimension q
+  % Shaded decompactification region above d=5 curve (explicit polygon)
+  \fill[red!12]
+    (6.97,1.98) -- (7.35,2.17) -- (7.72,2.35) -- (8.10,2.53) -- (8.47,2.69)
+    -- (8.85,2.85) -- (9.22,3.00) -- (9.60,3.14) -- (9.97,3.28) -- (10.35,3.41)
+    -- (10.72,3.54) -- (10.72,4.10) -- (6.97,4.10) -- cycle;
+
+  % Lightly tinted band between d=4 and d=5 (stable for d=5, runaway for d=4)
+  \fill[orange!10]
+    (6.97,1.52) -- (7.35,1.62) -- (7.72,1.71) -- (8.10,1.79) -- (8.47,1.87)
+    -- (8.85,1.94) -- (9.22,2.00) -- (9.60,2.06) -- (9.97,2.12) -- (10.35,2.17)
+    -- (10.72,2.23) -- (10.72,3.54) -- (10.35,3.41) -- (9.97,3.28) -- (9.60,3.14)
+    -- (9.22,3.00) -- (8.85,2.85) -- (8.47,2.69) -- (8.10,2.53) -- (7.72,2.35)
+    -- (7.35,2.17) -- (6.97,1.98) -- cycle;
+
+  \draw[->] (6.55,0.55) -- (11.25,0.55) node[right] {$q$};
+  \draw[->] (6.60,0.50) -- (6.60,4.25) node[above] {$\xi_c / \xi_0$};
+  \draw (6.97,0.50) -- (6.97,0.60) node[below=4pt] {$2$};
+  \draw (8.85,0.50) -- (8.85,0.60) node[below=4pt] {$3$};
+  \draw (10.72,0.50) -- (10.72,0.60) node[below=4pt] {$4$};
+  \node[left] at (6.58,0.85) {$1.0$};
+  \node[left] at (6.58,1.85) {$1.5$};
+  \node[left] at (6.58,2.85) {$2.0$};
+  \node[left] at (6.58,3.85) {$2.5$};
+
+  % Horizontal dashed Minkowski threshold xi/xi_0 = 1
+  \draw[teal!80!black, dashed, thick] (6.60,0.85) -- (11.05,0.85);
+  \node[above right, teal!80!black] at (7.05,0.88) {Minkowski ($\xi = \xi_0$)};
+
+  % d=4 curve
+  \draw[blue!75!black, thick] plot[smooth] coordinates {
+    (6.97,1.52) (7.35,1.62) (7.72,1.71) (8.10,1.79) (8.47,1.87)
+    (8.85,1.94) (9.22,2.00) (9.60,2.06) (9.97,2.12) (10.35,2.17) (10.72,2.23)
+  };
+  \fill[blue!75!black] (6.97,1.52) circle (1.6pt) (8.85,1.94) circle (1.6pt) (10.72,2.23) circle (1.6pt);
+  \node[below, blue!75!black] at (9.80,1.95) {$d = 4$};
+
+  % d=5 curve
+  \draw[red!75!black, thick] plot[smooth] coordinates {
+    (6.97,1.98) (7.35,2.17) (7.72,2.35) (8.10,2.53) (8.47,2.69)
+    (8.85,2.85) (9.22,3.00) (9.60,3.14) (9.97,3.28) (10.35,3.41) (10.72,3.54)
+  };
+  \fill[red!75!black] (6.97,1.98) circle (1.6pt) (8.85,2.85) circle (1.6pt) (10.72,3.54) circle (1.6pt);
+  \node[below right, red!75!black] at (9.25,2.95) {$d = 5$};
+
+  \node[red!70!black] at (8.40,3.72) {Decompactification};
+\end{tikzpicture}
+}
