@@ -1,0 +1,37 @@
+\import{fask-macros}
+\meta{agent-authored}{true}
+\taxon{Example}
+\title{Differential and linear trails in a 16-bit tutorial SPN}
+\tag{fask}
+\tag{math}
+\date{2027-01-01}
+
+\p{Build a #{16}-bit SPN from #{4} parallel copies #{S_1, S_2, S_3, S_4} of the #{4}-bit
+tutorial S-box #{S} of \ref{fask-0094} (#{\delta(S) = 8}, #{\max_{b \neq 0}|W_S| = 12}) and
+the bit-transpose permutation #{P} sending bit #{4 i + j} to bit #{4 j + i} (in MSB-first order for #{0 \le i, j \le 3}, so #{P^2 = \operatorname{id}}):}
+
+\ul{
+  \li{\strong{A 3-round differential trail (4 active S-boxes).} Start with input difference
+  #{\mathtt{0x0b00}} (active only in #{S_2}). Round 1 takes #{\mathtt{0xb} \to \mathtt{0x2}}
+  through #{S_2} (probability #{8/16 = 1/2}), and #{P(\mathtt{0x0200}) = \mathtt{0x0040}}
+  maps that bit into #{S_3}. Round 2 takes #{\mathtt{0x4} \to \mathtt{0x6}} through #{S_3}
+  (probability #{6/16 = 3/8}), and #{P(\mathtt{0x0060}) = \mathtt{0x0220}} activates both
+  #{S_2} and #{S_3}. Round 3 takes #{\mathtt{0x2} \to \mathtt{0x5}} in each of #{S_2, S_3}
+  (probability #{6/16 = 3/8} each), giving output difference #{\mathtt{0x0550}}. Under
+  independent round keys, the trail probability multiplies to
+  ##{\frac{8}{16} \cdot \frac{6}{16} \cdot \left(\frac{6}{16}\right)^2 = \frac{27}{1024} \approx 2^{-5.25}.}}
+  \li{\strong{A 3-round linear trail (4 active S-boxes).} Start with input mask
+  #{\mathtt{0x0b00}}. Round 1 uses #{W_S(\mathtt{0xb}, \mathtt{0x4}) = +8} (correlation
+  #{c_1 = +1/2}) on #{S_2}, and #{P(\mathtt{0x0400}) = \mathtt{0x0400}} keeps the mask in
+  #{S_2}. Round 2 uses #{W_S(\mathtt{0x4}, \mathtt{0x5}) = -8} (#{c_2 = -1/2}) on #{S_2},
+  and #{P(\mathtt{0x0500}) = \mathtt{0x0404}} splits the mask across #{S_2} and #{S_4}.
+  Round 3 applies #{W_S(\mathtt{0x4}, \mathtt{0x5}) = -8} to both #{S_2} and #{S_4}
+  (#{c_3 = c_4 = -1/2}), yielding mask #{\mathtt{0x0505}}. By \ref{fask-0102}, multiplying
+  the #{4} correlations gives trail correlation
+  ##{c = \left(+\frac{1}{2}\right)\left(-\frac{1}{2}\right)^3 = -\frac{1}{16}}
+  (bias #{\epsilon = c / 2 = -1/32}).}
+}
+
+\p{Because a bit permutation has nibble branch number only #{2}, a single active nibble can
+stay isolated for two rounds before fanning out; raising the branch number to #{5} via an
+MDS matrix eliminates these narrow trails.}

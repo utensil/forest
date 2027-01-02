@@ -1,0 +1,25 @@
+\import{fask-macros}
+\meta{agent-authored}{true}
+\taxon{Discussion}
+\title{Full-state SPN diffusion versus 4-branch unbalanced Feistel}
+\tag{fask}
+\tag{math}
+\date{2027-01-01}
+
+\p{A single #{8}-bit inversion S-box caps local differential probability at #{2^{-6}} and
+local linear correlation at #{2^{-3}} (\ref{fask-0097}), which is tiny by itself: one S-box
+alone can be distinguished in dozens of queries. Scaling local confusion to a #{128}-bit
+security barrier requires a linear diffusion layer that forces any nonzero difference or
+parity mask to activate many S-boxes across consecutive rounds \citek{daemen2001wide}.}
+
+\p{AES and SM4 solve this diffusion problem in contrasting ways. AES uses a
+substitution–permutation network (SPN) organized as a #{4 \times 4} byte matrix: every round
+applies #{16} parallel S-boxes, shifts rows across columns, and multiplies each column by an
+invertible #{4 \times 4} maximum distance separable (MDS) matrix over #{\FF_{2^8}}
+(\citet{§5.1}{fips197}). SM4 instead splits its #{128}-bit state into 4 #{32}-bit words
+#{(X_0, X_1, X_2, X_3)} and updates only one word per round by XORing three words, passing
+the resulting #{4} bytes through parallel S-boxes, and mixing the #{32}-bit word by XOR of
+cyclic rotations (\citek{gbt32907}, \citek{diffie2008sms4}).}
+
+\p{Quantifying diffusion starts by measuring how strongly a linear layer resists sparse
+input–output pairs, then tracking how single-round bounds multiply along multi-round trails.}

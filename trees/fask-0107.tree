@@ -1,0 +1,51 @@
+\import{fask-macros}
+\meta{agent-authored}{true}
+\title{Modes, side channels, and SM4 transfer}
+\tag{fask}
+\tag{math}
+\date{2027-01-01}
+
+\p{A secure #{128}-bit block cipher such as AES or SM4 is only a fixed-length
+[pseudorandom permutation](fask-0030): encrypting variable-length messages
+securely requires a mode of operation that delivers both confidentiality and
+integrity, while real deployments also face microarchitectural side channels that
+bypass black-box security games.}
+
+\p{Why does counter mode achieve chosen-plaintext security yet fail ciphertext
+integrity immediately, how do generic authenticated encryption modes transfer
+identically between AES and SM4, and which parts of modern verification
+infrastructure carry over to SM4 despite the ideal-model boundary?}
+
+\texfig{\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily,
+  box/.style={draw=black,line width=0.55pt,rounded corners=2pt,
+    execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000},
+    font=\sffamily\footnotesize,minimum height=1.25cm,inner sep=3.5pt,text width=#1,align=center},
+  arr/.style={-{Stealth[length=2.1mm]},line width=0.6pt},
+  lab/.style={font=\sffamily\scriptsize\itshape,inner sep=1.5pt,align=center,
+    execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}}]
+\path (0,0.40) (11.60,-4.65);
+\node[font=\sffamily\footnotesize\bfseries,anchor=west] at (0.05,0.08) {From a $128$-bit PRP to authenticated, constant-time symmetric encryption};
+\node[box=2.25cm,minimum height=1.55cm] (PRP) at (1.30,-1.25) {\textbf{$128$-bit PRP $E_k$}\\
+  AES or SM4\\
+  fixed block,\\
+  no integrity};
+\node[box=3.15cm,minimum height=1.35cm] (CTR) at (4.95,-1.05) {\textbf{CTR mode}\\
+  IND-CPA ($\le 2q^2\ell^2/2^n$)\\
+  fails INT-CTXT (XOR flip)};
+\node[box=3.20cm,minimum height=1.35cm] (AEAD) at (9.80,-1.05) {\textbf{GCM / CCM (AEAD)}\\
+  IND-CPA + INT-CTXT\\
+  generic over $E_k$ (RFC 8998)};
+\node[box=7.95cm,minimum height=1.30cm] (CT) at (7.45,-3.48) {\textbf{Implementation layer: microarchitectural side channels}\\
+  secret-indexed S-box T-tables leak key bytes via cache timing;\\
+  constant-time bitslicing + taint checks (\texttt{tools/ct}) close the address channel};
+\draw[arr] (PRP.east) -- ++(0.28,0) |- (CTR.west);
+\draw[arr] (CTR.east) -- node[lab,midway,above=1.8mm] {+ auth tag} (AEAD.west);
+\draw[arr] (PRP.south) |- (CT.west);
+\node[lab,anchor=north] at (2.36,-3.64) {software\\[-0.5pt]evaluation};
+\end{tikzpicture}}
+
+\transclude{fask-0108}
+\transclude{fask-0109}
+\transclude{fask-0110}
+\transclude{fask-0111}
+\transclude{fask-0112}

@@ -1,0 +1,54 @@
+\import{fask-macros}
+\meta{agent-authored}{true}
+\taxon{Theorem}
+\title{Three- and four-round balanced Feistel pseudorandomness}
+\tag{fask}
+\tag{math}
+\date{2027-01-01}
+
+\p{Let #{F_1, \dots, F_r : \{0, 1\}^m \to \{0, 1\}^m} be independent
+\vocabk{pseudorandom functions}{fask-0030} on #{m}-bit halves (block length #{n = 2 m}), and
+let #{\Psi_r} denote the #{r}-round balanced Feistel permutation iterating
+#{(L_i, R_i) = (R_{i-1},\, L_{i-1} \oplus F_i(R_{i-1}))} for #{i = 1, \dots, r} (Luby–Rackoff):}
+\ol{
+  \li{\strong{Three rounds (CPA PRP).} For any distinguisher making #{q} forward queries to
+  #{\Psi_3},
+  ##{\Adv_P(\mathcal{A}) \le \sum_{i=1}^3 \Adv_F(\mathcal{B}_i) + \frac{q^2}{2^m},}
+  where #{\Adv_P} and #{\Adv_F} denote the PRP and PRF distinguishing advantages
+  \citek{luby1988construct}, \citet{§4.5, thm. 4.9}{boneh2023graduate}.}
+  \li{\strong{4 rounds (CCA SPRP).} For any distinguisher making #{q} forward and inverse
+  queries to #{\Psi_4}, #{\Psi_4} is a \vocabk{strong pseudorandom permutation}{fask-0030}
+  up to #{O(q^2 / 2^m)} plus #{4} PRF advantage terms \citek{luby1988construct}.}
+}
+
+\proof{
+  \p{We prove the 3-round CPA bound by the game-hopping method (\ref{fask-0035}). First,
+  replace #{F_1, F_2, F_3} by three truly uniform random functions #{f_1, f_2, f_3} on
+  #{\{0, 1\}^m}; three standard hybrid hops incur at most
+  #{\sum_{i=1}^3 \Adv_F(\mathcal{B}_i)}.}
+
+  \p{Now answer #{q} distinct forward queries #{(L^{(j)}, R^{(j)})} (#{1 \le j \le q}) using
+  ideal #{f_1, f_2, f_3}, writing #{S^{(j)} = L^{(j)} \oplus f_1(R^{(j)})},
+  #{T^{(j)} = R^{(j)} \oplus f_2(S^{(j)})}, and #{U^{(j)} = S^{(j)} \oplus f_3(T^{(j)})}
+  (so the output is #{(T^{(j)}, U^{(j)})}). Define two bad collision events among the #{q}
+  queries: #{E_1} occurs if #{S^{(j)} = S^{(k)}} for some #{j \neq k}, and #{E_2} occurs if
+  #{T^{(j)} = T^{(k)}} for some #{j \neq k}.}
+
+  \p{Conditioned on #{\neg E_1} and #{\neg E_2}, every input #{S^{(j)}} to #{f_2} and every
+  input #{T^{(j)}} to #{f_3} is fresh, so the outputs #{(T^{(j)}, U^{(j)})} are independent
+  and uniform in #{\{0, 1\}^{2 m}}. For any distinct pair #{j < k}: if #{R^{(j)} = R^{(k)}},
+  then distinct queries force #{L^{(j)} \neq L^{(k)}} and hence #{S^{(j)} \neq S^{(k)}} with
+  probability #{1}; if #{R^{(j)} \neq R^{(k)}}, then #{f_1(R^{(j)})} and #{f_1(R^{(k)})} are
+  independent uniform strings, so #{\Pr[S^{(j)} = S^{(k)}] = 2^{-m}}. Unioning over
+  #{\binom{q}{2}} pairs gives #{\Pr[E_1] \le \binom{q}{2} / 2^m}.}
+
+  \p{Conditioned on #{\neg E_1}, the values #{f_2(S^{(j)})} are independent and uniform, so
+  #{\Pr[T^{(j)} = T^{(k)} \mid \neg E_1] = 2^{-m}} for every #{j < k}, giving
+  #{\Pr[E_2 \mid \neg E_1] \le \binom{q}{2} / 2^m}. Switching from a uniform random function
+  on #{\{0, 1\}^{2 m}} to a uniform random permutation incurs at most
+  #{\binom{q}{2} / 2^{2 m}} (PRF–PRP switching, \citet{§4.4, thm. 4.4}{boneh2023graduate}).
+  Summing gives total ideal distinguishing advantage at most
+  ##{\frac{2 \binom{q}{2}}{2^m} + \frac{\binom{q}{2}}{2^{2 m}} = \frac{q(q - 1)}{2^m} + \frac{q(q - 1)}{2^{2 m + 1}} \le \frac{q^2}{2^m}}
+  for #{m \ge 1}. The 4-round CCA extension follows symmetrically by guarding collisions on
+  both forward and inverse query directions \citek{luby1988construct}.}
+}

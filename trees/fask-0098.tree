@@ -1,0 +1,89 @@
+\import{fask-macros}
+\meta{agent-authored}{true}
+\title{Wide-trail bounds and Feistel structure}
+\tag{fask}
+\tag{math}
+\date{2027-01-01}
+
+\p{Although AES and SM4 share identical local S-box metrics (#{\delta = 4}, #{\nl = 112})
+from [[fask-0091]], their round functions diffuse those S-boxes across a #{128}-bit block
+through completely different architectures: AES updates all #{16} bytes every round via a
+substitution–permutation network, whereas SM4 updates one #{32}-bit word per round in a
+4-branch unbalanced generalized Feistel network.}
+
+\p{How do branch numbers and the wide-trail strategy guarantee at least #{25} active S-boxes
+over 4 AES rounds, how does SM4's 1-word-per-round update drive its #{32}-round count
+despite branch number #{5}, and why do ideal balanced-Feistel theorems stop short of SM4?}
+
+\texfig{\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily,
+  stepbox/.style={draw=black,line width=0.55pt,rounded corners=2pt,
+    execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000},
+    font=\sffamily\footnotesize,minimum height=0.68cm,inner sep=2.5pt,text width=#1,align=center},
+  smbox/.style={draw=black,line width=0.55pt,rounded corners=2pt,
+    execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000},
+    font=\sffamily\footnotesize,minimum height=0.58cm,minimum width=1.10cm,inner sep=2pt,align=center},
+  xor/.style={draw=black,circle,line width=0.55pt,inner sep=0pt,minimum size=4.6mm,font=\sffamily\footnotesize},
+  arr/.style={-{Stealth[length=2.0mm]},line width=0.58pt},
+  lab/.style={font=\sffamily\scriptsize,inner sep=1.2pt,align=center,
+    execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}}]
+\path (0,0.45) (11.60,-6.20);
+% Left panel: 1 AES SPN round (0.0 .. 5.20)
+\draw[black!35,rounded corners=2.5pt,line width=0.45pt] (0.05,0.32) rectangle (5.20,-6.05);
+\node[font=\sffamily\footnotesize\bfseries] at (2.62,-0.02) {AES: 1 SPN round (16 bytes)};
+\node[stepbox=4.25cm] (A0) at (2.62,-0.88) {\texttt{SubBytes}: $16$ parallel $S_A$};
+\node[stepbox=4.25cm] (A1) at (2.62,-1.96) {\texttt{ShiftRows}: cyclic row shifts};
+\node[stepbox=4.25cm] (A2) at (2.62,-3.04) {\texttt{MixColumns}: MDS ($\mathcal{B}_d=\mathcal{B}_\ell=5$)};
+\node[stepbox=4.25cm] (A3) at (2.62,-4.12) {\texttt{AddRoundKey}: $\oplus\, K_r$};
+\node[lab,text width=4.5cm] at (2.62,-5.42) {All $16$ bytes updated per round;\\wide trail: $\ge 25$ active $S_A$ in $4$ rounds};
+\draw[arr] (A0.south) -- (A1.north);
+\draw[arr] (A1.south) -- (A2.north);
+\draw[arr] (A2.south) -- (A3.north);
+% Right panel: 1 SM4 4-branch unbalanced generalized Feistel round (5.85 .. 11.55)
+\draw[black!35,rounded corners=2.5pt,line width=0.45pt] (5.85,0.32) rectangle (11.55,-6.05);
+\node[font=\sffamily\footnotesize\bfseries] at (8.70,-0.02) {SM4: 1 unbalanced Feistel round};
+% Four 32-bit word rails at x = 6.35, 7.25, 8.15, 9.05
+\node[lab] (X0) at (6.35,-0.58) {$X_0$};
+\node[lab] (X1) at (7.25,-0.58) {$X_1$};
+\node[lab] (X2) at (8.15,-0.58) {$X_2$};
+\node[lab] (X3) at (9.05,-0.58) {$X_3$};
+\node[lab] (KI) at (10.35,-0.58) {$k_i$};
+\node[xor] (Kxor) at (10.35,-1.40) {$\oplus$};
+\node[smbox] (TAU) at (10.35,-2.36) {$\tau$ ($4\,S_B$)};
+\node[smbox] (LIN) at (10.35,-3.34) {$L$ ($\mathcal{B}=5$)};
+\node[xor] (Oxor) at (10.35,-4.32) {$\oplus$};
+% Tap X1, X2, X3 into Kxor
+\draw[line width=0.55pt] (7.25,-0.80) -- (7.25,-3.90);
+\draw[line width=0.55pt] (8.15,-0.80) -- (8.15,-3.90);
+\draw[line width=0.55pt] (9.05,-0.80) -- (9.05,-3.90);
+\fill (7.25,-1.18) circle (1.1pt);
+\fill (8.15,-1.40) circle (1.1pt);
+\fill (9.05,-1.62) circle (1.1pt);
+\draw[arr] (7.25,-1.18) -- (9.78,-1.18) -- (Kxor.145);
+\draw[arr] (8.15,-1.40) -- (Kxor.west);
+\draw[arr] (9.05,-1.62) -- (9.78,-1.62) -- (Kxor.215);
+\draw[arr] (KI.south) -- (Kxor.north);
+\draw[arr] (Kxor.south) -- (TAU.north);
+\draw[arr] (TAU.south) -- (LIN.north);
+\draw[arr] (LIN.south) -- (Oxor.north);
+% X0 bypasses down and feeds Oxor -> X4
+\draw[arr] (6.35,-0.80) -- (6.35,-4.32) -- (Oxor.west);
+% Output shift: (X1, X2, X3, X4)
+\node[lab] (Y0) at (6.35,-5.02) {$X_1$};
+\node[lab] (Y1) at (7.25,-5.02) {$X_2$};
+\node[lab] (Y2) at (8.15,-5.02) {$X_3$};
+\node[lab] (Y3) at (9.05,-5.02) {$X_4$};
+\draw[arr] (7.25,-3.90) -- (6.35,-4.76);
+\draw[arr] (8.15,-3.90) -- (7.25,-4.76);
+\draw[arr] (9.05,-3.90) -- (8.15,-4.76);
+\draw[arr] (Oxor.south) -- (10.35,-4.70) -- (9.05,-4.70) -- (Y3.north);
+\node[lab,text width=5.2cm] at (8.70,-5.68) {Only $4$ bytes enter $S_B$ per round ($32$ rounds total)};
+\end{tikzpicture}}
+
+\transclude{fask-0099}
+\transclude{fask-0100}
+\transclude{fask-0101}
+\transclude{fask-0102}
+\transclude{fask-0103}
+\transclude{fask-0104}
+\transclude{fask-0105}
+\transclude{fask-0106}

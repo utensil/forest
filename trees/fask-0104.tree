@@ -1,0 +1,33 @@
+\import{fask-macros}
+\meta{agent-authored}{true}
+\taxon{Example}
+\title{SM4 round transform: word branch number 5 versus 32 rounds}
+\tag{fask}
+\tag{math}
+\date{2027-01-01}
+
+\p{SM4 operates on a #{128}-bit block split into 4 #{32}-bit words
+#{(X_0, X_1, X_2, X_3)} over #{32} rounds (\citek{gbt32907}, \citek{diffie2008sms4}):
+##{X_{i+4} = X_i \oplus T(X_{i+1} \oplus X_{i+2} \oplus X_{i+3} \oplus k_i), \qquad i = 0, \dots, 31,}
+followed by word reversal #{(X_{35}, X_{34}, X_{33}, X_{32})}. Here #{T = L \circ \tau}
+applies 4 parallel copies of the SM4 S-box #{S_B} (\ref{fask-0097}) via #{\tau} followed
+by the #{32}-bit linear diffusion map
+##{L(B) = B \oplus (B \lll 2) \oplus (B \lll 10) \oplus (B \lll 18) \oplus (B \lll 24),}
+where #{\lll} denotes cyclic left bit rotation on #{32}-bit words.}
+
+\ul{
+  \li{\strong{Optimal word-level branch number.} Exhaustive enumeration over all #{1}-byte
+  and #{2}-byte nonzero inputs to #{L}, #{L^{-1}}, #{L^\top}, and #{(L^\top)^{-1}} confirms
+  that #{L} attains the maximum possible byte [differential branch number](fask-0100) and
+  [linear branch number](fask-0100) on a #{4}-byte word:
+  ##{\mathcal{B}_d(L) = \mathcal{B}_\ell(L) = 5.}}
+  \li{\strong{Why SM4 still needs 32 rounds.} Despite matching AES \code{MixColumns} at the
+  #{32}-bit word level, SM4 passes only #{4} bytes through S-boxes per round (versus #{16}
+  in AES). Consequently, 4 consecutive SM4 rounds contain only #{16} S-boxes in total—far
+  below the #{25} active S-boxes forced by \ref{fask-0103}. Indeed, an input difference
+  #{(0, \Delta, \Delta, 0)} with a single active byte #{\Delta} triggers #{0} active S-boxes
+  in round 1 (#{\Delta \oplus \Delta \oplus 0 = 0}) and only #{1} active S-box in round 2,
+  activating at most #{0 + 1 + 4 + 4 = 9} S-boxes across 4 rounds. Running #{32} rounds
+  accumulates #{128} total S-box evaluations (comparable to AES-128's #{160}), restoring
+  full multi-round trail resistance across the unbalanced 4-branch state.}
+}

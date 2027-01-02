@@ -1,0 +1,31 @@
+\import{fask-macros}
+\meta{agent-authored}{true}
+\taxon{Proposition}
+\title{Linear piling-up lemma and the distinction between trails and hulls}
+\tag{fask}
+\tag{math}
+\date{2027-01-01}
+
+\p{Let #{X_1, \dots, X_r \in \{0, 1\}} be independent binary random variables with biases
+#{\epsilon_i = \Pr[X_i = 0] - 1/2} and correlations #{c_i = 2 \epsilon_i}. Then the XOR
+sum #{X = X_1 \oplus \cdots \oplus X_r} satisfies
+##{\mathbb{E}\bigl[(-1)^X\bigr] = \prod_{i=1}^r c_i, \qquad \Pr[X = 0] - \frac{1}{2} = 2^{r - 1} \prod_{i=1}^r \epsilon_i}
+\citek{matsui1994linear}, \citek{daemen2001wide}.}
+
+\proof{
+  \p{For each #{i}, expanding the expectation gives
+  ##{c_i = \mathbb{E}\bigl[(-1)^{X_i}\bigr] = \Pr[X_i = 0] - \Pr[X_i = 1] = 2 \epsilon_i.}
+  Because the parity sign factors as a product over independent summands,
+  ##{(-1)^X = \prod_{i=1}^r (-1)^{X_i}, \qquad \mathbb{E}\bigl[(-1)^X\bigr] = \prod_{i=1}^r \mathbb{E}\bigl[(-1)^{X_i}\bigr] = \prod_{i=1}^r c_i.}
+  Substituting #{c_i = 2 \epsilon_i} and dividing by #{2} yields
+  ##{\Pr[X = 0] - \frac{1}{2} = \frac{1}{2} \prod_{i=1}^r (2 \epsilon_i) = 2^{r - 1} \prod_{i=1}^r \epsilon_i.}}
+}
+
+\p{\strong{Idealization boundary: trails versus hulls.} Multiplying single-S-box
+probabilities or correlations across cipher rounds rests on two idealizations: round inputs
+are not strictly independent for a fixed key, and a distinguisher observes the sum over
+\em{all} intermediate trails sharing the same input and output difference (a
+\em{differential hull}) or input and output mask (a \em{linear hull}, whose expected squared
+correlation over independent round keys equals the sum of squared trail correlations)
+\citek{daemen2001wide}. Bounding the best single trail is therefore a necessary design
+criterion rather than an unconditional proof against full-cipher distinguishers.}

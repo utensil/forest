@@ -1,0 +1,33 @@
+\import{fask-macros}
+\meta{agent-authored}{true}
+\taxon{Remark}
+\title{Structural mismatches between ideal balanced Feistel bounds and SM4}
+\tag{fask}
+\tag{math}
+\date{2027-01-01}
+
+\p{Because SM4 is called a Feistel cipher, it is tempting to cite \ref{fask-0105} as evidence
+for its #{32}-round security. Three structural mismatches prevent balanced-Feistel ideal
+theorems from applying to SM4:}
+
+\ol{
+  \li{\strong{Unbalanced 4-branch topology.} Luby–Rackoff analyzes a balanced #{2}-branch
+  network (#{m = n/2}). SM4 is a 4-branch unbalanced generalized Feistel network
+  (Type-I / source-heavy: #{96} bits enter the round function to update #{32} bits). Hoang
+  and Rogaway showed that generalized Feistel networks require strictly more rounds to reach
+  comparable security and have smaller per-branch birthday thresholds #{O(q^2 / 2^{n/4})}
+  unless enough rounds absorb multi-branch collisions \citek{hoang2010generalized}.}
+  \li{\strong{Keyed public permutation versus independent PRFs.} \ref{fask-0105} assumes
+  fresh, independent secret PRFs #{F_i} in each round. In SM4 (\ref{fask-0104}), every round
+  evaluates the \em{same} public unkeyed bijection #{T = L \circ \tau} masked only by XORing
+  a #{32}-bit round key #{k_i} derived from a single #{128}-bit master key.}
+  \li{\strong{Asymptotic query bounds versus concrete cryptanalysis.} Even when generalized
+  Feistel theorems are proved in the ideal-round model \citek{hoang2010generalized}, they
+  bound only generic black-box distinguishers making queries to an opaque round oracle; they
+  say nothing about algebraic, differential, linear, or impossible-differential attacks
+  exploiting the concrete structure of #{S_B}, #{L}, and SM4's round-key expansion.}
+}
+
+\p{Accordingly, confidence in concrete 32-round SM4 comes from concrete cryptanalytic bounds
+against differential, linear, integral, and impossible-differential attacks—not from
+transferring balanced-Feistel ideal-model theorems.}
