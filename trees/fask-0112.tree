@@ -1,0 +1,33 @@
+\import{fask-macros}
+\meta{agent-authored}{true}
+\taxon{Remark}
+\title{Ideal-model boundary and verification transfer for symmetric ciphers}
+\tag{fask}
+\tag{math}
+\date{2027-01-01}
+
+\p{The pinned cryptography corpus \citek{anthropic2026cryptonotes} (commit \code{a9d52cd52f})
+contains zero direct specifications, cryptanalytic results, or implementations of SM4
+(\citek{gbt32907}). Its symmetric-cipher material divides sharply between ideal-model
+theoretical notes and reusable specification and constant-time verification tools:}
+
+\ul{
+  \li{\strong{Ideal-model boundary (\code{000104}–\code{000116}).} The theoretical notes
+  in this range study balanced #{2}-branch Feistel networks (such as \code{000104} and
+  \code{000109}) and key-alternating or SPN constructions (\code{000106}, \code{000107},
+  \code{000113}) modeled with ideal round functions or ideal public permutations. None
+  of those notes covers a #{32}-round, #{4}-branch unbalanced generalized Feistel network,
+  and as \ref{fask-0106} explains, balanced ideal-model query bounds do not translate
+  into security proofs or attacks on concrete SM4. Likewise, cipher-specific speedups
+  elsewhere in the corpus (such as AES-specific instructions used inside \code{000004})
+  do not carry over to SM4.}
+  \li{\strong{What transfers methodologically (\code{000014} and \code{tools/ct}).} Two
+  components of the verification apparatus are block-cipher-agnostic. First, the Lean 4
+  standard specifications in \code{000014} formulate GCM (\citek{sp80038d}) and CCM
+  (\citek{sp80038c}) parametrically over an abstract #{128}-bit block cipher
+  \code{CIPH_K}, matching the generic AEAD reduction of \ref{fask-0110} and ready to
+  accept an SM4 specification once GB/T 32907 is formalized. Second, the binary-level
+  constant-time taint checker \code{tools/ct} flags secret-dependent memory addresses and
+  branches in compiled code—precisely the S-box lookup-table channel illustrated in
+  \ref{fask-0111}—without depending on which block cipher the binary implements.}
+}

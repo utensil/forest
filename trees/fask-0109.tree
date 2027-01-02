@@ -1,0 +1,66 @@
+\import{fask-macros}
+\meta{agent-authored}{true}
+\taxon{Proposition}
+\title{Counter-mode confidentiality and integrity failure}
+\tag{fask}
+\tag{math}
+\date{2027-01-01}
+
+\p{Let #{E : \mathcal{K} \times \{0, 1\}^n \to \{0, 1\}^n} be a
+\vocabk{pseudorandom permutation}{fask-0030} on #{n}-bit blocks. Randomized counter mode
+(CTR) encrypts an #{\ell}-block message #{m = (m_1, \dots, m_\ell)} (#{\ell \le 2^n})
+under key #{k} by sampling a uniform initial counter #{v \leftarrow \{0, 1\}^n} and
+outputting
+##{c = \bigl(v,\, m_1 \oplus E(k, v),\, m_2 \oplus E(k, v + 1),\, \dots,\, m_\ell \oplus E(k, v + \ell - 1)\bigr),}
+with counter addition taken modulo #{2^n}, and decrypts by XORing the same pads back
+without rejecting any well-formed ciphertext.}
+
+\ol{
+  \li{\strong{IND-CPA up to the birthday bound.} For any adversary #{\mathcal{A}} making
+  #{q} left-or-right queries in the \vocabk{chosen-plaintext security}{fask-0029} game of at
+  most #{\ell} blocks each, there exists a PRP distinguisher #{\mathcal{B}} making at most
+  #{q \ell} queries such that
+  ##{\Adv_C(\mathcal{A}) \le 2 \Adv_P(\mathcal{B}) + \frac{2 q^2 \ell^2}{2^n},}
+  where #{\Adv_C} and #{\Adv_P} denote the IND-CPA and PRP advantages
+  \citet{§5.4.2, thm. 5.3}{boneh2023graduate}, \citet{§8.1}{rosulek2021joy}.}
+  \li{\strong{Complete INT-CTXT failure.} Raw CTR mode fails
+  \vocabk{ciphertext integrity}{fask-0030} with advantage #{1} after a single encryption
+  query.}
+}
+
+\proof{
+  \p{For (1), let #{G_0^b} be the left-or-right CTR game with bit #{b \in \{0, 1\}} and
+  real cipher #{E(k, \cdot)}. In game #{G_1^b}, replace #{E(k, \cdot)} by a uniform random
+  permutation #{\pi}. A distinguisher #{\mathcal{B}} that samples a uniform challenge bit
+  #{b}, simulates #{G^b} using its oracle, and outputs #{1} iff #{\mathcal{A}} guesses #{b}
+  satisfies
+  ##{\bigl|\Pr[G_0^0 = 1] - \Pr[G_0^1 = 1]\bigr| \le 2 \Adv_P(\mathcal{B}) + \bigl|\Pr[G_1^0 = 1] - \Pr[G_1^1 = 1]\bigr|.}
+  In game #{G_2^b}, replace #{\pi} by a uniform random function #{f}. Since #{\mathcal{A}}
+  triggers at most #{q \ell} block calls, PRF–PRP switching
+  (\citet{§4.4, thm. 4.4}{boneh2023graduate}) gives for each #{b \in \{0, 1\}}
+  ##{\bigl|\Pr[G_1^b = 1] - \Pr[G_2^b = 1]\bigr| \le \frac{\binom{q \ell}{2}}{2^n}.}}
+
+  \p{Let #{E_0} be the bad event that two distinct queries #{i < j} have overlapping
+  length-#{\ell} counter windows modulo #{2^n}, meaning the difference #{v_j - v_i} falls
+  in the interval #{[-(\ell - 1),\, \ell - 1]} modulo #{2^n}. Because the initial counters
+  are uniform and independent of #{b}, each pair overlaps with probability at most
+  #{(2 \ell - 1) / 2^n}, so
+  ##{\Pr[E_0] \le \binom{q}{2} \frac{2 \ell - 1}{2^n}.}}
+
+  \p{Conditioned on #{\neg E_0}, all counter values across all #{q} queries are pairwise
+  distinct (since #{\ell \le 2^n} prevents intra-query wrap-around). Every mask #{f(v_i + t)}
+  is therefore an independent uniform block, making the ciphertext distribution identical
+  for #{b = 0} and #{b = 1}. Hence
+  ##{\bigl|\Pr[G_2^0 = 1] - \Pr[G_2^1 = 1]\bigr| \le \Pr[E_0].}
+  Summing the switching and overlap terms gives total ideal error
+  ##{\frac{2 \binom{q \ell}{2} + \binom{q}{2} (2 \ell - 1)}{2^n} < \frac{q^2 \ell^2 + q^2 \ell}{2^n} \le \frac{2 q^2 \ell^2}{2^n}}
+  for all #{q, \ell \ge 1}. (In nonce-based CTR with unique nonces and disjoint counter
+  windows, #{E_0} cannot occur and only the PRP and PRF–PRP switching terms remain;
+  \citet{§5.5.2, thm. 5.6}{boneh2023graduate}.)}
+
+  \p{For (2), query the encryption oracle once on any nonempty #{\ell}-block message #{m}
+  (#{\ell \ge 1}) to obtain #{c = (v, y_1, \dots, y_\ell)}, fix a nonzero mask #{\Delta \in \{0, 1\}^n \setminus \{0\}},
+  and output #{c^* = (v, y_1 \oplus \Delta, y_2, \dots, y_\ell)}. Then #{c^* \neq c}, yet
+  CTR decryption returns #{(m_1 \oplus \Delta, m_2, \dots, m_\ell) \neq \perp}, extending
+  \ref{fask-0031} and breaking INT-CTXT with probability #{1}.}
+}

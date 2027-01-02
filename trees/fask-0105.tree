@@ -1,0 +1,57 @@
+\import{fask-macros}
+\meta{agent-authored}{true}
+\taxon{Theorem}
+\title{Three- and four-round balanced Feistel pseudorandomness}
+\tag{fask}
+\tag{math}
+\date{2027-01-01}
+
+\p{Let #{F_1, \dots, F_r : \{0, 1\}^m \to \{0, 1\}^m} be independent
+\vocabk{pseudorandom functions}{fask-0030} on #{m}-bit halves (block length #{n = 2 m}), and
+let #{\Psi_r} denote the #{r}-round balanced Feistel permutation iterating
+#{(L_i, R_i) = (R_{i-1},\, L_{i-1} \oplus F_i(R_{i-1}))} for #{i = 1, \dots, r} (Luby–Rackoff):}
+\ol{
+  \li{\strong{Three rounds (CPA PRP).} For any adaptive distinguisher making #{q} distinct
+  forward queries to #{\Psi_3},
+  ##{\Adv_P(\mathcal{A}) \le \sum_{i=1}^3 \Adv_F(\mathcal{B}_i) + \frac{q^2}{2^m},}
+  where #{\Adv_P} and #{\Adv_F} denote the PRP and PRF distinguishing advantages
+  \citek{luby1988construct}, \citet{§4.5, thm. 4.9}{boneh2023graduate}.}
+  \li{\strong{4 rounds (CCA SPRP).} For any distinguisher making #{q} forward and inverse
+  queries to #{\Psi_4}, #{\Psi_4} is a \vocabk{strong pseudorandom permutation}{fask-0030}
+  up to #{O(q^2 / 2^m)} plus #{4} PRF advantage terms \citek{luby1988construct}.}
+}
+
+\proof{
+  \p{We prove (1) by game hopping (\ref{fask-0035}). If #{q^2 \ge 2^m} the bound is at least
+  #{1} and holds trivially, so assume #{q^2 < 2^m}. First, replace #{F_1, F_2, F_3} by
+  independent uniform random functions #{f_1, f_2, f_3} on #{\{0, 1\}^m}, incurring at most
+  #{\sum_{i=1}^3 \Adv_F(\mathcal{B}_i)} across three hybrid hops.}
+
+  \p{Let #{G_1} implement this ideal #{\Psi_3} lazily on #{q} distinct adaptive queries
+  #{(L^{(j)}, R^{(j)})}: set #{S^{(j)} = L^{(j)} \oplus f_1(R^{(j)})}, sample fresh uniform
+  #{T^{(j)}, U^{(j)} \leftarrow \{0, 1\}^m}, and override #{T^{(j)}} (or #{U^{(j)}}) only
+  to keep #{f_2} (or #{f_3}) consistent when #{S^{(j)} = S^{(k)}} (event #{E_1}) or
+  #{T^{(j)} = T^{(k)}} (event #{E_2}) occurs for some #{k < j}. Let #{G_2} drop both
+  overrides and always return fresh independent uniform #{(T^{(j)}, U^{(j)}) \leftarrow \{0, 1\}^{2 m}},
+  while still recording #{S^{(j)} = L^{(j)} \oplus f_1(R^{(j)})} with independent #{f_1}.}
+
+  \p{Because #{G_1} and #{G_2} behave identically until #{E_1 \vee E_2} occurs, the
+  difference lemma (\citet{§4.4.3, thm. 4.7}{boneh2023graduate}) gives
+  ##{\bigl|\Pr[G_1 = 1] - \Pr[G_2 = 1]\bigr| \le \Pr_{G_2}[E_1] + \Pr_{G_2}[E_2].}
+  In #{G_2}, the values #{T^{(1)}, \dots, T^{(q)}} are independent uniform #{m}-bit strings,
+  so #{\Pr_{G_2}[E_2] \le \binom{q}{2} / 2^m}. Moreover, #{G_2}'s answers never depend on
+  #{f_1}: conditioning on all adversary randomness and responses fixes every query pair
+  #{(L^{(j)}, R^{(j)})} while leaving #{f_1} uniform and independent.}
+
+  \p{For each fixed pair #{j < k}: if #{R^{(j)} = R^{(k)}}, distinct queries force
+  #{L^{(j)} \neq L^{(k)}} and hence #{S^{(j)} \neq S^{(k)}}; if #{R^{(j)} \neq R^{(k)}},
+  then #{f_1(R^{(j)}) \oplus f_1(R^{(k)})} is uniform, so #{\Pr[S^{(j)} = S^{(k)}] = 2^{-m}}.
+  Unioning over #{\binom{q}{2}} pairs gives #{\Pr_{G_2}[E_1] \le \binom{q}{2} / 2^m}.
+  Finally, #{G_2} realizes a uniform random function on #{\{0, 1\}^{2 m}}, and switching to
+  a uniform random permutation incurs at most #{\binom{q}{2} / 2^{2 m}}
+  (\citet{§4.4, thm. 4.4}{boneh2023graduate}). Since #{q^2 < 2^m} implies
+  #{q \le 2^{m + 1} + 1}, summing yields
+  ##{\frac{2 \binom{q}{2}}{2^m} + \frac{\binom{q}{2}}{2^{2 m}} = \frac{q(q - 1)}{2^m} + \frac{q(q - 1)}{2^{2 m + 1}} \le \frac{q^2}{2^m}.}
+  The 4-round CCA extension guards collisions symmetrically in both query directions
+  \citek{luby1988construct}.}
+}

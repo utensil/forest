@@ -1,0 +1,32 @@
+\import{fask-macros}
+\meta{agent-authored}{true}
+\taxon{Discussion}
+\title{Lifting a 128-bit permutation to authenticated encryption}
+\tag{fask}
+\tag{math}
+\date{2027-01-01}
+
+\p{Chapters [[fask-0091]] and [[fask-0098]] analyzed a single invocation of a #{128}-bit
+block cipher #{E(k, \cdot)} as a candidate [pseudorandom permutation](fask-0030).
+Real protocols, however, encrypt variable-length records together with unencrypted
+headers and must detect active tampering on the wire. Applying #{E(k, \cdot)} block by
+block in electronic codebook (ECB) mode fails [chosen-plaintext security](fask-0029)
+immediately because identical plaintext blocks map deterministically to identical
+ciphertext blocks (the same deterministic-collision failure as \ref{fask-0027};
+\citet{§4.1.4}{boneh2023graduate}, \citet{§8.1}{rosulek2021joy}).}
+
+\p{Randomized or nonce-based modes break deterministic repetition by masking plaintext
+blocks with fresh pseudorandom outputs of #{E(k, \cdot)}. Yet confidentiality alone still
+leaves ciphertexts vulnerable to active modification, as the one-block counter-mode flip
+in \ref{fask-0031} already previewed. Addressing both defects requires combining a cipher
+mode with a message authentication check into [authenticated encryption](fask-0030) with
+associated data (AEAD). Because standard AEAD modes call #{E(k, \cdot)} strictly as a
+black-box #{128}-bit permutation, their mode-level security reductions transfer verbatim
+between AES and SM4.}
+
+\p{A second boundary sits below the black-box model. Even when #{E(k, \cdot)} is a strong
+PRP and the surrounding mode is IND-CPA and INT-CTXT secure, evaluating the #{8}-bit
+S-box by indexing a lookup table with secret-dependent bytes leaks key information through
+CPU cache timing. Closing that side channel requires constant-time software
+implementations—such as bitsliced arithmetic—or dedicated hardware instructions whose
+memory-access trace is independent of secret data.}

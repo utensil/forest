@@ -1,0 +1,37 @@
+\import{fask-macros}
+\meta{agent-authored}{true}
+\taxon{Remark}
+\title{Generic AEAD modes over 128-bit block ciphers: GCM and CCM}
+\tag{fask}
+\tag{math}
+\date{2027-01-01}
+
+\p{Because raw counter mode fails [ciphertext integrity](fask-0030) (\ref{fask-0109}),
+standardized symmetric encryption pairs CTR with a message authentication code to achieve
+[authenticated encryption](fask-0030) with associated data (AEAD). Two NIST-standardized
+modes are specified parametrically over any #{128}-bit block cipher #{E(k, \cdot)}
+\citet{§§9.4–9.5, 9.7}{boneh2023graduate}, \citet{§§12.2, 12.4}{rosulek2021joy}:}
+
+\ul{
+  \li{\strong{Galois/Counter Mode (GCM).} Standardized in \citek{sp80038d}, GCM encrypts
+  plaintext with nonce-based CTR and authenticates the associated data #{A} and ciphertext
+  #{C} via a polynomial universal hash (\code{GHASH}) evaluated over the binary extension
+  field #{\FF_2[x] / (x^{128} + x^7 + x^2 + x + 1)} at the secret hash subkey
+  #{H = E(k, 0^{128})}, then masks the digest with #{E(k, J_0)}. Provided nonces never
+  repeat under the same key #{k} and total encrypted blocks stay well below #{2^{64}},
+  GCM delivers both IND-CPA and INT-CTXT security (cited, not proved here;
+  \citet{§9.7}{boneh2023graduate}). Reusing a nonce reveals both the XOR of two plaintexts
+  and the polynomial equation determining #{H}, collapsing confidentiality and forgery
+  resistance at once.}
+  \li{\strong{Counter with CBC-MAC (CCM).} Standardized in \citek{sp80038c}, CCM applies a
+  two-pass MAC-then-encrypt construction: it computes a CBC-MAC tag over a formatted header,
+  associated data #{A}, and plaintext #{M} using #{E(k, \cdot)}, then encrypts both #{M}
+  and the tag with CTR under distinct counter blocks derived from a unique nonce. Because
+  only the single block cipher #{E(k, \cdot)} is called, CCM avoids field multiplication
+  hardware at the cost of two sequential passes.}
+}
+
+\p{Because neither mode inspects the internal round function of #{E(k, \cdot)}, replacing
+AES by SM4 preserves both the AEAD syntax and the generic PRP-to-AEAD security reductions
+verbatim. IETF TLS 1.3 specifies exactly this instantiation in \citet{§§3.5.1–3.5.2}{rfc8998}, defining \code{AEAD_SM4_GCM} and
+\code{AEAD_SM4_CCM} by substituting SM4 (\citek{gbt32907}) for AES inside \citek{sp80038d} and \citek{sp80038c}.}

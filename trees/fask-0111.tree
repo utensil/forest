@@ -1,0 +1,36 @@
+\import{fask-macros}
+\meta{agent-authored}{true}
+\taxon{Example}
+\title{Cache-timing leaks in S-box lookup tables versus constant-time bitslicing}
+\tag{fask}
+\tag{math}
+\date{2027-01-01}
+
+\p{Both AES and SM4 invite fast software implementations that precompute their #{8}-bit
+S-box together with the following linear layer into #{32}-bit lookup tables (T-tables):
+AES stores 4 #{256}-entry tables (#{4\text{ KiB}} total, combining \code{SubBytes} and
+\code{MixColumns}), while SM4 can store 4 #{256}-entry tables combining #{S_B} and the
+#{32}-bit diffusion map #{L} (\ref{fask-0104}). In round 1 of AES, each table index is a
+byte #{x_j = p_j \oplus k_j} of plaintext XORed with the round-0 secret key; in round 1
+of SM4, each table index is a byte of #{X_1 \oplus X_2 \oplus X_3 \oplus k_0}.}
+
+\ul{
+  \li{\strong{The cache-line address leak.} On a processor with #{64}-byte cache lines, a
+  #{256}-entry table of #{32}-bit words (#{1024} bytes) spans #{16} cache lines, with
+  #{16} consecutive table entries sharing one line. Indexing the table at #{x_j} touches
+  cache line #{\lfloor x_j / 16 \rfloor}, exposing the top #{4} bits of #{p_j \oplus k_j}
+  whenever a co-resident observer can measure cache hits and misses (via Prime+Probe or
+  Flush+Reload) or observe total encryption latency across varying plaintexts. Collecting
+  timing traces across a few hundred known plaintexts recovers the upper nibbles of round-1
+  key bytes directly, and second-round table accesses expose the remaining key bits
+  \citet{§4.3.2}{boneh2023graduate}.}
+  \li{\strong{Constant-time bitslicing and hardware instructions.} Bitslicing eliminates
+  secret-indexed memory accesses completely by transposing #{w} independent cipher blocks
+  into #{128} machine words of width #{w} (one word per bit position of the state) and
+  evaluating the algebraic inversion #{I(x) = x^{254}} over #{\FF_{2^8}} plus the affine
+  and linear maps strictly as straight-line bitwise \code{AND}, \code{XOR}, and
+  \code{NOT} circuits. Because the instruction stream and memory addresses never depend on
+  key or plaintext bytes, cache-line timing leaks vanish by construction; dedicated CPU
+  instructions (such as AES-NI and architecture-specific SM4 round instructions) achieve
+  the same constant-time memory profile in hardware.}
+}

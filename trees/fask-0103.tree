@@ -1,0 +1,49 @@
+\import{fask-macros}
+\meta{agent-authored}{true}
+\taxon{Proposition}
+\title{Four-round wide-trail lower bound for AES}
+\tag{fask}
+\tag{math}
+\date{2027-01-01}
+
+\p{Consider 4 consecutive full rounds #{R_1, R_2, R_3, R_4} of AES acting on a #{4 \times 4}
+byte state, where each round applies bijective bytewise S-boxes, cyclic row shifts
+(\code{ShiftRows}, moving the #{4} bytes of every column into #{4} distinct columns), and a
+columnwise MDS linear map (\code{MixColumns}) having both
+\vocabk{differential branch number}{fask-0100} #{\mathcal{B}_d = 5} and
+\vocabk{linear branch number}{fask-0100} #{\mathcal{B}_\ell = 5}. Then every nonzero valid
+(nonzero-probability or nonzero-correlation) 4-round differential or linear trail activates
+at least #{25} S-boxes, giving differential probability and squared linear correlation at
+most #{(2^{-6})^{25} = 2^{-150}} \citek{daemen2001wide}, \citet{§5.1}{fips197}.}
+
+\proof{
+  \p{Let #{W_r} be the count of active S-boxes in round #{R_r} for #{r \in \{1, 2, 3, 4\}}.
+  For differential trails, nonzero differences propagate forward through \code{MixColumns}
+  with branch number #{\mathcal{B}_d = 5}. For valid linear trails, output masks pull back
+  through \code{MixColumns} via its transpose #{M^\top} with branch number
+  #{\mathcal{B}_\ell = 5}, permute identically under \code{ShiftRows}, and keep active byte
+  positions invariant across bijective \code{SubBytes}, so the same column count applies.}
+
+  \p{Because the trail is nonzero and every round map is invertible, at least one column #{j}
+  at \code{MixColumns} of round #{R_2} is active. Write #{y_j} and #{z_j} for its active
+  byte counts on the input and output sides of \code{MixColumns} in round #{R_2}. By branch
+  number #{5},
+  ##{y_j + z_j \ge 5.}}
+
+  \p{Trace column #{j} backward into rounds #{R_1} and #{R_2}. Because \code{ShiftRows} in
+  round #{R_2} connects the #{y_j} active bytes of column #{j} to #{y_j} distinct columns on
+  the output side of \code{MixColumns} in round #{R_1}, at least #{c_1 \ge y_j} columns are
+  active across \code{MixColumns} of round #{R_1}. Each active column contributes at least
+  #{5} active S-boxes across rounds #{R_1} and #{R_2}, giving
+  ##{W_1 + W_2 \ge 5 c_1 \ge 5 y_j.}}
+
+  \p{Symmetrically, \code{ShiftRows} in round #{R_3} connects the #{z_j} active output bytes
+  of column #{j} to #{z_j} distinct input columns of \code{MixColumns} in round #{R_3},
+  yielding #{c_3 \ge z_j} active columns and
+  ##{W_3 + W_4 \ge 5 c_3 \ge 5 z_j.}}
+
+  \p{Adding both two-round inequalities gives
+  ##{W_1 + W_2 + W_3 + W_4 \ge 5 (y_j + z_j) \ge 25.}
+  Multiplying #{\delta(S_A) / 2^8 = 2^{-6}} and squared correlation bound #{2^{-6}}
+  (\ref{fask-0097}) across at least #{25} active S-boxes gives #{(2^{-6})^{25} = 2^{-150}}.}
+}
