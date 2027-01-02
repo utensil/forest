@@ -1,0 +1,69 @@
+\import{lens-macros}
+\meta{agent-authored}{true}
+\title{Evolving an intrinsic metric until curvature becomes uniform}
+\taxon{Discussion}
+\tag{lens}
+\tag{math}
+\date{2027-01-02}
+
+\p{An arbitrary Riemannian metric #{g} on a closed surface #{\Sigma} can have ridges
+of positive Gaussian curvature #{K > 0} beside saddles of negative curvature #{K < 0}.
+To select a canonical intrinsic geometry without altering the topology, one rescales #{g}
+conformally to #{e^{2u} g}—or evolves #{g(t)} continuously by normalized Ricci flow—so
+that curvature diffuses like heat until #{K} is constant everywhere. The sign of that
+constant curvature is dictated entirely by the Euler characteristic #{\chi(\Sigma)}
+(\ref{lens-001S}), dividing closed orientable surfaces into three constant-curvature models
+whose geodesic triangles display positive, zero, or negative angle excess.}
+
+\texfig{\definecolor{uBlue}{HTML}{1F5A96}
+\definecolor{uTeal}{HTML}{1B8A7A}
+\definecolor{uOrange}{HTML}{C85A17}
+\definecolor{uPurple}{HTML}{6B46C1}
+\definecolor{uRed}{HTML}{C53030}
+\begin{tikzpicture}[x=1cm, y=1cm, font=\sffamily, execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}]
+  % Panel (a): Spherical S^2 (K = +1, chi = +2)
+  \begin{scope}[shift={(0.00, 0.00)}]
+    \fill[uBlue!10] (0,0) circle (1.12);
+    \draw[uBlue!75, line width=0.9pt] (0,0) circle (1.12);
+    \draw[uBlue!35, dashed, line width=0.6pt] (-1.12,0) arc[start angle=180, end angle=0, x radius=1.12, y radius=0.34];
+    \draw[uBlue!60, line width=0.65pt] (-1.12,0) arc[start angle=180, end angle=360, x radius=1.12, y radius=0.34];
+    % Spherical geodesic triangle (exact matched fill + draw)
+    \filldraw[fill=uOrange!28, draw=uOrange, line width=1.35pt]
+      (0,1.12) to[bend left=18] (0.58,-0.29) to[bend left=14] (-0.42,-0.31) to[bend left=14] (0,1.12) -- cycle;
+    \node[font=\footnotesize\bfseries, align=center] at (0.00,-1.60) {(a) Spherical $S^2$\\[-1pt]\normalfont\scriptsize $K = +1$, $\chi = +2$, $\sum\theta > \pi$};
+  \end{scope}
+
+  % Panel (b): Euclidean T^2 (K = 0, chi = 0)
+  \begin{scope}[shift={(3.85, 0.00)}]
+    \fill[uTeal!10] (-0.98,-0.98) rectangle (0.98,0.98);
+    \draw[uBlue, line width=1.35pt] (-0.98,-0.98) -- (0.98,-0.98);
+    \draw[uBlue, line width=1.35pt] (-0.98,0.98) -- (0.98,0.98);
+    \draw[uTeal, line width=1.35pt] (-0.98,-0.98) -- (-0.98,0.98);
+    \draw[uTeal, line width=1.35pt] (0.98,-0.98) -- (0.98,0.98);
+    % Edge arrows
+    \draw[-{Stealth[length=1.7mm]}, uBlue, line width=1.1pt] (-0.08,-0.98) -- (0.12,-0.98);
+    \draw[-{Stealth[length=1.7mm]}, uBlue, line width=1.1pt] (-0.08,0.98) -- (0.12,0.98);
+    \draw[-{Stealth[length=1.7mm]}, uTeal, line width=1.1pt] (-0.98,-0.08) -- (-0.98,0.12);
+    \draw[-{Stealth[length=1.7mm]}, uTeal, line width=1.1pt] (0.98,-0.08) -- (0.98,0.12);
+    % Flat Euclidean triangle
+    \filldraw[fill=uOrange!24, draw=uOrange, line width=1.35pt] (-0.54,-0.46) -- (0.58,-0.46) -- (0.04,0.52) -- cycle;
+    \node[font=\footnotesize\bfseries, align=center] at (0.00,-1.60) {(b) Flat torus $T^2$\\[-1pt]\normalfont\scriptsize $K = 0$, $\chi = 0$, $\sum\theta = \pi$};
+  \end{scope}
+
+  % Panel (c): Hyperbolic Sigma_2 (K = -1, chi = -2) in Poincare disk
+  \begin{scope}[shift={(7.70, 0.00)}]
+    \fill[uPurple!7] (0,0) circle (1.12);
+    \draw[black!45, densely dashed, line width=0.65pt] (0,0) circle (1.12);
+    \draw[uBlue, line width=1.35pt] (0.870,0.360) arc[start angle=-90.00, end angle=-180.00, radius=0.510];
+    \draw[uTeal, line width=1.35pt] (0.360,0.870) arc[start angle=-45.00, end angle=-135.00, radius=0.510];
+    \draw[uBlue, line width=1.35pt] (-0.360,0.870) arc[start angle=-0.00, end angle=-90.00, radius=0.510];
+    \draw[uTeal, line width=1.35pt] (-0.870,0.360) arc[start angle=45.00, end angle=-45.00, radius=0.510];
+    \draw[uOrange, line width=1.35pt] (-0.870,-0.360) arc[start angle=90.00, end angle=0.00, radius=0.510];
+    \draw[uPurple, line width=1.35pt] (-0.360,-0.870) arc[start angle=135.00, end angle=45.00, radius=0.510];
+    \draw[uOrange, line width=1.35pt] (0.360,-0.870) arc[start angle=180.00, end angle=90.00, radius=0.510];
+    \draw[uPurple, line width=1.35pt] (0.870,-0.360) arc[start angle=-135.00, end angle=-225.00, radius=0.510];
+    % Shaded hyperbolic triangle (angles sum < pi)
+    \filldraw[fill=uOrange!26, draw=uOrange, line width=1.15pt] (0,0) -- (0.642,0.266) arc[start angle=-114.53, end angle=-155.47, radius=0.760] -- cycle;
+    \node[font=\footnotesize\bfseries, align=center] at (0.00,-1.60) {(c) Hyperbolic $\Sigma_2$\\[-1pt]\normalfont\scriptsize $K = -1$, $\chi = -2$, $\sum\theta < \pi$};
+  \end{scope}
+\end{tikzpicture}}

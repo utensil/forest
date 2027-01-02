@@ -1,0 +1,86 @@
+\import{lens-macros}
+\meta{agent-authored}{true}
+\title{Selecting immersed surfaces by squared mean curvature}
+\taxon{Discussion}
+\tag{lens}
+\tag{math}
+\date{2027-01-02}
+
+\p{Let #{f : \Sigma \to \RR^3} be a smooth immersion of a closed surface with principal
+curvatures #{\kappa_1, \kappa_2}, mean curvature #{H = (\kappa_1 + \kappa_2) / 2}, and
+Gaussian curvature #{K = \kappa_1 \kappa_2}. Its \strong{Willmore energy} (or elastic bending energy) is the scale-invariant integral}
+
+##{W(\Sigma) = \int_\Sigma H^2\,dA.}
+
+\p{Two geometric features explain why this functional governs surface visualization. First,
+the pointwise identity #{H^2 - K = (\kappa_1 - \kappa_2)^2 / 4} splits #{\int H^2\,dA}
+into the umbilical integral #{\int (H^2 - K)\,dA}, which is invariant under every
+conformal Möbius versor in #{\Cl(4, 1)} (\ref{lens-0025}) that keeps #{\Sigma} bounded,
+plus the total Gaussian curvature #{\int K\,dA = 2\pi\chi(\Sigma)}, which is a
+topological constant for closed surfaces (\ref{lens-001S}). Second, unlike the elastic
+bending energy of a space curve, the Willmore energy detects self-intersections: sending an
+#{m}-fold point of #{\Sigma} to infinity by a sphere inversion opens #{m} asymptotically
+flat ends whose total bending cannot fall below #{4\pi m}. The ladder below
+collects the resulting energy landmarks for spheres, tori, projective planes, and sphere
+eversions.}
+
+\texfig{\definecolor{wBlue}{HTML}{1F5A96}
+\definecolor{wTeal}{HTML}{1B8A7A}
+\definecolor{wOrange}{HTML}{C85A17}
+\definecolor{wRed}{HTML}{C53030}
+\definecolor{wPurple}{HTML}{6B46C1}
+\begin{tikzpicture}[x=1cm, y=1cm, font=\sffamily, execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}]
+  % Vertical axis W(Sigma) from 0 to 26*pi (scale: 1 unit = 6*pi => 24*pi = 4.00 cm)
+  \draw[-{Stealth[length=2mm]}, black!75, line width=0.8pt] (0,-0.18) -- (0,4.55) node[above, font=\scriptsize\bfseries] {$W(\Sigma) = \int_\Sigma H^2\,dA$};
+  % Horizontal baseline
+  \draw[black!35, line width=0.5pt] (0,-0.18) -- (9.2,-0.18);
+  % Li-Yau multiplicity tick lines: 4pi*m at y = 4*m/6 = 2m/3
+  \draw[black!70, line width=0.6pt] (-0.08,0.667) -- (0.08,0.667);
+  \node[left, font=\scriptsize, text=black!80] at (-0.10,0.667) {$4\pi$};
+  \draw[black!70, line width=0.6pt] (-0.08,1.333) -- (0.08,1.333);
+  \node[left, font=\scriptsize, text=black!80] at (-0.10,1.333) {$8\pi$};
+  \draw[black!70, line width=0.6pt] (-0.08,2.000) -- (0.08,2.000);
+  \node[left, font=\scriptsize, text=black!80] at (-0.10,2.000) {$12\pi$};
+  \draw[black!70, line width=0.6pt] (-0.08,2.667) -- (0.08,2.667);
+  \node[left, font=\scriptsize, text=black!80] at (-0.10,2.667) {$16\pi$};
+  \draw[black!70, line width=0.6pt] (-0.08,4.000) -- (0.08,4.000);
+  \node[left, font=\scriptsize, text=black!80] at (-0.10,4.000) {$24\pi$};
+  % Clean leader lines from vertical axis to each level bar (zero text collision)
+  \draw[wBlue!40, densely dotted, line width=0.6pt] (0.08,0.667) -- (0.48,0.667);
+  \draw[wPurple!50, densely dashed, line width=0.65pt] (0.08,1.047) -- (2.28,1.047);
+  \draw[wTeal!40, densely dotted, line width=0.6pt] (0.08,2.000) -- (4.08,2.000);
+  \draw[wOrange!40, densely dotted, line width=0.6pt] (0.08,2.667) -- (5.88,2.667);
+  \draw[wRed!40, densely dotted, line width=0.6pt] (0.08,4.000) -- (7.68,4.000);
+  % 2*pi^2 ~ 19.7392 => y = 2*pi^2 / (6*pi) = pi/3 = 1.0472
+  \draw[wPurple, line width=0.7pt] (-0.08,1.047) -- (0.08,1.047);
+  \node[left, font=\scriptsize\bfseries, text=wPurple] at (-0.10,1.047) {$2\pi^2$};
+
+  % Bars / level markers across 5 landmarks
+  % 1) Round S^2: 4pi (y=0.667)
+  \draw[wBlue, line width=2.4pt, line cap=round] (0.55,0.667) -- (1.75,0.667);
+  \fill[wBlue] (1.15,0.667) circle (2.2pt);
+  \node[wBlue, below, font=\scriptsize\bfseries, align=center] at (1.15,0.56) {Round $S^2$\\[-1pt]\normalfont\tiny $m=1$ (global min)};
+
+  % 2) Clifford torus T^2: 2pi^2 (y=1.047)
+  \draw[wPurple, line width=2.4pt, line cap=round] (2.35,1.047) -- (3.55,1.047);
+  \fill[wPurple] (2.95,1.047) circle (2.2pt);
+  \node[wPurple, above, font=\scriptsize\bfseries, align=center] at (2.95,1.12) {Clifford $T^2$\\[-1pt]\normalfont\tiny $g \ge 1$ floor};
+
+  % 3) Boy's surface RP^2: 12pi (y=2.000)
+  \draw[wTeal, line width=2.4pt, line cap=round] (4.15,2.000) -- (5.35,2.000);
+  \fill[wTeal] (4.75,2.000) circle (2.2pt);
+  \node[wTeal, above, font=\scriptsize\bfseries, align=center] at (4.75,2.08) {Boy ($\mathbb{P}^2_{\mathbb{R}}$)\\[-1pt]\normalfont\tiny $m=3$ triple pt};
+
+  % 4) Morin halfway S^2: 16pi (y=2.667)
+  \draw[wOrange, line width=2.4pt, line cap=round] (5.95,2.667) -- (7.15,2.667);
+  \fill[wOrange] (6.55,2.667) circle (2.2pt);
+  \node[wOrange, above, font=\scriptsize\bfseries, align=center] at (6.55,2.75) {Morin $S^2$\\[-1pt]\normalfont\tiny $m=4$ eversion min};
+
+  % 5) 3-fold halfway S^2: 24pi (y=4.000)
+  \draw[wRed, line width=2.4pt, line cap=round] (7.75,4.000) -- (8.95,4.000);
+  \fill[wRed] (8.35,4.000) circle (2.2pt);
+  \node[wRed, below, font=\scriptsize\bfseries, align=center] at (8.35,3.88) {3-fold $S^2$\\[-1pt]\normalfont\tiny double cover of Boy};
+
+  % Annotation on Li-Yau multiplicity floor
+  \node[font=\scriptsize, text=black!70, align=left] at (7.35,0.42) {Li--Yau multiplicity floor: $W(\Sigma) \ge 4\pi m$};
+\end{tikzpicture}}
