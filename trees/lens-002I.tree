@@ -1,0 +1,70 @@
+\import{lens-macros}
+\meta{agent-authored}{true}
+\taxon{Discussion}
+\title{Extending repulsive energies via bivector tangent-point kernels}
+\tag{lens}
+\tag{math}
+\date{2027-01-01}
+
+\p{Both the [Möbius energy](lens-0022) and [ropelength](lens-002C) rely on ingredients
+tailored to one-dimensional curves: intrinsic geodesic subtraction along #{S^1} or
+pairwise circumradii of triples. Neither extends straightforwardly to arbitrary embedded
+surfaces in #{\RR^3}, where computing intrinsic geodesic distances at every step is costly
+and hard-contact constraints lose smoothness.}
+
+\p{A unified geometric remedy measures self-avoidance directly from the exterior product
+of a local tangent blade with the chord vector #{\gamma(x) - \gamma(y)} in #{\Cl(3, 0)}.
+Because this bivector area vanishes quadratically along the diagonal without any intrinsic
+distance subtraction, the resulting tangent-point kernels apply identically to knotted
+curves and embedded surfaces \citek{yu2021repulsivecurves},
+\citek{yu2021repulsivesurfaces}.}
+
+\texfig{\definecolor{tpBlue}{HTML}{1F5A96}
+\definecolor{tpTeal}{HTML}{1B8A7A}
+\definecolor{tpOrange}{HTML}{C85A17}
+\definecolor{tpRed}{HTML}{C53030}
+\begin{tikzpicture}[x=0.92cm, y=0.92cm, font=\sffamily, execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}]
+  % Panel (a): Tangent-point circle r(x, y)
+  \begin{scope}[shift={(0.00, 0.00)}]
+    \draw[tpTeal!55, line width=1.1pt, densely dashed] (0.00, 1.30) circle (1.30);
+    \fill[tpOrange!18] (0,0) -- (1.00,0) -- (2.20,0.80) -- (1.20,0.80) -- cycle;
+    \draw[tpOrange!75, line width=0.65pt, dotted] (1.00,0) -- (2.20,0.80) -- (1.20,0.80);
+    \draw[tpBlue, line width=1.6pt] (-1.35,0.28) .. controls (-0.75,0.02) and (-0.45,0.00) .. (0.00,0.00) .. controls (0.65,0.00) and (1.25,0.18) .. (1.65,0.55) .. controls (1.95,0.85) and (1.65,1.25) .. (1.20,0.80) .. controls (0.88,0.48) and (0.45,0.75) .. (0.25,1.15);
+    \draw[-{Stealth[length=2mm]}, tpOrange, line width=1.25pt] (0,0) -- (1.05,0);
+    \node[tpOrange, below, font=\scriptsize\bfseries] at (0.62,-0.06) {$T(x)$};
+    \draw[-{Stealth[length=1.8mm]}, tpRed, line width=1.05pt] (0,0) -- (1.20,0.80);
+    \node[tpRed, above left, font=\scriptsize\bfseries] at (0.56,0.42) {$w$};
+    \draw[tpTeal, line width=0.9pt] (0,1.30) -- (-0.92,2.22);
+    \fill[tpTeal] (0,1.30) circle (1.5pt);
+    \node[tpTeal, above right, font=\scriptsize\bfseries] at (-0.42,1.64) {$r(x,y)$};
+    \fill[tpBlue] (0,0) circle (2.1pt);
+    \fill[tpBlue] (1.20,0.80) circle (2.1pt);
+    \node[tpBlue, below left, font=\scriptsize\bfseries] at (-0.06,-0.05) {$\gamma(x)$};
+    \node[tpBlue, above right, font=\scriptsize\bfseries] at (1.22,0.84) {$\gamma(y)$};
+    \node[tpOrange, font=\scriptsize] at (1.30,0.28) {$|T \wedge w|$};
+    \node[font=\footnotesize\bfseries, align=center] at (0.35,-0.96) {(a) Tangent-point circle\\[-1pt]\normalfont\scriptsize $r(x,y) = |w|^2 / (2|T(x) \wedge w|)$};
+  \end{scope}
+
+  % Panel (b): Symmetry breaking conceptual diagram (true 3-fold T(3,4) -> 2-fold trefoil lobes)
+  \begin{scope}[shift={(6.15, 1.15)}]
+    \begin{scope}[shift={(-1.75, 0.05)}, scale=0.60]
+      \draw[tpBlue, line width=1.35pt, samples=160, domain=0:360, smooth, variable=\t]
+        plot ({(1.35 + 0.55*cos(3*\t))*cos(4*\t)}, {(1.35 + 0.55*cos(3*\t))*sin(4*\t)});
+      \node[font=\scriptsize, text=black!75] at (0,-2.35) {3-fold $T(3,4)$};
+    \end{scope}
+    \draw[-{Stealth[length=2mm]}, black!75, line width=0.9pt] (-0.30, 0.05) -- (0.65, 0.05);
+    \node[above, font=\scriptsize\bfseries] at (0.17, 0.10) {flow};
+    \node[below, font=\scriptsize, text=black!70] at (0.17, -0.02) {breaks $C_3$};
+    \begin{scope}[shift={(2.00, 0.05)}, scale=0.65]
+      \draw[tpTeal, line width=1.45pt]
+        (-0.95, 0.35) .. controls (-1.45, 1.15) and (-0.25, 1.55) .. (0.25, 0.85)
+        .. controls (0.55, 0.40) and (0.20, -0.15) .. (-0.35, -0.25)
+        .. controls (-0.95, -0.35) and (-0.85, -1.25) .. (0.10, -1.25)
+        .. controls (1.15, -1.25) and (1.45, -0.15) .. (0.75, 0.40)
+        .. controls (0.20, 0.85) and (-0.45, 0.35) .. (-0.15, -0.45)
+        .. controls (0.15, -1.20) and (-1.30, -0.85) .. (-0.95, 0.35);
+      \node[font=\scriptsize, text=black!75] at (0.10,-2.25) {2-fold lobes};
+    \end{scope}
+    \node[font=\footnotesize\bfseries, align=center] at (0.15,-2.11) {(b) Repulsive symmetry breaking\\[-1pt]\normalfont\scriptsize $T(3,4)$ drops 3-fold symmetry};
+  \end{scope}
+\end{tikzpicture}}
