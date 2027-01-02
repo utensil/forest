@@ -1,0 +1,34 @@
+\import{fask-macros}
+\meta{agent-authored}{true}
+\taxon{Definition}
+\title{Differential uniformity and S-box nonlinearity}
+\tag{fask}
+\tag{math}
+\date{2027-01-01}
+
+\p{Let #{n \ge 1} and let #{S : \FF_2^n \to \FF_2^n} be an #{n}-bit S-box (with bitwise XOR
+written #{\oplus} and standard #{\FF_2} inner product #{u \cdot v = \sum_{i=1}^n u_i v_i \bmod 2}):}
+
+\ol{
+  \li{\strong{\newvocab{Differential uniformity}.} For each nonzero input difference
+  #{\alpha \in \FF_2^n \setminus \{0\}} and output difference #{\beta \in \FF_2^n}, the
+  \em{differential distribution table} (DDT) entry counts the solutions to
+  #{S(x \oplus \alpha) \oplus S(x) = \beta}:
+  ##{D_S(\alpha, \beta) = \bigl|\{x \in \FF_2^n : S(x \oplus \alpha) \oplus S(x) = \beta\}\bigr|.}
+  The \em{differential uniformity} of #{S} is the maximum entry across all nonzero input
+  differences,
+  ##{\delta(S) = \max_{\alpha \in \FF_2^n \setminus \{0\},\, \beta \in \FF_2^n} D_S(\alpha, \beta).}
+  Because solutions occur in pairs #{\{x, x \oplus \alpha\}}, every #{D_S(\alpha, \beta)} is
+  even and #{\delta(S) \ge 2}; a mapping attaining #{\delta(S) = 2} is called \em{almost
+  perfect nonlinear} (APN) \citek{nyberg1994differentially}.}
+  \li{\strong{\newvocab{Nonlinearity}.} For input mask #{a \in \FF_2^n} and nonzero output
+  mask #{b \in \FF_2^n \setminus \{0\}}, the \em{Walsh–Hadamard transform} of #{S} is
+  ##{W_S(a, b) = \sum_{x \in \FF_2^n} (-1)^{a \cdot x \oplus b \cdot S(x)}.}
+  The \em{nonlinearity} of #{S} is the minimum Hamming distance from every nonzero component
+  function #{x \mapsto b \cdot S(x)} to the set of all affine Boolean functions
+  #{x \mapsto a \cdot x \oplus c}, given by
+  ##{\nl(S) = 2^{n-1} - \frac{1}{2} \max_{a \in \FF_2^n,\, b \in \FF_2^n \setminus \{0\}} |W_S(a, b)|}
+  \citek{nyberg1994differentially}, \citek{daemen2001wide}. Smaller #{\delta(S)} caps the
+  maximum single-S-box differential probability #{\delta(S)/2^n}, while larger #{\nl(S)}
+  caps the maximum linear correlation #{|W_S(a, b)| / 2^n}.}
+}

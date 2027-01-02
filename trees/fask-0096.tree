@@ -1,0 +1,45 @@
+\import{fask-macros}
+\meta{agent-authored}{true}
+\taxon{Proposition}
+\title{Affine invariance of differential uniformity and nonlinearity}
+\tag{fask}
+\tag{math}
+\date{2027-01-01}
+
+\p{Let #{S : \FF_2^n \to \FF_2^n} be any #{n}-bit S-box, and let
+#{A_1(x) = M_1 x \oplus c_1} and #{A_2(y) = M_2 y \oplus c_2} be invertible #{\FF_2}-affine
+bijections (with #{M_1, M_2 \in \mathrm{GL}_n(\FF_2)} and #{c_1, c_2 \in \FF_2^n}). Then
+the composed S-box #{S' = A_2 \circ S \circ A_1} preserves both
+\vocabk{differential uniformity}{fask-0093} and \vocabk{nonlinearity}{fask-0093}:
+##{\delta(S') = \delta(S), \qquad \nl(S') = \nl(S)}
+\citek{nyberg1994differentially}, \citek{daemen2001wide}.}
+
+\proof{
+  \p{For differential uniformity, fix #{\alpha \in \FF_2^n \setminus \{0\}} and
+  #{\beta \in \FF_2^n}. By #{\FF_2}-linearity of #{M_1} and #{M_2}, the constants #{c_1}
+  and #{c_2} cancel in XOR differences:}
+  ##{\begin{aligned}
+    S'(x \oplus \alpha) \oplus S'(x) = \beta
+    &\iff M_2\bigl(S(A_1(x) \oplus M_1 \alpha) \oplus S(A_1(x))\bigr) = \beta \\
+    &\iff S(u \oplus M_1 \alpha) \oplus S(u) = M_2^{-1} \beta,
+  \end{aligned}}
+  \p{where #{u = A_1(x)}. Because #{A_1} is a bijection on #{\FF_2^n},
+  #{D_{S'}(\alpha, \beta) = D_S(M_1 \alpha, M_2^{-1} \beta)}. As #{(\alpha, \beta)} ranges
+  over #{(\FF_2^n \setminus \{0\}) \times \FF_2^n}, the pair #{(M_1 \alpha, M_2^{-1} \beta)}
+  bijects onto the exact same domain, so #{\delta(S') = \delta(S)}.}
+
+  \p{For nonlinearity, fix #{a \in \FF_2^n} and #{b \in \FF_2^n \setminus \{0\}}, and
+  substitute #{u = A_1(x) = M_1 x \oplus c_1} (so #{x = M_1^{-1}(u \oplus c_1)}):}
+  ##{\begin{aligned}
+    a \cdot x \oplus b \cdot S'(x)
+    &= a \cdot M_1^{-1}(u \oplus c_1) \oplus b \cdot \bigl(M_2 S(u) \oplus c_2\bigr) \\
+    &= \bigl((M_1^{-1})^\top a\bigr) \cdot u \oplus (M_2^\top b) \cdot S(u) \oplus \gamma,
+  \end{aligned}}
+  \p{where the constant bit #{\gamma = ((M_1^{-1})^\top a) \cdot c_1 \oplus b \cdot c_2 \in \FF_2}
+  does not depend on #{u}. Summing #{(-1)^{a \cdot x \oplus b \cdot S'(x)}} over all
+  #{x \in \FF_2^n} therefore gives
+  ##{W_{S'}(a, b) = (-1)^\gamma\, W_S\bigl((M_1^{-1})^\top a,\, M_2^\top b\bigr).}
+  Because #{M_1} and #{M_2} are invertible, #{(a, b) \mapsto ((M_1^{-1})^\top a, M_2^\top b)}
+  bijects #{\FF_2^n \times (\FF_2^n \setminus \{0\})} onto itself while preserving
+  #{|W_{S'}(a, b)|}, proving #{\nl(S') = \nl(S)}.}
+}

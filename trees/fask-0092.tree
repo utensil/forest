@@ -1,0 +1,28 @@
+\import{fask-macros}
+\meta{agent-authored}{true}
+\taxon{Discussion}
+\title{Shared-secret asymmetry without a hard-problem reduction}
+\tag{fask}
+\tag{math}
+\date{2027-01-01}
+
+\p{Every public-key family in [[fask-0037]] and [[fask-0060]] derives its security margin
+from an explicit algebraic trapdoor or one-way group action, allowing a security reduction to
+relate protocol breaks to integer factorization or discrete logarithms. Block ciphers operate
+in a different regime: no proof reduces the [pseudorandom permutation](fask-0030) security of
+a concrete cipher such as AES or SM4 to a compact number-theoretic problem
+\citet{ch. 4}{boneh2023graduate}.}
+
+\p{Instead, modern cipher design builds confidence by proving tight quantitative bounds
+against broad classes of statistical attacks—chief among them differential cryptanalysis
+(tracking how XOR input differences propagate to output differences) and linear cryptanalysis
+(tracking biased parity relations between input and output bits). If every round were
+#{\FF_2}-linear, both attacks would succeed with probability #{1} by solving linear equations
+over #{\FF_2}.}
+
+\p{To block linear algebra while staying fast in hardware and software, ciphers concentrate
+nonlinear mixing in small lookup bijections #{S : \FF_2^n \to \FF_2^n} (typically #{n = 8}
+bits, matching one byte). Identifying #{\FF_2^8} with the finite field #{\FF_{2^8}}
+constructed in \ref{fask-0023} makes multiplicative inversion #{x \mapsto x^{-1}} (sending
+#{0 \mapsto 0}) available as a compact algebraic source of confusion whose differential and
+linear resistance can be computed exactly.}

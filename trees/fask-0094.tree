@@ -1,0 +1,43 @@
+\import{fask-macros}
+\meta{agent-authored}{true}
+\taxon{Example}
+\title{A 4-bit tutorial S-box and a 2-round 8-bit Feistel differential trace}
+\tag{fask}
+\tag{math}
+\date{2027-01-01}
+
+\p{Consider the #{4}-bit tutorial S-box #{S : \FF_2^4 \to \FF_2^4} given in hexadecimal lookup
+order from #{\mathtt{0x0}} to #{\mathtt{0xf}} by}
+##{S = (\mathtt{e}, \mathtt{4}, \mathtt{d}, \mathtt{1}, \mathtt{2}, \mathtt{f}, \mathtt{b}, \mathtt{8}, \mathtt{3}, \mathtt{a}, \mathtt{6}, \mathtt{c}, \mathtt{5}, \mathtt{9}, \mathtt{0}, \mathtt{7}).}
+
+\ul{
+  \li{\strong{Differential uniformity and nonlinearity.} Scanning all #{15 \times 16} nonzero
+  input differences shows that the maximum DDT entry occurs at #{\alpha = \mathtt{0xb}} and
+  #{\beta = \mathtt{0x2}}, where #{8} of the #{16} inputs—the 4 pairs
+  #{\{\mathtt{0x0}, \mathtt{0xb}\}}, #{\{\mathtt{0x1}, \mathtt{0xa}\}},
+  #{\{\mathtt{0x3}, \mathtt{0x8}\}}, and #{\{\mathtt{0x6}, \mathtt{0xd}\}}—satisfy
+  #{S(x \oplus \mathtt{0xb}) \oplus S(x) = \mathtt{0x2}}. Hence #{\delta(S) = 8} (peak
+  differential probability #{1/2}). Evaluating all Walsh–Hadamard sums gives
+  #{\max_{b \neq 0} |W_S(a, b)| = 12}, so [nonlinearity](fask-0093) equals
+  #{\nl(S) = 8 - 12/2 = 2}.}
+  \li{\strong{A 2-round 8-bit Feistel trace.} Embed #{S} as the round function of a
+  #{2}-round balanced Feistel cipher on #{(L_0, R_0) \in \FF_2^4 \times \FF_2^4}:
+  ##{(L_i, R_i) = \bigl(R_{i-1},\, L_{i-1} \oplus S(R_{i-1} \oplus k_i)\bigr), \qquad i = 1, 2.}
+  Fix round keys #{k_1 = \mathtt{0x3}}, #{k_2 = \mathtt{0x5}} and plaintexts
+  #{P = (\mathtt{0x0}, \mathtt{0x2})} and #{P' = (\mathtt{0x0}, \mathtt{0x9})} with input
+  difference #{(\mathtt{0x0}, \mathtt{0xb})}. Because round keys cancel in XOR differences,
+  the two round S-box transitions evaluate to
+  ##{\begin{aligned}
+    S(\mathtt{0x1}) \oplus S(\mathtt{0xa}) &= \mathtt{0x4} \oplus \mathtt{0x6} = \mathtt{0x2}, \\
+    S(\mathtt{0x1}) \oplus S(\mathtt{0x3}) &= \mathtt{0x4} \oplus \mathtt{0x1} = \mathtt{0x5},
+  \end{aligned}}
+  moving from round-1 states #{(\mathtt{0x2}, \mathtt{0x4})} and
+  #{(\mathtt{0x9}, \mathtt{0x6})} (difference #{(\mathtt{0xb}, \mathtt{0x2})}, hitting the
+  #{8/16} peak) to round-2 ciphertexts #{(\mathtt{0x4}, \mathtt{0x6})} and
+  #{(\mathtt{0x6}, \mathtt{0x8})} (difference #{(\mathtt{0x2}, \mathtt{0xe})}, hitting the
+  #{6/16} peak at #{\Delta x = \mathtt{0x2}}).}
+}
+
+\p{Because a #{4}-bit S-box with #{\delta(S) = 8} leaks half of all pairs through a single
+transition, two rounds already exhibit a #{(8/16)(6/16) = 3/16} differential trail. Moving
+to #{\FF_{2^8}} inversion lowers the single-S-box peak probability from #{1/2} to #{4/256 = 2^{-6}}.}
